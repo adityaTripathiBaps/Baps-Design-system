@@ -83,6 +83,10 @@ baps-table {
  */
 .baps-dark baps-table {
   --baps-table-row-bg: var(--color-mybky-dark-surface-ground, #181b1d);
+  /* The raised surface named above. Left at the light header's mono-0, the
+     MyBKY header row stayed white on a dark table (Grouped Projects story
+     and the landing page's dark stage, measured). */
+  --baps-table-header-bg: var(--color-mybky-dark-surface-card, #2b2f32);
   --baps-table-row-hover: var(--color-mybky-dark-surface-hover, #3d4144);
   /* The error row keeps its meaning by hue, not by being pale: 12% of the error
      colour over the dark ground, where #fff5f5 would have been a white band. */
@@ -272,4 +276,141 @@ baps-table .p-datatable-tbody > tr.baps-table-row-warning > td {
 baps-table .p-datatable-tbody > tr.baps-table-row-warning:hover,
 baps-table .p-datatable-tbody > tr.baps-table-row-warning:hover > td {
   background: var(--baps-table-row-hover);
+}
+
+/* ── MyBKY: group subheader, badge, progress and tree spine ──────────────────
+   These row patterns were written for Sampark only (_table-sampark.scss), so a
+   MyBKY table using them (Grouped Projects story, the landing page's dark
+   stage) drew a raw grey browser <button> for the group toggle, an unstyled
+   badge, and a progress label run into its percent ("Families0%"). The same
+   structure, with MyBKY colours: the group tint is the brand's 10% blue, the
+   badge and progress meta take the muted text, the spine the mono-400 line.
+   Dark reuses the values the Sampark dark block already uses. Scoped away from
+   Sampark so its rules are untouched. */
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) {
+  --table-group-bg: var(--color-mybky-blue-alpha10, rgba(95, 120, 184, 0.1));
+  --table-tree-line: var(--color-mybky-mono-400, #b6b6af);
+  --table-badge-bg: var(--color-mybky-mono-50, #f8fafb);
+  --table-badge-text: var(--color-mybky-text-muted, #6f777d);
+}
+
+.baps-dark baps-table:not(.baps-sampark):not(.baps-ds-sampark *) {
+  --table-tree-line: var(--color-mybky-mono-600, #545a5e);
+  --table-badge-bg: rgba(255, 255, 255, 0.06);
+  --table-badge-text: var(--color-mybky-mono-400, #b6b6af);
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr.baps-table-group-row > td {
+  background: var(--table-group-bg);
+  font-weight: 600;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr.baps-table-group-row.baps-table-group-collapsed > td {
+  background: var(--baps-table-row-bg);
+  font-weight: 500;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .baps-table-group-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .baps-table-group-toggle > .pi {
+  flex-shrink: 0;
+  font-size: 0.625rem;
+  transition: transform var(--motion-duration-fast, 120ms) var(--motion-easing-standard, ease);
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .baps-table-group-toggle[aria-expanded='true'] > .pi {
+  transform: rotate(90deg);
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .baps-table-group-toggle:focus-visible {
+  outline: 2px solid var(--color-mybky-blue-600, #5f78b8);
+  outline-offset: 2px;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .baps-table-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  height: 1.375rem;
+  padding: var(--space-1);
+  border: 1px solid var(--baps-table-border);
+  border-radius: var(--radius-mybky-sm, 0.25rem);
+  background: var(--table-badge-bg);
+  color: var(--table-badge-text);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .baps-table-badge-sm {
+  height: 1.25rem;
+  font-size: var(--font-size-xs, 0.75rem);
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .baps-table-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .baps-table-progress .p-progressbar {
+  height: var(--space-1);
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .baps-table-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--table-badge-text);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .baps-table-progress-meta > :last-child {
+  margin-left: auto;
+  text-align: right;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.spm-name-col {
+  --table-level-indent: calc((var(--baps-table-level, 1) - 1) * 1.125rem);
+  position: relative;
+  padding-left: calc(3rem + var(--table-level-indent));
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.spm-name-col::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(1.0625rem + var(--table-level-indent));
+  width: 1px;
+  background: var(--table-tree-line);
+  content: '';
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.spm-name-col::after {
+  position: absolute;
+  top: 50%;
+  left: calc(1.875rem + var(--table-level-indent));
+  width: 0.625rem;
+  height: 1px;
+  background: var(--table-tree-line);
+  content: '';
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.spm-name-col.spm-last-in-group::before {
+  bottom: 50%;
 }
