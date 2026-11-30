@@ -1732,3 +1732,23 @@ body.baps-dark.baps-ds-sampark {
   position: relative;
   z-index: 3001;
 }
+
+/* ── …and are not clipped by the canvas ────────────────────────────────────
+   The docs canvas is a fixed-height box: .sbdocs-preview and .docs-story are
+   overflow: hidden and the story's own scroller (.docs-story > div) is
+   overflow: auto. An inline overlay that opens below a field ran past the
+   bottom and was cut off, with a scrollbar in the canvas instead of the list
+   (TreeSelect Sizes, IftaLabel "With a select"; measured: the select panel
+   at y 771 inside a canvas ending at 802). While one of the story's overlays
+   is open, those three boxes let it spill out; the lift above keeps it over
+   the page. */
+:is(.sbdocs-preview, .docs-story, .docs-story > div):has(
+    .p-overlay,
+    .p-connected-overlay-visible,
+    .p-datepicker-panel:not(.p-datepicker-panel-inline),
+    .p-popover,
+    .p-menu-overlay,
+    .p-tieredmenu-overlay
+  ) {
+  overflow: visible !important;
+}
