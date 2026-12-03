@@ -27,3 +27,97 @@
   --p-fieldset-toggle-icon-color: var(--color-sampark-text-secondary, #595656);
   --p-fieldset-toggle-icon-hover-color: var(--color-sampark-text-primary, #151414);
 }
+
+/* ---------------------------------------------------------------------
+   Layout, shared with React BapsFieldset (no PrimeNG CSS there).
+   Each rule reads PrimeNG's --p-fieldset-* first, so Angular is
+   unchanged; fallbacks are the PrimeNG v21 values measured in the
+   Fieldset stories (2026-12-03) expressed as kit tokens. MyBKY has no
+   4px radius token, so its radius stays the measured 4px.
+   --------------------------------------------------------------------- */
+
+baps-fieldset {
+  --baps-fieldset-bg: var(--color-mybky-surface-card);
+  --baps-fieldset-radius: 4px;
+  display: block;
+}
+
+:is(baps-fieldset.baps-sampark, .baps-ds-sampark baps-fieldset) {
+  --baps-fieldset-bg: var(--color-sampark-mono-0);
+  --baps-fieldset-radius: var(--radius-sampark-default);
+}
+
+baps-fieldset .p-fieldset {
+  margin: 0;
+  padding: var(--p-fieldset-padding, 0 var(--space-5) var(--space-5) var(--space-5));
+  border: 1px solid var(--p-fieldset-border-color);
+  border-radius: var(--p-fieldset-border-radius, var(--baps-fieldset-radius));
+  background: var(--p-fieldset-background, var(--baps-fieldset-bg));
+  color: var(--p-fieldset-color);
+}
+
+baps-fieldset .p-fieldset-legend {
+  padding: var(--p-fieldset-legend-padding, var(--space-3) var(--space-4));
+  border: var(--p-fieldset-legend-border-width, 1px) solid var(--p-fieldset-legend-border-color, transparent);
+  border-radius: var(--p-fieldset-legend-border-radius, var(--baps-fieldset-radius));
+  background: var(--p-fieldset-legend-background, var(--baps-fieldset-bg));
+  color: var(--p-fieldset-legend-color);
+  transition: background var(--p-fieldset-transition-duration, 0.2s), color var(--p-fieldset-transition-duration, 0.2s);
+}
+
+baps-fieldset .p-fieldset-toggleable > .p-fieldset-legend {
+  padding: 0;
+}
+
+baps-fieldset .p-fieldset-toggle-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--p-fieldset-legend-gap, var(--space-2));
+  padding: var(--p-fieldset-legend-padding, var(--space-3) var(--space-4));
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--p-fieldset-legend-border-radius, var(--baps-fieldset-radius));
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+
+baps-fieldset .p-fieldset-legend-label {
+  font-weight: var(--p-fieldset-legend-font-weight, var(--font-weight-semibold));
+}
+
+baps-fieldset .p-fieldset-toggleable > .p-fieldset-legend:hover {
+  background: var(--p-fieldset-legend-hover-background);
+  color: var(--p-fieldset-legend-hover-color);
+}
+
+baps-fieldset .p-fieldset-toggle-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+  color: var(--p-fieldset-toggle-icon-color);
+}
+
+baps-fieldset .p-fieldset-toggleable > .p-fieldset-legend:hover .p-fieldset-toggle-icon {
+  color: var(--p-fieldset-toggle-icon-hover-color);
+}
+
+baps-fieldset .p-fieldset-content-container {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+baps-fieldset .p-fieldset-content-container[hidden] {
+  display: none;
+}
+
+baps-fieldset .p-fieldset-content-wrapper {
+  min-height: 0;
+}
+
+baps-fieldset .p-fieldset-content {
+  padding: var(--p-fieldset-content-padding, 0);
+}

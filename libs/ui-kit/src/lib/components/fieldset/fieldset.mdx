@@ -1,12 +1,14 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as FieldsetStories from './fieldset.stories';
+import { fieldsetSnippets } from './fieldset.snippets';
 
 <Meta of={FieldsetStories} />
 
 # Fieldset
 
-Fieldset groups related content in a bordered box with a legend on the border, and can fold it away. `baps-fieldset` wraps PrimeNG's `p-fieldset` ([primeng.dev/fieldset](https://primeng.dev/fieldset)). Border, text and legend hover take the brand colours (MyBKY `#e4ecf1` / `#181b1d`, Sampark `#e1e0e0` / `#151414`).
+Fieldset groups related content in a bordered box with a legend on the border, and can fold it away. `baps-fieldset` wraps PrimeNG's `p-fieldset` ([primeng.dev/fieldset](https://primeng.dev/fieldset)). Border, text and legend hover take the brand colours (MyBKY `#e4ecf1` / `#181b1d`, Sampark `#e1e0e0` / `#151414`). React and Next use `BapsFieldset` from `@org/ui-kit-react`, which renders the same markup and shares the kit's fieldset stylesheet; `legend` takes a string or any node.
 
 For a titled block with actions in the header, `baps-card` or the accordion fit better; Fieldset suits a group of fields in a form.
 
@@ -22,17 +24,23 @@ For a titled block with actions in the header, `baps-card` or the accordion fit 
 
 ### Basic
 
-<Canvas of={FieldsetStories.Basic} />
+<Canvas of={FieldsetStories.Basic} sourceState="none" />
+
+<FrameworkTabs of={FieldsetStories.Basic} snippets={fieldsetSnippets.Basic} />
 
 ### Toggleable
 
-<Canvas of={FieldsetStories.Toggleable} />
+<Canvas of={FieldsetStories.Toggleable} sourceState="none" />
+
+<FrameworkTabs of={FieldsetStories.Toggleable} snippets={fieldsetSnippets.Toggleable} />
 
 ### Template
 
-A `pTemplate="header"` template replaces the legend text.
+A `pTemplate="header"` template (React: a node in `legend`) replaces the legend text.
 
-<Canvas of={FieldsetStories.Template} />
+<Canvas of={FieldsetStories.Template} sourceState="none" />
+
+<FrameworkTabs of={FieldsetStories.Template} snippets={fieldsetSnippets.Template} />
 
 ## Events
 
