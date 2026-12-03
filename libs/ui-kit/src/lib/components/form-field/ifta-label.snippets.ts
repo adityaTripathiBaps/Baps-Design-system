@@ -61,7 +61,7 @@ export function Example() {
   const [value, setValue] = useState<string | null>(null);
   return (
     <BapsIftaLabel style={{ display: 'block', maxWidth: '18rem' }}>
-      <BapsSelect inputId="ifta-city" options={cities} value={value} onValueChange={(next) => setValue(next)} />
+      <BapsSelect inputId="ifta-city" ariaLabel="City" options={cities} value={value} onValueChange={(next) => setValue(next)} />
       <label htmlFor="ifta-city">City</label>
     </BapsIftaLabel>
   );

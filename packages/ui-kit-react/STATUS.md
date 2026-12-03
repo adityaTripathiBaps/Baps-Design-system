@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 DONE. Documentation snippets do not count.
 
-**Tracked total: 68 components — DONE: 67 — PARTIAL: 1 — NOT STARTED: 0 — BLOCKED: 0.**
+**Tracked total: 69 components — DONE: 68 — PARTIAL: 1 — NOT STARTED: 0 — BLOCKED: 0.**
 
 ## DONE
 
@@ -21,7 +21,7 @@ DONE. Documentation snippets do not count.
   ChipsInput.
 - PrimeNG coverage (feat/sampark-spm-parity), one at a time with snippets and
   docs tabs: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob,
-  ScrollPanel, Splitter, IftaLabel.
+  ScrollPanel, Splitter, IftaLabel, KeyFilter (`keyFilter()` handlers, no element).
 
 ## PARTIAL
 
@@ -99,7 +99,7 @@ and succeeded here ("Preview built (1.62 min)").
 
 ## Current verification
 
-- **186/186 React tests pass**, across 67 per-component files.
+- **190/190 React tests pass**, across 68 per-component files.
 - React build and typecheck pass.
 - React lint now has a target: `nx run ui-kit-react:lint` is 0 errors and 7
   warnings — 6 `no-explicit-any` and 1 `no-non-null-assertion`, in drawer,

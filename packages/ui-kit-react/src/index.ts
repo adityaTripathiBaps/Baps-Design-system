@@ -10,6 +10,7 @@ export * from './lib/divider/divider.js';
 export * from './lib/form-field/float-label.js';
 export * from './lib/form-field/icon-field.js';
 export * from './lib/form-field/ifta-label.js';
+export * from './lib/form-field/key-filter.js';
 export * from './lib/form-field/input-icon.js';
 export * from './lib/form-field/input-text.js';
 export * from './lib/form-field/message.js';
