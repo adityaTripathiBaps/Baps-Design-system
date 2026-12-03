@@ -25,3 +25,80 @@
   --p-panel-header-color: var(--card-sampark-title-color, #151414);
   --p-panel-header-border-color: var(--card-sampark-border, #e1e0e0);
 }
+
+/* ---------------------------------------------------------------------
+   Layout, shared with React BapsPanel (no PrimeNG CSS there). Each rule
+   reads PrimeNG's --p-panel-* first, so Angular is unchanged; fallbacks
+   are the PrimeNG v21 values measured in the Panel stories (2026-12-03)
+   as kit tokens: header 20px (toggleable 8px 20px), title 16px/600 line
+   height 1, content and footer 0 20px 20px. The toggle is the kit ghost
+   secondary icon button (36px MyBKY / 32px Sampark), drawn as a circle.
+   --------------------------------------------------------------------- */
+
+baps-panel {
+  display: block;
+}
+
+baps-panel .p-panel {
+  display: block;
+  border: 1px solid var(--p-panel-border-color);
+  border-radius: var(--p-panel-border-radius);
+  background: var(--p-panel-background);
+  color: var(--p-panel-color);
+}
+
+baps-panel .p-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--p-panel-header-padding, var(--space-5));
+  border: 0 solid var(--p-panel-header-border-color);
+  border-width: var(--p-panel-header-border-width, 0);
+  background: var(--p-panel-header-background, transparent);
+  color: var(--p-panel-header-color);
+}
+
+baps-panel .p-panel-toggleable .p-panel-header {
+  padding: var(--p-panel-toggleable-header-padding, var(--space-2) var(--space-5));
+}
+
+baps-panel .p-panel-title {
+  font-weight: var(--p-panel-title-font-weight, var(--font-weight-semibold));
+  line-height: 1;
+}
+
+baps-panel .p-panel-header-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* Header-actions scope outranks the Sampark button radius (.baps-button.baps-sampark). */
+baps-panel .p-panel-header-actions .p-panel-toggle-button {
+  border-radius: 50%;
+}
+
+baps-panel .p-panel-toggle-button .p-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+baps-panel .p-panel-content-container {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+baps-panel .p-panel-content-container[hidden] {
+  display: none;
+}
+
+baps-panel .p-panel-content-wrapper {
+  min-height: 0;
+}
+
+baps-panel .p-panel-content {
+  padding: var(--p-panel-content-padding, 0 var(--space-5) var(--space-5) var(--space-5));
+}
+
+baps-panel .p-panel-footer {
+  padding: var(--p-panel-footer-padding, 0 var(--space-5) var(--space-5) var(--space-5));
+}

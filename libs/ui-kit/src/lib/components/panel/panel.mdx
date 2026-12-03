@@ -1,12 +1,14 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as PanelStories from './panel.stories';
+import { panelSnippets } from './panel.snippets';
 
 <Meta of={PanelStories} />
 
 # Panel
 
-`baps-panel` is a titled container whose body can fold away. It wraps PrimeNG's `p-panel` ([primeng.dev/panel](https://primeng.dev/panel)). It is the kit card surface: border, 8px corners and title colour from the card tokens (MyBKY `#e4ecf1` / `#181b1d`, Sampark `#e1e0e0` / `#151414`); the toggle is a kit button.
+`baps-panel` is a titled container whose body can fold away. It wraps PrimeNG's `p-panel` ([primeng.dev/panel](https://primeng.dev/panel)). It is the kit card surface: border, 8px corners and title colour from the card tokens (MyBKY `#e4ecf1` / `#181b1d`, Sampark `#e1e0e0` / `#151414`); the toggle is a kit button. React and Next use `BapsPanel` from `@org/ui-kit-react`, which renders the same markup and shares the kit's panel stylesheet; `header`, `icons` and `footer` take any node.
 
 Use `baps-card` when nothing folds; use the accordion for several sections where one opens at a time.
 
@@ -24,17 +26,23 @@ Content is projected. `pTemplate="header"`, `"icons"` (header actions), `"header
 
 ### Basic
 
-<Canvas of={PanelStories.Basic} />
+<Canvas of={PanelStories.Basic} sourceState="none" />
+
+<FrameworkTabs of={PanelStories.Basic} snippets={panelSnippets.Basic} />
 
 ### Toggleable
 
 `toggler="header"` makes the whole header fold the panel.
 
-<Canvas of={PanelStories.Toggleable} />
+<Canvas of={PanelStories.Toggleable} sourceState="none" />
+
+<FrameworkTabs of={PanelStories.Toggleable} snippets={panelSnippets.Toggleable} />
 
 ### Template
 
-<Canvas of={PanelStories.Template} />
+<Canvas of={PanelStories.Template} sourceState="none" />
+
+<FrameworkTabs of={PanelStories.Template} snippets={panelSnippets.Template} />
 
 ## Events
 
