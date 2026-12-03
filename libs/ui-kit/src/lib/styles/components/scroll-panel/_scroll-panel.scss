@@ -1,16 +1,109 @@
 /* =====================================================================
-   PrimeNG ScrollPanel — scrollbar thumb for baps-scrollpanel.
+   Canonical scroll panel skin shared by Angular (baps-scrollpanel >
+   p-scrollpanel) and React / Next (baps-scrollpanel > .p-scrollpanel, no
+   PrimeNG CSS loaded).
 
-   The Material base drew the thumb slate #e2e8f0 in both brands (measured,
+   Thumb: the Material base drew it slate #e2e8f0 in both brands (measured,
    ScrollPanel stories). It takes the kit's own scrollbar thumb, the one the
    select lists use (_select.scss MyBKY mono-300; _select-sampark.scss
    Sampark border-default), through PrimeNG's variable.
+   Focus ring: PrimeNG drew a slate #e2e8f0 ring on the focused bar; it
+   follows baps-slider / baps-knob instead (kit tokens over PrimeNG slate,
+   user decision 2026-12-03). Light mode only, so PrimeNG's dark ring stays.
+   Geometry is PrimeNG v21 Material's (measured, ScrollPanel stories): 9px
+   bar, 4px bar radius, 0.2s fade, thumb shown while the panel is hovered.
    ===================================================================== */
 
 .p-scrollpanel {
   --p-scrollpanel-bar-background: var(--color-mybky-mono-300, #e4ecf1);
+  --baps-scrollpanel-focus: 0 0 0 var(--space-1) var(--color-mybky-blue-100);
 }
 
 :is(.p-scrollpanel.baps-sampark, .baps-ds-sampark .p-scrollpanel) {
   --p-scrollpanel-bar-background: var(--color-sampark-border-default, #e1e0e0);
+  --baps-scrollpanel-focus:
+    0 0 0 var(--space-0-5) var(--color-sampark-mono-0), 0 0 0 var(--space-1) var(--color-sampark-primary-default);
+}
+
+:is(baps-scrollpanel, baps-scroll-panel) {
+  display: block;
+}
+
+:is(baps-scrollpanel, baps-scroll-panel):not(.baps-dark *) .p-scrollpanel {
+  --p-scrollpanel-bar-focus-ring-shadow: var(--baps-scrollpanel-focus);
+}
+
+/* ---- Layout, PrimeNG's own rules restated for React ---------------- */
+
+:is(baps-scrollpanel, baps-scroll-panel) {
+  .p-scrollpanel {
+    display: block;
+  }
+
+  .p-scrollpanel-content-container {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+    float: left;
+  }
+
+  /* The native scrollbar is pushed out of view by twice the bar size. */
+  .p-scrollpanel-content {
+    height: calc(100% + 2 * var(--p-scrollpanel-bar-size, 9px));
+    width: calc(100% + 2 * var(--p-scrollpanel-bar-size, 9px));
+    padding-inline: 0 calc(2 * var(--p-scrollpanel-bar-size, 9px));
+    padding-block: 0 calc(2 * var(--p-scrollpanel-bar-size, 9px));
+    position: relative;
+    overflow: auto;
+    box-sizing: border-box;
+    scrollbar-width: none;
+  }
+
+  .p-scrollpanel-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  .p-scrollpanel-bar {
+    position: relative;
+    border-radius: var(--p-scrollpanel-bar-border-radius, 4px);
+    z-index: 2;
+    cursor: pointer;
+    opacity: 0;
+    outline-color: transparent;
+    background: var(--p-scrollpanel-bar-background);
+    border: 0 none;
+    transition:
+      outline-color var(--p-scrollpanel-transition-duration, 0.2s),
+      opacity var(--p-scrollpanel-transition-duration, 0.2s);
+  }
+
+  .p-scrollpanel-bar:focus-visible {
+    outline: none;
+    box-shadow: var(--p-scrollpanel-bar-focus-ring-shadow, var(--baps-scrollpanel-focus));
+  }
+
+  .p-scrollpanel-bar-y {
+    width: var(--p-scrollpanel-bar-size, 9px);
+    inset-block-start: 0;
+  }
+
+  .p-scrollpanel-bar-x {
+    height: var(--p-scrollpanel-bar-size, 9px);
+    inset-block-end: 0;
+  }
+
+  .p-scrollpanel-hidden {
+    visibility: hidden;
+  }
+
+  .p-scrollpanel:hover .p-scrollpanel-bar,
+  .p-scrollpanel:active .p-scrollpanel-bar {
+    opacity: 1;
+  }
+
+  .p-scrollpanel-grabbed {
+    user-select: none;
+  }
 }

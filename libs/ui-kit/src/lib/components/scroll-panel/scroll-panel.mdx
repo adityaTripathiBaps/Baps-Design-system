@@ -1,12 +1,14 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as ScrollPanelStories from './scroll-panel.stories';
+import { scrollPanelSnippets } from './scroll-panel.snippets';
 
 <Meta of={ScrollPanelStories} />
 
 # ScrollPanel
 
-`baps-scrollpanel` (also `baps-scroll-panel`) is a scroll area with a thin scrollbar that looks the same on every system. It wraps PrimeNG's `p-scrollpanel` ([primeng.dev/scrollpanel](https://primeng.dev/scrollpanel)), listed as ScrollArea in PrimeNG v21. The thumb shows on hover in the kit's scrollbar colour (MyBKY `#e4ecf1`, Sampark `#e1e0e0`), the same as the select lists.
+`baps-scrollpanel` (also `baps-scroll-panel`) is a scroll area with a thin scrollbar that looks the same on every system. It wraps PrimeNG's `p-scrollpanel` ([primeng.dev/scrollpanel](https://primeng.dev/scrollpanel)), listed as ScrollArea in PrimeNG v21. The thumb shows on hover in the kit's scrollbar colour (MyBKY `#e4ecf1`, Sampark `#e1e0e0`), the same as the select lists. A focused bar takes the same focus ring as `baps-slider`. React and Next use `BapsScrollPanel` from `@org/ui-kit-react`, which sizes and moves the bars the same way and shares the kit's scroll panel stylesheet.
 
 ## Usage
 
@@ -22,14 +24,18 @@ Give it a height; the content is projected.
 
 ### Basic
 
-<Canvas of={ScrollPanelStories.Basic} />
+<Canvas of={ScrollPanelStories.Basic} sourceState="none" />
+
+<FrameworkTabs of={ScrollPanelStories.Basic} snippets={scrollPanelSnippets.Basic} />
 
 ### Methods
 
-`scrollTop(y)` scrolls from code; call `refresh()` after the content changes size.
+`scrollTop(y)` scrolls from code; call `refresh()` after the content changes size. In React both are on the ref (`BapsScrollPanelRef`).
 
-<Canvas of={ScrollPanelStories.Methods} />
+<Canvas of={ScrollPanelStories.Methods} sourceState="none" />
+
+<FrameworkTabs of={ScrollPanelStories.Methods} snippets={scrollPanelSnippets.Methods} />
 
 ## Accessibility
 
-The content scrolls natively, so the mouse wheel, touch and the keyboard on focused content all work. The custom bars are focusable and move by `step` pixels with the arrow keys.
+The content scrolls natively, so the mouse wheel, touch and the keyboard on focused content all work. The custom bars are focusable and move by `step` pixels with the arrow keys (`BapsScrollPanel` moves one step per key press).
