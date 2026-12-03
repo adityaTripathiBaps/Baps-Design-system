@@ -1,12 +1,14 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as RatingStories from './rating.stories';
+import { ratingSnippets } from './rating.snippets';
 
 <Meta of={RatingStories} />
 
 # Rating
 
-`baps-rating` picks a score out of a row of stars. It wraps PrimeNG's `p-rating` ([primeng.dev/rating](https://primeng.dev/rating)). Filled stars take the brand's primary colour (MyBKY `#5f78b8`, Sampark `#c96868`) from the theme; nothing is restyled.
+`baps-rating` picks a score out of a row of stars. It wraps PrimeNG's `p-rating` ([primeng.dev/rating](https://primeng.dev/rating)). Filled stars take the brand's primary colour (MyBKY `#5f78b8`, Sampark `#c96868`) from the theme. React and Next use `BapsRating` from `@org/ui-kit-react`, which renders the same markup and shares the kit's rating stylesheet.
 
 ## Usage
 
@@ -20,29 +22,41 @@ Clicking the selected star again clears the value to `null`.
 
 ### Basic
 
-<Canvas of={RatingStories.Basic} />
+<Canvas of={RatingStories.Basic} sourceState="none" />
+
+<FrameworkTabs of={RatingStories.Basic} snippets={ratingSnippets.Basic} />
 
 ### Number of stars
 
-<Canvas of={RatingStories.NumberOfStars} />
+<Canvas of={RatingStories.NumberOfStars} sourceState="none" />
+
+<FrameworkTabs of={RatingStories.NumberOfStars} snippets={ratingSnippets.NumberOfStars} />
 
 ### Template
 
 `onicon` and `officon` templates replace the stars; both get the star number as `$implicit`.
 
-<Canvas of={RatingStories.Template} />
+<Canvas of={RatingStories.Template} sourceState="none" />
+
+<FrameworkTabs of={RatingStories.Template} snippets={ratingSnippets.Template} />
 
 ### Read only
 
-<Canvas of={RatingStories.ReadOnly} />
+<Canvas of={RatingStories.ReadOnly} sourceState="none" />
+
+<FrameworkTabs of={RatingStories.ReadOnly} snippets={ratingSnippets.ReadOnly} />
 
 ### Disabled
 
-<Canvas of={RatingStories.Disabled} />
+<Canvas of={RatingStories.Disabled} sourceState="none" />
+
+<FrameworkTabs of={RatingStories.Disabled} snippets={ratingSnippets.Disabled} />
 
 ### Reactive form
 
-<Canvas of={RatingStories.ReactiveForm} />
+<Canvas of={RatingStories.ReactiveForm} sourceState="none" />
+
+<FrameworkTabs of={RatingStories.ReactiveForm} snippets={ratingSnippets.ReactiveForm} />
 
 ## Events
 

@@ -77,6 +77,9 @@
 @use '../../../libs/ui-kit/src/lib/styles/components/listbox/listbox';
 /* OrgChart — brand colours for PrimeNG OrganizationChart (baps-organizationchart). */
 @use '../../../libs/ui-kit/src/lib/styles/components/org-chart/org-chart';
+/* Rating — canonical skin shared with React (baps-rating). */
+@use '../../../libs/ui-kit/src/lib/styles/components/rating/rating';
+
 /* Timeline — brand connector colour for PrimeNG Timeline (baps-timeline). */
 @use '../../../libs/ui-kit/src/lib/styles/components/timeline/timeline';
 /* Tree — brand colours for PrimeNG Tree (baps-tree). */

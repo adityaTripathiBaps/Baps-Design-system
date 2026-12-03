@@ -1,0 +1,89 @@
+/* =====================================================================
+   Canonical rating skin shared by Angular (baps-rating > p-rating) and
+   React / Next (baps-rating > .p-rating, no PrimeNG CSS loaded).
+
+   Every value reads PrimeNG's own --p-rating-* variable first, so the
+   Angular look is unchanged; the fallback is what a React app gets.
+   Geometry measured from PrimeNG v21 runtime CSS (Rating stories,
+   2026-12-03): gap 0.5rem, icon 1.125rem, transition 0.2s, disabled
+   opacity 0.38. Colours: off = brand muted text, on/hover = brand primary
+   (MyBKY #5f78b8, Sampark #c96868 — same as the preset resolves).
+   ===================================================================== */
+
+baps-rating {
+  --baps-rating-off: var(--color-mybky-text-muted);
+  --baps-rating-on: var(--color-mybky-primary-default);
+  display: inline-block;
+}
+
+:is(baps-rating.baps-sampark, .baps-ds-sampark baps-rating) {
+  --baps-rating-off: var(--color-sampark-text-muted);
+  --baps-rating-on: var(--color-sampark-primary-default);
+}
+
+baps-rating .p-rating {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-rating-gap, 0.5rem);
+}
+
+baps-rating .p-rating-option {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  outline-color: transparent;
+  transition:
+    background var(--p-rating-transition-duration, 0.2s),
+    color var(--p-rating-transition-duration, 0.2s),
+    outline-color var(--p-rating-transition-duration, 0.2s),
+    box-shadow var(--p-rating-transition-duration, 0.2s);
+}
+
+baps-rating .p-rating-icon {
+  width: var(--p-rating-icon-size, 1.125rem);
+  height: var(--p-rating-icon-size, 1.125rem);
+  font-size: var(--p-rating-icon-size, 1.125rem);
+  color: var(--p-rating-icon-color, var(--baps-rating-off));
+  transition: color var(--p-rating-transition-duration, 0.2s);
+}
+
+baps-rating .p-rating-option-active .p-rating-icon,
+baps-rating
+  .p-rating:not(.p-disabled):not(.p-readonly)
+  .p-rating-option:hover
+  .p-rating-icon {
+  color: var(--p-rating-icon-active-color, var(--baps-rating-on));
+}
+
+baps-rating .p-rating-option:has(input:focus-visible) {
+  outline: var(--p-rating-focus-ring-width, 1px) var(--p-rating-focus-ring-style, solid)
+    var(--p-rating-focus-ring-color, var(--baps-rating-on));
+  outline-offset: var(--p-rating-focus-ring-offset, 2px);
+}
+
+baps-rating .p-rating.p-readonly .p-rating-option {
+  cursor: not-allowed;
+}
+
+baps-rating .p-rating.p-disabled {
+  opacity: var(--p-disabled-opacity, 0.38);
+  pointer-events: none;
+}
+
+baps-rating .p-hidden-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+  white-space: nowrap;
+}
+
+baps-rating .p-hidden-accessible input {
+  transform: scale(0);
+}

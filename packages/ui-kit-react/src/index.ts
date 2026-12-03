@@ -57,3 +57,4 @@ export * from './lib/users-dropdown/index.js';
 export * from './lib/menu/index.js';
 export * from './lib/confirm-dialog/index.js';
 export * from './lib/chips-input/index.js';
+export * from './lib/rating/index.js';
