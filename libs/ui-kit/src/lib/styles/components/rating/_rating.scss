@@ -6,13 +6,15 @@
    Angular look is unchanged; the fallback is what a React app gets.
    Geometry measured from PrimeNG v21 runtime CSS (Rating stories,
    2026-12-03): gap 0.5rem, icon 1.125rem, transition 0.2s, disabled
-   opacity 0.38. Colours: off = brand muted text, on/hover = brand primary
+   opacity 0.38. Colours: off = brand muted text in both frameworks (user decision 2026-12-03), on/hover = brand primary
    (MyBKY #5f78b8, Sampark #c96868 — same as the preset resolves).
    ===================================================================== */
 
 baps-rating {
   --baps-rating-off: var(--color-mybky-text-muted);
   --baps-rating-on: var(--color-mybky-primary-default);
+  /* Empty star = brand muted text in Angular too (was PrimeNG slate #475569). */
+  --p-rating-icon-color: var(--baps-rating-off);
   display: inline-block;
 }
 
