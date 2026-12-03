@@ -414,3 +414,110 @@ baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-
 baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.spm-name-col.spm-last-in-group::before {
   bottom: 50%;
 }
+
+/* ── Sort button in a header template (both brands) ──────────────────────────
+   A consumer header template sorts with `<button class="baps-th-sort">` (the
+   Sortable Sticky Paginated story), and nothing styled it: both brands drew
+   the browser's grey outset button around the column title. It reads as the
+   header text, with the sort icon after it. */
+baps-table .baps-th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+baps-table .baps-th-sort:focus-visible {
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  outline: 2px solid var(--p-primary-color);
+  outline-offset: 2px;
+}
+
+/* ── MyBKY: row toggle, cell types, action cell, loading, empty, levels ───────
+   Also written for Sampark only (_table-sampark.scss); on MyBKY the row
+   toggle was a raw grey browser button (Karyakar Assignments), the loading
+   mask a dark 32% veil over a light table, and the cell-type classes did
+   nothing. Same structure for MyBKY. Cell types take the alignment only:
+   MyBKY keeps its own cell padding. */
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .baps-table-row-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 0.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--baps-table-cell-color);
+  font-size: 0.625rem;
+  cursor: pointer;
+  transition: transform var(--motion-duration-fast, 120ms) var(--motion-easing-standard, ease);
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .baps-table-row-toggle[aria-expanded='true'] {
+  transform: rotate(90deg);
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.baps-table-cell-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.baps-table-cell-center {
+  text-align: center;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.baps-table-cell-center > * {
+  vertical-align: middle;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.baps-table-cell-input .p-inputtext,
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.baps-table-cell-input p-select {
+  width: 100%;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.baps-table-cell-end > .baps-table-cell-end__row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.baps-table-action-cell {
+  text-align: right;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-mask {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.baps-dark baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-mask {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable-table-container:has(> .p-datatable-table > .p-datatable-tbody > tr:is(.baps-table-empty, .p-datatable-empty-message)) > .p-datatable-table {
+  height: 100%;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr:is(.baps-table-empty, .p-datatable-empty-message) > td {
+  vertical-align: middle;
+  border-bottom: 0;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.spm-level-2 {
+  --baps-table-level: 2;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.spm-level-3 {
+  --baps-table-level: 3;
+}
+
+baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.spm-level-4 {
+  --baps-table-level: 4;
+}
