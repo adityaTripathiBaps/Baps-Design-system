@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 DONE. Documentation snippets do not count.
 
-**Tracked total: 64 components — DONE: 63 — PARTIAL: 1 — NOT STARTED: 0 — BLOCKED: 0.**
+**Tracked total: 65 components — DONE: 64 — PARTIAL: 1 — NOT STARTED: 0 — BLOCKED: 0.**
 
 ## DONE
 
@@ -20,7 +20,7 @@ DONE. Documentation snippets do not count.
 - Gap-fill (feat/kit-gap-fill) (4): InputNumber, Menu, ConfirmDialog,
   ChipsInput.
 - PrimeNG coverage (feat/sampark-spm-parity), one at a time with snippets and
-  docs tabs: Rating, ToggleButton, Fieldset, Panel, Timeline.
+  docs tabs: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob.
 
 ## PARTIAL
 
@@ -98,7 +98,7 @@ and succeeded here ("Preview built (1.62 min)").
 
 ## Current verification
 
-- **177/177 React tests pass**, across 63 per-component files.
+- **180/180 React tests pass**, across 64 per-component files.
 - React build and typecheck pass.
 - React lint now has a target: `nx run ui-kit-react:lint` is 0 errors and 7
   warnings — 6 `no-explicit-any` and 1 `no-non-null-assertion`, in drawer,

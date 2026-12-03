@@ -1,12 +1,14 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as KnobStories from './knob.stories';
+import { knobSnippets } from './knob.snippets';
 
 <Meta of={KnobStories} />
 
 # Knob
 
-`baps-knob` is a round dial for a number in a range. It wraps PrimeNG's `p-knob` ([primeng.dev/knob](https://primeng.dev/knob)). The value arc takes the brand's primary colour (MyBKY `#5f78b8`, Sampark `#c96868`) from the theme; nothing is restyled.
+`baps-knob` is a round dial for a number in a range. It wraps PrimeNG's `p-knob` ([primeng.dev/knob](https://primeng.dev/knob)). The value arc takes the brand's primary colour (MyBKY `#5f78b8`, Sampark `#c96868`) from the theme. The range ring, number and focus ring use kit tokens in both brands (range and focus as `baps-slider`: MyBKY `#e4ecf1`, Sampark `#b7b6b3`; number in the primary text colour). React and Next use `BapsKnob` from `@org/ui-kit-react`, which draws the same arcs and shares the kit's knob stylesheet.
 
 Prefer `baps-slider` or `baps-input-number` in a form: a dial is hard to set precisely. Use the knob where the round shape says something, such as a level or a share of a whole.
 
@@ -20,51 +22,73 @@ Prefer `baps-slider` or `baps-input-number` in a form: a dial is hard to set pre
 
 ### Basic
 
-<Canvas of={KnobStories.Basic} />
+<Canvas of={KnobStories.Basic} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.Basic} snippets={knobSnippets.Basic} />
 
 ### Min/Max
 
-<Canvas of={KnobStories.MinMax} />
+<Canvas of={KnobStories.MinMax} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.MinMax} snippets={knobSnippets.MinMax} />
 
 ### Step
 
-<Canvas of={KnobStories.Step} />
+<Canvas of={KnobStories.Step} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.Step} snippets={knobSnippets.Step} />
 
 ### Template
 
 `valueTemplate` sets the text in the middle; `{value}` is replaced.
 
-<Canvas of={KnobStories.Template} />
+<Canvas of={KnobStories.Template} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.Template} snippets={knobSnippets.Template} />
 
 ### Stroke
 
-<Canvas of={KnobStories.Stroke} />
+<Canvas of={KnobStories.Stroke} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.Stroke} snippets={knobSnippets.Stroke} />
 
 ### Size
 
-<Canvas of={KnobStories.Size} />
+<Canvas of={KnobStories.Size} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.Size} snippets={knobSnippets.Size} />
 
 ### Color
 
 `valueColor`, `rangeColor` and `textColor` take any CSS colour; use theme variables to stay on brand.
 
-<Canvas of={KnobStories.Color} />
+<Canvas of={KnobStories.Color} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.Color} snippets={knobSnippets.Color} />
 
 ### Reactive
 
-<Canvas of={KnobStories.Reactive} />
+<Canvas of={KnobStories.Reactive} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.Reactive} snippets={knobSnippets.Reactive} />
 
 ### Read only
 
-<Canvas of={KnobStories.ReadOnly} />
+<Canvas of={KnobStories.ReadOnly} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.ReadOnly} snippets={knobSnippets.ReadOnly} />
 
 ### Disabled
 
-<Canvas of={KnobStories.Disabled} />
+<Canvas of={KnobStories.Disabled} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.Disabled} snippets={knobSnippets.Disabled} />
 
 ### Reactive form
 
-<Canvas of={KnobStories.ReactiveForm} />
+<Canvas of={KnobStories.ReactiveForm} sourceState="none" />
+
+<FrameworkTabs of={KnobStories.ReactiveForm} snippets={knobSnippets.ReactiveForm} />
 
 ## Events
 

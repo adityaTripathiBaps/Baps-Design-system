@@ -1,0 +1,69 @@
+/* =====================================================================
+   Canonical knob skin shared by Angular (baps-knob > p-knob) and React /
+   Next (baps-knob > .p-knob, no PrimeNG CSS loaded).
+
+   Colours are kit tokens in both frameworks (user decision 2026-12-03):
+   PrimeNG drew the range slate #cbd5e1, the number slate #475569 and a
+   slate #e2e8f0 focus ring. Range and focus now follow baps-slider (track
+   and focus ring), the number takes the brand primary text; the value arc
+   stays the brand primary. Light mode only: outside .baps-dark, PrimeNG's
+   own dark values still apply in Angular.
+   Geometry is PrimeNG v21's (measured, Knob stories): 1.3rem number,
+   round svg, 0.2s transition.
+   ===================================================================== */
+
+baps-knob {
+  --baps-knob-value: var(--color-mybky-primary-default);
+  --baps-knob-range: var(--color-mybky-mono-300);
+  --baps-knob-text: var(--color-mybky-text-primary);
+  --baps-knob-focus: 0 0 0 var(--space-1) var(--color-mybky-blue-100);
+  display: inline-block;
+}
+
+:is(baps-knob.baps-sampark, .baps-ds-sampark baps-knob) {
+  --baps-knob-value: var(--color-sampark-primary-default);
+  --baps-knob-range: var(--color-sampark-secondary-20);
+  --baps-knob-text: var(--color-sampark-text-primary);
+  --baps-knob-focus:
+    0 0 0 var(--space-0-5) var(--color-sampark-mono-0), 0 0 0 var(--space-1) var(--color-sampark-primary-default);
+}
+
+baps-knob:not(.baps-dark *) {
+  --p-knob-range-background: var(--baps-knob-range);
+  --p-knob-text-color: var(--baps-knob-text);
+  --p-knob-focus-ring-shadow: var(--baps-knob-focus);
+}
+
+baps-knob .p-knob svg {
+  border-radius: 50%;
+  outline-color: transparent;
+  transition:
+    background var(--p-knob-transition-duration, 0.2s),
+    color var(--p-knob-transition-duration, 0.2s),
+    outline-color var(--p-knob-transition-duration, 0.2s),
+    box-shadow var(--p-knob-transition-duration, 0.2s);
+}
+
+baps-knob .p-knob svg:focus-visible {
+  outline: none;
+  box-shadow: var(--p-knob-focus-ring-shadow, var(--baps-knob-focus));
+}
+
+baps-knob .p-knob-range,
+baps-knob .p-knob-value {
+  fill: none;
+}
+
+baps-knob .p-knob-range {
+  transition: stroke 0.1s ease-in;
+}
+
+baps-knob .p-knob-text {
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+baps-knob .p-knob.p-disabled {
+  opacity: var(--p-disabled-opacity, 0.38);
+  pointer-events: none;
+}
