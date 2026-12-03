@@ -411,14 +411,26 @@ classification and deprecation policy.
   unchanged (#9fadd9, rgba(95,120,184,.35)). Also: a required field that is
   still pristine and untouched (`ng-invalid` but no error shown) now gets its
   hover and focus states; before, it got neither.
-- **Docs:** Components overview drops the avatar `_DocsAnchor` helper and
-  stories whose name pins the other brand. Rows are now separate cards,
-  three to a row with an even gap, on a wider page (the old track overflowed
-  the 900px docs column into the table of contents). Each card's name sits
-  under its preview at all times, Copy prompt appears on hover over the end
-  of that row, stills sit on white with the story's own inset, and cards
-  without a still (Sampark, dark) show a "Hover to preview" plate instead of
-  a bare grey box.
+- **Docs:** Components overview is now a primeng.dev/components-style grid:
+  one card per component, four to a row in one rounded frame, each with a
+  dark grid panel drawing the component, its name and example count, and
+  the first sentence of its docs page (read from the component's mdx at
+  Storybook start; ConfirmPopup, which has no page, uses its doc comment).
+  The drawing is a real still of the component in the kit's dark skin,
+  greyscaled and screen-blended onto the panel, one per component and brand
+  (`tools/capture-card-stills.mjs`, 147 JPEGs, ~2 MB, served at
+  `/card-stills`); a component without one shows "No preview yet" instead
+  of the old empty "Hover to preview" plate. Every panel has a slow light
+  sweep and a slight drift (CSS only, offset per column); fifteen key
+  components (Select, MultiSelect, DatePicker, AutoComplete, Dialog, Drawer,
+  Toast, Tabs, Accordion, ToggleSwitch, Checkbox, Segmented, Rating,
+  SplitButton, Tooltip) instead loop a few-second clip of the component in
+  use (`tools/capture-card-clips.mjs`, 30 WebM, ~1.6 MB), loaded and played
+  only while the card is on screen. Reduced motion turns both off and keeps
+  the stills. The per-story rows, hover-live
+  cards and the visual-baseline posters are gone; every example still runs
+  live on the component's own page. Pagination's docs page now opens with
+  its description, ahead of the React note.
 - **`@org/ui-kit/styles` — patch, visual:** the HTML/CSS avatar
   (`.baps-avatar-html`) without a status modifier now looks and hovers like
   `<baps-avatar>`'s default primary: MyBKY 1px #9fadd9 border, hover #5f78b8

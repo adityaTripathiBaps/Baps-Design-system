@@ -198,6 +198,9 @@ em.s { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter
 .hero .ctas { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-8); }
 .hero .meta { display: flex; gap: var(--space-6); flex-wrap: wrap; margin-top: calc(var(--space-10) * 1.5); padding-top: var(--space-5); border-top: 1px solid var(--l-line); }
 .hero .meta span b { color: var(--l-ink); font-family: var(--f-sans); font-size: var(--font-size-md); letter-spacing: -0.01em; margin-right: var(--space-1); text-transform: none; }
+.hero-live { margin-top: calc(var(--space-10) * -1); }
+.hero-live-frame.layer { position: relative; inset: auto; opacity: 1; transform: none; height: min(56rem, 90vh); border: 1px solid var(--l-line); border-radius: calc(var(--l-radius) * 3); background-color: var(--l-panel); box-shadow: var(--l-shadow); overflow: hidden; padding: var(--space-3); }
+.hero-live-frame.layer iframe { border-radius: calc(var(--l-radius) * 2); }
 .cue { margin-top: var(--space-8); display: inline-flex; gap: var(--space-2); align-items: center; }
 .cue::after { content: '↓'; animation: bob 2s var(--ease) infinite; }
 @keyframes bob { 50% { transform: translateY(4px); } }
@@ -477,6 +480,11 @@ footer a:hover { color: var(--l-accent); }
       <dt>Brand</dt><dd id="insBrand">MyBKY</dd>
     </dl>
   </aside>
+</section>
+
+<!-- A whole app screen, live from Storybook, right under the hero. -->
+<section class="wrap hero-live" aria-label="Live dashboard built with the kit" data-reveal>
+  <div class="hero-live-frame layer live on" id="heroLive" data-frame="patterns-dashboard--default"></div>
 </section>
 
 <section class="story" id="story" aria-labelledby="storyTitle">
@@ -917,6 +925,7 @@ footer a:hover { color: var(--l-accent); }
   $('#swatches').innerHTML = ACCENTS.map(([k, label, c]) => `<button type="button" role="radio" aria-checked="false" data-accent="${k}"><i style="background:${c}"></i>${label}</button>`).join('');
   $('#swatches').addEventListener('click', (e) => { const b = e.target.closest('[data-accent]'); if (b) setAccent(b.dataset.accent); });
   new IntersectionObserver(([e]) => want(themeFrame, e.isIntersecting), { rootMargin: '100% 0px' }).observe($('#themeLive'));
+  new IntersectionObserver(([e]) => want($('#heroLive').frame, e.isIntersecting), { rootMargin: '50% 0px' }).observe($('#heroLive'));
   setAccent('brand');
 
   /* ── Before / after on the last stage ── */

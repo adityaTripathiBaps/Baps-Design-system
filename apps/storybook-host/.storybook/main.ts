@@ -1,23 +1,66 @@
 import type { StorybookConfig } from '@storybook/angular';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import remarkGfm from 'remark-gfm';
 
-/**
- * Desktop Playwright baselines on disk, by filename.
- *
- * Missing or unreadable is not an error: a checkout that has never run the
- * visual suite simply gets a name plate on every Overview card, which is the
- * same thing it got before, minus the 404s.
- */
-function baselineFilenames(): string[] {
+/** Overview tile stills and clips, per component and brand (tools/capture-card-stills.mjs, tools/capture-card-clips.mjs). */
+function cardStillFilenames(): string[] {
   try {
-    return readdirSync(
-      join(__dirname, '../visual/stories.spec.ts-snapshots'),
-    ).filter((f) => f.endsWith('.png') && !f.includes('-mobile-'));
+    return readdirSync(join(__dirname, '../card-stills')).filter((f) => /\.(jpg|webm)$/.test(f));
   } catch {
     return [];
   }
+}
+
+/**
+ * One line per component for the Overview cards (primeng.dev/components
+ * style): the first sentence of the component's own docs page, keyed by the
+ * last segment of its stories title ("Components/Atoms/Button" -> "Button").
+ * Read once at startup, like the still lists above.
+ */
+function componentBlurbs(): Record<string, string> {
+  const root = join(__dirname, '../../../libs/ui-kit/src/lib/components');
+  const out: Record<string, string> = {};
+  try {
+    for (const dir of readdirSync(root)) {
+      let files: string[];
+      try {
+        files = readdirSync(join(root, dir));
+      } catch {
+        continue;
+      }
+      for (const story of files.filter((f) => f.endsWith('.stories.ts'))) {
+        // Anchored on "Components/": story data has `title:` fields too.
+        const title = readFileSync(join(root, dir, story), 'utf8').match(/title:\s*['"](Components\/[^'"]+)['"]/)?.[1];
+        if (!title) continue;
+        // A folder can hold several components (form-field: ifta-label,
+        // key-filter); each takes the page named like its stories file.
+        const mdx = files.find((f) => f === story.replace('.stories.ts', '.mdx')) ?? files.find((f) => f.endsWith('.mdx'));
+        let para: string | undefined;
+        if (mdx) {
+          const lines = readFileSync(join(root, dir, mdx), 'utf8').split('\n');
+          const h1 = lines.findIndex((l) => l.startsWith('# '));
+          if (h1 >= 0) para = lines.slice(h1 + 1).find((l) => /^[A-Za-z`*]/.test(l.trim()));
+        } else {
+          // No docs page yet: the component's own doc comment,
+          // "baps-x (also …) — what it is", without the selector part.
+          const ts = files.find((f) => f.endsWith('.component.ts'));
+          const doc = ts && readFileSync(join(root, dir, ts), 'utf8').match(/\/\*\*([\s\S]*?)\*\//)?.[1];
+          para = doc?.replace(/\n\s*\*\s?/g, ' ').replace(/^.*?—\s*/, '').trim();
+          if (para) para = para[0].toUpperCase() + para.slice(1);
+        }
+        if (!para) continue;
+        const text = para
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+          .replace(/[`*_]/g, '')
+          .trim();
+        out[title.split('/').pop() as string] = text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
+      }
+    }
+  } catch {
+    // No blurbs: cards show the name alone.
+  }
+  return out;
 }
 
 const config: StorybookConfig = {
@@ -110,30 +153,20 @@ const config: StorybookConfig = {
       from: '../../../libs/tokens/build/css',
       to: '/tokens',
     },
-    // The Playwright baselines double as the still image on each Components
-    // Overview card (ComponentGallery in blocks/showcase.tsx), 21st.dev-style:
-    // a picture at rest, the live story on hover. Served read-only from where
-    // the visual suite already writes them, so there is no second copy to keep
-    // in sync; a new or updated baseline shows up on the next start.
+    // Overview tile stills (ComponentGallery in blocks/showcase.tsx), made by
+    // tools/capture-card-stills.mjs.
     {
-      from: '../visual/stories.spec.ts-snapshots',
-      to: '/visual-baselines',
+      from: '../card-stills',
+      to: '/card-stills',
     },
   ],
-  // Which baselines actually exist, read once here rather than discovered by
-  // request in the browser.
-  //
-  // Poster (blocks/showcase.tsx) used to guess: it rendered an <img> for the
-  // win32 filename, and on error retried the linux one. Every story WITHOUT a
-  // baseline therefore logged two 404s on each Overview render before falling
-  // back to its name plate — avatar's docs-anchor, html-css and html-css-types
-  // did exactly that, and any story added since the suite last ran does too.
-  // The fallback was correct; the probing was the noise.
-  //
-  // Only desktop shots are listed: Poster never asks for the -mobile- ones.
+  // Which tile stills exist, and each component's one-line description, read
+  // once here rather than discovered by request in the browser: a missing
+  // still then costs no 404.
   env: (existing) => ({
     ...existing,
-    STORYBOOK_VISUAL_BASELINES: baselineFilenames().join(','),
+    STORYBOOK_CARD_STILLS: cardStillFilenames().join(','),
+    STORYBOOK_COMPONENT_BLURBS: JSON.stringify(componentBlurbs()),
   }),
   webpackFinal: async (webpackConfig) => {
     // Cap minimizer parallelism. The production build died with

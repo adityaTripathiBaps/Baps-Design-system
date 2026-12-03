@@ -2,11 +2,10 @@
  * Showcase blocks — two pieces borrowed from 21st.dev's component site and
  * rebuilt on this Storybook's own rules rather than copied:
  *
- *   ComponentGallery — every component on one page, one row per component
- *                      (21st.dev's category rows): name, "View all", and its
- *                      examples as cards. A card shows a still, plays the live
- *                      story on hover, and has its own Copy prompt for that
- *                      example (CopyPrompt, from ./prompt).
+ *   ComponentGallery — every component on one page as a grid of cards
+ *                      (primeng.dev/components): a line-art still of the
+ *                      component on a dark panel, its name, example count
+ *                      and the first sentence of its docs page.
  *   ThemePreview     — the Pattern screens stacked on one page so a brand or
  *                      mode switch can be judged end to end, with a
  *                      side-by-side view behind "Show brand comparisons".
@@ -33,7 +32,7 @@ import { UPDATE_DARK_MODE_EVENT_NAME } from 'storybook-dark-mode';
 // drift from what the toolbar offers.
 import { PRIMARY_COLORS, rampFor } from '@org/ui-kit';
 import { useTheme } from './foundations';
-import { CopyPrompt, rememberSource, storybookUrl } from './prompt';
+import { rememberSource, storybookUrl } from './prompt';
 
 type Brand = 'mybky' | 'sampark';
 
@@ -281,77 +280,90 @@ const PreviewFrame = ({
   );
 };
 
-/* Card still image: the Playwright baseline for the same story, served by the
-   `/visual-baselines` static dir in main.ts. Baselines are captured in MyBKY
-   light, so they are shown only there; another brand or dark mode gets a
-   neutral plate, since a MyBKY picture on a Sampark page would misstate the
-   component.
-
-   The platform suffix follows whichever OS last wrote the baselines, so both
-   spellings are considered — but against the list main.ts read off disk, not
-   by asking the server. Rendering the win32 filename and retrying linux
-   onError meant every story with NO baseline logged two 404s per Overview
-   render before falling back to the plate. The plate was always the right
-   answer for those; only the asking was wrong. */
-const POSTER_SUFFIXES = ['-chromium-win32.png', '-chromium-linux.png'];
-const BASELINES = new Set(
-  (process.env['STORYBOOK_VISUAL_BASELINES'] ?? '').split(',').filter(Boolean),
+/* Tile still: one per component and brand (tools/capture-card-stills.mjs,
+   served at `/card-stills`), checked against the list main.ts read off disk
+   so a missing one costs no 404. Without one, a plain plate: never the
+   other brand's picture, which would misstate the component. */
+const CARD_STILLS = new Set(
+  (process.env['STORYBOOK_CARD_STILLS'] ?? '').split(',').filter(Boolean),
 );
-const posterFile = (storyId: string): string | undefined =>
-  POSTER_SUFFIXES.map((suffix) => `${storyId}${suffix}`).find((file) =>
-    BASELINES.has(file),
-  );
 
-const Poster = ({
-  storyId,
-  show,
-}: {
-  storyId: string;
-  show: boolean;
-}) => {
-  const file = posterFile(storyId);
-  if (!show || !file) {
+/* A few components whose point is motion (select, dialog, toast…) also have
+   a clip (tools/capture-card-clips.mjs). It plays only while its tile is on
+   screen, fades in over the still once it is actually playing, and is never
+   loaded under reduced motion. */
+const TileClip = ({ src }: { src: string }) => {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) el.play().catch(() => undefined);
+      else el.pause();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video
+      ref={video}
+      className={`baps-docs-tile__clip${playing ? ' is-playing' : ''}`}
+      src={src}
+      muted
+      loop
+      playsInline
+      preload="none"
+      onPlaying={() => setPlaying(true)}
+    />
+  );
+};
+
+const reducedMotion = () =>
+  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const TileStill = ({ componentId, brand }: { componentId: string; brand: Brand }) => {
+  const clip = `${componentId}--${brand}.webm`;
+  const still = <TileImage componentId={componentId} brand={brand} />;
+  if (!CARD_STILLS.has(clip) || reducedMotion()) return still;
+  return (
+    <>
+      {still}
+      <TileClip src={`card-stills/${clip}`} />
+    </>
+  );
+};
+
+const TileImage = ({ componentId, brand }: { componentId: string; brand: Brand }) => {
+  const file = `${componentId}--${brand}.jpg`;
+  if (!CARD_STILLS.has(file)) {
     return (
-      <span className="baps-docs-frame__plate" aria-hidden="true">
-        {/* The name is in the row under the frame; the plate only says
-            what hovering does, so a card does not print its name twice. */}
-        <span className="baps-docs-frame__plate-hint">Hover to preview</span>
+      <span className="baps-docs-frame__plate">
+        <span className="baps-docs-frame__plate-hint">No preview yet</span>
       </span>
     );
   }
+  // 2x: the still's intrinsic size is the component's real CSS size.
   return (
     <img
-      className="baps-docs-frame__poster"
-      src={`visual-baselines/${file}`}
+      className="baps-docs-frame__poster baps-docs-frame__poster--fit"
+      src={`card-stills/${file}`}
+      srcSet={`card-stills/${file} 2x`}
       alt=""
       loading="lazy"
     />
   );
 };
 
-/* At most four cards stay live; hovering a fifth retires the oldest. Each live
-   card is a running Angular app, so an unbounded set would grow with every
-   card the pointer crosses. */
-const MAX_LIVE = 4;
-const liveCards: Array<() => void> = [];
-const claimLive = (retire: () => void) => {
-  liveCards.push(retire);
-  while (liveCards.length > MAX_LIVE) liveCards.shift()?.();
-};
-const dropLive = (retire: () => void) => {
-  const i = liveCards.indexOf(retire);
-  if (i !== -1) liveCards.splice(i, 1);
-};
-
 /* ── ComponentGallery ──────────────────────────────────────────────────────
-   21st.dev's category rows, one per component: a header with the component's
-   name and "View all", then its examples as a horizontal row of cards with a
-   next / previous arrow. Every card and "View all" open the component page.
+   primeng.dev/components' grid, one card per component, grouped by tier.
+   Every card opens the component page.
 
    Which examples appear follows the sidebar filter in manager.tsx: no
    comparison stories, no stories pinned to the other brand, and no
    `Interaction — …` stories (they exist for tools/check-interactions.mjs).
-   A story tagged `preview` is moved to the front of its row. */
+   A story tagged `preview` is moved to the front, and the first story is
+   the one on the card. */
 type Example = { id: string; name: string };
 type Row = {
   componentId: string;
@@ -414,83 +426,43 @@ const useRows = (brand: Brand) => {
   return rows;
 };
 
-const ExampleCard = ({
-  example,
-  componentName,
-  href,
-  brand,
-  poster,
-}: {
-  example: Example;
-  componentName: string;
-  href: string;
-  brand: Brand;
-  poster: boolean;
-}) => {
-  const [live, setLive] = useState(false);
-  const [ready, setReady] = useState(false);
-  const intent = useRef<number | undefined>(undefined);
-  const retire = useRef(() => {
-    setLive(false);
-    setReady(false);
-  });
+/* One card per component, primeng.dev/components style: a dark slate panel
+   with a faint grid and a diagonal sheen, the component drawn on it in light
+   strokes, then its name and the first sentence of its docs page.
 
-  useEffect(() => () => dropLive(retire.current), []);
+   The drawing is the component's own still, not an illustration: the
+   light-mode still, greyscaled and inverted, screen-blended onto the panel,
+   so its white ground drops out and its edges and text read as line art.
+   No live story on hover; the card opens the component page, where every
+   example runs live. */
+const BLURBS: Record<string, string> = (() => {
+  try {
+    return JSON.parse(process.env['STORYBOOK_COMPONENT_BLURBS'] ?? '{}');
+  } catch {
+    return {};
+  }
+})();
 
-  // A short delay, so sweeping the pointer across a row does not queue a boot
-  // for every card it crosses.
-  const wake = () => {
-    if (live) return;
-    window.clearTimeout(intent.current);
-    intent.current = window.setTimeout(() => {
-      claimLive(retire.current);
-      setLive(true);
-    }, 150);
-  };
-  const cancel = () => window.clearTimeout(intent.current);
-
+const ComponentTile = ({ row, brand }: { row: Row; brand: Brand }) => {
+  const href = storybookUrl(`/docs/${row.componentId}--docs`);
+  const blurb = BLURBS[row.name];
   return (
-    <li
-      className="baps-docs-card"
-      onPointerEnter={wake}
-      onPointerLeave={cancel}
-    >
-      <div className="baps-docs-card__stack">
-        {/* Two siblings, not one link around everything: the card also holds
-            a Copy prompt button, and a button inside a link is invalid and
-            reads badly in a screen reader. The preview link is a mouse target
-            only; the keyboard meets the name link and the prompt button. */}
-        <a
-          className="baps-docs-card__link"
-          href={href}
-          target="_top"
-          tabIndex={-1}
-          aria-hidden="true"
-        >
-          <div className={`baps-docs-frame${ready ? ' is-live' : ''}`}>
-            <Poster storyId={example.id} show={poster} />
-            <PreviewFrame
-              id={example.id}
-              brand={brand}
-              title={`${componentName}, ${example.name}`}
-              active={live}
-              onReady={() => setReady(true)}
-            />
-          </div>
-        </a>
-        <span className="baps-docs-card__meta">
-          <a
-            className="baps-docs-card__name"
-            href={href}
-            target="_top"
-            onFocus={wake}
-            aria-label={`${componentName}: ${example.name}. Open the ${componentName} page`}
-          >
-            {example.name}
-          </a>
-          <CopyPrompt storyId={example.id} size="sm" />
+    <li className="baps-docs-tile">
+      <a className="baps-docs-tile__link" href={href} target="_top">
+        <span className="baps-docs-tile__art" aria-hidden="true">
+          <TileStill componentId={row.componentId} brand={brand} />
         </span>
-      </div>
+        {/* An h3 so the "On this page" panel lists each component. */}
+        <h3 className="baps-docs-tile__name">
+          {row.name}
+          <span className="baps-docs-card__count">{row.examples.length}</span>
+        </h3>
+        {blurb ? (
+          <span className="baps-docs-tile__desc" title={blurb}>
+            {blurb}
+          </span>
+        ) : null}
+      </a>
     </li>
   );
 };
@@ -511,103 +483,11 @@ const Chevron = ({ dir }: { dir: 'left' | 'right' }) => (
   </svg>
 );
 
-const ComponentRow = ({
-  row,
-  brand,
-  poster,
-}: {
-  row: Row;
-  brand: Brand;
-  poster: boolean;
-}) => {
-  const track = useRef<HTMLUListElement>(null);
-  const [edges, setEdges] = useState({ start: true, end: false });
-  const href = storybookUrl(`/docs/${row.componentId}--docs`);
-  const slug = row.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-
-  const measure = () => {
-    const el = track.current;
-    if (!el) return;
-    setEdges({
-      start: el.scrollLeft <= 1,
-      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 1,
-    });
-  };
-  useEffect(() => {
-    measure();
-    const el = track.current;
-    if (!el) return;
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  // One page of cards per click, like 21st.dev's arrow.
-  const page = (dir: 1 | -1) =>
-    track.current?.scrollBy({
-      left: dir * track.current.clientWidth * 0.9,
-      behavior: 'smooth',
-    });
-
-  return (
-    <section className="baps-docs-row" aria-labelledby={`row-${slug}`}>
-      <header className="baps-docs-row__head">
-        {/* An h3 so the "On this page" panel lists each component. */}
-        <h3 id={`row-${slug}`}>
-          {row.name}
-          <span className="baps-docs-card__count">{row.examples.length}</span>
-        </h3>
-        <div className="baps-docs-row__actions">
-          <a className="baps-docs-row__all" href={href} target="_top">
-            View all
-            <Chevron dir="right" />
-          </a>
-        </div>
-      </header>
-      <div className="baps-docs-row__viewport">
-        <ul ref={track} className="baps-docs-row__track" onScroll={measure}>
-          {row.examples.map((ex) => (
-            <ExampleCard
-              key={ex.id}
-              example={ex}
-              componentName={row.name}
-              href={href}
-              brand={brand}
-              poster={poster}
-            />
-          ))}
-        </ul>
-        {!edges.start ? (
-          <button
-            type="button"
-            className="baps-docs-row__arrow baps-docs-row__arrow--prev"
-            aria-label={`Previous ${row.name} examples`}
-            onClick={() => page(-1)}
-          >
-            <Chevron dir="left" />
-          </button>
-        ) : null}
-        {!edges.end ? (
-          <button
-            type="button"
-            className="baps-docs-row__arrow baps-docs-row__arrow--next"
-            aria-label={`More ${row.name} examples`}
-            onClick={() => page(1)}
-          >
-            <Chevron dir="right" />
-          </button>
-        ) : null}
-      </div>
-    </section>
-  );
-};
-
 const TIERS = ['Atoms', 'Molecules', 'Organisms'];
 
 export const ComponentGallery = ({ group }: { group?: string }) => {
   const { brand, dark } = useTheme();
   const rows = useRows(brand);
-  const poster = brand === 'mybky' && !dark;
 
   const groups = useMemo(() => {
     if (!rows) return [];
@@ -641,14 +521,11 @@ export const ComponentGallery = ({ group }: { group?: string }) => {
             {g.name}{' '}
             <span className="baps-docs-card__count">{g.rows.length}</span>
           </h2>
-          {g.rows.map((r) => (
-            <ComponentRow
-              key={r.componentId}
-              row={r}
-              brand={brand}
-              poster={poster}
-            />
-          ))}
+          <ul className="baps-docs-tiles">
+            {g.rows.map((r) => (
+              <ComponentTile key={r.componentId} row={r} brand={brand} />
+            ))}
+          </ul>
         </section>
       ))}
     </>
