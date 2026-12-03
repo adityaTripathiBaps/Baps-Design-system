@@ -1,0 +1,135 @@
+/* =====================================================================
+   Canonical toggle-button skin shared by Angular (baps-toggle-button >
+   p-togglebutton) and React / Next (baps-toggle-button > .p-togglebutton,
+   no PrimeNG CSS loaded).
+
+   Geometry follows the kit button sizes (button stories: MyBKY 32/36/42
+   pill, Sampark 28/32/36 with 4px radius), 14px / 400 text at every size (measured before the move), 8px gap.
+   Colours are kit tokens in both brands (user decision 2026-12-03):
+   hover = a step above the surface, checked = the border step, icon =
+   muted text (MyBKY) / primary text (Sampark). Every rule reads PrimeNG's
+   --p-togglebutton-* variable first, so Angular dark mode keeps PrimeNG's
+   own dark values; the fallbacks are what React gets.
+   ===================================================================== */
+
+baps-toggle-button {
+  --p-togglebutton-padding: 0 1rem;
+  --p-togglebutton-sm-padding: 0 1rem;
+  --p-togglebutton-lg-padding: 0 1rem;
+  --p-togglebutton-font-weight: 400;
+  --baps-toggle-height: 2.25rem;
+  --baps-toggle-height-sm: 2rem;
+  --baps-toggle-height-lg: 2.625rem;
+  --baps-toggle-radius: var(--radius-mybky-pill);
+  --baps-toggle-bg: var(--color-mybky-surface-card);
+  --baps-toggle-border: var(--color-mybky-border-default);
+  --baps-toggle-color: var(--color-mybky-text-primary);
+  --baps-toggle-invalid: var(--color-mybky-state-error);
+  display: inline-block;
+}
+
+/* Light-mode state colours. Outside .baps-dark only, so PrimeNG's own dark
+   values still win there in Angular. */
+baps-toggle-button:not(.baps-dark *) {
+  --p-togglebutton-hover-background: var(--color-mybky-mono-100);
+  --p-togglebutton-checked-background: var(--color-mybky-mono-300);
+  --p-togglebutton-icon-color: var(--color-mybky-text-muted);
+  --p-togglebutton-icon-hover-color: var(--color-mybky-text-muted);
+  --p-togglebutton-icon-checked-color: var(--color-mybky-text-muted);
+}
+
+:is(baps-toggle-button.baps-sampark, .baps-ds-sampark baps-toggle-button) {
+  --p-togglebutton-padding: 0 0.625rem;
+  --p-togglebutton-sm-padding: 0 0.625rem;
+  --p-togglebutton-lg-padding: 0 0.825rem;
+  --baps-toggle-height: 2rem;
+  --baps-toggle-height-sm: 1.75rem;
+  --baps-toggle-height-lg: 2.25rem;
+  --baps-toggle-radius: var(--radius-sampark-default);
+  --baps-toggle-bg: var(--color-sampark-mono-0);
+  --baps-toggle-border: var(--color-sampark-border-default);
+  --baps-toggle-color: var(--color-sampark-text-primary);
+  --baps-toggle-invalid: var(--color-sampark-error-80);
+}
+
+:is(baps-toggle-button.baps-sampark, .baps-ds-sampark baps-toggle-button):not(.baps-dark *) {
+  --p-togglebutton-hover-background: var(--color-sampark-mono-20);
+  --p-togglebutton-checked-background: var(--color-sampark-mono-borders);
+  --p-togglebutton-icon-color: var(--color-sampark-text-primary);
+  --p-togglebutton-icon-hover-color: var(--color-sampark-text-primary);
+  --p-togglebutton-icon-checked-color: var(--color-sampark-text-primary);
+}
+
+baps-toggle-button .p-togglebutton {
+  position: relative;
+  display: inline-flex;
+  height: var(--baps-toggle-height);
+  padding: var(--p-togglebutton-padding);
+  overflow: hidden;
+  border: 1px solid var(--p-togglebutton-border-color, var(--baps-toggle-border));
+  border-radius: var(--p-togglebutton-border-radius, var(--baps-toggle-radius));
+  background: var(--p-togglebutton-background, var(--baps-toggle-bg));
+  color: var(--p-togglebutton-color, var(--baps-toggle-color));
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--p-togglebutton-font-weight);
+  cursor: pointer;
+  user-select: none;
+  outline-color: transparent;
+  transition:
+    background var(--p-togglebutton-transition-duration, 0.2s),
+    color var(--p-togglebutton-transition-duration, 0.2s),
+    border-color var(--p-togglebutton-transition-duration, 0.2s);
+}
+
+baps-toggle-button .p-togglebutton.p-togglebutton-sm {
+  height: var(--baps-toggle-height-sm);
+  padding: var(--p-togglebutton-sm-padding);
+}
+
+baps-toggle-button .p-togglebutton.p-togglebutton-lg {
+  height: var(--baps-toggle-height-lg);
+  padding: var(--p-togglebutton-lg-padding);
+}
+
+baps-toggle-button .p-togglebutton.p-togglebutton-fluid {
+  width: 100%;
+}
+
+baps-toggle-button .p-togglebutton-content {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--p-togglebutton-gap, 0.5rem);
+}
+
+baps-toggle-button .p-togglebutton-icon {
+  color: var(--p-togglebutton-icon-color);
+}
+
+baps-toggle-button .p-togglebutton:not(.p-disabled):not(.p-togglebutton-checked):hover {
+  background: var(--p-togglebutton-hover-background);
+}
+
+baps-toggle-button .p-togglebutton:not(.p-disabled):not(.p-togglebutton-checked):hover .p-togglebutton-icon {
+  color: var(--p-togglebutton-icon-hover-color);
+}
+
+baps-toggle-button .p-togglebutton.p-togglebutton-checked {
+  background: var(--p-togglebutton-checked-background);
+}
+
+baps-toggle-button .p-togglebutton.p-togglebutton-checked .p-togglebutton-icon {
+  color: var(--p-togglebutton-icon-checked-color);
+}
+
+baps-toggle-button .p-togglebutton.p-invalid {
+  border-color: var(--p-togglebutton-invalid-border-color, var(--baps-toggle-invalid));
+}
+
+baps-toggle-button .p-togglebutton.p-disabled {
+  opacity: var(--p-disabled-opacity, 0.38);
+  cursor: default;
+  pointer-events: none;
+}

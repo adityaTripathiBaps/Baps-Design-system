@@ -80,6 +80,9 @@
 /* Rating — canonical skin shared with React (baps-rating). */
 @use '../../../libs/ui-kit/src/lib/styles/components/rating/rating';
 
+/* ToggleButton — canonical skin shared with React (baps-toggle-button). */
+@use '../../../libs/ui-kit/src/lib/styles/components/toggle-button/toggle-button';
+
 /* Timeline — brand connector colour for PrimeNG Timeline (baps-timeline). */
 @use '../../../libs/ui-kit/src/lib/styles/components/timeline/timeline';
 /* Tree — brand colours for PrimeNG Tree (baps-tree). */
