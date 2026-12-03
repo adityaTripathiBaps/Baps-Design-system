@@ -1,0 +1,73 @@
+/* IftaLabel — "infield top aligned" label (baps-iftalabel).
+   One partial for Angular and React. PrimeNG's ifta layout is restated under
+   the baps-iftalabel scope with its own --p-iftalabel-* tokens (fallbacks are
+   the values measured on the Angular story), so the React twin renders the
+   same without PrimeNG CSS.
+
+   PrimeNG's ifta rules also sit in @layer primeng and lose to the kit's
+   !important input skin (fixed 36/32px height, 6px block padding), which put
+   the label over the value; the field rules below re-apply them.
+
+   Colours are kit, not PrimeNG: the label is --label-color (Mono/80, the
+   float label's colour, _input.scss) at rest, the brand primary on focus
+   (PrimeNG's focus token, already the kit ramp), and the brand error
+   (--input-hint-color-error) when invalid. PrimeNG's slate #475569 and
+   red #c62828 are gone. */
+
+baps-iftalabel .p-iftalabel {
+  /* Focus colour without PrimeNG (React): the brand core, the value PrimeNG's
+     --p-iftalabel-focus-color resolves to in each preset. */
+  --baps-iftalabel-focus: var(--color-mybky-blue-600);
+
+  position: relative;
+  display: block;
+}
+
+baps-iftalabel .p-iftalabel > label {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--p-iftalabel-top, 0.5rem);
+  inset-inline-start: 0.875rem;
+  margin: 0;
+  color: var(--label-color, #595656);
+  font-size: var(--p-iftalabel-font-size, 0.75rem);
+  font-weight: var(--p-iftalabel-font-weight, 400);
+  line-height: 1;
+  pointer-events: none;
+  transition-property: all;
+  transition-duration: var(--p-iftalabel-transition-duration, 0.2s);
+  transition-timing-function: ease;
+}
+
+.p-iftalabel:is(baps-iftalabel.baps-sampark *, .baps-ds-sampark *) {
+  --baps-iftalabel-focus: var(--color-sampark-primary-60);
+}
+
+:is(baps-iftalabel.baps-sampark, .baps-ds-sampark baps-iftalabel) .p-iftalabel > label {
+  inset-inline-start: 0.5rem;
+}
+
+/* Before focus, as in PrimeNG: a focused invalid field shows the focus colour. */
+baps-iftalabel .p-iftalabel:has(.p-invalid) > label {
+  color: var(--input-hint-color-error, #e05255);
+}
+
+baps-iftalabel .p-iftalabel:has(input:focus, input:-webkit-autofill, textarea:focus, .p-inputwrapper-focus) > label {
+  color: var(--p-iftalabel-focus-color, var(--baps-iftalabel-focus));
+}
+
+baps-iftalabel .p-iftalabel.p-iftalabel :is(.p-inputtext, .p-select, .p-multiselect, .p-treeselect, .p-cascadeselect, .p-autocomplete, .p-datepicker, .p-inputnumber) {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+baps-iftalabel .p-iftalabel.p-iftalabel :is(.p-inputtext, .p-textarea, .p-select-label, .p-multiselect-label, .p-treeselect-label, .p-cascadeselect-label, .p-autocomplete-input-multiple) {
+  padding-block-start: var(--p-iftalabel-input-padding-top, 1.5rem) !important;
+  padding-block-end: var(--p-iftalabel-input-padding-bottom, 0.5rem) !important;
+}
+
+baps-iftalabel .p-iftalabel .p-inputicon {
+  inset-block-start: var(--p-iftalabel-input-padding-top, 1.5rem);
+  margin-top: 0;
+  transform: translateY(25%);
+}

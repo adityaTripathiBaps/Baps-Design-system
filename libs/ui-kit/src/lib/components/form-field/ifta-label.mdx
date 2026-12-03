@@ -1,12 +1,14 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as IftaLabelStories from './ifta-label.stories';
+import { iftaLabelSnippets } from './ifta-label.snippets';
 
 <Meta of={IftaLabelStories} />
 
 # IftaLabel
 
-`baps-iftalabel` puts the label inside the field, above the value ("infield top aligned"). It wraps PrimeNG's `p-iftalabel` ([primeng.dev/iftalabel](https://primeng.dev/iftalabel)). The field grows to PrimeNG's ifta height (1.5rem above the value, 0.5rem below) and the label lines up with the field's text in both brands.
+`baps-iftalabel` puts the label inside the field, above the value ("infield top aligned"). It wraps PrimeNG's `p-iftalabel` ([primeng.dev/iftalabel](https://primeng.dev/iftalabel)). The field grows to PrimeNG's ifta height (1.5rem above the value, 0.5rem below) and the label lines up with the field's text in both brands. The label is the kit's field-label grey (Mono/80 `#595656`), the brand colour while the field has focus, and the brand error colour when it is invalid. React and Next use `BapsIftaLabel` from `@org/ui-kit-react`: the same markup and the same stylesheet.
 
 Use it where the form is dense and a label above the field costs too much room. For the usual form, a label above the field (`baps-form-field`) stays the default; `baps-floatlabel` is the other in-field option.
 
@@ -25,19 +27,25 @@ The label must come after the field and point at it with `for`.
 
 ### Basic
 
-<Canvas of={IftaLabelStories.Basic} />
+<Canvas of={IftaLabelStories.Basic} sourceState="none" />
+
+<FrameworkTabs of={IftaLabelStories.Basic} snippets={iftaLabelSnippets.Basic} />
 
 ### Invalid
 
-When the field is invalid, the label takes the error colour too.
+When the field is invalid, the label takes the brand error colour too (MyBKY `#e05255`, Sampark `#ea151a`), the same as the field's border.
 
-<Canvas of={IftaLabelStories.Invalid} />
+<Canvas of={IftaLabelStories.Invalid} sourceState="none" />
+
+<FrameworkTabs of={IftaLabelStories.Invalid} snippets={iftaLabelSnippets.Invalid} />
 
 ### With a select
 
 Selects, multiselects, tree selects, cascade selects, autocompletes, date pickers and number inputs work the same way.
 
-<Canvas of={IftaLabelStories.WithSelect} />
+<Canvas of={IftaLabelStories.WithSelect} sourceState="none" />
+
+<FrameworkTabs of={IftaLabelStories.WithSelect} snippets={iftaLabelSnippets.WithSelect} />
 
 ## Accessibility
 
