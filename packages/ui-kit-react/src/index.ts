@@ -64,3 +64,4 @@ export * from './lib/panel/index.js';
 export * from './lib/timeline/index.js';
 export * from './lib/knob/index.js';
 export * from './lib/scroll-panel/index.js';
+export * from './lib/splitter/index.js';

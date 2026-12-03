@@ -30,3 +30,115 @@
   border: 0;
   border-radius: 0;
 }
+
+/* ---- Shared by Angular and React -----------------------------------
+   Focus ring: PrimeNG drew a slate #e2e8f0 ring on the focused gutter
+   handle (Sampark also a 1px primary outline); it follows baps-slider /
+   baps-knob instead (kit tokens over PrimeNG slate, user decision
+   2026-12-03). Light mode only, so PrimeNG's dark ring stays.
+   Layout below is PrimeNG v21's own (measured, Splitter stories: 4px
+   gutter, 24px transparent handle, 4px handle radius) restated so React
+   renders without PrimeNG CSS. */
+
+.p-splitter {
+  --baps-splitter-focus: 0 0 0 var(--space-1) var(--color-mybky-blue-100);
+}
+
+:is(.p-splitter.baps-sampark, .baps-ds-sampark .p-splitter) {
+  --baps-splitter-focus:
+    0 0 0 var(--space-0-5) var(--color-sampark-mono-0), 0 0 0 var(--space-1) var(--color-sampark-primary-default);
+}
+
+baps-splitter:not(.baps-dark *) .p-splitter {
+  --p-splitter-handle-focus-ring-shadow: var(--baps-splitter-focus);
+}
+
+baps-splitter {
+  display: block;
+
+  /* The host takes the height (style="height: 12rem"); PrimeNG's splitter
+     sized to its content and ignored it (54px in a 12rem host, measured). */
+  > .p-splitter {
+    height: 100%;
+  }
+
+  .p-splitter {
+    display: flex;
+    flex-wrap: nowrap;
+    border: 1px solid var(--p-splitter-border-color);
+    background: var(--p-splitter-background);
+    color: var(--p-splitter-color);
+  }
+
+  .p-splitter-vertical {
+    flex-direction: column;
+  }
+
+  .p-splitter-gutter {
+    flex-grow: 0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    background: var(--p-splitter-gutter-background);
+  }
+
+  .p-splitter-gutter-handle {
+    border-radius: var(--p-splitter-handle-border-radius, 4px);
+    background: var(--p-splitter-handle-background, transparent);
+    transition:
+      outline-color var(--p-splitter-transition-duration, 0.2s),
+      box-shadow var(--p-splitter-transition-duration, 0.2s);
+    outline-color: transparent;
+  }
+
+  .p-splitter-gutter-handle:focus-visible {
+    outline: none;
+    box-shadow: var(--p-splitter-handle-focus-ring-shadow, var(--baps-splitter-focus));
+  }
+
+  .p-splitter-horizontal.p-splitter-resizing {
+    cursor: col-resize;
+    user-select: none;
+  }
+
+  .p-splitter-vertical.p-splitter-resizing {
+    cursor: row-resize;
+    user-select: none;
+  }
+
+  .p-splitter-horizontal > .p-splitter-gutter > .p-splitter-gutter-handle {
+    height: var(--p-splitter-handle-size, 24px);
+    width: 100%;
+  }
+
+  .p-splitter-vertical > .p-splitter-gutter > .p-splitter-gutter-handle {
+    width: var(--p-splitter-handle-size, 24px);
+    height: 100%;
+  }
+
+  .p-splitter-horizontal > .p-splitter-gutter {
+    cursor: col-resize;
+  }
+
+  .p-splitter-vertical > .p-splitter-gutter {
+    cursor: row-resize;
+  }
+
+  .p-splitterpanel {
+    flex-grow: 1;
+    overflow: hidden;
+  }
+
+  .p-splitterpanel-nested {
+    display: flex;
+  }
+
+  .p-splitterpanel .p-splitter {
+    flex-grow: 1;
+    min-width: 0;
+    min-height: 0;
+    border: 0 none;
+  }
+}

@@ -1,4 +1,4 @@
-import { Component, ContentChildren, EventEmitter, Input, Output, QueryList, TemplateRef, ViewEncapsulation } from '@angular/core';
+import { Component, ContentChildren, EventEmitter, Input, Output, QueryList, TemplateRef } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { PrimeTemplate, SharedModule } from 'primeng/api';
 import { Splitter } from 'primeng/splitter';
@@ -37,21 +37,13 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       }
     </p-splitter>
   `,
-  /* The host takes the height (style="height: 12rem"); PrimeNG's splitter
-     sized to its content and ignored it (54px in a 12rem host, measured). */
-  styles: `
-    baps-splitter > .p-splitter {
-      height: 100%;
-    }
-  `,
-  encapsulation: ViewEncapsulation.None,
   host: { style: 'display: block' },
 })
 export class BapsSplitter {
   @Input() layout: 'horizontal' | 'vertical' = 'horizontal';
   /** Gutter thickness, px. */
   @Input() gutterSize = 4;
-  /** Percent per arrow-key press on the focused gutter. */
+  /** Pixels per arrow-key press on the focused gutter (PrimeNG adds it to the panel width). */
   @Input() step = 5;
   /** Initial sizes in percent, one per panel, e.g. [25, 75]. */
   @Input() panelSizes: number[] = [];

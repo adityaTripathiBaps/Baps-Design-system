@@ -1,12 +1,14 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as SplitterStories from './splitter.stories';
+import { splitterSnippets } from './splitter.snippets';
 
 <Meta of={SplitterStories} />
 
 # Splitter
 
-`baps-splitter` puts two or more panels side by side, or stacked, with a gutter the user drags to resize them. It wraps PrimeNG's `p-splitter` ([primeng.dev/splitter](https://primeng.dev/splitter)). The frame and gutter take the card border and radius (MyBKY `#e4ecf1`, Sampark `#e1e0e0`, 8px); a nested splitter drops its own frame.
+`baps-splitter` puts two or more panels side by side, or stacked, with a gutter the user drags to resize them. It wraps PrimeNG's `p-splitter` ([primeng.dev/splitter](https://primeng.dev/splitter)). The frame and gutter take the card border and radius (MyBKY `#e4ecf1`, Sampark `#e1e0e0`, 8px); a nested splitter drops its own frame. A focused gutter takes the same focus ring as `baps-slider`. React and Next use `BapsSplitter` from `@org/ui-kit-react`, where each child is a panel; it resizes with the same math and shares the kit's splitter stylesheet.
 
 ## Usage
 
@@ -23,24 +25,32 @@ Give the splitter a height. Each panel is a template, in order (`pTemplate="pane
 
 ### Horizontal
 
-<Canvas of={SplitterStories.Horizontal} />
+<Canvas of={SplitterStories.Horizontal} sourceState="none" />
+
+<FrameworkTabs of={SplitterStories.Horizontal} snippets={splitterSnippets.Horizontal} />
 
 ### Size
 
-<Canvas of={SplitterStories.Size} />
+<Canvas of={SplitterStories.Size} sourceState="none" />
+
+<FrameworkTabs of={SplitterStories.Size} snippets={splitterSnippets.Size} />
 
 ### Vertical
 
-<Canvas of={SplitterStories.Vertical} />
+<Canvas of={SplitterStories.Vertical} sourceState="none" />
+
+<FrameworkTabs of={SplitterStories.Vertical} snippets={splitterSnippets.Vertical} />
 
 ### Nested
 
-<Canvas of={SplitterStories.Nested} />
+<Canvas of={SplitterStories.Nested} sourceState="none" />
+
+<FrameworkTabs of={SplitterStories.Nested} snippets={splitterSnippets.Nested} />
 
 ## Events
 
-`resizeStart`, `resizeEnd`.
+`resizeStart`, `resizeEnd` (React: `onResizeStart`, `onResizeEnd`), each with the sizes in percent.
 
 ## Accessibility
 
-Each gutter is a focusable `separator`; the arrow keys resize the panels by `step` percent.
+Each gutter is a focusable `separator`; the arrow keys resize the panels by `step` pixels (`BapsSplitter` moves one step per key press).
