@@ -61,3 +61,4 @@ export * from './lib/rating/index.js';
 export * from './lib/toggle-button/index.js';
 export * from './lib/fieldset/index.js';
 export * from './lib/panel/index.js';
+export * from './lib/timeline/index.js';

@@ -1,12 +1,14 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as TimelineStories from './timeline.stories';
+import { timelineSnippets } from './timeline.snippets';
 
 <Meta of={TimelineStories} />
 
 # Timeline
 
-Timeline shows events in order along a line: a project's history, a family's visits. `baps-timeline` wraps PrimeNG's `p-timeline` ([primeng.dev/timeline](https://primeng.dev/timeline)). Markers take the brand primary (MyBKY `#5f78b8`, Sampark `#c96868`) and the line the brand border (`#e4ecf1` / `#e1e0e0`).
+Timeline shows events in order along a line: a project's history, a family's visits. `baps-timeline` wraps PrimeNG's `p-timeline` ([primeng.dev/timeline](https://primeng.dev/timeline)). Markers take the brand primary (MyBKY `#5f78b8`, Sampark `#c96868`) and the line the brand border (`#e4ecf1` / `#e1e0e0`). React and Next use `BapsTimeline` from `@org/ui-kit-react`, which renders the same markup and shares the kit's timeline stylesheet; `content`, `opposite` and `marker` are render functions.
 
 ## Usage
 
@@ -23,23 +25,31 @@ Timeline shows events in order along a line: a project's history, a family's vis
 
 `align` is `left` (default), `right` or `alternate`.
 
-<Canvas of={TimelineStories.Alignment} />
+<Canvas of={TimelineStories.Alignment} sourceState="none" />
+
+<FrameworkTabs of={TimelineStories.Alignment} snippets={timelineSnippets.Alignment} />
 
 ### Opposite
 
-<Canvas of={TimelineStories.Opposite} />
+<Canvas of={TimelineStories.Opposite} sourceState="none" />
+
+<FrameworkTabs of={TimelineStories.Opposite} snippets={timelineSnippets.Opposite} />
 
 ### Template
 
 A `marker` template replaces the dot; any kit component can sit in `pTemplate="content"`.
 
-<Canvas of={TimelineStories.Template} />
+<Canvas of={TimelineStories.Template} sourceState="none" />
+
+<FrameworkTabs of={TimelineStories.Template} snippets={timelineSnippets.Template} />
 
 ### Horizontal
 
 `layout="horizontal"` with `align` `top`, `bottom` or `alternate`.
 
-<Canvas of={TimelineStories.Horizontal} />
+<Canvas of={TimelineStories.Horizontal} sourceState="none" />
+
+<FrameworkTabs of={TimelineStories.Horizontal} snippets={timelineSnippets.Horizontal} />
 
 ## Accessibility
 

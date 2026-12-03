@@ -13,3 +13,152 @@
 :is(.p-timeline.baps-sampark, .baps-ds-sampark .p-timeline) {
   --p-timeline-event-connector-color: var(--color-sampark-border-default, #e1e0e0);
 }
+
+/* ---------------------------------------------------------------------
+   Layout, shared with React BapsTimeline (no PrimeNG CSS there). Each
+   rule reads PrimeNG's --p-timeline-* first, so Angular is unchanged;
+   fallbacks are the PrimeNG v21 values measured in the Timeline stories
+   (2026-12-03) as kit tokens: 24px marker with a 2px surface ring on the
+   brand primary, 2px connector, 80px event, 0 16px / 16px 0 content
+   padding. 2px and 80px have no kit token and stay the measured values.
+   --------------------------------------------------------------------- */
+
+baps-timeline {
+  --baps-timeline-marker: var(--color-mybky-primary-default);
+  --baps-timeline-ring: var(--color-mybky-surface-card);
+  display: block;
+}
+
+:is(baps-timeline.baps-sampark, .baps-ds-sampark baps-timeline) {
+  --baps-timeline-marker: var(--color-sampark-primary-default);
+  --baps-timeline-ring: var(--color-sampark-mono-0);
+}
+
+baps-timeline .p-timeline {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  direction: ltr;
+}
+
+baps-timeline .p-timeline-event {
+  position: relative;
+  display: flex;
+  min-height: var(--p-timeline-event-min-height, 5rem);
+}
+
+baps-timeline .p-timeline-event:last-child {
+  min-height: 0;
+}
+
+baps-timeline .p-timeline-event-opposite,
+baps-timeline .p-timeline-event-content {
+  flex: 1 1 0%;
+}
+
+baps-timeline .p-timeline-event-separator {
+  display: flex;
+  flex: 0 1 0%;
+  flex-direction: column;
+  align-items: center;
+}
+
+baps-timeline .p-timeline-event-marker {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-self: baseline;
+  align-items: center;
+  justify-content: center;
+  width: var(--p-timeline-event-marker-size, var(--space-6));
+  height: var(--p-timeline-event-marker-size, var(--space-6));
+  border: var(--p-timeline-event-marker-border-width, 2px) solid
+    var(--p-timeline-event-marker-border-color, var(--baps-timeline-ring));
+  border-radius: var(--p-timeline-event-marker-border-radius, 50%);
+  background: var(--p-timeline-event-marker-background, var(--baps-timeline-marker));
+}
+
+baps-timeline .p-timeline-event-marker::before {
+  content: ' ';
+  width: var(--p-timeline-event-marker-content-size, 0);
+  height: var(--p-timeline-event-marker-content-size, 0);
+  border-radius: var(--p-timeline-event-marker-content-border-radius, 50%);
+  background: var(--p-timeline-event-marker-content-background, var(--baps-timeline-marker));
+}
+
+baps-timeline .p-timeline-event-connector {
+  flex-grow: 1;
+  background: var(--p-timeline-event-connector-color);
+}
+
+baps-timeline .p-timeline-vertical .p-timeline-event-opposite,
+baps-timeline .p-timeline-vertical .p-timeline-event-content {
+  padding: var(--p-timeline-vertical-event-content-padding, 0 var(--space-4));
+}
+
+baps-timeline .p-timeline-vertical .p-timeline-event-connector {
+  width: var(--p-timeline-event-connector-size, 2px);
+}
+
+baps-timeline .p-timeline-left .p-timeline-event-opposite,
+baps-timeline .p-timeline-right .p-timeline-event-content {
+  text-align: right;
+}
+
+baps-timeline .p-timeline-left .p-timeline-event-content,
+baps-timeline .p-timeline-right .p-timeline-event-opposite {
+  text-align: left;
+}
+
+baps-timeline .p-timeline-right .p-timeline-event {
+  flex-direction: row-reverse;
+}
+
+baps-timeline .p-timeline-vertical.p-timeline-alternate .p-timeline-event:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+baps-timeline .p-timeline-vertical.p-timeline-alternate .p-timeline-event:nth-child(odd) .p-timeline-event-opposite,
+baps-timeline .p-timeline-vertical.p-timeline-alternate .p-timeline-event:nth-child(even) .p-timeline-event-content {
+  text-align: right;
+}
+
+baps-timeline .p-timeline-vertical.p-timeline-alternate .p-timeline-event:nth-child(odd) .p-timeline-event-content,
+baps-timeline .p-timeline-vertical.p-timeline-alternate .p-timeline-event:nth-child(even) .p-timeline-event-opposite {
+  text-align: left;
+}
+
+baps-timeline .p-timeline-horizontal {
+  flex-direction: row;
+}
+
+baps-timeline .p-timeline-horizontal .p-timeline-event {
+  flex: 1 1 0%;
+  flex-direction: column;
+}
+
+baps-timeline .p-timeline-horizontal .p-timeline-event:last-child {
+  flex: 0 1 0%;
+}
+
+baps-timeline .p-timeline-horizontal .p-timeline-event-separator {
+  flex-direction: row;
+}
+
+baps-timeline .p-timeline-horizontal .p-timeline-event-connector {
+  width: 100%;
+  height: var(--p-timeline-event-connector-size, 2px);
+}
+
+baps-timeline .p-timeline-horizontal .p-timeline-event-opposite,
+baps-timeline .p-timeline-horizontal .p-timeline-event-content {
+  padding: var(--p-timeline-horizontal-event-content-padding, var(--space-4) 0);
+}
+
+baps-timeline .p-timeline-horizontal.p-timeline-alternate .p-timeline-event:nth-child(even),
+baps-timeline .p-timeline-bottom .p-timeline-event {
+  flex-direction: column-reverse;
+}
