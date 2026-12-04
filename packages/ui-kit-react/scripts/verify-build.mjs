@@ -320,10 +320,11 @@ const listboxCss = readFileSync(
   'utf8',
 );
 for (const marker of [
-  'baps-listbox .p-listbox',
+  // The skin is shared with OrderList and PickList, which sit on p-listbox.
+  ':is(baps-listbox, .p-orderlist, .p-picklist) .p-listbox',
   '.p-listbox-option-selected',
   'baps-listbox.baps-sampark',
-  '.baps-dark baps-listbox',
+  '.baps-dark :is(baps-listbox, .p-orderlist, .p-picklist)',
   '--listbox-bg-selected',
 ]) {
   if (!listboxCss.includes(marker)) {

@@ -125,9 +125,10 @@ export function BapsKnob({
       PageUp: current + 10,
       PageDown: current - 10,
     };
-    if (event.code in moves) {
+    const next = moves[event.code];
+    if (next !== undefined) {
       event.preventDefault();
-      commit(moves[event.code]);
+      commit(next);
     }
   };
 

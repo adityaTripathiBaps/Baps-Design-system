@@ -156,8 +156,9 @@ export function BapsInputMask({
     if (begin < 0) return;
     for (let i = begin, j = seekNext(end); i < len; i++) {
       if (tests[i]) {
-        if (j < len && tests[i]!.test(buffer[j])) {
-          buffer[i] = buffer[j];
+        const next = buffer[j] ?? '';
+        if (j < len && tests[i]!.test(next)) {
+          buffer[i] = next;
           buffer[j] = placeholder(j);
         } else break;
         j = seekNext(j);
@@ -170,7 +171,7 @@ export function BapsInputMask({
     for (let i = pos, c = placeholder(pos); i < len; i++) {
       if (tests[i]) {
         const j = seekNext(i);
-        const t = buffer[i];
+        const t = buffer[i] ?? '';
         buffer[i] = c;
         if (j < len && tests[j]!.test(t)) c = t;
         else break;
