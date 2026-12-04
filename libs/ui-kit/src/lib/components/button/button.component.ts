@@ -290,6 +290,8 @@ export class BapsButton {
     return this.isBapsIcon ? undefined : this.icon;
   }
 
+  private iconSizeOverride?: BapsIconSize | number;
+
   /**
    * The Figma icon ramp, identical in both brands: S 16 / M 18 / L 20 / XL 24
    * (MyBKY node 22465:93605, Sampark node 151:361). Only the button heights
@@ -309,8 +311,6 @@ export class BapsButton {
   @Input() set iconSize(value: BapsIconSize | number | undefined) {
     this.iconSizeOverride = value ?? undefined;
   }
-  private iconSizeOverride?: BapsIconSize | number;
-
   get iconSize(): BapsIconSize | number {
     if (this.iconSizeOverride != null) return this.iconSizeOverride;
     // SPM dev's 28px row-action buttons (Templates list edit/delete, owner

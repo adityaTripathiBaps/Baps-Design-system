@@ -52,10 +52,13 @@ describe('form-control wrappers repaint a value written from code (zone + OnPush
   });
 
   it.each(CASES)('%s', async (_name, cmp, selector, next) => {
+    // Built outside the decorator: the template linter parses a literal
+    // `template:` as Angular markup and cannot read `<${selector}`.
+    const template = '<' + selector + ' [formControl]="control" />';
     @Component({
       imports: [cmp, ReactiveFormsModule],
       changeDetection: ChangeDetectionStrategy.OnPush,
-      template: `<${selector} [formControl]="control" />`,
+      template,
     })
     class Host {
       readonly control = new FormControl<unknown>(null);

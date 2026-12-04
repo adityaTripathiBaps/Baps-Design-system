@@ -41,7 +41,10 @@ export default [
                     // (tsconfig.base maps '@org/tokens/*' -> libs/tokens/dist/*), which the
                     // rule resolves as a file dep rather than a package one — so it reports
                     // the peerDependency as unused. It is used; keep it declared.
-                    ignoredDependencies: ["@org/tokens"]
+                    // quill is the optional peer baps-editor needs: PrimeNG's Editor
+                    // imports it lazily at runtime, so no file here imports it, and
+                    // dropping the peer would hide the requirement from consumers.
+                    ignoredDependencies: ["@org/tokens", "quill"]
                 }
             ]
         },

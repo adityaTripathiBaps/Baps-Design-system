@@ -486,7 +486,7 @@ export interface BapsTableCellValueChangeEvent {
                         </baps-avatargroup>
                       }
                       @case ('progress') {
-                        @if (col.progressTargetField && row[col.progressTargetField] != null) {
+                        @if (col.progressTargetField && row[col.progressTargetField] !== null && row[col.progressTargetField] !== undefined) {
                           <span class="baps-table-progress">
                             <baps-progressbar
                               [brand]="brand"
