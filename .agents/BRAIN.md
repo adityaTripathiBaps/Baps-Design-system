@@ -252,8 +252,10 @@ What is still open. Each line was measured against the working tree on
 
 | # | Issue | Note |
 |---|---|---|
-| 4 | No CI pipeline in the repo | Browser guards no longer need a hand-started Storybook (`storybook-host:guards` → `tools/with-storybook.mjs`), but the repo has no CI config at all (`.github/workflows`, Azure, GitLab: none tracked). So nothing runs the guards automatically. |
-| 5 | Status table under-reports PrimeNG-Angular | `check-snippets.mjs` reads keys from object literals only, so files that build sets through a helper (`set(react, primeng)`: input-mask, knob, rating, toggle-button, timeline, splitter, fieldset, panel, scroll-panel…) show `—` while they do have `primeng`. A runtime load (jiti) of every `*.snippets.ts` on 2026-12-04 found every snippet set carries `primeng`; 11 components have no snippets file at all (autocomplete, cascade-select, color-picker, confirm-popup, data-view, order-list, org-chart, password, pick-list, speed-dial, tree), and 108 of 463 stories have no snippet entry. |
+| 4 | CI exists but has never run | `.github/workflows/ci.yml` (777eb22): static guards, lint, Angular + React tests, `verify-consumers`, `storybook-host:typecheck`, and a second job for `storybook-host:guards`. Not yet run on GitHub, and its lint step fails until #6 is decided. The browser-guards job has not been measured on a runner. |
+| 5 | Status table under-reports per-framework columns | `check-snippets.mjs --report` reads keys from object literals only, so files that build sets through a helper (`set(react, primeng)`: input-mask, knob, rating…) show `—` in the react/next/primeng columns. Coverage itself is complete: **463 of 463 examples, 74 of 74 components** (2026-12-04). |
+| 6 | `ui-kit:lint` — 1 error left | `input-mask.component.ts:119`, `@Output() keydown` trips `@angular-eslint/no-output-native`. Renaming the output is a public API change (major, needs approval and a migration note); suppressing it is not allowed. Waiting on the user. |
+| 7 | Not re-measured 2026-12-04 | The form-field late-focus question and the Storybook build OOM below both need a browser or a full build, and were not re-run. Still open. |
 
 **Closed by the 2026-12-04 re-measure:**
 
@@ -274,6 +276,17 @@ What is still open. Each line was measured against the working tree on
   reason instead.
 - **Stale branches.** The four listed under *Status* on 2026-10-08 no
   longer exist locally or on `origin`.
+- **Snippet coverage.** The 11 missing snippets files and 39 missing
+  entries are written (f24321f); confirm-popup got its docs page; 23 stories
+  that no page rendered got sections, so `check-inventory` passes.
+  `baps-button` has no `onClick` output, so `(onClick)` in snippets never
+  fired: they bind `(click)` now.
+- **ui-kit-react verify-consumers and lint.** Both were failing: strict
+  `noUncheckedIndexedAccess` errors in input-mask/knob, regex escapes in
+  key-filter, and listbox markers the shared `:is(...)` selectors had
+  outgrown (85bfce3).
+- **Eight of nine ui-kit/storybook-host lint errors** (7906179). The ninth
+  is #6.
 - **#2 Angular specs.** All 72 component folders now have a spec. The last
   one was `confirm-popup.component.spec.ts`, 6 tests: key/target routing,
   field mapping, close, unsubscribe on destroy, and the Sampark styleClass.
@@ -389,8 +402,8 @@ Branches: only `main` and `feat/sampark-spm-parity`, local and on `origin`.
 The four stale branches listed on 2026-10-08 and the screenshot stash are gone.
 
 Counts, if they are useful as a tripwire rather than a source of truth:
-`node tools/check-snippets.mjs --report` shows 74 components, 63 with a
-snippets file, **355 of 463 examples** covered (its per-framework columns
+`node tools/check-snippets.mjs --report` shows 74 components, all 74 with a
+snippets file, **463 of 463 examples** covered (its per-framework columns
 under-report, see open issue #5). **Angular 984/984 across 84 suites**
 (`nx test ui-kit`). **React 193/193** (`nx test ui-kit-react`).
 
