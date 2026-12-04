@@ -72,7 +72,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       # Starts one Storybook on :4400 and runs every browser guard against it.
+      # check-react-checkbox and check-react-divider measure the SHIPPED React
+      # package, so build it first.
+      - run: pnpm nx run ui-kit-react:build
       - run: bash tools/ci-run.sh pnpm nx run storybook-host:guards
         env:
-          CI_RUN_GREP: '^── |FAIL|ERR|[Ee]rror|expected|NOT CHECKED|violation|never rendered'
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+          CI_RUN_GREP: '^── |FAIL|ERR|[Ee]rror|expected|NOT CHECKED|violation|never rendered|LEAK|regressions|cannot import|leaks [1-9]'
+          CI_RUN_GREP_AFTER: '3'
           CI_RUN_TAIL: '25'

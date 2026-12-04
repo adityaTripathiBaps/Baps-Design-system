@@ -8,7 +8,8 @@
 #
 # CI_RUN_GREP: also include every line matching this extended regex, so a
 # long run's early failures are not cut off by the tail. CI_RUN_TAIL: how
-# many closing lines to include (default 60).
+# many closing lines to include (default 60). CI_RUN_GREP_AFTER: lines of
+# context after each match (default 0).
 set -o pipefail
 log=$(mktemp)
 "$@" 2>&1 | tee "$log"
@@ -16,7 +17,7 @@ rc=$?
 if [ "$rc" -ne 0 ]; then
   {
     if [ -n "${CI_RUN_GREP:-}" ]; then
-      grep -E "$CI_RUN_GREP" "$log" | head -n 400
+      grep -E -A "${CI_RUN_GREP_AFTER:-0}" "$CI_RUN_GREP" "$log" | head -n 400
       echo '── tail ──'
     fi
     tail -n "${CI_RUN_TAIL:-60}" "$log"
