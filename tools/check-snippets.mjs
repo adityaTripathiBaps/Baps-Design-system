@@ -57,6 +57,11 @@ const definedClasses = (() => {
       else if (entry.name.endsWith('.scss')) {
         const text = read(p);
         for (const m of text.matchAll(/\.(baps-[a-z0-9_-]+)/g)) out.add(m[1]);
+        // A utility-shaped class the kit itself styles (`.w-auto` on the
+        // Sampark input group) is part of the kit's contract, not Tailwind.
+        // Comments are stripped first so prose naming a class does not count.
+        const code = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+        for (const m of code.matchAll(/\.((?:w|h|m|p|flex|grid|gap|text|bg)-[a-z0-9-]+)\b/g)) out.add(m[1]);
         // `&--modifier` inside a parent block: reconstruct the full name.
         let parent = null;
         for (const line of text.split('\n')) {
@@ -304,6 +309,7 @@ for (const dir of list(COMPONENTS).sort()) {
   // ── 4/5. utility-class frameworks ─────────────────────────────────────────
   for (const m of snippetStrings.matchAll(/class(?:Name)?="([^"]*)"/g)) {
     for (const cls of m[1].split(/\s+/).filter(Boolean)) {
+      if (definedClasses.has(cls)) continue;
       if (
         /^(?:bg|text|px|py|m|mx|my|w|h|flex|grid|gap|rounded|shadow|border)-[a-z0-9[\]./-]+$/.test(
           cls,
