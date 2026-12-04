@@ -28,18 +28,29 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - id: install
+        run: pnpm install --frozen-lockfile
 
+      # Each step runs even if an earlier one failed (!cancelled), so one red
+      # step does not hide the others. The job still fails if any step did.
       # Static guards: Node only, no browser.
-      - run: node tools/check-snippets.mjs
-      - run: node tools/check-styles-literals.mjs
-      - run: node tools/check-inventory.mjs
-      - run: node tools/gen-component-status.mjs --check
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node tools/check-snippets.mjs
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node tools/check-styles-literals.mjs
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node tools/check-inventory.mjs
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node tools/gen-component-status.mjs --check
 
-      - run: pnpm nx run-many -t lint -p ui-kit ui-kit-react storybook-host
-      - run: pnpm nx run-many -t test -p ui-kit ui-kit-react
-      - run: pnpm nx run ui-kit-react:verify-consumers
-      - run: pnpm nx run storybook-host:typecheck
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm nx run-many -t lint -p ui-kit ui-kit-react storybook-host
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm nx run-many -t test -p ui-kit ui-kit-react
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm nx run ui-kit-react:verify-consumers
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm nx run storybook-host:typecheck
 
   browser-guards:
     name: Browser guards (Storybook)
