@@ -245,30 +245,47 @@ Neither hides a failure — a real test or compile error still fails.
 
 ---
 
-## Known open issues — *2026-10-08*
+## Known open issues — *re-measured 2026-12-04*
 
-Verified, not fixed. Each needs a decision, not just a patch.
+What is still open. Each line was measured against the working tree on
+`feat/sampark-spm-parity` on 2026-12-04, uncommitted files included.
 
 | # | Issue | Note |
 |---|---|---|
-| 1 | ~30 bare-hex declarations in component SCSS | `_input.scss` 22, `_navbar.scss` 3 (see *Open design decisions*), `_tag.scss` 2, `_input-sampark.scss` 2, `_overlay-list.scss` 1. Against `rules/styling-tokens.md` §1. |
-| 2 | 17 components still have no Angular spec | `button` and `table` now covered. |
-| 3 | React tests are one file, and 17 components are not in it | Measured 2026-10-08: accordion, breadcrumb, dialog, drawer, internal-navbar, menu-item, navbar, popover, split-button, stepper, table-column-config, table-sort-config, tabs, toast, toolbar, tooltip and form-field have no assertion naming them. Drawer, Dialog and Popover cannot be tested without jsdom; the other 14 can. |
-| 3a | 26 components have no Custom tab and no written reason | 12 have one, 9 record a Route B reason in the snippet file, 26 do not. 19 of those 26 are PrimeNG wrappers where a delta-only stylesheet is a good reason — it is simply not written down. The 7 standalone ones are accordion, file-upload, form-field, spinner, stepper, tabs and users-dropdown. |
-| 3b | Three Custom tabs were deleted without being noticed | `0c26fe5` rewrote six snippet files carried in from another session and dropped the `custom` blocks from breadcrumb (1), file-upload (2) and tabs (1). check-snippets does not fail on a REMOVED Custom tab, only on an unproven one, so nothing caught it. |
-| 4 | `a11y-audit.mjs` needs a running Storybook | Cannot run in CI as written; same for `check-standalone` and the drift guards. |
+| 4 | No CI pipeline in the repo | Browser guards no longer need a hand-started Storybook (`storybook-host:guards` → `tools/with-storybook.mjs`), but the repo has no CI config at all (`.github/workflows`, Azure, GitLab: none tracked). So nothing runs the guards automatically. |
+
+**Closed by the 2026-12-04 re-measure:**
+
+- **#1 bare hex.** Measured the same way as 2026-10-09: 167 SCSS files and
+  inline `styles:` blocks, with comments, `--token:`/`$var:` definitions and
+  nested `var(--token, #fallback)` excluded. Result: **2**, both the approved
+  `.baps-tag--primary` exception. The old "~30" was counting fallbacks. The
+  navbar menu-button literals are token *definitions*, so this count leaves
+  them out; they are still open as a design question under *Open design decisions*.
+- **#3 React tests.** Each of the 17 components listed on 2026-10-08 now has
+  its own `tests/<name>.test.mjs`, and so does every folder in
+  `src/lib/`. `form-field/` is covered per component (float-label,
+  ifta-label, input-icon, input-text, key-filter, message, textarea);
+  IconField is asserted in `float-label.test.mjs`.
+- **#3b deleted Custom tabs.** `check-snippets.mjs` rule 2b now fails a
+  Custom block that was in HEAD but is gone, unless the file gives a Route B
+  reason. file-upload has its 2 back. breadcrumb and tabs give a Route B
+  reason instead.
+- **#2 Angular specs.** All 72 component folders now have a spec. The last
+  one was `confirm-popup.component.spec.ts`, 6 tests: key/target routing,
+  field mapping, close, unsubscribe on destroy, and the Sampark styleClass.
+- **#3a Custom tab reasons.** All 65 snippet files now have either a Custom
+  tab or a written reason. `editor` (Quill renders at runtime) and
+  `input-otp` (cell behaviour) are Route B. `priority` is standalone and now
+  has a Custom tab (Playground + Levels). The markup keeps the
+  `<baps-priority>` tag because `_priority.scss` targets the element, not a
+  class. It has a `check-standalone.mjs` case (`components-priority--levels`).
 
 Closed 2026-10-08: react/react-dom mismatch (pinned to 19.2.7),
 `ui-kit-react` lint target (added), Angular Jest OOM (worker limits),
 Storybook build OOM (minimizer parallelism), `check-inventory` failure
 (leading-underscore stories are not examples), per-component CSS duplication
 (documented as self-contained rather than changed).
-
-**Token cleanup is a separate task**, agreed 2026-10-08. P1 `_input.scss` (22),
-then P2 `_input-sampark.scss` / `_overlay-list.scss` / `_tag.scss` (5). Verify
-each phase with a build and a visual diff — these change rendered colour. P3,
-the three `_navbar.scss` literals, is blocked on a designer choosing the
-tokens; see *Open design decisions*.
 
 ## Open design decisions — *2026-10-08*
 
