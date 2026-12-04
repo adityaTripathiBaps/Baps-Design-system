@@ -254,7 +254,7 @@ What is still open. Each line was measured against the working tree on
 |---|---|---|
 | 4 | CI exists but has never run | `.github/workflows/ci.yml` (777eb22): static guards, lint, Angular + React tests, `verify-consumers`, `storybook-host:typecheck`, and a second job for `storybook-host:guards`. Not yet run on GitHub, and its lint step fails until #6 is decided. The browser-guards job has not been measured on a runner. |
 | 5 | Status table under-reports per-framework columns | `check-snippets.mjs --report` reads keys from object literals only, so files that build sets through a helper (`set(react, primeng)`: input-mask, knob, rating…) show `—` in the react/next/primeng columns. Coverage itself is complete: **463 of 463 examples, 74 of 74 components** (2026-12-04). |
-| 6 | `ui-kit:lint` — 1 error left | `input-mask.component.ts:119`, `@Output() keydown` trips `@angular-eslint/no-output-native`. Renaming the output is a public API change (major, needs approval and a migration note); suppressing it is not allowed. Waiting on the user. |
+| 6 | `ui-kit:lint` — 1 error until the next major | InputMask `@Output() keydown` trips `@angular-eslint/no-output-native`. User chose deprecate-first (2026-12-04): `inputKeydown` added, `keydown` marked `@deprecated` and still emitted, CHANGELOG *Deprecated* entry. So CI's lint step stays red until `keydown` is removed in the next major. Delete the output and its double-fire spec then. |
 | 7 | Not re-measured 2026-12-04 | The form-field late-focus question and the Storybook build OOM below both need a browser or a full build, and were not re-run. Still open. |
 
 **Closed by the 2026-12-04 re-measure:**
