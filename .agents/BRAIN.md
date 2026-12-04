@@ -272,6 +272,8 @@ What is still open. Each line was measured against the working tree on
   Custom block that was in HEAD but is gone, unless the file gives a Route B
   reason. file-upload has its 2 back. breadcrumb and tabs give a Route B
   reason instead.
+- **Stale branches.** The four listed under *Status* on 2026-10-08 no
+  longer exist locally or on `origin`.
 - **#2 Angular specs.** All 72 component folders now have a spec. The last
   one was `confirm-popup.component.spec.ts`, 6 tests: key/target routing,
   field mapping, close, unsubscribe on destroy, and the Sampark styleClass.
@@ -381,28 +383,16 @@ future count.
 
 ---
 
-## Status — *2026-10-08*
+## Status — *re-measured 2026-12-04*
 
-Branches: every ref is contained in `main`; four stale branches remain
-(`chore/atomic-design-reorg`, `feat/framework-tabs`, `fix/audit-2026-10`,
-`agents/avatar-playground-html-css-issue`). One stash holds visual-regression
-screenshots, not source.
+Branches: only `main` and `feat/sampark-spm-parity`, local and on `origin`.
+The four stale branches listed on 2026-10-08 and the screenshot stash are gone.
 
 Counts, if they are useful as a tripwire rather than a source of truth:
-47 component families (the barrel exports 47; `_template` is a scaffold and is
-the only directory not exported). All 47 carry framework snippets, **253/253
-examples** — the previous line claimed 247/254 and that "the seven uncovered
-are Interaction stories, excluded by design", which was wrong twice over: the
-guard already excludes Interaction stories from the count, and the seven were
-ordinary examples nobody had written (tabs ×3, accordion, icon, avatar ×2).
-Six were written; the seventh, avatar's `_DocsAnchor`, is not an example at
-all and the guard now skips leading-underscore exports the way it already
-skipped leading-underscore directories.
-
-41 per-component stylesheets emit. **Angular 733/733 across 50 suites** and
-every component now has a spec (was 505/505 over 32 suites, with 18 families
-carrying none). **React 138/138 across 52 per-component files** (was 53/53 in
-one file).
+`node tools/check-snippets.mjs --report` shows 74 components, 63 with a
+snippets file, **355 of 463 examples** covered (its per-framework columns
+under-report, see open issue #5). **Angular 984/984 across 84 suites**
+(`nx test ui-kit`). **React 193/193** (`nx test ui-kit-react`).
 
 Component-level truth stays in the STATUS files.
 
