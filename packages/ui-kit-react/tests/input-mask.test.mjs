@@ -9,7 +9,13 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { BapsInputMask } from '../dist/index.js';
 import { mount, cleanup } from './dom.mjs';
 
-const flush = () => new Promise((r) => setTimeout(r, 50));
+/** Polls until `read()` equals `want` (2s max), then asserts. A fixed delay
+ * was too short on a loaded CI runner; this still fails if it never arrives. */
+const until = async (read, want) => {
+  const end = Date.now() + 2000;
+  while (Date.now() < end && read() !== want) await new Promise((r) => setTimeout(r, 10));
+  assert.equal(read(), want);
+};
 
 test('BapsInputMask renders the shared p-inputmask markup with the kit input classes', () => {
   const html = renderToStaticMarkup(
@@ -32,18 +38,16 @@ test('BapsInputMask writes an outside value through the mask and clears it', asy
   const render = (value) =>
     root.render(createElement(BapsInputMask, { mask: '(999) 999-9999', value, showClear: true, onValueChange: (v) => seen.push(v) }));
   render('5551234567');
-  await flush();
+  await until(() => host.querySelector('input')?.value, '(555) 123-4567');
   const input = host.querySelector('input');
-  // checkVal keeps the digits and lays them into the literals.
-  assert.equal(input.value, '(555) 123-4567');
+  // checkVal keeps the digits and lays them into the literals (asserted above).
   // Incomplete outside value: autoClear empties it, as PrimeNG writeControlValue does.
   render('55');
-  await flush();
-  assert.equal(input.value, '');
+  await until(() => input.value, '');
   render('5551234567');
-  await flush();
+  await until(() => input.value, '(555) 123-4567');
+  await until(() => Boolean(host.querySelector('.p-inputmask-clear-icon')), true);
   host.querySelector('.p-inputmask-clear-icon').dispatchEvent(new MouseEvent('click', { bubbles: true }));
-  await flush();
-  assert.equal(input.value, '');
+  await until(() => input.value, '');
   assert.deepEqual(seen, [null]);
 });
