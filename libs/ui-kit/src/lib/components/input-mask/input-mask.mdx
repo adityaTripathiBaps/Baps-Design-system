@@ -1,12 +1,14 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as InputMaskStories from './input-mask.stories';
+import { inputMaskSnippets } from './input-mask.snippets';
 
 <Meta of={InputMaskStories} />
 
 # InputMask
 
-`baps-input-mask` takes input in a fixed format: a phone number, a date, a serial number. It wraps PrimeNG's `p-inputmask` ([primeng.dev/inputmask](https://primeng.dev/inputmask)). The inner field is a `pInputText`, so it is the kit input in both brands (MyBKY 36px pill, Sampark 32px with a 4px radius), sizes included.
+`baps-input-mask` takes input in a fixed format: a phone number, a date, a serial number. It wraps PrimeNG's `p-inputmask` ([primeng.dev/inputmask](https://primeng.dev/inputmask)). The inner field is a `pInputText`, so it is the kit input in both brands (MyBKY 36px pill, Sampark 32px with a 4px radius), sizes included. React and Next use `BapsInputMask` from `@org/ui-kit-react`: PrimeNG's mask engine on the same markup and stylesheets, with `value` / `onValueChange` and `onComplete`.
 
 ## Usage
 
@@ -21,57 +23,87 @@ In `mask`, `9` is a digit, `a` a letter (`characterPattern` changes which), `*` 
 
 ### Basic
 
-<Canvas of={InputMaskStories.Basic} />
+<Canvas of={InputMaskStories.Basic} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.Basic} snippets={inputMaskSnippets.Basic} />
 
 ### Mask
 
-<Canvas of={InputMaskStories.Mask} />
+<Canvas of={InputMaskStories.Mask} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.Mask} snippets={inputMaskSnippets.Mask} />
 
 ### Optional
 
 Everything after `?` may be left empty.
 
-<Canvas of={InputMaskStories.Optional} />
+<Canvas of={InputMaskStories.Optional} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.Optional} snippets={inputMaskSnippets.Optional} />
 
 ### SlotChar
 
-<Canvas of={InputMaskStories.SlotChar} />
+<Canvas of={InputMaskStories.SlotChar} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.SlotChar} snippets={inputMaskSnippets.SlotChar} />
 
 ### Filled
 
-<Canvas of={InputMaskStories.Filled} />
+<Canvas of={InputMaskStories.Filled} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.Filled} snippets={inputMaskSnippets.Filled} />
 
 ### Float label
 
-<Canvas of={InputMaskStories.FloatLabel} />
+<Canvas of={InputMaskStories.FloatLabel} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.FloatLabel} snippets={inputMaskSnippets.FloatLabel} />
 
 ### Ifta label
 
-<Canvas of={InputMaskStories.IftaLabel} />
+<Canvas of={InputMaskStories.IftaLabel} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.IftaLabel} snippets={inputMaskSnippets.IftaLabel} />
 
 ### Sizes
 
-<Canvas of={InputMaskStories.Sizes} />
+<Canvas of={InputMaskStories.Sizes} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.Sizes} snippets={inputMaskSnippets.Sizes} />
 
 ### Invalid
 
 Left unset, `invalid` on a Sampark field follows its form control (invalid and touched or dirty).
 
-<Canvas of={InputMaskStories.Invalid} />
+<Canvas of={InputMaskStories.Invalid} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.Invalid} snippets={inputMaskSnippets.Invalid} />
 
 ### Disabled
 
-<Canvas of={InputMaskStories.Disabled} />
+<Canvas of={InputMaskStories.Disabled} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.Disabled} snippets={inputMaskSnippets.Disabled} />
+
+### Show clear
+
+`showClear` puts a clear icon at the end of a filled field, in the kit clear colour and size used by `baps-select`.
+
+<Canvas of={InputMaskStories.ShowClear} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.ShowClear} snippets={inputMaskSnippets.ShowClear} />
 
 ### Reactive form
 
 `completed` fires once every required slot is filled.
 
-<Canvas of={InputMaskStories.ReactiveForm} />
+<Canvas of={InputMaskStories.ReactiveForm} sourceState="none" />
+
+<FrameworkTabs of={InputMaskStories.ReactiveForm} snippets={inputMaskSnippets.ReactiveForm} />
 
 ## Events
 
-`completed`, `focused`, `blurred`, `inputChange`, `keydown`, `cleared`. The form gets the value itself.
+`completed`, `focused`, `blurred`, `inputChange`, `keydown`, `cleared`. The form gets the value itself. In React: `onValueChange`, `onComplete`, `onClear`, plus the input's own `onFocus`, `onBlur`, `onKeyDown`.
 
 ## Accessibility
 

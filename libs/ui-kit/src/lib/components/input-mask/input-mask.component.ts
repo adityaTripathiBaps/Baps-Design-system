@@ -8,7 +8,6 @@ import {
   Output,
   QueryList,
   TemplateRef,
-  ViewEncapsulation,
   forwardRef,
   inject,
 } from '@angular/core';
@@ -22,7 +21,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
  * baps-input-mask — a text field that takes input in a fixed format
  * (phone, date, serial). Wraps PrimeNG InputMask (primeng.dev/inputmask) as a
  * form control; the inner field is a pInputText, so it wears the kit's input
- * skin in both brands.
+ * skin in both brands. Host and clear icon: styles/components/input-mask/_input-mask.scss.
  *
  * Mask characters: `a` letter, `9` digit, `*` letter or digit; text after `?`
  * is optional.
@@ -70,12 +69,6 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
         <ng-template pTemplate="clearicon"><ng-container *ngTemplateOutlet="t" /></ng-template>
       }
     </p-inputmask>
-  `,
-  encapsulation: ViewEncapsulation.None,
-  styles: `
-    baps-input-mask {
-      display: block;
-    }
   `,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => BapsInputMask), multi: true }],
   host: { '[class.baps-sampark]': "brand === 'sampark'" },

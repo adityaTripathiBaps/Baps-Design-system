@@ -100,6 +100,8 @@
 @use '../../../libs/ui-kit/src/lib/styles/components/splitter/splitter';
 /* IftaLabel — layout and kit label colours (baps-iftalabel). */
 @use '../../../libs/ui-kit/src/lib/styles/components/form-field/ifta-label';
+/* InputMask — host block, clear icon (baps-input-mask). */
+@use '../../../libs/ui-kit/src/lib/styles/components/input-mask/input-mask';
 /* Event dashboard primitives (.hero-tile/.chart-card/.region-card). Wires the
    dashboard.mybky.* tokens, which had no consumer at all. */
 @use '../../../libs/ui-kit/src/lib/styles/layout/dashboard';

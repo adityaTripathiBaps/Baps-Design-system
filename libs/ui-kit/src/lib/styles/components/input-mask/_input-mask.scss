@@ -1,0 +1,38 @@
+/* InputMask (baps-input-mask). One partial for Angular and React.
+   The field itself is a .p-inputtext and wears the kit input skin
+   (input/_input.scss, _input-sampark.scss); this file only carries what
+   PrimeNG's InputMask stylesheet adds around it, restated under the
+   baps-input-mask scope so React renders the same without PrimeNG CSS.
+
+   The clear icon takes the kit's clear colour and size, as baps-select's
+   (select/_select.scss): --input-clear-btn-color, 0.875rem. PrimeNG's
+   form.field.icon.color (slate #94a3b8) is gone. */
+
+baps-input-mask {
+  display: block;
+}
+
+baps-input-mask .p-inputmask {
+  position: relative;
+}
+
+baps-input-mask .p-inputmask:has(.p-inputtext-fluid) {
+  width: 100%;
+}
+
+baps-input-mask .p-inputmask-clear-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  /* One centring mechanism: PrimeNG's own -0.5rem margin-top is reset. */
+  margin-top: 0;
+  inset-inline-end: var(--form-field-mybky-padding-x, 0.875rem);
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--input-clear-btn-color, #181b1d);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+:is(baps-input-mask.baps-sampark, .baps-ds-sampark baps-input-mask) .p-inputmask-clear-icon {
+  inset-inline-end: var(--form-field-sampark-padding-x, 0.5rem);
+}

@@ -98,6 +98,11 @@ export const Disabled: Story = {
   render: () => ({ props: { value: null }, template: field('Serial', 'im-disabled', 'mask="99-999999" placeholder="Disabled" [disabled]="true"') }),
 };
 
+/** `showClear`: a filled field shows a clear icon at its end (kit clear colour, as baps-select). */
+export const ShowClear: Story = {
+  render: () => ({ props: { value: '12-345678' }, template: field('Serial', 'im-clear', 'mask="99-999999" placeholder="99-999999" [showClear]="true"') }),
+};
+
 /** PrimeNG "Forms": a required SSN in a reactive form; `completed` fires once every slot is filled. */
 export const ReactiveForm: Story = {
   render: () => ({
