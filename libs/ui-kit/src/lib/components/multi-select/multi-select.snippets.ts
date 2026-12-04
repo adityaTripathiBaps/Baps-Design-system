@@ -76,6 +76,9 @@ export function Example() {
     primeng: `<baps-multi-select ariaLabel="Select cities" appendTo="body" [group]="true" optionGroupLabel="region" optionGroupChildren="cities" optionLabel="name" [options]="groups" />`,
   },
   Sizes: {
+    primeng: `<baps-multi-select ariaLabel="Select cities" appendTo="body" size="small" [options]="cities" optionLabel="name" placeholder="Small" [(ngModel)]="small" />
+<baps-multi-select ariaLabel="Select cities" appendTo="body" [options]="cities" optionLabel="name" placeholder="Default" [(ngModel)]="medium" />
+<baps-multi-select ariaLabel="Select cities" appendTo="body" size="large" [options]="cities" optionLabel="name" placeholder="Large" [(ngModel)]="large" />`,
     react: `${SETUP}
 
 export function Example() {
@@ -96,6 +99,8 @@ export function Example() {
 }`),
   },
   Brands: {
+    primeng: `<baps-multi-select ariaLabel="Select cities" appendTo="body" brand="mybky" [options]="cities" optionLabel="name" placeholder="MyBKY" [(ngModel)]="mybky" />
+<baps-multi-select ariaLabel="Select cities" appendTo="body" brand="sampark" [options]="cities" optionLabel="name" placeholder="Sampark" [(ngModel)]="sampark" />`,
     react: `${SETUP}
 
 export function Example() {

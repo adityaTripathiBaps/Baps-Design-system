@@ -426,6 +426,19 @@
     "legacyMapping": {}
   },
   {
+    "name": "ColorMybkySuccessText",
+    "path": [
+      "color",
+      "mybky",
+      "success",
+      "text"
+    ],
+    "value": "#248458",
+    "original": "#248458",
+    "legacyMapping": {},
+    "comment": "Text-on-white step: same hue as 600, lightness lowered to clear WCAG AA 4.5:1 (4.65). For links and status text, not fills. Designer ruling 2026-12-04"
+  },
+  {
     "name": "ColorMybkySuccessSurface",
     "path": [
       "color",
@@ -548,6 +561,19 @@
     "value": "#c38222",
     "original": "#c38222",
     "legacyMapping": {}
+  },
+  {
+    "name": "ColorMybkyWarningText",
+    "path": [
+      "color",
+      "mybky",
+      "warning",
+      "text"
+    ],
+    "value": "#9e691c",
+    "original": "#9e691c",
+    "legacyMapping": {},
+    "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.68). For links and status text, not fills. Designer ruling 2026-12-04"
   },
   {
     "name": "ColorMybkyWarningSurface",
@@ -1783,6 +1809,19 @@
     "legacyMapping": {}
   },
   {
+    "name": "ColorSamparkSuccessText",
+    "path": [
+      "color",
+      "sampark",
+      "success",
+      "text"
+    ],
+    "value": "#07854b",
+    "original": "#07854b",
+    "legacyMapping": {},
+    "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04"
+  },
+  {
     "name": "ColorSamparkSuccessAlpha20",
     "path": [
       "color",
@@ -1880,6 +1919,19 @@
     "value": "#e08705",
     "original": "#e08705",
     "legacyMapping": {}
+  },
+  {
+    "name": "ColorSamparkWarningText",
+    "path": [
+      "color",
+      "sampark",
+      "warning",
+      "text"
+    ],
+    "value": "#a76404",
+    "original": "#a76404",
+    "legacyMapping": {},
+    "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04"
   },
   {
     "name": "ColorSamparkWarningAlpha20",
@@ -3464,6 +3516,104 @@
     "original": "{color.sampark.primary.60}",
     "legacyMapping": {},
     "comment": "p-button-link — underline on hover, spm-ui only variant"
+  },
+  {
+    "name": "ButtonSamparkDangerDefault",
+    "path": [
+      "button",
+      "sampark",
+      "danger",
+      "default"
+    ],
+    "value": "#c96868",
+    "original": "{color.sampark.primary.60}",
+    "legacyMapping": {},
+    "comment": "SPM dev renders a danger button (\"Discard Changes\", p-button-danger) in primary maroon, measured 2026-11-18. The token formalises what ships. Designer ruling 2026-12-04"
+  },
+  {
+    "name": "ButtonSamparkDangerHover",
+    "path": [
+      "button",
+      "sampark",
+      "danger",
+      "hover"
+    ],
+    "value": "#b44141",
+    "original": "{color.sampark.primary.80}",
+    "legacyMapping": {}
+  },
+  {
+    "name": "ButtonSamparkDangerActive",
+    "path": [
+      "button",
+      "sampark",
+      "danger",
+      "active"
+    ],
+    "value": "#873030",
+    "original": "{color.sampark.primary.100}",
+    "legacyMapping": {}
+  },
+  {
+    "name": "ButtonSamparkDangerText",
+    "path": [
+      "button",
+      "sampark",
+      "danger",
+      "text"
+    ],
+    "value": "#ffffff",
+    "original": "{color.sampark.mono.0}",
+    "legacyMapping": {}
+  },
+  {
+    "name": "ButtonSamparkWarningDefault",
+    "path": [
+      "button",
+      "sampark",
+      "warning",
+      "default"
+    ],
+    "value": "#faab38",
+    "original": "{color.sampark.warning.60}",
+    "legacyMapping": {},
+    "comment": "Dark ink on the amber fill: white on warning.60 fails contrast. Designer ruling 2026-12-04"
+  },
+  {
+    "name": "ButtonSamparkWarningHover",
+    "path": [
+      "button",
+      "sampark",
+      "warning",
+      "hover"
+    ],
+    "value": "#e08705",
+    "original": "{color.sampark.warning.80}",
+    "legacyMapping": {}
+  },
+  {
+    "name": "ButtonSamparkWarningActive",
+    "path": [
+      "button",
+      "sampark",
+      "warning",
+      "active"
+    ],
+    "value": "#e08705",
+    "original": "{color.sampark.warning.80}",
+    "legacyMapping": {}
+  },
+  {
+    "name": "ButtonSamparkWarningText",
+    "path": [
+      "button",
+      "sampark",
+      "warning",
+      "text"
+    ],
+    "value": "#151414",
+    "original": "{color.sampark.mono.100}",
+    "legacyMapping": {}
   },
   {
     "name": "ButtonSamparkDisabledBackground",
@@ -6197,6 +6347,43 @@
     }
   },
   {
+    "name": "AvatarSamparkInfoBackground",
+    "path": [
+      "avatar",
+      "sampark",
+      "info",
+      "background"
+    ],
+    "value": "#e6f0fe",
+    "original": "{color.sampark.info.10}",
+    "legacyMapping": {},
+    "comment": "Mirrors the success tier on the info ramp. Designer ruling 2026-12-04"
+  },
+  {
+    "name": "AvatarSamparkInfoBorder",
+    "path": [
+      "avatar",
+      "sampark",
+      "info",
+      "border"
+    ],
+    "value": "#83b5fc",
+    "original": "{color.sampark.info.40}",
+    "legacyMapping": {}
+  },
+  {
+    "name": "AvatarSamparkInfoBorderHover",
+    "path": [
+      "avatar",
+      "sampark",
+      "info",
+      "borderHover"
+    ],
+    "value": "#3889fa",
+    "original": "{color.sampark.info.60}",
+    "legacyMapping": {}
+  },
+  {
     "name": "AvatarSamparkSuccessBackground",
     "path": [
       "avatar",
@@ -8799,6 +8986,40 @@
     "comment": "40px x 1.4 = 56px VISUAL. Deliberately a scale, not a width change: the active step is genuinely 56px, a hovered one only looks it, so neighbours never reflow."
   },
   {
+    "name": "NavbarMenuButtonBackground",
+    "path": [
+      "navbar",
+      "menuButton",
+      "background"
+    ],
+    "value": "#fbc02d",
+    "original": "#fbc02d",
+    "legacyMapping": {},
+    "comment": "Indigo topbar chevron yellow — belongs to the topbar theme, not the Sampark palette. Designer ruling 2026-12-04"
+  },
+  {
+    "name": "NavbarMenuButtonHoverBackground",
+    "path": [
+      "navbar",
+      "menuButton",
+      "hoverBackground"
+    ],
+    "value": "#d3a126",
+    "original": "#d3a126",
+    "legacyMapping": {}
+  },
+  {
+    "name": "NavbarMenuButtonTextColor",
+    "path": [
+      "navbar",
+      "menuButton",
+      "textColor"
+    ],
+    "value": "#212121",
+    "original": "#212121",
+    "legacyMapping": {}
+  },
+  {
     "name": "MotionDurationFast",
     "path": [
       "motion",
@@ -9005,6 +9226,18 @@
     "original": "0 4px 6px rgba(16,24,40,.06), 0 12px 16px rgba(16,24,40,.12)",
     "legacyMapping": {},
     "comment": "Deeper and softer than card — a drawer floats over the page, a card sits in it. From events-ui .app-drawer."
+  },
+  {
+    "name": "ShadowMybkyDropdown",
+    "path": [
+      "shadow",
+      "mybky",
+      "dropdown"
+    ],
+    "value": "0 4px 6px -1px rgba(24, 27, 29, 0.06), 0 10px 24px -4px rgba(24, 27, 29, 0.1)",
+    "original": "0 4px 6px -1px rgba(24, 27, 29, 0.06), 0 10px 24px -4px rgba(24, 27, 29, 0.1)",
+    "legacyMapping": {},
+    "comment": "MyBKY floating menu panel (_menu.scss). Designer ruling 2026-12-04."
   },
   {
     "name": "ShadowMybkyCardHover",
@@ -9321,6 +9554,28 @@
     "comment": "40px"
   },
   {
+    "name": "Space12",
+    "path": [
+      "space",
+      "12"
+    ],
+    "value": "3rem",
+    "original": "3rem",
+    "legacyMapping": {},
+    "comment": "48px — designer ruling 2026-12-04"
+  },
+  {
+    "name": "Space16",
+    "path": [
+      "space",
+      "16"
+    ],
+    "value": "4rem",
+    "original": "4rem",
+    "legacyMapping": {},
+    "comment": "64px — chips-input minimum input slot. Designer ruling 2026-12-04"
+  },
+  {
     "name": "Space05",
     "path": [
       "space",
@@ -9381,6 +9636,18 @@
     "comment": "22px"
   },
   {
+    "name": "BorderWidth2",
+    "path": [
+      "border",
+      "width",
+      "2"
+    ],
+    "value": "2px",
+    "original": "2px",
+    "legacyMapping": {},
+    "comment": "TreeSelect tree guide line. Designer ruling 2026-12-04"
+  },
+  {
     "name": "RadiusMybkySm",
     "path": [
       "radius",
@@ -9429,6 +9696,18 @@
     "original": "100px",
     "legacyMapping": {},
     "comment": "notification count badge"
+  },
+  {
+    "name": "RadiusSamparkXs",
+    "path": [
+      "radius",
+      "sampark",
+      "xs"
+    ],
+    "value": "0.125rem",
+    "original": "0.125rem",
+    "legacyMapping": {},
+    "comment": "2px — TreeSelect toggle. Designer ruling 2026-12-04"
   },
   {
     "name": "RadiusSamparkSm",
@@ -9765,5 +10044,17 @@
     "original": "0.05em",
     "legacyMapping": {},
     "comment": "Figma \"Tracking 5%\" — the Caps styles only (Caps/10, /12, /14, /16), which are Semi Bold or Bold"
+  },
+  {
+    "name": "FontLetterSpacingWide",
+    "path": [
+      "font",
+      "letterSpacing",
+      "wide"
+    ],
+    "value": "0.04em",
+    "original": "0.04em",
+    "legacyMapping": {},
+    "comment": "Menu submenu header. Designer ruling 2026-12-04"
   }
 ]

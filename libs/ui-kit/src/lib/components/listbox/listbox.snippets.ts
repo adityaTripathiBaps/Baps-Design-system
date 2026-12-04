@@ -95,6 +95,16 @@ const members = [
 export function Example() {
   return <BapsListbox ariaLabel="Members" options={members} />;
 }`),
+    primeng: `<!-- members is a field on your component; title, subtitle and avatarLabel (or avatarIcon)
+     switch each row to the rich panel-list layout:
+     members = [
+       { title: 'Ghanshyam Pandey', subtitle: 'Nation Leader', avatarLabel: 'GP', value: 'user1' },
+       { title: 'Nilesh Patel', subtitle: 'Regional Admin', avatarLabel: 'NP', value: 'user2' },
+       { title: 'Vimal Shah', subtitle: 'Satsang Coordinator', avatarLabel: 'VS', value: 'user3', disabled: true },
+       { title: 'Sanjay Sharma', subtitle: 'Donation Auditor', avatarLabel: 'SS', value: 'user4' },
+       { title: 'Anish Mehta', subtitle: 'Event Volunteer', avatarIcon: 'pi-user', value: 'user5' },
+     ] -->
+<baps-listbox ariaLabel="Select an option" [options]="members" [(ngModel)]="selected" />`,
   },
   CustomTemplatesUsingPTemplate: {
     react: `${SETUP}

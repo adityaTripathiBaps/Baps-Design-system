@@ -29,6 +29,10 @@
         "value": "0 4px 6px rgba(16,24,40,.06), 0 12px 16px rgba(16,24,40,.12)",
         "comment": "Deeper and softer than card — a drawer floats over the page, a card sits in it. From events-ui .app-drawer."
       },
+      "dropdown": {
+        "value": "0 4px 6px -1px rgba(24, 27, 29, 0.06), 0 10px 24px -4px rgba(24, 27, 29, 0.1)",
+        "comment": "MyBKY floating menu panel (_menu.scss). Designer ruling 2026-12-04."
+      },
       "cardHover": {
         "value": "0 2px 12px rgba(0,0,0,0.08)",
         "comment": "ONLY the dashboard region mini-cards lift on hover. Hero and chart cards deliberately do not — see dashboard.mybky."

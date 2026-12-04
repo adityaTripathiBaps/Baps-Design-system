@@ -253,6 +253,8 @@ What is still open. Each line was measured against the working tree on
 | # | Issue | Note |
 |---|---|---|
 | 4 | No CI pipeline in the repo | Browser guards no longer need a hand-started Storybook (`storybook-host:guards` → `tools/with-storybook.mjs`), but the repo has no CI config at all (`.github/workflows`, Azure, GitLab: none tracked). So nothing runs the guards automatically. |
+| 5 | Status table under-reports PrimeNG-Angular | `check-snippets.mjs` reads keys from object literals only, so files that build sets through a helper (`set(react, primeng)`: input-mask, knob, rating, toggle-button, timeline, splitter, fieldset, panel, scroll-panel…) show `—` while they do have `primeng`. A runtime load (jiti) of every `*.snippets.ts` on 2026-12-04 found every snippet set carries `primeng`; 11 components have no snippets file at all (autocomplete, cascade-select, color-picker, confirm-popup, data-view, order-list, org-chart, password, pick-list, speed-dial, tree), and 108 of 463 stories have no snippet entry. |
+| 6 | `input-group.component.spec.ts:213` fails | IGIN test expects `.baps-input-number__buttons`; null since f6fe17b defaulted `buttonLayout` to horizontal. The IGIN `_input-group.scss` rules also target the stacked-button classes, so check them against the horizontal layout. |
 
 **Closed by the 2026-12-04 re-measure:**
 
@@ -320,124 +322,36 @@ Blocked on design, not on implementation. Never invent these.
   does NOT bind does land). Adding the input was not enough on its own — the
   playground story binds `[ariaLabel]` and had no arg, so it rendered nameless
   until the arg was supplied too.
-- **Link rest colour fails WCAG AA for normal text, in both brands.** Measured
-  against #ffffff (AA normal needs 4.5:1):
 
-  | brand | rest today | ratio | next ramp step | ratio |
-  | --- | --- | --- | --- | --- |
-  | MyBKY | `blue-600` #5f78b8 | **4.32** | `blue-700` #4c6095 | 6.15 |
-  | Sampark | `primary-60` #c96868 | **3.71** | `primary-80` #b44141 | 5.57 |
+## Designer rulings — *2026-12-04*
 
-  A compliant token exists in both ramps, but it is already the HOVER colour,
-  so adopting it collapses rest and hover into one. Fixing it properly means
-  shifting all three link states down a step — and the Sampark ramp ends at
-  `primary-100`, leaving the active state nowhere to go.
+The user is the designer and ruled on every item that was listed here. What
+shipped, and what stays as it was:
 
-  That is a change to the link state ramp across every product, not a token
-  swap. Needs a designer. There is no dedicated `--link-*` token.
-- `--avatar-sampark-info-*` does not exist; the other five variants have a tier.
-  `.baps-avatar-html--info` stays on MyBKY colours.
-- No `--button-sampark-danger-*` or `--button-sampark-warning-*` at all.
-- Sampark toggle-switch `xs` has no standalone rule; only `--s` and `--l` exist.
-- `--navbar-menu-button-bg` `#fbc02d`, `-hover-bg` `#d3a126`, `-text` `#212121`
-  are bare literals with no token behind them.
-- **Ask at demo.** `_menu.scss` (2026-10-24): no MyBKY dropdown shadow (Sampark has
-  `--shadow-sampark-dropdown`; no `--shadow-mybky-*` matches the two-layer
-  `rgba(24, 27, 29, …)` value), no token for the 200px panel `min-width`, and
-  no letter-spacing token for the submenu header's `0.04em`. All three stay
-  literal with a comment.
-- **Ask at demo.** `_chips-input.scss` (2026-10-24): the intended 64px
-  (4rem) input slot was written as a
-  non-existent `--space-16` (the scale stops at `--space-10`), so the browser
-  dropped it. Now `calc(var(--space-8) * 2)`; a real `--space-16` is the
-  designer's call. Its `150ms` transitions have no token either: the nearest,
-  `--motion-duration-fast`, is 120ms.
-- **Ask at demo.** `_accordion.scss` (2026-10-28): SPM dev's Filters drawer
-  resolves `--table-header-bg` to `#f6f7f8`, but Sampark has no token for that
-  cool-grey surface; its documented Mono/10 header token is `#f8f7f7`.
-  FILTER-PANEL keeps Mono/10 rather than inventing a new Sampark value.
-- **Ask at demo.** `--message-sampark-*` (2026-10-29): SPM dev's
-  `_message.scss` sizes inline-message text and icon at `0.875rem` (14px)
-  and drops both to `0.795rem` only under `@media (max-width: 1440px)`, the
-  template form's stacking breakpoint. The kit ships the compact value at
-  every width, so above 1440px the kit message is ~1.3px smaller than dev.
-  The icon token is `0.8125rem` (13px), which matches neither dev step
-  (12.72px / 14px). `0.795rem` is also off the type scale. Whether the
-  component should carry an app's layout breakpoint at all is the design
-  call; until then the tokens stay as shipped.
-- **Ask at demo.** Sampark TreeSelect panel (`_select-sampark.scss`,
-  2026-10-29): SPM dev's tree guide is a 2px line at a 19px indent with a
-  2px-radius toggle. The kit has no border-width token and no 2px radius
-  (`--radius-sampark-sm` is 3px), so f298c08 borrows `--space-0-5` for both
-  the line width and the toggle radius, and uses `--space-5` (20px, 1px off
-  dev) for the indent. Values render correctly; the spacing tokens are
-  standing in for missing border-width and radius steps.
-- **Ask at demo.** MyBKY input-group + input-number integration (2026-10-29):
-  the IGIN rules that stretch `baps-input-number` inside `baps-input-group`
-  (chromeless input, joined spinner buttons) and the `.w-auto` host rule are
-  scoped to Sampark only (`2b1f628`), so MyBKY renders exactly as it did. In
-  MyBKY that combination is still unintegrated (stepper keeps its own pill
-  chrome inside the group). Whether MyBKY wants the same treatment is a
-  design call; extending it changes MyBKY output.
-- **Ask at demo.** Sampark input leading icon (2026-10-29): SPM dev renders
-  the search icon in `#1a0701`, which has no Sampark token. The kit uses
-  `--color-sampark-text-primary` (#151414), the nearest text colour, instead of
-  the MyBKY Mono/900 `:root` default it inherited before.
-- **Ask at demo.** Sampark modal scrim (2026-10-29): SPM dev's drawers and
-  dialogs show PrimeNG's default `rgba(0, 0, 0, 0.32)` scrim; the kit's
-  `--drawer-sampark-mask-background` is `rgba(14, 13, 13, 0.45)`, visibly
-  darker in spm-ui. Which one Sampark wants is a design call; the token stays.
-- **Ask at demo.** Sampark menu panel (2026-10-30): SPM dev's row-action
-  menu is 200px with a 6px radius and a lighter two-layer shadow
-  (`0 4px 6px -1px rgba(0,0,0,.1), …`); the kit Sampark panel uses
-  `--radius-sampark-default` (4px) and `--shadow-sampark-dropdown`. Only the
-  200px width was restored; radius and shadow stay on the Sampark tokens.
-- **Ask at demo.** Sampark drawer shadow and mask (2026-11-02, spm AT-038):
-  the kit drawer keeps the Figma shadow and `--drawer-sampark-mask-background`;
-  SPM dev's v17 sidebar differs. Kept as Figma by user ruling, no change.
-- **Ask at demo.** Sampark dark mode (2026-11-02, spm AT-033 / AT-039): Sampark
-  has no dark tokens, so input, table and tabs fall back to MyBKY mono greys
-  under `.baps-dark` (brand-scan: 68 / 29 MyBKY hits). spm-ui keeps dark mode
-  off (selector inert) until Sampark dark tokens exist; no action meanwhile.
-- **Ask at demo.** Sampark input-group addon and disabled text (2026-11-02,
-  spm Min/Max): SPM dev's addon label is 13px, which has no type-scale step,
-  so it stays `--font-size-sm` (14px); weight, padding and tint now match
-  dev. A disabled Sampark input reads Figma Mono/40 (`#9f9c9c`); dev's
-  disabled Min/Max text is `#151414`. Kept Figma. Same call for a disabled
-  select in a table cell (2026-11-05, spm AT-054, user ruling): dev's
-  published project-owner table reads as plain text (no border, no chevron,
-  `#151414`); the kit keeps the Figma disabled select.
-- **Ask at demo.** Sampark tree-select selected node background (2026-11-02,
-  spm AT-041): dev `#fbecec` has no token; the kit keeps Figma Primary/10
-  `#f8ecec` by user ruling. Only the weight (400) was matched.
-- **Ask at demo.** Sampark disabled text/link button (2026-11-05, spm AT-057,
-  user ruling): the kit keeps Figma Mono/40 at full opacity (node
-  13197:92178); SPM dev shows Mono/80 at 0.6 and there is no button opacity
-  token. spm-ui's `styles.scss:17-27` override stays until the demo.
-- **Ask at demo.** Sampark MultiSelect chip label (2026-11-05, spm AT-045):
-  SPM dev's chip label is 13px; no type-scale step, so it stays 12px. Height
-  (22px), fill, text, border, weight and padding now match dev.
-- **Ask at demo.** Sampark paginator text (2026-10-29): SPM dev sets the
-  page report and rows-per-page value at 13px; the type scale has 12 and
-  14px only, so the kit keeps 14px. Its nav glyph is ~12.8px; the kit uses
-  `--font-size-xs` (12px).
+| Item | Ruling | Where |
+| --- | --- | --- |
+| Link rest colour (AA fail) | Rest moves to the old hover step (MyBKY `primary-hover` 6.15:1, Sampark `primary-hover` 5.57:1). Hover goes one step darker plus underline, active keeps the darker step | `_link.scss` |
+| Status links (AA fail) | New `color.*.success.text` / `warning.text` steps, same hue with lower lightness: MyBKY #248458 (4.65) / #9e691c (4.68), Sampark #07854b (4.70) / #a76404 (4.70). For text only; fills keep the Figma values. MyBKY was failing too (3.47 / 3.21) | `color.tokens.json`, `_link.scss` |
+| Sampark progress bar default | Stays 8px. 4px only with `labelLayout` | no change |
+| `--avatar-sampark-info-*` | info.10 / .40 / .60, the same values the Angular fallbacks already used | `component.tokens.json`, `_avatar.scss` |
+| `--button-sampark-danger-*` | Primary maroon, which formalises what SPM dev ships. The preset keeps the `--color-sampark-primary-*` vars so the accent re-point still reaches it | tokens, `_button.scss` |
+| `--button-sampark-warning-*` | warning.60 fill, hover/active warning.80, Mono/100 ink (9.59 / 6.69:1). Wired as preset `warn` + standalone `--warn` | tokens, `sampark.theme.ts`, `_button.scss` |
+| Navbar menu button literals | `navbar.menuButton.background / hoverBackground / textColor`, same values | tokens, `_navbar.scss` |
+| `--space-12`, `--space-16` | Added (48 / 64px). Chips-input slot uses `--space-16`. The 150px `--field-label-width` and the 200px menu `min-width` stay literal (layout, not spacing) | `spacing.tokens.json`, `_chips-input.scss` |
+| 150ms motion | `--motion-duration-base` already exists (150ms) and is now used | `_chips-input.scss` |
+| MyBKY dropdown shadow | `--shadow-mybky-dropdown` | `shadow.tokens.json`, `_menu.scss` |
+| Submenu header 0.04em | `--font-letter-spacing-wide` | `typography.tokens.json`, `_menu.scss` |
+| TreeSelect 2px line / radius | `--border-width-2`, `--radius-sampark-xs`. Indent stays `--space-5` | `spacing.tokens.json`, `_select-sampark.scss` |
+| 13px (addon, chip, paginator, message) | No 13px step. Stays on the 12/14 scale | no change |
+| Message 1440px breakpoint | No. The compact size applies at every width | no change |
+| Sampark scrim, menu radius/shadow, accordion header, input icon | Kit/Figma values stay | no change |
+| Drawer shadow, disabled input text, tree-select selected bg, disabled text button | Figma rulings are final. spm-ui's `styles.scss:17-27` override is for the spm-ui side to drop (spm-ui CSS freeze) | no kit change |
+| MyBKY input-group + input-number | Integrated in both brands (the 2b1f628 scope is lifted for the input-number block only; `.w-auto` stays Sampark) | `_input-group.scss`, story |
+| Sampark dark mode | Stays off. No Sampark dark palette for now | no change |
 
-- **Ask at demo.** `.field--horizontal` label column (2026-11-24, Figma
-  6304:53807): the 150px column has no token, because the spacing scale stops
-  at `--space-10`. It ships as the literal `9.375rem` behind the
-  `--field-label-width` custom property, so forms can override it.
-- **Ask at demo.** Sampark default progress bar height (2026-11-24): the
-  current Figma "🟢 Component Library" (754:10530) draws a 4px track, but the
-  kit's default Sampark bar is 8px (`SAMPARK_PROGRESSBAR_TOKENS.root.height`,
-  from the older Sampark Portal file). Only the new `labelLayout` bars use 4px.
-  Changing the default would visibly change every bar spm-ui already shows.
+Still open, upstream rather than design: the Angular indeterminate progress
+bar (PrimeNG host binding), recorded above.
 
-- **Ask at demo.** Status links fail WCAG AA in places (2026-11-25, Figma
-  178:8538). Sampark's `warning-80` (#e08705) on white measures 2.75:1, and
-  `success-80` (#089152) 4.05:1, against the 4.5:1 AA needs for normal
-  text. They are Figma's own values (labelled Warning/100 and Success/100), so
-  they ship as drawn. A darker step is a designer's call, the same open
-  question as the primary link above.
 
 ## Approved token exceptions — *2026-10-08*
 

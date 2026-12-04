@@ -42,12 +42,16 @@ baps-link.baps-link-xl .baps-link__anchor {
   line-height: var(--font-line-height-snug, 1.3);
 }
 
+/* Rest uses the step that clears WCAG AA 4.5:1 on white (MyBKY 6.15, Sampark
+   5.57); hover goes one step darker and adds the underline, active keeps it.
+   Designer ruling 2026-12-04 — the old rest steps measured 4.32 / 3.71. */
+
 /* ── MyBKY (default) ── */
 baps-link.baps-link--primary:not(.baps-sampark):not(.baps-ds-sampark baps-link) .baps-link__anchor:not(.baps-link--disabled) {
-  color: var(--color-mybky-primary-default, #5f78b8);
+  color: var(--color-mybky-primary-hover, #4c6095);
 }
 baps-link.baps-link--primary:not(.baps-sampark):not(.baps-ds-sampark baps-link) .baps-link__anchor:hover {
-  color: var(--color-mybky-primary-hover, #4c6095);
+  color: var(--color-mybky-primary-active, #384871);
   text-decoration: underline;
 }
 baps-link.baps-link--primary:not(.baps-sampark):not(.baps-ds-sampark baps-link) .baps-link__anchor:active {
@@ -56,10 +60,10 @@ baps-link.baps-link--primary:not(.baps-sampark):not(.baps-ds-sampark baps-link) 
 
 /* ── Sampark ── */
 :is(baps-link.baps-sampark, .baps-ds-sampark baps-link).baps-link--primary .baps-link__anchor:not(.baps-link--disabled) {
-  color: var(--color-sampark-primary-default, #c96868);
+  color: var(--color-sampark-primary-hover, #b44141);
 }
 :is(baps-link.baps-sampark, .baps-ds-sampark baps-link).baps-link--primary .baps-link__anchor:hover {
-  color: var(--color-sampark-primary-hover, #b44141);
+  color: var(--color-sampark-primary-100, #873030);
   text-decoration: underline;
 }
 :is(baps-link.baps-sampark, .baps-ds-sampark baps-link).baps-link--primary .baps-link__anchor:active {
@@ -87,15 +91,17 @@ baps-link.baps-link--secondary .baps-link__anchor:hover {
    separate hover or active colour is drawn. Figma labels them Info/100,
    Success/100, Warning/100 and Error/100; the hex values match the kit's
    sampark info-80, success-80, warning-80 and error-100. MyBKY uses its
-   own status steps. */
+   own status steps. Success and warning use the ramps' `text` step instead:
+   the drawn values measure 2.75–4.05:1 on white, under AA (designer ruling
+   2026-12-04). */
 baps-link.baps-link--info .baps-link__anchor:not(.baps-link--disabled) {
   color: var(--color-mybky-info-80, #2265c3);
 }
 baps-link.baps-link--success .baps-link__anchor:not(.baps-link--disabled) {
-  color: var(--color-mybky-success-600, #2a9c68);
+  color: var(--color-mybky-success-text, #248458);
 }
 baps-link.baps-link--warning .baps-link__anchor:not(.baps-link--disabled) {
-  color: var(--color-mybky-warning-80, #c38222);
+  color: var(--color-mybky-warning-text, #9e691c);
 }
 baps-link.baps-link--error .baps-link__anchor:not(.baps-link--disabled) {
   color: var(--color-mybky-error-100, #c32226);
@@ -104,10 +110,10 @@ baps-link.baps-link--error .baps-link__anchor:not(.baps-link--disabled) {
   color: var(--color-sampark-info-80, #0661e0);
 }
 :is(baps-link.baps-sampark, .baps-ds-sampark baps-link).baps-link--success .baps-link__anchor:not(.baps-link--disabled) {
-  color: var(--color-sampark-success-80, #089152);
+  color: var(--color-sampark-success-text, #07854b);
 }
 :is(baps-link.baps-sampark, .baps-ds-sampark baps-link).baps-link--warning .baps-link__anchor:not(.baps-link--disabled) {
-  color: var(--color-sampark-warning-80, #e08705);
+  color: var(--color-sampark-warning-text, #a76404);
 }
 :is(baps-link.baps-sampark, .baps-ds-sampark baps-link).baps-link--error .baps-link__anchor:not(.baps-link--disabled) {
   color: var(--color-sampark-error-100, #cc0005);

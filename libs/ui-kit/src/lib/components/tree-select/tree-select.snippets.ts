@@ -63,6 +63,9 @@ export const treeSelectSnippets: Record<string, SnippetSet> = {
     primeng: `<baps-tree-select ariaLabel="Locations" appendTo="body" [filter]="true" filterPlaceholder="Search locations" filterMode="lenient" [options]="regions" />`,
   },
   Sizes: {
+    primeng: `<baps-tree-select ariaLabel="Locations" appendTo="body" size="small" [options]="regions" placeholder="Small" [(ngModel)]="small" />
+<baps-tree-select ariaLabel="Locations" appendTo="body" [options]="regions" placeholder="Default" [(ngModel)]="medium" />
+<baps-tree-select ariaLabel="Locations" appendTo="body" size="large" [options]="regions" placeholder="Large" [(ngModel)]="large" />`,
     react: `${SETUP}
 
 export function Example() {
@@ -83,6 +86,8 @@ export function Example() {
 }`),
   },
   Brands: {
+    primeng: `<baps-tree-select ariaLabel="Locations" appendTo="body" brand="mybky" [options]="regions" placeholder="MyBKY" [(ngModel)]="mybky" />
+<baps-tree-select ariaLabel="Locations" appendTo="body" brand="sampark" [options]="regions" placeholder="Sampark" [(ngModel)]="sampark" />`,
     react: `${SETUP}
 
 export function Example() {

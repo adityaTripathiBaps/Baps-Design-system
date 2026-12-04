@@ -287,11 +287,11 @@ export const Positions: Story = {
 
 /**
  * `closable="false"` drops the close button, and `dismissible="false"` stops
- * the mask closing it — use both when the panel must be resolved by an action
- * in its own footer.
+ * the mask closing it, and `closeOnEscape="false"` stops the Escape key — use
+ * all three when the panel must be resolved by an action in its own footer.
  */
 export const NonDismissible: Story = {
-  args: { header: 'Confirm selection', closable: false, dismissible: false },
+  args: { header: 'Confirm selection', closable: false, dismissible: false, closeOnEscape: false },
   render: (args) => ({
     props: args,
     template: `
@@ -305,6 +305,7 @@ export const NonDismissible: Story = {
         [position]="position"
         [closable]="closable"
         [dismissible]="dismissible"
+        [closeOnEscape]="closeOnEscape"
         [appendTo]="appendTo"
         [brand]="brand"
       >

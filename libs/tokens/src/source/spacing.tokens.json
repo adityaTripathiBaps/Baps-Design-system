@@ -14,7 +14,14 @@
     "7": { "value": "1.75rem", "comment": "28px" },
     "8": { "value": "2rem", "comment": "32px" },
     "9": { "value": "2.25rem", "comment": "36px" },
-    "10": { "value": "2.5rem", "comment": "40px" }
+    "10": { "value": "2.5rem", "comment": "40px" },
+    "12": { "value": "3rem", "comment": "48px — designer ruling 2026-12-04" },
+    "16": { "value": "4rem", "comment": "64px — chips-input minimum input slot. Designer ruling 2026-12-04" }
+  },
+  "border": {
+    "width": {
+      "2": { "value": "2px", "comment": "TreeSelect tree guide line. Designer ruling 2026-12-04" }
+    }
   },
   "radius": {
     "mybky": {
@@ -28,6 +35,7 @@
       "circle": { "value": "100px", "comment": "notification count badge" }
     },
     "sampark": {
+      "xs": { "value": "0.125rem", "comment": "2px — TreeSelect toggle. Designer ruling 2026-12-04" },
       "sm": { "value": "0.1875rem", "comment": "3px — small elements" },
       "default": {
         "value": "0.25rem",

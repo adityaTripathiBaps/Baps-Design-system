@@ -216,6 +216,24 @@
           "comment": "p-button-link — underline on hover, spm-ui only variant"
         }
       },
+      "danger": {
+        "default": {
+          "value": "{color.sampark.primary.60}",
+          "comment": "SPM dev renders a danger button (\"Discard Changes\", p-button-danger) in primary maroon, measured 2026-11-18. The token formalises what ships. Designer ruling 2026-12-04"
+        },
+        "hover": { "value": "{color.sampark.primary.80}" },
+        "active": { "value": "{color.sampark.primary.100}" },
+        "text": { "value": "{color.sampark.mono.0}" }
+      },
+      "warning": {
+        "default": {
+          "value": "{color.sampark.warning.60}",
+          "comment": "Dark ink on the amber fill: white on warning.60 fails contrast. Designer ruling 2026-12-04"
+        },
+        "hover": { "value": "{color.sampark.warning.80}" },
+        "active": { "value": "{color.sampark.warning.80}" },
+        "text": { "value": "{color.sampark.mono.100}" }
+      },
       "disabled": {
         "background": {
           "value": "#f3eaea",
@@ -1226,6 +1244,18 @@
           }
         }
       },
+      "info": {
+        "background": {
+          "value": "{color.sampark.info.10}",
+          "comment": "Mirrors the success tier on the info ramp. Designer ruling 2026-12-04"
+        },
+        "border": {
+          "value": "{color.sampark.info.40}"
+        },
+        "borderHover": {
+          "value": "{color.sampark.info.60}"
+        }
+      },
       "success": {
         "background": {
           "value": "{color.sampark.success.10}",
@@ -2021,6 +2051,16 @@
         "value": "1.4",
         "comment": "40px x 1.4 = 56px VISUAL. Deliberately a scale, not a width change: the active step is genuinely 56px, a hovered one only looks it, so neighbours never reflow."
       }
+    }
+  },
+  "navbar": {
+    "menuButton": {
+      "background": {
+        "value": "#fbc02d",
+        "comment": "Indigo topbar chevron yellow — belongs to the topbar theme, not the Sampark palette. Designer ruling 2026-12-04"
+      },
+      "hoverBackground": { "value": "#d3a126" },
+      "textColor": { "value": "#212121" }
     }
   }
 }

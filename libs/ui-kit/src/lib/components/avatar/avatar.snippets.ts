@@ -346,6 +346,25 @@ export default function MyBkyStatuses() {
   // against a running Storybook. Left as a gap rather than a weakened guard;
   // recorded in BRAIN.md.
   HtmlCssTypes: {
+    primeng: `<!-- No component here on purpose: these are the plain classes, which is what
+     a template reaches for when the avatar sits inside markup it already owns.
+     Use <baps-avatar> (the Types example) when it is a component. -->
+<div style="display: flex; gap: var(--space-4); align-items: center">
+  <span
+    class="baps-avatar-html baps-avatar-html--m baps-avatar-html--circle"
+    role="img"
+    aria-label="Aditya Tripathi"
+  >AT</span>
+  <span class="baps-avatar-html baps-avatar-html--m baps-avatar-html--circle" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="5" />
+      <path d="M20 21a8 8 0 0 0-16 0" />
+    </svg>
+  </span>
+  <span class="baps-avatar-html baps-avatar-html--m baps-avatar-html--circle">
+    <img src="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" alt="Amy Elsner">
+  </span>
+</div>`,
     react: `${SETUP}
 
 /* No component here on purpose: these are the plain classes, which is what

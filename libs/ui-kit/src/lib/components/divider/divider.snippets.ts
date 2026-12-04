@@ -41,6 +41,7 @@ export const dividerSnippets: Record<string, SnippetSet> = {
     ),
   },
   SamparkHeaderSeparator: {
+    primeng: `<baps-divider layout="vertical" brand="sampark" />`,
     ...examples(
       'SamparkHeaderSeparator',
       '<BapsDivider layout="vertical" brand="sampark" />',

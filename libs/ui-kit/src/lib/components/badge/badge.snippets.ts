@@ -19,6 +19,7 @@ import { BapsBadge, BapsButton, BapsOverlayBadge } from '@org/ui-kit-react';`;
 
 export const badgeSnippets: Record<string, SnippetSet> = {
   Playground: {
+    primeng: `<baps-badge value="8" />`,
     react: `${SETUP}
 
 export function Playground() {
@@ -35,6 +36,15 @@ export default function Playground() {
 }`,
   },
   Severities: {
+    primeng: `<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+  <baps-badge value="8" />
+  <baps-badge value="8" severity="secondary" />
+  <baps-badge value="8" severity="success" />
+  <baps-badge value="8" severity="info" />
+  <baps-badge value="8" severity="warn" />
+  <baps-badge value="8" severity="danger" />
+  <baps-badge value="8" severity="contrast" />
+</div>`,
     react: `${SETUP}
 
 export function Severities() {
@@ -67,6 +77,12 @@ export default function Severities() {
 }`,
   },
   Sizes: {
+    primeng: `<div style="display: flex; gap: 12px; align-items: center;">
+  <baps-badge value="8" badgeSize="small" />
+  <baps-badge value="8" />
+  <baps-badge value="8" badgeSize="large" />
+  <baps-badge value="8" badgeSize="xlarge" />
+</div>`,
     react: `${SETUP}
 
 export function Sizes() {
@@ -93,6 +109,13 @@ export default function Sizes() {
 }`,
   },
   Sampark: {
+    primeng: `<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+  <baps-badge value="8" brand="sampark" />
+  <baps-badge value="8" severity="success" brand="sampark" />
+  <baps-badge value="8" severity="danger" brand="sampark" />
+  <baps-badge value="8" badgeSize="small" brand="sampark" />
+  <baps-badge value="8" badgeSize="large" brand="sampark" />
+</div>`,
     react: `${SETUP}
 
 export function Sampark() {
@@ -121,6 +144,18 @@ export default function Sampark() {
 }`,
   },
   SamparkTypes: {
+    primeng: `<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+  <baps-badge value="8" type="notification" brand="sampark" />
+  <baps-badge value="8" type="counts" brand="sampark" />
+  <baps-badge value="8" type="disable" brand="sampark" />
+  <baps-badge value="99+" type="notification" brand="sampark" />
+</div>
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 16px;">
+  <baps-badge value="8" type="notification" badgeSize="small" brand="sampark" />
+  <baps-badge value="8" type="notification" brand="sampark" />
+  <baps-badge value="8" type="notification" badgeSize="large" brand="sampark" />
+  <baps-badge value="8" type="notification" badgeSize="xlarge" brand="sampark" />
+</div>`,
     react: `${SETUP}
 
 export function SamparkTypes() {
@@ -163,6 +198,16 @@ export default function SamparkTypes() {
 }`,
   },
   DotAndOverlay: {
+    primeng: `<div style="display: flex; gap: 24px; align-items: center;">
+  <baps-badge severity="success" />
+  <baps-badge severity="danger" />
+  <baps-overlaybadge value="4" severity="danger">
+    <baps-button icon="pi pi-bell" [rounded]="true" [text]="true" severity="secondary" ariaLabel="Notifications" />
+  </baps-overlaybadge>
+  <baps-overlaybadge severity="success">
+    <baps-button icon="pi pi-envelope" [rounded]="true" [text]="true" severity="secondary" ariaLabel="Messages" />
+  </baps-overlaybadge>
+</div>`,
     react: `${SETUP}
 
 export function DotAndOverlay() {

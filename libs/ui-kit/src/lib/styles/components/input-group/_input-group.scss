@@ -93,9 +93,9 @@ baps-input-group .p-inputgroup .p-inputtext {
   text-align: center;
 }
 
-:is(baps-input-group.baps-sampark, .baps-ds-sampark baps-input-group)
-  .p-inputgroup
-  > baps-input-number {
+/* Both brands (designer ruling 2026-12-04; was Sampark-only since 2b1f628):
+   the stepper goes chromeless and joins the group frame. */
+baps-input-group .p-inputgroup > baps-input-number {
   flex: 1 1 auto;
   display: inline-flex;
   min-width: 0;

@@ -21,11 +21,11 @@
   --baps-menu-border: var(--color-mybky-mono-300, #e4ecf1);
   --baps-menu-text: var(--color-mybky-text-primary, #181b1d);
   --baps-menu-radius: var(--radius-mybky-md, 0.5rem);
-  /* No MyBKY dropdown-shadow token exists (Sampark has
-     --shadow-sampark-dropdown). Open design decision in BRAIN.md. */
-  --baps-menu-shadow:
+  --baps-menu-shadow: var(
+    --shadow-mybky-dropdown,
     0 4px 6px -1px rgba(24, 27, 29, 0.06),
-    0 10px 24px -4px rgba(24, 27, 29, 0.1);
+    0 10px 24px -4px rgba(24, 27, 29, 0.1)
+  );
 
   background: var(--baps-menu-bg);
   color: var(--baps-menu-text);
@@ -46,8 +46,7 @@
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  /* No letter-spacing token exists. Open design decision in BRAIN.md. */
-  letter-spacing: 0.04em;
+  letter-spacing: var(--font-letter-spacing-wide, 0.04em);
   padding: var(--space-2) var(--space-4) var(--space-1);
   color: var(--baps-menu-text);
   opacity: 0.6;

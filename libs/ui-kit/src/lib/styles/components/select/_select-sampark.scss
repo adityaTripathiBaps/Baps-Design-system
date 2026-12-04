@@ -508,7 +508,7 @@
   .p-tree-node-children {
     padding-inline-start: 0 !important;
     margin-inline-start: var(--space-5) !important;
-    border-inline-start: var(--space-0-5) solid
+    border-inline-start: var(--border-width-2, 2px) solid
       var(--color-sampark-border-default, #e1e0e0) !important;
   }
 
@@ -535,7 +535,7 @@
     width: var(--space-4) !important;
     height: var(--space-4) !important;
     flex-basis: var(--space-4) !important;
-    border-radius: var(--space-0-5) !important;
+    border-radius: var(--radius-sampark-xs, 0.125rem) !important;
     color: var(--color-sampark-text-placeholder, #979493) !important;
   }
 

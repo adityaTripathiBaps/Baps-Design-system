@@ -171,10 +171,8 @@
  * than flattened: a font-weight token, a separate 2xl weight, and per-size
  * radii (--radius-xl, --radius2xl) where MyBKY has one radius for every size.
  *
- * NOT fixed, and the one gap: there is no --avatar-sampark-info-* tier. The
- * other five variants all have one. &--info is left on the MyBKY colours and
- * listed in meeting-summary.md for design, rather than borrowed from a
- * neighbouring variant.
+ * &--info uses the --avatar-sampark-info-* tier added 2026-12-04 (designer
+ * ruling): info.10 / info.40 / info.60, mirroring the success tier.
  */
 .baps-avatar-html.baps-sampark,
 .baps-ds-sampark .baps-avatar-html {
@@ -283,6 +281,14 @@
   background: var(--avatar-sampark-warning-background);
   color: var(--avatar-sampark-text);
   --baps-avatar-border-hover: var(--avatar-sampark-warning-border-hover);
+}
+
+.baps-avatar-html--info.baps-sampark,
+.baps-ds-sampark .baps-avatar-html--info {
+  border-color: var(--avatar-sampark-info-border);
+  background: var(--avatar-sampark-info-background);
+  color: var(--avatar-sampark-text);
+  --baps-avatar-border-hover: var(--avatar-sampark-info-border-hover);
 }
 
 /* A photo renders clean in Sampark too, as baps-avatar's image type (0px

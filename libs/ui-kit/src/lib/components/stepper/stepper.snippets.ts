@@ -27,6 +27,34 @@ const SETUP = setupFor('stepper', true);
 
 export const stepperSnippets: Record<string, SnippetSet> = {
   Default: {
+    primeng: `<div style="width:56rem; max-width:100%">
+  <baps-stepper [value]="2">
+    <baps-step [value]="1" label="Basic Info" icon="info-circle" status="completed">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
+    </baps-step>
+    <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Eligibility panel</div>
+    </baps-step>
+    <baps-step [value]="3" label="Payment" icon="wallet-money">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
+    </baps-step>
+    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
+    </baps-step>
+    <baps-step [value]="5" label="Rooming" icon="bedside-table">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Rooming panel</div>
+    </baps-step>
+    <baps-step [value]="6" label="Daycare" icon="confetti">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Daycare panel</div>
+    </baps-step>
+    <baps-step [value]="7" label="Forms" icon="clipboard-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Forms panel</div>
+    </baps-step>
+    <baps-step [value]="8" label="Features" icon="settings">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Features panel</div>
+    </baps-step>
+  </baps-stepper>
+</div>`,
     react: `${SETUP}
 
 import { useState } from 'react';
@@ -87,6 +115,28 @@ export default function Default() {
 }`,
   },
   States: {
+    primeng: `<div style="width:56rem; max-width:100%">
+  <baps-stepper [value]="2">
+    <baps-step [value]="1" label="Completed" icon="info-circle" status="completed">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Completed panel</div>
+    </baps-step>
+    <baps-step [value]="2" label="Active" icon="checklist">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Active panel</div>
+    </baps-step>
+    <baps-step [value]="3" label="In Progress" icon="wallet-money" status="in-progress">
+      <div style="padding:1.5rem 0; font-size:0.875rem">In Progress panel</div>
+    </baps-step>
+    <baps-step [value]="4" label="Invalid" icon="bill-list" status="invalid" [required]="true">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Invalid panel</div>
+    </baps-step>
+    <baps-step [value]="5" label="Default" icon="bedside-table">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Default panel</div>
+    </baps-step>
+    <baps-step [value]="6" label="Locked" icon="settings" [locked]="true">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Locked panel</div>
+    </baps-step>
+  </baps-stepper>
+</div>`,
     react: `${SETUP}
 
 export function States() {
@@ -135,6 +185,34 @@ export function States() {
 }`,
   },
   ActiveAndCompleted: {
+    primeng: `<div style="width:56rem; max-width:100%">
+  <baps-stepper [value]="1">
+    <baps-step [value]="1" label="Basic Info" icon="info-circle" status="completed">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
+    </baps-step>
+    <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Eligibility panel</div>
+    </baps-step>
+    <baps-step [value]="3" label="Payment" icon="wallet-money">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
+    </baps-step>
+    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
+    </baps-step>
+    <baps-step [value]="5" label="Rooming" icon="bedside-table">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Rooming panel</div>
+    </baps-step>
+    <baps-step [value]="6" label="Daycare" icon="confetti">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Daycare panel</div>
+    </baps-step>
+    <baps-step [value]="7" label="Forms" icon="clipboard-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Forms panel</div>
+    </baps-step>
+    <baps-step [value]="8" label="Features" icon="settings">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Features panel</div>
+    </baps-step>
+  </baps-stepper>
+</div>`,
     react: `${SETUP}
 
 export function ActiveAndCompleted() {
@@ -183,6 +261,34 @@ export function ActiveAndCompleted() {
 }`,
   },
   RequiredSteps: {
+    primeng: `<div style="width:56rem; max-width:100%">
+  <baps-stepper [value]="1">
+    <baps-step [value]="1" label="Basic Info" icon="info-circle" [required]="true">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
+    </baps-step>
+    <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Eligibility panel</div>
+    </baps-step>
+    <baps-step [value]="3" label="Payment" icon="wallet-money">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
+    </baps-step>
+    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
+    </baps-step>
+    <baps-step [value]="5" label="Rooming" icon="bedside-table">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Rooming panel</div>
+    </baps-step>
+    <baps-step [value]="6" label="Daycare" icon="confetti">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Daycare panel</div>
+    </baps-step>
+    <baps-step [value]="7" label="Forms" icon="clipboard-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Forms panel</div>
+    </baps-step>
+    <baps-step [value]="8" label="Features" icon="settings">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Features panel</div>
+    </baps-step>
+  </baps-stepper>
+</div>`,
     react: `${SETUP}
 
 export function RequiredSteps() {
@@ -225,6 +331,34 @@ export function RequiredSteps() {
 }`,
   },
   Linear: {
+    primeng: `<div style="width:56rem; max-width:100%">
+  <baps-stepper [value]="1" [linear]="true">
+    <baps-step [value]="1" label="Basic Info" icon="info-circle" status="completed">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
+    </baps-step>
+    <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Eligibility panel</div>
+    </baps-step>
+    <baps-step [value]="3" label="Payment" icon="wallet-money">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
+    </baps-step>
+    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
+    </baps-step>
+    <baps-step [value]="5" label="Rooming" icon="bedside-table">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Rooming panel</div>
+    </baps-step>
+    <baps-step [value]="6" label="Daycare" icon="confetti">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Daycare panel</div>
+    </baps-step>
+    <baps-step [value]="7" label="Forms" icon="clipboard-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Forms panel</div>
+    </baps-step>
+    <baps-step [value]="8" label="Features" icon="settings">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Features panel</div>
+    </baps-step>
+  </baps-stepper>
+</div>`,
     react: `${SETUP}
 
 export function Linear() {
@@ -261,6 +395,34 @@ export function Linear() {
 }`,
   },
   FirstStep: {
+    primeng: `<div style="width:56rem; max-width:100%">
+  <baps-stepper [value]="1">
+    <baps-step [value]="1" label="Basic Info" icon="info-circle">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
+    </baps-step>
+    <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Eligibility panel</div>
+    </baps-step>
+    <baps-step [value]="3" label="Payment" icon="wallet-money">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
+    </baps-step>
+    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
+    </baps-step>
+    <baps-step [value]="5" label="Rooming" icon="bedside-table">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Rooming panel</div>
+    </baps-step>
+    <baps-step [value]="6" label="Daycare" icon="confetti">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Daycare panel</div>
+    </baps-step>
+    <baps-step [value]="7" label="Forms" icon="clipboard-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Forms panel</div>
+    </baps-step>
+    <baps-step [value]="8" label="Features" icon="settings">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Features panel</div>
+    </baps-step>
+  </baps-stepper>
+</div>`,
     react: `${SETUP}
 
 export function FirstStep() {
@@ -297,6 +459,32 @@ export function FirstStep() {
 }`,
   },
   Numbered: {
+    primeng: `<div style="width:40rem; max-width:100%">
+  <p-stepper bapsStepper [value]="2">
+    <p-step-list>
+      <p-step [value]="1">Details</p-step>
+      <p-step [value]="2">Departments</p-step>
+      <p-step [value]="3">Review</p-step>
+    </p-step-list>
+    <p-step-panels>
+      <p-step-panel [value]="1">
+        <ng-template #content>
+          <div style="padding:1.5rem 0; font-size:0.875rem">Name the template and pick its type.</div>
+        </ng-template>
+      </p-step-panel>
+      <p-step-panel [value]="2">
+        <ng-template #content>
+          <div style="padding:1.5rem 0; font-size:0.875rem">Choose which departments it applies to.</div>
+        </ng-template>
+      </p-step-panel>
+      <p-step-panel [value]="3">
+        <ng-template #content>
+          <div style="padding:1.5rem 0; font-size:0.875rem">Check everything, then publish.</div>
+        </ng-template>
+      </p-step-panel>
+    </p-step-panels>
+  </p-stepper>
+</div>`,
     react: `${SETUP}
 
 export function Numbered() {
@@ -333,6 +521,32 @@ export function Numbered() {
 }`,
   },
   NumberedSampark: {
+    primeng: `<div style="width:40rem; max-width:100%">
+  <p-stepper bapsStepper brand="sampark" [value]="2">
+    <p-step-list>
+      <p-step [value]="1">Details</p-step>
+      <p-step [value]="2">Departments</p-step>
+      <p-step [value]="3">Review</p-step>
+    </p-step-list>
+    <p-step-panels>
+      <p-step-panel [value]="1">
+        <ng-template #content>
+          <div style="padding:1.5rem 0; font-size:0.875rem">Name the template and pick its type.</div>
+        </ng-template>
+      </p-step-panel>
+      <p-step-panel [value]="2">
+        <ng-template #content>
+          <div style="padding:1.5rem 0; font-size:0.875rem">Choose which departments it applies to.</div>
+        </ng-template>
+      </p-step-panel>
+      <p-step-panel [value]="3">
+        <ng-template #content>
+          <div style="padding:1.5rem 0; font-size:0.875rem">Check everything, then publish.</div>
+        </ng-template>
+      </p-step-panel>
+    </p-step-panels>
+  </p-stepper>
+</div>`,
     react: `${SETUP}
 
 export function NumberedSampark() {
@@ -373,6 +587,25 @@ export function NumberedSampark() {
 }`,
   },
   Wrapper: {
+    primeng: `<div style="width:56rem; max-width:100%">
+  <baps-stepper [value]="2">
+    <baps-step [value]="1" label="Basic Info" icon="info-circle" status="completed">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
+    </baps-step>
+    <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Eligibility panel</div>
+    </baps-step>
+    <baps-step [value]="3" label="Payment" icon="wallet-money">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
+    </baps-step>
+    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
+    </baps-step>
+    <baps-step [value]="5" label="Features" icon="settings" [locked]="true">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Features panel</div>
+    </baps-step>
+  </baps-stepper>
+</div>`,
     react: `${SETUP}
 
 import { useState } from 'react';
@@ -455,6 +688,19 @@ export default function Wrapper() {
 }`,
   },
   WrapperNumbered: {
+    primeng: `<div style="width:40rem; max-width:100%">
+  <baps-stepper [value]="2">
+    <baps-step [value]="1" label="Details">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Name the template and pick its type.</div>
+    </baps-step>
+    <baps-step [value]="2" label="Departments">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Choose which departments it applies to.</div>
+    </baps-step>
+    <baps-step [value]="3" label="Review">
+      <div style="padding:1.5rem 0; font-size:0.875rem">Check everything, then publish.</div>
+    </baps-step>
+  </baps-stepper>
+</div>`,
     react: `${SETUP}
 
 import { useState } from 'react';

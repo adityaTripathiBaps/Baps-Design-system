@@ -13,11 +13,11 @@ implemented. Documentation snippets do not count.
   Alert, Card, Divider, Spinner, Skeleton, FloatLabel, IconField, InputIcon,
   Message, InputText, Textarea, Checkbox, Radio, Toggle Switch, Input Group,
   Segmented.
-- PARTIAL: Link — serious `color-contrast`. MyBKY #5f78b8 is 4.32:1 and
-  Sampark #c96868 is 3.71:1 against white, both under AA's 4.5:1 for normal
-  text. The compliant step in each ramp is already the hover colour, so fixing
-  it means moving the whole link state ramp — and Sampark runs out of steps.
-  Blocked on a designer.
+- PARTIAL: Link — the `color-contrast` blocker is fixed in the shared CSS by
+  designer ruling 2026-12-04: rest is now MyBKY #4c6095 (6.15:1) / Sampark
+  #b44141 (5.57:1), and success/warning links use new AA `text` steps. The
+  ratios are computed, not yet axe-verified. Mark DONE after a clean
+  `a11y-audit` run against Storybook.
 - DONE (React) / open (Angular): Progress Bar. The REACT component is clean on
   all three findings and asserted in tests — its own markup omits
   `aria-value*` when indeterminate, which is the PrimeNG defect, and

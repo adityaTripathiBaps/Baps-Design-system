@@ -25,9 +25,9 @@ baps-chips-input .baps-chips-input__control {
   color: var(--input-text-filled);
   list-style: none;
   transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease,
-    background 150ms ease;
+    border-color var(--motion-duration-base, 150ms) ease,
+    box-shadow var(--motion-duration-base, 150ms) ease,
+    background var(--motion-duration-base, 150ms) ease;
 }
 
 baps-chips-input .baps-chips-input__control:hover:not(.p-disabled) {
@@ -46,11 +46,10 @@ baps-chips-input .baps-chips-input__control.p-disabled {
   cursor: not-allowed;
 }
 
-/* 4rem. The space scale stops at --space-10 and has no 64px step, so the
-   width is computed from an existing token rather than invented. */
+/* 4rem minimum input slot (--space-16, designer ruling 2026-12-04). */
 baps-chips-input .p-autocomplete {
-  flex: 1 1 calc(var(--space-8) * 2);
-  min-width: calc(var(--space-8) * 2);
+  flex: 1 1 var(--space-16, 4rem);
+  min-width: var(--space-16, 4rem);
   width: auto;
 }
 
@@ -72,8 +71,8 @@ baps-chips-input .p-autocomplete-chip-item {
 
 baps-chips-input .p-autocomplete-input-chip {
   display: flex;
-  flex: 1 1 calc(var(--space-8) * 2);
-  min-width: calc(var(--space-8) * 2);
+  flex: 1 1 var(--space-16, 4rem);
+  min-width: var(--space-16, 4rem);
 }
 
 baps-chips-input .p-autocomplete-input-chip .p-autocomplete-input {

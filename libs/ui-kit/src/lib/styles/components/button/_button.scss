@@ -55,7 +55,7 @@
  *
  * The severities that have BAPS tokens, and no others. MyBKY: primary,
  * secondary, danger, warn, plus the two ghosts. Sampark: primary, secondary,
- * ghost, link. PrimeNG's success / info / help / contrast carry no `--button-*`
+ * danger, warn, ghost, link. PrimeNG's success / info / help / contrast carry no `--button-*`
  * token in this design system, so they are not invented here.
  */
 
@@ -328,6 +328,43 @@
 .baps-button.baps-sampark.baps-button--secondary:hover:not(:disabled),
 .baps-ds-sampark .baps-button.baps-button--secondary:hover:not(:disabled) {
   background-color: var(--button-sampark-secondary-hover);
+}
+
+/* Danger and warn — button.sampark.danger/warning.* (designer ruling
+   2026-12-04). Danger is primary maroon, as SPM dev ships it; warn is the
+   amber fill with Mono/100 ink. background-image: none drops the MyBKY
+   gradient the unscoped .baps-button--danger/--warn rules set. */
+.baps-button.baps-sampark.baps-button--danger,
+.baps-ds-sampark .baps-button.baps-button--danger {
+  background-image: none;
+  background-color: var(--button-sampark-danger-default, #c96868);
+  color: var(--button-sampark-danger-text, #ffffff);
+}
+
+.baps-button.baps-sampark.baps-button--danger:hover:not(:disabled),
+.baps-ds-sampark .baps-button.baps-button--danger:hover:not(:disabled) {
+  background-image: none;
+  background-color: var(--button-sampark-danger-hover, #b44141);
+}
+
+.baps-button.baps-sampark.baps-button--danger:active:not(:disabled),
+.baps-ds-sampark .baps-button.baps-button--danger:active:not(:disabled) {
+  background-color: var(--button-sampark-danger-active, #873030);
+}
+
+.baps-button.baps-sampark.baps-button--warn,
+.baps-ds-sampark .baps-button.baps-button--warn {
+  background-image: none;
+  background-color: var(--button-sampark-warning-default, #faab38);
+  color: var(--button-sampark-warning-text, #151414);
+}
+
+.baps-button.baps-sampark.baps-button--warn:hover:not(:disabled),
+.baps-ds-sampark .baps-button.baps-button--warn:hover:not(:disabled),
+.baps-button.baps-sampark.baps-button--warn:active:not(:disabled),
+.baps-ds-sampark .baps-button.baps-button--warn:active:not(:disabled) {
+  background-image: none;
+  background-color: var(--button-sampark-warning-hover, #e08705);
 }
 
 .baps-button.baps-sampark.baps-button--ghost-primary,

@@ -47,6 +47,66 @@ export const accordionSnippets: Record<string, SnippetSet> = {
   // the control's own top border already draws the rule; leaving it on is
   // the 89px-instead-of-88px row in the Figma frames.
   FilterPanel: {
+    primeng: `<div style="width: 452px">
+  <baps-accordion [multiple]="true" [value]="['category', 'visit', 'response', 'submitted', 'status']">
+    <baps-accordion-panel value="category" label="Category" [count]="2" [divider]="false">
+      <baps-multi-select
+        ariaLabel="Filter values"
+        display="chip"
+        optionLabel="name"
+        appendTo="body"
+        placeholder="Select categories"
+        [options]="categories"
+        [(ngModel)]="category"
+      ></baps-multi-select>
+    </baps-accordion-panel>
+
+    <baps-accordion-panel value="visit" label="Was the Sampark visit completed successfully?" [count]="2">
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-checkbox label="Yes" [(ngModel)]="visitYes" /></div>
+        <div class="baps-accordion-cell"><baps-checkbox label="No" [(ngModel)]="visitNo" /></div>
+      </div>
+    </baps-accordion-panel>
+
+    <baps-accordion-panel value="response" label="How was the overall response from the family?" [count]="1" [divider]="false">
+      <baps-multi-select
+        ariaLabel="Filter values"
+        display="chip"
+        optionLabel="name"
+        appendTo="body"
+        placeholder="Select response"
+        [options]="responses"
+        [(ngModel)]="response"
+      ></baps-multi-select>
+    </baps-accordion-panel>
+
+    <baps-accordion-panel value="submitted" label="Submitted At" [count]="1">
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="week" label="Last Week" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="month" label="Last Month" [(ngModel)]="period" /></div>
+      </div>
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="quarter" label="Last Quarter" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="6month" label="Last 6 Month" [(ngModel)]="period" /></div>
+      </div>
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="custom" label="Custom Date Range" [(ngModel)]="period" /></div>
+      </div>
+      <div class="baps-accordion-daterange">
+        <baps-datepicker appendTo="body" ariaLabel="From date" [(ngModel)]="from"></baps-datepicker>
+        <span aria-hidden="true">-</span>
+        <baps-datepicker appendTo="body" ariaLabel="To date" [(ngModel)]="to"></baps-datepicker>
+      </div>
+    </baps-accordion-panel>
+
+    <baps-accordion-panel value="status" label="Status" [count]="4">
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-checkbox label="Complete" [(ngModel)]="complete" /></div>
+        <div class="baps-accordion-cell"><baps-checkbox label="Pending" [(ngModel)]="pending" /></div>
+      </div>
+    </baps-accordion-panel>
+  </baps-accordion>
+</div>`,
     react: `${SETUP}
 
 import { useState } from 'react';
@@ -384,6 +444,46 @@ export default function FilterPanel() {
 }`,
   },
   Default: {
+    primeng: `<div style="width: 452px">
+  <p-accordion bapsAccordion value="region">
+    <p-accordion-panel value="region">
+      <p-accordion-header>
+        <span class="baps-accordion-count" aria-hidden="true">3</span>
+        <span class="baps-accordion-label">Region</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <span class="baps-accordion-divider"></span>
+          <div style="padding: 0 0.5rem">Ahmedabad, London, Nairobi</div>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+    <p-accordion-panel value="sabha">
+      <p-accordion-header>
+        <span class="baps-accordion-count" aria-hidden="true">2</span>
+        <span class="baps-accordion-label">Sabha</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <span class="baps-accordion-divider"></span>
+          <div style="padding: 0 0.5rem">Yuva Sabha, Bal Sabha</div>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+    <p-accordion-panel value="status">
+      <p-accordion-header>
+        <span class="baps-accordion-count" aria-hidden="true">4</span>
+        <span class="baps-accordion-label">Status</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <span class="baps-accordion-divider"></span>
+          <div style="padding: 0 0.5rem">Complete, Pending, Draft, Archived</div>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+  </p-accordion>
+</div>`,
     react: `${SETUP}
 
 import { BapsAccordion, BapsAccordionPanel } from '@org/ui-kit-react';
@@ -434,6 +534,44 @@ export default function Accordion() {
 }`,
   },
   Multiple: {
+    primeng: `<div style="width: 452px">
+  <p-accordion bapsAccordion [multiple]="true" [value]="['region', 'status']">
+    <p-accordion-panel value="region">
+      <p-accordion-header>
+        <span class="baps-accordion-count" aria-hidden="true">2</span>
+        <span class="baps-accordion-label">Region</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <baps-multi-select
+            ariaLabel="Filter values"
+            display="chip"
+            optionLabel="name"
+            appendTo="body"
+            placeholder="Select regions"
+            [options]="regions"
+            [(ngModel)]="region"
+          ></baps-multi-select>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+    <p-accordion-panel value="status">
+      <p-accordion-header>
+        <span class="baps-accordion-count" aria-hidden="true">2</span>
+        <span class="baps-accordion-label">Status</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <span class="baps-accordion-divider"></span>
+          <div class="baps-accordion-row">
+            <div class="baps-accordion-cell"><baps-checkbox label="Complete" [(ngModel)]="complete" /></div>
+            <div class="baps-accordion-cell"><baps-checkbox label="Pending" [(ngModel)]="pending" /></div>
+          </div>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+  </p-accordion>
+</div>`,
     react: `${SETUP}
 
 import { BapsAccordion, BapsAccordionPanel } from '@org/ui-kit-react';
@@ -478,6 +616,32 @@ export default function AccordionMultiple() {
 }`,
   },
   WithoutCount: {
+    primeng: `<div style="width: 452px">
+  <p-accordion bapsAccordion value="about">
+    <p-accordion-panel value="about">
+      <p-accordion-header>
+        <span class="baps-accordion-label">About this event</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <span class="baps-accordion-divider"></span>
+          <div style="padding: 0 0.5rem">Projected content, no tally.</div>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+    <p-accordion-panel value="terms">
+      <p-accordion-header>
+        <span class="baps-accordion-label">Terms</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <span class="baps-accordion-divider"></span>
+          <div style="padding: 0 0.5rem">More projected content.</div>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+  </p-accordion>
+</div>`,
     react: `${SETUP}
 
 import { BapsAccordion, BapsAccordionPanel } from '@org/ui-kit-react';
@@ -512,6 +676,34 @@ export default function AccordionWithoutCount() {
 }`,
   },
   Disabled: {
+    primeng: `<div style="width: 452px">
+  <p-accordion bapsAccordion value="region">
+    <p-accordion-panel value="region">
+      <p-accordion-header>
+        <span class="baps-accordion-count" aria-hidden="true">3</span>
+        <span class="baps-accordion-label">Region</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <span class="baps-accordion-divider"></span>
+          <div style="padding: 0 0.5rem">Ahmedabad, London, Nairobi</div>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+    <p-accordion-panel value="locked" [disabled]="true">
+      <p-accordion-header>
+        <span class="baps-accordion-count" aria-hidden="true">0</span>
+        <span class="baps-accordion-label">Locked section</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <span class="baps-accordion-divider"></span>
+          <div style="padding: 0 0.5rem">Unreachable.</div>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+  </p-accordion>
+</div>`,
     react: `${SETUP}
 
 import { BapsAccordion, BapsAccordionPanel } from '@org/ui-kit-react';
@@ -546,6 +738,36 @@ export default function AccordionDisabled() {
 }`,
   },
   Brands: {
+    primeng: `<div style="display: grid; gap: 1.5rem; width: 452px">
+  <p-accordion bapsAccordion brand="mybky" value="region">
+    <p-accordion-panel value="region">
+      <p-accordion-header>
+        <span class="baps-accordion-count" aria-hidden="true">3</span>
+        <span class="baps-accordion-label">MyBKY</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <span class="baps-accordion-divider"></span>
+          <div style="padding: 0 0.5rem">Mono/10 header, Primary/0 badge.</div>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+  </p-accordion>
+  <p-accordion bapsAccordion brand="sampark" value="region">
+    <p-accordion-panel value="region">
+      <p-accordion-header>
+        <span class="baps-accordion-count" aria-hidden="true">3</span>
+        <span class="baps-accordion-label">Sampark</span>
+      </p-accordion-header>
+      <p-accordion-content>
+        <div class="baps-accordion-body">
+          <span class="baps-accordion-divider"></span>
+          <div style="padding: 0 0.5rem">Mono/10 header, Primary/10% badge.</div>
+        </div>
+      </p-accordion-content>
+    </p-accordion-panel>
+  </p-accordion>
+</div>`,
     react: `${SETUP}
 
 import { BapsAccordion, BapsAccordionPanel } from '@org/ui-kit-react';

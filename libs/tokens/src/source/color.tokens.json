@@ -137,6 +137,10 @@
         "600": {
           "value": "#2a9c68"
         },
+        "text": {
+          "value": "#248458",
+          "comment": "Text-on-white step: same hue as 600, lightness lowered to clear WCAG AA 4.5:1 (4.65). For links and status text, not fills. Designer ruling 2026-12-04"
+        },
         "surface": {
           "value": "#ebfff5",
           "comment": "Avatar status fill — Figma \"success/10\" on node 22465:97983"
@@ -174,6 +178,10 @@
         },
         "80": {
           "value": "#c38222"
+        },
+        "text": {
+          "value": "#9e691c",
+          "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.68). For links and status text, not fills. Designer ruling 2026-12-04"
         },
         "surface": {
           "value": "#fff6eb",
@@ -424,6 +432,10 @@
         "80": {
           "value": "#089152"
         },
+        "text": {
+          "value": "#07854b",
+          "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04"
+        },
         "alpha20": {
           "value": "rgba(23, 181, 108, 0.2)",
           "comment": "Success/80 on the Figma scale (success.60 here) at 20% alpha — transparent overlay, not the opaque .20 tint"
@@ -452,6 +464,10 @@
         },
         "80": {
           "value": "#e08705"
+        },
+        "text": {
+          "value": "#a76404",
+          "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04"
         },
         "alpha20": {
           "value": "rgba(250, 171, 56, 0.2)",

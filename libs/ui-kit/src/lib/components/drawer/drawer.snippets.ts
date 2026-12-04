@@ -28,6 +28,11 @@ const SETUP = setupFor('drawer', true);
 
 export const drawerSnippets: Record<string, SnippetSet> = {
   Playground: {
+    primeng: `<baps-button label="Open drawer" (click)="visible = true" />
+
+<baps-drawer [(visible)]="visible" header="Filters" appendTo="body">
+  <p style="margin: 0">A slide-in panel from the edge of the screen for contextual content.</p>
+</baps-drawer>`,
     react: `${SETUP}
 
 import { useState } from 'react';
@@ -113,6 +118,11 @@ export default function Playground() {
 }`,
   },
   Open: {
+    primeng: `<baps-button label="Open drawer" (click)="visible = true" />
+
+<baps-drawer [(visible)]="visible" header="Filters" appendTo="body">
+  <p style="margin: 0">A slide-in panel from the edge of the screen for contextual content.</p>
+</baps-drawer>`,
     react: `${SETUP}
 
 export function Open() {
@@ -141,6 +151,63 @@ export function Open() {
 }`,
   },
   FilterPanel: {
+    primeng: `<!-- In the component: visible = false; open = ['location', 'duration', 'progress'];
+     locations = [{ name: 'Robbinsvile' }, { name: 'Edison' }, { name: 'Parsippany' }];
+     location = [{ name: 'Robbinsvile' }]; period = 'custom';
+     from = new Date(2025, 5, 5); to = new Date(2025, 10, 30); progress = [25, 75]; -->
+<baps-button label="Open filters" (click)="visible = true">
+  <baps-icon name="filter" size="sm" />
+</baps-button>
+
+<baps-drawer [(visible)]="visible" header="Filters" width="max(31.25rem, 26.05vw)" appendTo="body">
+  <div drawer-actions>
+    <baps-button label="Clear All" severity="secondary" [outlined]="true" />
+    <baps-button label="Apply" />
+  </div>
+
+  <baps-accordion [multiple]="true" [value]="open">
+    <baps-accordion-panel value="location" label="Location" [count]="location.length" [clearable]="true" (clear)="location = []" [divider]="false">
+      <baps-multi-select
+        display="chip" optionLabel="name"
+        placeholder="Select location" [options]="locations" [(ngModel)]="location"
+      ></baps-multi-select>
+    </baps-accordion-panel>
+
+    <baps-accordion-panel value="duration" label="Duration" [count]="1">
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="week" label="Last Week" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="month" label="Last Month" [(ngModel)]="period" /></div>
+      </div>
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="quarter" label="Last Quarter" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="6month" label="Last 6 Month" [(ngModel)]="period" /></div>
+      </div>
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="custom" label="Custom Date Range" [(ngModel)]="period" /></div>
+      </div>
+      <div class="baps-accordion-daterange">
+        <baps-datepicker dateFormat="dd M, yy" [showIcon]="true" iconDisplay="input" ariaLabel="From date" [(ngModel)]="from"></baps-datepicker>
+        <span aria-hidden="true">-</span>
+        <baps-datepicker dateFormat="dd M, yy" [showIcon]="true" iconDisplay="input" ariaLabel="To date" [(ngModel)]="to"></baps-datepicker>
+      </div>
+    </baps-accordion-panel>
+
+    <baps-accordion-panel value="progress" label="Sampark Progress" [count]="1">
+      <div class="baps-accordion-slider">
+        <baps-slider [range]="true" [(ngModel)]="progress" ariaLabel="Sampark progress range" />
+      </div>
+      <div class="baps-accordion-range">
+        <baps-input-group suffix="%">
+          <input pInputText type="number" aria-label="Minimum progress" [(ngModel)]="progress[0]" />
+        </baps-input-group>
+        <span>To</span>
+        <baps-input-group suffix="%">
+          <input pInputText type="number" aria-label="Maximum progress" [(ngModel)]="progress[1]" />
+        </baps-input-group>
+      </div>
+    </baps-accordion-panel>
+  </baps-accordion>
+</baps-drawer>`,
     react: `${SETUP}
 
 export function FilterPanel() {
@@ -173,6 +240,53 @@ export function FilterPanel() {
 }`,
   },
   Positions: {
+    primeng: `<!-- In the component: open: '' | 'left' | 'right' | 'top' | 'bottom' = ''; -->
+<div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
+  <baps-button label="Left" severity="secondary" [outlined]="true" (click)="open = 'left'" />
+  <baps-button label="Right" severity="secondary" [outlined]="true" (click)="open = 'right'" />
+  <baps-button label="Top" severity="secondary" [outlined]="true" (click)="open = 'top'" />
+  <baps-button label="Bottom" severity="secondary" [outlined]="true" (click)="open = 'bottom'" />
+</div>
+
+<baps-drawer
+  [visible]="open === 'left'"
+  (visibleChange)="open = $event ? 'left' : ''"
+  header="left drawer"
+  position="left"
+  appendTo="body"
+>
+  <p style="margin: 0">Position <code>left</code>.</p>
+</baps-drawer>
+
+<baps-drawer
+  [visible]="open === 'right'"
+  (visibleChange)="open = $event ? 'right' : ''"
+  header="right drawer"
+  position="right"
+  appendTo="body"
+>
+  <p style="margin: 0">Position <code>right</code>.</p>
+</baps-drawer>
+
+<baps-drawer
+  [visible]="open === 'top'"
+  (visibleChange)="open = $event ? 'top' : ''"
+  header="top drawer"
+  position="top"
+  appendTo="body"
+>
+  <p style="margin: 0">Position <code>top</code>.</p>
+</baps-drawer>
+
+<baps-drawer
+  [visible]="open === 'bottom'"
+  (visibleChange)="open = $event ? 'bottom' : ''"
+  header="bottom drawer"
+  position="bottom"
+  appendTo="body"
+>
+  <p style="margin: 0">Position <code>bottom</code>.</p>
+</baps-drawer>`,
     react: `${SETUP}
 
 export function Positions() {
@@ -205,6 +319,23 @@ export function Positions() {
 }`,
   },
   NonDismissible: {
+    primeng: `<baps-button label="Open" (click)="visible = true" />
+
+<baps-drawer
+  [(visible)]="visible"
+  header="Confirm selection"
+  [closable]="false"
+  [dismissible]="false"
+  [closeOnEscape]="false"
+  appendTo="body"
+>
+  <p style="margin: 0">The mask and the Escape key will not close this panel.</p>
+
+  <div drawer-footer style="display: flex; justify-content: flex-end; gap: 0.5rem">
+    <baps-button label="Cancel" severity="secondary" [text]="true" size="small" (click)="visible = false" />
+    <baps-button label="Save" size="small" (click)="visible = false" />
+  </div>
+</baps-drawer>`,
     react: `${SETUP}
 
 export function NonDismissible() {

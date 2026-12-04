@@ -99,6 +99,10 @@
       "caps": {
         "value": "0.05em",
         "comment": "Figma \"Tracking 5%\" — the Caps styles only (Caps/10, /12, /14, /16), which are Semi Bold or Bold"
+      },
+      "wide": {
+        "value": "0.04em",
+        "comment": "Menu submenu header. Designer ruling 2026-12-04"
       }
     }
   }

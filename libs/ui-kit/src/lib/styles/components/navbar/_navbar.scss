@@ -13,14 +13,9 @@
 //
 // Measured on the way through: 0 `.p-` selectors, so this is genuinely
 // standalone and not a PrimeNG skin. Of 21 hex literals, 16 are var()
-// fallbacks. The three below are not, and are the one blocker left here:
-//
-//   --navbar-menu-button-bg        #fbc02d
-//   --navbar-menu-button-hover-bg  #d3a126
-//   --navbar-menu-button-text      #212121
-//
-// They are left exactly as they were. Which tokens they should point at is a
-// design decision, not a mechanical one.
+// fallbacks. The menu-button trio (--navbar-menu-button-bg / -hover-bg /
+// -text) now points at the navbar.menuButton.* tokens, same values
+// (designer ruling 2026-12-04).
 
 /* Every value flows through a --navbar-* variable so a product can
    re-point the bar centrally, same pattern as baps-menu-item. Defaults
@@ -154,11 +149,11 @@ baps-navbar .baps-navbar__mobile-button {
      height; 24px is what clears a 50px bar with the 8px padding. Reconcile
      against Figma if a raster/SVG mark ships. */
   --navbar-logo-height: 24px;
-  /* No token exists for these — the chevron yellow belongs to the indigo
-     topbar theme, not the Sampark palette. Literals, as in _topbar_indigo.scss. */
-  --navbar-menu-button-bg: #fbc02d;
-  --navbar-menu-button-hover-bg: #d3a126;
-  --navbar-menu-button-text: #212121;
+  /* The chevron yellow belongs to the indigo topbar theme, not the Sampark
+     palette; tokenised as navbar.menuButton.* (designer ruling 2026-12-04). */
+  --navbar-menu-button-bg: var(--navbar-menu-button-background, #fbc02d);
+  --navbar-menu-button-hover-bg: var(--navbar-menu-button-hover-background, #d3a126);
+  --navbar-menu-button-text: var(--navbar-menu-button-text-color, #212121);
   --navbar-transition-duration: 0.2s;
 }
 

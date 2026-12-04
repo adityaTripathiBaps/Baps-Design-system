@@ -63,6 +63,23 @@ export const SAMPARK_BUTTON_TOKENS = {
           activeColor: tokens.ButtonSamparkPrimaryText,
           focusRing: { color: '{primary.color}', shadow: 'none' },
         },
+        // Values match button.sampark.danger.* (designer ruling 2026-12-04);
+        // kept on the --color-sampark-primary-* vars so an accent re-point
+        // still reaches danger, which the static token hex would not.
+        //
+        // Warn: button.sampark.warning.* — amber fill with Mono/100 ink,
+        // because white on warning.60 fails contrast.
+        warn: {
+          background: tokens.ButtonSamparkWarningDefault,
+          hoverBackground: tokens.ButtonSamparkWarningHover,
+          activeBackground: tokens.ButtonSamparkWarningActive,
+          borderColor: 'transparent',
+          hoverBorderColor: 'transparent',
+          activeBorderColor: 'transparent',
+          color: tokens.ButtonSamparkWarningText,
+          hoverColor: tokens.ButtonSamparkWarningText,
+          activeColor: tokens.ButtonSamparkWarningText,
+        },
         secondary: {
           background: tokens.ButtonSamparkSecondaryDefault,
           hoverBackground: tokens.ButtonSamparkSecondaryHover,

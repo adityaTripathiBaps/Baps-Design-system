@@ -34,6 +34,7 @@
   --color-mybky-success-50: #d8fdeb;
   --color-mybky-success-400: #40bf84;
   --color-mybky-success-600: #2a9c68;
+  --color-mybky-success-text: #248458; /** Text-on-white step: same hue as 600, lightness lowered to clear WCAG AA 4.5:1 (4.65). For links and status text, not fills. Designer ruling 2026-12-04 */
   --color-mybky-success-surface: #ebfff5; /** Avatar status fill — Figma "success/10" on node 22465:97983 */
   --color-mybky-success-tint: #93ecbb; /** Avatar status border — Figma "success/60" on node 22465:97983 */
   --color-mybky-info-20: #d8e7fd;
@@ -44,6 +45,7 @@
   --color-mybky-warning-20: #fdedd8;
   --color-mybky-warning-60: #e0a652;
   --color-mybky-warning-80: #c38222;
+  --color-mybky-warning-text: #9e691c; /** Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.68). For links and status text, not fills. Designer ruling 2026-12-04 */
   --color-mybky-warning-surface: #fff6eb; /** Avatar status fill — Figma "warning/10" on node 22465:97983 */
   --color-mybky-warning-tint: #ecc893; /** Avatar status border — Figma "warning/60" on node 22465:97983 */
   --color-mybky-text-disabled: #869097;
@@ -110,6 +112,7 @@
   --color-sampark-success-40: #82e3af;
   --color-sampark-success-60: #17b56c; /** core success — progress fill */
   --color-sampark-success-80: #089152;
+  --color-sampark-success-text: #07854b; /** Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04 */
   --color-sampark-success-alpha20: rgba(23, 181, 108, 0.2); /** Success/80 on the Figma scale (success.60 here) at 20% alpha — transparent overlay, not the opaque .20 tint */
   --color-sampark-success-alpha10: rgba(23, 181, 108, 0.1); /** Success/80 on the Figma scale (success.60 here) at 10% alpha — transparent overlay, not the opaque .10 tint */
   --color-sampark-warning-5: #fff9ef;
@@ -118,6 +121,7 @@
   --color-sampark-warning-40: #fcca83;
   --color-sampark-warning-60: #faab38; /** core warning */
   --color-sampark-warning-80: #e08705;
+  --color-sampark-warning-text: #a76404; /** Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04 */
   --color-sampark-warning-alpha20: rgba(250, 171, 56, 0.2); /** Warning/80 on the Figma scale (warning.60 here) at 20% alpha — transparent overlay, not the opaque .20 tint */
   --color-sampark-warning-alpha10: rgba(250, 171, 56, 0.1); /** Warning/80 on the Figma scale (warning.60 here) at 10% alpha — transparent overlay, not the opaque .10 tint */
   --color-sampark-text-placeholder: #979493;
@@ -415,6 +419,9 @@
   --stepper-mybky-locked-opacity: 0.3;
   --stepper-mybky-active-lift: 2.6rem; /** 41.6px. translateY on the icon WRAP, not the button — the button already spends its transform on scale() during hover, so the lift needs its own element. Same amount for the real active step and for a hovered one. */
   --stepper-mybky-hover-scale: 1.4; /** 40px x 1.4 = 56px VISUAL. Deliberately a scale, not a width change: the active step is genuinely 56px, a hovered one only looks it, so neighbours never reflow. */
+  --navbar-menu-button-background: #fbc02d; /** Indigo topbar chevron yellow — belongs to the topbar theme, not the Sampark palette. Designer ruling 2026-12-04 */
+  --navbar-menu-button-hover-background: #d3a126;
+  --navbar-menu-button-text-color: #212121;
   --motion-duration-fast: 120ms;
   --motion-duration-base: 150ms;
   --motion-duration-moderate: 200ms;
@@ -432,6 +439,7 @@
   --shadow-mybky-switch-track: inset 0 0 4px 0 #00000026; /** black @ 15% — same recess as sampark's */
   --shadow-mybky-switch-track-disabled: inset 0 0 4px 0 #0000001a; /** black @ 10% */
   --shadow-mybky-drawer: 0 4px 6px rgba(16,24,40,.06), 0 12px 16px rgba(16,24,40,.12); /** Deeper and softer than card — a drawer floats over the page, a card sits in it. From events-ui .app-drawer. */
+  --shadow-mybky-dropdown: 0 4px 6px -1px rgba(24, 27, 29, 0.06), 0 10px 24px -4px rgba(24, 27, 29, 0.1); /** MyBKY floating menu panel (_menu.scss). Designer ruling 2026-12-04. */
   --shadow-mybky-card-hover: 0 2px 12px rgba(0,0,0,0.08); /** ONLY the dashboard region mini-cards lift on hover. Hero and chart cards deliberately do not — see dashboard.mybky. */
   --shadow-mybky-xs: 0 2px 4px rgba(16,24,40,.12); /** Figma "XS Drop Shadow". Resting elevation for a 40px stepper slot. */
   --shadow-mybky-xl: 0 8px 8px rgba(16,24,40,.06), 0 20px 24px rgba(16,24,40,.12); /** Figma "XL Drop Shadow". The lifted stepper slot — active, and inactive-on-hover. */
@@ -459,15 +467,19 @@
   --space-8: 2rem; /** 32px */
   --space-9: 2.25rem; /** 36px */
   --space-10: 2.5rem; /** 40px */
+  --space-12: 3rem; /** 48px — designer ruling 2026-12-04 */
+  --space-16: 4rem; /** 64px — chips-input minimum input slot. Designer ruling 2026-12-04 */
   --space-0-5: 0.125rem; /** 2px */
   --space-1-5: 0.375rem; /** 6px */
   --space-2-5: 0.625rem; /** 10px */
   --space-3-5: 0.875rem; /** 14px */
   --space-5-5: 1.375rem; /** 22px */
+  --border-width-2: 2px; /** TreeSelect tree guide line. Designer ruling 2026-12-04 */
   --radius-mybky-sm: 0.375rem; /** 6px — checkbox small */
   --radius-mybky-md: 0.5rem; /** 8px — checkbox large, tooltip */
   --radius-mybky-pill: 99px; /** universal shape for buttons, form fields, badges, avatars, switches */
   --radius-mybky-circle: 100px; /** notification count badge */
+  --radius-sampark-xs: 0.125rem; /** 2px — TreeSelect toggle. Designer ruling 2026-12-04 */
   --radius-sampark-sm: 0.1875rem; /** 3px — small elements */
   --radius-sampark-default: 0.25rem; /** 4px — DEFAULT radius for buttons, inputs, badges, avatars — fundamentally different philosophy from mybky's pill shape, see inconsistency-findings */
   --radius-sampark-md: 0.5rem; /** 8px — cards, dialogs, toast */
@@ -496,6 +508,7 @@
   --font-line-height-relaxed: 1.6;
   --font-letter-spacing-none: 0; /** Every style on the Figma sheet except Caps */
   --font-letter-spacing-caps: 0.05em; /** Figma "Tracking 5%" — the Caps styles only (Caps/10, /12, /14, /16), which are Semi Bold or Bold */
+  --font-letter-spacing-wide: 0.04em; /** Menu submenu header. Designer ruling 2026-12-04 */
   --color-mybky-blue-alpha10: rgb(from var(--color-mybky-blue-600) r g b / 0.1); /** Primary/60 at 10% alpha. Relative colour, not a literal: the channels are READ OFF the reference, so a runtime change to blue.600 carries through. Same value as the rgba(95,120,184,0.1) it replaces. Consumed by button.mybky.primary.disabled and primaryGhost.hover. */
   --color-mybky-blue-alpha20: rgb(from var(--color-mybky-blue-400) r g b / 0.2); /** Primary/40 at 20% alpha — the tinted ring on a primary tag. Base is 400, NOT 600: the border is a lighter step than the fill. Same value as the #9fadd933 it replaces. */
   --color-mybky-text-primary: var(--color-mybky-mono-900);
@@ -588,6 +601,14 @@
   --button-sampark-secondary-ghost-hover: var(--color-sampark-mono-alpha4); /** Figma node 13197:92094 (Secondary Ghost / Hover) references Mono/20% Black #1514140A — exactly color.sampark.mono.alpha4. Mirrors button.mybky.secondaryGhost.hover, which is the same 4% ink tint on the mybky mono ramp. */
   --button-sampark-secondary-ghost-text: var(--color-sampark-mono-100); /** Figma node 13197:92066 (Secondary Ghost / Default) — Mono/100 #151414. Sampark had no secondaryGhost block at all, so 8 of the 44 Button cells fell through to PrimeNG's stock text-secondary colours. */
   --button-sampark-link-text: var(--color-sampark-primary-60); /** p-button-link — underline on hover, spm-ui only variant */
+  --button-sampark-danger-default: var(--color-sampark-primary-60); /** SPM dev renders a danger button ("Discard Changes", p-button-danger) in primary maroon, measured 2026-11-18. The token formalises what ships. Designer ruling 2026-12-04 */
+  --button-sampark-danger-hover: var(--color-sampark-primary-80);
+  --button-sampark-danger-active: var(--color-sampark-primary-100);
+  --button-sampark-danger-text: var(--color-sampark-mono-0);
+  --button-sampark-warning-default: var(--color-sampark-warning-60); /** Dark ink on the amber fill: white on warning.60 fails contrast. Designer ruling 2026-12-04 */
+  --button-sampark-warning-hover: var(--color-sampark-warning-80);
+  --button-sampark-warning-active: var(--color-sampark-warning-80);
+  --button-sampark-warning-text: var(--color-sampark-mono-100);
   --button-sampark-disabled-border: var(--color-sampark-mono-borders);
   --button-sampark-disabled-text: var(--color-sampark-mono-40);
   --form-field-mybky-border-radius: var(--radius-mybky-pill);
@@ -683,6 +704,9 @@
   --avatar-sampark-warning-background: var(--color-sampark-warning-10); /** #fef4e6 */
   --avatar-sampark-warning-border: var(--color-sampark-warning-40);
   --avatar-sampark-warning-border-hover: var(--color-sampark-warning-80);
+  --avatar-sampark-info-background: var(--color-sampark-info-10); /** Mirrors the success tier on the info ramp. Designer ruling 2026-12-04 */
+  --avatar-sampark-info-border: var(--color-sampark-info-40);
+  --avatar-sampark-info-border-hover: var(--color-sampark-info-60);
   --avatar-sampark-success-background: var(--color-sampark-success-10); /** #e8fcf0 — Figma node 13197:90388 (Icon Success / Default) labels this 'Success/20', but its VALUE is our success.10. Matched by value, not by name: Figma's success ramp labels sit one step above ours (its 'Success/80' #17b56c is our success.60). */
   --avatar-sampark-success-border: var(--color-sampark-success-40); /** #82e3af — Figma 'Success/60'. */
   --avatar-sampark-success-border-hover: var(--color-sampark-success-60); /** #17b56c — node 13197:90412 (Icon Success / Hover) drops the mid step and uses Figma 'Success/80'. */
