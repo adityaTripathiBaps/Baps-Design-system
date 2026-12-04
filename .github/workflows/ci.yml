@@ -1,9 +1,10 @@
 name: CI
 
+# Every branch push, so a branch is checked before a PR exists. A PR runs off
+# the same push, so there is no separate pull_request trigger to run it twice.
 on:
-  pull_request:
   push:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
