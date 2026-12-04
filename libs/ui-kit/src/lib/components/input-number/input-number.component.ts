@@ -154,12 +154,12 @@ export class BapsInputNumber implements ControlValueAccessor {
   @Input() useGrouping = true;
   @Input() mode: 'decimal' | 'currency' = 'decimal';
   /**
-   * Where the spin buttons sit, as PrimeNG's buttonLayout. 'stacked' (default)
-   * is the measured Sampark spinner: a column of two to the right of the field.
-   * 'horizontal' puts minus before and plus after the field ("Horizontal with
-   * Step" in PrimeNG's demo); 'vertical' puts plus above and minus below.
+   * Where the spin buttons sit, as PrimeNG's buttonLayout. 'horizontal' (default)
+   * puts minus before (left) and plus after (right) the field; 'stacked' puts
+   * a column of two to the right of the field; 'vertical' puts plus above and
+   * minus below.
    */
-  @Input() buttonLayout: 'stacked' | 'horizontal' | 'vertical' = 'stacked';
+  @Input() buttonLayout: 'stacked' | 'horizontal' | 'vertical' = 'horizontal';
   /** Amount one button press or arrow key adds or removes. */
   @Input() step = 1;
   @Input() minFractionDigits?: number;

@@ -104,8 +104,8 @@ describe('BapsInputNumber', () => {
 
     expect(buttons).toHaveLength(2);
     expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual([
-      'Increase value',
       'Decrease value',
+      'Increase value',
     ]);
     expect(buttons.every((button) => button.tabIndex === 0)).toBe(true);
   });

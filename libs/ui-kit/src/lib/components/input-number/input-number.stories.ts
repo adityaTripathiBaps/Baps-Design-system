@@ -42,7 +42,7 @@ const meta: Meta<InputNumberArgs> = {
     styleClass: '',
     useGrouping: true,
     mode: 'decimal',
-    buttonLayout: 'stacked',
+    buttonLayout: 'horizontal',
     step: 1,
     placeholder: 'Enter attendance',
     disabled: false,
