@@ -62,7 +62,7 @@ describe('BapsEditor', () => {
 
   it('counts text, not HTML, and hides the count without maxLength', async () => {
     const f = await setup();
-    editor(f).onText({ htmlValue: '<p><b>Hello</b></p>', textValue: 'Hello\n', delta: null, source: 'user' });
+    editor(f).onText({ htmlValue: '<p><b>Hello</b></p>', textValue: 'Hello\n', delta: {}, source: 'user' });
     f.detectChanges();
     expect(el(f).querySelector('.baps-editor__count')?.textContent?.trim()).toBe('5 / 200');
     expect(f.componentInstance.control.value).toBe('<p><b>Hello</b></p>');

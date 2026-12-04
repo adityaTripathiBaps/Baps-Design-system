@@ -245,7 +245,7 @@ describe('BapsDatepicker AT-081 pass-throughs', () => {
     const inner = fixture.debugElement.query(By.directive(DatePicker)).componentInstance as DatePicker;
     const seen: unknown[] = [];
     fixture.componentInstance.shown.subscribe((e) => seen.push(e));
-    const event = { element: document.createElement('div') };
+    const event = document.createElement('div');
     inner.onShow.emit(event);
     expect(seen).toEqual([event]);
   });

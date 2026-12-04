@@ -106,7 +106,7 @@ describe('BapsTreeSelect value accessor', () => {
     let hidden = 0;
     fixture.componentInstance.panelHide.subscribe(() => hidden++);
     const inner = fixture.debugElement.query(By.directive(TreeSelect)).componentInstance as TreeSelect;
-    inner.onHide.emit({});
+    inner.onHide.emit(new Event('hide'));
     expect(hidden).toBe(1);
   });
 });

@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MultiSelect } from 'primeng/multiselect';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -345,8 +345,8 @@ describe('BapsMultiSelect touched state (AT-065)', () => {
 });
 
 describe('BapsMultiSelect autoOptionFocus default (SPM dev opens with the first row focused)', () => {
-  const inner = (f: { debugElement: { query: (p: unknown) => { componentInstance: { autoOptionFocus: boolean } } } }) =>
-    f.debugElement.query(By.directive(MultiSelect)).componentInstance;
+  const inner = (f: ComponentFixture<unknown>) =>
+    f.debugElement.query(By.directive(MultiSelect)).componentInstance as MultiSelect;
 
   it('is on for Sampark and off for MyBKY when unset', async () => {
     expect(inner(await render({ brand: 'sampark' })).autoOptionFocus).toBe(true);

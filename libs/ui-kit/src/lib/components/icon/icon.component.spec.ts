@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BapsIcon } from './icon.component';
-import { BAPS_ICONS, BAPS_ICON_NAMES } from './icon-set';
+import { BAPS_ICONS, BAPS_ICON_NAMES, type BapsIconName } from './icon-set';
+import type { BapsIconAlias } from './icon-set-extra';
 
 describe('BapsIcon', () => {
   let fixture: ComponentFixture<BapsIcon>;
@@ -12,7 +13,8 @@ describe('BapsIcon', () => {
     host = fixture.nativeElement as HTMLElement;
   });
 
-  const render = (props: Partial<BapsIcon>) => {
+  // name's setter also takes Figma aliases; Partial<BapsIcon> sees only the getter type.
+  const render = (props: Partial<Omit<BapsIcon, 'name'>> & { name?: BapsIconName | BapsIconAlias }) => {
     Object.assign(fixture.componentInstance, props);
     fixture.detectChanges();
   };

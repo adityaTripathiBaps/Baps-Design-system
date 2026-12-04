@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { FormsModule, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SharedModule } from 'primeng/api';
@@ -245,8 +245,8 @@ describe('BapsSelect autofocus (PrimeNG 21 left a DOM autofocus attribute)', () 
 });
 
 describe('BapsSelect autoOptionFocus default (SPM dev opens with the first row focused, T-32)', () => {
-  const inner = (f: { debugElement: { query: (p: unknown) => { componentInstance: { autoOptionFocus: boolean } } } }) =>
-    f.debugElement.query(By.directive(Select)).componentInstance;
+  const inner = (f: ComponentFixture<unknown>) =>
+    f.debugElement.query(By.directive(Select)).componentInstance as Select;
 
   it('is on for Sampark and off for MyBKY when unset', async () => {
     expect(inner(await render({ brand: 'sampark' })).autoOptionFocus).toBe(true);
