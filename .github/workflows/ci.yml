@@ -73,3 +73,6 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       # Starts one Storybook on :4400 and runs every browser guard against it.
       - run: bash tools/ci-run.sh pnpm nx run storybook-host:guards
+        env:
+          CI_RUN_GREP: '^── |FAIL|ERR|[Ee]rror|expected|NOT CHECKED|violation|never rendered'
+          CI_RUN_TAIL: '25'

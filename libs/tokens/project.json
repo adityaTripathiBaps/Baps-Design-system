@@ -5,6 +5,9 @@
   "projectType": "library",
   "tags": [],
   "targets": {
+    "typecheck": {
+      "dependsOn": ["generate", "^typecheck"]
+    },
     "generate": {
       "executor": "nx:run-commands",
       "outputs": [
