@@ -100,7 +100,7 @@ and succeeded here ("Preview built (1.62 min)").
 
 ## Current verification
 
-- **192/192 React tests pass**, across 69 per-component files.
+- **193/193 React tests pass**, across 69 per-component files.
 - React build and typecheck pass.
 - React lint now has a target: `nx run ui-kit-react:lint` is 0 errors and 7
   warnings — 6 `no-explicit-any` and 1 `no-non-null-assertion`, in drawer,

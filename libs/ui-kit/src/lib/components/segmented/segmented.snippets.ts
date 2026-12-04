@@ -83,6 +83,32 @@ export const segmentedSnippets: Record<string, SnippetSet> = {
     </>`,
     ),
   },
+  Tabs: {
+    primeng: `<baps-segmented
+  variant="tabs"
+  ariaLabel="Karyakar status"
+  [allowEmpty]="false"
+  [options]="statuses"
+  optionLabel="label"
+  optionValue="value"
+  optionCount="count"
+  [(ngModel)]="status"
+/>`,
+    ...examples(
+      'TabsSegmented',
+      `<BapsSegmented
+      variant="tabs"
+      ariaLabel="Karyakar status"
+      allowEmpty={false}
+      options={[
+        { label: 'All', value: 'all', count: 0 },
+        { label: 'Pending', value: 'pending', count: 0 },
+        { label: 'Completed', value: 'completed', count: 0 },
+      ]}
+      defaultValue="all"
+    />`,
+    ),
+  },
   Disabled: {
     primeng: `<baps-segmented [options]="views" [disabled]="true" ariaLabel="View" />`,
     ...examples(

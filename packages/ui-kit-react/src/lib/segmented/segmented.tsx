@@ -147,6 +147,10 @@ export function BapsSegmented<Value = string>(
     className,
     onKeyDown,
     ref,
+    // Read through props below; kept off the host element.
+    value: _value,
+    defaultValue: _defaultValue,
+    onValueChange: _onValueChange,
     ...nativeProps
   } = props;
   const controlledValue = props.value as Selection<Value> | undefined;

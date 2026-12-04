@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import {
   BapsSegmented,
   getNextSegmentedValue,
@@ -47,4 +49,30 @@ test('BapsSegmented keyboard focus wraps and supports Home and End', () => {
   assert.equal(activeElement, buttons[0]);
   assert.equal(moveSegmentedFocus(group, 'Tab'), false);
   assert.equal(BapsSegmented.displayName, 'BapsSegmented');
+});
+
+test('BapsSegmented variant="tabs" adds the tabs class and a counts badge per option count', () => {
+  const html = renderToStaticMarkup(
+    createElement(BapsSegmented, {
+      ariaLabel: 'Karyakar status',
+      variant: 'tabs',
+      brand: 'sampark',
+      defaultValue: 'all',
+      options: [
+        { label: 'All', value: 'all', count: 12 },
+        { label: 'Pending', value: 'pending', count: 0 },
+        { label: 'Archived', value: 'archived' },
+      ],
+    }),
+  );
+  assert.match(html, /<baps-segmented class="baps-sampark baps-segmented-tabs"/);
+  assert.equal((html.match(/p-badge/g) ?? []).length >= 2, true);
+  assert.match(html, />12</);
+  assert.match(html, />0</);
+  assert.doesNotMatch(html.split('Archived')[1], /p-badge/);
+
+  const plain = renderToStaticMarkup(
+    createElement(BapsSegmented, { ariaLabel: 'View', options: ['List', 'Grid'] }),
+  );
+  assert.doesNotMatch(plain, /baps-segmented-tabs|p-badge/);
 });

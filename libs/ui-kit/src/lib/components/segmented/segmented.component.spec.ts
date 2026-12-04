@@ -139,6 +139,50 @@ describe('BapsSegmented', () => {
     });
   });
 
+  describe('variant="tabs" with optionCount', () => {
+    @Component({
+      imports: [BapsSegmented, FormsModule],
+      template: `
+        <baps-segmented
+          variant="tabs"
+          ariaLabel="Karyakar status"
+          [options]="statuses"
+          optionLabel="label"
+          optionValue="value"
+          optionCount="count"
+          [(ngModel)]="status"
+        ></baps-segmented>
+      `,
+    })
+    class TabsHost {
+      statuses = [
+        { label: 'All', value: 'all', count: 12 },
+        { label: 'Pending', value: 'pending', count: 3 },
+      ];
+      status = 'all';
+    }
+
+    it('puts baps-segmented-tabs on the host and a counts badge after each label', async () => {
+      const fixture = TestBed.createComponent(TabsHost);
+      await fixture.whenStable();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+
+      expect(root.querySelector('baps-segmented')!.classList.contains('baps-segmented-tabs')).toBe(true);
+      const items = Array.from(root.querySelectorAll('.p-togglebutton'));
+      expect(items.map((i) => i.querySelector('.p-togglebutton-label')!.textContent!.trim())).toEqual(['All', 'Pending']);
+      expect(items.map((i) => i.querySelector('baps-badge')!.textContent!.trim())).toEqual(['12', '3']);
+    });
+
+    it('renders no badge and no tabs class by default', async () => {
+      const fixture = await render();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('baps-segmented')!.classList.contains('baps-segmented-tabs')).toBe(false);
+      expect(root.querySelector('baps-badge')).toBeNull();
+    });
+  });
+
   describe('brand and mode host classes', () => {
     it('applies baps-sampark only for brand="sampark"', async () => {
       const fixture = await render((h) => (h.brand = 'sampark'));
