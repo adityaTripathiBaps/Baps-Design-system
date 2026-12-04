@@ -49,8 +49,12 @@ jobs:
         run: pnpm nx run-many -t test -p ui-kit ui-kit-react
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm nx run ui-kit-react:verify-consumers
+      # documentation.json is Compodoc output (gitignored); Storybook makes it on
+      # start, but the docs blocks import it, so typecheck needs it first.
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm nx run storybook-host:typecheck
+        run: |
+          pnpm exec compodoc -e json -d . -p libs/ui-kit/tsconfig.lib.json
+          pnpm nx run storybook-host:typecheck
 
   browser-guards:
     name: Browser guards (Storybook)
