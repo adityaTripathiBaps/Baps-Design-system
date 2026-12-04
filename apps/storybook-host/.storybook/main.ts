@@ -163,8 +163,15 @@ const config: StorybookConfig = {
   // Which tile stills exist, and each component's one-line description, read
   // once here rather than discovered by request in the browser: a missing
   // still then costs no 404.
-  env: (existing) => ({
+  //
+  // NODE_ENV: the Nx executor calls Storybook's API, not its CLI, so nothing
+  // sets process.env.NODE_ENV and Storybook falls back to "production" while
+  // webpack runs in development mode. The two DefinePlugins then disagree
+  // ("Conflicting values for 'process.env.NODE_ENV'"). Follow the build type.
+  env: (existing, options) => ({
     ...existing,
+    NODE_ENV:
+      options?.configType === 'PRODUCTION' ? 'production' : 'development',
     STORYBOOK_CARD_STILLS: cardStillFilenames().join(','),
     STORYBOOK_COMPONENT_BLURBS: JSON.stringify(componentBlurbs()),
   }),
