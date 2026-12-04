@@ -46,7 +46,10 @@ jobs:
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm nx run-many -t lint -p ui-kit ui-kit-react storybook-host
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm nx run-many -t test -p ui-kit ui-kit-react
+        run: bash tools/ci-run.sh pnpm nx run-many -t test -p ui-kit ui-kit-react
+        env:
+          CI_RUN_GREP: '●|✕|FAIL|failed|not ok'
+          CI_RUN_GREP_AFTER: '6'
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm nx run ui-kit-react:verify-consumers
       # documentation.json is Compodoc output (gitignored); Storybook makes it on
