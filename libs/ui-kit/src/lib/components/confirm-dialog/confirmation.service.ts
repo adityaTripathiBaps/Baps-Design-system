@@ -1,6 +1,12 @@
 import { Injectable } from '@angular/core';
 
 export interface BapsConfirmation {
+  /**
+   * Element the confirmation points at. Set it to open a baps-confirmpopup next
+   * to that element (usually event.currentTarget); baps-confirm-dialog ignores
+   * confirmations that carry a target.
+   */
+  target?: EventTarget | null;
   message?: string;
   key?: string;
   icon?: string;

@@ -206,6 +206,8 @@ export class BapsConfirmDialog implements OnInit, OnDestroy {
   }
 
   private handleConfirmation(confirmation: BapsConfirmation): void {
+    // A confirmation with a target belongs to baps-confirmpopup.
+    if (confirmation.target) return;
     if (confirmation.key === this.key) {
       this.confirmation = confirmation;
       this.visible = true;
