@@ -75,4 +75,9 @@ export const checkboxSnippets: Record<string, SnippetSet> = {
       '<BapsCheckbox id="sampark" brand="sampark" label="Sampark" defaultChecked />',
     ),
   },
+  SamparkLabelTones: {
+    primeng: `<baps-checkbox brand="sampark" labelTone="muted" label="Start Date" [(ngModel)]="startDate" />
+<baps-checkbox brand="sampark" labelTone="muted" label="Female" [(ngModel)]="female" />
+<baps-checkbox brand="sampark" label="Family (locked filter option)" [(ngModel)]="family" [disabled]="true" />`,
+  },
 };

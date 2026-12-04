@@ -98,7 +98,7 @@ export default function ColumnPanel({ open, onOpenChange, onApply }) {
   // Open on mount, with a toolbar button to reopen it. The table renders
   // whatever the panel left visible, which is the whole wiring.
   Open: {
-    primeng: `<baps-button label="Fields" (onClick)="configOpen = true" />
+    primeng: `<baps-button label="Fields" (click)="configOpen = true" />
 <baps-table-column-config [(visible)]="configOpen" [columns]="columns" />`,
     react: `${SETUP}
 

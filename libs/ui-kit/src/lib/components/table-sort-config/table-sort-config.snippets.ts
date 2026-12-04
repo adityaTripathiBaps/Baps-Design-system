@@ -170,7 +170,7 @@ export default function EmptySortPanel({ open, onOpenChange }) {
   // its own visibility here, which is the simpler wiring when nothing else
   // needs to know whether it is open.
   FromTrigger: {
-    primeng: `<baps-button label="Sort" (onClick)="sortOpen = true" />
+    primeng: `<baps-button label="Sort" (click)="sortOpen = true" />
 <baps-table-sort-config [(visible)]="sortOpen" [fields]="fields" [rows]="sortRows" />`,
     react: `${SETUP}
 

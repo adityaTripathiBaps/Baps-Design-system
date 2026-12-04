@@ -1,6 +1,8 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
 import { Meta, Canvas } from '@storybook/blocks';
 
 import * as OrderListStories from './order-list.stories';
+import { orderListSnippets } from './order-list.snippets';
 
 <Meta of={OrderListStories} />
 
@@ -27,9 +29,13 @@ Select a row, then move it up, to the top, down or to the bottom.
 
 <Canvas of={OrderListStories.Basic} />
 
+<FrameworkTabs of={OrderListStories.Basic} snippets={orderListSnippets.Basic} />
+
 ### Drag and drop
 
 <Canvas of={OrderListStories.DragDrop} />
+
+<FrameworkTabs of={OrderListStories.DragDrop} snippets={orderListSnippets.DragDrop} />
 
 ### Filter
 
@@ -37,9 +43,13 @@ Select a row, then move it up, to the top, down or to the bottom.
 
 <Canvas of={OrderListStories.Filter} />
 
+<FrameworkTabs of={OrderListStories.Filter} snippets={orderListSnippets.Filter} />
+
 ### Controls on the right
 
 <Canvas of={OrderListStories.ControlsRight} />
+
+<FrameworkTabs of={OrderListStories.ControlsRight} snippets={orderListSnippets.ControlsRight} />
 
 ## Accessibility
 

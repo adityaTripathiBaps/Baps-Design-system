@@ -112,4 +112,19 @@ export const inputGroupSnippets: Record<string, SnippetSet> = {
   <p-inputgroup-addon>Day/s</p-inputgroup-addon>
 </p-inputgroup>`,
   },
+  /* Angular only: the input-group-control slot. The host provides every,
+     unit, units ({ id, name }[]), time and period ('AM' | 'PM'). `w-auto` on
+     the time group is a kit class: the Sampark skin sizes the group to its
+     content instead of the column. */
+  SamparkControlAddons: {
+    primeng: `<baps-input-group brand="sampark">
+  <baps-input-number brand="sampark" [(ngModel)]="every" [showButtons]="false" [min]="0" />
+  <baps-select input-group-control brand="sampark" [options]="units" optionLabel="name" optionValue="id" [(ngModel)]="unit" appendTo="body" />
+</baps-input-group>
+
+<baps-input-group class="w-auto" brand="sampark">
+  <baps-datepicker brand="sampark" [(ngModel)]="time" [timeOnly]="true" hourFormat="12" placeholder="Select time" appendTo="body" />
+  <button input-group-control type="button" (click)="period = period === 'AM' ? 'PM' : 'AM'">{{ period }}</button>
+</baps-input-group>`,
+  },
 };

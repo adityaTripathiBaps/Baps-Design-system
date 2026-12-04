@@ -91,4 +91,7 @@ export function Example() {
 }`),
     primeng: `<baps-datepicker ariaLabel="Visit date" [minDate]="minDate" [maxDate]="maxDate" [disabledDays]="[0, 6]" [showIcon]="true" [(ngModel)]="value" />`,
   },
+  SamparkToday: {
+    primeng: `<baps-datepicker brand="sampark" ariaLabel="Today marker" [inline]="true" [(ngModel)]="value" />`,
+  },
 };

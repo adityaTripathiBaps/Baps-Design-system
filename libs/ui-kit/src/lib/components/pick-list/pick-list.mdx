@@ -1,6 +1,8 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
 import { Meta, Canvas } from '@storybook/blocks';
 
 import * as PickListStories from './pick-list.stories';
+import { pickListSnippets } from './pick-list.snippets';
 
 <Meta of={PickListStories} />
 
@@ -29,11 +31,15 @@ Select rows and move them with the middle buttons, or drag them across. The side
 
 <Canvas of={PickListStories.Basic} />
 
+<FrameworkTabs of={PickListStories.Basic} snippets={pickListSnippets.Basic} />
+
 ### Filter
 
 `filterBy` adds a search box to each list. `showSourceControls` / `showTargetControls` hide the reorder buttons.
 
 <Canvas of={PickListStories.Filter} />
+
+<FrameworkTabs of={PickListStories.Filter} snippets={pickListSnippets.Filter} />
 
 ## Events
 

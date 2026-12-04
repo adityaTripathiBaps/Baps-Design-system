@@ -63,6 +63,22 @@ The same row at 44px density (`size="small"`). Avatars drop to `size="s"`, as in
 
 <FrameworkTabs of={TableStories.CellTypesCompact} snippets={tableSnippets.CellTypesCompact} />
 
+### Declarative cell types
+
+The same cell types from a `columns` array instead of `ng-template` markup: each column names its `type` (checkbox, link, badges, input, avatar, avatar-group, progress, priority, toggle, number, actions). Cell clicks arrive on `(cellAction)` and edits on `(cellValueChange)`.
+
+<Canvas of={TableStories.DeclarativeCellTypes} sourceState="none" />
+
+<FrameworkTabs of={TableStories.DeclarativeCellTypes} snippets={tableSnippets.DeclarativeCellTypes} />
+
+### Declarative cell types, compact
+
+The declarative table at `size="small"`.
+
+<Canvas of={TableStories.DeclarativeCellTypesCompact} sourceState="none" />
+
+<FrameworkTabs of={TableStories.DeclarativeCellTypesCompact} snippets={tableSnippets.DeclarativeCellTypesCompact} />
+
 ### With Column Config
 
 <Canvas of={TableStories.WithColumnConfig} />
@@ -77,6 +93,14 @@ The same row at 44px density (`size="small"`). Avatars drop to `size="s"`, as in
 
 <Canvas of={TableStories.FullListingPage} />
 
+### Declarative full listing
+
+A listing page from `[value]` and `[columns]` alone: a frozen lead column, badge and secondary-text columns, frozen row actions, the column-config button and the kit paginator.
+
+<Canvas of={TableStories.DeclarativeFullListing} sourceState="none" />
+
+<FrameworkTabs of={TableStories.DeclarativeFullListing} snippets={tableSnippets.DeclarativeFullListing} />
+
 ### Sortable Sticky Paginated
 
 <Canvas of={TableStories.SortableStickyPaginated} />
@@ -86,6 +110,14 @@ The same row at 44px density (`size="small"`). Avatars drop to `size="s"`, as in
 <Canvas of={TableStories.GroupedProjects} />
 
 <FrameworkTabs of={TableStories.GroupedProjects} snippets={tableSnippets.GroupedProjects} />
+
+### Declarative collapsible groups
+
+Grouped projects from a `columns` array: `rowGroupMode="subheader"` grouped by location, with `collapsibleGroups` and one group collapsed through `collapsedGroupKeys`.
+
+<Canvas of={TableStories.DeclarativeCollapsibleGroups} sourceState="none" />
+
+<FrameworkTabs of={TableStories.DeclarativeCollapsibleGroups} snippets={tableSnippets.DeclarativeCollapsibleGroups} />
 
 ### Tree Levels
 
@@ -108,6 +140,16 @@ The same row at 44px density (`size="small"`). Avatars drop to `size="s"`, as in
 Put `class="baps-table-empty"` (or PrimeNG's `p-datatable-empty-message`) on the `emptymessage` row. In a table with a height (`scrollHeight`, or a flex parent), the row then takes the whole body under the header and centres its content, as SPM dev does. Without a height the table is unchanged.
 
 <Canvas of={TableStories.SamparkEmptyFillsBody} />
+
+<FrameworkTabs of={TableStories.SamparkEmptyFillsBody} snippets={tableSnippets.SamparkEmptyFillsBody} />
+
+### Sampark form density
+
+With `styleClass="baps-table-form"`, a cell whose direct child is a select-family field pads 8px 4px. Other cells keep the default.
+
+<Canvas of={TableStories.SamparkFormDensity} sourceState="none" />
+
+<FrameworkTabs of={TableStories.SamparkFormDensity} snippets={tableSnippets.SamparkFormDensity} />
 
 ## API
 

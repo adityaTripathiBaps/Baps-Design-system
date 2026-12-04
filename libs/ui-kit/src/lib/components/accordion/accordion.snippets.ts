@@ -827,4 +827,34 @@ export default function AccordionBrands() {
   );
 }`,
   },
+
+  // `regular` is a boolean on the host component.
+  SamparkFilterSections: {
+    primeng: `<baps-accordion brand="sampark" [multiple]="true" [value]="['type']">
+  <baps-accordion-panel value="type" label="Project Type" [count]="1" [divider]="true">
+    <baps-checkbox brand="sampark" [binary]="true" label="Regular" [(ngModel)]="regular" />
+  </baps-accordion-panel>
+  <baps-accordion-panel value="sampark" label="Sampark Type" [count]="0" [divider]="true">
+    <div>Body</div>
+  </baps-accordion-panel>
+  <baps-accordion-panel value="scope" label="Location Scope" [count]="0">
+    <div>Body</div>
+  </baps-accordion-panel>
+</baps-accordion>`,
+  },
+
+  // The scroller is the host's own container; a collapsed panel adds no
+  // height to it.
+  SamparkCollapsedInScroller: {
+    primeng: `<div style="max-height: 300px; overflow-y: auto">
+  <baps-accordion brand="sampark" [multiple]="true" [value]="['location']">
+    <baps-accordion-panel value="location" label="Location" [count]="0">
+      <div>Robbinsville</div>
+    </baps-accordion-panel>
+    <baps-accordion-panel value="duration" label="Duration" [count]="0" [divider]="true">
+      <div>Tall collapsed body</div>
+    </baps-accordion-panel>
+  </baps-accordion>
+</div>`,
+  },
 };

@@ -1,6 +1,8 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
 import { Meta, Canvas } from '@storybook/blocks';
 
 import * as OrgChartStories from './org-chart.stories';
+import { orgChartSnippets } from './org-chart.snippets';
 
 <Meta of={OrgChartStories} />
 
@@ -25,9 +27,13 @@ OrgChart draws a tree top-down with connector lines: regions and centres, or peo
 
 <Canvas of={OrgChartStories.Basic} />
 
+<FrameworkTabs of={OrgChartStories.Basic} snippets={orgChartSnippets.Basic} />
+
 ### Template
 
 <Canvas of={OrgChartStories.Template} />
+
+<FrameworkTabs of={OrgChartStories.Template} snippets={orgChartSnippets.Template} />
 
 ### Selection
 
@@ -35,11 +41,15 @@ OrgChart draws a tree top-down with connector lines: regions and centres, or peo
 
 <Canvas of={OrgChartStories.Selection} />
 
+<FrameworkTabs of={OrgChartStories.Selection} snippets={orgChartSnippets.Selection} />
+
 ### Colored
 
 A node's `styleClass` sets its own class; `baps-org-chart-node-primary` fills it with the brand primary.
 
 <Canvas of={OrgChartStories.Colored} />
+
+<FrameworkTabs of={OrgChartStories.Colored} snippets={orgChartSnippets.Colored} />
 
 ## Events
 

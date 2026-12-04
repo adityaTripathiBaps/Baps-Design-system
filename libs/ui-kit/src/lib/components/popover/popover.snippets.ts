@@ -29,7 +29,7 @@ const SETUP = setupFor('popover');
 export const popoverSnippets: Record<string, SnippetSet> = {
   // Trigger plus panel. The trigger owns the open state in both frameworks.
   Default: {
-    primeng: `<baps-button label="Details" (onClick)="op.toggle($event)" />
+    primeng: `<baps-button label="Details" (click)="op.toggle($event)" />
 <baps-popover #op>
   <p>Last synced 4 minutes ago.</p>
 </baps-popover>`,
@@ -83,8 +83,8 @@ export default function SyncDetails() {
   WithActions: {
     primeng: `<baps-popover #op>
   <p>Remove this karyakar from the assignment?</p>
-  <baps-button label="Cancel" severity="secondary" (onClick)="op.hide()" />
-  <baps-button label="Remove" severity="danger" (onClick)="remove(); op.hide()" />
+  <baps-button label="Cancel" severity="secondary" (click)="op.hide()" />
+  <baps-button label="Remove" severity="danger" (click)="remove(); op.hide()" />
 </baps-popover>`,
     react: `${SETUP}
 

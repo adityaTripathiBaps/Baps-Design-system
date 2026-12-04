@@ -72,6 +72,30 @@ input and joined spinner buttons. Sampark only; MyBKY is unchanged.
 
 <Canvas of={InputGroupStories.WithInputNumber} sourceState="none" />
 
+### Sampark Control Addons
+
+A control in the `input-group-control` slot instead of a text addon: a number
+with a unit select, and a time picker with an AM/PM button.
+
+<Canvas of={InputGroupStories.SamparkControlAddons} sourceState="none" />
+
+<FrameworkTabs
+  of={InputGroupStories.SamparkControlAddons}
+  snippets={inputGroupSnippets.SamparkControlAddons}
+/>
+
+### Sampark Bare p-inputgroup
+
+A plain PrimeNG `p-inputgroup` on a Sampark page, not `baps-input-group`. The
+group draws no frame, so the input keeps its own border and white fill.
+
+<Canvas of={InputGroupStories.SamparkBarePInputGroup} sourceState="none" />
+
+<FrameworkTabs
+  of={InputGroupStories.SamparkBarePInputGroup}
+  snippets={inputGroupSnippets.SamparkBarePInputGroup}
+/>
+
 </BrandOnly>
 
 <BrandOnly brand="comparison">

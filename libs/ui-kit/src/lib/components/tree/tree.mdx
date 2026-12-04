@@ -1,6 +1,8 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
 import { Meta, Canvas } from '@storybook/blocks';
 
 import * as TreeStories from './tree.stories';
+import { treeSnippets } from './tree.snippets';
 
 <Meta of={TreeStories} />
 
@@ -24,11 +26,15 @@ To pick one or more nodes in a form field, use `baps-tree-select`; for a tree wi
 
 <Canvas of={TreeStories.Basic} />
 
+<FrameworkTabs of={TreeStories.Basic} snippets={treeSnippets.Basic} />
+
 ### Controlled
 
 Set `expanded` on the nodes to open or close branches from outside.
 
 <Canvas of={TreeStories.Controlled} />
+
+<FrameworkTabs of={TreeStories.Controlled} snippets={treeSnippets.Controlled} />
 
 ### Selection
 
@@ -36,9 +42,13 @@ Set `expanded` on the nodes to open or close branches from outside.
 
 <Canvas of={TreeStories.Selection} />
 
+<FrameworkTabs of={TreeStories.Selection} snippets={treeSnippets.Selection} />
+
 ### Filter
 
 <Canvas of={TreeStories.Filter} />
+
+<FrameworkTabs of={TreeStories.Filter} snippets={treeSnippets.Filter} />
 
 ### Template
 
@@ -46,9 +56,13 @@ A node's `type` picks its `pTemplate`; `default` covers the rest.
 
 <Canvas of={TreeStories.Template} />
 
+<FrameworkTabs of={TreeStories.Template} snippets={treeSnippets.Template} />
+
 ### Drag and drop
 
 <Canvas of={TreeStories.DragDrop} />
+
+<FrameworkTabs of={TreeStories.DragDrop} snippets={treeSnippets.DragDrop} />
 
 ## Events
 

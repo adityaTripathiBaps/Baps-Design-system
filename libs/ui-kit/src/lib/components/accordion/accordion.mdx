@@ -1,6 +1,7 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable } from '@baps/docs-blocks';
+import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
 import * as AccordionStories from './accordion.stories';
+import { accordionSnippets } from './accordion.snippets';
 
 <Meta of={AccordionStories} />
 
@@ -76,6 +77,26 @@ export class EventFilters {
 ### Disabled
 
 <Canvas of={AccordionStories.Disabled} />
+
+<BrandOnly brand="sampark">
+
+### Sampark Filter Sections
+
+`multiple` lets more than one section stay open, as the filter panel wants. The first section holds a real control; `count` and `divider` are set per section.
+
+<Canvas of={AccordionStories.SamparkFilterSections} sourceState="none" />
+
+<FrameworkTabs of={AccordionStories.SamparkFilterSections} snippets={accordionSnippets.SamparkFilterSections} />
+
+### Sampark Collapsed in Scroller
+
+A collapsed panel adds no height to a scrolling parent: with one tall section closed, the 300px scroller has nothing to scroll.
+
+<Canvas of={AccordionStories.SamparkCollapsedInScroller} sourceState="none" />
+
+<FrameworkTabs of={AccordionStories.SamparkCollapsedInScroller} snippets={accordionSnippets.SamparkCollapsedInScroller} />
+
+</BrandOnly>
 
 <BrandOnly brand="comparison">
 

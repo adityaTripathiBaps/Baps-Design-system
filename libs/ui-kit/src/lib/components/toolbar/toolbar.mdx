@@ -1,6 +1,7 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { PropsTable } from '@baps/docs-blocks';
+import { FrameworkTabs, PropsTable } from '@baps/docs-blocks';
 import * as ToolbarStories from './toolbar.stories';
+import { toolbarSnippets } from './toolbar.snippets';
 
 <Meta of={ToolbarStories} />
 
@@ -28,6 +29,18 @@ Sampark page-level toolbar: title on the left, search/actions on the right — o
 <Canvas of={ToolbarStories.Playground} />
 
 <Controls of={ToolbarStories.Playground} />
+
+### List Page
+
+The SPM Templates list toolbar: title on the left; search, vertical dividers,
+Add, a badged Filter and Sort on the right.
+
+<Canvas of={ToolbarStories.SamparkListPage} sourceState="none" />
+
+<FrameworkTabs
+  of={ToolbarStories.SamparkListPage}
+  snippets={toolbarSnippets.SamparkListPage}
+/>
 
 ### Search Only
 

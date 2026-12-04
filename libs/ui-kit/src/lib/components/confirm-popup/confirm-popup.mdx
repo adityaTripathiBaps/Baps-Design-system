@@ -1,0 +1,41 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import { FrameworkTabs } from '@baps/docs-blocks';
+import * as ConfirmPopupStories from './confirm-popup.stories';
+import { confirmPopupSnippets } from './confirm-popup.snippets';
+
+<Meta of={ConfirmPopupStories} />
+
+# ConfirmPopup
+
+A small confirmation that opens next to the button that asked for it. `baps-confirm-popup` (also `baps-confirmpopup`) wraps PrimeNG's `p-confirmpopup` ([primeng.dev/confirmpopup](https://primeng.dev/confirmpopup)) and is skinned for both **MyBKY** and **Sampark**.
+
+- **Opening it:** inject `BapsConfirmationService` and call `confirm({ target: event.currentTarget, message, accept, reject })`. This is the same service `baps-confirm-dialog` uses. A confirmation with a `target` goes to the popup, and the dialog ignores it.
+- **Several popups:** give each popup a `key` and pass the same `key` to `confirm()`. Leave both unset if the page has one popup.
+- **Buttons:** `acceptLabel`, `rejectLabel` and `acceptSeverity` are set on each `confirm()` call. `defaultFocus` on the popup picks which button gets focus when it opens.
+- **Templates:** `pTemplate="content"` receives the confirmation, so a custom body can still show `message`.
+
+For a decision that needs the whole screen, use [ConfirmDialog](?path=/docs/components-confirm-dialog--docs).
+
+## Examples
+
+### Basic
+
+Save opens the default popup. Delete passes `acceptSeverity: 'danger'`.
+
+<Canvas of={ConfirmPopupStories.Basic} sourceState="none" />
+
+<Controls of={ConfirmPopupStories.Basic} />
+
+<FrameworkTabs of={ConfirmPopupStories.Basic} snippets={confirmPopupSnippets.Basic} />
+
+### Template
+
+Assign opens a second popup with its own `key` and a content template.
+
+<Canvas of={ConfirmPopupStories.Template} sourceState="none" />
+
+<FrameworkTabs of={ConfirmPopupStories.Template} snippets={confirmPopupSnippets.Template} />
+
+## Accessibility
+
+The popup is a `role="alertdialog"`. Focus moves to the `defaultFocus` button when it opens. Escape counts as reject unless the confirmation sets `closeOnEscape: false`.

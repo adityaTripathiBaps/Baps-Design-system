@@ -140,4 +140,14 @@ export function Example() {
   SamparkScrimCatchesOutsideClick: {
     primeng: `<baps-multi-select brand="sampark" ariaLabel="Cities on a Sampark page" appendTo="body" optionLabel="name" optionValue="code" [options]="options" [(ngModel)]="model" />`,
   },
+  // pTemplate needs SharedModule from primeng/api in the host's imports.
+  SamparkFilterSelectAllFooter: {
+    primeng: `<baps-multi-select brand="sampark" ariaLabel="Then by" appendTo="body" optionLabel="name" placeholder="Select field(s)" [filter]="true" filterPlaceholder="Search" [showToggleAll]="true" [options]="options" [(ngModel)]="model">
+  <ng-template pTemplate="footer">
+    <baps-button brand="sampark" label="Add Field(s)" [disabled]="!model?.length" />
+  </ng-template>
+</baps-multi-select>
+
+<baps-multi-select brand="sampark" ariaLabel="Locked field" optionLabel="name" placeholder="Select field(s)" [options]="options" [disabled]="true" />`,
+  },
 };

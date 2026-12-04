@@ -485,7 +485,7 @@ export default function GroupedProjects({ rows }) {
   // them is the part that is easy to get wrong.
   FullListingPage: {
     primeng: `<baps-toolbar>
-  <baps-button label="Columns" (onClick)="configVisible = true" />
+  <baps-button label="Columns" (click)="configVisible = true" />
 </baps-toolbar>
 
 <baps-table [value]="rows" [paginator]="true" [rows]="10" [totalRecords]="total" />
@@ -1042,5 +1042,101 @@ ${TABLE_BODY}
   },
   CellTypesCompact: {
     primeng: `<baps-table [value]="rows" size="small">…same cells, avatars at size="s"…</baps-table>`,
+  },
+  // Angular only. The empty row fills the body only when the table has a
+  // height (scrollHeight here, or a flex parent).
+  SamparkEmptyFillsBody: {
+    primeng: `<baps-table [value]="[]" brand="sampark" [scrollable]="true" scrollHeight="320px">
+  <ng-template pTemplate="header">
+    <tr><th>Project Name</th><th>Duration</th></tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr class="baps-table-empty"><td colspan="2">No Records Found</td></tr>
+  </ng-template>
+</baps-table>`,
+  },
+  // Declarative <baps-table [columns]>: Angular only. The React BapsTable
+  // takes a different column shape, so none is invented here.
+  DeclarativeFullListing: {
+    primeng: `<!-- The host provides pageRows (the current page), total, first, onPage(),
+     onCellAction() and columns: BapsTableColumn[], for example:
+  { key: 'name', header: 'Template Name', type: 'lead', avatarField: 'avatar',
+    secondaryField: 'description', width: '21.25rem', widthPx: 340,
+    sortable: true, frozen: 'left', locked: true },
+  { key: 'departments', header: 'Department/s', type: 'badges', moreField: 'more',
+    width: '14.0625rem', widthPx: 225 },
+  { key: 'actions', type: 'actions', width: '5.3125rem', frozen: 'right',
+    actions: [
+      { action: 'edit', icon: 'pi pi-pencil', ariaLabel: 'Edit template' },
+      { action: 'delete', icon: 'pi pi-trash', ariaLabel: 'Delete template' },
+    ] }
+-->
+<baps-table
+  [value]="pageRows"
+  [columns]="columns"
+  [showColumnConfig]="true"
+  [showBapsPaginator]="true"
+  [first]="first"
+  [rows]="20"
+  [totalRecords]="total"
+  [rowsPerPageOptions]="[10, 20, 50]"
+  [showCurrentPageReport]="true"
+  currentPageReportTemplate="Showing {first}-{last} of {totalRecords}"
+  (pageEvent)="onPage($event)"
+  (cellAction)="onCellAction($event)"
+  (columnConfigClick)="configVisible = true"
+/>`,
+  },
+  DeclarativeCellTypes: {
+    primeng: `<!-- The host provides rows, onCellAction(), onCellValueChange() and
+     columns: BapsTableColumn[], one entry per cell type, for example:
+  { key: 'selected', type: 'checkbox', ariaLabel: 'Select', width: '2.75rem' },
+  { key: 'name', header: 'Text', secondaryField: 'edited', width: '13.75rem' },
+  { key: 'owner', header: 'Input Box', type: 'input', placeholder: 'Enter user name', width: '13.75rem' },
+  { key: 'done', header: 'Progress', type: 'progress', width: '9.375rem' },
+  { key: 'amount', header: 'Amount', type: 'number', width: '8.75rem' },
+  { key: 'actions', header: 'Actions', type: 'actions', width: '11.25rem',
+    actions: [
+      { action: 'primary', label: 'Button Text', severity: 'secondary', outlined: true },
+      { action: 'more', icon: 'pi pi-ellipsis-h', ariaLabel: 'More actions' },
+    ] }
+  The other types: link, badges, avatar, avatar-group, priority, toggle.
+-->
+<baps-table
+  [value]="rows"
+  [columns]="columns"
+  (cellAction)="onCellAction($event)"
+  (cellValueChange)="onCellValueChange($event)"
+/>`,
+  },
+  DeclarativeCellTypesCompact: {
+    primeng: `<!-- Same rows and columns as the default density. -->
+<baps-table
+  [value]="rows"
+  [columns]="columns"
+  size="small"
+  (cellAction)="onCellAction($event)"
+  (cellValueChange)="onCellValueChange($event)"
+/>`,
+  },
+  DeclarativeCollapsibleGroups: {
+    primeng: `<!-- The host provides projects, collapsedLocations (string[], e.g.
+     ['Dayton North']), onCellAction() and columns: BapsTableColumn[], e.g.
+  { key: 'name', header: 'Project', type: 'lead', avatarField: 'avatar', width: '23.125rem' },
+  { key: 'done', header: 'Progress', type: 'progress', progressTargetField: 'target',
+    progressUnit: 'Families', width: '12.5rem' },
+  { key: 'actions', type: 'actions', ariaLabel: 'Actions', width: '3.5rem',
+    actions: [{ action: 'view', icon: 'pi pi-eye', ariaLabel: 'View project' }] }
+-->
+<baps-table
+  [value]="projects"
+  [columns]="columns"
+  rowGroupMode="subheader"
+  groupRowsBy="location"
+  [collapsibleGroups]="true"
+  [(collapsedGroupKeys)]="collapsedLocations"
+  [groupLabelSuffix]="['Project', 'Projects']"
+  (cellAction)="onCellAction($event)"
+/>`,
   },
 };

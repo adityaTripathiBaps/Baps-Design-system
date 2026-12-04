@@ -143,6 +143,26 @@ A `pTemplate="item"` inside `baps-multi-select` reaches PrimeNG and renders each
 
 <FrameworkTabs of={MultiSelectStories.ChipOverflow} snippets={multiSelectSnippets.ChipOverflow} />
 
+<BrandOnly brand="sampark">
+
+### Sampark filter, Select All and footer
+
+The built-in filter and "Select All" with a `pTemplate="footer"` holding one button. A disabled field sits next to it for comparison.
+
+<Canvas of={MultiSelectStories.SamparkFilterSelectAllFooter} sourceState="none" />
+
+<FrameworkTabs of={MultiSelectStories.SamparkFilterSelectAllFooter} snippets={multiSelectSnippets.SamparkFilterSelectAllFooter} />
+
+### Sampark outside click
+
+With the panel appended to body on a Sampark page, one click outside closes only the panel. Open it, then click the dimmed page.
+
+<Canvas of={MultiSelectStories.SamparkScrimCatchesOutsideClick} sourceState="none" />
+
+<FrameworkTabs of={MultiSelectStories.SamparkScrimCatchesOutsideClick} snippets={multiSelectSnippets.SamparkScrimCatchesOutsideClick} />
+
+</BrandOnly>
+
 ## Forms
 
 A full `ControlValueAccessor`, including `setDisabledState`, so it behaves like a

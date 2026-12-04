@@ -1,6 +1,8 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
 import { Meta, Canvas } from '@storybook/blocks';
 
 import * as DataViewStories from './data-view.stories';
+import { dataViewSnippets } from './data-view.snippets';
 
 <Meta of={DataViewStories} />
 
@@ -25,11 +27,15 @@ For rows of fields with sorting, selection and column control, use `baps-table` 
 
 <Canvas of={DataViewStories.Basic} />
 
+<FrameworkTabs of={DataViewStories.Basic} snippets={dataViewSnippets.Basic} />
+
 ### Pagination
 
 DataView's own `[paginator]` draws PrimeNG's paginator, not the kit's. Page the value and put `baps-paginator` under it, as with `baps-table`.
 
 <Canvas of={DataViewStories.Pagination} />
+
+<FrameworkTabs of={DataViewStories.Pagination} snippets={dataViewSnippets.Pagination} />
 
 ### Sort
 
@@ -37,19 +43,27 @@ DataView's own `[paginator]` draws PrimeNG's paginator, not the kit's. Page the 
 
 <Canvas of={DataViewStories.Sort} />
 
+<FrameworkTabs of={DataViewStories.Sort} snippets={dataViewSnippets.Sort} />
+
 ### Layout
 
 `layout` switches between the `#list` and `#grid` templates.
 
 <Canvas of={DataViewStories.Layout} />
 
+<FrameworkTabs of={DataViewStories.Layout} snippets={dataViewSnippets.Layout} />
+
 ### Loading
 
 <Canvas of={DataViewStories.Loading} />
 
+<FrameworkTabs of={DataViewStories.Loading} snippets={dataViewSnippets.Loading} />
+
 ### Empty
 
 <Canvas of={DataViewStories.Empty} />
+
+<FrameworkTabs of={DataViewStories.Empty} snippets={dataViewSnippets.Empty} />
 
 ## Events
 

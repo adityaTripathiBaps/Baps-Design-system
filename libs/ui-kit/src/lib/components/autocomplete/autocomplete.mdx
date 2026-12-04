@@ -1,6 +1,8 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
 import { Meta, Canvas } from '@storybook/blocks';
 
 import * as AutocompleteStories from './autocomplete.stories';
+import { autocompleteSnippets } from './autocomplete.snippets';
 
 <Meta of={AutocompleteStories} />
 
@@ -32,11 +34,15 @@ Strings in, strings out.
 
 <Canvas of={AutocompleteStories.Basic} />
 
+<FrameworkTabs of={AutocompleteStories.Basic} snippets={autocompleteSnippets.Basic} />
+
 ### Objects
 
 Suggestions are objects; `optionLabel` names the field shown and the form value is the whole object (or `optionValue`).
 
 <Canvas of={AutocompleteStories.Objects} />
+
+<FrameworkTabs of={AutocompleteStories.Objects} snippets={autocompleteSnippets.Objects} />
 
 ### Dropdown
 
@@ -44,11 +50,15 @@ Suggestions are objects; `optionLabel` names the field shown and the form value 
 
 <Canvas of={AutocompleteStories.Dropdown} />
 
+<FrameworkTabs of={AutocompleteStories.Dropdown} snippets={autocompleteSnippets.Dropdown} />
+
 ### Force selection
 
 `[forceSelection]="true"` clears typed text that is not one of the suggestions when the field loses focus.
 
 <Canvas of={AutocompleteStories.ForceSelection} />
+
+<FrameworkTabs of={AutocompleteStories.ForceSelection} snippets={autocompleteSnippets.ForceSelection} />
 
 ### Group
 
@@ -56,19 +66,27 @@ Suggestions are objects; `optionLabel` names the field shown and the form value 
 
 <Canvas of={AutocompleteStories.Group} />
 
+<FrameworkTabs of={AutocompleteStories.Group} snippets={autocompleteSnippets.Group} />
+
 ### Template
 
 `pTemplate` `item`, `header`, `footer`, `group`, `empty`, `selecteditem`, `loader`, `removeicon`, `loadingicon`, `clearicon` and `dropdownicon` are forwarded to PrimeNG.
 
 <Canvas of={AutocompleteStories.Template} />
 
+<FrameworkTabs of={AutocompleteStories.Template} snippets={autocompleteSnippets.Template} />
+
 ### Clear icon
 
 <Canvas of={AutocompleteStories.ClearIcon} />
 
+<FrameworkTabs of={AutocompleteStories.ClearIcon} snippets={autocompleteSnippets.ClearIcon} />
+
 ### Sizes
 
 <Canvas of={AutocompleteStories.Sizes} />
+
+<FrameworkTabs of={AutocompleteStories.Sizes} snippets={autocompleteSnippets.Sizes} />
 
 ### Filled, invalid and disabled
 
@@ -76,9 +94,13 @@ Left unset, `invalid` on a Sampark field follows its form control (invalid and t
 
 <Canvas of={AutocompleteStories.States} />
 
+<FrameworkTabs of={AutocompleteStories.States} snippets={autocompleteSnippets.States} />
+
 ### Fluid
 
 <Canvas of={AutocompleteStories.Fluid} />
+
+<FrameworkTabs of={AutocompleteStories.Fluid} snippets={autocompleteSnippets.Fluid} />
 
 ### Virtual scroll
 
@@ -86,15 +108,21 @@ Left unset, `invalid` on a Sampark field follows its form control (invalid and t
 
 <Canvas of={AutocompleteStories.VirtualScroll} />
 
+<FrameworkTabs of={AutocompleteStories.VirtualScroll} snippets={autocompleteSnippets.VirtualScroll} />
+
 ### Focus behavior
 
 `autoOptionFocus`, `selectOnFocus` and `focusOnHover`.
 
 <Canvas of={AutocompleteStories.FocusBehavior} />
 
+<FrameworkTabs of={AutocompleteStories.FocusBehavior} snippets={autocompleteSnippets.FocusBehavior} />
+
 ### Reactive form
 
 <Canvas of={AutocompleteStories.ReactiveForm} />
+
+<FrameworkTabs of={AutocompleteStories.ReactiveForm} snippets={autocompleteSnippets.ReactiveForm} />
 
 ## Events
 

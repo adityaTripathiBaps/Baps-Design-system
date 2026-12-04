@@ -37,8 +37,8 @@ export const dialogSnippets: Record<string, SnippetSet> = {
     primeng: `<baps-dialog [(visible)]="visible" header="Rename project">
   <input pInputText [(ngModel)]="name" />
   <ng-template pTemplate="footer">
-    <baps-button label="Cancel" severity="secondary" (onClick)="visible = false" />
-    <baps-button label="Save" (onClick)="save()" />
+    <baps-button label="Cancel" severity="secondary" (click)="visible = false" />
+    <baps-button label="Save" (click)="save()" />
   </ng-template>
 </baps-dialog>`,
     react: `${SETUP}
@@ -111,8 +111,8 @@ export default function RenameDialog({ open, onOpenChange, onSave }) {
   ActionsEnd: {
     primeng: `<baps-dialog [(visible)]="visible" header="Delete project">
   <ng-template pTemplate="footer">
-    <baps-button label="Cancel" severity="secondary" (onClick)="visible = false" />
-    <baps-button label="Delete" severity="danger" (onClick)="remove()" />
+    <baps-button label="Cancel" severity="secondary" (click)="visible = false" />
+    <baps-button label="Delete" severity="danger" (click)="remove()" />
   </ng-template>
 </baps-dialog>`,
     react: `${SETUP}
@@ -166,7 +166,7 @@ export default function DeleteDialog({ open, onOpenChange, onDelete }) {
 
   // Trigger plus dialog, closed to begin with.
   Default: {
-    primeng: `<baps-button label="Open" (onClick)="visible = true" />
+    primeng: `<baps-button label="Open" (click)="visible = true" />
 <baps-dialog [(visible)]="visible" header="Project details">
   <p>Created 4 March by J. Patel.</p>
 </baps-dialog>`,
@@ -259,5 +259,50 @@ export default function MyBkyDialog({ open, onOpenChange }) {
   },
   ActionsCenterAuto: {
     primeng: `<baps-dialog brand="sampark" actionsAlign="center-auto" header="You have unsaved changes">…</baps-dialog>`,
+  },
+  Draggable: {
+    primeng: `<!-- visible = false; is a field on your component -->
+<baps-button severity="secondary" [outlined]="true" label="Open draggable note" (click)="visible = true" />
+<baps-dialog [(visible)]="visible" header="Quick note" [draggable]="true" [modal]="false" [closable]="true" width="24rem">
+  <p>Notes you jot here stay with this record.</p>
+  <div dialog-footer><baps-button size="small" label="Close" (click)="visible = false" /></div>
+</baps-dialog>`,
+  },
+  MaximizableResponsive: {
+    primeng: `<!-- visible = false; is a field on your component -->
+<baps-button severity="secondary" [outlined]="true" label="Open maximizable" (click)="visible = true" />
+<baps-dialog [(visible)]="visible" header="Report" [maximizable]="true" [closable]="true" width="50rem" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+  <p>Notes you jot here stay with this record.</p>
+  <div dialog-footer><baps-button size="small" label="Close" (click)="visible = false" /></div>
+</baps-dialog>`,
+  },
+  Position: {
+    primeng: `<!-- visible = false; is a field on your component.
+     position: left | right | top | bottom | topleft | topright | bottomleft | bottomright | center (default) -->
+<baps-button severity="secondary" [outlined]="true" label="Open top right" (click)="visible = true" />
+<baps-dialog [(visible)]="visible" header="Edit profile" position="topright" [closable]="true" width="25rem">
+  <p>Notes you jot here stay with this record.</p>
+  <div dialog-footer><baps-button size="small" label="Close" (click)="visible = false" /></div>
+</baps-dialog>`,
+  },
+  WithoutModal: {
+    primeng: `<!-- visible = false; is a field on your component -->
+<baps-button severity="secondary" [outlined]="true" label="Open without modal" (click)="visible = true" />
+<baps-dialog [(visible)]="visible" header="Edit profile" [modal]="false" [blockScroll]="false" [closable]="true" width="25rem">
+  <p>Notes you jot here stay with this record.</p>
+  <div dialog-footer><baps-button size="small" label="Close" (click)="visible = false" /></div>
+</baps-dialog>`,
+  },
+  HeadlessAndFullScreen: {
+    primeng: `<!-- visible = false; and fullScreen = false; are fields on your component -->
+<baps-button severity="secondary" [outlined]="true" label="Open headless" (click)="visible = true" />
+<baps-button severity="secondary" [outlined]="true" label="Open full screen" (click)="fullScreen = true" />
+<baps-dialog [(visible)]="visible" [showHeader]="false" ariaLabel="Sign in" width="22rem">
+  <p>A panel with its own heading and no title bar.</p>
+  <div dialog-footer><baps-button size="small" label="Close" (click)="visible = false" /></div>
+</baps-dialog>
+<baps-dialog [(visible)]="fullScreen" header="Photo gallery" [closable]="true" width="100vw" [style]="{ height: '100vh', maxHeight: '100vh', borderRadius: '0' }">
+  <p>Full-screen content.</p>
+</baps-dialog>`,
   },
 };

@@ -580,4 +580,16 @@ export default function SamparkStates() {
   <baps-button brand="sampark" label="Loading" [loading]="true" />
 </div>`,
   },
+
+  // A list toolbar's Filter/Sort: default-size text buttons with a 20px glyph
+  // instead of the ramp's 18.
+  SamparkToolbarIconSize: {
+    primeng: `<baps-button brand="sampark" icon="filter" ariaLabel="Filter" severity="secondary" [text]="true" [iconSize]="20" />
+<baps-button brand="sampark" icon="sort-list" ariaLabel="Sort" severity="secondary" [text]="true" [iconSize]="20" />`,
+  },
+
+  SamparkRowActions: {
+    primeng: `<baps-button brand="sampark" icon="edit" ariaLabel="Edit" severity="secondary" size="small" [text]="true" />
+<baps-button brand="sampark" icon="trash" ariaLabel="Delete" severity="secondary" size="small" [text]="true" [disabled]="true" />`,
+  },
 };

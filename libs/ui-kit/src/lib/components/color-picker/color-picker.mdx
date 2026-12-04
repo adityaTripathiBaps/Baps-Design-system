@@ -1,6 +1,8 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
 import { Meta, Canvas } from '@storybook/blocks';
 
 import * as ColorPickerStories from './color-picker.stories';
+import { colorPickerSnippets } from './color-picker.snippets';
 
 <Meta of={ColorPickerStories} />
 
@@ -21,11 +23,15 @@ import * as ColorPickerStories from './color-picker.stories';
 
 <Canvas of={ColorPickerStories.Basic} />
 
+<FrameworkTabs of={ColorPickerStories.Basic} snippets={colorPickerSnippets.Basic} />
+
 ### Inline
 
 `[inline]="true"` puts the picker in the page instead of a popup.
 
 <Canvas of={ColorPickerStories.Inline} />
+
+<FrameworkTabs of={ColorPickerStories.Inline} snippets={colorPickerSnippets.Inline} />
 
 ### Format
 
@@ -33,15 +39,21 @@ import * as ColorPickerStories from './color-picker.stories';
 
 <Canvas of={ColorPickerStories.Format} />
 
+<FrameworkTabs of={ColorPickerStories.Format} snippets={colorPickerSnippets.Format} />
+
 ### Disabled
 
 <Canvas of={ColorPickerStories.Disabled} />
+
+<FrameworkTabs of={ColorPickerStories.Disabled} snippets={colorPickerSnippets.Disabled} />
 
 ### Reactive form
 
 `defaultColor` is where the picker opens while the value is empty. Closing the popup marks the control touched.
 
 <Canvas of={ColorPickerStories.ReactiveForm} />
+
+<FrameworkTabs of={ColorPickerStories.ReactiveForm} snippets={colorPickerSnippets.ReactiveForm} />
 
 ## Events
 

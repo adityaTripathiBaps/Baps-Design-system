@@ -57,6 +57,17 @@ Route confirmations to specific dialog instances when multiple confirmation over
   snippets={confirmDialogSnippets.Sampark}
 />
 
+### Without header
+
+`[showHeader]="false"` drops the title bar. Use it when the message template draws its own heading, so the title is not shown twice.
+
+<Canvas of={ConfirmDialogStories.WithoutHeader} sourceState="none" />
+
+<FrameworkTabs
+  of={ConfirmDialogStories.WithoutHeader}
+  snippets={confirmDialogSnippets.WithoutHeader}
+/>
+
 </BrandOnly>
 
 ## Interactions

@@ -153,4 +153,30 @@ export function Example() {
     primeng: `<baps-listbox ariaLabel="Invalid cities" styleClass="p-invalid" [options]="cities" />
 <baps-listbox ariaLabel="Disabled cities" [disabled]="true" [options]="cities" />`,
   },
+  Checkmark: {
+    primeng: `<baps-listbox ariaLabel="Airport" [options]="airports" optionLabel="label" optionValue="value" [checkmark]="true" [highlightOnSelect]="false" [(ngModel)]="selected" />`,
+  },
+  MultipleAndMetaKey: {
+    primeng: `<baps-listbox ariaLabel="Airports" [options]="airports" optionLabel="label" optionValue="value" [multiple]="true" [metaKeySelection]="false" [(ngModel)]="selected" />
+<baps-listbox ariaLabel="Airports" [options]="airports" optionLabel="label" optionValue="value" [multiple]="true" [metaKeySelection]="true" [(ngModel)]="selectedWithMetaKey" />`,
+  },
+  VirtualScroll: {
+    primeng: `<!-- items is a field on your component, e.g.
+     items = Array.from({ length: 10000 }, (_, i) => ({ label: 'Item #' + i, value: i })) -->
+<baps-listbox ariaLabel="Items" [options]="items" optionLabel="label" optionValue="value" [multiple]="true" [checkbox]="true" [filter]="true" [metaKeySelection]="false" [virtualScroll]="true" [virtualScrollItemSize]="40" scrollHeight="250px" [striped]="true" [(ngModel)]="selected" />`,
+  },
+  DragDrop: {
+    primeng: `<baps-listbox ariaLabel="Airports" [options]="airports" optionLabel="label" optionValue="value" [dragdrop]="true" [(ngModel)]="selected" />`,
+  },
+  FocusBehavior: {
+    primeng: `<baps-listbox ariaLabel="Airport" [options]="airports" optionLabel="label" optionValue="value" [autoOptionFocus]="true" [selectOnFocus]="true" [focusOnHover]="false" [(ngModel)]="selected" />`,
+  },
+  EmptyMessages: {
+    primeng: `<baps-listbox ariaLabel="Airport" [options]="[]" emptyMessage="No airports yet" [(ngModel)]="selected" />
+<baps-listbox ariaLabel="Airport" [options]="airports" optionLabel="label" optionValue="value" [filter]="true" emptyFilterMessage="No airport matches" [(ngModel)]="selected" />`,
+  },
+  InvalidAndFluid: {
+    primeng: `<baps-listbox ariaLabel="Airport" [options]="airports" optionLabel="label" optionValue="value" [invalid]="true" [(ngModel)]="selected" />
+<baps-listbox ariaLabel="Airport" [options]="airports" optionLabel="label" optionValue="value" [fluid]="true" [(ngModel)]="selected" />`,
+  },
 };

@@ -1,6 +1,8 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
 import { Meta, Canvas } from '@storybook/blocks';
 
 import * as SpeedDialStories from './speed-dial.stories';
+import { speedDialSnippets } from './speed-dial.snippets';
 
 <Meta of={SpeedDialStories} />
 
@@ -31,17 +33,25 @@ Position the dial yourself (`[style]="{ position: 'fixed', right: '1.5rem', bott
 
 <Canvas of={SpeedDialStories.Linear} />
 
+<FrameworkTabs of={SpeedDialStories.Linear} snippets={speedDialSnippets.Linear} />
+
 ### Circle
 
 <Canvas of={SpeedDialStories.Circle} />
+
+<FrameworkTabs of={SpeedDialStories.Circle} snippets={speedDialSnippets.Circle} />
 
 ### Semi circle
 
 <Canvas of={SpeedDialStories.SemiCircle} />
 
+<FrameworkTabs of={SpeedDialStories.SemiCircle} snippets={speedDialSnippets.SemiCircle} />
+
 ### Quarter circle
 
 <Canvas of={SpeedDialStories.QuarterCircle} />
+
+<FrameworkTabs of={SpeedDialStories.QuarterCircle} snippets={speedDialSnippets.QuarterCircle} />
 
 ### Tooltip
 
@@ -49,15 +59,21 @@ Position the dial yourself (`[style]="{ position: 'fixed', right: '1.5rem', bott
 
 <Canvas of={SpeedDialStories.Tooltip} />
 
+<FrameworkTabs of={SpeedDialStories.Tooltip} snippets={speedDialSnippets.Tooltip} />
+
 ### Mask
 
 <Canvas of={SpeedDialStories.Mask} />
+
+<FrameworkTabs of={SpeedDialStories.Mask} snippets={speedDialSnippets.Mask} />
 
 ### Template
 
 `button`, `item` and `icon` templates; call `toggleCallback` to open, close or run an item.
 
 <Canvas of={SpeedDialStories.Template} />
+
+<FrameworkTabs of={SpeedDialStories.Template} snippets={speedDialSnippets.Template} />
 
 ## Events
 

@@ -51,6 +51,32 @@ a toolbar this stories file cannot import.
   snippets={dividerSnippets.ToolbarSeparator}
 />
 
+### Header Separator
+
+A vertical rule between header actions, such as between Publish and close in the
+SPM Template header. It has no margin or padding, is 20px tall, and is spaced
+only by the row's 8px gap.
+
+<Canvas of={DividerStories.SamparkHeaderSeparator} sourceState="none" />
+
+<FrameworkTabs
+  of={DividerStories.SamparkHeaderSeparator}
+  snippets={dividerSnippets.SamparkHeaderSeparator}
+/>
+
+### Horizontal in a Column
+
+A horizontal divider inside a flex column, as in the SPM Default Project
+Creation card. It spans the column; only the vertical header separator is
+centred and content-sized.
+
+<Canvas of={DividerStories.SamparkHorizontalInColumn} sourceState="none" />
+
+<FrameworkTabs
+  of={DividerStories.SamparkHorizontalInColumn}
+  snippets={dividerSnippets.SamparkHorizontalInColumn}
+/>
+
 </BrandOnly>
 
 ## API

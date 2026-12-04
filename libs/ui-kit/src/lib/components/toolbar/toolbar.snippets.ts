@@ -175,4 +175,21 @@ export default function SearchOnly() {
   <baps-button toolbar-right label="Save" />
 </baps-toolbar>`,
   },
+
+  SamparkListPage: {
+    primeng: `<baps-toolbar title="Templates">
+  <baps-iconfield toolbar-right styleClass="search-input" brand="sampark">
+    <baps-inputicon brand="sampark"><i class="pi pi-search"></i></baps-inputicon>
+    <input bapsInputText brand="sampark" placeholder="Search templates" aria-label="Search templates" />
+  </baps-iconfield>
+  <baps-divider toolbar-right layout="vertical" size="compact" brand="sampark" />
+  <baps-button toolbar-right label="Add Template" icon="plus" brand="sampark" />
+  <baps-divider toolbar-right layout="vertical" size="compact" brand="sampark" />
+  <baps-overlaybadge toolbar-right brand="sampark" value="2" severity="danger" badgeSize="small">
+    <baps-button icon="filter" ariaLabel="Filter" [text]="true" severity="secondary" brand="sampark" />
+  </baps-overlaybadge>
+  <baps-divider toolbar-right layout="vertical" size="compact" brand="sampark" />
+  <baps-button toolbar-right icon="sort-list" ariaLabel="Sort" [text]="true" severity="secondary" brand="sampark" />
+</baps-toolbar>`,
+  },
 };

@@ -1,6 +1,7 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable } from '@baps/docs-blocks';
+import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
 import * as DialogStories from './dialog.stories';
+import { dialogSnippets } from './dialog.snippets';
 
 <Meta of={DialogStories} />
 
@@ -48,11 +49,21 @@ A modal window for a decision or a short form. `baps-dialog` wraps PrimeNG’s `
 
 <Canvas of={DialogStories.ActionsEnd} />
 
+### Actions Center Auto
+
+`actionsAlign="center-auto"` keeps the footer buttons centred but at their own widths, 16px apart.
+
+<Canvas of={DialogStories.ActionsCenterAuto} />
+
+<FrameworkTabs of={DialogStories.ActionsCenterAuto} snippets={dialogSnippets.ActionsCenterAuto} />
+
 ### Draggable
 
 `[draggable]="true"` moves the panel by its header (the header shows a move cursor) and `keepInViewport` keeps it on screen. Off by default: a blocking decision should not move under the cursor. Use it for non-blocking panels.
 
 <Canvas of={DialogStories.Draggable} />
+
+<FrameworkTabs of={DialogStories.Draggable} snippets={dialogSnippets.Draggable} />
 
 ### Maximizable and responsive
 
@@ -60,11 +71,15 @@ A modal window for a decision or a short form. `baps-dialog` wraps PrimeNG’s `
 
 <Canvas of={DialogStories.MaximizableResponsive} />
 
+<FrameworkTabs of={DialogStories.MaximizableResponsive} snippets={dialogSnippets.MaximizableResponsive} />
+
 ### Position
 
 `position` docks the panel to an edge or corner: left, right, top, bottom, topleft, topright, bottomleft, bottomright (default center).
 
 <Canvas of={DialogStories.Position} />
+
+<FrameworkTabs of={DialogStories.Position} snippets={dialogSnippets.Position} />
 
 ### Without modal
 
@@ -72,11 +87,15 @@ A modal window for a decision or a short form. `baps-dialog` wraps PrimeNG’s `
 
 <Canvas of={DialogStories.WithoutModal} />
 
+<FrameworkTabs of={DialogStories.WithoutModal} snippets={dialogSnippets.WithoutModal} />
+
 ### Headless and full screen
 
 `[showHeader]="false"` drops the title bar when the body has its own heading (give it `ariaLabel`); a full-screen panel is a 100vw width with a 100vh style. `maskStyleClass` and `contentStyleClass` add classes to the mask and the content.
 
 <Canvas of={DialogStories.HeadlessAndFullScreen} />
+
+<FrameworkTabs of={DialogStories.HeadlessAndFullScreen} snippets={dialogSnippets.HeadlessAndFullScreen} />
 
 ## API
 
