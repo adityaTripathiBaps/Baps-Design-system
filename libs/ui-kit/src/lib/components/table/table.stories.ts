@@ -6,7 +6,7 @@ import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { FormsModule } from '@angular/forms';
 import { SharedModule } from 'primeng/api';
 import { TableModule } from 'primeng/table';
-import { BapsTable } from './table.component';
+import { BapsTable, type BapsTableColumn } from './table.component';
 import { BapsSortIcon } from './sort-icon.component';
 import { BapsTag } from '../tag/tag.component';
 import { BapsProgressBar } from '../progress-bar/progress-bar.component';
@@ -1728,4 +1728,257 @@ export const CellTypes: StoryObj<BapsTable> = {
 export const CellTypesCompact: StoryObj<BapsTable> = {
   ...CellTypes,
   args: { size: 'small' },
+};
+
+/**
+ * Pure declarative `<baps-table [value] [columns]>` — no `ng-template` boilerplate.
+ * Covers all 3 Figma frames: FullListingPage (53:485), CellTypes (53:881), and
+ * CollapsibleGroups (54:855).
+ */
+export const DeclarativeFullListing: StoryObj<BapsTable> = {
+  render: (args) => {
+    const all = Array.from({ length: 250 }, (_, i) => {
+      const base = templates[i % templates.length];
+      return {
+        ...base,
+        avatar: 'TN',
+        name: `${base.name}${i >= templates.length ? ` (${Math.floor(i / templates.length) + 1})` : ''}`,
+      };
+    });
+    const columns: BapsTableColumn[] = [
+      {
+        key: 'name',
+        header: 'Template Name',
+        type: 'lead',
+        avatarField: 'avatar',
+        secondaryField: 'description',
+        width: '21.25rem',
+        widthPx: 340,
+        sortable: true,
+        frozen: 'left',
+        locked: true,
+      },
+      {
+        key: 'project',
+        header: 'Project / Sampark Type',
+        secondaryField: 'sampark',
+        width: '12.5rem',
+        widthPx: 200,
+      },
+      {
+        key: 'scope',
+        header: 'Location Scope / Level',
+        secondaryField: 'level',
+        width: '12.5rem',
+        widthPx: 200,
+      },
+      {
+        key: 'departments',
+        header: 'Department/s',
+        type: 'badges',
+        moreField: 'more',
+        badgeSeverityMap: { Outreach: undefined, SatsangNetwork: 'contrast', Yuvak: 'contrast', Yuvati: 'contrast', Bal: 'contrast', Balika: 'contrast', BKY: 'contrast' },
+        width: '14.0625rem',
+        widthPx: 225,
+      },
+      {
+        key: 'duration',
+        header: 'Duration',
+        secondaryField: 'cadence',
+        iconField: 'recurring',
+        width: '14.0625rem',
+        widthPx: 225,
+      },
+      {
+        key: 'createdBy',
+        header: 'Created By',
+        secondaryField: 'createdOn',
+        width: '14.0625rem',
+        widthPx: 225,
+      },
+      {
+        key: 'status',
+        header: 'Status',
+        type: 'badges',
+        badgeSeverityMap: statusSeverity as Record<string, any>,
+        width: '7.5rem',
+        widthPx: 120,
+      },
+      {
+        key: 'actions',
+        type: 'actions',
+        width: '5.3125rem',
+        frozen: 'right',
+        actions: [
+          { action: 'edit', icon: 'pi pi-pencil', ariaLabel: 'Edit template' },
+          { action: 'delete', icon: 'pi pi-trash', ariaLabel: 'Delete template' },
+        ],
+      },
+    ];
+    const pageState = { first: 0, rows: 20 };
+    return {
+      props: {
+        ...args,
+        columns,
+        total: all.length,
+        pageState,
+        rowsFor: () => all.slice(pageState.first, pageState.first + pageState.rows),
+        onPage: (e: { first: number; rows: number }) => {
+          pageState.first = e.first;
+          pageState.rows = e.rows;
+        },
+        onCellAction: action('cellAction'),
+        onColumnConfigClick: action('columnConfigClick'),
+      },
+      template: `
+        <baps-table
+          [value]="rowsFor()"
+          [columns]="columns"
+          [brand]="brand"
+          [showColumnConfig]="true"
+          [showBapsPaginator]="true"
+          [first]="pageState.first"
+          [rows]="pageState.rows"
+          [totalRecords]="total"
+          [rowsPerPageOptions]="[10, 20, 50]"
+          [showCurrentPageReport]="true"
+          currentPageReportTemplate="Showing {first}-{last} of {totalRecords}"
+          [tableStyle]="{ 'min-width': '101.25rem' }"
+          (pageEvent)="onPage($event)"
+          (cellAction)="onCellAction($event)"
+          (columnConfigClick)="onColumnConfigClick()"
+        />
+      `,
+    };
+  },
+};
+
+export const DeclarativeCellTypes: StoryObj<BapsTable> = {
+  render: (args) => {
+    const columns: BapsTableColumn[] = [
+      { key: 'selected', type: 'checkbox', ariaLabel: 'Select', width: '2.75rem' },
+      { key: 'name', header: 'Text', secondaryField: 'edited', width: '13.75rem' },
+      { key: 'groups', header: 'Link', type: 'link', secondaryField: 'edited', width: '12.5rem' },
+      { key: 'badge', header: 'Badge Group', type: 'badges', width: '11.25rem' },
+      { key: 'owner', header: 'Input Box', type: 'input', placeholder: 'Enter user name', width: '13.75rem' },
+      { key: 'avatar', header: 'Avatar', type: 'avatar', width: '5rem' },
+      { key: 'team', header: 'Avatar Group', type: 'avatar-group', width: '9.75rem' },
+      { key: 'done', header: 'Progress', type: 'progress', width: '9.375rem' },
+      { key: 'priority', header: 'Priority', type: 'priority', width: '5.5rem' },
+      { key: 'active', header: 'Active', type: 'toggle', width: '5rem' },
+      { key: 'amount', header: 'Amount', type: 'number', width: '8.75rem' },
+      {
+        key: 'actions',
+        header: 'Actions',
+        type: 'actions',
+        width: '11.25rem',
+        actions: [
+          { action: 'primary', label: 'Button Text', severity: 'secondary', outlined: true },
+          { action: 'more', icon: 'pi pi-ellipsis-h', ariaLabel: 'More actions' },
+        ],
+      },
+    ];
+    return {
+      props: {
+        ...args,
+        columns,
+        rows: [
+          {
+            selected: true,
+            name: 'Regional Leadership Seminar',
+            edited: 'Last Edited : 23/07/2024',
+            groups: '2 Groups',
+            badge: 'Badge Text',
+            owner: '',
+            avatar: 'GP',
+            team: ['RW', 'SP', 'DG', '+2'],
+            done: 65,
+            priority: 'high',
+            active: true,
+            amount: 125000,
+          },
+        ],
+        onCellAction: action('cellAction'),
+        onCellValueChange: action('cellValueChange'),
+      },
+      template: `
+        <baps-table
+          [value]="rows"
+          [columns]="columns"
+          [brand]="brand"
+          [size]="size"
+          [tableStyle]="{ 'min-width': '108.625rem' }"
+          (cellAction)="onCellAction($event)"
+          (cellValueChange)="onCellValueChange($event)"
+        />
+      `,
+    };
+  },
+};
+
+export const DeclarativeCellTypesCompact: StoryObj<BapsTable> = {
+  ...DeclarativeCellTypes,
+  args: { size: 'small' },
+};
+
+export const DeclarativeCollapsibleGroups: StoryObj<BapsTable> = {
+  args: {
+    value: projects.map((p) => ({ ...p, avatar: 'PR' })),
+    rowGroupMode: 'subheader',
+    groupRowsBy: 'location',
+    collapsibleGroups: true,
+    collapsedGroupKeys: ['Dayton North'],
+  },
+  render: (args) => {
+    const columns: BapsTableColumn[] = [
+      { key: 'name', header: 'Project', type: 'lead', avatarField: 'avatar', width: '23.125rem' },
+      { key: 'duration', header: 'Duration', width: '13.75rem' },
+      { key: 'karyakars', header: 'Karyakars', type: 'badges', badgeIcon: 'pi-users', width: '6.875rem' },
+      {
+        key: 'done',
+        header: 'Progress',
+        type: 'progress',
+        progressTargetField: 'target',
+        progressUnit: 'Families',
+        width: '12.5rem',
+      },
+      {
+        key: 'status',
+        header: 'Status',
+        type: 'badges',
+        badgeSeverityMap: projectStatusSeverity as Record<string, any>,
+        width: '6.875rem',
+      },
+      {
+        key: 'actions',
+        type: 'actions',
+        ariaLabel: 'Actions',
+        width: '3.5rem',
+        actions: [{ action: 'view', icon: 'pi pi-eye', ariaLabel: 'View project' }],
+      },
+    ];
+    return {
+      props: {
+        ...args,
+        columns,
+        onCollapsedGroupKeysChange: action('collapsedGroupKeysChange'),
+        onCellAction: action('cellAction'),
+      },
+      template: `
+        <baps-table
+          [value]="value"
+          [columns]="columns"
+          [brand]="brand"
+          [rowGroupMode]="rowGroupMode"
+          [groupRowsBy]="groupRowsBy"
+          [collapsibleGroups]="collapsibleGroups"
+          [collapsedGroupKeys]="collapsedGroupKeys"
+          [groupLabelSuffix]="['Project', 'Projects']"
+          [tableStyle]="{ 'min-width': '66.625rem' }"
+          (collapsedGroupKeysChange)="collapsedGroupKeys = $event; onCollapsedGroupKeysChange($event)"
+          (cellAction)="onCellAction($event)"
+        />
+      `,
+    };
+  },
 };

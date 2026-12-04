@@ -11,12 +11,136 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import type { TrackByFunction } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { Table, TableModule } from 'primeng/table';
 import type { TableColumnReorderEvent } from 'primeng/table';
-import { NgTemplateOutlet } from '@angular/common';
 import { PrimeTemplate, SharedModule, SortMeta } from 'primeng/api';
 import type { ScrollerOptions } from 'primeng/api';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
+import { BapsAvatar } from '../avatar/avatar.component';
+import { BapsAvatarGroup } from '../avatar/avatar-group.component';
+import { BapsButton } from '../button/button.component';
+import { BapsCheckbox } from '../checkbox/checkbox.component';
+import { BapsInputText } from '../form-field/directives/input-text.directive';
+import { BapsLink } from '../link/link.component';
+import { BapsPaginator, type BapsPageEvent } from '../pagination/pagination.component';
+import { BapsPriority, type BapsPriorityLevel } from '../priority/priority.component';
+import { BapsProgressBar } from '../progress-bar/progress-bar.component';
+import { BapsTag } from '../tag/tag.component';
+import { BapsToggleSwitch } from '../toggle-switch/toggle-switch.component';
+import { BapsSortIcon } from './sort-icon.component';
+
+export type BapsTableCellType =
+  | 'text'
+  | 'lead'
+  | 'link'
+  | 'badges'
+  | 'input'
+  | 'avatar'
+  | 'avatar-group'
+  | 'progress'
+  | 'priority'
+  | 'toggle'
+  | 'number'
+  | 'actions'
+  | 'checkbox';
+
+export type BapsTableTagSeverity =
+  | 'primary'
+  | 'secondary'
+  | 'success'
+  | 'info'
+  | 'warn'
+  | 'danger'
+  | 'contrast';
+
+export type BapsTableButtonSeverity =
+  | 'primary'
+  | 'secondary'
+  | 'success'
+  | 'info'
+  | 'warn'
+  | 'help'
+  | 'danger'
+  | 'contrast';
+
+export interface BapsTableRowAction {
+  /** Action identifier emitted via `(cellAction)`. */
+  action: string;
+  /** Optional PrimeIcons class (e.g. `'pi pi-pencil'`, `'pi pi-eye'`). */
+  icon?: string;
+  /** Optional button label (renders `<baps-button>` when set). */
+  label?: string;
+  /** Accessible name for icon-only buttons. */
+  ariaLabel?: string;
+  severity?: BapsTableButtonSeverity;
+  outlined?: boolean;
+}
+
+export interface BapsTableColumn {
+  /** Property key on each row object (and unique column identifier). */
+  key: string;
+  /** Header text. `label` is accepted as an alias for `baps-table-column-config` compatibility. */
+  header?: string;
+  label?: string;
+  /** Accessible header label when no visible header text is shown. */
+  ariaLabel?: string;
+  /** Cell renderer type (defaults to `'text'`). */
+  type?: BapsTableCellType;
+  /** CSS width (e.g. `'21.25rem'`, `'220px'`). */
+  width?: string;
+  /** Numeric pixel width used to compute cumulative `left` offsets for frozen columns. */
+  widthPx?: number;
+  sortable?: boolean;
+  sortField?: string;
+  /** Pin column to `'left'` (`true` also pins left) or `'right'`. */
+  frozen?: boolean | 'left' | 'right';
+  visible?: boolean;
+  locked?: boolean;
+  end?: boolean;
+  align?: 'left' | 'center' | 'right';
+  /** Secondary caption field for `'text'`, `'lead'`, or `'link'` cells. */
+  secondaryField?: string;
+  /** Avatar initials/label field for `'lead'` or `'avatar'` cells. */
+  avatarField?: string;
+  /** Optional boolean/icon field for inline icon beside primary text (e.g. recurring sync icon). */
+  iconField?: string;
+  /** Optional PrimeIcons class for `'badges'` count pill (e.g. `'pi pi-users'`). */
+  badgeIcon?: string;
+  /** Optional href field for `'link'` cells. */
+  hrefField?: string;
+  /** Maps tag/status string values to `baps-tag` severity. */
+  badgeSeverityMap?: Record<string, BapsTableTagSeverity | undefined>;
+  /** Optional overflow count field (e.g. `+2`) for `'badges'` cells. */
+  moreField?: string;
+  /** Target denominator field for `'progress'` cells with meta (e.g. `1800 / 2000 Families`). */
+  progressTargetField?: string;
+  /** Unit label shown in progress meta (e.g. `'Families'`). */
+  progressUnit?: string;
+  /** Placeholder for `'input'` cells. */
+  placeholder?: string;
+  /** Row actions rendered in `'actions'` cells. */
+  actions?: BapsTableRowAction[];
+  /** Extra CSS class on `<td>`. */
+  className?: string;
+  /** Forces tree-spine indentation/connectors on this cell. */
+  treeSpine?: boolean;
+}
+
+export interface BapsTableCellActionEvent {
+  action: string;
+  row: Record<string, unknown>;
+  rowIndex: number;
+  column: BapsTableColumn;
+}
+
+export interface BapsTableCellValueChangeEvent {
+  value: unknown;
+  row: Record<string, unknown>;
+  rowIndex: number;
+  column: BapsTableColumn;
+}
 
 /**
  * baps-table — data table with sorting, filtering, pagination, and selection.
@@ -43,7 +167,25 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
  */
 @Component({
   selector: 'baps-table',
-  imports: [TableModule, NgTemplateOutlet, SharedModule],
+  imports: [
+    TableModule,
+    NgTemplateOutlet,
+    DecimalPipe,
+    FormsModule,
+    SharedModule,
+    BapsAvatar,
+    BapsAvatarGroup,
+    BapsButton,
+    BapsCheckbox,
+    BapsInputText,
+    BapsLink,
+    BapsPaginator,
+    BapsPriority,
+    BapsProgressBar,
+    BapsTag,
+    BapsToggleSwitch,
+    BapsSortIcon,
+  ],
   template: `
     <p-table
       #pt
@@ -137,7 +279,344 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
           }
         </ng-template>
       }
+
+      @if (columns?.length) {
+        @if (!hasTemplate('header')) {
+          <ng-template pTemplate="header">
+            <tr>
+              @for (col of visibleColumns; track col.key; let i = $index) {
+                @if (showColumnConfig && col.type === 'actions' && isLastVisibleColumn(i)) {
+                  <th
+                    class="dt-frozen-right baps-table-config-cell"
+                    [style.width]="col.width"
+                  >
+                    <button
+                      type="button"
+                      class="baps-table-action"
+                      aria-label="Column settings"
+                      (click)="columnConfigClick.emit()"
+                    >
+                      <i class="pi pi-objects-column" aria-hidden="true"></i>
+                    </button>
+                  </th>
+                } @else {
+                  <th
+                    [class.dt-frozen-left]="isFrozenLeft(col)"
+                    [class.dt-frozen-right]="isFrozenRight(col)"
+                    [style.left.px]="frozenLeftOffset(i)"
+                    [style.width]="col.width"
+                    [style.text-align]="headerAlign(col)"
+                    [attr.tabindex]="col.sortable ? 0 : null"
+                    (click)="col.sortable ? sort(col.sortField || col.key, $event) : null"
+                    (keydown.enter)="col.sortable ? sort(col.sortField || col.key, $event) : null"
+                  >
+                    @if (col.header || col.label) {
+                      {{ col.header || col.label }}
+                    } @else if (col.ariaLabel) {
+                      <span class="p-hidden-accessible">{{ col.ariaLabel }}</span>
+                    }
+                    @if (col.sortable) {
+                      <baps-sort-icon
+                        [order]="sortOrderOf(col.sortField || col.key)"
+                        [index]="sortIndexOf(col.sortField || col.key)"
+                      />
+                    }
+                  </th>
+                }
+              }
+              @if (showColumnConfig && !hasTrailingActionsColumn) {
+                <th class="dt-frozen-right baps-table-config-cell" style="width: 3.5rem">
+                  <button
+                    type="button"
+                    class="baps-table-action"
+                    aria-label="Column settings"
+                    (click)="columnConfigClick.emit()"
+                  >
+                    <i class="pi pi-objects-column" aria-hidden="true"></i>
+                  </button>
+                </th>
+              }
+            </tr>
+          </ng-template>
+        }
+
+        @if (!hasTemplate('groupheader') && rowGroupMode === 'subheader') {
+          <ng-template pTemplate="groupheader" let-row>
+            <tr
+              class="baps-table-group-row"
+              [class.baps-table-group-collapsed]="isGroupCollapsed(groupKeyOf(row))"
+            >
+              <td [attr.colspan]="declarativeColSpan">
+                <button
+                  type="button"
+                  class="baps-table-group-toggle"
+                  [attr.aria-expanded]="!isGroupCollapsed(groupKeyOf(row))"
+                  (click)="toggleGroupFor(row)()"
+                >
+                  <i class="pi pi-chevron-right" aria-hidden="true"></i>
+                  <span>{{ groupKeyOf(row) }}</span>
+                  <span class="baps-table-badge baps-table-badge-sm">
+                    {{ groupCountOf(groupKeyOf(row)) }}
+                    {{ groupCountLabel(groupCountOf(groupKeyOf(row))) }}
+                  </span>
+                </button>
+              </td>
+            </tr>
+          </ng-template>
+        }
+
+        @if (!hasTemplate('body')) {
+          <ng-template pTemplate="body" let-row let-rowIndex="rowIndex">
+            @if (!isGroupCollapsed(groupKeyOf(row))) {
+              <tr [class.baps-table-child-row]="rowGroupMode === 'subheader'">
+                @for (col of visibleColumns; track col.key; let i = $index) {
+                  <td
+                    [class.dt-frozen-left]="isFrozenLeft(col)"
+                    [class.dt-frozen-right]="isFrozenRight(col)"
+                    [class.baps-table-cell-lead]="col.type === 'lead'"
+                    [class.baps-table-cell-center]="isCenteredCell(col)"
+                    [class.baps-table-cell-input]="col.type === 'input'"
+                    [class.baps-table-cell-num]="col.type === 'number'"
+                    [class.baps-table-cell-end]="col.type === 'actions' && !hasSingleIconAction(col)"
+                    [class.baps-table-action-cell]="col.type === 'actions' && hasSingleIconAction(col)"
+                    [class.spm-name-col]="isTreeSpineCell(col, i)"
+                    [class.spm-last-in-group]="isTreeSpineCell(col, i) && isLastRowInGroup(rowIndex)"
+                    [class]="col.className || ''"
+                    [style.left.px]="frozenLeftOffset(i)"
+                  >
+                    @switch (col.type || 'text') {
+                      @case ('checkbox') {
+                        <baps-checkbox
+                          [binary]="true"
+                          [brand]="brand"
+                          [ngModel]="!!row[col.key]"
+                          (ngModelChange)="onCellModelChange(col, row, rowIndex, $event)"
+                          [inputId]="'baps-tbl-chk-' + col.key + '-' + rowIndex"
+                        />
+                        <label class="p-hidden-accessible" [for]="'baps-tbl-chk-' + col.key + '-' + rowIndex">
+                          {{ col.ariaLabel || 'Select row' }}
+                        </label>
+                      }
+                      @case ('lead') {
+                        <div style="display: flex; align-items: center; gap: 0.5rem">
+                          <baps-avatar
+                            [brand]="brand"
+                            variant="secondary"
+                            shape="square"
+                            [size]="avatarSize"
+                            [label]="col.avatarField ? asText(row[col.avatarField]) : initialsOf(row[col.key])"
+                          />
+                          <span class="baps-table-cell">
+                            {{ row[col.key] }}
+                            @if (col.secondaryField && row[col.secondaryField]) {
+                              <small>{{ row[col.secondaryField] }}</small>
+                            }
+                          </span>
+                        </div>
+                      }
+                      @case ('link') {
+                        <span class="baps-table-cell">
+                          <baps-link
+                            [brand]="brand"
+                            [href]="col.hrefField && row[col.hrefField] ? asText(row[col.hrefField]) : '#'"
+                            (click)="emitCellAction('link', row, rowIndex, col)"
+                          >
+                            {{ row[col.key] }}
+                          </baps-link>
+                          @if (col.secondaryField && row[col.secondaryField]) {
+                            <small>{{ row[col.secondaryField] }}</small>
+                          }
+                        </span>
+                      }
+                      @case ('badges') {
+                        @if (isArray(row[col.key])) {
+                          <span style="display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap">
+                            @for (item of row[col.key]; track item) {
+                              <baps-tag
+                                [brand]="brand"
+                                [value]="asText(item)"
+                                [severity]="tagSeverityOf(col, item)"
+                              />
+                            }
+                            @if (col.moreField && row[col.moreField]) {
+                              <baps-tag [brand]="brand" [value]="asText(row[col.moreField])" />
+                            }
+                          </span>
+                        } @else if (col.badgeIcon) {
+                          <span class="baps-table-badge">
+                            <i [class]="'pi ' + col.badgeIcon" aria-hidden="true"></i>{{ row[col.key] }}
+                          </span>
+                        } @else {
+                          <baps-tag
+                            [brand]="brand"
+                            [value]="asText(row[col.key])"
+                            [severity]="tagSeverityOf(col, row[col.key])"
+                          />
+                        }
+                      }
+                      @case ('input') {
+                        <input
+                          bapsInputText
+                          [ngModel]="row[col.key]"
+                          (ngModelChange)="onCellModelChange(col, row, rowIndex, $event)"
+                          [placeholder]="col.placeholder || ''"
+                          [attr.aria-label]="col.ariaLabel || col.header || col.label || col.key"
+                        />
+                      }
+                      @case ('avatar') {
+                        <baps-avatar
+                          [brand]="brand"
+                          variant="secondary"
+                          shape="square"
+                          [size]="avatarSize"
+                          [label]="asText(row[col.key])"
+                        />
+                      }
+                      @case ('avatar-group') {
+                        <baps-avatargroup [size]="avatarSize">
+                          @for (lbl of asStringArray(row[col.key]); track lbl) {
+                            <baps-avatar
+                              [brand]="brand"
+                              variant="secondary"
+                              shape="square"
+                              [size]="avatarSize"
+                              [label]="lbl"
+                            />
+                          }
+                        </baps-avatargroup>
+                      }
+                      @case ('progress') {
+                        @if (col.progressTargetField && row[col.progressTargetField] != null) {
+                          <span class="baps-table-progress">
+                            <baps-progressbar
+                              [brand]="brand"
+                              severity="success"
+                              [value]="progressPercent(row, col)"
+                              [ariaLabel]="row[col.key] + ' of ' + row[col.progressTargetField] + (col.progressUnit ? ' ' + col.progressUnit : '')"
+                            />
+                            <span class="baps-table-progress-meta">
+                              <span>
+                                {{ row[col.key] }} / {{ row[col.progressTargetField] }}{{ col.progressUnit ? ' ' + col.progressUnit : '' }}
+                              </span>
+                              <span>{{ progressPercent(row, col) | number: '1.0-0' }}%</span>
+                            </span>
+                          </span>
+                        } @else {
+                          <baps-progressbar
+                            [brand]="brand"
+                            severity="success"
+                            [value]="asNumber(row[col.key])"
+                            [ariaLabel]="(row[col.key] ?? 0) + '% complete'"
+                          />
+                        }
+                      }
+                      @case ('priority') {
+                        <baps-priority
+                          [brand]="brand"
+                          [level]="priorityLevelOf(row[col.key])"
+                        />
+                      }
+                      @case ('toggle') {
+                        <baps-toggleswitch
+                          [brand]="brand"
+                          size="xs"
+                          [ngModel]="!!row[col.key]"
+                          (ngModelChange)="onCellModelChange(col, row, rowIndex, $event)"
+                          [inputId]="'baps-tbl-tgl-' + col.key + '-' + rowIndex"
+                        />
+                        <label class="p-hidden-accessible" [for]="'baps-tbl-tgl-' + col.key + '-' + rowIndex">
+                          {{ col.ariaLabel || col.header || col.label || col.key }}
+                        </label>
+                      }
+                      @case ('number') {
+                        {{ row[col.key] | number }}
+                      }
+                      @case ('actions') {
+                        @if (hasSingleIconAction(col)) {
+                          @let act = col.actions![0];
+                          <button
+                            type="button"
+                            class="baps-table-action"
+                            [attr.aria-label]="act.ariaLabel || act.label || act.action"
+                            (click)="emitCellAction(act.action, row, rowIndex, col)"
+                          >
+                            <i [class]="act.icon" aria-hidden="true"></i>
+                          </button>
+                        } @else {
+                          <span class="baps-table-cell-end__row">
+                            @for (act of col.actions || []; track act.action) {
+                              @if (act.label) {
+                                <baps-button
+                                  [brand]="brand"
+                                  [label]="act.label"
+                                  [severity]="act.severity || 'secondary'"
+                                  [outlined]="act.outlined ?? true"
+                                  size="small"
+                                  (onClick)="emitCellAction(act.action, row, rowIndex, col)"
+                                />
+                              } @else if (act.icon) {
+                                <button
+                                  type="button"
+                                  class="baps-table-action"
+                                  [attr.aria-label]="act.ariaLabel || act.action"
+                                  (click)="emitCellAction(act.action, row, rowIndex, col)"
+                                >
+                                  <i [class]="act.icon" aria-hidden="true"></i>
+                                </button>
+                              }
+                            }
+                          </span>
+                        }
+                      }
+                      @default {
+                        <span class="baps-table-cell">
+                          @if (col.iconField && row[col.iconField]) {
+                            <span style="display: flex; align-items: center; gap: 0.5rem">
+                              {{ row[col.key] }}
+                              <i class="pi pi-sync" aria-hidden="true"></i>
+                            </span>
+                          } @else {
+                            {{ row[col.key] }}
+                          }
+                          @if (col.secondaryField && row[col.secondaryField]) {
+                            <small>{{ row[col.secondaryField] }}</small>
+                          }
+                        </span>
+                      }
+                    }
+                  </td>
+                }
+                @if (showColumnConfig && !hasTrailingActionsColumn) {
+                  <td></td>
+                }
+              </tr>
+            }
+          </ng-template>
+        }
+
+        @if (!hasTemplate('emptymessage')) {
+          <ng-template pTemplate="emptymessage">
+            <tr class="baps-table-empty">
+              <td [attr.colspan]="declarativeColSpan">{{ emptyMessage }}</td>
+            </tr>
+          </ng-template>
+        }
+      }
     </p-table>
+
+    @if (showBapsPaginator) {
+      <baps-paginator
+        [brand]="brand"
+        [first]="first"
+        [rows]="rows"
+        [totalRecords]="totalRecords"
+        [rowsPerPageOptions]="rowsPerPageOptions ?? [10, 20, 50]"
+        [showCurrentPageReport]="showCurrentPageReport"
+        [currentPageReportTemplate]="currentPageReportTemplate"
+        [showJumpToPage]="showJumpToPage"
+        (pageChange)="onBapsPaginatorChange($event)"
+      />
+    }
   `,
   encapsulation: ViewEncapsulation.None,
   styles: `
@@ -248,6 +727,18 @@ export class BapsTable implements OnChanges {
   @Input() tableStyle?: Record<string, string | number>;
   @Input() dataKey?: string;
   @Input() brand: BapsBrand = injectBapsBrand();
+  /** Declarative column definitions for template-free `<baps-table [value] [columns]>` usage. */
+  @Input() columns?: BapsTableColumn[];
+  /** Renders the column-config trigger button in the trailing header cell. */
+  @Input() showColumnConfig = false;
+  /** Empty state text shown when `columns` is used without a custom `emptymessage` template. */
+  @Input() emptyMessage = 'No records found';
+  /** Singular/plural suffix for the declarative group count badge (e.g. `['Project', 'Projects']`). */
+  @Input() groupLabelSuffix?: [string, string];
+  /** Renders `<baps-paginator>` below the table (Sampark FullListingPage style). */
+  @Input() showBapsPaginator = false;
+  /** Shows the Go-to-page input in `<baps-paginator>` when `showBapsPaginator` is true. */
+  @Input() showJumpToPage = true;
 
   /**
    * Sort by one column, replacing any existing order.
@@ -301,6 +792,9 @@ export class BapsTable implements OnChanges {
   @Output() firstChange = new EventEmitter<number>();
   @Output() colReorder = new EventEmitter<TableColumnReorderEvent>();
   @Output() collapsedGroupKeysChange = new EventEmitter<string[]>();
+  @Output() columnConfigClick = new EventEmitter<void>();
+  @Output() cellAction = new EventEmitter<BapsTableCellActionEvent>();
+  @Output() cellValueChange = new EventEmitter<BapsTableCellValueChangeEvent>();
 
   @ContentChildren(PrimeTemplate) templates!: QueryList<PrimeTemplate>;
 
@@ -474,5 +968,163 @@ export class BapsTable implements OnChanges {
 
   get computedStyleClass(): string {
     return this.styleClass || '';
+  }
+
+  get visibleColumns(): BapsTableColumn[] {
+    return (this.columns ?? []).filter((c) => c.visible !== false);
+  }
+
+  get hasTrailingActionsColumn(): boolean {
+    const cols = this.visibleColumns;
+    return cols.length > 0 && cols[cols.length - 1].type === 'actions';
+  }
+
+  get declarativeColSpan(): number {
+    const extra = this.showColumnConfig && !this.hasTrailingActionsColumn ? 1 : 0;
+    return Math.max(1, this.visibleColumns.length + extra);
+  }
+
+  get avatarSize(): 's' | 'm' {
+    return this.size === 'small' ? 's' : 'm';
+  }
+
+  hasTemplate(type: string): boolean {
+    return Boolean(this.templates?.some((t) => t.getType() === type));
+  }
+
+  isLastVisibleColumn(index: number): boolean {
+    return index === this.visibleColumns.length - 1;
+  }
+
+  isFrozenLeft(col: BapsTableColumn): boolean {
+    return col.frozen === true || col.frozen === 'left';
+  }
+
+  isFrozenRight(col: BapsTableColumn): boolean {
+    return col.frozen === 'right';
+  }
+
+  frozenLeftOffset(index: number): number | null {
+    const cols = this.visibleColumns;
+    const col = cols[index];
+    if (!col || !this.isFrozenLeft(col)) return null;
+    let left = 0;
+    for (let i = 0; i < index; i++) {
+      if (this.isFrozenLeft(cols[i])) {
+        left += cols[i].widthPx ?? 0;
+      }
+    }
+    return left;
+  }
+
+  headerAlign(col: BapsTableColumn): string | null {
+    if (col.align) return col.align;
+    return col.type === 'number' ? 'right' : null;
+  }
+
+  isCenteredCell(col: BapsTableColumn): boolean {
+    return (
+      col.align === 'center' ||
+      col.type === 'checkbox' ||
+      col.type === 'avatar' ||
+      col.type === 'avatar-group' ||
+      col.type === 'priority' ||
+      col.type === 'toggle'
+    );
+  }
+
+  hasSingleIconAction(col: BapsTableColumn): boolean {
+    const acts = col.actions ?? [];
+    return acts.length === 1 && !acts[0].label && Boolean(acts[0].icon);
+  }
+
+  isTreeSpineCell(col: BapsTableColumn, index: number): boolean {
+    if (col.treeSpine) return true;
+    return this.rowGroupMode === 'subheader' && this.collapsibleGroups && index === 0;
+  }
+
+  isLastRowInGroup(rowIndex: number): boolean {
+    if (this.rowGroupMode !== 'subheader' || !this.value?.length) return false;
+    const currentKey = this.groupKeyOf(this.value[rowIndex]);
+    const nextRow = this.value[rowIndex + 1];
+    return !nextRow || this.groupKeyOf(nextRow) !== currentKey;
+  }
+
+  groupCountOf(key: string): number {
+    if (!this.value?.length) return 0;
+    return this.value.filter((r) => this.groupKeyOf(r) === key).length;
+  }
+
+  groupCountLabel(count: number): string {
+    if (!this.groupLabelSuffix) return '';
+    return count === 1 ? this.groupLabelSuffix[0] : this.groupLabelSuffix[1];
+  }
+
+  onCellModelChange(
+    col: BapsTableColumn,
+    row: Record<string, unknown>,
+    rowIndex: number,
+    nextValue: unknown,
+  ): void {
+    row[col.key] = nextValue;
+    this.cellValueChange.emit({ value: nextValue, row, rowIndex, column: col });
+  }
+
+  emitCellAction(
+    action: string,
+    row: Record<string, unknown>,
+    rowIndex: number,
+    column: BapsTableColumn,
+  ): void {
+    this.cellAction.emit({ action, row, rowIndex, column });
+  }
+
+  onBapsPaginatorChange(event: BapsPageEvent): void {
+    this.first = event.first;
+    this.rows = event.rows;
+    this.firstChange.emit(event.first);
+    this.pageEvent.emit(event);
+  }
+
+  asText(value: unknown): string {
+    return value == null ? '' : String(value);
+  }
+
+  asNumber(value: unknown): number {
+    const n = Number(value ?? 0);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  isArray(value: unknown): value is unknown[] {
+    return Array.isArray(value);
+  }
+
+  asStringArray(value: unknown): string[] {
+    return Array.isArray(value) ? value.map((v) => String(v)) : [];
+  }
+
+  initialsOf(value: unknown): string {
+    const text = this.asText(value).trim();
+    if (!text) return '';
+    const parts = text.split(/\s+/);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  tagSeverityOf(col: BapsTableColumn, value: unknown): BapsTableTagSeverity | undefined {
+    return col.badgeSeverityMap?.[this.asText(value)];
+  }
+
+  progressPercent(row: Record<string, unknown>, col: BapsTableColumn): number {
+    const done = this.asNumber(row[col.key]);
+    const target = col.progressTargetField ? this.asNumber(row[col.progressTargetField]) : 100;
+    return target > 0 ? (done / target) * 100 : 0;
+  }
+
+  priorityLevelOf(value: unknown): BapsPriorityLevel {
+    if (value === true || value === 'high') return 'high';
+    if (value === 'medium') return 'medium';
+    if (value === 'low') return 'low';
+    return 'none';
   }
 }

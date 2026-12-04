@@ -5,7 +5,11 @@ import { SharedModule } from 'primeng/api';
 import type { ScrollerOptions } from 'primeng/api';
 import { Table, TableModule } from 'primeng/table';
 
-import { BapsTable } from './table.component';
+import {
+  BapsTable,
+  type BapsTableCellActionEvent,
+  type BapsTableColumn,
+} from './table.component';
 
 /**
  * `baps-table` had no spec, and it is the component the most screens depend on.
@@ -400,6 +404,117 @@ describe('BapsTable', () => {
         'first',
         'third',
       ]);
+    });
+  });
+
+  describe('declarative columns mode', () => {
+    @Component({
+      standalone: true,
+      imports: [BapsTable],
+      template: `
+        <baps-table
+          [value]="rows"
+          [columns]="columns"
+          brand="sampark"
+          [showColumnConfig]="true"
+          [showBapsPaginator]="true"
+          [rows]="10"
+          [totalRecords]="25"
+          (cellAction)="actions.push($event)"
+          (columnConfigClick)="configClicks = configClicks + 1"
+        />
+      `,
+    })
+    class DeclarativeHost {
+      readonly columns: BapsTableColumn[] = [
+        {
+          key: 'name',
+          header: 'Template Name',
+          type: 'lead',
+          avatarField: 'avatar',
+          secondaryField: 'desc',
+        },
+        { key: 'amount', header: 'Amount', type: 'number' },
+        { key: 'status', header: 'Status', type: 'badges' },
+        {
+          key: 'actions',
+          type: 'actions',
+          actions: [{ action: 'edit', icon: 'pi pi-pencil', ariaLabel: 'Edit row' }],
+        },
+      ];
+      readonly rows = [
+        { name: 'Diwali Prasad', avatar: 'TN', desc: 'Mandir seva', amount: 1250, status: 'Published' },
+      ];
+      readonly actions: BapsTableCellActionEvent[] = [];
+      configClicks = 0;
+    }
+
+    it('renders declarative headers, cells, column config, and paginator without templates', async () => {
+      const fixture = TestBed.createComponent(DeclarativeHost);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.textContent).toContain('Template Name');
+      expect(el.textContent).toContain('Diwali Prasad');
+      expect(el.textContent).toContain('Mandir seva');
+      expect(el.textContent).toContain('1,250');
+      expect(el.textContent).toContain('Published');
+      expect(el.querySelector('baps-paginator')).toBeTruthy();
+
+      const configBtn = el.querySelector<HTMLButtonElement>(
+        'button[aria-label="Column settings"]',
+      );
+      expect(configBtn).toBeTruthy();
+      configBtn?.click();
+      expect(fixture.componentInstance.configClicks).toBe(1);
+
+      const editBtn = el.querySelector<HTMLButtonElement>(
+        'button[aria-label="Edit row"]',
+      );
+      editBtn?.click();
+      expect(fixture.componentInstance.actions.length).toBe(1);
+      expect(fixture.componentInstance.actions[0].action).toBe('edit');
+    });
+
+    @Component({
+      standalone: true,
+      imports: [BapsTable],
+      template: `
+        <baps-table
+          [value]="rows"
+          [columns]="columns"
+          brand="sampark"
+          rowGroupMode="subheader"
+          groupRowsBy="location"
+          [collapsibleGroups]="true"
+          [collapsedGroupKeys]="['Dayton']"
+          [groupLabelSuffix]="['Project', 'Projects']"
+        />
+      `,
+    })
+    class DeclarativeGroupedHost {
+      readonly columns: BapsTableColumn[] = [
+        { key: 'name', header: 'Project', type: 'lead', avatarField: 'avatar' },
+        { key: 'done', header: 'Progress', type: 'progress', progressTargetField: 'target', progressUnit: 'Families' },
+      ];
+      readonly rows = [
+        { location: 'Robbinsville', name: 'Drive M1', avatar: 'PR', done: 100, target: 200 },
+        { location: 'Dayton', name: 'Drive M2', avatar: 'PR', done: 50, target: 100 },
+      ];
+    }
+
+    it('renders collapsible groups with count badges and tree spines', async () => {
+      const fixture = TestBed.createComponent(DeclarativeGroupedHost);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.textContent).toContain('Robbinsville');
+      expect(el.textContent).toContain('1 Project');
+      expect(el.textContent).toContain('Drive M1');
+      expect(el.textContent).not.toContain('Drive M2');
+      expect(el.querySelector('td.spm-name-col.spm-last-in-group')).toBeTruthy();
     });
   });
 });
