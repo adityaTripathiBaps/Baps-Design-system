@@ -254,7 +254,6 @@ What is still open. Each line was measured against the working tree on
 |---|---|---|
 | 4 | No CI pipeline in the repo | Browser guards no longer need a hand-started Storybook (`storybook-host:guards` → `tools/with-storybook.mjs`), but the repo has no CI config at all (`.github/workflows`, Azure, GitLab: none tracked). So nothing runs the guards automatically. |
 | 5 | Status table under-reports PrimeNG-Angular | `check-snippets.mjs` reads keys from object literals only, so files that build sets through a helper (`set(react, primeng)`: input-mask, knob, rating, toggle-button, timeline, splitter, fieldset, panel, scroll-panel…) show `—` while they do have `primeng`. A runtime load (jiti) of every `*.snippets.ts` on 2026-12-04 found every snippet set carries `primeng`; 11 components have no snippets file at all (autocomplete, cascade-select, color-picker, confirm-popup, data-view, order-list, org-chart, password, pick-list, speed-dial, tree), and 108 of 463 stories have no snippet entry. |
-| 6 | `input-group.component.spec.ts:213` fails | IGIN test expects `.baps-input-number__buttons`; null since f6fe17b defaulted `buttonLayout` to horizontal. The IGIN `_input-group.scss` rules also target the stacked-button classes, so check them against the horizontal layout. |
 
 **Closed by the 2026-12-04 re-measure:**
 

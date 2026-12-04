@@ -191,6 +191,7 @@ describe('BapsInputGroup', () => {
             brand="sampark"
             [(ngModel)]="val"
             [showButtons]="true"
+            buttonLayout="stacked"
           />
         </baps-input-group>
       `,
