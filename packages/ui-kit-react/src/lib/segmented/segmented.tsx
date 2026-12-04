@@ -10,6 +10,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
+import { BapsBadge } from '../badge/badge.js';
 
 export type BapsSegmentedBrand = 'mybky' | 'sampark';
 
@@ -17,6 +18,8 @@ export interface BapsSegmentedOption<Value = string> {
   label: ReactNode;
   value: Value;
   disabled?: boolean;
+  /** Count shown in a badge after the label (the SPM tab strip). */
+  count?: string | number;
 }
 
 type BapsSegmentedNativeProps = Omit<
@@ -32,6 +35,8 @@ type BapsSegmentedBaseProps<Value> = BapsSegmentedNativeProps &
     allowEmpty?: boolean;
     disabled?: boolean;
     brand?: BapsSegmentedBrand;
+    /** 'tabs': the SPM tab strip (content-width tabs, tinted rest, lifting hover). */
+    variant?: 'segmented' | 'tabs';
     groupClassName?: string;
     ref?: Ref<HTMLElement>;
   };
@@ -135,6 +140,7 @@ export function BapsSegmented<Value = string>(
     allowEmpty = true,
     disabled = false,
     brand = 'mybky',
+    variant = 'segmented',
     ariaLabel,
     ariaLabelledBy,
     groupClassName,
@@ -176,6 +182,7 @@ export function BapsSegmented<Value = string>(
       className: [
         brand === 'sampark' && 'baps-sampark',
         multiple && 'baps-segmented-multiple',
+        variant === 'tabs' && 'baps-segmented-tabs',
         className,
       ]
         .filter(Boolean)
@@ -225,6 +232,9 @@ export function BapsSegmented<Value = string>(
           >
             <span className="p-togglebutton-content">
               <span className="p-togglebutton-label">{option.label}</span>
+              {(option as BapsSegmentedOption<Value>).count !== undefined && (
+                <BapsBadge type="counts" brand={brand} value={(option as BapsSegmentedOption<Value>).count!} />
+              )}
             </span>
           </button>
         );

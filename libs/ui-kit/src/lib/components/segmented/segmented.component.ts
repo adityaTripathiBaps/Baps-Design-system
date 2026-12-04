@@ -13,6 +13,7 @@ import {
   FormsModule,
 } from '@angular/forms';
 import { SelectButton, SelectButtonChangeEvent } from 'primeng/selectbutton';
+import { BapsBadge } from '../badge/badge.component';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 
 /**
@@ -97,7 +98,7 @@ const SELECTBUTTON_TOKENS = { root: { borderRadius: '4px' } };
  */
 @Component({
   selector: 'baps-segmented',
-  imports: [SelectButton, FormsModule],
+  imports: [SelectButton, FormsModule, BapsBadge],
   template: `
     <p-selectbutton
       [options]="options"
@@ -112,7 +113,14 @@ const SELECTBUTTON_TOKENS = { root: { borderRadius: '4px' } };
       [dt]="dt"
       [(ngModel)]="value"
       (onChange)="onSelectionChange($event)"
-    ></p-selectbutton>
+    >
+      @if (optionCount) {
+        <ng-template #item let-option>
+          <span class="p-togglebutton-label">{{ labelOf(option) }}</span>
+          <baps-badge type="counts" [brand]="brand" [value]="countOf(option)" />
+        </ng-template>
+      }
+    </p-selectbutton>
   `,
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['../../styles/components/segmented/_segmented.scss'],
@@ -332,6 +340,7 @@ const SELECTBUTTON_TOKENS = { root: { borderRadius: '4px' } };
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
     '[class.baps-segmented-multiple]': 'multiple',
+    '[class.baps-segmented-tabs]': "variant === 'tabs'",
     '(keydown)': 'onKeyDown($event)',
   },
 })
@@ -351,6 +360,15 @@ export class BapsSegmented implements ControlValueAccessor {
    * — see the class docs for why those are one input and not two.
    */
   @Input() multiple = false;
+  /**
+   * 'tabs' is the SPM tab strip (dev .tab-style-1): content-width tabs, a
+   * tinted resting tab, a lifting hover, the selected tab lifted by the S drop
+   * shadow, no ring on the box. See _segmented.scss for the measured values.
+   * Pair it with allowEmpty=false so a tab cannot be deselected.
+   */
+  @Input() variant: 'segmented' | 'tabs' = 'segmented';
+  /** Property holding a count to show in a badge after the label (object options). */
+  @Input() optionCount?: string;
   /** Allow clicking the selected pill to clear the group. */
   @Input() allowEmpty = true;
   @Input() disabled = false;
@@ -373,6 +391,16 @@ export class BapsSegmented implements ControlValueAccessor {
   private onTouched: () => void = () => {
     /* empty */
   };
+
+  labelOf(option: unknown): string {
+    return String(this.optionLabel && option && typeof option === 'object' ? (option as Record<string, unknown>)[this.optionLabel] : option);
+  }
+
+  countOf(option: unknown): string | number | undefined {
+    return this.optionCount && option && typeof option === 'object'
+      ? ((option as Record<string, unknown>)[this.optionCount] as string | number | undefined)
+      : undefined;
+  }
 
   /** See SELECTBUTTON_TOKENS. */
   get dt(): object {

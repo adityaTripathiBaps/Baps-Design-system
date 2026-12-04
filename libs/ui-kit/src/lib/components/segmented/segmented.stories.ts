@@ -57,12 +57,21 @@ export default meta;
 
 /** The Frequency row from node 17512:78163 — three pills across 344px. */
 export const Default: StoryObj<BapsSegmented> = {
+  args: { options: ['Once', 'Repeat', 'Ad-hoc'], ariaLabel: 'Frequency' },
+  argTypes: {
+    // String options here: the option* keys only apply to object options (see ObjectOptions),
+    // and the selection is the ngModel below, not the value input.
+    optionLabel: { control: false },
+    optionValue: { control: false },
+    optionDisabled: { control: false },
+    value: { control: false },
+  },
   render: (args) => ({
-    props: { ...args, options: ['Once', 'Repeat', 'Ad-hoc'], frequency: 'Once' },
+    props: { ...args, frequency: 'Once' },
     template: `
       <div style="width:344px">
         <baps-segmented
-          ariaLabel="Frequency"
+          [ariaLabel]="ariaLabel"
           [brand]="brand"
           [disabled]="disabled"
           [multiple]="multiple"
@@ -206,4 +215,32 @@ export const SelectionInteraction: StoryObj<BapsSegmented> = {
     await userEvent.click(canvas.getByRole('button', { name: 'Ad-hoc' }));
     await waitFor(() => expect(canvas.getByText('Selected: Ad-hoc')).toBeInTheDocument());
   },
+};
+
+/**
+ * variant="tabs" — the SPM tab strip, measured on dev (Project detail:
+ * Karyakars | GSS Form; the karyakar list's All / Pending / Completed with
+ * counts). Content-width tabs, a tinted resting tab, a lifting hover, the
+ * selected tab lifted by the S drop shadow, no ring on the box. optionCount
+ * names the property holding each tab's count badge.
+ */
+export const Tabs: StoryObj<BapsSegmented> = {
+  render: () => ({
+    props: {
+      pages: ['Karyakars', 'GSS Form'],
+      page: 'Karyakars',
+      statuses: [
+        { label: 'All', value: 'all', count: 0 },
+        { label: 'Pending', value: 'pending', count: 0 },
+        { label: 'Completed', value: 'completed', count: 0 },
+      ],
+      status: 'all',
+    },
+    template: `
+      <div style="display:grid;gap:var(--space-4);justify-items:start">
+        <baps-segmented variant="tabs" ariaLabel="Project page" [allowEmpty]="false" [options]="pages" [(ngModel)]="page"></baps-segmented>
+        <baps-segmented variant="tabs" ariaLabel="Karyakar status" [allowEmpty]="false" [options]="statuses" optionLabel="label" optionValue="value" optionCount="count" [(ngModel)]="status"></baps-segmented>
+      </div>
+    `,
+  }),
 };

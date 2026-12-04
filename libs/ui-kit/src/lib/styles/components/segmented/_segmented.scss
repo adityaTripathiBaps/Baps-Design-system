@@ -168,6 +168,79 @@ baps-segmented.baps-segmented-multiple
   border-width: var(--segmented-border-width);
 }
 
+/* ── variant="tabs": the SPM tab strip (.tab-style-1 on dev) ──
+   Measured on SPM dev (Project detail: Karyakars | GSS Form, All / Pending /
+   Completed; Dashboard: All / Active / Archived / Upcoming), 2026-12-04.
+   Same box geometry as the single-select group, with these differences:
+   no ring on the box; content-width tabs with 12px side padding; resting tabs
+   carry a 2% ink tint and the secondary text colour; hover deepens to 4%, goes
+   to the primary text colour and lifts to 1.03; the selected tab keeps a 1px
+   accent ring and wears the S drop shadow itself; focus is a 2px accent ring
+   outside the tab. Dev eases with cubic-bezier(0.4, 0, 0.2, 1), which has no
+   token: the kit standard easing is used over the same 200ms. MyBKY has no ink
+   tint tokens, so its resting tab is clear and its hover is Mono/10. */
+baps-segmented.baps-segmented-tabs {
+  --baps-seg-tab-rest: transparent;
+  --baps-seg-tab-hover: var(--color-mybky-mono-50);
+  --baps-seg-text-muted: var(--color-mybky-text-secondary);
+  --p-togglebutton-background: var(--baps-seg-tab-rest);
+  --p-togglebutton-color: var(--baps-seg-text-muted);
+  --p-togglebutton-hover-background: var(--baps-seg-tab-hover);
+  --p-togglebutton-content-padding: 0 var(--space-3);
+  --p-togglebutton-content-checked-shadow: none;
+}
+
+:is(baps-segmented.baps-sampark, .baps-ds-sampark baps-segmented).baps-segmented-tabs {
+  --baps-seg-tab-rest: var(--color-sampark-mono-alpha2);
+  --baps-seg-tab-hover: var(--color-sampark-mono-alpha4);
+  --baps-seg-text-muted: var(--color-sampark-text-secondary);
+}
+
+baps-segmented.baps-segmented-tabs .p-selectbutton {
+  width: auto;
+  border: 0;
+}
+
+baps-segmented.baps-segmented-tabs .p-selectbutton .p-togglebutton {
+  flex: 0 0 auto;
+  transition:
+    background-color var(--motion-duration-moderate) var(--motion-easing-standard),
+    border-color var(--motion-duration-moderate) var(--motion-easing-standard),
+    color var(--motion-duration-moderate) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-moderate) var(--motion-easing-standard),
+    transform var(--motion-duration-moderate) var(--motion-easing-standard);
+}
+
+baps-segmented.baps-segmented-tabs .p-selectbutton .p-togglebutton:not(:disabled):not(.p-togglebutton-checked):hover {
+  transform: scale(1.03);
+}
+
+baps-segmented.baps-segmented-tabs .p-selectbutton .p-togglebutton.p-togglebutton-checked {
+  border-width: var(--segmented-border-width);
+  box-shadow: var(--shadow-sampark-s);
+}
+
+baps-segmented.baps-segmented-tabs .p-selectbutton .p-togglebutton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--segmented-focus-ring-width) var(--baps-seg-accent);
+}
+
+/* Count badge (optionCount) sits after the label, 4px away (pill gap). */
+baps-segmented.baps-segmented-tabs .p-togglebutton-content {
+  gap: var(--segmented-pill-gap);
+}
+
+.baps-dark baps-segmented.baps-segmented-tabs {
+  --baps-seg-tab-hover: var(--color-mybky-dark-surface-hover);
+  --baps-seg-text-muted: var(--color-mybky-dark-text-secondary);
+}
+
+.baps-dark :is(baps-segmented.baps-sampark, .baps-ds-sampark baps-segmented).baps-segmented-tabs {
+  --baps-seg-tab-rest: transparent;
+  --baps-seg-tab-hover: var(--color-sampark-dark-surface-hover);
+  --baps-seg-text-muted: var(--color-sampark-dark-text-secondary);
+}
+
 .baps-dark baps-segmented {
   --baps-seg-surface: var(--color-mybky-dark-surface-card);
   --baps-seg-border: var(--color-mybky-dark-border-divider);
