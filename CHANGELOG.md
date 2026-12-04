@@ -6,6 +6,10 @@ classification and deprecation policy.
 
 ## Unreleased
 
+### Deprecated
+
+- **InputMask `keydown` output (minor: deprecation, no behaviour change).** Use the new `inputKeydown`, which emits the same PrimeNG event. `keydown` still emits and is removed in the next major. Named like a DOM event, it also receives the native `keydown` that bubbles from the input, so a `(keydown)` binding on `baps-input-mask` fires twice per key (measured in the spec). Migration: `(keydown)="onKey($event)"` becomes `(inputKeydown)="onKey($event)"`.
+
 ### Changed
 
 - **Designer rulings 2026-12-04 (minor: visible style change, no API change).** Primary link rest colour moves to the step that clears WCAG AA (MyBKY `#4c6095` 6.15:1, Sampark `#b44141` 5.57:1); hover goes a step darker plus underline. Success and warning links use new `--color-{mybky,sampark}-{success,warning}-text` steps (4.65–4.70:1; were 2.75–4.05). Sampark `--warn` button and preset `warn` now render amber with Mono/100 ink. Sampark info avatar (HTML/CSS) takes the Sampark info ramp instead of MyBKY blue. MyBKY `baps-input-number` inside `baps-input-group` now joins the group frame as Sampark does.

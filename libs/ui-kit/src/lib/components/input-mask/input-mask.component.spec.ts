@@ -48,6 +48,34 @@ describe('BapsInputMask', () => {
     expect(wrapper(f).resolvedInvalid).toBe(true);
   });
 
+  it('emits inputKeydown, and the deprecated keydown, for a key in the field', async () => {
+    const f = await render();
+    const w = wrapper(f);
+    const seen: string[] = [];
+    w.inputKeydown.subscribe(() => seen.push('inputKeydown'));
+    w.keydown.subscribe(() => seen.push('keydown'));
+    const input = f.nativeElement.querySelector('input#ssn') as HTMLInputElement;
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
+    expect(seen).toEqual(['inputKeydown', 'keydown']);
+  });
+
+  // Pins why `keydown` is deprecated. Delete with the output in the next major.
+  it('a host (keydown) binding gets both the deprecated output and the native event', async () => {
+    @Component({
+      imports: [BapsInputMask],
+      template: `<baps-input-mask mask="999" inputId="k" (keydown)="count = count + 1" />`,
+    })
+    class KeydownHost {
+      count = 0;
+    }
+    const f = TestBed.createComponent(KeydownHost);
+    f.detectChanges();
+    await f.whenStable();
+    const input = f.nativeElement.querySelector('input#k') as HTMLInputElement;
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
+    expect(f.componentInstance.count).toBe(2);
+  });
+
   it('follows the form disabled state', async () => {
     const f = await render();
     f.componentInstance.control.disable();

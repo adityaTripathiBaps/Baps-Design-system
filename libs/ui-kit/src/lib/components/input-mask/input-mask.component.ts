@@ -62,7 +62,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       (onFocus)="focused.emit($event)"
       (onBlur)="onTouched(); blurred.emit($event)"
       (onInput)="inputChange.emit($event)"
-      (onKeydown)="keydown.emit($event)"
+      (onKeydown)="inputKeydown.emit($event); keydown.emit($event)"
       (onClear)="cleared.emit($event)"
     >
       @if (tpl('clearicon'); as t) {
@@ -116,6 +116,13 @@ export class BapsInputMask implements ControlValueAccessor {
   @Output() readonly focused = new EventEmitter<Event>();
   @Output() readonly blurred = new EventEmitter<Event>();
   @Output() readonly inputChange = new EventEmitter<Event>();
+  /** A key went down in the field (PrimeNG's onKeydown). */
+  @Output() readonly inputKeydown = new EventEmitter<Event>();
+  /**
+   * @deprecated Use `inputKeydown`. Removed in the next major. An output named
+   * like a DOM event also gets the native `keydown` that bubbles from the
+   * input, so a `(keydown)` binding on the host fires twice per key.
+   */
   @Output() readonly keydown = new EventEmitter<Event>();
   @Output() readonly cleared = new EventEmitter<any>();
 

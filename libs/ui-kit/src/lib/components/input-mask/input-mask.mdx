@@ -103,7 +103,9 @@ Left unset, `invalid` on a Sampark field follows its form control (invalid and t
 
 ## Events
 
-`completed`, `focused`, `blurred`, `inputChange`, `keydown`, `cleared`. The form gets the value itself. In React: `onValueChange`, `onComplete`, `onClear`, plus the input's own `onFocus`, `onBlur`, `onKeyDown`.
+`completed`, `focused`, `blurred`, `inputChange`, `inputKeydown`, `cleared`. The form gets the value itself.
+
+`keydown` is deprecated: use `inputKeydown`. It is removed in the next major. Because it is named like a DOM event, a `(keydown)` binding on `baps-input-mask` also gets the native key event from the input, so it fires twice per key. In React: `onValueChange`, `onComplete`, `onClear`, plus the input's own `onFocus`, `onBlur`, `onKeyDown`.
 
 ## Accessibility
 
