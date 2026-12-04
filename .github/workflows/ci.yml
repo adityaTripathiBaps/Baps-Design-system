@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NX_NO_CLOUD: 'true'
+  NODE_OPTIONS: --max-old-space-size=6144
+
+jobs:
+  checks:
+    name: Guards, lint, tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.4.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Static guards: Node only, no browser.
+      - run: node tools/check-snippets.mjs
+      - run: node tools/check-styles-literals.mjs
+      - run: node tools/check-inventory.mjs
+      - run: node tools/gen-component-status.mjs --check
+
+      - run: pnpm nx run-many -t lint -p ui-kit ui-kit-react storybook-host
+      - run: pnpm nx run-many -t test -p ui-kit ui-kit-react
+      - run: pnpm nx run ui-kit-react:verify-consumers
+      - run: pnpm nx run storybook-host:typecheck
+
+  browser-guards:
+    name: Browser guards (Storybook)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.4.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      # Starts one Storybook on :4400 and runs every browser guard against it.
+      - run: pnpm nx run storybook-host:guards
