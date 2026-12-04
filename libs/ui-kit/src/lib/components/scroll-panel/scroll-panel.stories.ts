@@ -3,10 +3,13 @@ import { moduleMetadata } from '@storybook/angular';
 import { BapsScrollPanel } from './scroll-panel.component';
 import { BapsButton } from '../button/button.component';
 
-const meta: Meta = {
+const meta: Meta<BapsScrollPanel> = {
   title: 'Components/Molecules/ScrollPanel',
   id: 'components-scrollpanel',
   tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsScrollPanel,
+  // The toolbar's Design-system toggle drives brand through the page scope.
+  argTypes: { step: { control: { type: 'number', min: 1 } }, brand: { control: false } },
   decorators: [moduleMetadata({ imports: [BapsScrollPanel, BapsButton] })],
 };
 export default meta;
@@ -18,7 +21,8 @@ const box = 'style="width:100%;max-width:28rem;height:12rem;border:1px solid var
 
 /** PrimeNG "Basic": a fixed-height area with the thin scrollbar. */
 export const Basic: Story = {
-  render: () => ({ props: { lines: LINES }, template: `<baps-scrollpanel ${box}>${body}</baps-scrollpanel>` }),
+  args: { step: 5 },
+  render: (args) => ({ props: { ...args, lines: LINES }, template: `<baps-scrollpanel [step]="step" ${box}>${body}</baps-scrollpanel>` }),
 };
 
 /** Scroll from code: `scrollTop(y)`; `refresh()` after the content changes size. */

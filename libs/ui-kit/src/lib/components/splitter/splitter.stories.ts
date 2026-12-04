@@ -3,10 +3,18 @@ import { moduleMetadata } from '@storybook/angular';
 import { SharedModule } from 'primeng/api';
 import { BapsSplitter } from './splitter.component';
 
-const meta: Meta = {
+const meta: Meta<BapsSplitter> = {
   title: 'Components/Molecules/Splitter',
   id: 'components-splitter',
   tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsSplitter,
+  argTypes: {
+    layout: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+    gutterSize: { control: { type: 'number', min: 1 } },
+    stateStorage: { control: 'inline-radio', options: ['session', 'local'] },
+    // The toolbar's Design-system toggle drives brand through the page scope.
+    brand: { control: false },
+  },
   decorators: [moduleMetadata({ imports: [BapsSplitter, SharedModule] })],
 };
 export default meta;
@@ -17,7 +25,11 @@ const panel = (t: string) => `<ng-template pTemplate="panel">${cell(t)}</ng-temp
 
 /** PrimeNG "Horizontal": drag the gutter. */
 export const Horizontal: Story = {
-  render: () => ({ template: `<baps-splitter style="height:12rem">${panel('Families')}${panel('Visit notes')}</baps-splitter>` }),
+  args: { layout: 'horizontal', gutterSize: 4, step: 5, panelSizes: [], minSizes: [] },
+  render: (args) => ({
+    props: args,
+    template: `<baps-splitter style="height:12rem" [layout]="layout" [gutterSize]="gutterSize" [step]="step" [panelSizes]="panelSizes" [minSizes]="minSizes">${panel('Families')}${panel('Visit notes')}</baps-splitter>`,
+  }),
 };
 
 /** PrimeNG "Size": initial sizes and minimums in percent. */

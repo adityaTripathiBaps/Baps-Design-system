@@ -4,10 +4,13 @@ import { SharedModule } from 'primeng/api';
 import { BapsFieldset } from './fieldset.component';
 import { BapsAvatar } from '../avatar/avatar.component';
 
-const meta: Meta = {
+const meta: Meta<BapsFieldset> = {
   title: 'Components/Molecules/Fieldset',
   id: 'components-fieldset',
   tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsFieldset,
+  // The toolbar's Design-system toggle drives brand through the page scope.
+  argTypes: { brand: { control: false } },
   decorators: [moduleMetadata({ imports: [BapsFieldset, BapsAvatar, SharedModule] })],
 };
 export default meta;
@@ -15,9 +18,13 @@ type Story = StoryObj;
 
 const TEXT = `<p style="margin:0">The Patel family joined the Robbinsville centre in 2019. Three members attend weekly sabha; the children take part in Bal and Kishore activities.</p>`;
 
-/** PrimeNG "Basic". */
+/** PrimeNG "Basic". Its args drive the Controls panel; the other stories are fixed examples. */
 export const Basic: Story = {
-  render: () => ({ template: `<baps-fieldset legend="Family">${TEXT}</baps-fieldset>` }),
+  args: { legend: 'Family', toggleable: false, collapsed: false },
+  render: (args) => ({
+    props: args,
+    template: `<baps-fieldset [legend]="legend" [toggleable]="toggleable" [collapsed]="collapsed">${TEXT}</baps-fieldset>`,
+  }),
 };
 
 /** PrimeNG "Toggleable": the legend folds the content. */

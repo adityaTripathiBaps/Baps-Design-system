@@ -3,10 +3,15 @@ import { moduleMetadata } from '@storybook/angular';
 import { SharedModule } from 'primeng/api';
 import { BapsPickList } from './pick-list.component';
 
-const meta: Meta = {
+const meta: Meta<BapsPickList> = {
   title: 'Components/Molecules/PickList',
   id: 'components-picklist',
   tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsPickList,
+  argTypes: {
+    // The toolbar's Design-system toggle drives brand through the page scope.
+    brand: { control: false },
+  },
   decorators: [moduleMetadata({ imports: [BapsPickList, SharedModule] })],
 };
 export default meta;
@@ -30,11 +35,29 @@ const out = `<code style="display:block;margin-top:var(--space-3)">assigned: {{ 
 
 /** PrimeNG "Basic": move people across with the middle buttons, or drag them. */
 export const Basic: Story = {
-  render: () => ({
-    props: props(),
-    template: `<baps-picklist [(source)]="source" [(target)]="target" dataKey="id" [dragdrop]="true"
-      sourceHeader="Available" targetHeader="Assigned" [responsive]="true" breakpoint="900px">${item}</baps-picklist>${out}`,
+  args: {
+    sourceHeader: 'Available',
+    targetHeader: 'Assigned',
+    dragdrop: true,
+    showSourceControls: true,
+    showTargetControls: true,
+    stripedRows: false,
+    metaKeySelection: false,
+    disabled: false,
+  },
+  render: (args) => ({
+    // The lists are story data, not controls: a control edit re-renders and resets them.
+    props: { ...args, ...props() },
+    template: `<baps-picklist [(source)]="source" [(target)]="target" dataKey="id" [dragdrop]="dragdrop"
+      [sourceHeader]="sourceHeader" [targetHeader]="targetHeader" [showSourceControls]="showSourceControls"
+      [showTargetControls]="showTargetControls" [stripedRows]="stripedRows" [metaKeySelection]="metaKeySelection"
+      [disabled]="disabled" [responsive]="true" breakpoint="900px">${item}</baps-picklist>${out}`,
   }),
+  parameters: {
+    controls: {
+      include: ['sourceHeader', 'targetHeader', 'dragdrop', 'showSourceControls', 'showTargetControls', 'stripedRows', 'metaKeySelection', 'disabled'],
+    },
+  },
 };
 
 /** PrimeNG "Filter": search each list by name. */

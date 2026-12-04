@@ -4,10 +4,17 @@ import { SharedModule } from 'primeng/api';
 import { BapsTimeline } from './timeline.component';
 import { BapsCard } from '../card/card.component';
 
-const meta: Meta = {
+const meta: Meta<BapsTimeline> = {
   title: 'Components/Molecules/Timeline',
   id: 'components-timeline',
   tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsTimeline,
+  argTypes: {
+    align: { control: 'inline-radio', options: ['left', 'right', 'alternate', 'top', 'bottom'] },
+    layout: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
+    // The toolbar's Design-system toggle drives brand through the page scope.
+    brand: { control: false },
+  },
   decorators: [moduleMetadata({ imports: [BapsTimeline, BapsCard, SharedModule] })],
 };
 export default meta;
@@ -20,6 +27,15 @@ const EVENTS = [
   { status: 'Report submitted', date: '26 Nov 2026', icon: 'pi pi-check' },
 ];
 const content = `<ng-template pTemplate="content" let-e>{{ e.status }}</ng-template>`;
+
+/** One timeline driven by the Controls panel. `top`/`bottom` align with the horizontal layout. */
+export const Playground: Story = {
+  args: { value: EVENTS, align: 'left', layout: 'vertical' },
+  render: (args) => ({
+    props: args,
+    template: `<baps-timeline [value]="value" [align]="align" [layout]="layout">${content}</baps-timeline>`,
+  }),
+};
 
 /** PrimeNG "Alignment": content on the left, the right or alternating. */
 export const Alignment: Story = {

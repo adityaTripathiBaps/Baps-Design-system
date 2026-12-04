@@ -5,6 +5,11 @@
  * from the brand input skin applied to each cell, and there is no React port
  * of it yet, so a React or Custom tab would hand a reader markup with no
  * behaviour behind it. Add them with the React component, not before.
+ *
+ * Route B: no Custom tab. What makes this an OTP field is behaviour: focus
+ * moves to the next cell, Backspace moves back, and a pasted code is split
+ * across the cells. Raw markup would only give a row of separate inputs with
+ * none of that.
  */
 import type { SnippetSet } from '../../docs/snippet-setup';
 

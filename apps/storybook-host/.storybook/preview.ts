@@ -69,6 +69,68 @@ for (const component of (docJson as { components?: unknown[] }).components ?? []
 
 const CONTROLS_EXCLUDE = [...otherMembers].filter((name) => !declaredIO.has(name));
 
+// ── No "Set boolean" / "Set object" placeholders ─────────────────────────────
+//
+// Storybook renders a placeholder button, not a control, for every arg that has
+// no value. Measured across one story per component: 284 of them against 912
+// live controls. Three kinds, three treatments:
+//
+//  1. Outputs. An event is not editable, so its row reads as a broken control.
+//     `control: false` keeps the row (it still documents the event).
+//  2. Wiring inputs: styling hooks, overlay targets, ids, form plumbing. Real
+//     inputs, but no reader learns anything by setting them from a panel.
+//     Same treatment, also kept in the table.
+//  3. Booleans and numbers. They have an unambiguous value — compodoc's default,
+//     or `false` for an optional flag — so they get it as an arg and a live
+//     control. Those injected values are dropped again from "Show code" (see
+//     `source.transform` below): they are the defaults, and echoing them is
+//     noise in a snippet people copy.
+//
+// What stays a placeholder: optional text and data (label, icon, placeholder,
+// options, value…). Any value there would change what renders, and the real
+// value is the story's to choose.
+const WIRING_INPUTS = new Set([
+  'styleClass', 'style', 'appendTo', 'inputId', 'name', 'ariaLabelledBy', 'dataKey',
+  'transitionOptions', 'showTransitionOptions', 'hideTransitionOptions', 'tabindex',
+  'autofocus', 'autofocusFilter', 'panelStyle', 'panelStyleClass', 'tableStyle', 'listStyle',
+  'sourceStyle', 'targetStyle', 'stateKey', 'toggleButtonProps', 'buttonProps',
+  'virtualScrollOptions', 'filterLocale', 'dt', 'closeTabindex', 'ariaDescribedBy', 'rowTrackBy',
+]);
+
+type ArgTypeLike = {
+  control?: unknown;
+  type?: { name?: string };
+  table?: { category?: string; defaultValue?: { summary?: string } };
+};
+
+/** Injected default args per story id, so the snippet transform can drop them. */
+const injectedDefaults = new Map<string, Record<string, unknown>>();
+
+const quietArgTypes: NonNullable<Preview['argTypesEnhancers']>[number] = ({ argTypes }) => {
+  const out: typeof argTypes = {};
+  for (const [name, at] of Object.entries(argTypes) as [string, ArgTypeLike & (typeof argTypes)[string]][]) {
+    // Any *Style / *StyleClass is a styling hook (maskStyleClass, inputStyle, contentStyle…).
+    const silent = at.table?.category === 'outputs' || WIRING_INPUTS.has(name) || /Style(Class)?$/.test(name);
+    out[name] = silent && at.control !== false ? { ...at, control: false } : at;
+  }
+  return out;
+};
+
+const defaultArgs: NonNullable<Preview['argsEnhancers']>[number] = (ctx) => {
+  const added: Record<string, unknown> = {};
+  for (const [name, at] of Object.entries(ctx.argTypes) as [string, ArgTypeLike][]) {
+    if (name in ctx.initialArgs || at.control === false || at.table?.category !== 'inputs') continue;
+    const kind = at.type?.name;
+    // compodoc's summary is not always a string: a literal default can arrive as a boolean or number.
+    const summary: unknown = at.table?.defaultValue?.summary;
+    const raw = summary == null ? undefined : String(summary).trim();
+    if (kind === 'boolean') added[name] = raw === 'true';
+    else if (kind === 'number' && raw && /^-?\d+(\.\d+)?$/.test(raw)) added[name] = Number(raw);
+  }
+  injectedDefaults.set(ctx.id, added);
+  return added;
+};
+
 import 'primeicons/primeicons.css';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
@@ -650,9 +712,16 @@ const preview: Preview = {
       // wherever a story wrote it as a literal, which is exactly the case the
       // input exists for.
       source: {
-        transform: (code: string, ctx: { args?: Record<string, unknown> }) => {
+        transform: (code: string, ctx: { id?: string; args?: Record<string, unknown> }) => {
           const args = ctx?.args ?? {};
           let out = code;
+
+          // Defaults injected by `defaultArgs` (top of file), still at their
+          // default: drop them, they say nothing a reader needs to paste.
+          const injected = (ctx?.id && injectedDefaults.get(ctx.id)) || {};
+          out = out.replace(/\s*\[([\w.$]+)\]="([^"]*)"/g, (whole, input: string, expr: string) =>
+            input in injected && args[input] === injected[input] && String(injected[input]) === expr ? '' : whole,
+          );
 
           // [input]="argName" -> input="value" / [input]="true" / dropped.
           out = out.replace(
@@ -688,6 +757,8 @@ const preview: Preview = {
     },
   },
   decorators: [withDesignSystem],
+  argTypesEnhancers: [quietArgTypes],
+  argsEnhancers: [defaultArgs],
 };
 
 // The prompt carries each example's code exactly as "Show code" shows it:

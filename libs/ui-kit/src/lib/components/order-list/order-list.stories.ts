@@ -3,10 +3,16 @@ import { moduleMetadata } from '@storybook/angular';
 import { SharedModule } from 'primeng/api';
 import { BapsOrderList } from './order-list.component';
 
-const meta: Meta = {
+const meta: Meta<BapsOrderList> = {
   title: 'Components/Molecules/OrderList',
   id: 'components-orderlist',
   tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsOrderList,
+  argTypes: {
+    controlsPosition: { control: 'inline-radio', options: ['left', 'right'] },
+    // The toolbar's Design-system toggle drives brand through the page scope.
+    brand: { control: false },
+  },
   decorators: [moduleMetadata({ imports: [BapsOrderList, SharedModule] })],
 };
 export default meta;
@@ -31,10 +37,16 @@ const props = () => ({ steps: STEPS(), order: (s: { name: string }[]) => s.map((
 
 /** PrimeNG "Basic": select a row, then move it with the side buttons. */
 export const Basic: Story = {
-  render: () => ({
-    props: props(),
-    template: `<baps-orderlist [value]="steps" dataKey="id" ariaLabel="Visit steps">${item}</baps-orderlist>${order}`,
+  args: { dragdrop: false, controlsPosition: 'left', stripedRows: false, metaKeySelection: false, disabled: false },
+  render: (args) => ({
+    // The steps are story data, not a control: a control edit re-renders and resets the order.
+    props: { ...args, ...props() },
+    template: `<baps-orderlist [value]="steps" dataKey="id" [dragdrop]="dragdrop" [controlsPosition]="controlsPosition"
+      [stripedRows]="stripedRows" [metaKeySelection]="metaKeySelection" [disabled]="disabled" ariaLabel="Visit steps">${item}</baps-orderlist>${order}`,
   }),
+  parameters: {
+    controls: { include: ['dragdrop', 'controlsPosition', 'stripedRows', 'metaKeySelection', 'disabled'] },
+  },
 };
 
 /** PrimeNG "Drag Drop": reorder by dragging too. */

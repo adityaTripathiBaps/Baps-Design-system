@@ -6,10 +6,18 @@ import { BapsTree } from './tree.component';
 import { BapsButton } from '../button/button.component';
 import { BapsTag } from '../tag/tag.component';
 
-const meta: Meta = {
+const meta: Meta<BapsTree> = {
   title: 'Components/Molecules/Tree',
   id: 'components-tree',
   tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsTree,
+  argTypes: {
+    selectionMode: { control: 'select', options: [undefined, 'single', 'multiple', 'checkbox'] },
+    filterMode: { control: 'inline-radio', options: ['lenient', 'strict'] },
+    loadingMode: { control: 'inline-radio', options: ['mask', 'icon'] },
+    // The toolbar's Design-system toggle drives brand through the page scope.
+    brand: { control: false },
+  },
   decorators: [moduleMetadata({ imports: [BapsTree, BapsButton, BapsTag, SharedModule] })],
 };
 export default meta;
@@ -36,7 +44,16 @@ const box = 'style="max-width:28rem"';
 
 /** PrimeNG "Basic". */
 export const Basic: Story = {
-  render: () => ({ props: { nodes: NODES() }, template: `<baps-tree [value]="nodes" ${box}></baps-tree>` }),
+  args: { selectionMode: undefined, filter: false, filterMode: 'lenient', loading: false, loadingMode: 'mask', highlightOnSelect: false },
+  render: (args) => ({
+    // The nodes are story data, not a control: a control edit re-renders and resets them.
+    props: { ...args, nodes: NODES(), selection: null },
+    template: `<baps-tree [value]="nodes" [selectionMode]="selectionMode" [(selection)]="selection" [filter]="filter"
+      [filterMode]="filterMode" [loading]="loading" [loadingMode]="loadingMode" [highlightOnSelect]="highlightOnSelect" ${box}></baps-tree>`,
+  }),
+  parameters: {
+    controls: { include: ['selectionMode', 'filter', 'filterMode', 'loading', 'loadingMode', 'highlightOnSelect'] },
+  },
 };
 
 /** PrimeNG "Controlled": expand or collapse everything from outside. */

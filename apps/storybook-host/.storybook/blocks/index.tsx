@@ -18,7 +18,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { Canvas, Controls, Source, useOf } from '@storybook/blocks';
-import { useRegisterSnippets } from './prompt';
+import { INTERACTIVE_NOTE, setFramework, useFramework, useRegisterSnippets, type PromptFramework } from './prompt';
 
 /** Source only accepts the languages Prism is loaded for, so mirror its type. */
 type SourceLanguage = React.ComponentProps<typeof Source>['language'];
@@ -383,14 +383,9 @@ export const BrandOnly = ({
 
    Tab order runs least-familiar to most: a reader who came for React finds it
    first, and the two Angular flavours sit together at the end. */
-/**
- * One sentence, in one place, for every React and Next example whose component
- * gets its behaviour from Angular. Written once here rather than on each docs
- * page so the wording cannot drift, and exported so the Copy prompt sends the
- * same text a reader sees.
- */
-export const INTERACTIVE_NOTE =
-  'Markup and styles only — opening, keyboard and focus need a React implementation (not provided yet).';
+/* INTERACTIVE_NOTE lives in prompt.tsx so the tab and the Copy prompt share
+   one string; re-exported here for pages that import it from the blocks. */
+export { INTERACTIVE_NOTE };
 
 export type SnippetSet = {
   react?: string;
@@ -428,7 +423,7 @@ export type SnippetSet = {
   custom?: string;
 };
 
-const TAB_LABELS: Array<[keyof SnippetSet | 'custom', string]> = [
+const TAB_LABELS: Array<[PromptFramework, string]> = [
   ['react', 'React'],
   ['next', 'Next.js'],
   ['primeng', 'PrimeNG-Angular'],
@@ -475,9 +470,17 @@ export const FrameworkTabs = ({
      useOf returns the resolved doc entry; a non-story target registers
      nothing, which is also what happens when snippets is undefined. */
   const resolved = useOf(of as never) as { type?: string; story?: { id: string } };
-  useRegisterSnippets(resolved.type === 'story' ? resolved.story?.id : undefined, snippets);
+  const registered = React.useMemo(
+    () => snippets && { ...snippets, customIsSource: !hideCustom && !snippets.custom },
+    [snippets, hideCustom],
+  );
+  useRegisterSnippets(resolved.type === 'story' ? resolved.story?.id : undefined, registered);
 
-  const [active, setActive] = useState<string>('react');
+  /* The selected tab IS the Copy prompt's framework, shared page-wide: the
+     React tab copies a React prompt, PrimeNG-Angular an Angular one, and a
+     framework picked from a prompt menu selects that tab here. */
+  const active = useFramework();
+  const setActive = setFramework;
   // The Custom tab has no authored string to copy, so Copy reads the rendered
   // source out of the DOM — scoped to THIS strip. A document-wide query would
   // hand every strip on the page the first block on it.

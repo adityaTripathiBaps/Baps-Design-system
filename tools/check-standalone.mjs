@@ -78,6 +78,11 @@ const CASES = [
     story: 'components-pagination--my-bky',
     selector: 'baps-paginator',
   },
+  {
+    name: 'priority',
+    story: 'components-priority--levels',
+    selector: 'baps-priority',
+  },
 ];
 
 /**

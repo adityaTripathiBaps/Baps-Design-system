@@ -1,0 +1,44 @@
+import { Meta, Canvas } from '@storybook/blocks';
+import * as DashboardStories from './dashboard.stories';
+
+<Meta of={DashboardStories} />
+
+# Dashboard
+
+An overview screen: the first page an admin sees after signing in. It is made
+only of kit components, and it is the live screen under the hero on the landing
+page.
+
+## Playground
+
+<Canvas of={DashboardStories.Default} />
+
+The screen plays by itself. Every 2.5 seconds the counters move, one month's bar
+changes, a new row arrives in **Recent activity** and **Donation mix**
+re-balances. **Weekly / Monthly / Yearly** redraws the chart.
+
+## What you get
+
+- A header row: title, `bapsInputText` search and a text `baps-button` for
+  notifications.
+- A toolbar: `baps-segmented` for the period, a `baps-button` and a range
+  `baps-datepicker`.
+- Four `baps-card padding="compact"` stat cards, each with a `baps-tag` for the
+  trend.
+- A chart panel in a `baps-card`.
+- `baps-table` with `baps-avatar` and `baps-tag` cells for recent activity.
+- A breakdown card with one `baps-progressbar` per share.
+
+## Things to know
+
+- **There is no chart component in the kit.** The bars here are plain CSS on the
+  primary ramp (`--p-primary-600 / 400 / 200`), so they follow the brand. In an
+  app, use your chart library and the same three colours.
+- **The live data is demo only.** It uses signals, because the kit runs
+  zoneless: a plain object changed inside a timer never reaches the view. In an
+  app the data comes from your service.
+- **Motion is optional.** Auto-play is off when the user prefers reduced motion,
+  and under test automation, so screenshots are stable. Its first screen is
+  always the same.
+- `baps-segmented` needs `display: block` on the host to fill a fixed-width
+  container.

@@ -5,10 +5,17 @@ import { BapsPanel } from './panel.component';
 import { BapsAvatar } from '../avatar/avatar.component';
 import { BapsButton } from '../button/button.component';
 
-const meta: Meta = {
+const meta: Meta<BapsPanel> = {
   title: 'Components/Molecules/Panel',
   id: 'components-panel',
   tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsPanel,
+  argTypes: {
+    toggler: { control: 'inline-radio', options: ['icon', 'header'] },
+    iconPos: { control: 'inline-radio', options: ['start', 'end', 'center'] },
+    // The toolbar's Design-system toggle drives brand through the page scope.
+    brand: { control: false },
+  },
   decorators: [moduleMetadata({ imports: [BapsPanel, BapsAvatar, BapsButton, SharedModule] })],
 };
 export default meta;
@@ -16,9 +23,13 @@ type Story = StoryObj;
 
 const TEXT = `<p style="margin:0">The Robbinsville centre holds weekly sabha on Sundays. 412 families are registered; 38 joined this year.</p>`;
 
-/** PrimeNG "Basic". */
+/** PrimeNG "Basic". Its args drive the Controls panel; the other stories are fixed examples. */
 export const Basic: Story = {
-  render: () => ({ template: `<baps-panel header="Robbinsville">${TEXT}</baps-panel>` }),
+  args: { header: 'Robbinsville', toggleable: false, collapsed: false, toggler: 'icon', iconPos: 'end', showHeader: true },
+  render: (args) => ({
+    props: args,
+    template: `<baps-panel [header]="header" [toggleable]="toggleable" [collapsed]="collapsed" [toggler]="toggler" [iconPos]="iconPos" [showHeader]="showHeader">${TEXT}</baps-panel>`,
+  }),
 };
 
 /** PrimeNG "Toggleable": the icon folds the body. */

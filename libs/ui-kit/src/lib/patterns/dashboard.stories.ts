@@ -62,16 +62,30 @@ const KINDS: Array<Pick<Row, 'type' | 'status' | 'severity'>> = [
   { type: 'Event', status: 'Cancelled', severity: 'danger' },
 ];
 
-const rnd = (min: number, max: number) => Math.round(min + Math.random() * (max - min));
-const pick = <T,>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
+// Seeded, not Math.random: every render starts from the same screen, so the
+// visual baseline (visual/stories.spec.ts picks this story up from
+// index.json) is stable. Only the ticks after it differ.
+let seed = 1;
+const random = () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const rnd = (min: number, max: number) => Math.round(min + random() * (max - min));
+const pick = <T,>(a: readonly T[]) => a[Math.floor(random() * a.length)];
 const inr = (n: number) => `₹ ${n.toLocaleString('en-IN')}`;
 const lakh = (n: number) => `₹ ${(n / 1e5).toFixed(1)}L`;
 
+// A fixed "today", one day earlier per older row: a real clock would change
+// the baseline every day.
+const TODAY = new Date(2026, 5, 22);
 let seq = 1254;
 const newRow = (): Row => {
   const name = pick(PEOPLE);
   const kind = pick(KINDS);
-  const d = new Date();
+  const d = new Date(TODAY);
+  d.setDate(d.getDate() - Math.max(0, 1260 - seq));
   return {
     id: `#${seq++}`,
     name,
@@ -94,10 +108,13 @@ let timer: ReturnType<typeof setInterval> | undefined;
  * regrows, a new row lands in Recent activity and the mix re-balances. The
  * period switch redraws the chart. Signals, because the kit runs zoneless and
  * a plain object mutated in a timer would never reach the view. Off under
- * prefers-reduced-motion.
+ * prefers-reduced-motion, and under automation (navigator.webdriver), where a
+ * screenshot must not catch the screen mid-tick.
  */
 export const Default: Story = {
   render: () => {
+    seed = 1;
+    seq = 1254;
     const totals = signal({ donations: 1_420_000, members: 2846, events: 128, pending: 24 });
     const series = signal(newSeries());
     const activity = signal<Row[]>(Array.from({ length: 4 }, newRow).reverse());
@@ -131,7 +148,8 @@ export const Default: Story = {
       activity.update((a) => [newRow(), ...a].slice(0, 4));
     };
     clearInterval(timer);
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(tick, 2500);
+    const still = navigator.webdriver || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still) timer = setInterval(tick, 2500);
 
     return {
       props: {
@@ -154,8 +172,8 @@ export const Default: Story = {
         .dsh-grow { flex: 1; min-width: 0; }
         .dsh-eyebrow { font-size: 14px; color: var(--p-text-muted-color); }
         .dsh h1 { margin: 4px 0; font-size: 24px; font-weight: 600; }
-        .dsh-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-        .dsh-stat-value { font-size: 24px; font-weight: 600; margin-top: 4px; }
+        .dsh-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .dsh-stat-value { font-size: 24px; font-weight: 600; margin-top: 4px; white-space: nowrap; }
         .dsh-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--p-content-border-radius); background: var(--p-primary-50); color: var(--p-primary-color); }
         .dsh-chart { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; align-items: end; height: 200px; margin-top: 16px; border-bottom: 1px solid var(--p-content-border-color); }
         .dsh-bar { display: flex; flex-direction: column-reverse; height: 100%; justify-content: flex-start; }
@@ -170,11 +188,11 @@ export const Default: Story = {
         .dsh-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
         .dsh-bottom { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
         .dsh-mix-row { display: flex; justify-content: space-between; font-size: 14px; margin-top: 12px; }
-        @media (max-width: 900px) { .dsh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dsh-bottom { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 900px) { .dsh-bottom { grid-template-columns: minmax(0, 1fr); } }
       </style>
       <div class="dsh">
         <div class="dsh-row">
-          <div class="dsh-grow">
+          <div class="dsh-grow" style="flex-basis: 280px">
             <span class="dsh-eyebrow" style="margin-right: 8px">Overview</span><baps-tag value="Live" severity="success" size="xs" />
             <h1>Seva command centre</h1>
             <span class="dsh-eyebrow">Donations, registrations and events across every mandir.</span>
@@ -188,8 +206,12 @@ export const Default: Story = {
             <baps-segmented ariaLabel="Period" [options]="periods" [allowEmpty]="false" [(ngModel)]="ui.period" (ngModelChange)="redraw()" style="display: block" />
           </div>
           <span class="dsh-grow"></span>
-          <baps-button label="Download" icon="pi pi-download" iconPos="right" size="small" />
+          <!-- The picker sits left of Download, not at the row's end: its
+               panel opens from the input's left edge and is wider than the
+               input, so at the right edge it overflowed the page by a few px
+               and drew a horizontal scrollbar. -->
           <baps-datepicker selectionMode="range" [readonlyInput]="true" [showIcon]="true" iconDisplay="input" [(ngModel)]="ui.range" ariaLabel="Date range" />
+          <baps-button label="Download" icon="pi pi-download" iconPos="right" size="small" />
         </div>
 
         <div class="dsh-stats">

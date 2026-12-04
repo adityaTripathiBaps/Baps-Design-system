@@ -3,6 +3,10 @@
  *
  * Angular only: baps-editor wraps PrimeNG Editor, which needs Quill at
  * runtime, and there is no React port yet.
+ *
+ * Route B: no Custom tab. Quill builds the whole editing surface at runtime:
+ * the toolbar buttons, the contenteditable area and its formatting. Static
+ * markup would show a box with no editor in it, so there is no tab for it.
  */
 import type { SnippetSet } from '../../docs/snippet-setup';
 

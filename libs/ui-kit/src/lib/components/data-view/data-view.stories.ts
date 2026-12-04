@@ -10,10 +10,18 @@ import { BapsTag } from '../tag/tag.component';
 import { BapsButton } from '../button/button.component';
 import { BapsPaginator } from '../pagination/pagination.component';
 
-const meta: Meta = {
+const meta: Meta<BapsDataView> = {
   title: 'Components/Molecules/DataView',
   id: 'components-dataview',
   tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsDataView,
+  argTypes: {
+    layout: { control: 'inline-radio', options: ['list', 'grid'] },
+    sortField: { control: 'select', options: [undefined, 'name', 'families'] },
+    sortOrder: { control: 'inline-radio', options: [1, -1] },
+    // The toolbar's Design-system toggle drives brand through the page scope.
+    brand: { control: false },
+  },
   decorators: [moduleMetadata({ imports: [BapsDataView, BapsSegmented, BapsSelect, BapsSkeleton, BapsTag, BapsButton, BapsPaginator, FormsModule] })],
 };
 export default meta;
@@ -60,12 +68,16 @@ const gridTpl = `<ng-template #grid let-items>
   </div>
 </ng-template>`;
 
-/** PrimeNG "Basic": a list template over the items. */
+/** PrimeNG "Basic": a list template over the items. Its args drive the Controls panel. */
 export const Basic: Story = {
-  render: () => ({
-    props: { centers: CENTERS.slice(0, 5) },
-    template: `<baps-dataview [value]="centers">${listTpl}</baps-dataview>`,
+  args: { layout: 'list', sortField: undefined, sortOrder: 1, loading: false },
+  render: (args) => ({
+    props: { ...args, centers: CENTERS.slice(0, 5) },
+    template: `<baps-dataview [value]="centers" [layout]="layout" [sortField]="sortField" [sortOrder]="sortOrder" [loading]="loading">${listTpl}${gridTpl}</baps-dataview>`,
   }),
+  parameters: {
+    controls: { include: ['layout', 'sortField', 'sortOrder', 'loading'] },
+  },
 };
 
 /**

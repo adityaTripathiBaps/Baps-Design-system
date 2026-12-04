@@ -5,10 +5,16 @@ import { BapsOrganizationChart } from './organization-chart.component';
 
 import { BapsAvatar } from '../avatar/avatar.component';
 
-const meta: Meta = {
+const meta: Meta<BapsOrganizationChart> = {
   title: 'Components/Molecules/OrgChart',
   id: 'components-orgchart',
   tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsOrganizationChart,
+  argTypes: {
+    selectionMode: { control: 'select', options: [undefined, 'single', 'multiple'] },
+    // The toolbar's Design-system toggle drives brand through the page scope.
+    brand: { control: false },
+  },
   decorators: [moduleMetadata({ imports: [BapsOrganizationChart, BapsAvatar, SharedModule] })],
 };
 export default meta;
@@ -52,10 +58,16 @@ const PEOPLE = (): TreeNode[] => [
 
 /** PrimeNG "Basic": click a node's toggle to fold its branch. */
 export const Basic: Story = {
-  render: () => ({
-    props: { tree: REGIONS() },
-    template: `<baps-organizationchart [value]="tree" [collapsible]="true" />`,
+  args: { collapsible: true, selectionMode: undefined, preserveSpace: true },
+  render: (args) => ({
+    // The tree is story data, not a control: a control edit re-renders and resets it.
+    props: { ...args, tree: REGIONS(), selection: null },
+    template: `<baps-organizationchart [value]="tree" [collapsible]="collapsible" [selectionMode]="selectionMode"
+      [(selection)]="selection" [preserveSpace]="preserveSpace" />`,
   }),
+  parameters: {
+    controls: { include: ['collapsible', 'selectionMode', 'preserveSpace'] },
+  },
 };
 
 /** PrimeNG "Template": a person card for `type: 'person'`, plain label otherwise. */

@@ -19,6 +19,29 @@ const field = (label: string, id: string, filter: string) => `
     <input bapsInputText id="${id}" ${filter} [(ngModel)]="v['${id}']" />
   </div>`;
 
+/**
+ * One field driven by the Controls panel. The directive's inputs come from a
+ * PrimeNG host directive, which compodoc cannot see, so they are listed here.
+ */
+export const Playground: Story = {
+  args: { bapsKeyFilter: 'int', validateOnly: false },
+  argTypes: {
+    bapsKeyFilter: {
+      control: 'select',
+      options: ['pint', 'int', 'pnum', 'num', 'money', 'hex', 'email', 'alpha', 'alphanum'],
+      description: 'A preset name, or a RegExp from code.',
+    },
+    validateOnly: { control: 'boolean', description: 'Accept every keystroke; only mark the control invalid.' },
+  },
+  render: (args) => ({
+    props: { ...args, value: '' },
+    template: `<div style="display:grid;gap:var(--space-1);max-width:16rem">
+      <label for="kf-play">Value</label>
+      <input bapsInputText id="kf-play" [bapsKeyFilter]="bapsKeyFilter" [validateOnly]="validateOnly" [(ngModel)]="value" />
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Presets". */
 export const Presets: Story = {
   render: () => ({

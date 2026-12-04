@@ -45,16 +45,26 @@ const ALIASES: Record<string, string> = {
   pagination: 'paginator',
   accordion: 'accordionwrapper',
   stepper: 'stepperwrapper',
+  input: 'inputtext',
 };
 const bare = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '');
 const doc = docJson as {
   components?: DocDeclaration[];
   directives?: DocDeclaration[];
 };
-const components = (doc.components ?? []).map((c) => ({
+/* Directive-based pages (Tooltip, Tabs, Input, KeyFilter) document a
+   directive, not a component: same API and description, but no element
+   selector to write as `<tag />`. */
+const describe = (c: DocDeclaration, directive = false) => ({
   key: bare(c.name.replace(/^Baps/, '')),
   className: c.name,
-  selector: c.selector,
+  // A selector list (`baps-picklist, baps-pick-list`) names one tag per
+  // entry; the first is the one the docs write.
+  selectors: (directive ? '' : (c.selector ?? ''))
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean),
+  selector: directive ? undefined : c.selector?.split(',')[0].trim(),
   inputs: (c.inputsClass ?? []).map((i) => i.name),
   api: (c.inputsClass ?? []).map(
     (i) => `${i.name}: ${(i.type ?? 'unknown').replace(/\s+/g, ' ')}`,
@@ -67,17 +77,24 @@ const components = (doc.components ?? []).map((c) => ({
     .split(/\n\s*\n/)[0]
     ?.replace(/\s+/g, ' ')
     .slice(0, 400),
-}));
+});
+const components = (doc.components ?? []).map((c) => describe(c));
+const directives = (doc.directives ?? []).map((c) => describe(c, true));
 export const lookup = (idOrName: string) => {
   const key = bare(idOrName.replace(/^components-/, ''));
-  return components.find((c) => c.key === (ALIASES[key] ?? key));
+  const k = ALIASES[key] ?? key;
+  return (
+    components.find((c) => c.key === k) ?? directives.find((c) => c.key === k)
+  );
 };
 
 /* Which classes a piece of markup needs in its `imports` array: every
    <baps-*> element by its component selector, and every attribute directive
    (bapsInputText, bapsTooltip…) by the attribute its selector names. */
 const byElement = new Map(
-  components.filter((c) => c.selector).map((c) => [c.selector!, c.className]),
+  components.flatMap((c) =>
+    c.selectors.map((sel) => [sel, c.className] as [string, string]),
+  ),
 );
 const byAttribute = new Map(
   (doc.directives ?? []).flatMap((d) =>
@@ -130,7 +147,19 @@ export type PromptSnippets = {
   next?: string;
   primeng?: string;
   custom?: string;
+  interactive?: boolean;
+  /** Set by FrameworkTabs: the page's Custom tab shows the live Angular
+   *  source (a non-wrapper, so that markup works as plain HTML). */
+  customIsSource?: boolean;
 };
+
+/**
+ * One sentence, in one place, for every React and Next example whose component
+ * gets its behaviour from Angular. Lives here (index.tsx re-exports it) so the
+ * tab and the Copy prompt send the same words.
+ */
+export const INTERACTIVE_NOTE =
+  'Markup and styles only — opening, keyboard and focus need a React implementation (not provided yet).';
 
 export const storybookUrl = (path: string) => {
   // The docs page lives in the preview iframe; links should point at the
@@ -364,7 +393,9 @@ export const buildPrompt = ({
     const file = [
       "import { Component } from '@angular/core';",
       ...(usesNgModel ? ["import { FormsModule } from '@angular/forms';"] : []),
-      `import { ${imports.length ? imports.join(', ') : 'BapsButton'} } from '@org/ui-kit';`,
+      ...(imports.length
+        ? [`import { ${imports.join(', ')} } from '@org/ui-kit';`]
+        : []),
       '',
       '@Component({',
       `  selector: 'app-${slug}',`,
@@ -411,7 +442,8 @@ export const buildPrompt = ({
       ...(docs ? ['', `Docs: ${docs}`] : []),
     ];
   } else if (framework === 'custom') {
-    const markup = snippets?.custom;
+    const markup =
+      snippets?.custom ?? (snippets?.customIsSource ? code : undefined);
     lines = [
       ...head,
       '',
@@ -423,14 +455,14 @@ export const buildPrompt = ({
       '',
       ...(markup
         ? [
-            `## Usage — ${example ?? name} (the docs page's Custom tab)`,
+            `## Usage — ${example ?? name} (Custom, plain HTML)`,
             ...fence('html', markup),
             '',
             'Inputs become classes: each Angular input is written as the class it would have added (for example severity="primary" → class="baps-button--primary"). Keep the classes exactly as written.',
           ]
         : [
             `## Usage — ${example ?? name}`,
-            `This example has no Custom (plain HTML) tab on its docs page: ${name} wraps PrimeNG and needs Angular. Tell me that and suggest the Angular version — do not recreate it.`,
+            `This example has no Custom (plain HTML) version, so ${name} needs Angular here. Tell me that and suggest the Angular version — do not recreate it.`,
             ...(code
               ? [
                   '',
@@ -450,33 +482,49 @@ export const buildPrompt = ({
     const next = framework === 'next';
     const own = next ? snippets?.next : snippets?.react;
     const stack = next ? 'Next.js (App Router)' : 'React';
+    const entry = next
+      ? 'app/layout.tsx'
+      : 'the app entry (for example src/main.tsx)';
+    // A snippet that still styles plain markup from @org/ui-kit/styles (no
+    // React component yet) carries its own setup comment; the package setup
+    // would contradict it.
+    const usesPackage = !own || own.includes('@org/ui-kit-react');
     lines = [
       ...head,
       '',
-      `Task: add this example to a ${stack} app.`,
+      `Task: add this example to a ${stack} app, using the design system's React package — not a copy of it.`,
       '',
-      "There is no React build of this design system. The docs page's " +
-        `${FRAMEWORK_LABEL[framework]} tab is the intended markup: plain elements with the design system's own classes, styled by its stylesheet and tokens. Do not add Tailwind or another UI library's classes to it.`,
-      '',
-      '## Setup (once per app)',
-      `- Load tokens.css (from the @org/tokens build), the layout fonts and the component stylesheet from @org/ui-kit (styles/components/${kebab(name)}) in ${next ? 'app/layout.tsx' : 'the app entry (for example src/main.tsx)'}. There is no published package for these yet: if they are not in the project, ask me for them.`,
+      '## Setup (once per app — skip what is already there)',
+      ...(usesPackage
+        ? [
+            '- @org/ui-kit-react gives the Baps* React components (no Angular, no PrimeNG at runtime); @org/tokens gives the tokens. If @org/ui-kit-react does not resolve in this app, stop and ask me — do not recreate the components or add another UI library.',
+            `- In ${entry}:`,
+            '```tsx',
+            "import '@org/tokens/css';",
+            "import '@org/ui-kit-react/styles';",
+            '```',
+          ]
+        : [
+            `- Follow the setup comment at the top of the code below, in ${entry}. If @org/tokens or @org/ui-kit does not resolve in this app, stop and ask me — do not rewrite the stylesheets.`,
+          ]),
       `- Sampark app: className="baps-ds-sampark" on <body>${next ? ' in app/layout.tsx' : ''}.`,
       ...(next
         ? [
-            "- Add 'use client' only to components that use state, effects or event handlers.",
+            "- Add 'use client' only to a module that supplies event handlers, state or effects.",
           ]
         : []),
       '',
       ...(own
         ? [
-            `## Usage — ${example ?? name} (the docs page's ${FRAMEWORK_LABEL[framework]} tab)`,
+            `## Usage — ${example ?? name} (${FRAMEWORK_LABEL[framework]})`,
             ...fence('tsx', own),
             '',
-            'Inputs become classes (for example severity="primary" → className="baps-button--primary"). Keep every className exactly as written.',
+            'Keep the imports, props and every className exactly as written. Do not add Tailwind or another UI library.',
+            ...(snippets?.interactive ? ['', `Note: ${INTERACTIVE_NOTE}`] : []),
           ]
         : [
             `## Usage — ${example ?? name}`,
-            `This example has no ${FRAMEWORK_LABEL[framework]} tab on its docs page yet: ${name} currently needs Angular. Tell me that before building anything, and do not recreate it with another UI library.`,
+            `This example has no ${FRAMEWORK_LABEL[framework]} code yet. Check whether @org/ui-kit-react exports Baps${pascal(name)}; if it does, use it with its own props. If it does not, tell me before building anything — do not recreate it with another UI library.`,
             ...(code
               ? [
                   '',
@@ -485,6 +533,14 @@ export const buildPrompt = ({
                 ]
               : []),
           ]),
+      ...(!own && api?.length
+        ? [
+            '',
+            '## API',
+            `${name} inputs in the Angular component, for reference — check the React component's own props:`,
+            ...api.map((x) => `- ${x}`),
+          ]
+        : []),
       ...pageNotes,
       '',
       ...RULES,
@@ -538,7 +594,10 @@ const readFramework = (): PromptFramework => {
 let currentFramework: PromptFramework | undefined;
 const frameworkListeners = new Set<(f: PromptFramework) => void>();
 const getFramework = () => (currentFramework ??= readFramework());
-const setFramework = (f: PromptFramework) => {
+/** Also called by FrameworkTabs: picking a tab picks the prompt's framework,
+ *  so the React tab copies a React prompt and the PrimeNG-Angular tab an
+ *  Angular one. */
+export const setFramework = (f: PromptFramework) => {
   currentFramework = f;
   try {
     window.localStorage.setItem(FRAMEWORK_KEY, f);
@@ -547,7 +606,7 @@ const setFramework = (f: PromptFramework) => {
   }
   frameworkListeners.forEach((l) => l(f));
 };
-const useFramework = () => {
+export const useFramework = () => {
   const [f, setF] = useState<PromptFramework>(getFramework);
   useEffect(() => {
     frameworkListeners.add(setF);
@@ -606,6 +665,48 @@ export const registerSnippets = (storyId: string, snippets: PromptSnippets) => {
   snippetsById.set(storyId, snippets);
 };
 
+/* Every component's *.snippets.ts, read directly. Registration above only
+   covers examples whose page renders FrameworkTabs; 22 pages have snippets
+   for examples shown as a bare <Canvas>, and their React / Next.js prompts
+   used to say "no React tab". Keyed `<component folder>/<bare export name>`:
+   a story id ends in its export name kebab-cased, so both sides reduce to
+   the same bare letters. webpack resolves require.context at build time; the
+   cast only gives Node's `require` type the member webpack adds. */
+type SnippetContext = {
+  keys(): string[];
+  (key: string): Record<string, unknown>;
+};
+const snippetFiles = (
+  require as unknown as {
+    context: (dir: string, deep: boolean, re: RegExp) => SnippetContext;
+  }
+).context(
+  '../../../../libs/ui-kit/src/lib/components',
+  true,
+  /\.snippets\.ts$/,
+);
+const snippetsByFile = new Map<string, PromptSnippets>();
+for (const file of snippetFiles.keys()) {
+  const folder = file.split('/').at(-2);
+  for (const record of Object.values(snippetFiles(file))) {
+    if (!record || typeof record !== 'object') continue;
+    for (const [exportName, set] of Object.entries(record)) {
+      if (set && typeof set === 'object')
+        snippetsByFile.set(
+          `${folder}/${bare(exportName)}`,
+          set as PromptSnippets,
+        );
+    }
+  }
+}
+const fileSnippetsFor = (storyId: string, fileName?: string) => {
+  const folder = fileName?.split('/').at(-2);
+  const exportId = storyId.split('--')[1];
+  return folder && exportId
+    ? snippetsByFile.get(`${folder}/${bare(exportId)}`)
+    : undefined;
+};
+
 /** The Storybook preview the docs page runs in. Typed loosely on purpose: this
  *  reads two long-stable members (loadStory, getStoryContext) and nothing
  *  else, and falls back quietly if either moves. */
@@ -614,7 +715,7 @@ type LooseStory = {
   name: string;
   title: string;
   component?: { ɵcmp?: { selectors?: unknown[][] } };
-  parameters?: { docs?: { source?: { code?: string } } };
+  parameters?: { fileName?: string; docs?: { source?: { code?: string } } };
   unboundStoryFn?: (ctx: unknown) => {
     template?: string;
     props?: Record<string, unknown>;
@@ -710,7 +811,9 @@ export const resolveExample = async (
     api: meta?.api,
     about: meta?.about,
     code: code?.trim(),
-    snippets: snippetsById.get(storyId),
+    snippets:
+      snippetsById.get(storyId) ??
+      fileSnippetsFor(storyId, story?.parameters?.fileName),
     docsPath: `/docs/${storyId.split('--')[0]}--docs`,
   };
 };
@@ -984,10 +1087,17 @@ const openMenu = (anchor: HTMLElement, storyId: string) => {
   item('Copy code only', 'code', 'menuitem');
 
   const r = anchor.getBoundingClientRect();
-  el.style.top = `${r.bottom + 6}px`;
   el.style.right = `${Math.max(8, window.innerWidth - r.right)}px`;
   // Inside .sbdocs-wrapper, so the docs-shell rules (all scoped there) apply.
   (document.querySelector('.sbdocs-wrapper') ?? document.body).appendChild(el);
+  // Fixed, so it cannot scroll into view: near the bottom of the viewport it
+  // opens above the button instead of below the fold.
+  const below = r.bottom + 6;
+  el.style.top = `${
+    below + el.offsetHeight > window.innerHeight - 8
+      ? Math.max(8, r.top - 6 - el.offsetHeight)
+      : below
+  }px`;
   menuEl = el;
   (el.querySelector('[aria-checked="true"]') as HTMLElement | null)?.focus();
   // Next tick, so the click that opened it does not close it.

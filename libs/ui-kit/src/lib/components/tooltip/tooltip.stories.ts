@@ -45,6 +45,7 @@ const meta: Meta<TooltipArgs> = {
   args: {
     bapsTooltip: 'This is a Sampark tooltip',
     tooltipPosition: 'top',
+    tooltipDisabled: false,
   },
   parameters: {
     // Design tab — the Figma frame this component implements, node 13197:90046.
