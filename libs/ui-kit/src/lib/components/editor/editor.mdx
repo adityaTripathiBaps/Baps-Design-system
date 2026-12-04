@@ -1,5 +1,5 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs } from '@baps/docs-blocks';
+import { BrandOnly, FrameworkTabs } from '@baps/docs-blocks';
 import * as EditorStories from './editor.stories';
 import { editorSnippets } from './editor.snippets';
 
@@ -27,8 +27,12 @@ A rich-text field with a formatting bar. `baps-editor` wraps PrimeNG's `p-editor
 
 <FrameworkTabs of={EditorStories.Playground} snippets={editorSnippets.Playground} />
 
+<BrandOnly brand="sampark">
+
 ### Sampark states
 
 <Canvas of={EditorStories.SamparkStates} sourceState="none" />
 
 <FrameworkTabs of={EditorStories.SamparkStates} snippets={editorSnippets.SamparkStates} />
+
+</BrandOnly>

@@ -1,5 +1,5 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
 import * as TableStories from './table.stories';
 import { tableSnippets } from './table.snippets';
 
@@ -135,6 +135,8 @@ Grouped projects from a `columns` array: `rowGroupMode="subheader"` grouped by l
 
 <Canvas of={TableStories.Empty} />
 
+<BrandOnly brand="sampark">
+
 ### Sampark empty state fills the body
 
 Put `class="baps-table-empty"` (or PrimeNG's `p-datatable-empty-message`) on the `emptymessage` row. In a table with a height (`scrollHeight`, or a flex parent), the row then takes the whole body under the header and centres its content, as SPM dev does. Without a height the table is unchanged.
@@ -150,6 +152,8 @@ With `styleClass="baps-table-form"`, a cell whose direct child is a select-famil
 <Canvas of={TableStories.SamparkFormDensity} sourceState="none" />
 
 <FrameworkTabs of={TableStories.SamparkFormDensity} snippets={tableSnippets.SamparkFormDensity} />
+
+</BrandOnly>
 
 ## API
 

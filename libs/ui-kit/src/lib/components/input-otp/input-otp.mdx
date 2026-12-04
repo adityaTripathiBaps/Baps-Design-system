@@ -1,5 +1,5 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs } from '@baps/docs-blocks';
+import { BrandOnly, FrameworkTabs } from '@baps/docs-blocks';
 import * as InputOtpStories from './input-otp.stories';
 import { inputOtpSnippets } from './input-otp.snippets';
 
@@ -31,6 +31,8 @@ Label and hint are not part of the component. Compose them around it like any ot
 
 <FrameworkTabs of={InputOtpStories.Playground} snippets={inputOtpSnippets.Playground} />
 
+<BrandOnly brand="sampark">
+
 ### Sampark states
 
 Placeholder, filled, error and disabled for 4 and 6 digits (Figma 754:4740). Hover over a box or tab into it to see its hover and focus states.
@@ -38,3 +40,5 @@ Placeholder, filled, error and disabled for 4 and 6 digits (Figma 754:4740). Hov
 <Canvas of={InputOtpStories.SamparkStates} sourceState="none" />
 
 <FrameworkTabs of={InputOtpStories.SamparkStates} snippets={inputOtpSnippets.SamparkStates} />
+
+</BrandOnly>
