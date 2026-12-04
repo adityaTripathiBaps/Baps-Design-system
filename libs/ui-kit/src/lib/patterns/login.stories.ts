@@ -47,6 +47,10 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
+/** The app the subtitle names follows the toolbar brand: one app per brand. */
+const appFor = (globals: Record<string, unknown>) =>
+  globals['designSystem'] === 'sampark' ? 'Sampark' : 'MyBKY';
+
 const VALID_EMAIL = 'karyakar@baps.dev';
 const VALID_PASSWORD = 'satsang123';
 
@@ -73,6 +77,7 @@ interface LoginUiState {
  * reaches the template. A mutable object read as `ui.loading` does.
  */
 function loginScreen(
+  app: string,
   initial: Partial<LoginUiState> = {},
   values: { email?: string; password?: string; remember?: boolean } = {},
 ) {
@@ -97,6 +102,7 @@ function loginScreen(
     props: {
       form,
       ui,
+      app,
       errorFor: (control: string) => {
         const c = form.get(control);
         return !!c && c.invalid && (c.dirty || c.touched || ui.submitted);
@@ -127,7 +133,7 @@ function loginScreen(
         <baps-card style="width:100%; max-width:24rem;">
           <h1 card-title style="margin:0; font-size:1.375rem; font-weight:600;">Sign in</h1>
           <p card-subtitle style="margin:0; font-size:0.875rem; opacity:0.7;">
-            Use your BAPS account to continue to MyBKY.
+            Use your BAPS account to continue to {{ app }}.
           </p>
 
           <form [formGroup]="form" style="display:flex; flex-direction:column; gap:1rem;">
@@ -209,7 +215,7 @@ function loginScreen(
  * `FormGroup`.
  */
 export const Default: Story = {
-  render: () => loginScreen(),
+  render: (_, { globals }) => loginScreen(appFor(globals)),
 };
 
 /**
@@ -223,8 +229,9 @@ export const Default: Story = {
  * tells an attacker which addresses have accounts.
  */
 export const AuthFailure: Story = {
-  render: () =>
+  render: (_, { globals }) =>
     loginScreen(
+      appFor(globals),
       { submitted: true, error: 'Email or password is incorrect. Please try again.' },
       { email: 'wrong.person@baps.dev', password: 'not-the-password' },
     ),
@@ -242,8 +249,9 @@ export const AuthFailure: Story = {
  * state from the control.
  */
 export const Submitting: Story = {
-  render: () =>
+  render: (_, { globals }) =>
     loginScreen(
+      appFor(globals),
       { submitted: true, loading: true },
       { email: VALID_EMAIL, password: VALID_PASSWORD, remember: true },
     ),
