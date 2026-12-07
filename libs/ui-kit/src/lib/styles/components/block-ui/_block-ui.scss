@@ -1,0 +1,13 @@
+/* =====================================================================
+   PrimeNG BlockUI — centre the mask content (baps-block-ui).
+
+   PrimeNG 21.1.3 makes the mask `display: flex` but leaves alignment at
+   `normal`, so a spinner or message inside the tag sat in the top-left
+   corner (measured, BlockUI Template story). Centred here; colour and
+   radius stay the preset's overlay mask.
+   ===================================================================== */
+
+.p-blockui-mask {
+  align-items: center;
+  justify-content: center;
+}

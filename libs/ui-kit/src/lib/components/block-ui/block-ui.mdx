@@ -1,0 +1,60 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas } from '@storybook/blocks';
+
+import * as BlockUIStories from './block-ui.stories';
+import { blockUISnippets } from './block-ui.snippets';
+
+<Meta of={BlockUIStories} />
+
+# BlockUI
+
+`baps-block-ui` lays a mask over one element, or the whole page, so it cannot be used while something runs. It wraps PrimeNG's `p-blockui` ([primeng.dev/blockui](https://primeng.dev/blockui)). The mask is the preset's overlay mask, so it follows the brand.
+
+Block only what the work touches, and only for as long as it runs. Put a spinner or a short message on the mask so people know why they cannot click.
+
+## Usage
+
+```html
+<div #box>…</div>
+<baps-block-ui [target]="box" [blocked]="saving">
+  <baps-spinner ariaLabel="Saving" />
+</baps-block-ui>
+```
+
+`target` takes a plain element reference (`#box`) or a component with `getBlockableElement()`. PrimeNG on its own only accepts the second; the kit adapts the first. Without a target the mask covers the page.
+
+## Examples
+
+### Basic
+
+<Canvas of={BlockUIStories.Basic} />
+
+<FrameworkTabs of={BlockUIStories.Basic} snippets={blockUISnippets.Basic} />
+
+### Template
+
+Content inside the tag shows centred on the mask.
+
+<Canvas of={BlockUIStories.Template} />
+
+<FrameworkTabs
+  of={BlockUIStories.Template}
+  snippets={blockUISnippets.Template}
+/>
+
+### Document
+
+<Canvas of={BlockUIStories.Document} />
+
+<FrameworkTabs
+  of={BlockUIStories.Document}
+  snippets={blockUISnippets.Document}
+/>
+
+## Inputs
+
+`blocked`, `target`, `autoZIndex` (default `true`), `baseZIndex` (default `0`), `styleClass`.
+
+## Accessibility
+
+The mask stops pointer use but not the keyboard: focus can still move into the blocked area. Disable the controls the work touches as well, and say what is happening in text the screen reader reads (a spinner with `ariaLabel`, or a live region).

@@ -108,4 +108,5 @@ export * from './lib/components/splitter/splitter.component';
 export * from './lib/components/confirm-popup/confirm-popup.component';
 export * from './lib/components/inplace/inplace.component';
 export * from './lib/components/meter-group/meter-group.component';
+export * from './lib/components/block-ui/block-ui.component';
 export * from './lib/theme/ramp';
