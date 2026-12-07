@@ -1,0 +1,48 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas } from '@storybook/blocks';
+
+import * as ScrollTopStories from './scroll-top.stories';
+import { scrollTopSnippets } from './scroll-top.snippets';
+
+<Meta of={ScrollTopStories} />
+
+# ScrollTop
+
+`baps-scroll-top` is a round button that appears once the page, or a scrolling box, has scrolled past a threshold, and takes it back to the top. It wraps PrimeNG's `p-scrolltop` ([primeng.dev/scrolltop](https://primeng.dev/scrolltop)) and is a kit primary button, so it follows the brand.
+
+Use it on long pages that people read from top to bottom. A short page does not need one.
+
+## Usage
+
+```html
+<baps-scroll-top />
+```
+
+## Examples
+
+### Basic
+
+Scroll this story's page down; the button shows in the bottom-right corner after 400px.
+
+<Canvas of={ScrollTopStories.Basic} />
+
+<FrameworkTabs of={ScrollTopStories.Basic} snippets={scrollTopSnippets.Basic} />
+
+### Element
+
+`target="parent"` watches the element the tag sits in. Give that element `position: relative`. (PrimeNG watches its own parent element, which inside the wrapper would be the `<baps-scroll-top>` tag; the kit moves the button into your box so the box is the one watched and scrolled.)
+
+<Canvas of={ScrollTopStories.Element} />
+
+<FrameworkTabs
+  of={ScrollTopStories.Element}
+  snippets={scrollTopSnippets.Element}
+/>
+
+## Inputs
+
+`target` (`window` or `parent`), `threshold` (px, default 400), `icon`, `behavior` (`smooth` or `auto`), `styleClass`, `style`, `buttonAriaLabel` (default "Scroll to top"), `buttonProps` (default `{ rounded: true }`) and an `icon` template.
+
+## Accessibility
+
+PrimeNG 21.1.3 writes its `buttonAriaLabel` on the `<p-button>` wrapper element, so the button inside had no name. The kit passes the name through `buttonProps.ariaLabel`, which reaches the `<button>`. Override `buttonAriaLabel` for another language. The button is reached by Tab only after it appears.
