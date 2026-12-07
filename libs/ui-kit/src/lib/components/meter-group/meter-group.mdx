@@ -1,0 +1,100 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas } from '@storybook/blocks';
+
+import * as MeterGroupStories from './meter-group.stories';
+import { meterGroupSnippets } from './meter-group.snippets';
+
+<Meta of={MeterGroupStories} />
+
+# MeterGroup
+
+`baps-meter-group` shows several values as segments of one bar, with a legend that names each one and its share. It wraps PrimeNG's `p-metergroup` ([primeng.dev/metergroup](https://primeng.dev/metergroup)). The track, radius and legend type come from the brand preset.
+
+Use it when the parts of one total matter, such as storage by type. For a single value use `baps-progress-bar`.
+
+## Usage
+
+```html
+<baps-meter-group [value]="usage" />
+```
+
+```ts
+usage: MeterItem[] = [
+  { label: 'Apps', value: 14, color: 'var(--p-primary-color)', icon: 'pi pi-table' },
+  { label: 'Media', value: 24, color: 'var(--p-amber-500)', icon: 'pi pi-image' },
+];
+```
+
+Take each `color` from the preset (`var(--p-primary-color)`, `var(--p-green-500)`…) so it follows the brand. Do not rely on colour alone: the legend label is what names a segment.
+
+## Examples
+
+### Basic
+
+<Canvas of={MeterGroupStories.Basic} />
+
+<FrameworkTabs
+  of={MeterGroupStories.Basic}
+  snippets={meterGroupSnippets.Basic}
+/>
+
+### Multiple
+
+<Canvas of={MeterGroupStories.Multiple} />
+
+<FrameworkTabs
+  of={MeterGroupStories.Multiple}
+  snippets={meterGroupSnippets.Multiple}
+/>
+
+### Icon
+
+<Canvas of={MeterGroupStories.Icon} />
+
+<FrameworkTabs of={MeterGroupStories.Icon} snippets={meterGroupSnippets.Icon} />
+
+### Label
+
+`labelPosition` puts the legend before or after the bar; `labelOrientation` lays it out in a row or a column.
+
+<Canvas of={MeterGroupStories.Label} />
+
+<FrameworkTabs
+  of={MeterGroupStories.Label}
+  snippets={meterGroupSnippets.Label}
+/>
+
+### Vertical
+
+Give the host a height; the bar fills it.
+
+<Canvas of={MeterGroupStories.Vertical} />
+
+<FrameworkTabs
+  of={MeterGroupStories.Vertical}
+  snippets={meterGroupSnippets.Vertical}
+/>
+
+### Min Max
+
+<Canvas of={MeterGroupStories.MinMax} />
+
+<FrameworkTabs
+  of={MeterGroupStories.MinMax}
+  snippets={meterGroupSnippets.MinMax}
+/>
+
+### Template
+
+`label`, `start`, `end`, `meter` and `icon` templates. `label`, `start` and `end` get the items as `$implicit` plus `totalPercent` and `percentages`.
+
+<Canvas of={MeterGroupStories.Template} />
+
+<FrameworkTabs
+  of={MeterGroupStories.Template}
+  snippets={meterGroupSnippets.Template}
+/>
+
+## Accessibility
+
+PrimeNG puts `role="meter"` on the root with `aria-valuemin`, `aria-valuemax` and `aria-valuenow` (the total percent). The segments themselves carry no role, so the legend text is what tells a screen reader the parts; keep a label on every item.

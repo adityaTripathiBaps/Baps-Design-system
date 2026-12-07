@@ -106,4 +106,6 @@ export * from './lib/components/panel/panel.component';
 export * from './lib/components/scroll-panel/scroll-panel.component';
 export * from './lib/components/splitter/splitter.component';
 export * from './lib/components/confirm-popup/confirm-popup.component';
+export * from './lib/components/inplace/inplace.component';
+export * from './lib/components/meter-group/meter-group.component';
 export * from './lib/theme/ramp';
