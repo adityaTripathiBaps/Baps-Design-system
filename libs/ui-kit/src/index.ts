@@ -110,4 +110,5 @@ export * from './lib/components/inplace/inplace.component';
 export * from './lib/components/meter-group/meter-group.component';
 export * from './lib/components/block-ui/block-ui.component';
 export * from './lib/components/scroll-top/scroll-top.component';
+export * from './lib/components/image/image.component';
 export * from './lib/theme/ramp';
