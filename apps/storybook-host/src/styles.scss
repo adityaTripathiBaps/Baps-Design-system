@@ -100,6 +100,8 @@
 @use '../../../libs/ui-kit/src/lib/styles/components/splitter/splitter';
 /* BlockUI — centre the mask content (baps-block-ui). */
 @use '../../../libs/ui-kit/src/lib/styles/components/block-ui/block-ui';
+/* ImageCompare — block root so its 16:9 applies (baps-image-compare). */
+@use '../../../libs/ui-kit/src/lib/styles/components/image-compare/image-compare';
 /* IftaLabel — layout and kit label colours (baps-iftalabel). */
 @use '../../../libs/ui-kit/src/lib/styles/components/form-field/ifta-label';
 /* InputMask — host block, clear icon (baps-input-mask). */

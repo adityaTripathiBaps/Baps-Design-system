@@ -1,0 +1,50 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas } from '@storybook/blocks';
+
+import * as ImageCompareStories from './image-compare.stories';
+import { imageCompareSnippets } from './image-compare.snippets';
+
+<Meta of={ImageCompareStories} />
+
+# ImageCompare
+
+`baps-image-compare` stacks two images and puts a slider across them, so people can drag to compare a before and an after. It wraps PrimeNG's `p-imagecompare` ([primeng.dev/imagecompare](https://primeng.dev/imagecompare)). The handle comes from the preset.
+
+Both images should be the same size and framing, or the comparison means nothing.
+
+## Usage
+
+```html
+<baps-image-compare ariaLabel="Compare the room before and after">
+  <ng-template pTemplate="left"
+    ><img src="before.jpg" alt="Room before"
+  /></ng-template>
+  <ng-template pTemplate="right"
+    ><img src="after.jpg" alt="Room after"
+  /></ng-template>
+</baps-image-compare>
+```
+
+## Examples
+
+### Basic
+
+<Canvas of={ImageCompareStories.Basic} />
+
+<FrameworkTabs
+  of={ImageCompareStories.Basic}
+  snippets={imageCompareSnippets.Basic}
+/>
+
+### Responsive
+
+<Canvas of={ImageCompareStories.Responsive} />
+
+<FrameworkTabs
+  of={ImageCompareStories.Responsive}
+  snippets={imageCompareSnippets.Responsive}
+/>
+
+## Accessibility
+
+The slider is a native `<input type="range">`: Tab reaches it and the arrow keys move it. PrimeNG 21.1.3 puts `ariaLabel` on its role-less root `<div>` and leaves the range unnamed; the kit names the range instead (`ariaLabel`, default "Compare images", or `ariaLabelledby`). Give both images an `alt` that says which is which.

@@ -1,0 +1,13 @@
+/* =====================================================================
+   PrimeNG ImageCompare — make the root a block (baps-image-compare).
+
+   PrimeNG 21.1.3 gives `.p-imagecompare` `aspect-ratio: 16 / 9` and
+   positions both images absolutely, but the root is the `<p-imagecompare>`
+   custom element and stays `display: inline`, where aspect-ratio does not
+   apply. The box collapsed to the 20px of the range input (measured,
+   ImageCompare Basic story). As a block it takes the 16:9 PrimeNG intends.
+   ===================================================================== */
+
+.p-imagecompare {
+  display: block;
+}
