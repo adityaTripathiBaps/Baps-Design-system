@@ -3,7 +3,12 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 implemented. Documentation snippets do not count.
 
-**Tracked total: 59 components — DONE: 58 — PARTIAL: 1 — NOT STARTED: 0 — BLOCKED: 0.**
+**Tracked total: 84 components — DONE: 69 — PARTIAL: 1 — NOT STARTED: 14 — BLOCKED: 0.**
+
+Re-counted from source 2026-12-07: every Angular component folder in
+`libs/ui-kit/src/lib/components` checked for a `packages/ui-kit-react/src/lib`
+directory. Earlier totals left out the PrimeNG coverage batch and the 14
+Angular-only components below.
 
 ## Batch 2
 
@@ -61,6 +66,22 @@ implemented. Documentation snippets do not count.
 **4 components — DONE: 4.**
 
 - DONE: InputNumber, Menu, ConfirmDialog, ChipsInput.
+
+## PrimeNG coverage (feat/sampark-spm-parity)
+
+**11 components — DONE: 11.**
+
+- DONE: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob, ScrollPanel,
+  Splitter, IftaLabel, KeyFilter, InputMask.
+
+## Angular only — no React port
+
+**14 components — NOT STARTED: 14.** Each has an Angular wrapper, spec,
+story, docs page and snippets, but no React directory, export or test.
+
+- NOT STARTED: AutoComplete, CascadeSelect, ColorPicker, ConfirmPopup,
+  DataView, Editor, InputOtp, OrderList, OrgChart, Password, PickList,
+  SpeedDial, Tree, Priority.
 
 ### Current verified checkpoint
 

@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 DONE. Documentation snippets do not count.
 
-**Tracked total: 70 components — DONE: 69 — PARTIAL: 1 — NOT STARTED: 0 — BLOCKED: 0.**
+**Tracked total: 84 components — DONE: 69 — PARTIAL: 1 — NOT STARTED: 14 — BLOCKED: 0.**
 
 ## DONE
 
@@ -26,12 +26,11 @@ DONE. Documentation snippets do not count.
 
 ## PARTIAL
 
-- Link: serious `color-contrast` on the live story. Measured against #ffffff:
-  MyBKY `blue-600` #5f78b8 is 4.32:1 and Sampark `primary-60` #c96868 is
-  3.71:1, both under the 4.5:1 AA needs for normal text. A compliant token
-  exists in each ramp but is already the HOVER colour, so adopting it collapses
-  rest and hover — and the Sampark ramp has no step left for active. Blocked on
-  a designer; see BRAIN "Open design decisions".
+- Link: the `color-contrast` blocker is fixed in the shared CSS by designer
+  ruling 2026-12-04 (see BRAIN "Designer rulings"): rest is now MyBKY #4c6095
+  (6.15:1) / Sampark #b44141 (5.57:1), and success/warning links use new AA
+  `text` steps. The ratios are computed, not yet axe-verified. Mark DONE after
+  a clean `a11y-audit` run against Storybook.
 
 ## Progress Bar — React is DONE, Angular is not
 
@@ -55,7 +54,10 @@ could override it.
 
 ## NOT STARTED
 
-Nothing. Every tracked component is DONE or PARTIAL.
+14 Angular components have no React port (re-counted from source
+2026-12-07: no `src/lib/<name>` directory, export or test): AutoComplete,
+CascadeSelect, ColorPicker, ConfirmPopup, DataView, Editor, InputOtp,
+OrderList, OrgChart, Password, PickList, SpeedDial, Tree, Priority.
 
 ## Verified 2026-10-08
 
