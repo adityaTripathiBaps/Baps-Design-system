@@ -21,13 +21,12 @@ loads it lazily, so an app that never renders the editor does not install it.
 Verified in Storybook with 2.0.3, the version the workspace now uses; no
 consumer build has been run with it yet.
 
-**Optional peer:** `@org/ui-kit` declares `chart.js` `^4.6.3` as an optional
-peer, for the planned `baps-chart` only. Unlike Editor, PrimeNG Chart imports
-`chart.js/auto` statically, so a bundler resolves it whenever the chart
-module is in the import graph. Keep `baps-chart` out of the main
-`@org/ui-kit` barrel (secondary entry point) or this peer stops being
-optional. Workspace installs 4.6.3; no `baps-chart` exists yet and no
-consumer build has run with it.
+**chart.js (not yet a peer):** the workspace installs `chart.js` 4.6.3 for
+the planned `baps-chart`. It is declared as an optional `@org/ui-kit` peer
+only when `baps-chart` lands (`@nx/dependency-checks` rejects an unused
+peer). Unlike Editor, PrimeNG Chart imports `chart.js/auto` statically, so
+`baps-chart` must stay out of the main `@org/ui-kit` barrel (secondary entry
+point) or the peer stops being optional.
 
 The Angular package's source manifest uses `workspace:*` for `@org/tokens`, but
 the build rewrites it to the exact token package version. The React package is

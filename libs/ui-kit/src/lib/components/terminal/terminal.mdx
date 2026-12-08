@@ -18,7 +18,7 @@ It suits tools for technical users. For anyone else, buttons and forms are easie
 <baps-terminal
   welcomeMessage="Welcome"
   prompt="kit $"
-  (command)="run($event)"
+  (commandSubmit)="run($event)"
 />
 ```
 
@@ -28,7 +28,7 @@ run(e: BapsTerminalCommand) {
 }
 ```
 
-PrimeNG drives the terminal through a `TerminalService` the app provides and subscribes to. The kit provides one per terminal and gives you a `(command)` event with `respond()` instead, so you need neither the service nor rxjs.
+PrimeNG drives the terminal through a `TerminalService` the app provides and subscribes to. The kit provides one per terminal and gives you a `(commandSubmit)` event with `respond()` instead, so you need neither the service nor rxjs.
 
 ## Examples
 

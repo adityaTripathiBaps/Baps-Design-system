@@ -23,7 +23,7 @@ export interface BapsTerminalCommand {
  *
  * PrimeNG talks through an injected TerminalService (rxjs subjects) that
  * the app has to provide and subscribe to. The wrapper provides its own
- * instance, one per terminal, and turns it into a `(command)` output whose
+ * instance, one per terminal, and turns it into a `(commandSubmit)` output whose
  * event carries `respond()`, so no rxjs reaches the public API.
  *
  * Accessible name: PrimeNG 21.1.3 renders the prompt `<input>` with no
@@ -52,14 +52,14 @@ export class BapsTerminal implements AfterViewChecked {
   @Input() ariaLabel = 'Command';
   @Input() brand: BapsBrand = injectBapsBrand();
 
-  @Output() readonly command = new EventEmitter<BapsTerminalCommand>();
+  @Output() readonly commandSubmit = new EventEmitter<BapsTerminalCommand>();
 
   private readonly service = inject(TerminalService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   constructor() {
     const sub = this.service.commandHandler.subscribe((command) =>
-      this.command.emit({
+      this.commandSubmit.emit({
         command,
         respond: (response) => this.service.sendResponse(response),
       }),

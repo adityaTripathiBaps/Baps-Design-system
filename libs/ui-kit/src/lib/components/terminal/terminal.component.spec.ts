@@ -7,7 +7,7 @@ import { BapsTerminal, BapsTerminalCommand } from './terminal.component';
   template: `<baps-terminal
     welcomeMessage="Welcome"
     prompt="kit $"
-    (command)="run($event)"
+    (commandSubmit)="run($event)"
   />`,
 })
 class Host {

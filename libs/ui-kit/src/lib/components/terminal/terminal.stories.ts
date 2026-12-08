@@ -43,7 +43,7 @@ export const Playground: Story = {
         [welcomeMessage]="welcomeMessage"
         [prompt]="prompt"
         [ariaLabel]="ariaLabel"
-        (command)="run($event)"
+        (commandSubmit)="run($event)"
         style="height:12rem"
       />`,
   }),
@@ -53,11 +53,11 @@ export const Playground: Story = {
 export const Basic: Story = {
   render: () => ({
     props: { run },
-    template: `<p style="margin-top:0">Enter "date" to display the current date, "greet {0}" for a message and "random" to get a random number.</p>
+    template: `<p style="margin-top:0">Enter "date" to display the current date, "greet Ram" for a message and "random" to get a random number.</p>
       <baps-terminal
         welcomeMessage="Welcome to the BAPS kit"
         prompt="kit $"
-        (command)="run($event)"
+        (commandSubmit)="run($event)"
         style="height:16rem"
       />`,
   }),

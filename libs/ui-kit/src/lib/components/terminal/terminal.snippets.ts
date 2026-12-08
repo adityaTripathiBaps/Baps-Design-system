@@ -12,10 +12,10 @@ export type { SnippetSet };
 
 export const terminalSnippets: Record<string, SnippetSet> = {
   Playground: {
-    primeng: `<baps-terminal welcomeMessage="Welcome to the BAPS kit" prompt="kit $" ariaLabel="Command" (command)="run($event)" />`,
+    primeng: `<baps-terminal welcomeMessage="Welcome to the BAPS kit" prompt="kit $" ariaLabel="Command" (commandSubmit)="run($event)" />`,
   },
   Basic: {
-    primeng: `<baps-terminal welcomeMessage="Welcome to the BAPS kit" prompt="kit $" (command)="run($event)" />
+    primeng: `<baps-terminal welcomeMessage="Welcome to the BAPS kit" prompt="kit $" (commandSubmit)="run($event)" />
 
 // component
 run(e: BapsTerminalCommand) {
