@@ -26,6 +26,14 @@ const one = (props: string) =>
 const set = (react: string, primeng: string): SnippetSet => ({ react, next: next(react), primeng });
 
 export const ratingSnippets: Record<string, SnippetSet> = {
+  Playground: set(
+    example(
+      `  const [value, setValue] = useState<number | null>(3);
+  return <BapsRating stars={5} value={value} onValueChange={setValue} />;`,
+      `\nimport { useState } from 'react';`,
+    ),
+    `<baps-rating [stars]="5" [(ngModel)]="value" />`,
+  ),
   Basic: set(
     example(
       `  const [value, setValue] = useState<number | null>(null);

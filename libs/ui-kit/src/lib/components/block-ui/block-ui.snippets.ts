@@ -11,6 +11,12 @@ import type { SnippetSet } from '../../docs/snippet-setup';
 export type { SnippetSet };
 
 export const blockUISnippets: Record<string, SnippetSet> = {
+  Playground: {
+    primeng: `<div #box>
+  <baps-panel header="Header"><p>…</p></baps-panel>
+</div>
+<baps-block-ui [target]="box" [blocked]="true" />`,
+  },
   Basic: {
     primeng: `<baps-button label="Block" (click)="blocked = true" />
 <baps-button label="Unblock" severity="secondary" (click)="blocked = false" />

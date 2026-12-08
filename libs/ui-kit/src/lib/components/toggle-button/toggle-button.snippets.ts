@@ -25,6 +25,16 @@ const one = (props: string) => example(`  return <BapsToggleButton ${props} />;`
 const set = (react: string, primeng: string): SnippetSet => ({ react, next: next(react), primeng });
 
 export const toggleButtonSnippets: Record<string, SnippetSet> = {
+  Playground: set(
+    one(`onLabel="On"
+      offLabel="Off"
+      onIcon="pi pi-check"
+      offIcon="pi pi-times"
+      iconPos="left"
+      aria-label="Notifications"`),
+    `<baps-toggle-button [(ngModel)]="checked" onLabel="On" offLabel="Off"
+  onIcon="pi pi-check" offIcon="pi pi-times" iconPos="left" ariaLabel="Notifications" />`,
+  ),
   Basic: set(
     one('onLabel="On" offLabel="Off" onPressedChange={(on) => console.log(on)}'),
     `<baps-toggle-button [(ngModel)]="checked" onLabel="On" offLabel="Off" />`,

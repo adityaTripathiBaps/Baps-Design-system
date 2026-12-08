@@ -22,6 +22,46 @@ const field = (label: string, id: string, attrs: string, model = 'value') => `
   </div>`;
 const stack = (body: string) => `<div style="display:grid;gap:var(--space-4)">${body}</div>`;
 
+/** One field driven by the Controls panel. */
+export const Playground: Story = {
+  args: {
+    mask: '99-999999',
+    placeholder: '99-999999',
+    slotChar: '_',
+    autoClear: true,
+    unmask: false,
+    showClear: false,
+    invalid: false,
+    disabled: false,
+    fluid: false,
+  },
+  argTypes: {
+    size: { control: 'inline-radio', options: [undefined, 'small', 'large'] },
+    variant: { control: 'inline-radio', options: [undefined, 'outlined', 'filled'] },
+  },
+  render: (args) => ({
+    props: { ...args, value: null },
+    template: `<div style="display:grid;gap:var(--space-1);max-width:18rem">
+      <label for="im-play">Serial</label>
+      <baps-input-mask
+        inputId="im-play"
+        [mask]="mask"
+        [placeholder]="placeholder"
+        [slotChar]="slotChar"
+        [autoClear]="autoClear"
+        [unmask]="unmask"
+        [showClear]="showClear"
+        [invalid]="invalid"
+        [disabled]="disabled"
+        [fluid]="fluid"
+        [size]="size"
+        [variant]="variant"
+        [(ngModel)]="value"
+      />
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic". */
 export const Basic: Story = {
   render: () => ({ props: { value: null }, template: field('Serial', 'im-basic', 'mask="99-999999" placeholder="99-999999"') }),

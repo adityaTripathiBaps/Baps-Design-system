@@ -21,6 +21,18 @@ const one = (attrs: string, value: number | null = null, body = '') => ({
   </div>`,
 });
 
+/** Its args drive the Controls panel; the other stories are fixed examples. */
+export const Playground: Story = {
+  args: { stars: 5, readonly: false, disabled: false },
+  argTypes: { brand: { control: false } },
+  render: (args) => ({
+    props: { ...args, value: 3 },
+    template: `<div style="display:flex;gap:var(--space-4);align-items:center">
+      <baps-rating [stars]="stars" [readonly]="readonly" [disabled]="disabled" [(ngModel)]="value" /><code>{{ value ?? 'null' }}</code>
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": click a star; click it again to clear. */
 export const Basic: Story = { render: () => one('') };
 

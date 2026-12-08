@@ -15,6 +15,31 @@ type Story = StoryObj<BapsImage>;
 
 const CDN = 'https://primefaces.org/cdn/primeng/images/galleria';
 
+/** One image driven by the Controls panel. */
+export const Playground: Story = {
+  args: {
+    src: `${CDN}/galleria10.jpg`,
+    alt: 'Canal and townhouses at night',
+    width: '250',
+    preview: true,
+  },
+  argTypes: {
+    loading: { control: 'inline-radio', options: [undefined, 'lazy', 'eager'] },
+  },
+  render: (args) => ({
+    props: args,
+    template: `<baps-image
+      [src]="src"
+      [previewImageSrc]="previewImageSrc"
+      [alt]="alt"
+      [width]="width"
+      [height]="height"
+      [loading]="loading"
+      [preview]="preview"
+    />`,
+  }),
+};
+
 /** PrimeNG "Basic". */
 export const Basic: Story = {
   render: () => ({

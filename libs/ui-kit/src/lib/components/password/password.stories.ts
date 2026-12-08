@@ -26,6 +26,40 @@ const field = (label: string, id: string, attrs: string, model = 'value', body =
   </div>`;
 const stack = (body: string) => `<div style="display:grid;gap:var(--space-4)">${body}</div>`;
 
+/** Its args drive the Controls panel; the other stories are fixed examples. */
+export const Playground: Story = {
+  args: {
+    placeholder: 'Enter a password',
+    feedback: true,
+    toggleMask: true,
+    showClear: false,
+    disabled: false,
+    invalid: false,
+    fluid: false,
+    size: undefined,
+    variant: undefined,
+    promptLabel: 'Choose a password',
+    weakLabel: 'Too simple',
+    mediumLabel: 'Average complexity',
+    strongLabel: 'Complex password',
+  },
+  argTypes: {
+    size: { control: 'inline-radio', options: [undefined, 'small', 'large'] },
+    variant: { control: 'inline-radio', options: [undefined, 'outlined', 'filled'] },
+    brand: { control: false },
+  },
+  render: (args) => ({
+    props: { ...args, value: '' },
+    template: `<div style="display:grid;gap:var(--space-1);max-width:18rem">
+      <label for="pw-playground">Password</label>
+      <baps-password inputId="pw-playground" [placeholder]="placeholder" [feedback]="feedback" [toggleMask]="toggleMask"
+        [showClear]="showClear" [disabled]="disabled" [invalid]="invalid" [fluid]="fluid" [size]="size" [variant]="variant"
+        [promptLabel]="promptLabel" [weakLabel]="weakLabel" [mediumLabel]="mediumLabel" [strongLabel]="strongLabel"
+        [(ngModel)]="value" />
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": no strength meter. */
 export const Basic: Story = {
   render: () => ({ props: { value: '' }, template: field('Password', 'pw-basic', '[feedback]="false"') }),

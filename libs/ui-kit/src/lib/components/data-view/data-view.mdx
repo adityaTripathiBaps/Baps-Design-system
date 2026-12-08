@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as DataViewStories from './data-view.stories';
 import { dataViewSnippets } from './data-view.snippets';
@@ -28,6 +28,8 @@ For rows of fields with sorting, selection and column control, use `baps-table` 
 <Canvas of={DataViewStories.Basic} />
 
 <FrameworkTabs of={DataViewStories.Basic} snippets={dataViewSnippets.Basic} />
+
+<Controls of={DataViewStories.Basic} />
 
 ### Pagination
 

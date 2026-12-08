@@ -42,6 +42,34 @@ const labels = (s: TreeNode | TreeNode[] | null) => (Array.isArray(s) ? s.map((n
 const out = (v: string) => `<code style="display:block;margin-top:var(--space-3)">${v}</code>`;
 const box = 'style="max-width:28rem"';
 
+/** Drive the inputs from the Controls panel. */
+export const Playground: Story = {
+  args: {
+    selectionMode: 'single',
+    metaKeySelection: false,
+    filter: true,
+    filterMode: 'lenient',
+    filterPlaceholder: 'Search centres',
+    emptyMessage: 'No centres found',
+    loading: false,
+    loadingMode: 'mask',
+    highlightOnSelect: false,
+    indentation: 1.5,
+  },
+  render: (args) => ({
+    // The nodes are story data, not a control: a control edit re-renders and resets them.
+    props: { ...args, nodes: NODES(), selection: null },
+    template: `<baps-tree [value]="nodes" [selectionMode]="selectionMode" [(selection)]="selection" [metaKeySelection]="metaKeySelection"
+      [filter]="filter" [filterMode]="filterMode" [filterPlaceholder]="filterPlaceholder" [emptyMessage]="emptyMessage"
+      [loading]="loading" [loadingMode]="loadingMode" [highlightOnSelect]="highlightOnSelect" [indentation]="indentation" ${box}></baps-tree>`,
+  }),
+  parameters: {
+    controls: {
+      include: ['selectionMode', 'metaKeySelection', 'filter', 'filterMode', 'filterPlaceholder', 'emptyMessage', 'loading', 'loadingMode', 'highlightOnSelect', 'indentation'],
+    },
+  },
+};
+
 /** PrimeNG "Basic". */
 export const Basic: Story = {
   args: { selectionMode: undefined, filter: false, filterMode: 'lenient', loading: false, loadingMode: 'mask', highlightOnSelect: false },

@@ -16,6 +16,20 @@ type Story = StoryObj<BapsColorPicker>;
 
 const row = 'display:flex;gap:var(--space-4);align-items:center;flex-wrap:wrap';
 
+/** Args-driven: the main inputs are live in the Controls panel. */
+export const Playground: Story = {
+  args: { inputId: 'cp-playground', inline: false, format: 'hex', disabled: false },
+  argTypes: { format: { control: 'inline-radio', options: ['hex', 'rgb', 'hsb'] } },
+  render: (args) => ({
+    props: { ...args, color: '#5f78b8' },
+    template: `<div style="${row}">
+      <label [for]="inputId">Colour</label>
+      <baps-color-picker [inputId]="inputId" [inline]="inline" [format]="format" [disabled]="disabled" [(ngModel)]="color" />
+      <code>{{ color | json }}</code>
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": a swatch that opens the picker in a popup. */
 export const Basic: Story = {
   render: () => ({

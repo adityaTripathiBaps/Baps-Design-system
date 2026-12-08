@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as SpeedDialStories from './speed-dial.stories';
 import { speedDialSnippets } from './speed-dial.snippets';
@@ -28,6 +28,14 @@ actions: MenuItem[] = [
 Position the dial yourself (`[style]="{ position: 'fixed', right: '1.5rem', bottom: '1.5rem' }"` or inside a positioned box).
 
 ## Examples
+
+### Playground
+
+<Canvas of={SpeedDialStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={SpeedDialStories.Playground} snippets={speedDialSnippets.Playground} />
+
+<Controls of={SpeedDialStories.Playground} />
 
 ### Linear
 

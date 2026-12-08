@@ -23,6 +23,15 @@ type Story = StoryObj;
 const cell = (t: string) => `<div style="display:flex;height:100%;align-items:center;justify-content:center;padding:var(--space-4)">${t}</div>`;
 const panel = (t: string) => `<ng-template pTemplate="panel">${cell(t)}</ng-template>`;
 
+/** Drive the inputs from the Controls panel. */
+export const Playground: Story = {
+  args: { layout: 'horizontal', gutterSize: 4, step: 5, panelSizes: [50, 50], minSizes: [10, 10] },
+  render: (args) => ({
+    props: args,
+    template: `<baps-splitter style="height:12rem" [layout]="layout" [gutterSize]="gutterSize" [step]="step" [panelSizes]="panelSizes" [minSizes]="minSizes">${panel('Families')}${panel('Visit notes')}</baps-splitter>`,
+  }),
+};
+
 /** PrimeNG "Horizontal": drag the gutter. */
 export const Horizontal: Story = {
   args: { layout: 'horizontal', gutterSize: 4, step: 5, panelSizes: [], minSizes: [] },

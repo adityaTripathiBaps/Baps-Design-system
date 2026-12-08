@@ -12,6 +12,10 @@ import type { SnippetSet } from '../../docs/snippet-setup';
 export type { SnippetSet };
 
 export const colorPickerSnippets: Record<string, SnippetSet> = {
+  Playground: {
+    primeng: `<label for="brand-colour">Colour</label>
+<baps-color-picker inputId="brand-colour" format="hex" [(ngModel)]="color" />`,
+  },
   Basic: {
     primeng: `<label for="brand-colour">Colour</label>
 <baps-color-picker inputId="brand-colour" [(ngModel)]="color" />`,

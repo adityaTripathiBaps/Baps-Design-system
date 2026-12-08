@@ -42,6 +42,31 @@ const STORAGE: MeterItem[] = [
   { label: 'System', value: 10, color: 'var(--p-sky-500)', icon: 'pi pi-cog' },
 ];
 
+/** Its args drive the Controls panel; the other stories are fixed examples. */
+export const Playground: Story = {
+  args: {
+    value: STORAGE,
+    min: 0,
+    max: 100,
+    orientation: 'horizontal',
+    labelPosition: 'end',
+    labelOrientation: 'horizontal',
+  },
+  argTypes: {
+    orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+    labelPosition: { control: 'inline-radio', options: ['start', 'end'] },
+    labelOrientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+    brand: { control: false },
+  },
+  render: (args) => ({
+    props: args,
+    template: `<div [style.height]="orientation === 'vertical' ? '22rem' : null">
+      <baps-meter-group [value]="value" [min]="min" [max]="max" [orientation]="orientation"
+        [labelPosition]="labelPosition" [labelOrientation]="labelOrientation" />
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": one value. */
 export const Basic: Story = {
   render: () => ({

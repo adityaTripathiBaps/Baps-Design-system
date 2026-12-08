@@ -18,6 +18,23 @@ import { useState } from 'react';
 import { ${names} } from '@org/ui-kit-react';`;
 
 export const iftaLabelSnippets: Record<string, SnippetSet> = {
+  Playground: set(
+    `${setup('BapsIftaLabel, BapsInputText')}
+
+export function Example() {
+  const [value, setValue] = useState('');
+  return (
+    <BapsIftaLabel style={{ display: 'block', maxWidth: '18rem' }}>
+      <BapsInputText id="ifta-play" value={value} onChange={(e) => setValue(e.target.value)} autoComplete="off" />
+      <label htmlFor="ifta-play">Username</label>
+    </BapsIftaLabel>
+  );
+}`,
+    `<baps-iftalabel style="display:block;max-width:18rem">
+  <input bapsInputText id="ifta-play" [(ngModel)]="value" autocomplete="off" />
+  <label for="ifta-play">Username</label>
+</baps-iftalabel>`,
+  ),
   Basic: set(
     `${setup('BapsIftaLabel, BapsInputText')}
 

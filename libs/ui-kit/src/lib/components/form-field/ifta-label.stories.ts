@@ -15,6 +15,22 @@ const meta: Meta<BapsIftaLabel> = {
 export default meta;
 type Story = StoryObj<BapsIftaLabel>;
 
+/**
+ * One labelled field driven by the Controls panel. IftaLabel itself only has
+ * styling inputs, so the controls drive the label text and the field's state.
+ */
+export const Playground: StoryObj<{ label: string; invalid: boolean; disabled: boolean }> = {
+  args: { label: 'Username', invalid: false, disabled: false },
+  render: (args) => ({
+    props: { ...args, value: '' },
+    template: `
+      <baps-iftalabel style="display:block;max-width:18rem">
+        <input bapsInputText id="ifta-play" [(ngModel)]="value" [invalid]="invalid" [disabled]="disabled" autocomplete="off" />
+        <label for="ifta-play">{{ label }}</label>
+      </baps-iftalabel>`,
+  }),
+};
+
 /** PrimeNG "Basic": the label sits inside the field, above the value. */
 export const Basic: Story = {
   render: () => ({

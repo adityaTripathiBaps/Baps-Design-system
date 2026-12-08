@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as TreeStories from './tree.stories';
 import { treeSnippets } from './tree.snippets';
@@ -21,6 +21,14 @@ To pick one or more nodes in a form field, use `baps-tree-select`; for a tree wi
 `value` is a `TreeNode[]` (`key`, `label`, `icon`, `children`, `expanded`, `type`, `data`). Node templates are `pTemplate` types (a node's `type`, plus `default`), and so are `header`, `footer`, `empty` and the icons.
 
 ## Examples
+
+### Playground
+
+<Canvas of={TreeStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={TreeStories.Playground} snippets={treeSnippets.Playground} />
+
+<Controls of={TreeStories.Playground} />
 
 ### Basic
 

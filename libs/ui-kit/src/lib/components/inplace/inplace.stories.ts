@@ -29,6 +29,27 @@ const meta: Meta<BapsInplace> = {
 export default meta;
 type Story = StoryObj<BapsInplace>;
 
+/** One inplace driven by the Controls panel. */
+export const Playground: Story = {
+  args: { active: false, closable: true, disabled: false, closeAriaLabel: 'Close' },
+  render: (args) => ({
+    props: args,
+    template: `<baps-inplace
+      [active]="active"
+      [closable]="closable"
+      [disabled]="disabled"
+      [closeAriaLabel]="closeAriaLabel"
+    >
+      <ng-template pTemplate="display">View Content</ng-template>
+      <ng-template pTemplate="content">
+        <p style="margin:0">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </ng-template>
+    </baps-inplace>`,
+  }),
+};
+
 /** PrimeNG "Basic": text that opens into more text. */
 export const Basic: Story = {
   render: () => ({

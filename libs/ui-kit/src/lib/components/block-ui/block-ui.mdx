@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as BlockUIStories from './block-ui.stories';
 import { blockUISnippets } from './block-ui.snippets';
@@ -24,6 +24,14 @@ Block only what the work touches, and only for as long as it runs. Put a spinner
 `target` takes a plain element reference (`#box`) or a component with `getBlockableElement()`. PrimeNG on its own only accepts the second; the kit adapts the first. Without a target the mask covers the page.
 
 ## Examples
+
+### Playground
+
+<Canvas of={BlockUIStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={BlockUIStories.Playground} snippets={blockUISnippets.Playground} />
+
+<Controls of={BlockUIStories.Playground} />
 
 ### Basic
 

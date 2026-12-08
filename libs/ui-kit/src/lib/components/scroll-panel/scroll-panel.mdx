@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as ScrollPanelStories from './scroll-panel.stories';
@@ -21,6 +21,14 @@ import { scrollPanelSnippets } from './scroll-panel.snippets';
 Give it a height; the content is projected.
 
 ## Examples
+
+### Playground
+
+<Canvas of={ScrollPanelStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={ScrollPanelStories.Playground} snippets={scrollPanelSnippets.Playground} />
+
+<Controls of={ScrollPanelStories.Playground} />
 
 ### Basic
 

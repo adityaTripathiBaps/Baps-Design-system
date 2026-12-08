@@ -24,6 +24,7 @@ ${attrs}
 />`;
 
 export const autocompleteSnippets: Record<string, SnippetSet> = {
+  Playground: { primeng: field('  optionLabel="name"\n  placeholder="Search a city"') },
   Basic: {
     primeng: `@Component({
   imports: [BapsAutocomplete, FormsModule],

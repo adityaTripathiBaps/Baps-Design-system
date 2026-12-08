@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as CascadeSelectStories from './cascade-select.stories';
 import { cascadeSelectSnippets } from './cascade-select.snippets';
@@ -28,6 +28,14 @@ Hovering a group opens its next level; clicking the last level picks the value a
 `optionGroupChildren` names the children field for each level in order; `optionLabel` (and `optionValue`) apply to the last level.
 
 ## Examples
+
+### Playground
+
+<Canvas of={CascadeSelectStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={CascadeSelectStories.Playground} snippets={cascadeSelectSnippets.Playground} />
+
+<Controls of={CascadeSelectStories.Playground} />
 
 ### Basic
 

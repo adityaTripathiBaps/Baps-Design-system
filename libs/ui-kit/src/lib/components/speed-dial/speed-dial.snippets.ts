@@ -15,6 +15,18 @@ import type { SnippetSet } from '../../docs/snippet-setup';
 export type { SnippetSet };
 
 export const speedDialSnippets: Record<string, SnippetSet> = {
+  Playground: {
+    primeng: `<baps-speed-dial
+  [model]="items"
+  direction="up"
+  type="linear"
+  [radius]="80"
+  showIcon="pi pi-plus"
+  hideIcon="pi pi-times"
+  ariaLabel="Actions"
+  [style]="{ position: 'absolute', top: 'calc(50% - 2rem)', left: 'calc(50% - 2rem)' }"
+/>`,
+  },
   Linear: {
     primeng: `<baps-speed-dial [model]="items" direction="up" [style]="{ position: 'absolute', left: 'calc(50% - 2rem)', bottom: 0 }" />
 <baps-speed-dial [model]="items" direction="right" [style]="{ position: 'absolute', left: 0, top: 'calc(50% - 2rem)' }" />

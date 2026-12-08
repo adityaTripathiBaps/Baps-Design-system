@@ -19,6 +19,38 @@ const one = (attrs: string, label = 'Volume') => ({
   template: `<baps-knob ariaLabel="${label}" ${attrs} [(ngModel)]="value" />`,
 });
 
+/** One knob driven by the Controls panel. */
+export const Playground: Story = {
+  args: {
+    ariaLabel: 'Volume',
+    min: 0,
+    max: 100,
+    step: 1,
+    size: 100,
+    strokeWidth: 14,
+    valueTemplate: '{value}',
+    showValue: true,
+    readonly: false,
+    disabled: false,
+  },
+  render: (args) => ({
+    props: { ...args, value: 50 },
+    template: `<baps-knob
+      [ariaLabel]="ariaLabel"
+      [min]="min"
+      [max]="max"
+      [step]="step"
+      [size]="size"
+      [strokeWidth]="strokeWidth"
+      [valueTemplate]="valueTemplate"
+      [showValue]="showValue"
+      [readonly]="readonly"
+      [disabled]="disabled"
+      [(ngModel)]="value"
+    />`,
+  }),
+};
+
 /** PrimeNG "Basic". */
 export const Basic: Story = { render: () => one('') };
 

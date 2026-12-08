@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as PanelStories from './panel.stories';
@@ -29,6 +29,7 @@ Content is projected. `pTemplate="header"`, `"icons"` (header actions), `"header
 <Canvas of={PanelStories.Basic} sourceState="none" />
 
 <FrameworkTabs of={PanelStories.Basic} snippets={panelSnippets.Basic} />
+<Controls of={PanelStories.Basic} />
 
 ### Toggleable
 

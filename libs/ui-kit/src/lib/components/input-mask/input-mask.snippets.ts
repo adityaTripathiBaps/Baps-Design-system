@@ -78,6 +78,7 @@ export function Example() {
 const same = (attrs: string) => [attrs, attrs] as const;
 
 export const inputMaskSnippets: Record<string, SnippetSet> = {
+  Playground: fields([f('Serial', 'im-play', ...same('mask="99-999999" placeholder="99-999999"'))]),
   Basic: fields([f('Serial', 'im-basic', ...same('mask="99-999999" placeholder="99-999999"'))]),
   Mask: fields([
     f('SSN', 'im-ssn', ...same('mask="999-99-9999" placeholder="999-99-9999"')),

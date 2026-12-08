@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 import { FrameworkTabs } from '@baps/docs-blocks';
 
 import * as SplitterStories from './splitter.stories';
@@ -22,6 +22,14 @@ import { splitterSnippets } from './splitter.snippets';
 Give the splitter a height. Each panel is a template, in order (`pTemplate="panel"` or `#panel`); `panelSizes` and `minSizes` are percentages. `stateKey` remembers the sizes in session (or `stateStorage="local"`) storage.
 
 ## Examples
+
+### Playground
+
+<Canvas of={SplitterStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={SplitterStories.Playground} snippets={splitterSnippets.Playground} />
+
+<Controls of={SplitterStories.Playground} />
 
 ### Horizontal
 

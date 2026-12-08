@@ -11,6 +11,12 @@ import type { SnippetSet } from '../../docs/snippet-setup';
 export type { SnippetSet };
 
 export const imageCompareSnippets: Record<string, SnippetSet> = {
+  Playground: {
+    primeng: `<baps-image-compare ariaLabel="Compare the island at dusk and at night" [tabindex]="0">
+  <ng-template pTemplate="left"><img src="/images/island-dusk.jpg" alt="Island at dusk" /></ng-template>
+  <ng-template pTemplate="right"><img src="/images/island-night.jpg" alt="Island at night" /></ng-template>
+</baps-image-compare>`,
+  },
   Basic: {
     primeng: `<baps-image-compare ariaLabel="Compare the island at dusk and at night">
   <ng-template pTemplate="left"><img src="/images/island-dusk.jpg" alt="Island at dusk" /></ng-template>

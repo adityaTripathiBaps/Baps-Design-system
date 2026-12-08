@@ -39,6 +39,52 @@ const field = (label: string, attrs: string, model = 'value', filter = 'filterOb
       </label>`;
 const props = (extra: Record<string, unknown> = {}) => ({ items: [], value: null, filterObjects, filterStrings, filterGroups, ...extra });
 
+/** Args-driven: the main inputs are live in the Controls panel. */
+export const Playground: Story = {
+  args: {
+    ariaLabel: 'City',
+    placeholder: 'Search a city',
+    optionLabel: 'name',
+    dropdown: false,
+    forceSelection: false,
+    showClear: false,
+    disabled: false,
+    readonly: false,
+    fluid: false,
+    invalid: false,
+    variant: 'outlined',
+    size: undefined,
+  },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['outlined', 'filled'] },
+    size: { control: 'inline-radio', options: [undefined, 'small', 'large'] },
+    dropdownMode: { control: 'inline-radio', options: ['blank', 'current'] },
+  },
+  render: (args) => ({
+    props: { ...args, ...props() },
+    template: `
+      <div style="max-width:20rem">
+        <baps-autocomplete
+          [ariaLabel]="ariaLabel"
+          [placeholder]="placeholder"
+          [optionLabel]="optionLabel"
+          [dropdown]="dropdown"
+          [forceSelection]="forceSelection"
+          [showClear]="showClear"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [fluid]="fluid"
+          [invalid]="invalid"
+          [variant]="variant"
+          [size]="size"
+          [suggestions]="items"
+          (completeMethod)="items = filterObjects($event.query)"
+          [(ngModel)]="value"
+        />
+      </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": strings in, strings out. */
 export const Basic: Story = {
   render: () => ({ props: props(), template: field('City', 'ariaLabel="City" placeholder="Type a city"', 'value', 'filterStrings') }),

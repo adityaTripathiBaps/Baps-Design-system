@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as ScrollTopStories from './scroll-top.stories';
 import { scrollTopSnippets } from './scroll-top.snippets';
@@ -19,6 +19,14 @@ Use it on long pages that people read from top to bottom. A short page does not 
 ```
 
 ## Examples
+
+### Playground
+
+<Canvas of={ScrollTopStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={ScrollTopStories.Playground} snippets={scrollTopSnippets.Playground} />
+
+<Controls of={ScrollTopStories.Playground} />
 
 ### Basic
 

@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as ColorPickerStories from './color-picker.stories';
 import { colorPickerSnippets } from './color-picker.snippets';
@@ -18,6 +18,14 @@ import { colorPickerSnippets } from './color-picker.snippets';
 ```
 
 ## Examples
+
+### Playground
+
+<Canvas of={ColorPickerStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={ColorPickerStories.Playground} snippets={colorPickerSnippets.Playground} />
+
+<Controls of={ColorPickerStories.Playground} />
 
 ### Basic
 

@@ -20,6 +20,22 @@ const set = (react: string, primeng: string): SnippetSet => ({ react, next: next
 const LINES = `const lines = Array.from({ length: 14 }, (_, i) => \`Visit \${i + 1}: the family was at home.\`);`;
 
 export const scrollPanelSnippets: Record<string, SnippetSet> = {
+  Playground: set(
+    `${SETUP}
+
+${LINES}
+
+export function Example() {
+  return (
+    <BapsScrollPanel step={5} style={{ height: '12rem' }}>
+      {lines.map((line) => <p key={line}>{line}</p>)}
+    </BapsScrollPanel>
+  );
+}`,
+    `<baps-scrollpanel [step]="5" style="height: 12rem">
+  @for (line of lines; track line) { <p>{{ line }}</p> }
+</baps-scrollpanel>`,
+  ),
   Basic: set(
     `${SETUP}
 

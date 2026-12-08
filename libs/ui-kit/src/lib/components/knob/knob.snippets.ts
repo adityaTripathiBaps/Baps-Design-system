@@ -36,6 +36,7 @@ const one = (reactProps: string, ngAttrs: string, label = 'Volume') =>
   );
 
 export const knobSnippets: Record<string, SnippetSet> = {
+  Playground: one('min={0} max={100} step={1}', '[min]="0" [max]="100" [step]="1"'),
   Basic: one('', ''),
   MinMax: one('min={-50} max={50}', '[min]="-50" [max]="50"', 'Offset'),
   Step: one('step={10}', '[step]="10"'),

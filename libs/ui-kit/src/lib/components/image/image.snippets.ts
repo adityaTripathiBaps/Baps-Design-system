@@ -11,6 +11,9 @@ import type { SnippetSet } from '../../docs/snippet-setup';
 export type { SnippetSet };
 
 export const imageSnippets: Record<string, SnippetSet> = {
+  Playground: {
+    primeng: `<baps-image src="/images/canal.jpg" alt="Canal and townhouses at night" width="250" [preview]="true" />`,
+  },
   Basic: {
     primeng: `<baps-image src="/images/canal.jpg" alt="Canal and townhouses at night" width="250" />`,
   },

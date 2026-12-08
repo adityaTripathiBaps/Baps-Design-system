@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as InplaceStories from './inplace.stories';
 import { inplaceSnippets } from './inplace.snippets';
@@ -25,6 +25,14 @@ Use it for one value that people rarely change. A form with several fields reads
 ```
 
 ## Examples
+
+### Playground
+
+<Canvas of={InplaceStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={InplaceStories.Playground} snippets={inplaceSnippets.Playground} />
+
+<Controls of={InplaceStories.Playground} />
 
 ### Basic
 

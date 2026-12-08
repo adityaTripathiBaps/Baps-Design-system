@@ -15,6 +15,7 @@ const field = (attrs: string, model = 'password', id = 'password', label = 'Pass
 <baps-password inputId="${id}"${attrs} [(ngModel)]="${model}" />`;
 
 export const passwordSnippets: Record<string, SnippetSet> = {
+  Playground: { primeng: field(' placeholder="Enter a password" [toggleMask]="true" promptLabel="Choose a password"') },
   Basic: { primeng: field(' [feedback]="false"') },
   Meter: { primeng: field('') },
   Locale: {

@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 import {
   ResourceTabs,
   CodeBlock,
@@ -56,6 +56,7 @@ selected: unknown = null;
   of={UsersDropdownStories.Playground}
   snippets={usersDropdownSnippets.Playground}
 />
+<Controls of={UsersDropdownStories.Playground} />
 
 <Canvas of={UsersDropdownStories.OpenPanel} sourceState="none" />
 

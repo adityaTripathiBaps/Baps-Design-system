@@ -44,6 +44,13 @@ export function Example() {
   );
 
 export const splitterSnippets: Record<string, SnippetSet> = {
+  Playground: one(
+    'layout="horizontal" gutterSize={4} step={5} panelSizes={[50, 50]} minSizes={[10, 10]}',
+    'layout="horizontal" [gutterSize]="4" [step]="5" [panelSizes]="[50, 50]" [minSizes]="[10, 10]"',
+    '12rem',
+    'Families',
+    'Visit notes',
+  ),
   Horizontal: one('', '', '12rem', 'Families', 'Visit notes'),
   Size: one('panelSizes={[25, 75]} minSizes={[15, 40]}', '[panelSizes]="[25, 75]" [minSizes]="[15, 40]"', '12rem', 'Filters', 'Results'),
   Vertical: one('layout="vertical"', 'layout="vertical"', '18rem', 'Map', 'Centres'),

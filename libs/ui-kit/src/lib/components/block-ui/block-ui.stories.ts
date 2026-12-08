@@ -23,6 +23,19 @@ type Story = StoryObj<BapsBlockUI>;
 const TEXT =
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
 
+/** Args-driven: toggle `blocked` in the Controls panel to mask the panel. */
+export const Playground: Story = {
+  args: { blocked: true, autoZIndex: true, baseZIndex: 0 },
+  argTypes: { target: { control: false } },
+  render: (args) => ({
+    props: { ...args, text: TEXT },
+    template: `<div #box>
+        <baps-panel header="Header"><p style="margin:0">{{ text }}</p></baps-panel>
+      </div>
+      <baps-block-ui [target]="box" [blocked]="blocked" [autoZIndex]="autoZIndex" [baseZIndex]="baseZIndex" />`,
+  }),
+};
+
 /** PrimeNG "Basic": block one panel. Starts blocked so the mask shows. */
 export const Basic: Story = {
   render: () => ({

@@ -25,6 +25,7 @@ ${extra}
 />`;
 
 export const cascadeSelectSnippets: Record<string, SnippetSet> = {
+  Playground: { primeng: field('City', '  placeholder="Select a city"\n  variant="outlined"') },
   Basic: { primeng: field('City', '  placeholder="Select a city"') },
   Template: {
     primeng: `<baps-cascade-select

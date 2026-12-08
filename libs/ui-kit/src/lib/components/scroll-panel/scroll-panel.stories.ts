@@ -19,6 +19,12 @@ const LINES = Array.from({ length: 14 }, (_, i) => `Visit ${i + 1}: the family w
 const body = `@for (l of lines; track l) { <p style="margin:0 0 var(--space-3)">{{ l }}</p> }`;
 const box = 'style="width:100%;max-width:28rem;height:12rem;border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);padding:var(--space-3)"';
 
+/** Drive the inputs from the Controls panel. */
+export const Playground: Story = {
+  args: { step: 5 },
+  render: (args) => ({ props: { ...args, lines: LINES }, template: `<baps-scrollpanel [step]="step" ${box}>${body}</baps-scrollpanel>` }),
+};
+
 /** PrimeNG "Basic": a fixed-height area with the thin scrollbar. */
 export const Basic: Story = {
   args: { step: 5 },

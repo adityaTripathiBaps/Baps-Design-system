@@ -11,6 +11,14 @@ import type { SnippetSet } from '../../docs/snippet-setup';
 export type { SnippetSet };
 
 export const inplaceSnippets: Record<string, SnippetSet> = {
+  Playground: {
+    primeng: `<baps-inplace [closable]="true" closeAriaLabel="Close">
+  <ng-template pTemplate="display">View Content</ng-template>
+  <ng-template pTemplate="content">
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit…</p>
+  </ng-template>
+</baps-inplace>`,
+  },
   Basic: {
     primeng: `<baps-inplace>
   <ng-template pTemplate="display">View Content</ng-template>

@@ -14,6 +14,17 @@ import type { SnippetSet } from '../../docs/snippet-setup';
 export type { SnippetSet };
 
 export const treeSnippets: Record<string, SnippetSet> = {
+  Playground: {
+    primeng: `<baps-tree
+  [value]="nodes"
+  selectionMode="single"
+  [(selection)]="selection"
+  [filter]="true"
+  filterMode="lenient"
+  filterPlaceholder="Search centres"
+  emptyMessage="No centres found"
+/>`,
+  },
   Basic: {
     primeng: `<baps-tree [value]="nodes" />
 

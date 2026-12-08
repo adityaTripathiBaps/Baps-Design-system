@@ -15,6 +15,18 @@ type Story = StoryObj<BapsImageCompare>;
 
 const CDN = 'https://primefaces.org/cdn/primevue/images/compare';
 
+/** One comparison driven by the Controls panel. */
+export const Playground: Story = {
+  args: { ariaLabel: 'Compare the island at dusk and at night', tabindex: 0 },
+  render: (args) => ({
+    props: args,
+    template: `<baps-image-compare [ariaLabel]="ariaLabel" [tabindex]="tabindex" style="max-width:40rem">
+      <ng-template pTemplate="left"><img src="${CDN}/island1.jpg" alt="Island at dusk" /></ng-template>
+      <ng-template pTemplate="right"><img src="${CDN}/island2.jpg" alt="Island at night" /></ng-template>
+    </baps-image-compare>`,
+  }),
+};
+
 /** PrimeNG "Basic": drag the slider (or use the arrow keys) to compare. */
 export const Basic: Story = {
   render: () => ({

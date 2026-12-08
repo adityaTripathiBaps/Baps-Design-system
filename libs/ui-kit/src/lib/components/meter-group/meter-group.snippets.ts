@@ -14,6 +14,10 @@ import type { SnippetSet } from '../../docs/snippet-setup';
 export type { SnippetSet };
 
 export const meterGroupSnippets: Record<string, SnippetSet> = {
+  Playground: {
+    primeng: `<!-- value = [{ label: 'Apps', value: 14, color: 'var(--p-primary-color)', icon: 'pi pi-table' }, …] -->
+<baps-meter-group [value]="value" [min]="0" [max]="100" orientation="horizontal" labelPosition="end" labelOrientation="horizontal" />`,
+  },
   Basic: {
     primeng: `<!-- value = [{ label: 'Space used', value: 15, color: 'var(--p-primary-color)' }] -->
 <baps-meter-group [value]="value" />`,

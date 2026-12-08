@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as ImageStories from './image.stories';
 import { imageSnippets } from './image.snippets';
@@ -24,6 +24,14 @@ Without `preview` it is an ordinary `<img>`; use it only when people need to loo
 ```
 
 ## Examples
+
+### Playground
+
+<Canvas of={ImageStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={ImageStories.Playground} snippets={imageSnippets.Playground} />
+
+<Controls of={ImageStories.Playground} />
 
 ### Basic
 

@@ -26,6 +26,34 @@ const box = (inner: string, height = '28rem') =>
   `<div style="position:relative;height:${height};border:1px dashed var(--p-content-border-color);border-radius:var(--p-content-border-radius)">${inner}</div>`;
 const at = (css: string, attrs: string) => `<baps-speed-dial [model]="items" ${attrs} [style]="{ position: 'absolute', ${css} }" />`;
 
+/** Drive the inputs from the Controls panel. */
+export const Playground: Story = {
+  argTypes: {
+    direction: { control: 'select', options: ['up', 'down', 'left', 'right', 'up-left', 'up-right', 'down-left', 'down-right'] },
+    type: { control: 'inline-radio', options: ['linear', 'circle', 'semi-circle', 'quarter-circle'] },
+  },
+  args: {
+    model: ITEMS,
+    direction: 'up',
+    type: 'linear',
+    radius: 80,
+    transitionDelay: 30,
+    mask: false,
+    disabled: false,
+    hideOnClickOutside: true,
+    rotateAnimation: true,
+    showIcon: 'pi pi-plus',
+    hideIcon: 'pi pi-times',
+    ariaLabel: 'Actions',
+  },
+  render: (args) => ({
+    props: args,
+    template: box(
+      `<baps-speed-dial [model]="model" [direction]="direction" [type]="type" [radius]="radius" [transitionDelay]="transitionDelay" [mask]="mask" [disabled]="disabled" [hideOnClickOutside]="hideOnClickOutside" [rotateAnimation]="rotateAnimation" [showIcon]="showIcon" [hideIcon]="hideIcon" [ariaLabel]="ariaLabel" [style]="{ position: 'absolute', top: 'calc(50% - 2rem)', left: 'calc(50% - 2rem)' }" />`,
+    ),
+  }),
+};
+
 /** PrimeNG "Linear": one direction per corner. */
 export const Linear: Story = {
   render: () => ({

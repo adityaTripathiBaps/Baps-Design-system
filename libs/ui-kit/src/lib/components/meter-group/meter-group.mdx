@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as MeterGroupStories from './meter-group.stories';
 import { meterGroupSnippets } from './meter-group.snippets';
@@ -28,6 +28,16 @@ usage: MeterItem[] = [
 Take each `color` from the preset (`var(--p-primary-color)`, `var(--p-green-500)`…) so it follows the brand. Do not rely on colour alone: the legend label is what names a segment.
 
 ## Examples
+
+### Playground
+
+<Canvas of={MeterGroupStories.Playground} sourceState="none" />
+
+<FrameworkTabs
+  of={MeterGroupStories.Playground}
+  snippets={meterGroupSnippets.Playground}
+/>
+<Controls of={MeterGroupStories.Playground} />
 
 ### Basic
 

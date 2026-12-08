@@ -1,5 +1,5 @@
 import { FrameworkTabs } from '@baps/docs-blocks';
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as ImageCompareStories from './image-compare.stories';
 import { imageCompareSnippets } from './image-compare.snippets';
@@ -26,6 +26,17 @@ Both images should be the same size and framing, or the comparison means nothing
 ```
 
 ## Examples
+
+### Playground
+
+<Canvas of={ImageCompareStories.Playground} sourceState="none" />
+
+<FrameworkTabs
+  of={ImageCompareStories.Playground}
+  snippets={imageCompareSnippets.Playground}
+/>
+
+<Controls of={ImageCompareStories.Playground} />
 
 ### Basic
 

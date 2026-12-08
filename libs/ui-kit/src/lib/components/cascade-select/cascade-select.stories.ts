@@ -43,6 +43,51 @@ const field = (label: string, extra: string, model = 'value') => `
         <baps-cascade-select ariaLabel="${label}" ${attrs} ${extra} [(ngModel)]="${model}" />
       </label>`;
 
+/** Args-driven: the main inputs are live in the Controls panel. */
+export const Playground: Story = {
+  args: {
+    ariaLabel: 'City',
+    options: COUNTRIES,
+    optionLabel: 'cname',
+    optionGroupLabel: 'name',
+    optionGroupChildren: ['states', 'cities'],
+    placeholder: 'Select a city',
+    disabled: false,
+    showClear: false,
+    loading: false,
+    fluid: false,
+    invalid: false,
+    variant: 'outlined',
+    size: undefined,
+  },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['outlined', 'filled'] },
+    size: { control: 'inline-radio', options: [undefined, 'small', 'large'] },
+  },
+  render: (args) => ({
+    props: { ...args, value: null },
+    template: `
+      <div style="max-width:18rem">
+        <baps-cascade-select
+          [ariaLabel]="ariaLabel"
+          [options]="options"
+          [optionLabel]="optionLabel"
+          [optionGroupLabel]="optionGroupLabel"
+          [optionGroupChildren]="optionGroupChildren"
+          [placeholder]="placeholder"
+          [disabled]="disabled"
+          [showClear]="showClear"
+          [loading]="loading"
+          [fluid]="fluid"
+          [invalid]="invalid"
+          [variant]="variant"
+          [size]="size"
+          [(ngModel)]="value"
+        />
+      </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": country, then state, then city. */
 export const Basic: Story = {
   render: () => ({ props: { countries: COUNTRIES, value: null }, template: field('City', 'placeholder="Select a city"') }),

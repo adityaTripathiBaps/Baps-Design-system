@@ -15,6 +15,35 @@ type Story = StoryObj<BapsToggleButton>;
 
 const row = 'display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap';
 
+/** Drive the inputs from the Controls panel. */
+export const Playground: Story = {
+  argTypes: {
+    iconPos: { control: 'inline-radio', options: ['left', 'right'] },
+    size: { control: 'inline-radio', options: [undefined, 'small', 'large'] },
+  },
+  args: {
+    onLabel: 'On',
+    offLabel: 'Off',
+    onIcon: 'pi pi-check',
+    offIcon: 'pi pi-times',
+    iconPos: 'left',
+    size: undefined,
+    fluid: false,
+    allowEmpty: true,
+    disabled: false,
+    invalid: false,
+    ariaLabel: 'Notifications',
+  },
+  render: (args) => ({
+    props: { ...args, value: false },
+    template: `<div style="${row}">
+      <baps-toggle-button [(ngModel)]="value" [onLabel]="onLabel" [offLabel]="offLabel" [onIcon]="onIcon" [offIcon]="offIcon"
+        [iconPos]="iconPos" [size]="size" [fluid]="fluid" [allowEmpty]="allowEmpty" [disabled]="disabled" [invalid]="invalid" [ariaLabel]="ariaLabel" />
+      <code>{{ value }}</code>
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic". */
 export const Basic: Story = {
   render: () => ({
