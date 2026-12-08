@@ -112,4 +112,5 @@ export * from './lib/components/block-ui/block-ui.component';
 export * from './lib/components/scroll-top/scroll-top.component';
 export * from './lib/components/image/image.component';
 export * from './lib/components/image-compare/image-compare.component';
+export * from './lib/components/terminal/terminal.component';
 export * from './lib/theme/ramp';

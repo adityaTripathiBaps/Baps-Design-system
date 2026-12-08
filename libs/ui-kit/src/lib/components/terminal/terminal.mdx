@@ -1,0 +1,58 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+
+import * as TerminalStories from './terminal.stories';
+import { terminalSnippets } from './terminal.snippets';
+
+<Meta of={TerminalStories} />
+
+# Terminal
+
+`baps-terminal` is a text console: people type a command and the app prints a response. It wraps PrimeNG's `p-terminal` ([primeng.dev/terminal](https://primeng.dev/terminal)); the surface and text colours come from the preset.
+
+It suits tools for technical users. For anyone else, buttons and forms are easier.
+
+## Usage
+
+```html
+<baps-terminal
+  welcomeMessage="Welcome"
+  prompt="kit $"
+  (command)="run($event)"
+/>
+```
+
+```ts
+run(e: BapsTerminalCommand) {
+  e.respond(e.command === 'date' ? new Date().toDateString() : 'Unknown command: ' + e.command);
+}
+```
+
+PrimeNG drives the terminal through a `TerminalService` the app provides and subscribes to. The kit provides one per terminal and gives you a `(command)` event with `respond()` instead, so you need neither the service nor rxjs.
+
+## Examples
+
+### Playground
+
+<Canvas of={TerminalStories.Playground} sourceState="none" />
+
+<FrameworkTabs
+  of={TerminalStories.Playground}
+  snippets={terminalSnippets.Playground}
+/>
+
+<Controls of={TerminalStories.Playground} />
+
+### Basic
+
+<Canvas of={TerminalStories.Basic} />
+
+<FrameworkTabs of={TerminalStories.Basic} snippets={terminalSnippets.Basic} />
+
+## Inputs
+
+`welcomeMessage`, `prompt`, `styleClass`, `ariaLabel` (name of the input, default "Command").
+
+## Accessibility
+
+Each response is an `aria-live="polite"` region from PrimeNG, so a screen reader announces it. PrimeNG 21.1.3 gives the prompt input no label; the kit sets `ariaLabel` on it.
