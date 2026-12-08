@@ -1,6 +1,6 @@
 import { Component, ContentChildren, EventEmitter, Input, Output, QueryList } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { PrimeTemplate, SharedModule, TreeNode } from 'primeng/api';
+import { PrimeTemplate, SharedModule, TreeDragDropService, TreeNode } from 'primeng/api';
 import { Tree } from 'primeng/tree';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 
@@ -20,6 +20,9 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 @Component({
   selector: 'baps-tree',
   imports: [Tree, SharedModule, NgTemplateOutlet],
+  // p-tree reads TreeDragDropService.dragStart$ as soon as draggableNodes or
+  // droppableNodes is on, and PrimeNG does not provide it in root.
+  providers: [TreeDragDropService],
   template: `
     <p-tree
       bapsTree
