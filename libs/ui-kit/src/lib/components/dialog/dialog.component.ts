@@ -176,7 +176,7 @@ const MYBKY_DIALOG_TOKENS = {
       [closeOnEscape]="closeOnEscape"
       [dismissableMask]="dismissableMask"
       [blockScroll]="blockScroll"
-      [appendTo]="appendTo"
+      [appendTo]="appendTo ?? 'body'"
       [draggable]="draggable"
       [resizable]="resizable"
       [maximizable]="maximizable"
@@ -382,7 +382,7 @@ export class BapsDialog {
    * `'body'` escapes any `overflow`/`transform` ancestor that would otherwise
    * clip it, which is the realistic case for a dialog opened from a table.
    */
-  @Input() appendTo: 'self' | 'body' | HTMLElement = 'body';
+  @Input() appendTo: 'self' | 'body' | HTMLElement | undefined = 'body';
 
   @Input() closeAriaLabel = 'Close';
 

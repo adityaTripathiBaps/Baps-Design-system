@@ -81,7 +81,7 @@ export interface BapsTableSortRow {
       position="right"
       brand="sampark"
       styleClass="baps-ds-sampark"
-      [appendTo]="appendTo"
+      [appendTo]="appendTo ?? 'body'"
     >
       <div drawer-actions class="ts-cfg-actions">
         <baps-button
@@ -221,7 +221,7 @@ export class BapsTableSortConfig implements OnChanges {
   @Input() defaultSort?: BapsTableSortRow;
 
   @Input() header = 'Sort';
-  @Input() appendTo: 'self' | 'body' | HTMLElement = 'body';
+  @Input() appendTo: 'self' | 'body' | HTMLElement | undefined = 'body';
 
   /** Emitted on Apply, highest priority first. Rows with no field are dropped. */
   @Output() sortChange = new EventEmitter<BapsTableSortRow[]>();

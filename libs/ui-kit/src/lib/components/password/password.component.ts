@@ -53,7 +53,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [autocomplete]="autocomplete!"
       [autofocus]="autofocus"
       [tabindex]="tabindex!"
-      [appendTo]="appendTo"
+      [appendTo]="appendTo ?? 'body'"
       [styleClass]="styleClass!"
       [inputStyleClass]="inputStyleClass!"
       [inputStyle]="inputStyle!"

@@ -36,7 +36,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [dismissable]="dismissable"
       [focusOnShow]="focusOnShow"
       [ariaLabel]="ariaLabel"
-      [appendTo]="appendTo"
+      [appendTo]="appendTo ?? 'body'"
       [autoZIndex]="autoZIndex"
       [baseZIndex]="baseZIndex"
       [styleClass]="panelClass"

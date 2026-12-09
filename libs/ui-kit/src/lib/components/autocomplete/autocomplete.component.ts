@@ -88,7 +88,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [selectOnFocus]="selectOnFocus"
       [focusOnHover]="focusOnHover"
       [searchLocale]="searchLocale"
-      [appendTo]="appendTo"
+      [appendTo]="appendTo ?? 'body'"
       [ariaLabel]="ariaLabel"
       [ariaLabelledBy]="ariaLabelledBy"
       [dropdownAriaLabel]="dropdownAriaLabel"

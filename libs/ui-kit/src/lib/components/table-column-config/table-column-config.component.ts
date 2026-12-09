@@ -118,7 +118,7 @@ export interface BapsTableColumnConfigColumn {
       position="right"
       brand="sampark"
       styleClass="baps-ds-sampark"
-      [appendTo]="appendTo"
+      [appendTo]="appendTo ?? 'body'"
     >
       <div drawer-actions class="ct-cfg-actions">
         <baps-button
@@ -244,7 +244,7 @@ export class BapsTableColumnConfig implements OnChanges {
   @Input() header = 'Fields';
   @Input() sectionLabel = 'Column Fields';
   @Input() searchPlaceholder = 'Search fields';
-  @Input() appendTo: 'self' | 'body' = 'body';
+  @Input() appendTo: 'self' | 'body' | undefined = 'body';
 
   /** Emits the final column order/visibility on Apply only. */
   @Output() columnsChange = new EventEmitter<BapsTableColumnConfigColumn[]>();

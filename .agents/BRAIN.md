@@ -188,6 +188,18 @@ message does not mention the reformat.
 one ends it early and interpolates at build time. Use concatenation.
 `tools/check-styles-literals.mjs` guards this.
 
+**`control: false` deletes the arg before render** *(2026-12-09)*.
+`@storybook/angular`'s cleanArgsDecorator keeps only args whose argType has a
+truthy `control` or an action. The store still shows the arg, so it looks
+wired; the template binds `undefined`, which beats the input default. Measured
+on Dialog: `appendTo: 'body'` arrived undefined, PrimeNG fell back to `'self'`,
+and on the Docs page the fixed mask stayed inside the transformed preview box
+and the dialog opened clipped to ~86px. An unset `brand` arg does the same and
+drops the component to MyBKY in the Sampark view. Hide a control with
+`control: { disable: true }` (preview.ts `quietArgTypes` now rewrites both), and
+overlay wrappers coalesce `appendTo ?? 'body'` so a consumer's undefined does
+not leak either.
+
 ---
 
 ## Verify — *2026-10-08*

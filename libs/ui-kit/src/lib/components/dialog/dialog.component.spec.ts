@@ -357,4 +357,21 @@ describe('BapsDialog PrimeNG opt-ins (primeng.dev/dialog)', () => {
     expect(read(p.resizable)).toBe(false);
     expect(read(p.maximizable)).toBe(false);
   });
+
+  // A bound-but-unset `[appendTo]` (Storybook drops control:false args, a
+  // consumer forwards an optional input) arrives as undefined. Passed through
+  // raw it beat the 'body' default and PrimeNG fell back to 'self', leaving
+  // the fixed mask inside any transformed / overflow:hidden ancestor.
+  it('treats an undefined appendTo as the body default', async () => {
+    const { Dialog } = await import('primeng/dialog');
+    @Component({ imports: [BapsDialog], template: `<baps-dialog [visible]="true" header="x" [appendTo]="target">b</baps-dialog>` })
+    class Unset {
+      readonly target: 'body' | undefined = undefined;
+    }
+    const f = TestBed.createComponent(Unset);
+    f.detectChanges();
+    await f.whenStable();
+    const p: InstanceType<typeof Dialog> = f.debugElement.query(By.directive(Dialog)).componentInstance;
+    expect(p.$appendTo()).toBe('body');
+  });
 });

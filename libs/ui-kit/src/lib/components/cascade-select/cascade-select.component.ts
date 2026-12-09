@@ -55,7 +55,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [ariaLabelledBy]="ariaLabelledBy!"
       [panelStyle]="panelStyle"
       [panelStyleClass]="resolvedPanelStyleClass"
-      [appendTo]="appendTo"
+      [appendTo]="appendTo ?? 'body'"
       [breakpoint]="breakpoint"
       [autofocus]="autofocus"
       [autoOptionFocus]="autoOptionFocus"

@@ -6,6 +6,10 @@ classification and deprecation policy.
 
 ## Unreleased
 
+### Fixed
+
+- **Overlays opened clipped inside their container when `appendTo` was bound but unset (patch).** `[appendTo]="x"` with `x` undefined beat the wrapper's `'body'` default, PrimeNG fell back to `'self'`, and the fixed mask/panel stayed inside any `transform` / `overflow: hidden` ancestor (Dialog on the Storybook Docs page opened squashed inside its preview box). Dialog, Popover, Menu, Datepicker, Password, AutoComplete, CascadeSelect, ColorPicker, ConfirmPopup, TableColumnConfig and TableSortConfig now treat undefined as `'body'`. Dialog / TableColumnConfig / TableSortConfig `appendTo` types widen to accept `undefined`.
+
 ### Deprecated
 
 - **InputMask `keydown` output (minor: deprecation, no behaviour change).** Use the new `inputKeydown`, which emits the same PrimeNG event. `keydown` still emits and is removed in the next major. Named like a DOM event, it also receives the native `keydown` that bubbles from the input, so a `(keydown)` binding on `baps-input-mask` fires twice per key (measured in the spec). Migration: `(keydown)="onKey($event)"` becomes `(inputKeydown)="onKey($event)"`.

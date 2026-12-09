@@ -22,7 +22,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [inputId]="inputId!"
       [tabindex]="tabindex!"
       [autofocus]="autofocus"
-      [appendTo]="appendTo"
+      [appendTo]="appendTo ?? 'body'"
       [styleClass]="styleClass!"
       (onChange)="onPick($event)"
       (onShow)="shown.emit($event)"

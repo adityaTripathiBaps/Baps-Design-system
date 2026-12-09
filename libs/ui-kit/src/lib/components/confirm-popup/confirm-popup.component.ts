@@ -39,7 +39,7 @@ import {
     <p-confirmpopup
       [key]="key!"
       [defaultFocus]="defaultFocus"
-      [appendTo]="appendTo"
+      [appendTo]="appendTo ?? 'body'"
       [autoZIndex]="autoZIndex"
       [baseZIndex]="baseZIndex"
       [style]="style"

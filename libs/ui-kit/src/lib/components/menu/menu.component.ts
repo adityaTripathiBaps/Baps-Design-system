@@ -42,7 +42,7 @@ export interface BapsMenuModelItem extends BapsMenuModelItemBase {
     <p-menu
       [model]="model"
       [popup]="popup"
-      [appendTo]="appendTo"
+      [appendTo]="appendTo ?? 'body'"
       ariaLabel="Menu"
       [styleClass]="panelClass"
     />
