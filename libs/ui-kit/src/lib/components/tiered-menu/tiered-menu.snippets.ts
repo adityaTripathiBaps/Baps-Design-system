@@ -1,0 +1,54 @@
+/**
+ * Framework snippets for the TieredMenu docs page, keyed by story export name.
+ *
+ * Angular only: there is no React port of baps-tiered-menu yet.
+ *
+ * Route B: no Custom tab. PrimeNG builds the submenu tree, the hover and
+ * keyboard navigation and the popup positioning at runtime.
+ */
+import type { SnippetSet } from '../../docs/snippet-setup';
+
+export type { SnippetSet };
+
+const model = `items: MenuItem[] = [
+  {
+    label: 'File',
+    icon: 'pi pi-file',
+    items: [
+      { label: 'New', icon: 'pi pi-plus', items: [{ label: 'Document', icon: 'pi pi-file' }] },
+      { label: 'Open', icon: 'pi pi-folder-open' },
+    ],
+  },
+  { label: 'Search', icon: 'pi pi-search' },
+  { separator: true },
+  { label: 'Share', icon: 'pi pi-share-alt', items: [{ label: 'Slack', icon: 'pi pi-slack' }] },
+];`;
+
+export const tieredMenuSnippets: Record<string, SnippetSet> = {
+  Playground: {
+    primeng: `<baps-tiered-menu [model]="items" ariaLabel="Actions" />
+
+// ${model}`,
+  },
+  Basic: {
+    primeng: `<baps-tiered-menu [model]="items" ariaLabel="Actions" />
+
+// ${model}`,
+  },
+  Popup: {
+    primeng: `<baps-button label="Toggle" (click)="menu.toggle($event)" />
+<baps-tiered-menu #menu [model]="items" [popup]="true" ariaLabel="Actions" />`,
+  },
+  Template: {
+    primeng: `<baps-tiered-menu [model]="items" ariaLabel="Actions">
+  <ng-template pTemplate="item" let-item let-hasSubmenu="hasSubmenu">
+    <a class="p-tieredmenu-item-link">
+      <span [class]="item.icon"></span>
+      <span>{{ item.label }}</span>
+      @if (item.shortcut) { <span>{{ item.shortcut }}</span> }
+      @if (hasSubmenu) { <i class="pi pi-angle-right"></i> }
+    </a>
+  </ng-template>
+</baps-tiered-menu>`,
+  },
+};

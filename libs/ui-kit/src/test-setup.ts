@@ -33,3 +33,22 @@ if (typeof globalThis.ResizeObserver === 'undefined') {
     }
   };
 }
+
+/**
+ * jsdom implements no matchMedia either. PrimeNG's TieredMenu (also inside
+ * SplitButton), ContextMenu, Menubar and MegaMenu bind a media listener in
+ * ngOnInit for their `breakpoint`, so they throw before any assertion runs.
+ * Inert like the stub above: nothing ever matches.
+ */
+if (typeof window.matchMedia !== 'function') {
+  window.matchMedia = ((query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    addListener: () => undefined,
+    removeListener: () => undefined,
+    dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+}

@@ -21,23 +21,6 @@ import { BapsSplitButton } from './split-button.component';
  * §40: brand host class at both brands.
  */
 
-// jsdom ships no matchMedia. SplitButton always instantiates a TieredMenu for
-// its dropdown, and TieredMenu binds a media listener in ngOnInit — so every
-// rendering test in this file throws without a stub. Scoped to this file
-// rather than test-setup.ts: no other component in the suite needs it.
-beforeAll(() => {
-  window.matchMedia = ((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-    addListener: () => undefined,
-    removeListener: () => undefined,
-    dispatchEvent: () => false,
-  })) as unknown as typeof window.matchMedia;
-});
-
 describe('BapsSplitButton primeSize', () => {
   function sized(size?: 'small' | 'large' | 'xlarge'): BapsSplitButton {
     const component = TestBed.createComponent(BapsSplitButton).componentInstance;

@@ -1,0 +1,60 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+
+import * as TieredMenuStories from './tiered-menu.stories';
+import { tieredMenuSnippets } from './tiered-menu.snippets';
+
+<Meta of={TieredMenuStories} />
+
+# TieredMenu
+
+`baps-tiered-menu` is a menu whose items open further menus to the side. It wraps PrimeNG's `p-tieredmenu` ([primeng.dev/tieredmenu](https://primeng.dev/tieredmenu)). Rows use the kit's list skin: hover fill and accent bar.
+
+For a flat list of actions, `baps-menu` is simpler. Use this when the actions group into two or three levels.
+
+## Usage
+
+```html
+<baps-button label="Actions" (click)="menu.toggle($event)" />
+<baps-tiered-menu #menu [model]="items" [popup]="true" ariaLabel="Actions" />
+```
+
+An item with `items` opens a submenu. Without `popup` the menu sits in the page. A popup is placed on `<body>` so a parent with `overflow: hidden` cannot cut it off; the brand travels on the panel.
+
+Below `breakpoint` (default `960px`) submenus open in place instead of to the side.
+
+## Examples
+
+### Playground
+
+<Canvas of={TieredMenuStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={TieredMenuStories.Playground} snippets={tieredMenuSnippets.Playground} />
+
+<Controls of={TieredMenuStories.Playground} />
+
+### Basic
+
+<Canvas of={TieredMenuStories.Basic} />
+
+<FrameworkTabs of={TieredMenuStories.Basic} snippets={tieredMenuSnippets.Basic} />
+
+### Popup
+
+<Canvas of={TieredMenuStories.Popup} />
+
+<FrameworkTabs of={TieredMenuStories.Popup} snippets={tieredMenuSnippets.Popup} />
+
+### Template
+
+<Canvas of={TieredMenuStories.Template} />
+
+<FrameworkTabs of={TieredMenuStories.Template} snippets={tieredMenuSnippets.Template} />
+
+## Inputs and outputs
+
+`model`, `popup`, `appendTo` (default `'body'`), `autoDisplay`, `breakpoint`, `autoZIndex`, `baseZIndex`, `ariaLabel`, `ariaLabelledBy`, `disabled`, `tabindex`, `styleClass`, `brand`. Outputs `shown` and `hidden` (popup). Methods `toggle(event)`, `show(event)`, `hide()`. Templates `item` (context: the item, `hasSubmenu`) and `submenuicon`.
+
+## Accessibility
+
+PrimeNG renders `role="menu"` with `role="menuitem"` rows and `aria-expanded` on items that have submenus. Give the menu a name with `ariaLabel` or `ariaLabelledBy`. Arrow keys move through items and open or close submenus; Escape closes; Enter or Space runs an item.
