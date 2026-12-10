@@ -121,4 +121,5 @@ export * from './lib/components/menubar/menubar.component';
 export * from './lib/components/mega-menu/mega-menu.component';
 export * from './lib/components/panel-menu/panel-menu.component';
 export * from './lib/components/dock/dock.component';
+export * from './lib/components/carousel/carousel.component';
 export * from './lib/theme/ramp';

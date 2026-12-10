@@ -1,0 +1,66 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+
+import * as CarouselStories from './carousel.stories';
+import { carouselSnippets } from './carousel.snippets';
+
+<Meta of={CarouselStories} />
+
+# Carousel
+
+`baps-carousel` shows a few items of a list at a time, with arrows and page dots to move through the rest. It wraps PrimeNG's `p-carousel` ([primeng.dev/carousel](https://primeng.dev/carousel)).
+
+Items past the first page are easy to miss. Put the most important items first, and do not hide anything people need behind the arrows.
+
+## Usage
+
+```html
+<baps-carousel [value]="products" [numVisible]="3" [numScroll]="1">
+  <ng-template pTemplate="item" let-product>
+    <img [src]="product.image" [alt]="product.name" />
+    {{ product.name }}
+  </ng-template>
+</baps-carousel>
+```
+
+`numVisible` items show at once and `numScroll` move per step; `responsiveOptions` changes both below given widths. `circular` wraps from the last page to the first. `[(page)]` binds the page. `orientation="vertical"` moves up and down inside `verticalViewPortHeight`.
+
+Templates: `item` (context: the item), `header`, `footer`, `previousicon`, `nexticon`. In PrimeNG 21.1.3 a `pTemplate="header"` on `p-carousel` never showed; the kit forwards it so it works on `baps-carousel`.
+
+**Autoplay.** `autoplayInterval` moves the carousel on its own. Content that moves by itself needs a way to pause it (WCAG 2.2.2), and PrimeNG offers no pause control, so leave it at `0` unless you add one.
+
+## Examples
+
+### Playground
+
+<Canvas of={CarouselStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={CarouselStories.Playground} snippets={carouselSnippets.Playground} />
+
+<Controls of={CarouselStories.Playground} />
+
+### Basic
+
+<Canvas of={CarouselStories.Basic} />
+
+<FrameworkTabs of={CarouselStories.Basic} snippets={carouselSnippets.Basic} />
+
+### Circular
+
+<Canvas of={CarouselStories.Circular} />
+
+<FrameworkTabs of={CarouselStories.Circular} snippets={carouselSnippets.Circular} />
+
+### Vertical
+
+<Canvas of={CarouselStories.Vertical} />
+
+<FrameworkTabs of={CarouselStories.Vertical} snippets={carouselSnippets.Vertical} />
+
+## Inputs and outputs
+
+`value`, `page` (two-way, `pageChange`), `numVisible`, `numScroll`, `responsiveOptions`, `orientation`, `verticalViewPortHeight`, `circular`, `autoplayInterval`, `showIndicators`, `showNavigators`, `prevButtonProps` / `nextButtonProps` (default: secondary, text, rounded), `contentClass`, `indicatorsContentClass`, `indicatorStyleClass`, `styleClass`, `brand`.
+
+## Accessibility
+
+The arrows are buttons named from PrimeNG's locale ("Previous Page", "Next Page"). PrimeNG 21.1.3 put that name on the wrapper element rather than on the button, and marked the arrow `autofocus`; the kit names the button itself and drops the autofocus. Each dot is a button naming its page number. Items outside the visible page are hidden from screen readers with `aria-hidden`, except in `circular` mode, where PrimeNG leaves the cloned items at the ends exposed, so a screen reader hears more items than are shown. Give every image an `alt`.
