@@ -1,6 +1,6 @@
 /**
  * Framework snippets for the Priority docs page, keyed by story export name.
- * Angular only: there is no React port of baps-priority yet.
+ * React / Next use BapsPriority from @org/ui-kit-react, the same markup.
  *
  * Custom tab: baps-priority does not use PrimeNG, and `_priority.scss` carries
  * its whole look, so raw markup renders it. The CSS targets the
@@ -9,18 +9,50 @@
  * there, change it here too. check-standalone.mjs replays the live render on a
  * bare page to prove this.
  */
-import type { SnippetSet } from '../../docs/snippet-setup';
+import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 
 export type { SnippetSet };
 
+const SETUP = `${setupFor('priority', false, '@org/ui-kit-react/styles')}
+
+import { BapsPriority } from '@org/ui-kit-react';`;
+
+const next = (source: string) =>
+  `'use client';\n\n${source.replace('export function Example(', 'export default function Example(')}`;
+
+// interactive only adds the hover square; the click target is a real button
+// so it is reachable by keyboard.
+const LEVELS_REACT = `${SETUP}
+
+export function Example({ onPick }: { onPick: () => void }) {
+  return (
+    <button type="button" onClick={onPick} aria-label="Change priority: medium">
+      <BapsPriority level="medium" interactive label="" aria-hidden="true" />
+    </button>
+  );
+}`;
+
 export const prioritySnippets: Record<string, SnippetSet> = {
   Playground: {
+    react: `${SETUP}
+
+export function Example() {
+  return <BapsPriority level="high" />;
+}`,
+    // Server-renderable: no 'use client' needed in Next.
+    next: `${SETUP}
+
+export default function Example() {
+  return <BapsPriority level="high" />;
+}`,
     primeng: `<baps-priority level="high" />`,
     custom: `<baps-priority class="baps-priority baps-priority--high" role="img" aria-label="High priority">
   <span class="baps-priority__glyph"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M19.6092 12.2229C19.3589 12.4248 19.0195 12.5382 18.6656 12.5382C18.3116 12.5382 17.9722 12.4248 17.7219 12.2229L11.9919 7.59955L6.26197 12.2229C6.01024 12.4191 5.67309 12.5277 5.32313 12.5252C4.97317 12.5228 4.6384 12.4095 4.39093 12.2098C4.14346 12.0101 4.00309 11.74 4.00005 11.4576C3.99701 11.1753 4.13154 10.9032 4.37467 10.7001L11.0483 5.31532C11.2986 5.11342 11.638 5 11.9919 5C12.3459 5 12.6853 5.11342 12.9356 5.31532L19.6092 10.7001C19.8594 10.9021 20 11.176 20 11.4615C20 11.7471 19.8594 12.021 19.6092 12.2229ZM19.6092 18.6847C19.3589 18.8866 19.0195 19 18.6656 19C18.3116 19 17.9722 18.8866 17.7219 18.6847L11.9919 14.0613L6.26197 18.6847C6.01024 18.8809 5.67309 18.9894 5.32313 18.987C4.97317 18.9845 4.6384 18.8712 4.39093 18.6716C4.14346 18.4719 4.00309 18.2018 4.00005 17.9194C3.99701 17.637 4.13154 17.365 4.37467 17.1619L11.0483 11.7771C11.2986 11.5752 11.638 11.4618 11.9919 11.4618C12.3459 11.4618 12.6853 11.5752 12.9356 11.7771L19.6092 17.1619C19.8594 17.3638 20 17.6377 20 17.9233C20 18.2088 19.8594 18.4827 19.6092 18.6847Z"/></svg></span>
 </baps-priority>`,
   },
   Levels: {
+    react: LEVELS_REACT,
+    next: next(LEVELS_REACT),
     primeng: `<baps-priority level="medium" [interactive]="true" (click)="openPriorityPicker()" />`,
     custom: `<!-- The CSS targets the baps-priority element, so keep the tag. Add
      baps-sampark (or put the marks inside .baps-ds-sampark) for Sampark colours.

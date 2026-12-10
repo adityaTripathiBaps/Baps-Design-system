@@ -23,6 +23,7 @@ classification and deprecation policy.
 
 ### Added
 
+- **React `BapsPriority` (`@org/ui-kit-react`, minor).** `level`, `label`, `interactive`, `brand`; the same baps-priority markup and `priority.css`, server-renderable. Docs gain React / Next.js tabs.
 - **React `BapsInputOtp` (`@org/ui-kit-react`, minor).** PrimeNG InputOtp's behaviour (advance on type, Backspace / arrows between cells, paste and SMS autofill fill every cell, `integerOnly`) on its p-inputotp markup; `length`, `separator`, `invalid`, `disabled`, `readOnly`, `inputId`. `input-otp.css` now composes the input skin, so it renders on its own; Angular loads the partial from the global bundle instead of `styleUrls` (no visual change, measured). Docs gain React / Next.js tabs.
 - **React `BapsPassword` (`@org/ui-kit-react`, minor).** Strength meter overlay, `toggleMask`, `showClear`, PrimeNG's medium/strong regexes and labels, `header` / `footer` / `content` slots, `getPasswordStrength()`. Renders PrimeNG's p-password markup on the new canonical `_password.scss`; the eye and clear icons are keyboard-operable (role=button, Enter/Space). Password docs gain React / Next.js tabs on all 14 examples.
 - **`chart.js` 4.6.3 in the workspace** for the planned `baps-chart`; not yet a `@org/ui-kit` peer, so consumers need nothing. See `docs/VERSIONING-AND-UPGRADE.md`.

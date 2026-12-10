@@ -70,3 +70,4 @@ export * from './lib/scroll-panel/index.js';
 export * from './lib/splitter/index.js';
 export * from './lib/password/index.js';
 export * from './lib/input-otp/index.js';
+export * from './lib/priority/index.js';
