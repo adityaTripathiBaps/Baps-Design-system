@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 DONE. Documentation snippets do not count.
 
-**Tracked total: 100 components — DONE: 70 — PARTIAL: 1 — NOT STARTED: 29 — BLOCKED: 0.**
+**Tracked total: 100 components — DONE: 71 — PARTIAL: 1 — NOT STARTED: 28 — BLOCKED: 0.**
 
 ## DONE
 
@@ -22,7 +22,7 @@ DONE. Documentation snippets do not count.
 - PrimeNG coverage (feat/sampark-spm-parity), one at a time with snippets and
   docs tabs: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob,
   ScrollPanel, Splitter, IftaLabel, KeyFilter (`keyFilter()` handlers, no element),
-  InputMask, Password.
+  InputMask, Password, InputOtp.
 
 ## PARTIAL
 
@@ -54,9 +54,9 @@ could override it.
 
 ## NOT STARTED
 
-29 Angular components have no React port (re-counted from source
+28 Angular components have no React port (re-counted from source
 2026-12-10: no `src/lib/<name>` directory, export or test): AutoComplete,
-CascadeSelect, ColorPicker, ConfirmPopup, DataView, Editor, InputOtp,
+CascadeSelect, ColorPicker, ConfirmPopup, DataView, Editor,
 OrderList, OrgChart, PickList, SpeedDial, Tree, Priority, and the wrappers
 added 2026-12-07 – 12-10: Inplace, MeterGroup, BlockUI, ScrollTop, Image,
 ImageCompare, Terminal, ButtonGroup, Steps, TieredMenu, ContextMenu,
@@ -110,7 +110,7 @@ and succeeded here ("Preview built (1.62 min)").
 
 ## Current verification
 
-- **198/198 React tests pass**, across 70 per-component files (2026-12-10).
+- **202/202 React tests pass**, across 71 per-component files (2026-12-10).
 - React build and typecheck pass.
 - React lint now has a target: `nx run ui-kit-react:lint` is 0 errors and 21
   warnings, none in password (2026-12-10; was 7 on 2026-12-04). The 3207 warnings

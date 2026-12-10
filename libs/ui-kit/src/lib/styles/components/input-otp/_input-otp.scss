@@ -1,3 +1,8 @@
+// Every cell is a .p-inputtext: load the input skins so input-otp.css renders
+// on its own (React imports it alone; Angular gets it from the global bundle).
+@use '../input/input';
+@use '../input/input-sampark';
+
 /* =====================================================================
    libs/ui-kit/src/lib/styles/components/input-otp/_input-otp.scss
    baps-input-otp: geometry only.
@@ -21,6 +26,7 @@ baps-input-otp {
 }
 
 baps-input-otp .p-inputotp {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);

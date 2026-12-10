@@ -83,6 +83,8 @@
 /* ToggleButton — canonical skin shared with React (baps-toggle-button). */
 @use '../../../libs/ui-kit/src/lib/styles/components/toggle-button/toggle-button';
 
+/* InputOtp — cell geometry, shared with React (baps-input-otp). */
+@use '../../../libs/ui-kit/src/lib/styles/components/input-otp/input-otp';
 /* Password — canonical skin shared with React (baps-password). */
 @use '../../../libs/ui-kit/src/lib/styles/components/password/password';
 

@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 implemented. Documentation snippets do not count.
 
-**Tracked total: 100 components — DONE: 70 — PARTIAL: 1 — NOT STARTED: 29 — BLOCKED: 0.**
+**Tracked total: 100 components — DONE: 71 — PARTIAL: 1 — NOT STARTED: 28 — BLOCKED: 0.**
 
 Re-counted from source 2026-12-10: every Angular component folder in
 `libs/ui-kit/src/lib/components` checked for a `packages/ui-kit-react/src/lib`
@@ -69,19 +69,18 @@ directory. The 2026-12-07 count (84) predates the 16 wrappers added since
 
 ## PrimeNG coverage (feat/sampark-spm-parity)
 
-**12 components — DONE: 12.**
+**13 components — DONE: 13.**
 
 - DONE: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob, ScrollPanel,
-  Splitter, IftaLabel, KeyFilter, InputMask, Password.
+  Splitter, IftaLabel, KeyFilter, InputMask, Password, InputOtp.
 
 ## Angular only — no React port
 
-**29 components — NOT STARTED: 29.** Each has an Angular wrapper, spec,
+**28 components — NOT STARTED: 28.** Each has an Angular wrapper, spec,
 story, docs page and snippets, but no React directory, export or test.
 
 - NOT STARTED: AutoComplete, CascadeSelect, ColorPicker, ConfirmPopup,
-  DataView, Editor, InputOtp, OrderList, OrgChart, PickList, SpeedDial, Tree,
-  Priority.
+  DataView, Editor, OrderList, OrgChart, PickList, SpeedDial, Tree, Priority.
 - NOT STARTED (wrappers added 2026-12-07 – 12-10): Inplace, MeterGroup,
   BlockUI, ScrollTop, Image, ImageCompare, Terminal, ButtonGroup, Steps,
   TieredMenu, ContextMenu, Menubar, MegaMenu, PanelMenu, Dock, Carousel.

@@ -77,7 +77,8 @@ let nextOtpId = 0;
     </p-inputotp>
   `,
   encapsulation: ViewEncapsulation.None,
-  styleUrls: ['../../styles/components/input-otp/_input-otp.scss'],
+  // Styles: styles/components/input-otp/_input-otp.scss, loaded globally (it
+  // composes the input skin, shared with the React BapsInputOtp).
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
