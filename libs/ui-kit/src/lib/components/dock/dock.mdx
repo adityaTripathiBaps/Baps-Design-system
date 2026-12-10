@@ -1,0 +1,59 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+
+import * as DockStories from './dock.stories';
+import { dockSnippets } from './dock.snippets';
+
+<Meta of={DockStories} />
+
+# Dock
+
+`baps-dock` is a row (or column) of icons pinned to one edge of its container, like a desktop dock. It wraps PrimeNG's `p-dock` ([primeng.dev/dock](https://primeng.dev/dock)).
+
+It is a showcase pattern, for a launcher or a demo surface. For ordinary navigation a menu or tabs are clearer. PrimeNG 21.1.3 no longer magnifies the icon under the pointer; the dock does not grow on hover.
+
+## Usage
+
+```html
+<div style="position: relative; height: 16rem">
+  <baps-dock [model]="apps" position="bottom" ariaLabel="Apps">
+    <ng-template pTemplate="item" let-item>
+      <img [src]="item.icon" [alt]="item.label" style="width: 100%" />
+    </ng-template>
+  </baps-dock>
+</div>
+```
+
+The dock is positioned absolutely, so its container needs `position: relative` and a size. `position` picks the edge: `bottom` (default), `top`, `left` or `right`. Without a template each item's `icon` is an icon class; with `pTemplate="item"` you draw the item yourself, usually as an image.
+
+In PrimeNG 21.1.3 a `pTemplate="item"` was dropped for items with `routerLink`; the kit forwards it so every item uses it.
+
+## Examples
+
+### Playground
+
+<Canvas of={DockStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={DockStories.Playground} snippets={dockSnippets.Playground} />
+
+<Controls of={DockStories.Playground} />
+
+### Basic
+
+<Canvas of={DockStories.Basic} />
+
+<FrameworkTabs of={DockStories.Basic} snippets={dockSnippets.Basic} />
+
+### Icons
+
+<Canvas of={DockStories.Icons} />
+
+<FrameworkTabs of={DockStories.Icons} snippets={dockSnippets.Icons} />
+
+## Inputs and outputs
+
+`model` (`MenuItem[]`), `position`, `breakpoint`, `ariaLabel`, `ariaLabelledBy`, `styleClass`, `brand`. Outputs `focused`, `blurred`.
+
+## Accessibility
+
+PrimeNG renders `role="menu"` with a `role="menuitem"` per item, named from the item's `label`, so give every item a `label` and the dock an `ariaLabel`. The arrow keys move between items and Enter or Space runs one.
