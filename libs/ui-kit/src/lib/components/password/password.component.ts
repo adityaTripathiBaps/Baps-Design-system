@@ -87,26 +87,8 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     </p-password>
   `,
   encapsulation: ViewEncapsulation.None,
-  styles: `
-    baps-password {
-      display: block;
-    }
-    /* Full width of its container, as the kit input; PrimeNG's wrapper is
-       inline-flex and shrank to the input's intrinsic size. */
-    baps-password .p-password {
-      width: 100%;
-    }
-    /* Room for the eye / clear icon. PrimeNG reserves it in @layer primeng,
-       which the kit's !important input padding overrides, so text ran under
-       the icon. Same values as the kit's trailing-icon and clearable fields
-       (_input.scss: 2.5rem one icon, 5rem two). */
-    baps-password .p-password:has(.p-password-toggle-mask-icon, .p-password-clear-icon) .p-password-input.p-inputtext {
-      padding-inline-end: 2.5rem !important;
-    }
-    baps-password .p-password:has(.p-password-toggle-mask-icon):has(.p-password-clear-icon) .p-password-input.p-inputtext {
-      padding-inline-end: 5rem !important;
-    }
-  `,
+  // Host, width and icon padding live in styles/components/password/_password.scss,
+  // shared with the React BapsPassword.
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => BapsPassword), multi: true }],
   host: { '[class.baps-sampark]': "brand === 'sampark'" },
 })

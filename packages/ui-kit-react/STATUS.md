@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 DONE. Documentation snippets do not count.
 
-**Tracked total: 84 components — DONE: 69 — PARTIAL: 1 — NOT STARTED: 14 — BLOCKED: 0.**
+**Tracked total: 100 components — DONE: 70 — PARTIAL: 1 — NOT STARTED: 29 — BLOCKED: 0.**
 
 ## DONE
 
@@ -22,7 +22,7 @@ DONE. Documentation snippets do not count.
 - PrimeNG coverage (feat/sampark-spm-parity), one at a time with snippets and
   docs tabs: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob,
   ScrollPanel, Splitter, IftaLabel, KeyFilter (`keyFilter()` handlers, no element),
-  InputMask.
+  InputMask, Password.
 
 ## PARTIAL
 
@@ -54,10 +54,18 @@ could override it.
 
 ## NOT STARTED
 
-14 Angular components have no React port (re-counted from source
-2026-12-07: no `src/lib/<name>` directory, export or test): AutoComplete,
+29 Angular components have no React port (re-counted from source
+2026-12-10: no `src/lib/<name>` directory, export or test): AutoComplete,
 CascadeSelect, ColorPicker, ConfirmPopup, DataView, Editor, InputOtp,
-OrderList, OrgChart, Password, PickList, SpeedDial, Tree, Priority.
+OrderList, OrgChart, PickList, SpeedDial, Tree, Priority, and the wrappers
+added 2026-12-07 – 12-10: Inplace, MeterGroup, BlockUI, ScrollTop, Image,
+ImageCompare, Terminal, ButtonGroup, Steps, TieredMenu, ContextMenu,
+Menubar, MegaMenu, PanelMenu, Dock, Carousel.
+
+Ports follow the Password pattern (2026-12-10): React renders PrimeNG's
+markup, a canonical `styles/components/<name>/_<name>.scss` carries the
+structure PrimeNG would inject, and PrimeNG's slate defaults are replaced by
+kit tokens in both frameworks (user decision 2026-12-10).
 
 ## Verified 2026-10-08
 
@@ -102,11 +110,10 @@ and succeeded here ("Preview built (1.62 min)").
 
 ## Current verification
 
-- **193/193 React tests pass**, across 69 per-component files.
+- **198/198 React tests pass**, across 70 per-component files (2026-12-10).
 - React build and typecheck pass.
-- React lint now has a target: `nx run ui-kit-react:lint` is 0 errors and 7
-  warnings — 6 `no-explicit-any` and 1 `no-non-null-assertion`, in drawer,
-  internal-navbar, popover and tooltip, all pre-existing. The 3207 warnings
+- React lint now has a target: `nx run ui-kit-react:lint` is 0 errors and 21
+  warnings, none in password (2026-12-10; was 7 on 2026-12-04). The 3207 warnings
   the per-component test split briefly introduced (one shared import block
   copied into all 47 files) are gone.
 - Strict React consumer and Next.js client/server fixtures pass.
