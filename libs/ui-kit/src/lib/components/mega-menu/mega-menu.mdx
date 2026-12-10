@@ -1,0 +1,71 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+
+import * as MegaMenuStories from './mega-menu.stories';
+import { megaMenuSnippets } from './mega-menu.snippets';
+
+<Meta of={MegaMenuStories} />
+
+# MegaMenu
+
+`baps-mega-menu` is a menu bar whose items open wide panels of grouped links in columns. It wraps PrimeNG's `p-megamenu` ([primeng.dev/megamenu](https://primeng.dev/megamenu)).
+
+Use it when one item leads to many destinations that fall into groups, such as a catalogue. For a few actions per item, `baps-menubar` is simpler.
+
+## Usage
+
+```html
+<baps-mega-menu [model]="items" ariaLabel="Shop" />
+```
+
+```ts
+items: MegaMenuItem[] = [
+  {
+    label: 'Furniture',
+    items: [
+      [{ label: 'Living Room', items: [{ label: 'Armchair' }, { label: 'Coffee Table' }] }],
+      [{ label: 'Bedroom', items: [{ label: 'Bed' }] }],
+    ],
+  },
+];
+```
+
+An item's `items` is an array of columns. Each column is an array of groups, and each group has a `label` and its own `items`. `orientation="vertical"` stacks the bar and opens panels to the side. Below `breakpoint` (default `960px`) the bar collapses into a menu button.
+
+Templates: `start`, `end`, `item` (context: the item), `submenuicon`, and `button` / `buttonicon` for the collapsed button.
+
+## Examples
+
+### Playground
+
+<Canvas of={MegaMenuStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={MegaMenuStories.Playground} snippets={megaMenuSnippets.Playground} />
+
+<Controls of={MegaMenuStories.Playground} />
+
+### Basic
+
+<Canvas of={MegaMenuStories.Basic} />
+
+<FrameworkTabs of={MegaMenuStories.Basic} snippets={megaMenuSnippets.Basic} />
+
+### Vertical
+
+<Canvas of={MegaMenuStories.Vertical} />
+
+<FrameworkTabs of={MegaMenuStories.Vertical} snippets={megaMenuSnippets.Vertical} />
+
+### Template
+
+<Canvas of={MegaMenuStories.Template} />
+
+<FrameworkTabs of={MegaMenuStories.Template} snippets={megaMenuSnippets.Template} />
+
+## Inputs
+
+`model` (`MegaMenuItem[]`), `orientation` (`'horizontal'` default, `'vertical'`), `breakpoint`, `scrollHeight` (panel height when collapsed), `disabled`, `tabindex`, `ariaLabel`, `ariaLabelledBy`, `styleClass`, `brand`.
+
+## Accessibility
+
+PrimeNG renders `role="menubar"` with `role="menuitem"` items and `aria-expanded` on items with a panel. PrimeNG 21.1.3 does not write `ariaLabel` to the bar; the kit does, so name it with `ariaLabel` or `ariaLabelledBy`.
