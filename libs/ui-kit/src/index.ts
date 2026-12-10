@@ -116,4 +116,5 @@ export * from './lib/components/terminal/terminal.component';
 export * from './lib/components/button-group/button-group.component';
 export * from './lib/components/steps/steps.component';
 export * from './lib/components/tiered-menu/tiered-menu.component';
+export * from './lib/components/context-menu/context-menu.component';
 export * from './lib/theme/ramp';

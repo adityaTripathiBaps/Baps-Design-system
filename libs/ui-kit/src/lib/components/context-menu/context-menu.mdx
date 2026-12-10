@@ -1,0 +1,60 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+
+import * as ContextMenuStories from './context-menu.stories';
+import { contextMenuSnippets } from './context-menu.snippets';
+
+<Meta of={ContextMenuStories} />
+
+# ContextMenu
+
+`baps-context-menu` opens a menu at the pointer when someone right-clicks an element (long-press on touch). It wraps PrimeNG's `p-contextmenu` ([primeng.dev/contextmenu](https://primeng.dev/contextmenu)). Rows use the kit's list skin.
+
+A right-click menu is hidden: nobody finds it by looking. Put every action in it somewhere visible as well, such as a button or a `baps-menu`.
+
+## Usage
+
+```html
+<img #img src="…" alt="…" />
+<baps-context-menu [target]="img" [model]="items" ariaLabel="Image actions" />
+```
+
+`target` takes an element reference. PrimeNG attaches the listener once, when the menu is first rendered, so bind `target` in the template. `[global]="true"` opens the menu on a right-click anywhere on the page. For lists and tables, call `show($event)` from the row's `(contextmenu)` and remember which row it was.
+
+The panel is placed on `<body>`, so a parent with `overflow: hidden` cannot cut it off; the brand travels on the panel.
+
+## Examples
+
+### Playground
+
+<Canvas of={ContextMenuStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={ContextMenuStories.Playground} snippets={contextMenuSnippets.Playground} />
+
+<Controls of={ContextMenuStories.Playground} />
+
+### Basic
+
+<Canvas of={ContextMenuStories.Basic} />
+
+<FrameworkTabs of={ContextMenuStories.Basic} snippets={contextMenuSnippets.Basic} />
+
+### Global
+
+<Canvas of={ContextMenuStories.Global} />
+
+<FrameworkTabs of={ContextMenuStories.Global} snippets={contextMenuSnippets.Global} />
+
+### Rows
+
+<Canvas of={ContextMenuStories.Rows} />
+
+<FrameworkTabs of={ContextMenuStories.Rows} snippets={contextMenuSnippets.Rows} />
+
+## Inputs and outputs
+
+`model`, `target`, `global`, `triggerEvent` (default `'contextmenu'`), `appendTo` (default `'body'`), `breakpoint`, `pressDelay` (ms, touch), `autoZIndex`, `baseZIndex`, `ariaLabel`, `ariaLabelledBy`, `styleClass`, `brand`. Outputs `shown`, `hidden`. Methods `show(event)`, `hide()`, `toggle(event)`. Templates `item` (context: the item) and `submenuicon`.
+
+## Accessibility
+
+PrimeNG renders `role="menu"` and moves focus into it when it opens. Arrow keys move through items and submenus, Enter or Space runs one, Escape closes. Name the menu with `ariaLabel`. Keyboard users cannot right-click, so the same actions must be reachable another way.

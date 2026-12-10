@@ -1,0 +1,102 @@
+import { signal } from '@angular/core';
+import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata } from '@storybook/angular';
+import type { MenuItem } from 'primeng/api';
+import { BapsContextMenu } from './context-menu.component';
+
+const IMG = 'https://primefaces.org/cdn/primeng/images/galleria/galleria10.jpg';
+
+/** PrimeNG "Basic" model: Copy and Delete. */
+const items: MenuItem[] = [
+  { label: 'Copy', icon: 'pi pi-copy' },
+  { label: 'Delete', icon: 'pi pi-trash' },
+];
+
+const meta: Meta<BapsContextMenu> = {
+  title: 'Components/Molecules/ContextMenu',
+  id: 'components-context-menu',
+  tags: ['ds:mybky', 'ds:sampark'],
+  component: BapsContextMenu,
+  decorators: [moduleMetadata({ imports: [BapsContextMenu] })],
+};
+export default meta;
+type Story = StoryObj<BapsContextMenu>;
+
+/** Right-click the image. The controls change the items' panel settings. */
+export const Playground: Story = {
+  args: {
+    model: items,
+    breakpoint: '960px',
+    pressDelay: 500,
+    ariaLabel: 'Image actions',
+  },
+  render: (args) => ({
+    props: { ...args, IMG },
+    template: `<img #img [src]="IMG" alt="Canal and townhouses at night" width="250" />
+      <baps-context-menu [target]="img" [model]="model" [breakpoint]="breakpoint" [pressDelay]="pressDelay" [ariaLabel]="ariaLabel" />`,
+  }),
+};
+
+/** PrimeNG "Basic": right-click the image for Copy and Delete. */
+export const Basic: Story = {
+  render: () => ({
+    props: { items, IMG },
+    template: `<img #img [src]="IMG" alt="Canal and townhouses at night" width="250" />
+      <baps-context-menu [target]="img" [model]="items" ariaLabel="Image actions" />`,
+  }),
+};
+
+/** PrimeNG "Document": `global` opens the menu on a right-click anywhere on the page, with a submenu. */
+export const Global: Story = {
+  render: () => ({
+    props: {
+      items: [
+        { label: 'Back', icon: 'pi pi-arrow-left' },
+        { label: 'Forward', icon: 'pi pi-arrow-right' },
+        { separator: true },
+        {
+          label: 'Share',
+          icon: 'pi pi-share-alt',
+          items: [
+            { label: 'Email', icon: 'pi pi-envelope' },
+            { label: 'Slack', icon: 'pi pi-slack' },
+          ],
+        },
+        { label: 'Print', icon: 'pi pi-print' },
+      ],
+    },
+    template: `<p style="margin:0">Right-click anywhere on this page.</p>
+      <baps-context-menu [global]="true" [model]="items" ariaLabel="Page actions" />`,
+  }),
+};
+
+/** PrimeNG "Table": a row's contextmenu event opens the menu with `show($event)`; the command knows which row. */
+export const Rows: Story = {
+  render: () => {
+    const rows = signal(['Ahmedabad', 'Mumbai', 'Delhi']);
+    let selected = '';
+    return {
+      props: {
+        rows,
+        open: (menu: BapsContextMenu, row: string, event: MouseEvent) => {
+          selected = row;
+          event.preventDefault();
+          menu.show(event);
+        },
+        items: [
+          {
+            label: 'Remove',
+            icon: 'pi pi-trash',
+            command: () => rows.set(rows().filter((r) => r !== selected)),
+          },
+        ],
+      },
+      template: `<ul style="margin:0;padding:0;list-style:none;width:16rem">
+          @for (row of rows(); track row) {
+            <li style="padding:0.5rem 0.75rem;border-bottom:1px solid #e4ecf1" (contextmenu)="open(menu, row, $event)">{{ row }}</li>
+          }
+        </ul>
+        <baps-context-menu #menu [model]="items" ariaLabel="Row actions" />`,
+    };
+  },
+};
