@@ -1,0 +1,58 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+
+import * as ButtonGroupStories from './button-group.stories';
+import { buttonGroupSnippets } from './button-group.snippets';
+
+<Meta of={ButtonGroupStories} />
+
+# ButtonGroup
+
+`baps-button-group` joins related `baps-button`s into one bar: shared inner edges, rounded outer corners. It wraps PrimeNG's `p-buttongroup` ([primeng.dev/button#buttongroup](https://primeng.dev/button#buttongroup)).
+
+Use it for a few actions on the same thing. For one choice out of several, use `baps-segmented` (PrimeNG SelectButton) instead, which keeps the selected state.
+
+## Usage
+
+```html
+<baps-button-group>
+  <baps-button label="Save" icon="check" />
+  <baps-button label="Delete" icon="trash" />
+  <baps-button label="Cancel" icon="x" />
+</baps-button-group>
+```
+
+Put `baps-button`s directly inside the tag. Wrapping them in another element breaks the joined corners, which are counted on `baps-button` siblings.
+
+## Examples
+
+### Playground
+
+<Canvas of={ButtonGroupStories.Playground} sourceState="none" />
+
+<FrameworkTabs
+  of={ButtonGroupStories.Playground}
+  snippets={buttonGroupSnippets.Playground}
+/>
+
+<Controls of={ButtonGroupStories.Playground} />
+
+### Basic
+
+<Canvas of={ButtonGroupStories.Basic} />
+
+<FrameworkTabs of={ButtonGroupStories.Basic} snippets={buttonGroupSnippets.Basic} />
+
+### Outlined
+
+<Canvas of={ButtonGroupStories.Outlined} />
+
+<FrameworkTabs of={ButtonGroupStories.Outlined} snippets={buttonGroupSnippets.Outlined} />
+
+## Inputs
+
+None. Size, severity, brand and state are set on each `baps-button`.
+
+## Accessibility
+
+PrimeNG renders the bar as `role="group"`. Each button keeps its own label; an icon-only button needs `ariaLabel`.

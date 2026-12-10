@@ -102,6 +102,8 @@
 @use '../../../libs/ui-kit/src/lib/styles/components/block-ui/block-ui';
 /* ImageCompare — block root so its 16:9 applies (baps-image-compare). */
 @use '../../../libs/ui-kit/src/lib/styles/components/image-compare/image-compare';
+/* ButtonGroup — join corners across baps-button siblings (baps-button-group). */
+@use '../../../libs/ui-kit/src/lib/styles/components/button-group/button-group';
 /* IftaLabel — layout and kit label colours (baps-iftalabel). */
 @use '../../../libs/ui-kit/src/lib/styles/components/form-field/ifta-label';
 /* InputMask — host block, clear icon (baps-input-mask). */
