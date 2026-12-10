@@ -119,4 +119,5 @@ export * from './lib/components/tiered-menu/tiered-menu.component';
 export * from './lib/components/context-menu/context-menu.component';
 export * from './lib/components/menubar/menubar.component';
 export * from './lib/components/mega-menu/mega-menu.component';
+export * from './lib/components/panel-menu/panel-menu.component';
 export * from './lib/theme/ramp';

@@ -1,0 +1,59 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+
+import * as PanelMenuStories from './panel-menu.stories';
+import { panelMenuSnippets } from './panel-menu.snippets';
+
+<Meta of={PanelMenuStories} />
+
+# PanelMenu
+
+`baps-panel-menu` is a vertical menu of collapsible panels: each top-level item is a header that opens to show its items, which can nest further. It wraps PrimeNG's `p-panelmenu` ([primeng.dev/panelmenu](https://primeng.dev/panelmenu)).
+
+It suits a side navigation with a few sections. It takes the width of its container, so give the container a width.
+
+## Usage
+
+```html
+<baps-panel-menu [model]="items" />
+```
+
+Top-level items are the panel headers; their `items` are the rows. One panel is open at a time; `[multiple]="true"` lets several stay open. PrimeNG records the open state on each item's `expanded`, so set `expanded: true` on an item to start with it open.
+
+Templates: `item` (headers and rows; context: the item), `headericon` and `submenuicon`. In PrimeNG 21.1.3 a `pTemplate="item"` on `p-panelmenu` left the headers empty; the kit forwards it so it works on `baps-panel-menu`.
+
+## Examples
+
+### Playground
+
+<Canvas of={PanelMenuStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={PanelMenuStories.Playground} snippets={panelMenuSnippets.Playground} />
+
+<Controls of={PanelMenuStories.Playground} />
+
+### Basic
+
+<Canvas of={PanelMenuStories.Basic} />
+
+<FrameworkTabs of={PanelMenuStories.Basic} snippets={panelMenuSnippets.Basic} />
+
+### Multiple
+
+<Canvas of={PanelMenuStories.Multiple} />
+
+<FrameworkTabs of={PanelMenuStories.Multiple} snippets={panelMenuSnippets.Multiple} />
+
+### Template
+
+<Canvas of={PanelMenuStories.Template} />
+
+<FrameworkTabs of={PanelMenuStories.Template} snippets={panelMenuSnippets.Template} />
+
+## Inputs
+
+`model` (`MenuItem[]`), `multiple`, `tabindex`, `styleClass`, `brand`.
+
+## Accessibility
+
+Each header is a `role="button"` that controls a `role="region"`. PrimeNG leaves `aria-expanded` off a header until it has been opened once; the kit writes `"false"` on closed headers, so a screen reader always hears whether a panel is open. Enter or Space toggles a header; Up, Down, Home and End move between headers, and the arrow keys move through the rows of an open panel.
