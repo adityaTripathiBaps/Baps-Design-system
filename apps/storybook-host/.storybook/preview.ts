@@ -6,7 +6,7 @@ import { providePrimeNG } from 'primeng/config';
 import { usePreset } from '@primeuix/themes';
 import { addons } from 'storybook/internal/preview-api';
 import { DARK_MODE_EVENT_NAME } from 'storybook-dark-mode';
-import { MyBky, Sampark, withAccent, withPrimaryRamp, withSurface, applyThemeToDesignSystem, rampFor } from '@org/ui-kit';
+import { MyBky, Sampark, withAccent, withPrimaryRamp, withSurface, applyThemeToDesignSystem, rampFor, provideBapsBrand } from '@org/ui-kit';
 
 
 
@@ -111,7 +111,14 @@ const quietArgTypes: NonNullable<Preview['argTypesEnhancers']>[number] = ({ argT
   for (const [name, at] of Object.entries(argTypes) as [string, ArgTypeLike & (typeof argTypes)[string]][]) {
     // Any *Style / *StyleClass is a styling hook (maskStyleClass, inputStyle, contentStyle…).
     const silent = at.table?.category === 'outputs' || WIRING_INPUTS.has(name) || /Style(Class)?$/.test(name);
-    out[name] = silent && at.control !== false ? { ...at, control: false } : at;
+    // `{ disable: true }`, never `control: false`. Both hide the control, but
+    // @storybook/angular's cleanArgsDecorator keeps only args whose argType has
+    // a truthy `control` (or an action) and DROPS the rest before rendering. So
+    // every `control: false` arg silently never reached the component: the
+    // drawer's `appendTo: 'body'` arrived as undefined, PrimeNG fell back to
+    // 'self', and on the Docs page every drawer opened clipped inside its
+    // canvas. Applies to a story's own `control: false` too.
+    out[name] = silent || at.control === false ? { ...at, control: { disable: true } } : at;
   }
   return out;
 };
@@ -119,7 +126,7 @@ const quietArgTypes: NonNullable<Preview['argTypesEnhancers']>[number] = ({ argT
 const defaultArgs: NonNullable<Preview['argsEnhancers']>[number] = (ctx) => {
   const added: Record<string, unknown> = {};
   for (const [name, at] of Object.entries(ctx.argTypes) as [string, ArgTypeLike][]) {
-    if (name in ctx.initialArgs || at.control === false || at.table?.category !== 'inputs') continue;
+    if (name in ctx.initialArgs || at.control === false || (at.control as { disable?: boolean } | undefined)?.disable || at.table?.category !== 'inputs') continue;
     const kind = at.type?.name;
     // compodoc's summary is not always a string: a literal default can arrive as a boolean or number.
     const summary: unknown = at.table?.defaultValue?.summary;
@@ -447,6 +454,11 @@ const withDesignSystem: Decorator = (storyFn, context) => {
   return applicationConfig({
     providers: [
       provideAnimationsAsync(),
+      // The brand class above only reaches CSS. Dialog tokens, panel classes and
+      // avatar shape are chosen in TypeScript from BAPS_BRAND, so without this the
+      // Sampark view rendered a MyBKY dialog shell (8px radius, MyBKY shadow).
+      // Same provider a real Sampark app uses.
+      provideBapsBrand(ds),
       providePrimeNG({
         ripple,
         theme: {
@@ -461,7 +473,16 @@ const withDesignSystem: Decorator = (storyFn, context) => {
         },
       }),
     ],
-  })(storyFn, context);
+  })(
+    // 45 story templates bind `[brand]="brand"` with the arg left unset so the
+    // toolbar decides. An unset arg binds `undefined`, which overwrites the
+    // BAPS_BRAND default and drops the component to MyBKY: the Sampark view
+    // drew a MyBKY dialog shell. Fill it from the toolbar instead.
+    'brand' in context.argTypes && context.args['brand'] === undefined
+      ? (update) => storyFn({ ...update, args: { ...context.args, ...update?.args, brand: ds } })
+      : storyFn,
+    context,
+  );
 };
 
 const preview: Preview = {
