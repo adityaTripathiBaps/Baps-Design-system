@@ -72,6 +72,17 @@ export const MyBky = definePreset(Material, {
 
   semantic: {
     fontSize: '14px',
+    // Material's base sets focusRing to width 0 / style none, so a keyboard-
+    // focused MyBKY button drew no ring at all (measured 2026-12-09, dialog
+    // footer after Tab: `0px none`). Design-language focus rule: 2px at 30%,
+    // offset 2px. Components that set their own focusRing colour (button
+    // severities) keep it; this supplies the width, style and offset.
+    focusRing: {
+      width: '2px',
+      style: 'solid',
+      color: 'color-mix(in srgb, {primary.color} 30%, transparent)',
+      offset: '2px',
+    },
     formField: {
       paddingX: tokens.FormFieldMybkyPaddingX,
       paddingY: tokens.FormFieldMybkyPaddingY,
