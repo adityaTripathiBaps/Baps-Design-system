@@ -1,0 +1,56 @@
+import { FrameworkTabs } from '@baps/docs-blocks';
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+
+import * as MenubarStories from './menubar.stories';
+import { menubarSnippets } from './menubar.snippets';
+
+<Meta of={MenubarStories} />
+
+# Menubar
+
+`baps-menubar` is a horizontal bar of menu items whose submenus drop down. It wraps PrimeNG's `p-menubar` ([primeng.dev/menubar](https://primeng.dev/menubar)). Below `breakpoint` (default `960px`) the bar collapses into a menu button.
+
+For an app's own top bar, with brand, app switcher and user menu, use `baps-navbar`. Menubar suits a bar of commands inside a page, such as an editor's File / Edit / View.
+
+## Usage
+
+```html
+<baps-menubar [model]="items" ariaLabel="Main">
+  <ng-template pTemplate="start"><strong>BAPS</strong></ng-template>
+  <ng-template pTemplate="end"><baps-avatar label="A" shape="circle" size="s" /></ng-template>
+</baps-menubar>
+```
+
+An item with `items` drops down a submenu, and deeper levels open to the side. `start` and `end` templates put content at either end of the bar.
+
+Templates: `start`, `end`, `item` (context: the item, `root`), `menuicon` (the collapsed button) and `submenuicon`. In PrimeNG 21.1.3 a `pTemplate="item"` on `p-menubar` draws nothing; the kit forwards it so it works on `baps-menubar`.
+
+## Examples
+
+### Playground
+
+<Canvas of={MenubarStories.Playground} sourceState="none" />
+
+<FrameworkTabs of={MenubarStories.Playground} snippets={menubarSnippets.Playground} />
+
+<Controls of={MenubarStories.Playground} />
+
+### Basic
+
+<Canvas of={MenubarStories.Basic} />
+
+<FrameworkTabs of={MenubarStories.Basic} snippets={menubarSnippets.Basic} />
+
+### Template
+
+<Canvas of={MenubarStories.Template} />
+
+<FrameworkTabs of={MenubarStories.Template} snippets={menubarSnippets.Template} />
+
+## Inputs and outputs
+
+`model`, `autoDisplay` (default `true`), `autoHide`, `autoHideDelay` (ms), `breakpoint`, `autoZIndex`, `baseZIndex`, `ariaLabel`, `ariaLabelledBy`, `styleClass`, `brand`. Outputs `focused`, `blurred`.
+
+## Accessibility
+
+PrimeNG renders `role="menubar"` with `role="menuitem"` items and `aria-haspopup` / `aria-expanded` on items with submenus. Name the bar with `ariaLabel`. Left and Right move along the bar, Down opens a submenu, Escape closes it.
