@@ -3,6 +3,7 @@ export * from './lib/avatar/avatar-group.js';
 export * from './lib/avatar/avatar.js';
 export * from './lib/badge/badge.js';
 export * from './lib/badge/overlay-badge.js';
+export * from './lib/block-ui/index.js';
 export * from './lib/button/button.js';
 export * from './lib/button-group/index.js';
 export * from './lib/card/card.js';
