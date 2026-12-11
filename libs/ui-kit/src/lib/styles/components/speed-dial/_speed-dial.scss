@@ -1,0 +1,224 @@
+/* =====================================================================
+   Canonical speed dial skin shared by Angular (baps-speed-dial >
+   p-speeddial) and React (BapsSpeedDial, no PrimeNG CSS loaded).
+
+   Structure is PrimeNG v21's runtime speeddial CSS. The main button and
+   the actions are pButtons in Angular; their skin is redrawn here from the
+   kit button tokens at the sizes Angular measures (main = primary rounded,
+   actions = secondary rounded small), so React needs no PrimeNG button
+   CSS. The MyBKY action focus ring reads text-secondary (was slate
+   #475569); everything else matches Angular as measured.
+   ===================================================================== */
+
+.p-speeddial {
+  --p-speeddial-gap: 0.5rem;
+  --p-speeddial-transition-duration: 0.2s;
+  --baps-speed-dial-size: var(--button-mybky-height-m);
+  --baps-speed-dial-background: var(--button-mybky-primary-default);
+  --baps-speed-dial-hover-background: var(--button-mybky-primary-hover);
+  --baps-speed-dial-focus-background: var(--button-mybky-primary-default);
+  --baps-speed-dial-focus-border: var(--color-mybky-surface-card);
+  --baps-speed-dial-ink: var(--button-mybky-primary-text);
+  --baps-speed-dial-focus-ring: 2px solid var(--color-mybky-primary-default);
+  /* PrimeNG's small icon-only width, one rem step wider than its height. */
+  --baps-speed-dial-action-width: 2.125rem;
+  --baps-speed-dial-action-height: var(--button-mybky-height-s);
+  --baps-speed-dial-action-background: var(--button-mybky-secondary-default);
+  --baps-speed-dial-action-hover-background: var(--button-mybky-secondary-hover);
+  --baps-speed-dial-action-border: var(--button-mybky-secondary-border);
+  --baps-speed-dial-action-ink: var(--button-mybky-secondary-text);
+  --baps-speed-dial-action-focus-ring: 2px solid
+    var(--color-mybky-text-secondary);
+}
+
+:is(.baps-ds-sampark, .baps-sampark) .p-speeddial,
+.p-speeddial:is(.baps-ds-sampark, .baps-sampark) {
+  --baps-speed-dial-size: var(--button-sampark-height-default);
+  --baps-speed-dial-background: var(--button-sampark-primary-default);
+  --baps-speed-dial-hover-background: var(--button-sampark-primary-hover);
+  --baps-speed-dial-focus-background: var(--button-sampark-primary-active);
+  --baps-speed-dial-focus-border: var(--button-sampark-primary-active);
+  --baps-speed-dial-ink: var(--button-sampark-primary-text);
+  --baps-speed-dial-focus-ring: 1px solid var(--color-sampark-primary-default);
+  --baps-speed-dial-action-width: var(--button-sampark-height-sm);
+  --baps-speed-dial-action-height: var(--button-sampark-height-sm);
+  --baps-speed-dial-action-background: var(--button-sampark-secondary-default);
+  --baps-speed-dial-action-hover-background: var(
+    --button-sampark-secondary-hover
+  );
+  --baps-speed-dial-action-border: var(--button-sampark-secondary-border);
+  --baps-speed-dial-action-ink: var(--button-sampark-secondary-text);
+  --baps-speed-dial-action-focus-ring: 1px solid
+    var(--color-sampark-primary-default);
+}
+
+/* ---- PrimeNG structure ---- */
+
+.p-speeddial {
+  position: static;
+  display: flex;
+  gap: var(--p-speeddial-gap);
+}
+
+.p-speeddial-button {
+  z-index: 1;
+}
+
+.p-speeddial-button.p-speeddial-rotate {
+  transition:
+    transform 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+    background var(--p-speeddial-transition-duration),
+    color var(--p-speeddial-transition-duration),
+    border-color var(--p-speeddial-transition-duration),
+    box-shadow var(--p-speeddial-transition-duration),
+    outline-color var(--p-speeddial-transition-duration);
+  will-change: transform;
+}
+
+.p-speeddial-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: inset-block-start 0s linear
+    var(--p-speeddial-transition-duration);
+  pointer-events: none;
+  outline: 0 none;
+  z-index: 2;
+  gap: var(--p-speeddial-gap);
+}
+
+.p-speeddial-item {
+  transform: scale(0);
+  opacity: 0;
+  transition:
+    transform 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.8s;
+  will-change: transform;
+}
+
+.p-speeddial-item.p-hidden {
+  display: none;
+}
+
+.p-speeddial-circle .p-speeddial-item,
+.p-speeddial-semi-circle .p-speeddial-item,
+.p-speeddial-quarter-circle .p-speeddial-item {
+  position: absolute;
+}
+
+.p-speeddial-mask {
+  position: absolute;
+  border-radius: var(--radius-md, 6px);
+}
+
+.p-speeddial-mask.p-overlay-mask {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--p-mask-background, rgba(0, 0, 0, 0.32));
+}
+
+.p-speeddial-open .p-speeddial-list {
+  pointer-events: auto;
+}
+
+.p-speeddial-open .p-speeddial-item {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.p-speeddial-open .p-speeddial-rotate {
+  transform: rotate(45deg);
+}
+
+/* ---- Buttons (the pButton skin Angular gets from the theme) ---- */
+
+.p-speeddial .p-speeddial-button,
+.p-speeddial .p-speeddial-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  outline: 3px none transparent;
+  outline-offset: 0;
+  transition:
+    background var(--p-speeddial-transition-duration),
+    color var(--p-speeddial-transition-duration),
+    border-color var(--p-speeddial-transition-duration),
+    outline-color var(--p-speeddial-transition-duration),
+    box-shadow var(--p-speeddial-transition-duration);
+}
+
+.p-speeddial .p-speeddial-button {
+  width: var(--baps-speed-dial-size);
+  height: var(--baps-speed-dial-size);
+  border: 1px solid transparent;
+  background: var(--baps-speed-dial-background);
+  color: var(--baps-speed-dial-ink);
+}
+
+.p-speeddial .p-speeddial-button:not(:disabled):hover {
+  background: var(--baps-speed-dial-hover-background);
+}
+
+.p-speeddial .p-speeddial-button:focus-visible {
+  background: var(--baps-speed-dial-focus-background);
+  border-color: var(--baps-speed-dial-focus-border);
+  outline: var(--baps-speed-dial-focus-ring);
+  outline-offset: 2px;
+}
+
+.p-speeddial .p-speeddial-button .p-button-icon {
+  font-size: 1rem;
+}
+
+.p-speeddial .p-speeddial-action {
+  width: var(--baps-speed-dial-action-width);
+  height: var(--baps-speed-dial-action-height);
+  border: 1px solid var(--baps-speed-dial-action-border);
+  background: var(--baps-speed-dial-action-background);
+  color: var(--baps-speed-dial-action-ink);
+}
+
+.p-speeddial .p-speeddial-action:not(:disabled):hover {
+  background: var(--baps-speed-dial-action-hover-background);
+}
+
+.p-speeddial .p-speeddial-action:focus-visible {
+  outline: var(--baps-speed-dial-action-focus-ring);
+  outline-offset: 2px;
+}
+
+.p-speeddial .p-speeddial-action .p-button-icon {
+  font-size: 0.875rem;
+}
+
+.p-speeddial :is(.p-speeddial-button, .p-speeddial-action):disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.p-speeddial .p-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The theme's .p-disabled, scoped: the whole dial fades on top of the
+   button's own disabled fade, as in Angular. */
+.p-speeddial.p-disabled {
+  opacity: 0.38;
+  pointer-events: none;
+  cursor: default;
+}

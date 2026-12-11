@@ -154,6 +154,7 @@
 @use '../../../libs/ui-kit/src/lib/styles/components/panel-menu/panel-menu';
 @use '../../../libs/ui-kit/src/lib/styles/components/dock/dock';
 @use '../../../libs/ui-kit/src/lib/styles/components/carousel/carousel';
+@use '../../../libs/ui-kit/src/lib/styles/components/speed-dial/speed-dial';
 /* Storybook docs chrome. Last of the @use block on purpose: several of its
    rules intentionally outrank the component skins above on source order. */
 @use './docs-shell';
