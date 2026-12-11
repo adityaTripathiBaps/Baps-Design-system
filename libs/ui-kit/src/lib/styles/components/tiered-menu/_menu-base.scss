@@ -25,3 +25,10 @@
     flex-shrink: 0;
   }
 }
+
+// The theme's global icon box (1rem). :where keeps it at one class so a
+// component's own icon size (submenu chevrons, 14px) still wins.
+:where(.p-tieredmenu, .p-contextmenu, .p-menubar, .p-megamenu, .p-panelmenu) .p-icon {
+  width: var(--p-icon-size, 1rem);
+  height: var(--p-icon-size, 1rem);
+}

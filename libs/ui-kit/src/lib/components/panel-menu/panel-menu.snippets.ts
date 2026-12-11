@@ -1,12 +1,13 @@
 /**
  * Framework snippets for the PanelMenu docs page, keyed by story export name.
  *
- * Angular only: there is no React port of baps-panel-menu yet.
+ * React / Next use BapsPanelMenu from @org/ui-kit-react: the same markup
+ * and keyboard model. Interactive, so Next needs 'use client'.
  *
  * Route B: no Custom tab. PrimeNG builds the panels, their open state and
  * the keyboard navigation at runtime.
  */
-import type { SnippetSet } from '../../docs/snippet-setup';
+import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 
 export type { SnippetSet };
 
@@ -22,21 +23,78 @@ const model = `items: MenuItem[] = [
   { label: 'Cloud', icon: 'pi pi-cloud', items: [{ label: 'Upload', icon: 'pi pi-cloud-upload' }] },
 ];`;
 
+const SETUP = `${setupFor('panel-menu', false, '@org/ui-kit-react/styles')}
+
+import { BapsPanelMenu, type BapsPanelMenuItem } from '@org/ui-kit-react';
+
+const items: BapsPanelMenuItem[] = [
+  {
+    label: 'Files',
+    icon: 'pi pi-file',
+    items: [
+      { label: 'Documents', icon: 'pi pi-file', items: [{ label: 'Invoices', icon: 'pi pi-file-pdf' }] },
+      { label: 'Images', icon: 'pi pi-image' },
+    ],
+  },
+  { label: 'Cloud', icon: 'pi pi-cloud', items: [{ label: 'Upload', icon: 'pi pi-cloud-upload' }] },
+];`;
+
+const next = (source: string) =>
+  `'use client';\n\n${source.replace('export function Example(', 'export default function Example(')}`;
+
+const BASIC_REACT = `${SETUP}
+
+export function Example() {
+  return <BapsPanelMenu model={items} style={{ width: '20rem' }} />;
+}`;
+
+const MULTIPLE_REACT = `${SETUP}
+
+export function Example() {
+  return <BapsPanelMenu model={items} multiple style={{ width: '20rem' }} />;
+}`;
+
+const TEMPLATE_REACT = `${SETUP}
+
+export function Example() {
+  return (
+    <BapsPanelMenu
+      model={items}
+      style={{ width: '20rem' }}
+      item={(item) => (
+        <a style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)' }}>
+          <span className={item.icon} />
+          <span>{item.label}</span>
+          {item.badge && <span style={{ marginInlineStart: 'auto' }}>{item.badge}</span>}
+        </a>
+      )}
+    />
+  );
+}`;
+
 export const panelMenuSnippets: Record<string, SnippetSet> = {
   Playground: {
+    react: BASIC_REACT,
+    next: next(BASIC_REACT),
     primeng: `<baps-panel-menu [model]="items" />
 
 // ${model}`,
   },
   Basic: {
+    react: BASIC_REACT,
+    next: next(BASIC_REACT),
     primeng: `<baps-panel-menu [model]="items" />
 
 // ${model}`,
   },
   Multiple: {
+    react: MULTIPLE_REACT,
+    next: next(MULTIPLE_REACT),
     primeng: `<baps-panel-menu [model]="items" [multiple]="true" />`,
   },
   Template: {
+    react: TEMPLATE_REACT,
+    next: next(TEMPLATE_REACT),
     primeng: `<baps-panel-menu [model]="items">
   <ng-template pTemplate="item" let-item>
     <a>

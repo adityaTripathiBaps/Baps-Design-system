@@ -85,3 +85,4 @@ export * from './lib/tiered-menu/index.js';
 export * from './lib/context-menu/index.js';
 export * from './lib/menubar/index.js';
 export * from './lib/mega-menu/index.js';
+export * from './lib/panel-menu/index.js';

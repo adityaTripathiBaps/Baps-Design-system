@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 DONE. Documentation snippets do not count.
 
-**Tracked total: 100 components — DONE: 86 — PARTIAL: 1 — NOT STARTED: 13 — BLOCKED: 0.**
+**Tracked total: 100 components — DONE: 87 — PARTIAL: 1 — NOT STARTED: 12 — BLOCKED: 0.**
 
 ## DONE
 
@@ -22,7 +22,7 @@ DONE. Documentation snippets do not count.
 - PrimeNG coverage (feat/sampark-spm-parity), one at a time with snippets and
   docs tabs: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob,
   ScrollPanel, Splitter, IftaLabel, KeyFilter (`keyFilter()` handlers, no element),
-  InputMask, Password, InputOtp, Priority, ButtonGroup, MeterGroup, BlockUI, ScrollTop, Inplace, Image, Steps, ImageCompare, Terminal, TieredMenu, ContextMenu, Menubar, AutoComplete, MegaMenu.
+  InputMask, Password, InputOtp, Priority, ButtonGroup, MeterGroup, BlockUI, ScrollTop, Inplace, Image, Steps, ImageCompare, Terminal, TieredMenu, ContextMenu, Menubar, AutoComplete, MegaMenu, PanelMenu.
 
 ## PARTIAL
 
@@ -54,12 +54,12 @@ could override it.
 
 ## NOT STARTED
 
-13 Angular components have no React port (re-counted from source
+12 Angular components have no React port (re-counted from source
 2026-12-10: no `src/lib/<name>` directory, export or test):
 CascadeSelect, ColorPicker, ConfirmPopup, DataView, Editor,
 OrderList, OrgChart, PickList, SpeedDial, Tree, and the wrappers
 added 2026-12-07 – 12-10:
-PanelMenu, Dock, Carousel.
+Dock, Carousel.
 
 Ports follow the Password pattern (2026-12-10): React renders PrimeNG's
 markup, a canonical `styles/components/<name>/_<name>.scss` carries the
