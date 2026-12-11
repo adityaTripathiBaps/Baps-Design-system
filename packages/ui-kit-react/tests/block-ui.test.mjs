@@ -10,6 +10,10 @@ import { BapsBlockUI } from '../dist/index.js';
 import { mount, cleanup } from './dom.mjs';
 
 const flush = () => new Promise((r) => setTimeout(r, 120));
+/** Polls instead of guessing a delay: a loaded machine runs effects late. */
+const until = async (ok) => {
+  for (let i = 0; i < 40 && !ok(); i++) await flush();
+};
 
 test('BapsBlockUI renders nothing on the server or while unblocked', () => {
   assert.equal(renderToStaticMarkup(createElement(BapsBlockUI, { blocked: false })), '');
@@ -23,7 +27,7 @@ test('BapsBlockUI masks its target with the p-blockui mask, and unmasks', async 
   ref.current = box;
   const root = createRoot(host);
   root.render(createElement(BapsBlockUI, { blocked: true, target: ref, brand: 'sampark' }, 'Saving'));
-  await flush();
+  await until(() => box.querySelector('.p-blockui'));
   const mask = box.querySelector('.p-blockui');
   assert.ok(mask, 'mask is portalled into the target');
   assert.equal(mask.getAttribute('aria-busy'), 'true');

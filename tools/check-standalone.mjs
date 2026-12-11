@@ -83,6 +83,14 @@ const CASES = [
     story: 'components-priority--levels',
     selector: 'baps-priority',
   },
+  // A PrimeNG wrapper, but its whole skin (thumbnail and hover mask) lives in
+  // the image partial, so the live markup replays with no Angular. The open
+  // preview is appended to <body> and is covered by the React parity run.
+  {
+    name: 'image',
+    story: 'components-image--preview',
+    selector: 'baps-image',
+  },
 ];
 
 /**

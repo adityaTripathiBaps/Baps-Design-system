@@ -1,0 +1,200 @@
+/* =====================================================================
+   Canonical image skin shared by Angular (baps-image > p-image) and
+   React / Next / Custom (baps-image > .p-image, no PrimeNG CSS loaded).
+
+   Structure is PrimeNG v21's image CSS plus the overlay mask it relies on;
+   sizes are its measured values, per-brand focus ring included. PrimeNG's
+   slate (#e2e8f0 preview-mask ink and focus halo, #f8fafc action ink) is
+   replaced by kit tokens (user decision 2026-12-10, both frameworks).
+
+   The preview mask can be appended to <body>, outside baps-image, so the
+   variables are set on .p-image-mask too.
+   ===================================================================== */
+
+:is(baps-image, .p-image-mask) {
+  --p-image-transition-duration: 0.2s;
+  --p-image-preview-icon-size: 1.5rem;
+  --p-image-preview-mask-background: rgba(0, 0, 0, 0.32);
+  --p-image-preview-mask-color: var(--color-mybky-mono-100);
+  --p-image-toolbar-position-top: 1rem;
+  --p-image-toolbar-position-right: 1rem;
+  --p-image-toolbar-position-left: auto;
+  --p-image-toolbar-position-bottom: auto;
+  --p-image-toolbar-padding: 0.5rem;
+  --p-image-toolbar-background: rgba(255, 255, 255, 0.1);
+  --p-image-toolbar-blur: 8px;
+  --p-image-toolbar-border-color: rgba(255, 255, 255, 0.2);
+  --p-image-toolbar-border-width: 1px;
+  --p-image-toolbar-border-radius: 30px;
+  --p-image-toolbar-gap: 0.5rem;
+  --p-image-action-size: 3rem;
+  --p-image-action-icon-size: 1.5rem;
+  --p-image-action-border-radius: 50%;
+  --p-image-action-color: var(--color-mybky-mono-50);
+  --p-image-action-hover-color: var(--color-mybky-mono-0);
+  --p-image-action-hover-background: rgba(255, 255, 255, 0.1);
+  --p-image-action-focus-ring-width: 2px;
+  --p-image-action-focus-ring-style: solid;
+  --p-image-action-focus-ring-color: color-mix(
+    in srgb,
+    var(--color-mybky-primary-default) 30%,
+    transparent
+  );
+  --p-image-action-focus-ring-offset: 2px;
+  --p-image-action-focus-ring-shadow: 0 0 1px 4px
+    var(--color-mybky-border-default);
+}
+
+:is(baps-image, .p-image-mask):is(.baps-sampark, .baps-ds-sampark *) {
+  --p-image-action-focus-ring-width: 1px;
+  --p-image-action-focus-ring-color: var(--color-sampark-primary-default);
+  --p-image-action-focus-ring-shadow: 0 0 1px 4px
+    var(--color-sampark-border-default);
+}
+
+baps-image {
+  display: inline-block;
+}
+
+.p-image-preview {
+  position: relative;
+  display: inline-flex;
+  line-height: 0;
+}
+
+.p-image-preview-mask {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  border: 0 none;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  color: var(--p-image-preview-mask-color);
+  transition: background var(--p-image-transition-duration);
+}
+
+.p-image-preview:hover > .p-image-preview-mask,
+.p-image-preview-mask:focus-visible {
+  opacity: 1;
+  cursor: pointer;
+  background: var(--p-image-preview-mask-background);
+  outline: 0 none;
+}
+
+.p-image-preview-icon {
+  font-size: var(--p-image-preview-icon-size);
+  width: var(--p-image-preview-icon-size);
+  height: var(--p-image-preview-icon-size);
+}
+
+/* The overlay mask PrimeNG's base CSS supplies; scoped to the image mask. */
+.p-image-mask.p-overlay-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--p-mask-background, rgba(0, 0, 0, 0.32));
+  color: var(--color-mybky-mono-100);
+}
+
+.p-image-mask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-image-toolbar {
+  position: absolute;
+  inset-block-start: var(--p-image-toolbar-position-top);
+  inset-inline-end: var(--p-image-toolbar-position-right);
+  inset-inline-start: var(--p-image-toolbar-position-left);
+  inset-block-end: var(--p-image-toolbar-position-bottom);
+  display: flex;
+  z-index: 1;
+  padding: var(--p-image-toolbar-padding);
+  background: var(--p-image-toolbar-background);
+  backdrop-filter: blur(var(--p-image-toolbar-blur));
+  border-color: var(--p-image-toolbar-border-color);
+  border-style: solid;
+  border-width: var(--p-image-toolbar-border-width);
+  border-radius: var(--p-image-toolbar-border-radius);
+  gap: var(--p-image-toolbar-gap);
+}
+
+.p-image-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--p-image-action-color);
+  background: transparent;
+  width: var(--p-image-action-size);
+  height: var(--p-image-action-size);
+  margin: 0;
+  padding: 0;
+  border: 0 none;
+  cursor: pointer;
+  user-select: none;
+  border-radius: var(--p-image-action-border-radius);
+  outline-color: transparent;
+  transition:
+    background var(--p-image-transition-duration),
+    color var(--p-image-transition-duration),
+    outline-color var(--p-image-transition-duration),
+    box-shadow var(--p-image-transition-duration);
+}
+
+.p-image-action:hover {
+  color: var(--p-image-action-hover-color);
+  background: var(--p-image-action-hover-background);
+}
+
+.p-image-action:focus-visible {
+  box-shadow: var(--p-image-action-focus-ring-shadow);
+  outline: var(--p-image-action-focus-ring-width)
+    var(--p-image-action-focus-ring-style) var(--p-image-action-focus-ring-color);
+  outline-offset: var(--p-image-action-focus-ring-offset);
+}
+
+.p-image-action .p-icon {
+  font-size: var(--p-image-action-icon-size);
+  width: var(--p-image-action-icon-size);
+  height: var(--p-image-action-icon-size);
+}
+
+/* PrimeNG's base .p-disabled dim, for the zoom buttons at their limits. */
+.p-image-action.p-disabled {
+  opacity: var(--p-disabled-opacity, 0.38);
+  pointer-events: auto;
+  cursor: default;
+}
+
+.p-image-original {
+  max-width: 100vw;
+  max-height: 100vh;
+  transition: transform 300ms;
+}
+
+.p-image-original-enter-active {
+  animation: baps-image-original-enter 300ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@keyframes baps-image-original-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-image-original-enter-active {
+    animation: none;
+  }
+}
