@@ -115,6 +115,8 @@
 @use '../../../libs/ui-kit/src/lib/styles/components/image-compare/image-compare';
 /* Terminal — canonical skin shared with React (baps-terminal). */
 @use '../../../libs/ui-kit/src/lib/styles/components/terminal/terminal';
+/* AutoComplete — PrimeNG structure shared with React (baps-autocomplete). */
+@use '../../../libs/ui-kit/src/lib/styles/components/autocomplete/autocomplete';
 /* ButtonGroup — join corners across baps-button siblings (baps-button-group). */
 @use '../../../libs/ui-kit/src/lib/styles/components/button-group/button-group';
 /* Steps — canonical skin, shared with React BapsSteps. */

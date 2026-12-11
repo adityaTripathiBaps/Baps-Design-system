@@ -49,6 +49,8 @@
     --color-sampark-primary-10,
     #f8ecec
   ); /* Primary/10 */
+  --select-option-active-bg: var(--color-sampark-primary-0, #fbf4f4);
+  --select-option-bar: var(--color-sampark-primary-60, #c96868);
   --select-option-selected-text: var(
     --color-sampark-primary-100,
     #873030

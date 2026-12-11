@@ -106,6 +106,10 @@
   --select-option-selected-bg: var(--color-mybky-blue-50, #eef0f8);
   --select-option-selected-text: var(--color-mybky-blue-600, #5f78b8);
   --select-option-selected-hover-bg: var(--color-mybky-blue-100, #d5dbee);
+  /* Hover/selected tint and bar. Angular reads PrimeNG's --p-primary-50/600
+     first; these are the same values as kit tokens, for pages without PrimeNG
+     (React, Custom), where the old MyBKY hex fallback leaked into Sampark. */
+  --select-option-active-bg: var(--color-mybky-blue-50, #eef0f8);
   --select-option-disabled-text: var(--color-mybky-mono-400, #b6b6af);
   --select-option-group-text: var(--color-mybky-mono-500, #6f777d);
 
@@ -938,9 +942,9 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
 .p-cascadeselect-option:not(.p-disabled):hover
   > .p-cascadeselect-option-content,
 .p-treeselect-overlay .p-tree-node-content:not(.p-disabled):hover {
-  background: var(--p-primary-50, #eef0f8) !important;
+  background: var(--p-primary-50, var(--select-option-active-bg)) !important;
   color: var(--select-option-text) !important;
-  box-shadow: inset 3px 0 0 0 var(--p-primary-600, #5f78b8) !important;
+  box-shadow: inset 3px 0 0 0 var(--p-primary-600, var(--select-option-bar)) !important;
 }
 
 /* Selected — with [checkmark]="true" PrimeNG drops .p-select-option-selected
@@ -950,10 +954,10 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
 .p-multiselect-option.p-multiselect-option-selected,
 .p-autocomplete-option.p-autocomplete-option-selected,
 .p-treeselect-overlay .p-tree-node-content.p-tree-node-selected {
-  background: var(--p-primary-50, #eef0f8) !important;
+  background: var(--p-primary-50, var(--select-option-active-bg)) !important;
   color: var(--select-option-selected-text) !important;
   font-weight: var(--select-option-selected-weight, 500) !important;
-  box-shadow: inset 3px 0 0 0 var(--p-primary-600, #5f78b8) !important;
+  box-shadow: inset 3px 0 0 0 var(--p-primary-600, var(--select-option-bar)) !important;
 }
 
 /* Selected + HOVER — one step darker, still primary text.
@@ -974,7 +978,7 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
 .p-multiselect-option.p-multiselect-option-selected:hover {
   background: var(--select-option-selected-hover-bg, #d5dbee) !important;
   color: var(--select-option-selected-text) !important;
-  box-shadow: inset 3px 0 0 0 var(--p-primary-600, #5f78b8) !important;
+  box-shadow: inset 3px 0 0 0 var(--p-primary-600, var(--select-option-bar)) !important;
 }
 
 /* Check icon on the selected row (single select, [checkmark]="true").

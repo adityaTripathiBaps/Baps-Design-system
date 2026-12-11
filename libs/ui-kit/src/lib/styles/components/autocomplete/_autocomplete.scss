@@ -1,0 +1,193 @@
+@use '../select/select';
+@use '../select/select-sampark';
+@use '../input/input-sampark';
+@use '../overlay-list/overlay-list';
+
+/* =====================================================================
+   Canonical autocomplete structure shared by Angular
+   (baps-autocomplete > p-autocomplete) and React / Next / Custom
+   (baps-autocomplete > .p-autocomplete, no PrimeNG CSS loaded).
+
+   The look (pill field, dropdown button, panel, options, states) is the
+   kit's select skin, pulled in above; it already targets .p-autocomplete
+   in both brands. What PrimeNG injects at runtime and the skin does not
+   restate lives here: the root's flex layout, the dropdown button's box,
+   the panel's position and frame, the list reset, option rows, group and
+   empty rows, the clear control's slot. Values are PrimeNG v21's, measured
+   in Storybook; its slate colours are written as kit tokens (user
+   decision 2026-12-10, both frameworks).
+
+   The panel is appended to <body>, outside baps-autocomplete, so the
+   variables are set on .p-autocomplete-overlay too.
+   ===================================================================== */
+
+:is(baps-autocomplete, .p-autocomplete-overlay) {
+  --p-autocomplete-transition-duration: 0.2s;
+  --p-autocomplete-padding-x: 1rem;
+  --p-autocomplete-dropdown-width: 3rem;
+  --p-autocomplete-dropdown-sm-width: 2.5rem;
+  --p-autocomplete-dropdown-lg-width: 3.5rem;
+  --p-autocomplete-dropdown-border-radius: 99px;
+  --p-autocomplete-dropdown-border-color: var(--color-mybky-border-default);
+  --p-autocomplete-dropdown-background: var(--color-mybky-surface-ground);
+  --p-autocomplete-dropdown-color: var(--color-mybky-text-secondary);
+  --p-autocomplete-overlay-background: var(--color-mybky-surface-card);
+  --p-autocomplete-overlay-border-color: var(--color-mybky-surface-card);
+  --p-autocomplete-overlay-border-radius: 4px;
+  --p-autocomplete-overlay-color: var(--color-mybky-text-primary);
+  --p-autocomplete-overlay-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  --p-autocomplete-list-padding: 0.5rem 0;
+  --p-autocomplete-list-gap: 0;
+  --p-autocomplete-option-padding: 0.75rem 1rem;
+  --p-autocomplete-option-border-radius: 0;
+  --p-autocomplete-option-color: var(--color-mybky-text-primary);
+  --p-autocomplete-option-group-padding: 0.75rem 1rem;
+  --p-autocomplete-option-group-color: var(--color-mybky-text-primary);
+  --p-autocomplete-option-group-background: transparent;
+  --p-autocomplete-option-group-font-weight: 700;
+  --p-autocomplete-empty-message-padding: 0.75rem 1rem;
+}
+
+:is(baps-autocomplete, .p-autocomplete-overlay):is(.baps-sampark, .baps-ds-sampark, .baps-ds-sampark *) {
+  --p-autocomplete-padding-x: 0.75rem;
+  --p-autocomplete-dropdown-border-radius: 0.25rem;
+  --p-autocomplete-dropdown-border-color: var(--color-sampark-border-default);
+  --p-autocomplete-dropdown-background: var(--color-sampark-surface-ground);
+  --p-autocomplete-dropdown-color: var(--color-sampark-text-secondary);
+  --p-autocomplete-overlay-background: var(--color-sampark-surface-card);
+  --p-autocomplete-overlay-border-color: var(--color-sampark-surface-card);
+  --p-autocomplete-overlay-color: var(--color-sampark-text-primary);
+  --p-autocomplete-option-color: var(--color-sampark-text-primary);
+  --p-autocomplete-option-group-color: var(--color-sampark-text-primary);
+}
+
+baps-autocomplete {
+  display: block;
+}
+
+.p-autocomplete {
+  display: inline-flex;
+}
+
+.p-autocomplete-fluid {
+  display: flex;
+}
+
+.p-autocomplete:has(.p-autocomplete-dropdown) .p-autocomplete-input {
+  flex: 1 1 auto;
+  width: 1%;
+}
+
+.p-autocomplete:has(.p-autocomplete-dropdown) .p-autocomplete-input {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.p-autocomplete-dropdown {
+  cursor: pointer;
+  display: inline-flex;
+  user-select: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  width: var(--p-autocomplete-dropdown-width);
+  border-start-end-radius: var(--p-autocomplete-dropdown-border-radius);
+  border-end-end-radius: var(--p-autocomplete-dropdown-border-radius);
+  background: var(--p-autocomplete-dropdown-background);
+  border: 1px solid var(--p-autocomplete-dropdown-border-color);
+  border-inline-start: 0 none;
+  color: var(--p-autocomplete-dropdown-color);
+  transition:
+    background var(--p-autocomplete-transition-duration),
+    color var(--p-autocomplete-transition-duration),
+    border-color var(--p-autocomplete-transition-duration),
+    outline-color var(--p-autocomplete-transition-duration),
+    box-shadow var(--p-autocomplete-transition-duration);
+  outline-color: transparent;
+}
+
+/* PrimeNG's base .p-icon box, which it injects at runtime. */
+:is(.p-autocomplete-dropdown, .p-autocomplete-clear-icon) .p-icon {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.p-autocomplete:has(.p-inputtext-sm) .p-autocomplete-dropdown {
+  width: var(--p-autocomplete-dropdown-sm-width);
+}
+
+.p-autocomplete:has(.p-inputtext-lg) .p-autocomplete-dropdown {
+  width: var(--p-autocomplete-dropdown-lg-width);
+}
+
+.p-autocomplete-clear-icon {
+  position: absolute;
+  top: 50%;
+  margin-top: -0.5rem;
+  cursor: pointer;
+  inset-inline-end: var(--p-autocomplete-padding-x);
+}
+
+.p-autocomplete:has(.p-autocomplete-dropdown) .p-autocomplete-clear-icon {
+  inset-inline-end: calc(
+    var(--p-autocomplete-padding-x) + var(--p-autocomplete-dropdown-width)
+  );
+}
+
+.p-autocomplete-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--p-autocomplete-overlay-background);
+  color: var(--p-autocomplete-overlay-color);
+  border: 1px solid var(--p-autocomplete-overlay-border-color);
+  border-radius: var(--p-autocomplete-overlay-border-radius);
+  box-shadow: var(--p-autocomplete-overlay-shadow);
+  min-width: 100%;
+}
+
+.p-autocomplete-list-container {
+  overflow: auto;
+}
+
+.p-autocomplete-list {
+  margin: 0;
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-autocomplete-list-gap);
+  padding: var(--p-autocomplete-list-padding);
+}
+
+.p-autocomplete-option {
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: var(--p-autocomplete-option-padding);
+  border: 0 none;
+  color: var(--p-autocomplete-option-color);
+  background: transparent;
+  transition:
+    background var(--p-autocomplete-transition-duration),
+    color var(--p-autocomplete-transition-duration),
+    border-color var(--p-autocomplete-transition-duration);
+  border-radius: var(--p-autocomplete-option-border-radius);
+}
+
+.p-autocomplete-option-group {
+  margin: 0;
+  padding: var(--p-autocomplete-option-group-padding);
+  color: var(--p-autocomplete-option-group-color);
+  background: var(--p-autocomplete-option-group-background);
+  font-weight: var(--p-autocomplete-option-group-font-weight);
+}
+
+.p-autocomplete-empty-message {
+  padding: var(--p-autocomplete-empty-message-padding);
+}
