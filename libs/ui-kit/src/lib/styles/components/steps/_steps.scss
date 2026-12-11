@@ -1,17 +1,183 @@
-// baps-steps. PrimeNG paints the active step's label in the brand 500 step,
-// which fails WCAG AA on white (axe: MyBKY #5f78b8 4.31:1, Sampark #c96868
-// 3.7:1). Same fix as the link rest colour (designer ruling 2026-12-04): the
-// next step down, MyBKY 6.15:1 / Sampark 5.57:1. Dark mode keeps PrimeNG's
-// own token, since a darker step would lose contrast on a dark surface.
+/* =====================================================================
+   Canonical steps skin shared by Angular (baps-steps > p-steps > nav) and
+   React / Next (baps-steps > nav.p-steps, no PrimeNG CSS loaded).
 
-p-steps .p-steps-item-active .p-steps-item-label {
-  color: var(--color-mybky-primary-hover, #4c6095);
+   Structure is PrimeNG v21's runtime steps CSS; sizes are its measured
+   values. Slate defaults are kit tokens in both frameworks (user decision
+   2026-12-10): separator and number ring #cbd5e1 = border-default, label
+   and number #475569 = text-secondary, number fill #fff = surface-card.
+
+   The active label uses the next brand step down from PrimeNG's 500, which
+   fails WCAG AA on white (axe: MyBKY #5f78b8 4.31:1, Sampark #c96868 3.7:1);
+   primary-hover is MyBKY 6.15:1 / Sampark 5.57:1 (designer ruling
+   2026-12-04, same as the link rest colour). Dark mode keeps primary-default,
+   since a darker step would lose contrast on a dark surface.
+   ===================================================================== */
+
+:is(baps-steps, p-steps) {
+  display: block;
+  --p-steps-separator-background: var(--color-mybky-border-default);
+  --p-steps-transition-duration: 0.2s;
+  --p-steps-item-link-border-radius: 4px;
+  --p-steps-item-link-gap: 0.5rem;
+  --p-steps-item-link-focus-ring-width: 2px;
+  --p-steps-item-link-focus-ring-style: solid;
+  --p-steps-item-link-focus-ring-color: color-mix(in srgb, var(--color-mybky-primary-default) 30%, transparent);
+  --p-steps-item-link-focus-ring-offset: 2px;
+  --p-steps-item-link-focus-ring-shadow: 0 0 1px 4px var(--color-mybky-mono-200);
+  --p-steps-item-label-color: var(--color-mybky-text-secondary);
+  --p-steps-item-label-active-color: var(--color-mybky-primary-hover);
+  --p-steps-item-label-font-weight: 500;
+  --p-steps-item-number-background: var(--color-mybky-surface-card);
+  --p-steps-item-number-active-background: var(--color-mybky-surface-card);
+  --p-steps-item-number-border-color: var(--color-mybky-border-default);
+  --p-steps-item-number-active-border-color: var(--color-mybky-border-default);
+  --p-steps-item-number-color: var(--color-mybky-text-secondary);
+  --p-steps-item-number-active-color: var(--color-mybky-primary-default);
+  --p-steps-item-number-size: 2rem;
+  --p-steps-item-number-font-size: 1.143rem;
+  --p-steps-item-number-font-weight: 500;
+  --p-steps-item-number-border-radius: 50%;
+  --p-steps-item-number-shadow: 0 0.5px 0 0 rgba(0, 0, 0, 0.06), 0 1px 1px 0 rgba(0, 0, 0, 0.12);
 }
 
-:is(p-steps.baps-sampark, .baps-ds-sampark p-steps) .p-steps-item-active .p-steps-item-label {
-  color: var(--color-sampark-primary-hover, #b44141);
+:is(baps-steps, p-steps):is(.baps-sampark, .baps-ds-sampark *) {
+  --p-steps-separator-background: var(--color-sampark-border-default);
+  --p-steps-item-link-focus-ring-width: 1px;
+  --p-steps-item-link-focus-ring-color: var(--color-sampark-primary-default);
+  --p-steps-item-label-color: var(--color-sampark-text-secondary);
+  --p-steps-item-label-active-color: var(--color-sampark-primary-hover);
+  --p-steps-item-number-background: var(--color-sampark-surface-card);
+  --p-steps-item-number-active-background: var(--color-sampark-surface-card);
+  --p-steps-item-number-border-color: var(--color-sampark-border-default);
+  --p-steps-item-number-active-border-color: var(--color-sampark-border-default);
+  --p-steps-item-number-color: var(--color-sampark-text-secondary);
+  --p-steps-item-number-active-color: var(--color-sampark-primary-default);
 }
 
-.baps-dark p-steps .p-steps-item-active .p-steps-item-label {
-  color: var(--p-steps-item-label-active-color);
+.baps-dark :is(baps-steps, p-steps) {
+  --p-steps-item-label-active-color: var(--color-mybky-primary-default);
+}
+
+.baps-dark :is(baps-steps, p-steps):is(.baps-sampark, .baps-ds-sampark *) {
+  --p-steps-item-label-active-color: var(--color-sampark-primary-default);
+}
+
+:is(baps-steps, p-steps) {
+  .p-steps {
+    position: relative;
+  }
+
+  .p-steps-list {
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    display: flex;
+  }
+
+  .p-steps-item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex: 1 1 auto;
+  }
+
+  .p-steps-item.p-disabled,
+  .p-steps-item.p-disabled * {
+    opacity: 1;
+    pointer-events: auto;
+    user-select: auto;
+    cursor: auto;
+  }
+
+  .p-steps-item::before {
+    content: ' ';
+    border-top: 2px solid var(--p-steps-separator-background);
+    width: 100%;
+    top: 50%;
+    left: 0;
+    display: block;
+    position: absolute;
+    margin-top: calc(1px - 1rem);
+  }
+
+  .p-steps-item:first-child::before {
+    width: calc(50% + 1rem);
+    transform: translateX(100%);
+  }
+
+  .p-steps-item:last-child::before {
+    width: 50%;
+  }
+
+  .p-steps-item-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    text-decoration: none;
+    transition:
+      outline-color var(--p-steps-transition-duration),
+      box-shadow var(--p-steps-transition-duration);
+    border-radius: var(--p-steps-item-link-border-radius);
+    outline-color: transparent;
+    gap: var(--p-steps-item-link-gap);
+  }
+
+  .p-steps-item-link:not(.p-disabled):focus-visible {
+    box-shadow: var(--p-steps-item-link-focus-ring-shadow);
+    outline: var(--p-steps-item-link-focus-ring-width) var(--p-steps-item-link-focus-ring-style)
+      var(--p-steps-item-link-focus-ring-color);
+    outline-offset: var(--p-steps-item-link-focus-ring-offset);
+  }
+
+  .p-steps-item-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    color: var(--p-steps-item-label-color);
+    display: block;
+    font-weight: var(--p-steps-item-label-font-weight);
+  }
+
+  .p-steps-item-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--p-steps-item-number-color);
+    border: 2px solid var(--p-steps-item-number-border-color);
+    background: var(--p-steps-item-number-background);
+    min-width: var(--p-steps-item-number-size);
+    height: var(--p-steps-item-number-size);
+    line-height: var(--p-steps-item-number-size);
+    font-size: var(--p-steps-item-number-font-size);
+    z-index: 1;
+    border-radius: var(--p-steps-item-number-border-radius);
+    position: relative;
+    font-weight: var(--p-steps-item-number-font-weight);
+  }
+
+  .p-steps-item-number::after {
+    content: ' ';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--p-steps-item-number-border-radius);
+    box-shadow: var(--p-steps-item-number-shadow);
+  }
+
+  .p-steps:not(.p-readonly) .p-steps-item {
+    cursor: pointer;
+  }
+
+  .p-steps-item-active .p-steps-item-number {
+    background: var(--p-steps-item-number-active-background);
+    border-color: var(--p-steps-item-number-active-border-color);
+    color: var(--p-steps-item-number-active-color);
+  }
+
+  .p-steps-item-active .p-steps-item-label {
+    color: var(--p-steps-item-label-active-color);
+  }
 }
