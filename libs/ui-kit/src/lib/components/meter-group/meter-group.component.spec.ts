@@ -12,7 +12,7 @@ const ITEMS: MeterItem[] = [
 
 @Component({
   imports: [BapsMeterGroup],
-  template: `<baps-meter-group [value]="items" />`,
+  template: `<baps-meter-group ariaLabel="Storage" [value]="items" />`,
 })
 class Plain {
   items = ITEMS;
@@ -52,6 +52,12 @@ describe('BapsMeterGroup', () => {
     expect(p.max).toBe(100);
     expect(p.orientation).toBe('horizontal');
     expect(p.labelPosition).toBe('end');
+    // PrimeNG offers no name for its role="meter"; the wrapper binds one.
+    expect(
+      f.nativeElement
+        .querySelector('[role="meter"]')
+        ?.getAttribute('aria-label'),
+    ).toBe('Storage');
     expect(f.nativeElement.querySelectorAll('.p-metergroup-meter').length).toBe(
       2,
     );

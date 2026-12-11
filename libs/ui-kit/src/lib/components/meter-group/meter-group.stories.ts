@@ -53,15 +53,21 @@ export const Playground: Story = {
     labelOrientation: 'horizontal',
   },
   argTypes: {
-    orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+    orientation: {
+      control: 'inline-radio',
+      options: ['horizontal', 'vertical'],
+    },
     labelPosition: { control: 'inline-radio', options: ['start', 'end'] },
-    labelOrientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+    labelOrientation: {
+      control: 'inline-radio',
+      options: ['horizontal', 'vertical'],
+    },
     brand: { control: false },
   },
   render: (args) => ({
     props: args,
     template: `<div [style.height]="orientation === 'vertical' ? '22rem' : null">
-      <baps-meter-group [value]="value" [min]="min" [max]="max" [orientation]="orientation"
+      <baps-meter-group ariaLabel="Storage" [value]="value" [min]="min" [max]="max" [orientation]="orientation"
         [labelPosition]="labelPosition" [labelOrientation]="labelOrientation" />
     </div>`,
   }),
@@ -75,7 +81,7 @@ export const Basic: Story = {
         { label: 'Space used', value: 15, color: 'var(--p-primary-color)' },
       ],
     },
-    template: `<baps-meter-group [value]="value" />`,
+    template: `<baps-meter-group ariaLabel="Storage" [value]="value" />`,
   }),
 };
 
@@ -83,7 +89,7 @@ export const Basic: Story = {
 export const Multiple: Story = {
   render: () => ({
     props: { value: STORAGE },
-    template: `<baps-meter-group [value]="value" />`,
+    template: `<baps-meter-group ariaLabel="Storage" [value]="value" />`,
   }),
 };
 
@@ -91,7 +97,7 @@ export const Multiple: Story = {
 export const Icon: Story = {
   render: () => ({
     props: { value: STORAGE },
-    template: `<baps-meter-group [value]="value" />`,
+    template: `<baps-meter-group ariaLabel="Storage" [value]="value" />`,
   }),
 };
 
@@ -99,7 +105,7 @@ export const Icon: Story = {
 export const Label: Story = {
   render: () => ({
     props: { value: STORAGE },
-    template: `<baps-meter-group [value]="value" labelPosition="start" labelOrientation="vertical" />`,
+    template: `<baps-meter-group ariaLabel="Storage" [value]="value" labelPosition="start" labelOrientation="vertical" />`,
   }),
 };
 
@@ -107,7 +113,7 @@ export const Label: Story = {
 export const Vertical: Story = {
   render: () => ({
     props: { value: STORAGE },
-    template: `<div style="height:22rem"><baps-meter-group [value]="value" orientation="vertical" labelOrientation="vertical" /></div>`,
+    template: `<div style="height:22rem"><baps-meter-group ariaLabel="Storage" [value]="value" orientation="vertical" labelOrientation="vertical" /></div>`,
   }),
 };
 
@@ -115,7 +121,7 @@ export const Vertical: Story = {
 export const MinMax: Story = {
   render: () => ({
     props: { value: STORAGE },
-    template: `<baps-meter-group [value]="value" [max]="200" />`,
+    template: `<baps-meter-group ariaLabel="Storage" [value]="value" [max]="200" />`,
   }),
 };
 
@@ -123,7 +129,7 @@ export const MinMax: Story = {
 export const Template: Story = {
   render: () => ({
     props: { value: STORAGE },
-    template: `<baps-meter-group [value]="value" labelPosition="start">
+    template: `<baps-meter-group ariaLabel="Storage" [value]="value" labelPosition="start">
       <ng-template pTemplate="label" let-value>
         <div style="display:flex;flex-wrap:wrap;gap:var(--space-4)">
           @for (item of value; track item.label) {

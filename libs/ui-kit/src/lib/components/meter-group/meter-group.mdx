@@ -15,7 +15,7 @@ Use it when the parts of one total matter, such as storage by type. For a single
 ## Usage
 
 ```html
-<baps-meter-group [value]="usage" />
+<baps-meter-group ariaLabel="Storage" [value]="usage" />
 ```
 
 ```ts
@@ -107,4 +107,4 @@ Give the host a height; the bar fills it.
 
 ## Accessibility
 
-PrimeNG puts `role="meter"` on the root with `aria-valuemin`, `aria-valuemax` and `aria-valuenow` (the total percent). The segments themselves carry no role, so the legend text is what tells a screen reader the parts; keep a label on every item.
+PrimeNG puts `role="meter"` on the root with `aria-valuemin`, `aria-valuemax` and `aria-valuenow` (the total percent), but gives it no name; pass `ariaLabel` (or `ariaLabelledBy`), which the kit writes on that root. The segments themselves carry no role, so the legend text is what tells a screen reader the parts; keep a label on every item.

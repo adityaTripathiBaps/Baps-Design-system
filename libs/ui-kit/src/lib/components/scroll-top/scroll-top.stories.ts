@@ -21,10 +21,16 @@ export const Playground: Story = {
     target: { control: 'inline-radio', options: ['window', 'parent'] },
     behavior: { control: 'inline-radio', options: ['smooth', 'auto'] },
   },
-  args: { target: 'parent', threshold: 100, icon: 'pi pi-arrow-up', behavior: 'smooth', buttonAriaLabel: 'Scroll to top' },
+  args: {
+    target: 'parent',
+    threshold: 100,
+    icon: 'pi pi-arrow-up',
+    behavior: 'smooth',
+    buttonAriaLabel: 'Scroll to top',
+  },
   render: (args) => ({
     props: { ...args, paras: Array(6).fill(PARA) },
-    template: `<div style="position:relative;height:250px;overflow:auto;border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);padding:var(--space-4)">
+    template: `<div tabindex="0" role="region" aria-label="Article" style="position:relative;height:250px;overflow:auto;border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);padding:var(--space-4)">
         @for (p of paras; track $index) { <p>{{ p }}</p> }
         <baps-scroll-top [target]="target" [threshold]="threshold" [icon]="icon" [behavior]="behavior" [buttonAriaLabel]="buttonAriaLabel" />
       </div>`,
@@ -45,7 +51,7 @@ export const Basic: Story = {
 export const Element: Story = {
   render: () => ({
     props: { paras: Array(6).fill(PARA) },
-    template: `<div style="position:relative;height:250px;overflow:auto;border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);padding:var(--space-4)">
+    template: `<div tabindex="0" role="region" aria-label="Article" style="position:relative;height:250px;overflow:auto;border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);padding:var(--space-4)">
         @for (p of paras; track $index) { <p>{{ p }}</p> }
         <baps-scroll-top target="parent" [threshold]="100" icon="pi pi-arrow-up" />
       </div>`,

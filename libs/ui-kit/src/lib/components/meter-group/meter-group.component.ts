@@ -38,6 +38,8 @@ export type { MeterItem };
       [labelPosition]="labelPosition"
       [labelOrientation]="labelOrientation"
       [styleClass]="styleClass!"
+      [attr.aria-label]="ariaLabel"
+      [attr.aria-labelledby]="ariaLabelledBy"
     >
       @if (tpl('label'); as t) {
         <ng-template
@@ -128,6 +130,13 @@ export class BapsMeterGroup {
   @Input() labelPosition: 'start' | 'end' = 'end';
   @Input() labelOrientation: 'horizontal' | 'vertical' = 'horizontal';
   @Input() styleClass?: string;
+  /**
+   * Name of the meter. PrimeNG renders role="meter" on the root but offers no
+   * way to name it (axe aria-meter-name, serious), so the kit binds it.
+   */
+  @Input() ariaLabel?: string;
+  /** Id of an element that names the meter, instead of `ariaLabel`. */
+  @Input() ariaLabelledBy?: string;
   @Input() brand: BapsBrand = injectBapsBrand();
 
   @ContentChildren(PrimeTemplate) templates?: QueryList<PrimeTemplate>;

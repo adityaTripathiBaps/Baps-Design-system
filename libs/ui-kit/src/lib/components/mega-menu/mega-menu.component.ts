@@ -29,7 +29,9 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
  *
  * PrimeNG 21.1.3 passes `ariaLabel` / `ariaLabelledBy` to its root list
  * but the list never writes them, so the menubar had no name; the wrapper
- * sets them on `role="menubar"` itself.
+ * sets them on `role="menubar"` itself. It also writes `aria-level` on each
+ * `role="menuitem"`, which ARIA does not allow there (axe
+ * aria-allowed-attr, critical); the wrapper removes it.
  */
 @Component({
   selector: 'baps-mega-menu, baps-megamenu',
@@ -97,6 +99,9 @@ export class BapsMegaMenu implements AfterViewChecked {
   ngAfterViewChecked(): void {
     const bar = this.host.nativeElement.querySelector('[role="menubar"]');
     if (!bar) return;
+    bar
+      .querySelectorAll('[role="menuitem"][aria-level]')
+      .forEach((item) => item.removeAttribute('aria-level'));
     for (const [name, value] of [
       ['aria-label', this.ariaLabel],
       ['aria-labelledby', this.ariaLabelledBy],

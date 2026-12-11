@@ -109,6 +109,8 @@
 @use '../../../libs/ui-kit/src/lib/styles/components/image-compare/image-compare';
 /* ButtonGroup — join corners across baps-button siblings (baps-button-group). */
 @use '../../../libs/ui-kit/src/lib/styles/components/button-group/button-group';
+/* Steps — AA colour for the active step label (baps-steps). */
+@use '../../../libs/ui-kit/src/lib/styles/components/steps/steps';
 /* IftaLabel — layout and kit label colours (baps-iftalabel). */
 @use '../../../libs/ui-kit/src/lib/styles/components/form-field/ifta-label';
 /* InputMask — host block, clear icon (baps-input-mask). */

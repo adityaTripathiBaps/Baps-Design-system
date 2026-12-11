@@ -16,32 +16,32 @@ export type { SnippetSet };
 export const meterGroupSnippets: Record<string, SnippetSet> = {
   Playground: {
     primeng: `<!-- value = [{ label: 'Apps', value: 14, color: 'var(--p-primary-color)', icon: 'pi pi-table' }, …] -->
-<baps-meter-group [value]="value" [min]="0" [max]="100" orientation="horizontal" labelPosition="end" labelOrientation="horizontal" />`,
+<baps-meter-group ariaLabel="Storage" [value]="value" [min]="0" [max]="100" orientation="horizontal" labelPosition="end" labelOrientation="horizontal" />`,
   },
   Basic: {
     primeng: `<!-- value = [{ label: 'Space used', value: 15, color: 'var(--p-primary-color)' }] -->
-<baps-meter-group [value]="value" />`,
+<baps-meter-group ariaLabel="Storage" [value]="value" />`,
   },
   Multiple: {
-    primeng: `<baps-meter-group [value]="value" />`,
+    primeng: `<baps-meter-group ariaLabel="Storage" [value]="value" />`,
   },
   Icon: {
     primeng: `<!-- each item carries icon: 'pi pi-table' -->
-<baps-meter-group [value]="value" />`,
+<baps-meter-group ariaLabel="Storage" [value]="value" />`,
   },
   Label: {
-    primeng: `<baps-meter-group [value]="value" labelPosition="start" labelOrientation="vertical" />`,
+    primeng: `<baps-meter-group ariaLabel="Storage" [value]="value" labelPosition="start" labelOrientation="vertical" />`,
   },
   Vertical: {
     primeng: `<div style="height: 22rem">
-  <baps-meter-group [value]="value" orientation="vertical" labelOrientation="vertical" />
+  <baps-meter-group ariaLabel="Storage" [value]="value" orientation="vertical" labelOrientation="vertical" />
 </div>`,
   },
   MinMax: {
-    primeng: `<baps-meter-group [value]="value" [max]="200" />`,
+    primeng: `<baps-meter-group ariaLabel="Storage" [value]="value" [max]="200" />`,
   },
   Template: {
-    primeng: `<baps-meter-group [value]="value" labelPosition="start">
+    primeng: `<baps-meter-group ariaLabel="Storage" [value]="value" labelPosition="start">
   <ng-template pTemplate="label" let-value>
     @for (item of value; track item.label) {
       <baps-card>{{ item.label }} {{ item.value }}%</baps-card>

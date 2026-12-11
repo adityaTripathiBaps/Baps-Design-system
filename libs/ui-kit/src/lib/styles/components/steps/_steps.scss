@@ -1,0 +1,17 @@
+// baps-steps. PrimeNG paints the active step's label in the brand 500 step,
+// which fails WCAG AA on white (axe: MyBKY #5f78b8 4.31:1, Sampark #c96868
+// 3.7:1). Same fix as the link rest colour (designer ruling 2026-12-04): the
+// next step down, MyBKY 6.15:1 / Sampark 5.57:1. Dark mode keeps PrimeNG's
+// own token, since a darker step would lose contrast on a dark surface.
+
+p-steps .p-steps-item-active .p-steps-item-label {
+  color: var(--color-mybky-primary-hover, #4c6095);
+}
+
+:is(p-steps.baps-sampark, .baps-ds-sampark p-steps) .p-steps-item-active .p-steps-item-label {
+  color: var(--color-sampark-primary-hover, #b44141);
+}
+
+.baps-dark p-steps .p-steps-item-active .p-steps-item-label {
+  color: var(--p-steps-item-label-active-color);
+}

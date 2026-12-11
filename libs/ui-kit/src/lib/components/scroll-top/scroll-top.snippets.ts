@@ -12,7 +12,7 @@ export type { SnippetSet };
 
 export const scrollTopSnippets: Record<string, SnippetSet> = {
   Playground: {
-    primeng: `<div style="position: relative; height: 250px; overflow: auto">
+    primeng: `<div tabindex="0" role="region" aria-label="Article" style="position: relative; height: 250px; overflow: auto">
   <p>…</p>
   <baps-scroll-top target="parent" [threshold]="100" icon="pi pi-arrow-up" behavior="smooth" buttonAriaLabel="Scroll to top" />
 </div>`,
@@ -22,7 +22,7 @@ export const scrollTopSnippets: Record<string, SnippetSet> = {
 <baps-scroll-top />`,
   },
   Element: {
-    primeng: `<div style="position: relative; height: 250px; overflow: auto">
+    primeng: `<div tabindex="0" role="region" aria-label="Article" style="position: relative; height: 250px; overflow: auto">
   <p>…</p>
   <baps-scroll-top target="parent" [threshold]="100" icon="pi pi-arrow-up" />
 </div>`,
