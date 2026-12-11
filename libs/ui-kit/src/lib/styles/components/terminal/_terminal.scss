@@ -1,0 +1,73 @@
+/* =====================================================================
+   Canonical terminal skin shared by Angular (baps-terminal > p-terminal)
+   and React / Next / Custom (baps-terminal > .p-terminal, no PrimeNG CSS
+   loaded).
+
+   Structure is PrimeNG v21's terminal CSS; sizes are its measured values
+   per brand. The colours PrimeNG resolves from the preset are written as
+   the kit tokens they resolve to (surface card, text primary, border
+   default), so both frameworks read the same source.
+
+   Angular puts .baps-sampark on the inner p-terminal, so the brand
+   override matches .p-terminal as well as the host.
+   ===================================================================== */
+
+baps-terminal {
+  display: block;
+  --p-terminal-height: 18rem;
+  --p-terminal-padding: 0.5625rem 1rem;
+  --p-terminal-border-radius: 99px;
+  --p-terminal-prompt-gap: 0.25rem;
+  --p-terminal-command-response-margin: 2px 0;
+  --p-terminal-background: var(--color-mybky-surface-card);
+  --p-terminal-color: var(--color-mybky-text-primary);
+  --p-terminal-border-color: var(--color-mybky-border-default);
+}
+
+:is(baps-terminal, .p-terminal):is(.baps-sampark, .baps-ds-sampark *) {
+  --p-terminal-padding: 0.75rem 0.75rem;
+  --p-terminal-border-radius: 0.25rem;
+  --p-terminal-background: var(--color-sampark-surface-card);
+  --p-terminal-color: var(--color-sampark-text-primary);
+  --p-terminal-border-color: var(--color-sampark-border-default);
+}
+
+.p-terminal {
+  display: block;
+  height: var(--p-terminal-height);
+  overflow: auto;
+  background: var(--p-terminal-background);
+  color: var(--p-terminal-color);
+  border: 1px solid var(--p-terminal-border-color);
+  padding: var(--p-terminal-padding);
+  border-radius: var(--p-terminal-border-radius);
+}
+
+.p-terminal-prompt {
+  display: flex;
+  align-items: center;
+}
+
+.p-terminal-prompt-value {
+  flex: 1 1 auto;
+  border: 0 none;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  outline: 0 none;
+  font-family: inherit;
+  font-feature-settings: inherit;
+  font-size: 1rem;
+}
+
+.p-terminal-prompt-label {
+  margin-inline-end: var(--p-terminal-prompt-gap);
+}
+
+.p-terminal-prompt-value::-ms-clear {
+  display: none;
+}
+
+.p-terminal-command-response {
+  margin: var(--p-terminal-command-response-margin);
+}

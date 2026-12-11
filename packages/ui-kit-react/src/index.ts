@@ -32,6 +32,7 @@ export * from './lib/segmented/segmented.js';
 export * from './lib/skeleton/skeleton.js';
 export * from './lib/spinner/spinner.js';
 export * from './lib/tag/tag.js';
+export * from './lib/terminal/index.js';
 export * from './lib/toggle-switch/toggle-switch.js';
 export * from './lib/navbar/index.js';
 export * from './lib/internal-navbar/index.js';
