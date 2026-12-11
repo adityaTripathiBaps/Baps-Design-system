@@ -144,6 +144,7 @@
 /* Tiered-menu family — canonical skins shared with the React ports; after
    overlay-list, whose hover and accent bar they keep. */
 @use '../../../libs/ui-kit/src/lib/styles/components/tiered-menu/tiered-menu';
+@use '../../../libs/ui-kit/src/lib/styles/components/context-menu/context-menu';
 /* Storybook docs chrome. Last of the @use block on purpose: several of its
    rules intentionally outrank the component skins above on source order. */
 @use './docs-shell';

@@ -1,0 +1,219 @@
+/* =====================================================================
+   Canonical context-menu skin shared by Angular (baps-context-menu >
+   p-contextmenu) and React (BapsContextMenu, no PrimeNG CSS loaded).
+
+   Structure is PrimeNG v21's runtime contextmenu CSS; sizes are its
+   measured values. Slate defaults are kit tokens in both frameworks, as for
+   tiered-menu (user decision 2026-12-10). The panel border stays
+   transparent, as PrimeNG ships it; the shadow carries the edge. Hover,
+   focus and the accent bar come from overlay-list.
+
+   PrimeNG's mobile submenu indent reads --p-tieredmenu-submenu-mobile-indent
+   (a copy-paste slip upstream); here it reads the contextmenu token, same
+   1rem value, so the file renders without tiered-menu loaded.
+   ===================================================================== */
+
+@use '../overlay-list/overlay-list';
+@use '../tiered-menu/menu-base';
+
+.p-contextmenu {
+  --p-contextmenu-separator-border-color: var(--color-mybky-border-default);
+  --p-contextmenu-submenu-icon-size: 0.875rem;
+  --p-contextmenu-submenu-icon-color: var(--color-mybky-text-muted);
+  --p-contextmenu-submenu-icon-focus-color: var(--color-mybky-text-muted);
+  --p-contextmenu-submenu-icon-active-color: var(--color-mybky-text-muted);
+  --p-contextmenu-submenu-mobile-indent: 1rem;
+  --p-contextmenu-item-focus-background: var(--color-mybky-mono-50);
+  --p-contextmenu-item-active-background: var(--color-mybky-border-default);
+  --p-contextmenu-item-color: var(--color-mybky-text-primary);
+  --p-contextmenu-item-focus-color: var(--color-mybky-text-primary);
+  --p-contextmenu-item-active-color: var(--color-mybky-text-primary);
+  --p-contextmenu-item-padding: 0.75rem 1rem;
+  --p-contextmenu-item-border-radius: 0;
+  --p-contextmenu-item-gap: 0.5rem;
+  --p-contextmenu-item-icon-color: var(--color-mybky-text-muted);
+  --p-contextmenu-item-icon-focus-color: var(--color-mybky-text-muted);
+  --p-contextmenu-item-icon-active-color: var(--color-mybky-text-muted);
+  --p-contextmenu-list-padding: 0.5rem 0;
+  --p-contextmenu-list-gap: 0;
+  --p-contextmenu-background: var(--color-mybky-surface-card);
+  --p-contextmenu-border-color: transparent;
+  --p-contextmenu-color: var(--color-mybky-text-primary);
+  --p-contextmenu-border-radius: 4px;
+  --p-contextmenu-shadow:
+    0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14),
+    0 1px 10px 0 rgba(0, 0, 0, 0.12);
+  --p-contextmenu-transition-duration: 0.2s;
+}
+
+:is(.baps-ds-sampark, .baps-sampark) .p-contextmenu,
+.p-contextmenu:is(.baps-ds-sampark, .baps-sampark) {
+  --p-contextmenu-separator-border-color: var(--color-sampark-border-default);
+  --p-contextmenu-submenu-icon-color: var(--color-sampark-text-muted);
+  --p-contextmenu-submenu-icon-focus-color: var(--color-sampark-text-muted);
+  --p-contextmenu-submenu-icon-active-color: var(--color-sampark-text-muted);
+  --p-contextmenu-item-focus-background: var(--color-sampark-mono-10);
+  --p-contextmenu-item-active-background: var(--color-sampark-border-default);
+  --p-contextmenu-item-color: var(--color-sampark-text-primary);
+  --p-contextmenu-item-focus-color: var(--color-sampark-text-primary);
+  --p-contextmenu-item-active-color: var(--color-sampark-text-primary);
+  --p-contextmenu-item-icon-color: var(--color-sampark-text-muted);
+  --p-contextmenu-item-icon-focus-color: var(--color-sampark-text-muted);
+  --p-contextmenu-item-icon-active-color: var(--color-sampark-text-muted);
+  --p-contextmenu-background: var(--color-sampark-surface-card);
+  --p-contextmenu-color: var(--color-sampark-text-primary);
+}
+
+.p-contextmenu {
+  background: var(--p-contextmenu-background);
+  color: var(--p-contextmenu-color);
+  border: 1px solid var(--p-contextmenu-border-color);
+  border-radius: var(--p-contextmenu-border-radius);
+  box-shadow: var(--p-contextmenu-shadow);
+  min-width: 12.5rem;
+}
+
+.p-contextmenu-root-list,
+.p-contextmenu-submenu {
+  margin: 0px;
+  padding: var(--p-contextmenu-list-padding);
+  list-style: none;
+  outline: none 0px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-contextmenu-list-gap);
+}
+
+.p-contextmenu-submenu {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  z-index: 1;
+  background: var(--p-contextmenu-background);
+  color: var(--p-contextmenu-color);
+  border: 1px solid var(--p-contextmenu-border-color);
+  border-radius: var(--p-contextmenu-border-radius);
+  box-shadow: var(--p-contextmenu-shadow);
+}
+
+.p-contextmenu-item {
+  position: relative;
+}
+
+.p-contextmenu-item-content {
+  transition:
+    background var(--p-contextmenu-transition-duration),
+    color var(--p-contextmenu-transition-duration);
+  border-radius: var(--p-contextmenu-item-border-radius);
+  color: var(--p-contextmenu-item-color);
+}
+
+.p-contextmenu-item-link {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  overflow: hidden;
+  position: relative;
+  color: inherit;
+  padding: var(--p-contextmenu-item-padding);
+  gap: var(--p-contextmenu-item-gap);
+  user-select: none;
+}
+
+.p-contextmenu-item-label {
+  line-height: 1;
+}
+
+.p-contextmenu-item-icon {
+  color: var(--p-contextmenu-item-icon-color);
+}
+
+.p-contextmenu-submenu-icon {
+  color: var(--p-contextmenu-submenu-icon-color);
+  margin-left: auto;
+  font-size: var(--p-contextmenu-submenu-icon-size);
+  width: var(--p-contextmenu-submenu-icon-size);
+  height: var(--p-contextmenu-submenu-icon-size);
+}
+
+.p-contextmenu-submenu-icon:dir(rtl) {
+  margin-left: 0px;
+  margin-right: auto;
+}
+
+.p-contextmenu-item.p-focus > .p-contextmenu-item-content {
+  color: var(--p-contextmenu-item-focus-color);
+  background: var(--p-contextmenu-item-focus-background);
+}
+
+.p-contextmenu-item.p-focus
+  > .p-contextmenu-item-content
+  .p-contextmenu-item-icon {
+  color: var(--p-contextmenu-item-icon-focus-color);
+}
+
+.p-contextmenu-item.p-focus
+  > .p-contextmenu-item-content
+  .p-contextmenu-submenu-icon {
+  color: var(--p-contextmenu-submenu-icon-focus-color);
+}
+
+.p-contextmenu-item:not(.p-disabled) > .p-contextmenu-item-content:hover {
+  color: var(--p-contextmenu-item-focus-color);
+  background: var(--p-contextmenu-item-focus-background);
+}
+
+.p-contextmenu-item:not(.p-disabled)
+  > .p-contextmenu-item-content:hover
+  .p-contextmenu-item-icon {
+  color: var(--p-contextmenu-item-icon-focus-color);
+}
+
+.p-contextmenu-item:not(.p-disabled)
+  > .p-contextmenu-item-content:hover
+  .p-contextmenu-submenu-icon {
+  color: var(--p-contextmenu-submenu-icon-focus-color);
+}
+
+.p-contextmenu-item-active > .p-contextmenu-item-content {
+  color: var(--p-contextmenu-item-active-color);
+  background: var(--p-contextmenu-item-active-background);
+}
+
+.p-contextmenu-item-active
+  > .p-contextmenu-item-content
+  .p-contextmenu-item-icon {
+  color: var(--p-contextmenu-item-icon-active-color);
+}
+
+.p-contextmenu-item-active
+  > .p-contextmenu-item-content
+  .p-contextmenu-submenu-icon {
+  color: var(--p-contextmenu-submenu-icon-active-color);
+}
+
+.p-contextmenu-separator {
+  border-block-start: 1px solid var(--p-contextmenu-separator-border-color);
+}
+
+.p-contextmenu-mobile .p-contextmenu-submenu {
+  position: static;
+  box-shadow: none;
+  border: 0px;
+  padding-inline-start: var(--p-contextmenu-submenu-mobile-indent);
+  padding-inline-end: 0px;
+}
+
+.p-contextmenu-mobile .p-contextmenu-submenu-icon {
+  transition: transform 0.2s;
+  transform: rotate(90deg);
+}
+
+.p-contextmenu-mobile
+  .p-contextmenu-item-active
+  > .p-contextmenu-item-content
+  .p-contextmenu-submenu-icon {
+  transform: rotate(-90deg);
+}

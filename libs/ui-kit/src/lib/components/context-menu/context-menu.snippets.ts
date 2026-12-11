@@ -1,21 +1,96 @@
 /**
  * Framework snippets for the ContextMenu docs page, keyed by story export name.
  *
- * Angular only: there is no React port of baps-context-menu yet.
+ * React / Next use BapsContextMenu from @org/ui-kit-react: the same markup,
+ * keyboard model and pointer placement. Interactive, so Next needs
+ * 'use client'.
  *
  * Route B: no Custom tab. PrimeNG listens for the right-click, places the
  * panel at the pointer and runs keyboard navigation at runtime.
  */
-import type { SnippetSet } from '../../docs/snippet-setup';
+import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 
 export type { SnippetSet };
 
+const SETUP = `${setupFor('context-menu', false, '@org/ui-kit-react/styles')}
+
+import { BapsContextMenu, type BapsMenuTreeItem } from '@org/ui-kit-react';`;
+
+const next = (source: string) =>
+  `'use client';\n\n${source.replace('export function Example(', 'export default function Example(')}`;
+
+const BASIC_REACT = `import { useRef } from 'react';
+${SETUP}
+
+const items: BapsMenuTreeItem[] = [
+  { label: 'Copy', icon: 'pi pi-copy' },
+  { label: 'Delete', icon: 'pi pi-trash' },
+];
+
+export function Example() {
+  const image = useRef<HTMLImageElement>(null);
+  return (
+    <>
+      <img ref={image} src="/photo.jpg" alt="Canal and townhouses at night" width={250} />
+      <BapsContextMenu target={image} model={items} ariaLabel="Image actions" />
+    </>
+  );
+}`;
+
+const GLOBAL_REACT = `${SETUP}
+
+const items: BapsMenuTreeItem[] = [
+  { label: 'Back', icon: 'pi pi-arrow-left' },
+  { label: 'Forward', icon: 'pi pi-arrow-right' },
+  { separator: true },
+  { label: 'Share', icon: 'pi pi-share-alt', items: [{ label: 'Email', icon: 'pi pi-envelope' }] },
+];
+
+export function Example() {
+  return <BapsContextMenu global model={items} ariaLabel="Page actions" />;
+}`;
+
+const ROWS_REACT = `import { useRef, useState } from 'react';
+${SETUP.replace('type BapsMenuTreeItem', 'type BapsContextMenuRef, type BapsMenuTreeItem')}
+
+export function Example() {
+  const menu = useRef<BapsContextMenuRef>(null);
+  const [rows, setRows] = useState(['Ahmedabad', 'Vadodara', 'Surat']);
+  const [selected, setSelected] = useState<string | null>(null);
+  const items: BapsMenuTreeItem[] = [
+    { label: 'Remove', icon: 'pi pi-trash', command: () => setRows(rows.filter((r) => r !== selected)) },
+  ];
+  return (
+    <>
+      <ul>
+        {rows.map((row) => (
+          <li
+            key={row}
+            onContextMenu={(event) => {
+              event.preventDefault();
+              setSelected(row);
+              menu.current?.show(event);
+            }}
+          >
+            {row}
+          </li>
+        ))}
+      </ul>
+      <BapsContextMenu ref={menu} model={items} ariaLabel="Row actions" />
+    </>
+  );
+}`;
+
 export const contextMenuSnippets: Record<string, SnippetSet> = {
   Playground: {
+    react: BASIC_REACT,
+    next: next(BASIC_REACT),
     primeng: `<img #img src="…" alt="…" />
 <baps-context-menu [target]="img" [model]="items" ariaLabel="Image actions" />`,
   },
   Basic: {
+    react: BASIC_REACT,
+    next: next(BASIC_REACT),
     primeng: `<img #img src="…" alt="…" />
 <baps-context-menu [target]="img" [model]="items" ariaLabel="Image actions" />
 
@@ -25,9 +100,13 @@ export const contextMenuSnippets: Record<string, SnippetSet> = {
 // ];`,
   },
   Global: {
+    react: GLOBAL_REACT,
+    next: next(GLOBAL_REACT),
     primeng: `<baps-context-menu [global]="true" [model]="items" ariaLabel="Page actions" />`,
   },
   Rows: {
+    react: ROWS_REACT,
+    next: next(ROWS_REACT),
     primeng: `@for (row of rows; track row) {
   <li (contextmenu)="selected = row; $event.preventDefault(); menu.show($event)">{{ row }}</li>
 }

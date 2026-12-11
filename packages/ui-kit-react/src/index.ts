@@ -81,3 +81,4 @@ export * from './lib/input-otp/index.js';
 export * from './lib/priority/index.js';
 export * from './lib/steps/index.js';
 export * from './lib/tiered-menu/index.js';
+export * from './lib/context-menu/index.js';
