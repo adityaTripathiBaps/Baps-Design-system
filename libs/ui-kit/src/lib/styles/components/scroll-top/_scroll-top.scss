@@ -1,0 +1,49 @@
+// React / Next / Custom scroll-to-top button: a kit icon-only primary button
+// placed the way PrimeNG places p-scrolltop. Angular renders PrimeNG's own
+// p-button, styled by the preset; this file only covers raw markup.
+@use '../button/button';
+
+/* PrimeNG v21 scrolltop CSS, measured in the ScrollTop stories: 20px from the
+   bottom and end of the viewport (window) or of the scrolling parent
+   (sticky), above page content (z-index 1002, PrimeNG's overlay layer). */
+.baps-scroll-top {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 1002;
+}
+
+.baps-scroll-top--sticky {
+  position: sticky;
+  display: flex;
+  margin-inline-start: auto;
+}
+
+/* Rounded, as PrimeNG's buttonProps { rounded: true } default. The class is
+   doubled to outrank the Sampark icon-only radius
+   (.baps-ds-sampark .baps-button.baps-button--icon-only, 0,3,0). */
+.baps-scroll-top.baps-scroll-top.baps-button {
+  border-radius: 50%;
+}
+
+.baps-scroll-top__icon {
+  width: 1rem;
+  height: 1rem;
+  font-size: 1rem;
+}
+
+.baps-scroll-top--enter {
+  animation: baps-scroll-top-enter 300ms;
+}
+
+@keyframes baps-scroll-top-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baps-scroll-top--enter {
+    animation: none;
+  }
+}

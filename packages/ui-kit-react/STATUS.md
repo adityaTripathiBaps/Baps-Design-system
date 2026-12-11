@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 DONE. Documentation snippets do not count.
 
-**Tracked total: 100 components — DONE: 75 — PARTIAL: 1 — NOT STARTED: 24 — BLOCKED: 0.**
+**Tracked total: 100 components — DONE: 76 — PARTIAL: 1 — NOT STARTED: 23 — BLOCKED: 0.**
 
 ## DONE
 
@@ -22,7 +22,7 @@ DONE. Documentation snippets do not count.
 - PrimeNG coverage (feat/sampark-spm-parity), one at a time with snippets and
   docs tabs: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob,
   ScrollPanel, Splitter, IftaLabel, KeyFilter (`keyFilter()` handlers, no element),
-  InputMask, Password, InputOtp, Priority, ButtonGroup, MeterGroup, BlockUI.
+  InputMask, Password, InputOtp, Priority, ButtonGroup, MeterGroup, BlockUI, ScrollTop.
 
 ## PARTIAL
 
@@ -54,11 +54,11 @@ could override it.
 
 ## NOT STARTED
 
-24 Angular components have no React port (re-counted from source
+23 Angular components have no React port (re-counted from source
 2026-12-10: no `src/lib/<name>` directory, export or test): AutoComplete,
 CascadeSelect, ColorPicker, ConfirmPopup, DataView, Editor,
 OrderList, OrgChart, PickList, SpeedDial, Tree, and the wrappers
-added 2026-12-07 – 12-10: Inplace, ScrollTop, Image,
+added 2026-12-07 – 12-10: Inplace, Image,
 ImageCompare, Terminal, Steps, TieredMenu, ContextMenu,
 Menubar, MegaMenu, PanelMenu, Dock, Carousel.
 

@@ -70,6 +70,7 @@ export * from './lib/panel/index.js';
 export * from './lib/timeline/index.js';
 export * from './lib/knob/index.js';
 export * from './lib/scroll-panel/index.js';
+export * from './lib/scroll-top/index.js';
 export * from './lib/splitter/index.js';
 export * from './lib/password/index.js';
 export * from './lib/input-otp/index.js';
