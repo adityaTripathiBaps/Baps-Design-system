@@ -1,0 +1,154 @@
+/* =====================================================================
+   Canonical dock skin shared by Angular (baps-dock > p-dock) and React
+   (BapsDock, no PrimeNG CSS loaded).
+
+   Structure is PrimeNG v21's runtime dock CSS; sizes are its measured
+   values. The glass panel (white at 10% / 20%) is PrimeNG's own and stays;
+   the keyboard focus ring reads the brand primary and border tokens.
+   ===================================================================== */
+
+.p-dock {
+  --p-dock-item-border-radius: 4px;
+  --p-dock-item-padding: 0.5rem;
+  --p-dock-item-size: 3rem;
+  --p-dock-item-focus-ring-width: 2px;
+  --p-dock-item-focus-ring-style: solid;
+  --p-dock-item-focus-ring-color: color-mix(
+    in srgb,
+    var(--color-mybky-primary-default) 30%,
+    transparent
+  );
+  --p-dock-item-focus-ring-offset: 2px;
+  --p-dock-item-focus-ring-shadow: 0 0 1px 4px var(--color-mybky-border-default);
+  --p-dock-background: rgba(255, 255, 255, 0.1);
+  --p-dock-border-color: rgba(255, 255, 255, 0.2);
+  --p-dock-padding: 0.5rem;
+  --p-dock-border-radius: 12px;
+}
+
+:is(.baps-ds-sampark, .baps-sampark) .p-dock,
+.p-dock:is(.baps-ds-sampark, .baps-sampark) {
+  --p-dock-item-focus-ring-width: 1px;
+  --p-dock-item-focus-ring-color: var(--color-sampark-primary-default);
+  --p-dock-item-focus-ring-shadow: 0 0 1px 4px
+    var(--color-sampark-border-default);
+}
+
+.p-dock {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.p-dock-list-container {
+  display: flex;
+  pointer-events: auto;
+  background: var(--p-dock-background);
+  border: 1px solid var(--p-dock-border-color);
+  padding: var(--p-dock-padding);
+  border-radius: var(--p-dock-border-radius);
+}
+
+.p-dock-list {
+  margin: 0px;
+  padding: 0px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none 0px;
+}
+
+.p-dock-item {
+  transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  padding: var(--p-dock-item-padding);
+  border-radius: var(--p-dock-item-border-radius);
+}
+
+.p-dock-item.p-focus {
+  box-shadow: var(--p-dock-item-focus-ring-shadow);
+  outline: var(--p-dock-item-focus-ring-width)
+    var(--p-dock-item-focus-ring-style) var(--p-dock-item-focus-ring-color);
+  outline-offset: var(--p-dock-item-focus-ring-offset);
+}
+
+.p-dock-item-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  width: var(--p-dock-item-size);
+  height: var(--p-dock-item-size);
+}
+
+.p-dock-top {
+  left: 0px;
+  top: 0px;
+  width: 100%;
+}
+
+.p-dock-bottom {
+  left: 0px;
+  bottom: 0px;
+  width: 100%;
+}
+
+.p-dock-right {
+  right: 0px;
+  top: 0px;
+  height: 100%;
+}
+
+.p-dock-right .p-dock-list {
+  flex-direction: column;
+}
+
+.p-dock-left {
+  left: 0px;
+  top: 0px;
+  height: 100%;
+}
+
+.p-dock-left .p-dock-list {
+  flex-direction: column;
+}
+
+.p-dock-mobile.p-dock-top .p-dock-list-container,
+.p-dock-mobile.p-dock-bottom .p-dock-list-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.p-dock-mobile.p-dock-top .p-dock-list-container .p-dock-list,
+.p-dock-mobile.p-dock-bottom .p-dock-list-container .p-dock-list {
+  margin: 0px auto;
+}
+
+.p-dock-mobile.p-dock-left .p-dock-list-container,
+.p-dock-mobile.p-dock-right .p-dock-list-container {
+  overflow-y: auto;
+  height: 100%;
+}
+
+.p-dock-mobile.p-dock-left .p-dock-list-container .p-dock-list,
+.p-dock-mobile.p-dock-right .p-dock-list-container .p-dock-list {
+  margin: auto 0px;
+}
+
+.p-dock-mobile .p-dock-list .p-dock-item {
+  transform: none;
+  margin: 0px;
+}
+
+/* The disabled state PrimeNG's base style gives Angular. */
+.p-dock .p-disabled {
+  opacity: var(--p-disabled-opacity, 0.6);
+  pointer-events: none;
+}
