@@ -80,3 +80,4 @@ export * from './lib/password/index.js';
 export * from './lib/input-otp/index.js';
 export * from './lib/priority/index.js';
 export * from './lib/steps/index.js';
+export * from './lib/tiered-menu/index.js';

@@ -1,0 +1,230 @@
+/* =====================================================================
+   Canonical tiered-menu skin shared by Angular (baps-tiered-menu >
+   p-tieredmenu) and React (BapsTieredMenu, no PrimeNG CSS loaded).
+
+   Structure is PrimeNG v21's runtime tieredmenu CSS; sizes are its measured
+   values. Slate defaults are kit tokens in both frameworks (user decision
+   2026-12-10): panel #fff = surface-card, border / separator #cbd5e1 =
+   border-default, ink #0f172a = text-primary, icons #475569 = text-muted,
+   active row #e2e8f0 = border-default. Hover, focus and the accent bar come
+   from overlay-list, as for every list overlay.
+
+   Rules are global (.p-tieredmenu…) because the popup portals to <body>;
+   the brand rides on the panel's own class list (baps-ds-sampark).
+   ===================================================================== */
+
+@use '../overlay-list/overlay-list';
+@use 'menu-base';
+
+.p-tieredmenu {
+  --p-tieredmenu-separator-border-color: var(--color-mybky-border-default);
+  --p-tieredmenu-submenu-icon-size: 0.875rem;
+  --p-tieredmenu-submenu-icon-color: var(--color-mybky-text-muted);
+  --p-tieredmenu-submenu-icon-focus-color: var(--color-mybky-text-muted);
+  --p-tieredmenu-submenu-icon-active-color: var(--color-mybky-text-muted);
+  --p-tieredmenu-submenu-mobile-indent: 1rem;
+  --p-tieredmenu-item-focus-background: var(--color-mybky-mono-50);
+  --p-tieredmenu-item-active-background: var(--color-mybky-border-default);
+  --p-tieredmenu-item-color: var(--color-mybky-text-primary);
+  --p-tieredmenu-item-focus-color: var(--color-mybky-text-primary);
+  --p-tieredmenu-item-active-color: var(--color-mybky-text-primary);
+  --p-tieredmenu-item-padding: 0.75rem 1rem;
+  --p-tieredmenu-item-border-radius: 0;
+  --p-tieredmenu-item-gap: 0.5rem;
+  --p-tieredmenu-item-icon-color: var(--color-mybky-text-muted);
+  --p-tieredmenu-item-icon-focus-color: var(--color-mybky-text-muted);
+  --p-tieredmenu-item-icon-active-color: var(--color-mybky-text-muted);
+  --p-tieredmenu-list-padding: 0.5rem 0;
+  --p-tieredmenu-list-gap: 0;
+  --p-tieredmenu-background: var(--color-mybky-surface-card);
+  --p-tieredmenu-border-color: var(--color-mybky-border-default);
+  --p-tieredmenu-color: var(--color-mybky-text-primary);
+  --p-tieredmenu-border-radius: 4px;
+  --p-tieredmenu-shadow:
+    0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14),
+    0 1px 10px 0 rgba(0, 0, 0, 0.12);
+  --p-tieredmenu-transition-duration: 0.2s;
+}
+
+:is(.baps-ds-sampark, .baps-sampark) .p-tieredmenu,
+.p-tieredmenu:is(.baps-ds-sampark, .baps-sampark) {
+  --p-tieredmenu-separator-border-color: var(--color-sampark-border-default);
+  --p-tieredmenu-submenu-icon-color: var(--color-sampark-text-muted);
+  --p-tieredmenu-submenu-icon-focus-color: var(--color-sampark-text-muted);
+  --p-tieredmenu-submenu-icon-active-color: var(--color-sampark-text-muted);
+  --p-tieredmenu-item-focus-background: var(--color-sampark-mono-10);
+  --p-tieredmenu-item-active-background: var(--color-sampark-border-default);
+  --p-tieredmenu-item-color: var(--color-sampark-text-primary);
+  --p-tieredmenu-item-focus-color: var(--color-sampark-text-primary);
+  --p-tieredmenu-item-active-color: var(--color-sampark-text-primary);
+  --p-tieredmenu-item-icon-color: var(--color-sampark-text-muted);
+  --p-tieredmenu-item-icon-focus-color: var(--color-sampark-text-muted);
+  --p-tieredmenu-item-icon-active-color: var(--color-sampark-text-muted);
+  --p-tieredmenu-background: var(--color-sampark-surface-card);
+  --p-tieredmenu-border-color: var(--color-sampark-border-default);
+  --p-tieredmenu-color: var(--color-sampark-text-primary);
+}
+
+.p-tieredmenu {
+  background: var(--p-tieredmenu-background);
+  color: var(--p-tieredmenu-color);
+  border: 1px solid var(--p-tieredmenu-border-color);
+  border-radius: var(--p-tieredmenu-border-radius);
+  min-width: 12.5rem;
+}
+
+.p-tieredmenu-root-list,
+.p-tieredmenu-submenu {
+  margin: 0px;
+  padding: var(--p-tieredmenu-list-padding);
+  list-style: none;
+  outline: none 0px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-tieredmenu-list-gap);
+}
+
+.p-tieredmenu-submenu {
+  position: absolute;
+  min-width: 100%;
+  z-index: 1;
+  background: var(--p-tieredmenu-background);
+  color: var(--p-tieredmenu-color);
+  border: 1px solid var(--p-tieredmenu-border-color);
+  border-radius: var(--p-tieredmenu-border-radius);
+  box-shadow: var(--p-tieredmenu-shadow);
+}
+
+.p-tieredmenu-item {
+  position: relative;
+}
+
+.p-tieredmenu-item-content {
+  transition:
+    background var(--p-tieredmenu-transition-duration),
+    color var(--p-tieredmenu-transition-duration);
+  border-radius: var(--p-tieredmenu-item-border-radius);
+  color: var(--p-tieredmenu-item-color);
+}
+
+.p-tieredmenu-item-link {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  overflow: hidden;
+  position: relative;
+  color: inherit;
+  padding: var(--p-tieredmenu-item-padding);
+  gap: var(--p-tieredmenu-item-gap);
+  user-select: none;
+  outline: none 0px;
+}
+
+.p-tieredmenu-item-label {
+  line-height: 1;
+}
+
+.p-tieredmenu-item-icon {
+  color: var(--p-tieredmenu-item-icon-color);
+}
+
+.p-tieredmenu-submenu-icon {
+  color: var(--p-tieredmenu-submenu-icon-color);
+  margin-left: auto;
+  font-size: var(--p-tieredmenu-submenu-icon-size);
+  width: var(--p-tieredmenu-submenu-icon-size);
+  height: var(--p-tieredmenu-submenu-icon-size);
+}
+
+.p-tieredmenu-submenu-icon:dir(rtl) {
+  margin-left: 0px;
+  margin-right: auto;
+}
+
+.p-tieredmenu-item.p-focus > .p-tieredmenu-item-content {
+  color: var(--p-tieredmenu-item-focus-color);
+  background: var(--p-tieredmenu-item-focus-background);
+}
+
+.p-tieredmenu-item.p-focus
+  > .p-tieredmenu-item-content
+  .p-tieredmenu-item-icon {
+  color: var(--p-tieredmenu-item-icon-focus-color);
+}
+
+.p-tieredmenu-item.p-focus
+  > .p-tieredmenu-item-content
+  .p-tieredmenu-submenu-icon {
+  color: var(--p-tieredmenu-submenu-icon-focus-color);
+}
+
+.p-tieredmenu-item:not(.p-disabled) > .p-tieredmenu-item-content:hover {
+  color: var(--p-tieredmenu-item-focus-color);
+  background: var(--p-tieredmenu-item-focus-background);
+}
+
+.p-tieredmenu-item:not(.p-disabled)
+  > .p-tieredmenu-item-content:hover
+  .p-tieredmenu-item-icon {
+  color: var(--p-tieredmenu-item-icon-focus-color);
+}
+
+.p-tieredmenu-item:not(.p-disabled)
+  > .p-tieredmenu-item-content:hover
+  .p-tieredmenu-submenu-icon {
+  color: var(--p-tieredmenu-submenu-icon-focus-color);
+}
+
+.p-tieredmenu-item-active > .p-tieredmenu-item-content {
+  color: var(--p-tieredmenu-item-active-color);
+  background: var(--p-tieredmenu-item-active-background);
+}
+
+.p-tieredmenu-item-active > .p-tieredmenu-item-content .p-tieredmenu-item-icon {
+  color: var(--p-tieredmenu-item-icon-active-color);
+}
+
+.p-tieredmenu-item-active
+  > .p-tieredmenu-item-content
+  .p-tieredmenu-submenu-icon {
+  color: var(--p-tieredmenu-submenu-icon-active-color);
+}
+
+.p-tieredmenu-separator {
+  border-block-start: 1px solid var(--p-tieredmenu-separator-border-color);
+}
+
+.p-tieredmenu-overlay {
+  box-shadow: var(--p-tieredmenu-shadow);
+  will-change: transform;
+}
+
+.p-tieredmenu-mobile .p-tieredmenu-submenu {
+  position: static;
+  box-shadow: none;
+  border: 0px;
+  padding-inline-start: var(--p-tieredmenu-submenu-mobile-indent);
+  padding-inline-end: 0px;
+}
+
+.p-tieredmenu-mobile .p-tieredmenu-submenu:dir(rtl) {
+  padding-inline-start: 0px;
+  padding-inline-end: var(--p-tieredmenu-submenu-mobile-indent);
+}
+
+.p-tieredmenu-mobile .p-tieredmenu-submenu-icon {
+  transition: transform 0.2s;
+  transform: rotate(90deg);
+}
+
+.p-tieredmenu-mobile
+  .p-tieredmenu-item-active
+  > .p-tieredmenu-item-content
+  .p-tieredmenu-submenu-icon {
+  transform: rotate(-90deg);
+}
+
+.p-tieredmenu-overlay {
+  border-color: transparent;
+}

@@ -1,0 +1,27 @@
+// PrimeNG base rules the menu family relies on. Angular gets them from the
+// PrimeNG theme's base style; React and plain-HTML pages load no PrimeNG CSS,
+// so without these a disabled item stayed clickable and full-opacity and the
+// item icons fell back to the inherited font size. Scoped to the menu roots.
+
+:is(.p-tieredmenu, .p-contextmenu, .p-menubar, .p-megamenu, .p-panelmenu) {
+  .p-disabled,
+  .p-disabled * {
+    cursor: default;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .p-disabled {
+    opacity: var(--p-disabled-opacity, 0.6);
+  }
+
+  .pi {
+    font-size: var(--p-icon-size, 1rem);
+  }
+
+  .p-icon {
+    display: inline-block;
+    vertical-align: baseline;
+    flex-shrink: 0;
+  }
+}
