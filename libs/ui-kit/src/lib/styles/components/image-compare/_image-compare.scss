@@ -1,13 +1,162 @@
 /* =====================================================================
-   PrimeNG ImageCompare — make the root a block (baps-image-compare).
+   Canonical image-compare skin shared by Angular
+   (baps-image-compare > p-imagecompare) and React / Next / Custom
+   (baps-image-compare > .p-imagecompare, no PrimeNG CSS loaded).
 
-   PrimeNG 21.1.3 gives `.p-imagecompare` `aspect-ratio: 16 / 9` and
-   positions both images absolutely, but the root is the `<p-imagecompare>`
-   custom element and stays `display: inline`, where aspect-ratio does not
-   apply. The box collapsed to the 20px of the range input (measured,
-   ImageCompare Basic story). As a block it takes the 16:9 PrimeNG intends.
+   Structure is PrimeNG v21's imagecompare CSS; sizes are its measured
+   values, per-brand focus ring width included. PrimeNG's slate focus halo
+   (#e2e8f0) is replaced by the kit border token (user decision 2026-12-10,
+   both frameworks).
+
+   The top image is clipped at --p-imagecompare-scope-x. Angular's PrimeNG
+   writes an inline clip-path on the image instead, which wins over this;
+   React and Custom set the variable on .p-imagecompare from the range
+   input's value, and :dir(rtl) mirrors it with no script.
+
+   PrimeNG 21.1.3 also leaves its root, the <p-imagecompare> element,
+   `display: inline`, where aspect-ratio does not apply: the box collapsed
+   to the 20px of the range input (measured, Basic story). As a block it
+   takes the 16:9 PrimeNG intends.
    ===================================================================== */
+
+:is(baps-image-compare, baps-imagecompare) {
+  display: block;
+  --p-imagecompare-handle-size: 20px;
+  --p-imagecompare-handle-hover-size: 40px;
+  --p-imagecompare-handle-background: rgba(255, 255, 255, 0.4);
+  --p-imagecompare-handle-hover-background: rgba(255, 255, 255, 0.6);
+  --p-imagecompare-handle-border-color: transparent;
+  --p-imagecompare-handle-hover-border-color: transparent;
+  --p-imagecompare-handle-border-width: 0;
+  --p-imagecompare-handle-border-style: solid;
+  --p-imagecompare-handle-border-radius: 50%;
+  --p-imagecompare-handle-transition-duration: 0.2s;
+  --p-imagecompare-handle-focus-ring-width: 2px;
+  --p-imagecompare-handle-focus-ring-style: solid;
+  --p-imagecompare-handle-focus-ring-color: rgba(255, 255, 255, 0.3);
+  --p-imagecompare-handle-focus-ring-offset: 2px;
+  --p-imagecompare-handle-focus-ring-shadow: 0 0 1px 4px
+    var(--color-mybky-border-default);
+}
+
+:is(baps-image-compare, baps-imagecompare, .p-imagecompare):is(
+    .baps-sampark,
+    .baps-ds-sampark *
+  ) {
+  --p-imagecompare-handle-focus-ring-width: 1px;
+  --p-imagecompare-handle-focus-ring-shadow: 0 0 1px 4px
+    var(--color-sampark-border-default);
+}
 
 .p-imagecompare {
   display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.p-imagecompare img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+.p-imagecompare img + img {
+  clip-path: polygon(
+    0 0,
+    var(--p-imagecompare-scope-x, 50%) 0,
+    var(--p-imagecompare-scope-x, 50%) 100%,
+    0 100%
+  );
+}
+
+.p-imagecompare:dir(rtl) img + img {
+  clip-path: polygon(
+    calc(100% - var(--p-imagecompare-scope-x, 50%)) 0,
+    100% 0,
+    100% 100%,
+    calc(100% - var(--p-imagecompare-scope-x, 50%)) 100%
+  );
+}
+
+.p-imagecompare-slider {
+  position: relative;
+  -webkit-appearance: none;
+  appearance: none;
+  width: calc(100% + var(--p-imagecompare-handle-size));
+  height: 100%;
+  margin-inline-start: calc(-1 * calc(var(--p-imagecompare-handle-size) / 2));
+  background-color: transparent;
+  outline: none;
+  transition: all var(--p-imagecompare-handle-transition-duration);
+}
+
+.p-imagecompare-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: var(--p-imagecompare-handle-size);
+  width: var(--p-imagecompare-handle-size);
+  background: var(--p-imagecompare-handle-background);
+  border: var(--p-imagecompare-handle-border-width) solid
+    var(--p-imagecompare-handle-border-color);
+  border-radius: var(--p-imagecompare-handle-border-radius);
+  background-size: contain;
+  cursor: ew-resize;
+  transition: all var(--p-imagecompare-handle-transition-duration);
+}
+
+.p-imagecompare-slider::-moz-range-thumb {
+  height: var(--p-imagecompare-handle-size);
+  width: var(--p-imagecompare-handle-size);
+  background: var(--p-imagecompare-handle-background);
+  border: var(--p-imagecompare-handle-border-width)
+    var(--p-imagecompare-handle-border-style)
+    var(--p-imagecompare-handle-border-color);
+  border-radius: var(--p-imagecompare-handle-border-radius);
+  background-size: contain;
+  cursor: ew-resize;
+}
+
+.p-imagecompare-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--p-imagecompare-handle-focus-ring-shadow);
+  outline: var(--p-imagecompare-handle-focus-ring-width)
+    var(--p-imagecompare-handle-focus-ring-style)
+    var(--p-imagecompare-handle-focus-ring-color);
+  outline-offset: var(--p-imagecompare-handle-focus-ring-offset);
+}
+
+.p-imagecompare-slider:focus-visible::-moz-range-thumb {
+  box-shadow: var(--p-imagecompare-handle-focus-ring-shadow);
+  outline: var(--p-imagecompare-handle-focus-ring-width)
+    var(--p-imagecompare-handle-focus-ring-style)
+    var(--p-imagecompare-handle-focus-ring-color);
+  outline-offset: var(--p-imagecompare-handle-focus-ring-offset);
+}
+
+.p-imagecompare-slider:hover {
+  width: calc(100% + var(--p-imagecompare-handle-hover-size));
+  margin-inline-start: calc(
+    -1 * calc(var(--p-imagecompare-handle-hover-size) / 2)
+  );
+}
+
+.p-imagecompare-slider:hover::-webkit-slider-thumb {
+  background: var(--p-imagecompare-handle-hover-background);
+  border-color: var(--p-imagecompare-handle-hover-border-color);
+  height: var(--p-imagecompare-handle-hover-size);
+  width: var(--p-imagecompare-handle-hover-size);
+}
+
+.p-imagecompare-slider:hover::-moz-range-thumb {
+  background: var(--p-imagecompare-handle-hover-background);
+  border-color: var(--p-imagecompare-handle-hover-border-color);
+  height: var(--p-imagecompare-handle-hover-size);
+  width: var(--p-imagecompare-handle-hover-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-imagecompare-slider,
+  .p-imagecompare-slider::-webkit-slider-thumb {
+    transition: none;
+  }
 }

@@ -91,6 +91,11 @@ const CASES = [
     story: 'components-image--preview',
     selector: 'baps-image',
   },
+  {
+    name: 'image-compare',
+    story: 'components-imagecompare--basic',
+    selector: 'baps-image-compare',
+  },
 ];
 
 /**
