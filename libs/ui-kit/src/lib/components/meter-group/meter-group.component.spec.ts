@@ -35,6 +35,14 @@ class Templated {
   items = ITEMS;
 }
 
+@Component({
+  imports: [BapsMeterGroup],
+  template: `<baps-meter-group brand="sampark" orientation="vertical" [value]="items" />`,
+})
+class Vertical {
+  items = ITEMS;
+}
+
 async function render<T>(type: new () => T) {
   const f = TestBed.createComponent(type);
   f.detectChanges();
@@ -72,5 +80,18 @@ describe('BapsMeterGroup', () => {
     expect(el.querySelector('.custom-label')?.textContent).toBe('2 items, 24%');
     expect(el.querySelector('.p-metergroup-label-list')).toBeNull();
     expect(el.querySelector('.custom-end')).not.toBeNull();
+  });
+
+  it('puts the Sampark class on the host, where meter-group.css reads it', async () => {
+    const f = await render(Vertical);
+    const host: HTMLElement = f.nativeElement.querySelector('baps-meter-group');
+    expect(host.classList.contains('baps-sampark')).toBe(true);
+  });
+
+  it('drops the height PrimeNG pins on a vertical root at first render', async () => {
+    const f = await render(Vertical);
+    const root: HTMLElement = f.nativeElement.querySelector('.p-metergroup');
+    expect(root.classList.contains('p-metergroup-vertical')).toBe(true);
+    expect(root.style.height).toBe('');
   });
 });

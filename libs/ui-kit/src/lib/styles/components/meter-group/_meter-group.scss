@@ -1,0 +1,135 @@
+/* =====================================================================
+   Canonical meter-group skin shared by Angular (baps-meter-group >
+   p-metergroup) and React / Next / Custom (baps-meter-group > .p-metergroup,
+   no PrimeNG CSS loaded).
+
+   Structure is PrimeNG v21's runtime metergroup CSS; sizes are its measured
+   values. The track is the kit border colour, not PrimeNG's slate #cbd5e1
+   (user decision 2026-12-10, both frameworks).
+
+   Segment colours are the caller's data (MeterItem.color). The four
+   --baps-meter-group-* variables are brand-aware defaults for them, so an
+   example reads right in either brand and outside PrimeNG, where
+   --p-primary-color and the --p-green-500 family do not exist.
+   ===================================================================== */
+
+:is(baps-meter-group, baps-metergroup) {
+  display: block;
+  --p-metergroup-gap: 1rem;
+  --p-metergroup-border-radius: 4px;
+  --p-metergroup-meters-background: var(--color-mybky-border-default);
+  --p-metergroup-meters-size: 0.5rem;
+  --p-metergroup-label-gap: 0.5rem;
+  --p-metergroup-label-marker-size: 0.5rem;
+  --p-metergroup-label-icon-size: 1rem;
+  --p-metergroup-label-list-vertical-gap: 0.5rem;
+  --p-metergroup-label-list-horizontal-gap: 1rem;
+  --baps-meter-group-primary: var(--color-mybky-primary-default);
+  --baps-meter-group-success: var(--color-mybky-state-success);
+  --baps-meter-group-warning: var(--color-mybky-state-warning);
+  --baps-meter-group-info: var(--color-mybky-state-info);
+}
+
+:is(baps-meter-group, baps-metergroup):is(.baps-sampark, .baps-ds-sampark *) {
+  --p-metergroup-meters-background: var(--color-sampark-border-default);
+  --baps-meter-group-primary: var(--color-sampark-primary-default);
+  --baps-meter-group-success: var(--color-sampark-state-success);
+  --baps-meter-group-warning: var(--color-sampark-state-warning);
+  --baps-meter-group-info: var(--color-sampark-state-info);
+}
+
+:is(baps-meter-group, baps-metergroup) {
+  .p-metergroup {
+    display: flex;
+    gap: var(--p-metergroup-gap);
+  }
+
+  .p-metergroup-meters {
+    display: flex;
+    background: var(--p-metergroup-meters-background);
+    border-radius: var(--p-metergroup-border-radius);
+  }
+
+  .p-metergroup-label-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+  }
+
+  .p-metergroup-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-metergroup-label-gap);
+  }
+
+  .p-metergroup-label-marker {
+    display: inline-flex;
+    width: var(--p-metergroup-label-marker-size);
+    height: var(--p-metergroup-label-marker-size);
+    border-radius: 100%;
+  }
+
+  .p-metergroup-label-icon {
+    font-size: var(--p-metergroup-label-icon-size);
+    width: var(--p-metergroup-label-icon-size);
+    height: var(--p-metergroup-label-icon-size);
+  }
+
+  .p-metergroup-horizontal {
+    flex-direction: column;
+  }
+
+  .p-metergroup-label-list-horizontal {
+    gap: var(--p-metergroup-label-list-horizontal-gap);
+  }
+
+  .p-metergroup-horizontal .p-metergroup-meters {
+    height: var(--p-metergroup-meters-size);
+  }
+
+  .p-metergroup-horizontal .p-metergroup-meter:first-of-type {
+    border-start-start-radius: var(--p-metergroup-border-radius);
+    border-end-start-radius: var(--p-metergroup-border-radius);
+  }
+
+  .p-metergroup-horizontal .p-metergroup-meter:last-of-type {
+    border-start-end-radius: var(--p-metergroup-border-radius);
+    border-end-end-radius: var(--p-metergroup-border-radius);
+  }
+
+  .p-metergroup-vertical {
+    flex-direction: row;
+  }
+
+  .p-metergroup-label-list-vertical {
+    flex-direction: column;
+    gap: var(--p-metergroup-label-list-vertical-gap);
+  }
+
+  .p-metergroup-vertical .p-metergroup-meters {
+    flex-direction: column;
+    width: var(--p-metergroup-meters-size);
+    /* PrimeNG says height: 100% and pins the root to its measured height so
+       the percentage resolves. The pin is taken before the icon font loads
+       (96px against a 104px legend), and React has no pin at all, so the bar
+       collapsed to 0. Stretching in the row needs neither. */
+    height: auto;
+    align-self: stretch;
+  }
+
+  .p-metergroup-vertical .p-metergroup-label-list {
+    align-items: flex-start;
+  }
+
+  .p-metergroup-vertical .p-metergroup-meter:first-of-type {
+    border-start-start-radius: var(--p-metergroup-border-radius);
+    border-start-end-radius: var(--p-metergroup-border-radius);
+  }
+
+  .p-metergroup-vertical .p-metergroup-meter:last-of-type {
+    border-end-start-radius: var(--p-metergroup-border-radius);
+    border-end-end-radius: var(--p-metergroup-border-radius);
+  }
+}

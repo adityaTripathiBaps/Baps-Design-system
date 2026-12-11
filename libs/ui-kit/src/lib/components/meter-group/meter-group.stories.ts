@@ -24,22 +24,22 @@ const STORAGE: MeterItem[] = [
   {
     label: 'Apps',
     value: 14,
-    color: 'var(--p-primary-color)',
+    color: 'var(--baps-meter-group-primary)',
     icon: 'pi pi-table',
   },
   {
     label: 'Messages',
     value: 16,
-    color: 'var(--p-green-500)',
+    color: 'var(--baps-meter-group-success)',
     icon: 'pi pi-inbox',
   },
   {
     label: 'Media',
     value: 24,
-    color: 'var(--p-amber-500)',
+    color: 'var(--baps-meter-group-warning)',
     icon: 'pi pi-image',
   },
-  { label: 'System', value: 10, color: 'var(--p-sky-500)', icon: 'pi pi-cog' },
+  { label: 'System', value: 10, color: 'var(--baps-meter-group-info)', icon: 'pi pi-cog' },
 ];
 
 /** Its args drive the Controls panel; the other stories are fixed examples. */
@@ -78,7 +78,7 @@ export const Basic: Story = {
   render: () => ({
     props: {
       value: [
-        { label: 'Space used', value: 15, color: 'var(--p-primary-color)' },
+        { label: 'Space used', value: 15, color: 'var(--baps-meter-group-primary)' },
       ],
     },
     template: `<baps-meter-group ariaLabel="Storage" [value]="value" />`,

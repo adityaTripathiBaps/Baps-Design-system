@@ -1,9 +1,12 @@
 import {
+  AfterViewInit,
   Component,
   ContentChildren,
+  ElementRef,
   Input,
   QueryList,
   TemplateRef,
+  ViewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { PrimeTemplate, SharedModule } from 'primeng/api';
@@ -17,7 +20,7 @@ export type { MeterItem };
  * baps-meter-group — several values shown as segments of one bar, with a
  * legend. Wraps PrimeNG MeterGroup (primeng.dev/metergroup). Each item is
  * `{ label, value, color, icon }`; give `color` a kit token such as
- * `var(--p-primary-color)`.
+ * `var(--baps-meter-group-primary)`.
  *
  * Templates: `label`, `meter`, `start`, `end`, `icon`, written as
  * `pTemplate` inside the tag. They are re-declared under PrimeNG's `#name`
@@ -120,9 +123,12 @@ export type { MeterItem };
       }
     </p-metergroup>
   `,
-  host: { style: 'display: block' },
+  host: {
+    style: 'display: block',
+    '[class.baps-sampark]': "brand === 'sampark'",
+  },
 })
-export class BapsMeterGroup {
+export class BapsMeterGroup implements AfterViewInit {
   @Input() value: MeterItem[] = [];
   @Input() min = 0;
   @Input() max = 100;
@@ -140,6 +146,18 @@ export class BapsMeterGroup {
   @Input() brand: BapsBrand = injectBapsBrand();
 
   @ContentChildren(PrimeTemplate) templates?: QueryList<PrimeTemplate>;
+
+  @ViewChild(MeterGroup, { read: ElementRef })
+  private readonly root?: ElementRef<HTMLElement>;
+
+  /**
+   * PrimeNG 21.1.3 pins a vertical meter's root to its height at first render,
+   * taken before the icon font loads, so the legend overflows by a line-gap.
+   * meter-group.css stretches the bar instead, so the pin is dropped.
+   */
+  ngAfterViewInit(): void {
+    if (this.root) this.root.nativeElement.style.height = '';
+  }
 
   tpl(type: string): TemplateRef<unknown> | undefined {
     return this.templates?.find((t) => t.getType() === type)?.template;

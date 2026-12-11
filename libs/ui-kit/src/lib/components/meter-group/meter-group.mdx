@@ -20,12 +20,12 @@ Use it when the parts of one total matter, such as storage by type. For a single
 
 ```ts
 usage: MeterItem[] = [
-  { label: 'Apps', value: 14, color: 'var(--p-primary-color)', icon: 'pi pi-table' },
-  { label: 'Media', value: 24, color: 'var(--p-amber-500)', icon: 'pi pi-image' },
+  { label: 'Apps', value: 14, color: 'var(--baps-meter-group-primary)', icon: 'pi pi-table' },
+  { label: 'Media', value: 24, color: 'var(--baps-meter-group-warning)', icon: 'pi pi-image' },
 ];
 ```
 
-Take each `color` from the preset (`var(--p-primary-color)`, `var(--p-green-500)`…) so it follows the brand. Do not rely on colour alone: the legend label is what names a segment.
+Take each `color` from the kit, which defines four brand-aware segment colours (`var(--baps-meter-group-primary)`, `var(--baps-meter-group-success)`, `-warning`, `-info`) so it follows the brand. Do not rely on colour alone: the legend label is what names a segment.
 
 ## Examples
 
