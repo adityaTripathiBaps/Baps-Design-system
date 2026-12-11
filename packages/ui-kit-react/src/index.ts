@@ -87,3 +87,4 @@ export * from './lib/menubar/index.js';
 export * from './lib/mega-menu/index.js';
 export * from './lib/panel-menu/index.js';
 export * from './lib/dock/index.js';
+export * from './lib/carousel/index.js';

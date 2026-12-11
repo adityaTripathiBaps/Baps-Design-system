@@ -1,0 +1,233 @@
+/* =====================================================================
+   Canonical carousel skin shared by Angular (baps-carousel > p-carousel)
+   and React (BapsCarousel, no PrimeNG CSS loaded).
+
+   Structure is PrimeNG v21's runtime carousel CSS plus the Material
+   preset's dot halo; sizes are its measured values. Slate defaults are kit
+   tokens in both frameworks (user decision 2026-12-10). The arrows are
+   PrimeNG secondary text rounded buttons: Angular draws them with the
+   button theme, React with the rules at the end, both from the button
+   tokens (sizes, ink and hover tint measured equal per brand).
+   ===================================================================== */
+
+.p-carousel {
+  --p-carousel-indicator-width: 1.25rem;
+  --p-carousel-indicator-height: 1.25rem;
+  --p-carousel-indicator-border-radius: 50%;
+  --p-carousel-indicator-focus-ring-width: 0;
+  --p-carousel-indicator-focus-ring-style: none;
+  --p-carousel-indicator-focus-ring-offset: 0;
+  --p-carousel-indicator-focus-ring-shadow: none;
+  --p-carousel-indicator-list-padding: 1rem;
+  --p-carousel-indicator-list-gap: 1rem;
+  --p-carousel-content-gap: 0.25rem;
+  --p-carousel-transition-duration: 0.2s;
+  --p-carousel-indicator-background: var(--color-mybky-border-default);
+  --p-carousel-indicator-hover-background: var(--color-mybky-border-default);
+  --p-carousel-indicator-active-background: var(--color-mybky-primary-default);
+  /* The Material hover / focus halo around a dot (was PrimeNG's slate ink). */
+  --baps-carousel-ink: var(--color-mybky-text-primary);
+  /* Prev / next arrows: PrimeNG's secondary, text, rounded p-button. */
+  --baps-carousel-nav-size: 2.25rem;
+  --baps-carousel-nav-color: var(--button-mybky-secondary-ghost-text);
+  --baps-carousel-nav-hover-background: var(
+    --button-mybky-secondary-ghost-hover
+  );
+  --baps-carousel-nav-focus-ring: 2px solid var(--color-mybky-text-secondary);
+}
+
+:is(.baps-ds-sampark, .baps-sampark) .p-carousel,
+.p-carousel:is(.baps-ds-sampark, .baps-sampark) {
+  --p-carousel-indicator-background: var(--color-sampark-border-default);
+  --p-carousel-indicator-hover-background: var(--color-sampark-border-default);
+  --p-carousel-indicator-active-background: var(
+    --color-sampark-primary-default
+  );
+  --baps-carousel-ink: var(--color-sampark-text-primary);
+  --baps-carousel-nav-size: var(--button-sampark-height-default);
+  --baps-carousel-nav-color: var(--button-sampark-secondary-ghost-text);
+  --baps-carousel-nav-hover-background: var(--color-sampark-mono-alpha4);
+  --baps-carousel-nav-focus-ring: 1px solid var(--color-sampark-primary-default);
+}
+
+.p-carousel {
+  display: flex;
+  flex-direction: column;
+}
+
+.p-carousel-content-container {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.p-carousel-content {
+  display: flex;
+  flex-direction: row;
+  gap: var(--p-carousel-content-gap);
+}
+
+.p-carousel-content:dir(rtl) {
+  flex-direction: row-reverse;
+}
+
+.p-carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.p-carousel-item-list {
+  display: flex;
+  flex-direction: row;
+}
+
+.p-carousel-item-list:dir(rtl) {
+  flex-direction: row-reverse;
+}
+
+.p-carousel-prev-button,
+.p-carousel-next-button {
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.p-carousel-indicator-list {
+  display: flex;
+  flex-flow: wrap;
+  justify-content: center;
+  padding: var(--p-carousel-indicator-list-padding);
+  gap: var(--p-carousel-indicator-list-gap);
+  margin: 0px;
+  list-style: none;
+}
+
+.p-carousel-indicator-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--p-carousel-indicator-background);
+  width: var(--p-carousel-indicator-width);
+  height: var(--p-carousel-indicator-height);
+  border: 0px;
+  transition:
+    background var(--p-carousel-transition-duration),
+    color var(--p-carousel-transition-duration),
+    outline-color var(--p-carousel-transition-duration),
+    box-shadow var(--p-carousel-transition-duration);
+  outline-color: transparent;
+  border-radius: var(--p-carousel-indicator-border-radius);
+  padding: 0px;
+  margin: 0px;
+  user-select: none;
+  cursor: pointer;
+}
+
+.p-carousel-indicator-button:focus-visible {
+  box-shadow: var(--p-carousel-indicator-focus-ring-shadow);
+  outline: var(--p-carousel-indicator-focus-ring-width)
+    var(--p-carousel-indicator-focus-ring-style)
+    var(--p-carousel-indicator-focus-ring-color);
+  outline-offset: var(--p-carousel-indicator-focus-ring-offset);
+}
+
+.p-carousel-indicator-button:hover {
+  background: var(--p-carousel-indicator-hover-background);
+}
+
+.p-carousel-indicator-active .p-carousel-indicator-button {
+  background: var(--p-carousel-indicator-active-background);
+}
+
+.p-carousel-vertical .p-carousel-content {
+  flex-direction: column;
+}
+
+.p-carousel-vertical .p-carousel-item-list {
+  flex-direction: column;
+  height: 100%;
+}
+
+.p-items-hidden .p-carousel-item {
+  visibility: hidden;
+}
+
+.p-items-hidden .p-carousel-item.p-carousel-item-active {
+  visibility: visible;
+}
+
+.p-carousel-indicator-button:hover {
+  box-shadow: 0 0 1px 10px
+    color-mix(in srgb, var(--baps-carousel-ink), transparent 96%);
+}
+
+.p-carousel-indicator-button:focus-visible {
+  box-shadow: 0 0 1px 10px
+    color-mix(in srgb, var(--baps-carousel-ink), transparent 96%);
+}
+
+.p-carousel-indicator-active .p-carousel-indicator-button:hover {
+  box-shadow: 0 0 1px 10px
+    color-mix(
+      in srgb,
+      var(--p-carousel-indicator-active-background),
+      transparent 92%
+    );
+}
+
+.p-carousel-indicator-active .p-carousel-indicator-button:focus-visible {
+  box-shadow: 0 0 1px 10px
+    color-mix(
+      in srgb,
+      var(--p-carousel-indicator-active-background),
+      transparent 84%
+    );
+}
+
+/* Prev / next arrows. Angular: the <button> inside p-button; React: the
+   button itself. */
+.p-carousel-content .p-button.p-button-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  width: var(--baps-carousel-nav-size);
+  height: var(--baps-carousel-nav-size);
+  padding: 0.5rem 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--baps-carousel-nav-color);
+  font: inherit;
+  outline-color: transparent;
+  transition:
+    background var(--p-carousel-transition-duration),
+    color var(--p-carousel-transition-duration),
+    border-color var(--p-carousel-transition-duration),
+    outline-color var(--p-carousel-transition-duration),
+    box-shadow var(--p-carousel-transition-duration);
+}
+
+.p-carousel-content .p-button.p-button-text:not(:disabled):hover {
+  background: var(--baps-carousel-nav-hover-background);
+}
+
+.p-carousel-content .p-button.p-button-text:focus-visible {
+  outline: var(--baps-carousel-nav-focus-ring);
+  outline-offset: 2px;
+}
+
+.p-carousel-content .p-button .p-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* PrimeNG's base disabled state: the arrow at either end of a non-circular
+   carousel. */
+.p-carousel .p-disabled {
+  opacity: var(--p-disabled-opacity, 0.6);
+  pointer-events: none;
+  cursor: default;
+}
