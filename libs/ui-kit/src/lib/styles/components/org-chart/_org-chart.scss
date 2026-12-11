@@ -1,5 +1,5 @@
 /* =====================================================================
-   PrimeNG OrganizationChart — brand colours (baps-organizationchart).
+   PrimeNG OrganizationChart skin (baps-organizationchart, BapsOrganizationChart).
 
    The Material base drew nodes, connectors and toggles in slate (#cbd5e1
    borders, #0f172a text) in both brands (measured, OrgChart stories). Only
@@ -9,27 +9,75 @@
    ===================================================================== */
 
 .p-organizationchart {
-  --p-organizationchart-node-border-color: var(--color-mybky-border-default, #e4ecf1);
-  --p-organizationchart-connector-color: var(--color-mybky-border-default, #e4ecf1);
-  --p-organizationchart-node-toggle-button-border-color: var(--color-mybky-border-default, #e4ecf1);
+  --p-organizationchart-node-border-color: var(
+    --color-mybky-border-default,
+    #e4ecf1
+  );
+  --p-organizationchart-connector-color: var(
+    --color-mybky-border-default,
+    #e4ecf1
+  );
+  --p-organizationchart-node-toggle-button-border-color: var(
+    --color-mybky-border-default,
+    #e4ecf1
+  );
   --p-organizationchart-node-color: var(--color-mybky-text-primary, #181b1d);
-  --p-organizationchart-node-hover-color: var(--color-mybky-text-primary, #181b1d);
-  --p-organizationchart-node-hover-background: var(--color-mybky-mono-100, #eff1f3);
-  --p-organizationchart-node-toggle-button-color: var(--color-mybky-text-secondary, #2b2f32);
-  --p-organizationchart-node-toggle-button-hover-color: var(--color-mybky-text-primary, #181b1d);
-  --p-organizationchart-node-toggle-button-hover-background: var(--color-mybky-mono-100, #eff1f3);
+  --p-organizationchart-node-hover-color: var(
+    --color-mybky-text-primary,
+    #181b1d
+  );
+  --p-organizationchart-node-hover-background: var(
+    --color-mybky-mono-100,
+    #eff1f3
+  );
+  --p-organizationchart-node-toggle-button-color: var(
+    --color-mybky-text-secondary,
+    #2b2f32
+  );
+  --p-organizationchart-node-toggle-button-hover-color: var(
+    --color-mybky-text-primary,
+    #181b1d
+  );
+  --p-organizationchart-node-toggle-button-hover-background: var(
+    --color-mybky-mono-100,
+    #eff1f3
+  );
 }
 
 :is(.p-organizationchart.baps-sampark, .baps-ds-sampark .p-organizationchart) {
-  --p-organizationchart-node-border-color: var(--color-sampark-border-default, #e1e0e0);
-  --p-organizationchart-connector-color: var(--color-sampark-border-default, #e1e0e0);
-  --p-organizationchart-node-toggle-button-border-color: var(--color-sampark-border-default, #e1e0e0);
+  --p-organizationchart-node-border-color: var(
+    --color-sampark-border-default,
+    #e1e0e0
+  );
+  --p-organizationchart-connector-color: var(
+    --color-sampark-border-default,
+    #e1e0e0
+  );
+  --p-organizationchart-node-toggle-button-border-color: var(
+    --color-sampark-border-default,
+    #e1e0e0
+  );
   --p-organizationchart-node-color: var(--color-sampark-text-primary, #151414);
-  --p-organizationchart-node-hover-color: var(--color-sampark-text-primary, #151414);
-  --p-organizationchart-node-hover-background: var(--color-sampark-mono-20, #f3f2f2);
-  --p-organizationchart-node-toggle-button-color: var(--color-sampark-text-primary, #151414);
-  --p-organizationchart-node-toggle-button-hover-color: var(--color-sampark-text-primary, #151414);
-  --p-organizationchart-node-toggle-button-hover-background: var(--color-sampark-mono-20, #f3f2f2);
+  --p-organizationchart-node-hover-color: var(
+    --color-sampark-text-primary,
+    #151414
+  );
+  --p-organizationchart-node-hover-background: var(
+    --color-sampark-mono-20,
+    #f3f2f2
+  );
+  --p-organizationchart-node-toggle-button-color: var(
+    --color-sampark-text-primary,
+    #151414
+  );
+  --p-organizationchart-node-toggle-button-hover-color: var(
+    --color-sampark-text-primary,
+    #151414
+  );
+  --p-organizationchart-node-toggle-button-hover-background: var(
+    --color-sampark-mono-20,
+    #f3f2f2
+  );
 }
 
 /* Node accent: put `styleClass: 'baps-org-chart-node-primary'` on a node to
@@ -37,7 +85,209 @@
    class only; story and app templates cannot carry <style> (Angular strips
    it), so the accent lives here. */
 .p-organizationchart .p-organizationchart-node.baps-org-chart-node-primary {
-  border-color: var(--p-primary-color);
-  background: var(--p-primary-color);
-  color: var(--p-primary-contrast-color);
+  border-color: var(--p-primary-color, var(--baps-org-chart-accent));
+  background: var(--p-primary-color, var(--baps-org-chart-accent));
+  color: var(--p-primary-contrast-color, var(--baps-org-chart-accent-ink));
+}
+
+/* Geometry and the states the colour block above leaves out. Values are
+   PrimeNG v21's measured ones; colours are kit tokens. React (BapsOrganization
+   Chart, no PrimeNG CSS) needs these; Angular already resolves the same. */
+.p-organizationchart {
+  --p-organizationchart-connector-border-radius: 4px;
+  --p-organizationchart-connector-height: 24px;
+  --p-organizationchart-node-toggle-button-background: var(
+    --color-mybky-surface-card
+  );
+  --p-organizationchart-node-toggle-button-size: 1.75rem;
+  --p-organizationchart-node-toggle-button-border-radius: 50%;
+  --p-organizationchart-node-toggle-button-focus-ring-width: 2px;
+  --p-organizationchart-node-toggle-button-focus-ring-style: solid;
+  --p-organizationchart-node-toggle-button-focus-ring-color: color-mix(
+    in srgb,
+    var(--color-mybky-primary-default) 30%,
+    transparent
+  );
+  --p-organizationchart-node-toggle-button-focus-ring-offset: 2px;
+  --p-organizationchart-node-toggle-button-focus-ring-shadow: 0 0 1px 4px
+    var(--color-mybky-border-default);
+  --p-organizationchart-node-background: var(--color-mybky-surface-card);
+  --p-organizationchart-node-selected-background: color-mix(
+    in srgb,
+    var(--color-mybky-primary-default),
+    transparent 88%
+  );
+  --p-organizationchart-node-selected-color: var(--color-mybky-primary-hover);
+  --p-organizationchart-node-padding: 1rem 1.25rem;
+  --p-organizationchart-node-toggleable-padding: 1rem 1.25rem 1.5rem 1.25rem;
+  --p-organizationchart-node-border-radius: 4px;
+  --p-organizationchart-gutter: 0.75rem;
+  --p-organizationchart-transition-duration: 0.2s;
+  --baps-org-chart-accent: var(--color-mybky-primary-default);
+  --baps-org-chart-accent-ink: var(--color-mybky-surface-card);
+}
+
+:is(.p-organizationchart.baps-sampark, .baps-ds-sampark .p-organizationchart) {
+  --p-organizationchart-node-toggle-button-background: var(
+    --color-sampark-surface-card
+  );
+  --p-organizationchart-node-toggle-button-focus-ring-width: 1px;
+  --p-organizationchart-node-toggle-button-focus-ring-color: var(
+    --color-sampark-primary-default
+  );
+  --p-organizationchart-node-toggle-button-focus-ring-shadow: 0 0 1px 4px
+    var(--color-sampark-border-default);
+  --p-organizationchart-node-background: var(--color-sampark-surface-card);
+  --p-organizationchart-node-selected-background: color-mix(
+    in srgb,
+    var(--color-sampark-primary-default),
+    transparent 88%
+  );
+  --p-organizationchart-node-selected-color: var(--color-sampark-primary-hover);
+  --baps-org-chart-accent: var(--color-sampark-primary-default);
+  --baps-org-chart-accent-ink: var(--color-sampark-surface-card);
+}
+
+/* Structure: PrimeNG v21's runtime organizationchart CSS. */
+.p-organizationchart-table {
+  border-spacing: 0px;
+  border-collapse: separate;
+  margin: 0px auto;
+}
+
+.p-organizationchart-table > tbody > tr > td {
+  text-align: center;
+  vertical-align: top;
+  padding: 0 var(--p-organizationchart-gutter);
+}
+
+.p-organizationchart-node {
+  display: inline-block;
+  position: relative;
+  border: 1px solid var(--p-organizationchart-node-border-color);
+  background: var(--p-organizationchart-node-background);
+  color: var(--p-organizationchart-node-color);
+  padding: var(--p-organizationchart-node-padding);
+  border-radius: var(--p-organizationchart-node-border-radius);
+  transition:
+    background var(--p-organizationchart-transition-duration),
+    border-color var(--p-organizationchart-transition-duration),
+    color var(--p-organizationchart-transition-duration),
+    box-shadow var(--p-organizationchart-transition-duration);
+}
+
+.p-organizationchart-node:has(.p-organizationchart-node-toggle-button) {
+  padding: var(--p-organizationchart-node-toggleable-padding);
+}
+
+.p-organizationchart-node.p-organizationchart-node-selectable:not(
+    .p-organizationchart-node-selected
+  ):hover {
+  background: var(--p-organizationchart-node-hover-background);
+  color: var(--p-organizationchart-node-hover-color);
+}
+
+.p-organizationchart-node-selected {
+  background: var(--p-organizationchart-node-selected-background);
+  color: var(--p-organizationchart-node-selected-color);
+}
+
+.p-organizationchart-node-toggle-button {
+  position: absolute;
+  inset-block-end: calc(
+    -1 * calc(var(--p-organizationchart-node-toggle-button-size) / 2)
+  );
+  margin-inline-start: calc(
+    -1 * calc(var(--p-organizationchart-node-toggle-button-size) / 2)
+  );
+  z-index: 2;
+  inset-inline-start: 50%;
+  user-select: none;
+  cursor: pointer;
+  width: var(--p-organizationchart-node-toggle-button-size);
+  height: var(--p-organizationchart-node-toggle-button-size);
+  text-decoration: none;
+  background: var(--p-organizationchart-node-toggle-button-background);
+  color: var(--p-organizationchart-node-toggle-button-color);
+  border-radius: var(--p-organizationchart-node-toggle-button-border-radius);
+  border: 1px solid var(--p-organizationchart-node-toggle-button-border-color);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  outline-color: transparent;
+  transition:
+    background var(--p-organizationchart-transition-duration),
+    color var(--p-organizationchart-transition-duration),
+    border-color var(--p-organizationchart-transition-duration),
+    outline-color var(--p-organizationchart-transition-duration),
+    box-shadow var(--p-organizationchart-transition-duration);
+}
+
+.p-organizationchart-node-toggle-button:hover {
+  background: var(--p-organizationchart-node-toggle-button-hover-background);
+  color: var(--p-organizationchart-node-toggle-button-hover-color);
+}
+
+.p-organizationchart-node-toggle-button:focus-visible {
+  box-shadow: var(--p-organizationchart-node-toggle-button-focus-ring-shadow);
+  outline: var(--p-organizationchart-node-toggle-button-focus-ring-width)
+    var(--p-organizationchart-node-toggle-button-focus-ring-style)
+    var(--p-organizationchart-node-toggle-button-focus-ring-color);
+  outline-offset: var(
+    --p-organizationchart-node-toggle-button-focus-ring-offset
+  );
+}
+
+.p-organizationchart-node-toggle-button-icon {
+  position: relative;
+  inset-block-start: 1px;
+}
+
+.p-organizationchart-connector-down {
+  margin: 0px auto;
+  height: var(--p-organizationchart-connector-height);
+  width: 1px;
+  background: var(--p-organizationchart-connector-color);
+}
+
+.p-organizationchart-connector-right {
+  border-radius: 0px;
+}
+
+.p-organizationchart-connector-left {
+  border-radius: 0px;
+  border-inline-end: 1px solid var(--p-organizationchart-connector-color);
+}
+
+.p-organizationchart-connector-top {
+  border-block-start: 1px solid var(--p-organizationchart-connector-color);
+}
+
+.p-organizationchart-node-selectable {
+  cursor: pointer;
+}
+
+.p-organizationchart-connectors
+  :nth-child(1 of .p-organizationchart-connector-left) {
+  border-inline-end: 0px none;
+}
+
+.p-organizationchart-connectors
+  :nth-last-child(1 of .p-organizationchart-connector-left) {
+  border-start-end-radius: var(--p-organizationchart-connector-border-radius);
+}
+
+.p-organizationchart-connectors
+  :nth-child(1 of .p-organizationchart-connector-right) {
+  border-inline-start: 1px solid var(--p-organizationchart-connector-color);
+  border-start-start-radius: var(--p-organizationchart-connector-border-radius);
+}
+
+/* The theme's global icon box (1rem), which Angular takes from the theme;
+   :where keeps it at one class. */
+:where(.p-organizationchart) .p-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--p-icon-size, 1rem);
+  height: var(--p-icon-size, 1rem);
 }

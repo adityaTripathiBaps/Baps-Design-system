@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 implemented. Documentation snippets do not count.
 
-**Tracked total: 100 components — DONE: 90 — PARTIAL: 1 — NOT STARTED: 9 — BLOCKED: 0.**
+**Tracked total: 100 components — DONE: 91 — PARTIAL: 1 — NOT STARTED: 8 — BLOCKED: 0.**
 
 Re-counted from source 2026-12-10: every Angular component folder in
 `libs/ui-kit/src/lib/components` checked for a `packages/ui-kit-react/src/lib`
@@ -72,15 +72,15 @@ directory. The 2026-12-07 count (84) predates the 16 wrappers added since
 **14 components — DONE: 14.**
 
 - DONE: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob, ScrollPanel,
-  Splitter, IftaLabel, KeyFilter, InputMask, Password, InputOtp, Priority, ButtonGroup, MeterGroup, BlockUI, ScrollTop, Inplace, Image, Steps, ImageCompare, Terminal, TieredMenu, ContextMenu, Menubar, AutoComplete, MegaMenu, PanelMenu, Dock, Carousel, CascadeSelect.
+  Splitter, IftaLabel, KeyFilter, InputMask, Password, InputOtp, Priority, ButtonGroup, MeterGroup, BlockUI, ScrollTop, Inplace, Image, Steps, ImageCompare, Terminal, TieredMenu, ContextMenu, Menubar, AutoComplete, MegaMenu, PanelMenu, Dock, Carousel, CascadeSelect, OrgChart.
 
 ## Angular only — no React port
 
-**9 components — NOT STARTED: 9.** Each has an Angular wrapper, spec,
+**8 components — NOT STARTED: 8.** Each has an Angular wrapper, spec,
 story, docs page and snippets, but no React directory, export or test.
 
 - NOT STARTED: ColorPicker, ConfirmPopup,
-  DataView, Editor, OrderList, OrgChart, PickList, SpeedDial, Tree.
+  DataView, Editor, OrderList, PickList, SpeedDial, Tree.
 
 ### Current verified checkpoint
 
