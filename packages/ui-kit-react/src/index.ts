@@ -4,6 +4,7 @@ export * from './lib/avatar/avatar.js';
 export * from './lib/badge/badge.js';
 export * from './lib/badge/overlay-badge.js';
 export * from './lib/button/button.js';
+export * from './lib/button-group/index.js';
 export * from './lib/card/card.js';
 export * from './lib/checkbox/checkbox.js';
 export * from './lib/divider/divider.js';

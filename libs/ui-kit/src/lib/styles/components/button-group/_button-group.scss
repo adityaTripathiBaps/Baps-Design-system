@@ -1,3 +1,6 @@
+@use '../button/button';
+@use '../icon/icon';
+
 // baps-button-group. PrimeNG's ButtonGroup squares inner corners by counting
 // p-button siblings; inside baps-button-group the siblings are baps-button
 // hosts (each with its own p-button), so every button counted as first and
@@ -22,6 +25,31 @@
 }
 
 .p-buttongroup > baps-button .p-button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+// Framework-free group (React BapsButtonGroup, Custom tab): a role="group"
+// box of native .baps-button elements, same corner and border rules.
+.baps-button-group {
+  display: inline-flex;
+}
+
+.baps-button-group > .baps-button:not(:last-child) {
+  border-inline-end: 0 none;
+}
+
+.baps-button-group > .baps-button:not(:first-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.baps-button-group > .baps-button:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.baps-button-group > .baps-button:focus-visible {
   position: relative;
   z-index: 1;
 }

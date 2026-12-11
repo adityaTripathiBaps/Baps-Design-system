@@ -412,6 +412,34 @@
   background-color: transparent;
 }
 
+/* Primary has no border and white ink, so "keep the severity's border and
+   ink" left white text on nothing; MyBKY also kept its gradient image.
+   Measured on the Angular outlined primary: border and ink are the brand
+   colour, hover adds the brand's lightest tint. */
+.baps-button.baps-button--primary.baps-button--outlined {
+  background-image: none;
+  border-color: var(--color-mybky-blue-600, #5f78b8);
+  color: var(--color-mybky-blue-600, #5f78b8);
+}
+
+.baps-button.baps-button--primary.baps-button--outlined:hover:not(:disabled) {
+  background-image: none;
+  background-color: var(--color-mybky-blue-50, #eef0f8);
+}
+
+.baps-button.baps-sampark.baps-button--primary.baps-button--outlined,
+.baps-ds-sampark .baps-button.baps-button--primary.baps-button--outlined {
+  background-color: transparent;
+  border-color: var(--color-sampark-primary-60, #c96868);
+  color: var(--color-sampark-primary-60, #c96868);
+}
+
+.baps-button.baps-sampark.baps-button--primary.baps-button--outlined:hover:not(:disabled),
+.baps-ds-sampark
+  .baps-button.baps-button--primary.baps-button--outlined:hover:not(:disabled) {
+  background-color: var(--color-sampark-primary-0, #fbf4f4);
+}
+
 /* Link — MyBKY has no equivalent. Still a <button>, so it has no href: use a
    real anchor when the destination is a URL, the same caveat baps-link
    carries. */
