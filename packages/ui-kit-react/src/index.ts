@@ -19,6 +19,7 @@ export * from './lib/form-field/message.js';
 export * from './lib/form-field/textarea.js';
 export * from './lib/icon/icon.js';
 export * from './lib/indicator/indicator.js';
+export * from './lib/inplace/index.js';
 export * from './lib/input-group/input-group.js';
 export * from './lib/input-mask/index.js';
 export * from './lib/input-number/index.js';

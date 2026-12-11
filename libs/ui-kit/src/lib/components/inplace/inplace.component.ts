@@ -32,7 +32,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [preventClick]="preventClick!"
       [styleClass]="styleClass!"
       [closeIcon]="closeIcon!"
-      [closeAriaLabel]="closeAriaLabel!"
+      [closeAriaLabel]="closeAriaLabel"
       (onActivate)="onToggle(true, $event)"
       (onDeactivate)="onToggle(false, $event)"
     >
@@ -67,7 +67,8 @@ export class BapsInplace {
   @Input() preventClick?: boolean;
   @Input() styleClass?: string;
   @Input() closeIcon?: string;
-  @Input() closeAriaLabel?: string;
+  /** Accessible name of the close button; PrimeNG leaves it empty. */
+  @Input() closeAriaLabel = 'Close';
   @Input() brand: BapsBrand = injectBapsBrand();
 
   @Output() readonly activeChange = new EventEmitter<boolean>();

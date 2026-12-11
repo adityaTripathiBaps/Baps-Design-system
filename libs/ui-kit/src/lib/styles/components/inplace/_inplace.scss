@@ -1,0 +1,84 @@
+// The close button is the kit icon-only primary button in React / Custom.
+@use '../button/button';
+
+/* =====================================================================
+   Canonical inplace skin shared by Angular (baps-inplace > p-inplace) and
+   React / Next / Custom (baps-inplace > .p-inplace, no PrimeNG CSS loaded).
+
+   Structure is PrimeNG v21's inplace CSS; padding, radius and focus ring
+   are its measured per-brand values. PrimeNG's slate hover (#f1f5f9 fill,
+   #0f172a ink) and focus halo (#e2e8f0) are replaced by kit tokens
+   (user decision 2026-12-10, both frameworks).
+   ===================================================================== */
+
+baps-inplace {
+  display: block;
+  --p-inplace-padding: 0.5625rem 1rem;
+  --p-inplace-border-radius: 4px;
+  --p-inplace-transition-duration: 0.2s;
+  --p-inplace-display-hover-background: var(--color-mybky-surface-ground);
+  --p-inplace-display-hover-color: var(--color-mybky-text-primary);
+  --p-inplace-focus-ring-width: 2px;
+  --p-inplace-focus-ring-style: solid;
+  --p-inplace-focus-ring-color: color-mix(
+    in srgb,
+    var(--color-mybky-primary-default) 30%,
+    transparent
+  );
+  --p-inplace-focus-ring-offset: 2px;
+  --p-inplace-focus-ring-shadow: 0 0 1px 4px var(--color-mybky-border-default);
+}
+
+baps-inplace:is(.baps-sampark, .baps-ds-sampark *) {
+  --p-inplace-padding: 0.75rem 0.75rem;
+  --p-inplace-display-hover-background: var(--color-sampark-surface-ground);
+  --p-inplace-display-hover-color: var(--color-sampark-text-primary);
+  --p-inplace-focus-ring-width: 1px;
+  --p-inplace-focus-ring-color: var(--color-sampark-primary-default);
+  --p-inplace-focus-ring-shadow: 0 0 1px 4px
+    var(--color-sampark-border-default);
+}
+
+baps-inplace {
+  .p-inplace-display {
+    display: inline-block;
+    cursor: pointer;
+    border: 1px solid transparent;
+    padding: var(--p-inplace-padding);
+    border-radius: var(--p-inplace-border-radius);
+    transition:
+      background var(--p-inplace-transition-duration),
+      color var(--p-inplace-transition-duration),
+      outline-color var(--p-inplace-transition-duration),
+      box-shadow var(--p-inplace-transition-duration);
+    outline-color: transparent;
+  }
+
+  .p-inplace-display:not(.p-disabled):hover {
+    background: var(--p-inplace-display-hover-background);
+    color: var(--p-inplace-display-hover-color);
+  }
+
+  .p-inplace-display:focus-visible {
+    box-shadow: var(--p-inplace-focus-ring-shadow);
+    outline: var(--p-inplace-focus-ring-width) var(--p-inplace-focus-ring-style)
+      var(--p-inplace-focus-ring-color);
+    outline-offset: var(--p-inplace-focus-ring-offset);
+  }
+
+  .p-inplace-display.p-disabled {
+    cursor: default;
+    pointer-events: none;
+    user-select: none;
+    opacity: var(--p-disabled-opacity, 0.38);
+  }
+
+  .p-inplace-content {
+    display: block;
+  }
+
+  .baps-inplace__close-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}

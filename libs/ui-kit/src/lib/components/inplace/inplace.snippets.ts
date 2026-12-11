@@ -1,43 +1,138 @@
 /**
  * Framework snippets for the Inplace docs page, keyed by story export name.
  *
- * Angular only: there is no React port of baps-inplace yet.
+ * React / Next: BapsInplace from @org/ui-kit-react, PrimeNG Inplace's markup
+ * and behaviour, styled by inplace.css.
  *
- * Route B: no Custom tab. PrimeNG swaps the display for the content at
- * runtime on click; static markup would only ever show one of the two.
+ * Custom: both states as static markup. Swapping them is yours: on click or
+ * Enter on .p-inplace-display, replace it with .p-inplace-content, and back
+ * on close.
  */
-import type { SnippetSet } from '../../docs/snippet-setup';
+import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 
 export type { SnippetSet };
 
+const setup = (names: string, icons = false, state = false) => `${setupFor('inplace', icons, '@org/ui-kit-react/styles')}
+${state ? "\nimport { useState } from 'react';" : ''}
+import { ${names} } from '@org/ui-kit-react';`;
+
+const next = (source: string) =>
+  `'use client';\n\n${source.replace('export function Example()', 'export default function Example()')}`;
+
+const set = (react: string, primeng: string, custom: string): SnippetSet => ({
+  react,
+  next: next(react),
+  primeng,
+  custom,
+  interactive: true,
+});
+
+const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit…';
+
+const simple = (closable: boolean) => `${setup('BapsInplace')}
+
+export function Example() {
+  return (
+    <BapsInplace${closable ? '\n      closable\n      closeAriaLabel="Close"' : ''}
+      display="View Content"
+      content={<p style={{ margin: 0 }}>${LOREM}</p>}
+    />
+  );
+}`;
+
+const display = (inner: string) => `<baps-inplace>
+  <div aria-live="polite" class="p-inplace p-component">
+    <div class="p-inplace-display" tabindex="0" role="button">${inner}</div>
+  </div>
+</baps-inplace>`;
+
+const opened = (inner: string) => `<baps-inplace>
+  <div aria-live="polite" class="p-inplace p-component">
+    <div class="p-inplace-content">
+      ${inner}
+    </div>
+  </div>
+</baps-inplace>`;
+
+const TIMES_BUTTON = `<button type="button" aria-label="Close" class="baps-button baps-button--primary baps-button--icon-only">
+        <svg class="baps-inplace__close-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><!-- times glyph --></svg>
+      </button>`;
+
+const both = (closed: string, open: string) => `<!-- Before activation -->
+${display(closed)}
+
+<!-- Once active -->
+${opened(open)}`;
+
 export const inplaceSnippets: Record<string, SnippetSet> = {
-  Playground: {
-    primeng: `<baps-inplace [closable]="true" closeAriaLabel="Close">
+  Playground: set(
+    simple(true),
+    `<baps-inplace [closable]="true" closeAriaLabel="Close">
   <ng-template pTemplate="display">View Content</ng-template>
   <ng-template pTemplate="content">
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit…</p>
+    <p>${LOREM}</p>
   </ng-template>
 </baps-inplace>`,
-  },
-  Basic: {
-    primeng: `<baps-inplace>
+    both('View Content', `<p style="margin: 0">${LOREM}</p>
+      ${TIMES_BUTTON}`),
+  ),
+  Basic: set(
+    simple(false),
+    `<baps-inplace>
   <ng-template pTemplate="display">View Content</ng-template>
   <ng-template pTemplate="content">
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit…</p>
+    <p>${LOREM}</p>
   </ng-template>
 </baps-inplace>`,
-  },
-  Input: {
-    primeng: `<baps-inplace>
+    both('View Content', `<p style="margin: 0">${LOREM}</p>`),
+  ),
+  Input: set(
+    `${setup('BapsButton, BapsInplace, BapsInputText', true, true)}
+
+export function Example() {
+  const [text, setText] = useState('');
+  return (
+    <BapsInplace
+      display={text || 'Click to Edit'}
+      content={(close) => (
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+          <BapsInputText aria-label="Value" value={text} onChange={(e) => setText(e.target.value)} autoFocus />
+          <BapsButton variant="ghost" severity="secondary" icon={<i className="pi pi-times" />} aria-label="Close" onClick={close} />
+        </span>
+      )}
+    />
+  );
+}`,
+    `<baps-inplace>
   <ng-template pTemplate="display">{{ text || 'Click to Edit' }}</ng-template>
   <ng-template pTemplate="content" let-closeCallback="closeCallback">
     <input bapsInputText type="text" aria-label="Value" [(ngModel)]="text" autofocus />
     <baps-button icon="pi pi-times" [text]="true" severity="danger" ariaLabel="Close" (click)="closeCallback($event)" />
   </ng-template>
 </baps-inplace>`,
-  },
-  Image: {
-    primeng: `<baps-inplace>
+    `<!-- The field and button need input.css and button.css too (or the whole kit). -->
+${both('Click to Edit', `<span style="display: inline-flex; align-items: center; gap: var(--space-2)">
+        <input class="p-inputtext" type="text" aria-label="Value" />
+        <button type="button" aria-label="Close" class="baps-button baps-button--ghost-secondary baps-button--icon-only"><i class="pi pi-times" aria-hidden="true"></i></button>
+      </span>`)}`,
+  ),
+  Image: set(
+    `${setup('BapsInplace', true)}
+
+export function Example() {
+  return (
+    <BapsInplace
+      display={
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+          <i className="pi pi-search" aria-hidden="true" />
+          <span>View Picture</span>
+        </span>
+      }
+      content={<img src="/images/nature.jpg" alt="Nature" style={{ display: 'block', maxWidth: '100%', width: '24rem' }} />}
+    />
+  );
+}`,
+    `<baps-inplace>
   <ng-template pTemplate="display">
     <i class="pi pi-search"></i> <span>View Picture</span>
   </ng-template>
@@ -45,14 +140,45 @@ export const inplaceSnippets: Record<string, SnippetSet> = {
     <img src="/images/nature.jpg" alt="Nature" />
   </ng-template>
 </baps-inplace>`,
-  },
-  Lazy: {
-    primeng: `<!-- load() fetches the rows the first time the content opens -->
+    both(
+      `<span style="display: inline-flex; align-items: center; gap: var(--space-2)"><i class="pi pi-search" aria-hidden="true"></i><span>View Picture</span></span>`,
+      `<img src="/images/nature.jpg" alt="Nature" style="display: block; max-width: 100%; width: 24rem" />`,
+    ),
+  ),
+  Lazy: set(
+    `${setup('BapsInplace, BapsTable', false, true)}
+
+type Product = { code: string; name: string; category: string; quantity: number };
+
+const COLUMNS = [
+  { field: 'code', header: 'Code' },
+  { field: 'name', header: 'Name' },
+  { field: 'category', header: 'Category' },
+  { field: 'quantity', header: 'Quantity' },
+];
+
+export function Example() {
+  const [rows, setRows] = useState<Product[]>([]);
+  // fetchProducts() loads the rows the first time the content opens.
+  const load = () => {
+    if (rows.length === 0) fetchProducts().then(setRows);
+  };
+  return (
+    <BapsInplace
+      onActivate={load}
+      display="View Data"
+      content={<BapsTable columns={COLUMNS} value={rows} />}
+    />
+  );
+}`,
+    `<!-- load() fetches the rows the first time the content opens -->
 <baps-inplace (activated)="load()">
   <ng-template pTemplate="display">View Data</ng-template>
   <ng-template pTemplate="content">
     <baps-table [value]="rows">…</baps-table>
   </ng-template>
 </baps-inplace>`,
-  },
+    `<!-- Fetch and render the table when the content opens (table.css for its look). -->
+${both('View Data', '<!-- your table -->')}`,
+  ),
 };
