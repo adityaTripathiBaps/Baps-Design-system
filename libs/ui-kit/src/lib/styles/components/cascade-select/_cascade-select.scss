@@ -1,0 +1,314 @@
+@use '../select/select';
+@use '../select/select-sampark';
+@use '../input/input-sampark';
+@use '../overlay-list/overlay-list';
+
+/* =====================================================================
+   Canonical cascade-select structure shared by Angular
+   (baps-cascade-select > p-cascadeselect) and React / Next / Custom
+   (baps-cascade-select > .p-cascadeselect, no PrimeNG CSS loaded).
+
+   The look (field silhouette, states, panel, option rows) is the kit's
+   select skin, pulled in above; it already targets .p-cascadeselect in
+   both brands. What PrimeNG injects at runtime lives here: the trigger's
+   flex box and label, the panel frame, nested lists that fly out to the
+   right (or stack inline below the breakpoint, .p-cascadeselect-mobile-
+   active), option rows and group icons. Values are PrimeNG v21's, measured
+   in Storybook; its slate colours are written as kit tokens (user
+   decision 2026-12-10, both frameworks).
+
+   The panel is appended to <body>, outside baps-cascade-select, so the
+   variables are set on .p-cascadeselect-overlay too.
+   ===================================================================== */
+
+:is(baps-cascade-select, .p-cascadeselect-overlay) {
+  --p-cascadeselect-transition-duration: 0.2s;
+  --p-cascadeselect-background: var(--color-mybky-surface-card);
+  --p-cascadeselect-border-color: var(--color-mybky-border-default);
+  --p-cascadeselect-border-radius: 99px;
+  --p-cascadeselect-padding-x: 1rem;
+  --p-cascadeselect-padding-y: 0.5625rem;
+  --p-cascadeselect-placeholder-color: var(--color-mybky-text-muted);
+  --p-cascadeselect-dropdown-width: 2.5rem;
+  --p-cascadeselect-dropdown-color: var(--color-mybky-text-secondary);
+  --p-cascadeselect-dropdown-radius: 6px;
+  --p-cascadeselect-clear-icon-color: var(--color-mybky-text-secondary);
+  --p-cascadeselect-sm-font-size: 0.875rem;
+  --p-cascadeselect-sm-padding: 0.625rem;
+  --p-cascadeselect-lg-font-size: 1.125rem;
+  --p-cascadeselect-lg-padding: 0.825rem;
+  --p-cascadeselect-overlay-background: var(--color-mybky-surface-card);
+  --p-cascadeselect-overlay-border-color: var(--color-mybky-surface-card);
+  --p-cascadeselect-overlay-border-radius: 4px;
+  --p-cascadeselect-overlay-color: var(--color-mybky-text-primary);
+  --p-cascadeselect-overlay-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  --p-cascadeselect-list-padding: 0.5rem 0;
+  --p-cascadeselect-list-gap: 0;
+  --p-cascadeselect-list-mobile-indent: 1rem;
+  --p-cascadeselect-option-padding: 0.75rem 1rem;
+  --p-cascadeselect-option-border-radius: 0;
+  --p-cascadeselect-option-color: var(--color-mybky-text-primary);
+  --p-cascadeselect-option-icon-size: 0.875rem;
+  --p-cascadeselect-option-icon-color: var(--color-mybky-text-secondary);
+}
+
+:is(baps-cascade-select, .p-cascadeselect-overlay):is(
+    .baps-sampark,
+    .baps-ds-sampark,
+    .baps-ds-sampark *
+  ) {
+  --p-cascadeselect-background: var(--color-sampark-surface-card);
+  --p-cascadeselect-border-color: var(--color-sampark-border-default);
+  --p-cascadeselect-border-radius: 0.25rem;
+  --p-cascadeselect-padding-x: 0.75rem;
+  --p-cascadeselect-padding-y: 0.75rem;
+  --p-cascadeselect-placeholder-color: var(--color-sampark-text-placeholder);
+  --p-cascadeselect-dropdown-color: var(--color-sampark-text-secondary);
+  --p-cascadeselect-clear-icon-color: var(--color-sampark-text-secondary);
+  --p-cascadeselect-overlay-background: var(--color-sampark-surface-card);
+  --p-cascadeselect-overlay-border-color: var(--color-sampark-surface-card);
+  --p-cascadeselect-overlay-color: var(--color-sampark-text-primary);
+  --p-cascadeselect-option-color: var(--color-sampark-text-primary);
+  --p-cascadeselect-option-icon-color: var(--color-sampark-text-secondary);
+}
+
+baps-cascade-select {
+  display: block;
+}
+
+/* Full width of its container, as baps-select (the Angular wrapper says the same). */
+baps-cascade-select .p-cascadeselect {
+  width: 100%;
+}
+
+/* PrimeNG's visually-hidden helper: the focusable combobox input and the
+   live region sit inside the field, off screen. */
+:is(.p-cascadeselect, .p-cascadeselect-overlay) .p-hidden-accessible {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0;
+  pointer-events: none;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.p-cascadeselect {
+  display: inline-flex;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  background: var(--p-cascadeselect-background);
+  border: 1px solid var(--p-cascadeselect-border-color);
+  border-radius: var(--p-cascadeselect-border-radius);
+  outline-color: transparent;
+  transition:
+    background var(--p-cascadeselect-transition-duration),
+    color var(--p-cascadeselect-transition-duration),
+    border-color var(--p-cascadeselect-transition-duration),
+    outline-color var(--p-cascadeselect-transition-duration),
+    box-shadow var(--p-cascadeselect-transition-duration);
+}
+
+.p-cascadeselect.p-disabled {
+  opacity: 1;
+}
+
+.p-cascadeselect-fluid {
+  display: flex;
+}
+
+.p-cascadeselect-label {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  flex: 1 1 auto;
+  width: 1%;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  padding: var(--p-cascadeselect-padding-y) var(--p-cascadeselect-padding-x);
+  background: transparent;
+  border: 0 none;
+  outline: 0 none;
+}
+
+.p-cascadeselect-label.p-placeholder {
+  color: var(--p-cascadeselect-placeholder-color);
+}
+
+.p-cascadeselect-sm .p-cascadeselect-label {
+  font-size: var(--p-cascadeselect-sm-font-size);
+  padding: var(--p-cascadeselect-sm-padding);
+}
+
+.p-cascadeselect-lg .p-cascadeselect-label {
+  font-size: var(--p-cascadeselect-lg-font-size);
+  padding: var(--p-cascadeselect-lg-padding);
+}
+
+.p-cascadeselect-dropdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--p-cascadeselect-dropdown-color);
+  width: var(--p-cascadeselect-dropdown-width);
+  border-start-end-radius: var(--p-cascadeselect-dropdown-radius);
+  border-end-end-radius: var(--p-cascadeselect-dropdown-radius);
+}
+
+.p-cascadeselect-clear-icon {
+  align-self: center;
+  color: var(--p-cascadeselect-clear-icon-color);
+  inset-inline-end: var(--p-cascadeselect-dropdown-width);
+}
+
+/* React's clear is a real button; hug the glyph as PrimeNG's bare svg does. */
+button.p-cascadeselect-clear-icon {
+  display: inline-flex;
+}
+
+/* PrimeNG's .p-disabled * reset reaches the chevron; the label keeps its own cursor. */
+.p-cascadeselect.p-disabled .p-cascadeselect-dropdown {
+  cursor: default;
+}
+
+/* PrimeNG's base .p-icon box, which it injects at runtime. */
+:is(.p-cascadeselect, .p-cascadeselect-overlay) .p-icon {
+  display: inline-block;
+  vertical-align: baseline;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+.p-cascadeselect-sm .p-cascadeselect-dropdown .p-icon {
+  width: var(--p-cascadeselect-sm-font-size);
+  height: var(--p-cascadeselect-sm-font-size);
+}
+
+.p-cascadeselect-lg .p-cascadeselect-dropdown .p-icon {
+  width: var(--p-cascadeselect-lg-font-size);
+  height: var(--p-cascadeselect-lg-font-size);
+}
+
+.p-cascadeselect-overlay {
+  background: var(--p-cascadeselect-overlay-background);
+  color: var(--p-cascadeselect-overlay-color);
+  border: 1px solid var(--p-cascadeselect-overlay-border-color);
+  border-radius: var(--p-cascadeselect-overlay-border-radius);
+  box-shadow: var(--p-cascadeselect-overlay-shadow);
+}
+
+.p-cascadeselect-option-list {
+  display: none;
+  min-width: 100%;
+  position: absolute;
+  z-index: 1;
+}
+
+.p-cascadeselect-list {
+  min-width: 100%;
+  margin: 0;
+  list-style-type: none;
+  padding: var(--p-cascadeselect-list-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-cascadeselect-list-gap);
+}
+
+.p-cascadeselect-option {
+  cursor: pointer;
+  font-weight: normal;
+  white-space: nowrap;
+  border: 0 none;
+  color: var(--p-cascadeselect-option-color);
+  background: transparent;
+  border-radius: var(--p-cascadeselect-option-border-radius);
+}
+
+.p-cascadeselect-option-active {
+  overflow: visible;
+}
+
+.p-cascadeselect-option-active > .p-cascadeselect-option-list {
+  inset-inline-start: 100%;
+  inset-block-start: 0;
+}
+
+.p-cascadeselect-option-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  padding: var(--p-cascadeselect-option-padding);
+  border-radius: var(--p-cascadeselect-option-border-radius);
+  transition:
+    background var(--p-cascadeselect-transition-duration),
+    color var(--p-cascadeselect-transition-duration),
+    border-color var(--p-cascadeselect-transition-duration),
+    box-shadow var(--p-cascadeselect-transition-duration),
+    outline-color var(--p-cascadeselect-transition-duration);
+}
+
+.p-cascadeselect-group-icon {
+  display: inline-flex;
+  font-size: var(--p-cascadeselect-option-icon-size);
+  width: var(--p-cascadeselect-option-icon-size);
+  height: var(--p-cascadeselect-option-icon-size);
+  color: var(--p-cascadeselect-option-icon-color);
+}
+
+.p-cascadeselect-group-icon:dir(rtl) {
+  transform: rotate(180deg);
+}
+
+.p-cascadeselect-mobile-active .p-cascadeselect-option-list {
+  position: static;
+  box-shadow: none;
+  border: 0 none;
+  padding-inline-start: var(--p-cascadeselect-list-mobile-indent);
+  padding-inline-end: 0;
+}
+
+.p-cascadeselect-mobile-active .p-cascadeselect-group-icon {
+  transition: transform 0.2s;
+  transform: rotate(90deg);
+}
+
+.p-cascadeselect-mobile-active
+  .p-cascadeselect-option-active
+  > .p-cascadeselect-option-content
+  .p-cascadeselect-group-icon {
+  transform: rotate(-90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-cascadeselect-mobile-active .p-cascadeselect-group-icon {
+    transition: none;
+  }
+}
+
+/* React's loading glyph is an SVG; Angular's is the pi-spin font icon. Same 2s turn. */
+.p-cascadeselect-loading-icon {
+  animation: baps-cascadeselect-spin 2s linear infinite;
+}
+
+@keyframes baps-cascadeselect-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-cascadeselect-loading-icon {
+    animation: none;
+  }
+}

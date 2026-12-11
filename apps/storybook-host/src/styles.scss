@@ -117,6 +117,8 @@
 @use '../../../libs/ui-kit/src/lib/styles/components/terminal/terminal';
 /* AutoComplete — PrimeNG structure shared with React (baps-autocomplete). */
 @use '../../../libs/ui-kit/src/lib/styles/components/autocomplete/autocomplete';
+/* CascadeSelect — PrimeNG structure shared with React (baps-cascade-select). */
+@use '../../../libs/ui-kit/src/lib/styles/components/cascade-select/cascade-select';
 /* ButtonGroup — join corners across baps-button siblings (baps-button-group). */
 @use '../../../libs/ui-kit/src/lib/styles/components/button-group/button-group';
 /* Steps — canonical skin, shared with React BapsSteps. */
