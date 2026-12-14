@@ -1,0 +1,148 @@
+@use '../listbox/listbox';
+@use '../overlay-list/overlay-list';
+@use '../select/select';
+@use '../select/select-sampark';
+@use '../input/input';
+@use '../input/input-sampark';
+@use '../button/button';
+
+/* =====================================================================
+   Canonical order-list structure shared by Angular
+   (baps-orderlist > p-orderlist) and React / Next / Custom
+   (baps-orderlist > .p-orderlist, no PrimeNG CSS loaded).
+
+   The list is the kit listbox skin (listbox.css already targets
+   .p-orderlist) and its filter row the select skin; the move buttons are
+   .baps-button secondary icon-only in React and Custom, PrimeNG's
+   p-button-secondary in Angular. What PrimeNG injects at runtime lives
+   here: the row of controls and list, and the listbox's own structure.
+   Values are PrimeNG v21's, measured in Storybook.
+
+   PickList reuses the listbox rules below through its own partial.
+   ===================================================================== */
+
+baps-orderlist,
+baps-order-list {
+  display: block;
+}
+
+.p-orderlist {
+  display: flex;
+  gap: 1.125rem;
+}
+
+.p-orderlist .p-listbox {
+  flex: 1 1 auto;
+}
+
+/* controlsPosition="right". PrimeNG v21 accepts the input and renders nothing
+   for it, so the kit sets this class in both frameworks. */
+.p-orderlist.baps-orderlist-controls-right {
+  flex-direction: row-reverse;
+}
+
+.p-orderlist-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* PrimeNG's listbox structure, which it injects at runtime. */
+:is(.p-orderlist, .p-picklist) .p-listbox {
+  display: block;
+  color: var(--listbox-text);
+}
+
+:is(.p-orderlist, .p-picklist) .p-listbox-header {
+  align-items: center;
+}
+
+/* PrimeNG's visually-hidden helper: the filter's live region. */
+:is(.p-orderlist, .p-picklist) .p-hidden-accessible {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0;
+  pointer-events: none;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+:is(.p-orderlist, .p-picklist) .p-listbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  outline: 0 none;
+}
+
+:is(.p-orderlist, .p-picklist) .p-listbox-list-container {
+  overflow: auto;
+}
+
+:is(.p-orderlist, .p-picklist) .p-listbox-striped li:nth-child(even of .p-listbox-option) {
+  background: var(--p-listbox-option-striped-background);
+}
+
+:is(.p-orderlist, .p-picklist) .p-iconfield {
+  position: relative;
+  display: flex;
+}
+
+:is(.p-orderlist, .p-picklist) .p-iconfield .p-inputicon {
+  position: absolute;
+  top: 50%;
+  margin-top: -0.5rem;
+  inset-inline-end: 1rem;
+  line-height: 1;
+  /* PrimeNG's slate #475569, as the kit's muted text. */
+  color: var(--color-mybky-text-muted);
+}
+
+:is(.p-orderlist, .p-picklist):is(.baps-sampark, .baps-ds-sampark *) .p-iconfield .p-inputicon {
+  color: var(--color-sampark-text-muted);
+}
+
+:is(.p-orderlist, .p-picklist) .p-listbox-option {
+  overflow: hidden;
+}
+
+:is(.p-orderlist, .p-picklist) .p-inputicon .p-icon {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The move buttons. Angular draws PrimeNG's p-button: 8px block padding
+   round a 16px icon (35px tall), overflow hidden, and in both brands the
+   plain 0.38 dim when disabled; PrimeNG's preset, not the kit's Sampark
+   disabled fill, paints them there. React and Custom use .baps-button, so
+   it is matched here, scoped to the list controls. */
+:is(.p-orderlist-controls, .p-picklist-controls) .baps-button {
+  min-height: 0;
+  padding-block: 0.5rem;
+  /* PrimeNG's icon-only button measures 35px, a pixel over its box sum. */
+  height: 2.1875rem;
+  gap: 0;
+  overflow: hidden;
+}
+
+:is(.p-orderlist-controls, .p-picklist-controls) .baps-button .p-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+:is(.p-orderlist-controls, .p-picklist-controls) .baps-button.baps-button--secondary:disabled {
+  opacity: 0.38;
+}
+
+:is(.p-orderlist-controls, .p-picklist-controls)
+  :is(.baps-button.baps-sampark, .baps-ds-sampark .baps-button).baps-button--secondary:disabled {
+  background-color: var(--button-sampark-secondary-default, #ffffff);
+  border-color: var(--button-sampark-secondary-border, #e1e0e0);
+  color: var(--button-sampark-secondary-text, #151414);
+}

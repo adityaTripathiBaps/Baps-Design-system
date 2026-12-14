@@ -51,6 +51,7 @@ export * from './lib/split-button/index.js';
 export * from './lib/select/index.js';
 export * from './lib/autocomplete/index.js';
 export * from './lib/cascade-select/index.js';
+export * from './lib/order-list/index.js';
 export * from './lib/multi-select/index.js';
 export * from './lib/listbox/index.js';
 export * from './lib/tree-select/index.js';

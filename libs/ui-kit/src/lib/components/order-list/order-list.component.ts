@@ -22,6 +22,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   template: `
     <p-orderlist
       [class.baps-sampark]="brand === 'sampark'"
+      [class.baps-orderlist-controls-right]="controlsPosition === 'right'"
       [value]="value"
       [selection]="selection"
       [dataKey]="dataKey!"
@@ -65,6 +66,7 @@ export class BapsOrderList {
   @Input() selection: any[] = [];
   @Input() dataKey?: string;
   @Input() dragdrop = false;
+  /** PrimeNG v21 takes this input but never applies it; the kit does (order-list.css). */
   @Input() controlsPosition: 'left' | 'right' = 'left';
   @Input() filterBy?: string;
   @Input() filterPlaceholder?: string;
