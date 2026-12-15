@@ -123,6 +123,8 @@
 @use '../../../libs/ui-kit/src/lib/styles/components/order-list/order-list';
 /* ColorPicker — PrimeNG structure shared with React (baps-color-picker). */
 @use '../../../libs/ui-kit/src/lib/styles/components/color-picker/color-picker';
+/* ConfirmPopup — PrimeNG structure shared with React (p-confirmpopup on body). */
+@use '../../../libs/ui-kit/src/lib/styles/components/confirm-popup/confirm-popup';
 /* ButtonGroup — join corners across baps-button siblings (baps-button-group). */
 @use '../../../libs/ui-kit/src/lib/styles/components/button-group/button-group';
 /* Steps — canonical skin, shared with React BapsSteps. */

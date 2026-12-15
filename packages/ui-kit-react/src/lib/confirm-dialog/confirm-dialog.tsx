@@ -10,9 +10,18 @@ import {
 } from 'react';
 import { BapsDialog } from '../dialog/dialog.js';
 import { BapsButton, type BapsButtonSeverity } from '../button/button.js';
+import { BapsConfirmPopup } from '../confirm-popup/confirm-popup.js';
 
 export interface BapsConfirmOptions {
   key?: string;
+  /**
+   * The element that asked. With a target, BapsConfirmProvider opens a
+   * BapsConfirmPopup at it instead of the dialog, as baps-confirm-popup does
+   * in Angular.
+   */
+  target?: HTMLElement | null;
+  /** Popup only: which button takes focus on open. Default 'accept'. */
+  defaultFocus?: 'accept' | 'reject' | 'none';
   header?: ReactNode;
   message?: ReactNode;
   icon?: string;
@@ -299,7 +308,40 @@ export function BapsConfirmProvider({
   return (
     <ConfirmContext.Provider value={{ confirm: requestConfirm, close }}>
       {children}
-      {active && (
+      {active?.target && (
+        <BapsConfirmPopup
+          key={active.id}
+          target={active.target}
+          brand={brand}
+          appendTo={appendTo}
+          message={active.message}
+          icon={active.icon}
+          acceptLabel={active.acceptLabel}
+          rejectLabel={active.rejectLabel}
+          acceptIcon={active.acceptIcon}
+          rejectIcon={active.rejectIcon}
+          acceptVisible={active.acceptVisible}
+          rejectVisible={active.rejectVisible}
+          acceptSeverity={active.acceptSeverity}
+          rejectSeverity={active.rejectSeverity}
+          acceptButtonStyleClass={active.acceptButtonStyleClass}
+          rejectButtonStyleClass={active.rejectButtonStyleClass}
+          defaultFocus={active.defaultFocus}
+          closeOnEscape={active.closeOnEscape}
+          dismissable={active.dismissableMask !== false}
+          ariaLabel={active.ariaLabel}
+          onAccept={() => {
+            active.accept?.();
+            handleAccept();
+          }}
+          onReject={() => {
+            active.reject?.();
+            handleReject();
+          }}
+          onHide={handleReject}
+        />
+      )}
+      {active && !active.target && (
         <BapsConfirmDialog
           visible={true}
           brand={brand}

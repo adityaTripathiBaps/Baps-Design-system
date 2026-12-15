@@ -1,17 +1,128 @@
 /**
  * Framework snippets for the ConfirmPopup docs page, keyed by story export name.
  *
- * Angular only: there is no React port of baps-confirm-popup yet.
+ * React / Next: BapsConfirmProvider + useConfirm from @org/ui-kit-react. A
+ * confirm() with a `target` opens BapsConfirmPopup at that element, as
+ * baps-confirm-popup does for BapsConfirmationService in Angular. The
+ * Template example uses BapsConfirmPopup directly, with `content`.
  *
- * Route B: no Custom tab. The popup is opened by BapsConfirmationService and
- * positioned at its target at runtime; static markup has nothing to open it.
+ * Custom: the open popup as static markup. Placing it under its target
+ * (top / inset-inline-start, --p-confirmpopup-arrow-left), Escape, the
+ * outside click and returning focus are yours to wire.
  */
-import type { SnippetSet } from '../../docs/snippet-setup';
+import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 
 export type { SnippetSet };
 
+const setup = setupFor('confirm-popup', true, '@org/ui-kit-react/styles');
+
+const next = (react: string) => `'use client';\n\n${react.replace('export function Example()', 'export default function Example()')}`;
+
+/* ── React ──────────────────────────────────────────────────────────── */
+
+const basicReact = `${setup}
+
+import { BapsButton, BapsConfirmProvider, useConfirm } from '@org/ui-kit-react';
+
+function FamilyActions() {
+  const { confirm } = useConfirm();
+  return (
+    <>
+      <BapsButton
+        label="Save"
+        onClick={async (e) => {
+          const ok = await confirm({
+            target: e.currentTarget,
+            message: 'Save the changes to this family?',
+            icon: 'pi pi-exclamation-triangle',
+          });
+          if (ok) saveFamily();
+        }}
+      />
+      <BapsButton
+        label="Delete"
+        severity="danger"
+        outlined
+        onClick={async (e) => {
+          const ok = await confirm({
+            target: e.currentTarget,
+            message: 'Delete this visit note?',
+            icon: 'pi pi-info-circle',
+            acceptLabel: 'Delete',
+            rejectLabel: 'Cancel',
+            acceptSeverity: 'danger',
+          });
+          if (ok) deleteNote();
+        }}
+      />
+    </>
+  );
+}
+
+export function Example() {
+  return (
+    <BapsConfirmProvider>
+      <FamilyActions />
+    </BapsConfirmProvider>
+  );
+}
+
+function saveFamily() {}
+function deleteNote() {}`;
+
+const templateReact = `${setup}
+
+import { useState } from 'react';
+import { BapsButton, BapsConfirmPopup } from '@org/ui-kit-react';
+
+export function Example() {
+  const [target, setTarget] = useState<HTMLElement | null>(null);
+  return (
+    <>
+      <BapsButton label="Assign" severity="secondary" outlined onClick={(e) => setTarget(e.currentTarget)} />
+      <BapsConfirmPopup
+        target={target}
+        acceptLabel="Assign"
+        rejectLabel="Not now"
+        onAccept={assignFamilies}
+        onHide={() => setTarget(null)}
+        content={
+          <>
+            <i className="pi pi-users" aria-hidden="true" />
+            <p>Assign these 12 families to Mira Shah?</p>
+          </>
+        }
+      />
+    </>
+  );
+}
+
+function assignFamilies() {}`;
+
+/* ── Custom ─────────────────────────────────────────────────────────── */
+
+const custom = (body: string, reject: string, accept: string) => `<!-- Portalled to <body>, placed under the button that asked. -->
+<div role="alertdialog" class="p-confirmpopup p-component"
+     style="top: 120px; inset-inline-start: 16px; --p-confirmpopup-arrow-left: 0px">
+  <div class="p-confirmpopup-content">
+${body}
+  </div>
+  <div class="p-confirmpopup-footer">
+    <button type="button" class="baps-button baps-button--primary baps-button--s p-confirmpopup-reject-button">
+      <span class="baps-button__label">${reject}</span>
+    </button>
+    <button type="button" class="baps-button baps-button--primary baps-button--s p-confirmpopup-accept-button">
+      <span class="baps-button__label">${accept}</span>
+    </button>
+  </div>
+</div>`;
+
+/* ── Examples ───────────────────────────────────────────────────────── */
+
 export const confirmPopupSnippets: Record<string, SnippetSet> = {
   Basic: {
+    react: basicReact,
+    next: next(basicReact),
     primeng: `@Component({
   imports: [BapsConfirmPopup, BapsButton],
   template: \`
@@ -47,8 +158,17 @@ export class FamilyActions {
   private saveFamily(): void {}
   private deleteNote(): void {}
 }`,
+    custom: custom(
+      `    <i class="p-confirmpopup-icon pi pi-exclamation-triangle" aria-hidden="true"></i>
+    <span class="p-confirmpopup-message">Save the changes to this family?</span>`,
+      'No',
+      'Yes',
+    ),
+    interactive: true,
   },
   Template: {
+    react: templateReact,
+    next: next(templateReact),
     primeng: `<baps-confirm-popup key="assign">
   <ng-template pTemplate="content" let-c>
     <i class="pi pi-users"></i>
@@ -68,5 +188,12 @@ assign(event: Event): void {
     accept: () => this.assignFamilies(),
   });
 }`,
+    custom: custom(
+      `    <i class="pi pi-users" aria-hidden="true"></i>
+    <p>Assign these 12 families to Mira Shah?</p>`,
+      'Not now',
+      'Assign',
+    ),
+    interactive: true,
   },
 };

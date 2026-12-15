@@ -1,0 +1,155 @@
+@use '../button/button';
+
+/* =====================================================================
+   Canonical confirm-popup skin shared by Angular
+   (baps-confirm-popup > p-confirmpopup, panel portalled to <body>) and
+   React / Next / Custom (.p-confirmpopup portalled to <body>, no PrimeNG
+   CSS loaded).
+
+   Structure and geometry are PrimeNG v21's confirmpopup CSS and tokens:
+   10px gutter and arrow, 1.25rem arrow offset, 1rem padding, 1rem / 0.5rem
+   gaps, 4px radius. PrimeNG painted it slate (#0f172a text, a white border
+   that vanished on white); the colours are the kit popover's brand tokens
+   instead, the same floating-panel family, in both frameworks.
+
+   The panel lives on <body>, outside any brand host, so the Sampark scope is
+   the page class or the baps-ds-sampark class the component puts on it.
+   ===================================================================== */
+
+.p-confirmpopup {
+  --p-confirmpopup-background: var(--color-mybky-surface-card);
+  --p-confirmpopup-border-color: var(--color-mybky-border-default);
+  --p-confirmpopup-color: var(--color-mybky-text-primary);
+  --p-confirmpopup-border-radius: 4px;
+  --p-confirmpopup-shadow: 0 11px 15px -7px rgba(0, 0, 0, 0.2),
+    0 24px 38px 3px rgba(0, 0, 0, 0.14), 0 9px 46px 8px rgba(0, 0, 0, 0.12);
+  --p-confirmpopup-gutter: 10px;
+  --p-confirmpopup-arrow-offset: 1.25rem;
+  --p-confirmpopup-content-padding: 1rem;
+  --p-confirmpopup-content-gap: 1rem;
+  --p-confirmpopup-icon-size: 1.5rem;
+  --p-confirmpopup-icon-color: var(--color-mybky-text-primary);
+  --p-confirmpopup-footer-gap: 0.5rem;
+  --p-confirmpopup-footer-padding: 0 1rem 1rem 1rem;
+}
+
+.p-confirmpopup:is(.baps-ds-sampark, .baps-ds-sampark *) {
+  --p-confirmpopup-background: var(--color-sampark-surface-card);
+  --p-confirmpopup-border-color: var(--color-sampark-mono-40);
+  --p-confirmpopup-color: var(--color-sampark-text-primary);
+  --p-confirmpopup-icon-color: var(--color-sampark-text-primary);
+}
+
+.p-confirmpopup {
+  position: absolute;
+  margin-top: var(--p-confirmpopup-gutter);
+  top: 0;
+  left: 0;
+  background: var(--p-confirmpopup-background);
+  color: var(--p-confirmpopup-color);
+  border: 1px solid var(--p-confirmpopup-border-color);
+  border-radius: var(--p-confirmpopup-border-radius);
+  box-shadow: var(--p-confirmpopup-shadow);
+  will-change: transform;
+}
+
+.p-confirmpopup-content {
+  display: flex;
+  align-items: center;
+  padding: var(--p-confirmpopup-content-padding);
+  gap: var(--p-confirmpopup-content-gap);
+}
+
+.p-confirmpopup-icon {
+  font-size: var(--p-confirmpopup-icon-size);
+  width: var(--p-confirmpopup-icon-size);
+  height: var(--p-confirmpopup-icon-size);
+  color: var(--p-confirmpopup-icon-color);
+}
+
+.p-confirmpopup-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--p-confirmpopup-footer-gap);
+  padding: var(--p-confirmpopup-footer-padding);
+}
+
+.p-confirmpopup-footer button {
+  width: auto;
+}
+
+.p-confirmpopup-footer button:last-child {
+  margin: 0;
+}
+
+/* PrimeNG 21 adds p-confirm-popup-flipped while its CSS keys on
+   p-confirmpopup-flipped, so a popup flipped above its target kept its gap
+   and arrow on the wrong side. Both names match here. */
+:is(.p-confirmpopup-flipped, .p-confirm-popup-flipped) {
+  margin-block-start: calc(var(--p-confirmpopup-gutter) * -1);
+  margin-block-end: var(--p-confirmpopup-gutter);
+}
+
+.p-confirmpopup::after,
+.p-confirmpopup::before {
+  bottom: 100%;
+  left: calc(
+    var(--p-confirmpopup-arrow-offset) + var(--p-confirmpopup-arrow-left, 0px)
+  );
+  content: ' ';
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+}
+
+.p-confirmpopup::after {
+  border-width: calc(var(--p-confirmpopup-gutter) - 2px);
+  margin-left: calc(-1 * (var(--p-confirmpopup-gutter) - 2px));
+  border-style: solid;
+  border-color: transparent;
+  border-bottom-color: var(--p-confirmpopup-background);
+}
+
+.p-confirmpopup::before {
+  border-width: var(--p-confirmpopup-gutter);
+  margin-left: calc(-1 * var(--p-confirmpopup-gutter));
+  border-style: solid;
+  border-color: transparent;
+  border-bottom-color: var(--p-confirmpopup-border-color);
+}
+
+:is(.p-confirmpopup-flipped, .p-confirm-popup-flipped)::after,
+:is(.p-confirmpopup-flipped, .p-confirm-popup-flipped)::before {
+  bottom: auto;
+  top: 100%;
+}
+
+:is(.p-confirmpopup-flipped, .p-confirm-popup-flipped)::after {
+  border-bottom-color: transparent;
+  border-top-color: var(--p-confirmpopup-background);
+}
+
+:is(.p-confirmpopup-flipped, .p-confirm-popup-flipped)::before {
+  border-bottom-color: transparent;
+  border-top-color: var(--p-confirmpopup-border-color);
+}
+
+/* React / Custom footer buttons are the kit's baps-button--s. Angular draws
+   PrimeNG's small p-button here, measured: 7px / 16px padding (33px tall) in
+   MyBKY, 10px all round (39px) in Sampark. These rules size the kit button
+   to that box; colours stay the kit button's own. */
+.p-confirmpopup-footer .baps-button {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  padding: 7px 16px;
+  gap: 4px;
+}
+
+/* Outranks the kit's .baps-button.baps-sampark.baps-button--s fixed 28px. */
+.p-confirmpopup-footer .baps-button.baps-sampark.baps-button--s,
+.baps-ds-sampark .p-confirmpopup-footer .baps-button.baps-button--s {
+  height: auto;
+  padding: 10px;
+}
