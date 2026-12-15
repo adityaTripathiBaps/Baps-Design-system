@@ -121,6 +121,8 @@
 @use '../../../libs/ui-kit/src/lib/styles/components/cascade-select/cascade-select';
 /* OrderList — PrimeNG structure shared with React (baps-orderlist). */
 @use '../../../libs/ui-kit/src/lib/styles/components/order-list/order-list';
+/* ColorPicker — PrimeNG structure shared with React (baps-color-picker). */
+@use '../../../libs/ui-kit/src/lib/styles/components/color-picker/color-picker';
 /* ButtonGroup — join corners across baps-button siblings (baps-button-group). */
 @use '../../../libs/ui-kit/src/lib/styles/components/button-group/button-group';
 /* Steps — canonical skin, shared with React BapsSteps. */
