@@ -95,3 +95,4 @@ export * from './lib/carousel/index.js';
 export * from './lib/organization-chart/index.js';
 export * from './lib/speed-dial/index.js';
 export * from './lib/tree/index.js';
+export * from './lib/pick-list/index.js';

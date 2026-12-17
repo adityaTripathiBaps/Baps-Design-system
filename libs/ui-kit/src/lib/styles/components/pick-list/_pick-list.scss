@@ -1,0 +1,37 @@
+@use '../order-list/order-list';
+
+/* =====================================================================
+   Canonical pick-list structure shared by Angular
+   (baps-picklist > p-picklist) and React / Next / Custom
+   (baps-picklist > .p-picklist, no PrimeNG CSS loaded).
+
+   The lists, their filter row and the move buttons come from the
+   order-list partial (its rules already target .p-picklist); this adds
+   what PrimeNG's picklist style injects at runtime. The fallbacks are
+   PrimeNG v21's preset values, so Angular keeps reading its own tokens.
+   ===================================================================== */
+
+baps-picklist,
+baps-pick-list {
+  display: block;
+}
+
+.p-picklist {
+  display: flex;
+  gap: var(--p-picklist-gap, 1.125rem);
+}
+
+.p-picklist-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--p-picklist-controls-gap, 0.5rem);
+}
+
+.p-picklist-list-container {
+  flex: 1 1 50%;
+}
+
+.p-picklist .p-listbox {
+  height: 100%;
+}
