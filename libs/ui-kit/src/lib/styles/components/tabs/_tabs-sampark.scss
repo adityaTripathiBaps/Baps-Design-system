@@ -57,10 +57,9 @@
   font-weight: 600;
 }
 
-:is(p-tabs.baps-sampark, .baps-ds-sampark p-tabs) .p-tab:focus-visible {
-  box-shadow: 0 0 0 2px var(--shadow-sampark-input-focus, #f2f1f0);
-  outline: none;
-}
+/* Focus ring lives in _tabs.scss (2px inset, --baps-tabs-accent = maroon
+   here). The old rule put a whole shadow token in a colour slot, which made
+   the declaration invalid, and its outline:none then hid every ring. */
 
 :is(p-tabs.baps-sampark, .baps-ds-sampark p-tabs) .p-tab.p-disabled {
   color: var(--color-sampark-text-disabled, #bcb9b9);

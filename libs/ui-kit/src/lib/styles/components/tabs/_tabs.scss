@@ -1,0 +1,140 @@
+/* =====================================================================
+   libs/ui-kit/src/lib/styles/components/tabs/_tabs.scss
+   Tabs — MyBKY base, shared by Angular (p-tabs + bapsTabs) and React
+   (BapsTabs renders the same p-tabs / p-tablist / p-tab / p-tabpanels /
+   p-tabpanel elements, with no PrimeNG CSS loaded).
+
+   1. Colours. The PrimeNG preset painted MyBKY tabs in its slate ramp
+      (#cbd5e1 border, #0f172a text, #f1f5f9 hover). Those are swapped for
+      kit tokens through PrimeNG's own --p-tabs-* variables, so Angular and
+      React read the same values. Outside .baps-dark so the preset's dark
+      values survive.
+   2. Focus. The preset ships tab focus-ring width 0, so a keyboard user
+      could not see which tab had focus. A 2px inset ring (inset because the
+      tab list clips overflow) restores it in both frameworks.
+   3. React frame. Everything PrimeNG's base tabs style provides in Angular,
+      values measured from the Angular Tabs stories (2026-12-15). Wrapped in
+      :where() so it sits at zero specificity and the Sampark skin
+      (_tabs-sampark.scss) still wins in React.
+   ===================================================================== */
+
+/* ── 1. Colours ──────────────────────────────────────────────────────── */
+p-tabs:not(.baps-dark *) {
+  --baps-tabs-accent: var(--color-mybky-primary-default);
+  --p-tabs-tablist-background: var(--color-mybky-surface-card);
+  --p-tabs-tablist-border-color: var(--color-mybky-border-default);
+  --p-tabs-tab-border-color: var(--color-mybky-border-default);
+  --p-tabs-tab-hover-border-color: var(--color-mybky-border-default);
+  --p-tabs-tab-color: var(--color-mybky-text-primary);
+  --p-tabs-tab-hover-color: var(--color-mybky-text-primary);
+  --p-tabs-tab-hover-background: var(--color-mybky-mono-100);
+  --p-tabs-tab-active-color: var(--baps-tabs-accent);
+  --p-tabs-tab-active-border-color: var(--baps-tabs-accent);
+  --p-tabs-active-bar-background: var(--baps-tabs-accent);
+  --p-tabs-tabpanel-background: var(--color-mybky-surface-card);
+  --p-tabs-tabpanel-color: var(--color-mybky-text-primary);
+}
+
+:is(p-tabs.baps-sampark, .baps-ds-sampark p-tabs) {
+  --baps-tabs-accent: var(--color-sampark-primary-default);
+}
+
+/* ── 2. Focus ────────────────────────────────────────────────────────── */
+p-tabs .p-tab:not(.p-disabled):focus-visible {
+  outline: 2px solid var(--baps-tabs-accent, currentColor);
+  outline-offset: -2px;
+}
+
+/* ── 3. React frame ──────────────────────────────────────────────────── */
+:where(p-tabs[data-baps-framework='react']) {
+  display: flex;
+  flex-direction: column;
+}
+
+:where(p-tabs[data-baps-framework='react']) :where(.p-tablist) {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  background: var(--p-tabs-tablist-background);
+}
+
+:where(p-tabs[data-baps-framework='react']) :where(.p-tablist-content) {
+  flex-grow: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+:where(p-tabs[data-baps-framework='react']) :where(.p-tablist-tab-list) {
+  position: relative;
+  display: flex;
+  border-style: solid;
+  border-color: var(--p-tabs-tablist-border-color);
+  border-width: 0 0 1px 0;
+}
+
+:where(p-tabs[data-baps-framework='react']) :where(.p-tab) {
+  display: block;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin: 0 0 -1px 0;
+  border-style: solid;
+  border-width: 0 0 1px 0;
+  border-color: var(--p-tabs-tab-border-color);
+  background: transparent;
+  color: var(--p-tabs-tab-color);
+  font-weight: 600;
+  outline-color: transparent;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    outline-color 0.2s,
+    box-shadow 0.2s;
+}
+
+:where(p-tabs[data-baps-framework='react'])
+  :where(.p-tab:not(.p-tab-active):not(.p-disabled):hover) {
+  background: var(--p-tabs-tab-hover-background);
+  border-color: var(--p-tabs-tab-hover-border-color);
+  color: var(--p-tabs-tab-hover-color);
+}
+
+:where(p-tabs[data-baps-framework='react']) :where(.p-tab-active) {
+  border-color: var(--p-tabs-tab-active-border-color);
+  color: var(--p-tabs-tab-active-color);
+}
+
+:where(p-tabs[data-baps-framework='react']) :where(.p-tab.p-disabled) {
+  opacity: 0.6;
+  cursor: default;
+  pointer-events: none;
+}
+
+:where(p-tabs[data-baps-framework='react']) :where(.p-tablist-active-bar) {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  bottom: -1px;
+  height: 2px;
+  background: var(--p-tabs-active-bar-background);
+  transition: 250ms cubic-bezier(0.35, 0, 0.25, 1);
+}
+
+:where(p-tabs[data-baps-framework='react']) :where(.p-tabpanels) {
+  display: block;
+  padding: 1.25rem;
+  background: var(--p-tabs-tabpanel-background);
+  color: var(--p-tabs-tabpanel-color);
+}
+
+:where(p-tabs[data-baps-framework='react']) :where(.p-tabpanel[hidden]) {
+  display: none;
+}

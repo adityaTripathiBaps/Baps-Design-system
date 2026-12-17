@@ -48,6 +48,8 @@
    wrapper: it threw NG0201, see tabs.directive.ts). Same dual scope as the
    tag/table skins; standalone (no base file to outrank). */
 @use '../../../libs/ui-kit/src/lib/styles/components/tabs/tabs-sampark';
+/* Tabs MyBKY base — kit-token colours, focus ring, React frame. */
+@use '../../../libs/ui-kit/src/lib/styles/components/tabs/tabs';
 /* MyBKY drawer skin — wires the drawer.mybky.* tokens, which had no
    consumer at all (baps.theme.ts has no drawer section). Keyed off the
    .baps-drawer-mybky panel class because the panel is portalled; see the
