@@ -177,12 +177,16 @@ for (const dir of list(COMPONENTS).sort()) {
     true,
   );
   ts.forEachChild(sfSnippet, (node) => {
-    if (
-      ts.isVariableStatement(node) &&
-      node.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)
-    ) {
+    if (ts.isVariableStatement(node)) {
+      const exported = node.modifiers?.some(
+        (m) => m.kind === ts.SyntaxKind.ExportKeyword,
+      );
       for (const decl of node.declarationList.declarations) {
+        // A map built first and exported through a transform
+        // (password: `const raw: Record<string, SnippetSet>` then
+        // Object.fromEntries) counts by its type, or it reads as 0 examples.
         if (
+          (exported || /\bSnippetSet\b/.test(decl.type?.getText(sfSnippet) ?? '')) &&
           decl.initializer &&
           ts.isObjectLiteralExpression(decl.initializer)
         ) {
@@ -289,6 +293,10 @@ for (const dir of list(COMPONENTS).sort()) {
     ...src.matchAll(
       /\b(?:react|next|primeng|custom|htmlcss):\s*`([\s\S]*?)`,?\s*$/gm,
     ),
+    // A snippet held in a constant and assigned by name (`custom: CUSTOM`,
+    // terminal) was never read at all — every rule below was blind to it.
+    // Top-level `const X = \`…\`` only: doc comments are not constants.
+    ...src.matchAll(/^(?:export )?const \w+ = `([\s\S]*?)`;?\s*$/gm),
   ]
     .map((m) => m[1])
     .join('\n');
@@ -304,6 +312,67 @@ for (const dir of list(COMPONENTS).sort()) {
     /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/g,
   )) {
     fail(dir, 'colour', `${m[0]} is written into a snippet — use a token`);
+  }
+
+  // ── 3b. the written standard, as far as a regex can hold it ───────────────
+  //
+  // The Copy prompt hands these strings to an AI tool as the example to
+  // follow, so a snippet that breaks content-voice.md or styling-tokens.md
+  // teaches the break. Measured 2026-12-11: `color: 'red'` in eight stepper
+  // React blocks, `fontWeight: 600` in three, a mm/dd/yyyy date mask.
+  //
+  // Title Case labels are deliberately NOT checked here: people, places and
+  // programme names keep their capitals, and the proper-noun list a regex
+  // would need fails on the next new name. That one stays a review item.
+  for (const m of snippetCode.matchAll(/\p{Extended_Pictographic}/gu)) {
+    // Typographic marks the docs use as glyphs, not emoji.
+    if (/[✓✔×✕]/.test(m[0])) continue;
+    fail(dir, 'copy', `emoji "${m[0]}" in a snippet — content-voice.md: no emoji`);
+  }
+  // An exclamation mark after a word, in text a user reads. "Block < > * !"
+  // lists characters and is not one.
+  for (const m of snippetCode.matchAll(
+    /(?:>[^<>{}\n]*[A-Za-z]![^<>{}\n]*<|(?:label|header|title|placeholder|message|summary|detail)=["'][^"']*[A-Za-z]!["'])/g,
+  )) {
+    fail(dir, 'copy', `"${m[0].trim()}" — content-voice.md: no exclamation marks`);
+  }
+  for (const m of snippetCode.matchAll(/\bmm\/dd\b/gi)) {
+    fail(dir, 'copy', `"${m[0]}" is month-first — content-voice.md: dates are day-first`);
+  }
+  for (const m of snippetCode.matchAll(
+    /font-?weight\s*:\s*['"]?\d{3}\b|\bcolor\s*:\s*['"]?(?:red|blue|green|black|white|gr[ae]y|orange|yellow|purple)\b/gi,
+  )) {
+    fail(dir, 'literal', `${m[0]} is written into a snippet — use a token (--font-weight-*, --color-*)`);
+  }
+
+  // ── 3c. a React block imports the components it renders ──────────────────
+  //
+  // Measured 2026-12-11: 37 examples across dialog, popover, split-button,
+  // table, table-column-config, table-sort-config, toast, tooltip and
+  // tree-table rendered <BapsX> with no import at all. A copied block failed
+  // to compile, and the Copy prompt read it as plain markup because nothing
+  // in it named @org/ui-kit-react.
+  // Most files keep the import inside a shared constant (`const SETUP =
+  // \`…import { BapsTag } from '@org/ui-kit-react';\``) and interpolate it, so
+  // an interpolated constant's imports count as the block's own.
+  const PKG_IMPORT = /import\s*\{[^}]*\}\s*from '@org\/ui-kit-react'/g;
+  const constImports = new Map(
+    [...src.matchAll(/^(?:export )?const (\w+) = `([\s\S]*?)`;/gm)].map((c) => [
+      c[1],
+      (c[2].match(PKG_IMPORT) || []).join(' '),
+    ]),
+  );
+  for (const m of src.matchAll(/\b(?:react|next):\s*`([\s\S]*?)`,?\s*$/gm)) {
+    const block = m[1];
+    const imported = [
+      ...(block.match(PKG_IMPORT) || []),
+      ...[...block.matchAll(/\$\{(\w+)\}/g)].map((x) => constImports.get(x[1]) ?? ''),
+    ].join(' ');
+    for (const name of new Set([...block.matchAll(/<(Baps[A-Z]\w*)/g)].map((x) => x[1]))) {
+      if (!new RegExp(`\\b${name}\\b`).test(imported)) {
+        fail(dir, 'import', `<${name}> is rendered but not imported from '@org/ui-kit-react'`);
+      }
+    }
   }
 
   // ── 4/5. utility-class frameworks ─────────────────────────────────────────

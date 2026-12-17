@@ -59,6 +59,7 @@ const ALLOWED_BOTH = new Map([
   ['components-toolbar--docs', 'Sampark-only component (meta ds:sampark)'],
   ['patterns-data-management--docs', 'Sampark-only pattern (meta ds:sampark)'],
   ['patterns-delete-confirmation--docs', 'Sampark-only pattern (meta ds:sampark)'],
+  ['patterns-date-filter--docs', 'Sampark-only pattern (meta ds:sampark)'],
   // Known component-level gap, documented in guidelines/known-gaps: these
   // components paint Sampark tokens with no MyBKY branch. Listed so the check
   // stays useful for everything else; remove an entry when its skin is fixed.
