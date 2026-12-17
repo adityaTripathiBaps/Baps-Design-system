@@ -68,7 +68,7 @@ export const scrollTopSnippets: Record<string, SnippetSet> = {
 <baps-scroll-top />`,
     `<!-- Fixed to the viewport's bottom-end. The default glyph is PrimeNG's
      chevron; any icon works. -->
-${BUTTON(false).replace(/\n  /g, '\n')}`,
+${BUTTON(false).replace(/\n {2}/g, '\n')}`,
   ),
   Element: set(
     react(region('<BapsScrollTop target="parent" threshold={100} icon="pi pi-arrow-up" />')),
