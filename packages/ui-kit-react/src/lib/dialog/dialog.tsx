@@ -9,6 +9,7 @@ import {
   useId,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { BapsIcon } from '../icon/icon.js';
 
 export type BapsDialogAlign = 'center' | 'start';
 
@@ -140,13 +141,10 @@ export const BapsDialog = forwardRef<HTMLDialogElement, BapsDialogProps>(
           align === 'start' && 'baps-dialog-align-start',
           className
         )}
-        style={{
-          width,
-          padding: 0,
-          border: 'none',
-          background: 'transparent',
-          ...style,
-        }}
+        // The surface, padding and border come from _dialog.scss's native
+        // <dialog> frame. An inline background: transparent here used to
+        // beat it, and the dialog rendered as bare text over the scrim.
+        style={{ width, ...style }}
         // A dialog needs an accessible name or it is announced as nothing —
         // the aria-dialog-name finding. The title is already on screen, so
         // this points at it instead of duplicating the string into a label.
@@ -174,7 +172,7 @@ export const BapsDialog = forwardRef<HTMLDialogElement, BapsDialogProps>(
                 aria-label={closeAriaLabel}
                 onClick={handleClose}
               >
-                <span className="p-dialog-header-close-icon pi pi-times" aria-hidden="true"></span>
+                <BapsIcon name="x" size={16} />
               </button>
             </div>
           )}

@@ -178,3 +178,79 @@
 .baps-dialog-panel.baps-dialog-draggable .p-dialog-header {
   cursor: move;
 }
+
+/* ── Native <dialog> panel (React BapsDialog, plain HTML) ──────────────────
+   Angular's panel gets its surface, padding and frame from [dt] and PrimeNG's
+   preset, which React and Custom do not have; measured in a React app the
+   dialog was bare text over the scrim. These are the same tokens [dt] reads
+   (SAMPARK_DIALOG_TOKENS / MYBKY_DIALOG_TOKENS in dialog.component.ts) and
+   the values Angular computes, measured in Storybook: 500px panel, 1px
+   transparent border, header 32/32/0, content 24/32/0, footer 24/32/32 with
+   an 8px gap, close 36px (MyBKY) / 32px (Sampark). :where() keeps them under
+   every rule above, including the dark ones. */
+:where(dialog.baps-dialog-panel) {
+  margin: auto;
+  padding: 0;
+  max-height: 90%;
+  flex-direction: column;
+  border: 1px solid transparent;
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  background: var(--color-mybky-surface-card, #ffffff);
+  color: var(--color-mybky-text-secondary, #2b2f32);
+  box-shadow: var(--shadow-mybky-card);
+}
+:where(dialog.baps-dialog-panel[open]) {
+  display: flex;
+}
+:where(dialog.baps-dialog-panel.baps-ds-sampark) {
+  border-radius: 1rem;
+  background: var(--color-sampark-surface-card, #ffffff);
+  color: var(--color-sampark-text-secondary, #595656);
+  box-shadow: var(--shadow-sampark-drawer, 0 0 40px rgba(0, 0, 0, 0.25));
+}
+:where(dialog.baps-dialog-panel)::backdrop {
+  background: var(--p-mask-background, rgba(0, 0, 0, 0.32));
+}
+:where(dialog.baps-dialog-panel.baps-ds-sampark)::backdrop {
+  background: var(--drawer-sampark-mask-background, rgba(0, 0, 0, 0.32));
+}
+:where(dialog.baps-dialog-panel) .p-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: var(--space-8) var(--space-8) 0;
+}
+:where(dialog.baps-dialog-panel) .p-dialog-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: var(--space-6) var(--space-8) 0;
+}
+:where(dialog.baps-dialog-panel) .p-dialog-footer {
+  flex-shrink: 0;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-8) var(--space-8);
+}
+:where(dialog.baps-dialog-panel) .p-dialog-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+:where(dialog.baps-dialog-panel) .p-dialog-header-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-mybky-text-primary, #181b1d);
+  cursor: pointer;
+}
+:where(dialog.baps-dialog-panel.baps-ds-sampark) .p-dialog-header-close {
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-sampark-text-primary, #151414);
+}
