@@ -8,6 +8,7 @@ classification and deprecation policy.
 
 ### Fixed
 
+- **`@org/ui-kit` declares `@angular/router` as a peer.** `baps-steps` imports it (an optional `Router` inject), and `ui-kit:lint` failed on the missing peer. Apps on Angular 21 already have it.
 - **ConfirmPopup: kit colours, and the arrow when flipped.** PrimeNG painted the popup slate (#0f172a text) with a white border that vanished on white; it now uses the popover's brand tokens, in Angular and React. PrimeNG 21 marks a popup flipped above its target with `p-confirm-popup-flipped` while its CSS keys on `p-confirmpopup-flipped`, so the gap and arrow stayed on the wrong side; the kit CSS matches both names.
 - **ColorPicker: panel and focus halo on kit tokens.** The panel was PrimeNG's slate (#1e293b on #0f172a); it stays dark on the brand's dark surface tokens. The swatch's focus halo was slate #e2e8f0; it is the brand border token, as for ImageCompare. Both frameworks.
 - **OrderList `controlsPosition="right"` had no effect in Angular.** PrimeNG v21 ignores the input. The wrapper now adds `baps-orderlist-controls-right`, which the shared CSS reverses.
