@@ -33,12 +33,15 @@ export function BapsToolbar({
   ...nativeProps
 }: BapsToolbarProps): ReactElement {
   const content = (
-    <div className="p-toolbar p-component">
-      <div className="p-toolbar-group-start p-toolbar-group-left p-toolbar-start">
+    // The baps-toolbar* classes are what _toolbar.scss styles: the Angular
+    // skin lives in that component's inline styles and never ships to React,
+    // so with only the p-toolbar classes this rendered unstyled.
+    <div className="p-toolbar p-component baps-toolbar">
+      <div className="p-toolbar-group-start p-toolbar-group-left p-toolbar-start baps-toolbar__start">
         {left}
-        {title && <h1 className="page-toolbar-title">{title}</h1>}
+        {title && <h1 className="page-toolbar-title baps-toolbar__title">{title}</h1>}
       </div>
-      <div className="p-toolbar-group-end p-toolbar-group-right p-toolbar-end">
+      <div className="p-toolbar-group-end p-toolbar-group-right p-toolbar-end baps-toolbar__end">
         {right}
       </div>
     </div>
