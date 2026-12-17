@@ -26,8 +26,11 @@
  *
  * ## Inputs become classes
  *
- * The Angular host bindings are the only difference between the two markups.
- * Outside Angular you write the class the binding would have added:
+ * Outside Angular you write what the component template renders: the slots
+ * sit inside .baps-card__header / __body / __footer, because the header grid
+ * and the divided rules hang on those wrappers. A slot written straight into
+ * <baps-card> stacks in one column. Each input becomes the class its binding
+ * would have added:
  *
  *   padding="compact"    -> class="baps-card-compact"
  *   padding="none"       -> class="baps-card-flush"
@@ -119,7 +122,7 @@ export const cardSnippets: Record<string, SnippetSet> = {
     primeng: `<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem">
   <baps-card>
     <span style="display:block; margin-bottom:0.5rem">Registrations this week</span>
-    <div style="font-size:1.75rem; font-weight:700; margin-bottom:0.75rem">128</div>
+    <div style="font-size:1.75rem; font-weight:var(--font-weight-bold); margin-bottom:0.75rem">128</div>
     <baps-progressbar [value]="72" severity="success" />
     <p style="margin:0.5rem 0 0; font-size:0.875rem; color:var(--card-sampark-subtitle-color)">
       72% of the Yuva Sabha capacity
@@ -128,7 +131,7 @@ export const cardSnippets: Record<string, SnippetSet> = {
 
   <baps-card>
     <span style="display:block; margin-bottom:0.5rem">Donations this month</span>
-    <div style="font-size:1.75rem; font-weight:700; margin-bottom:0.75rem">₹ 3,42,600</div>
+    <div style="font-size:1.75rem; font-weight:var(--font-weight-bold); margin-bottom:0.75rem">₹ 3,42,600</div>
     <div style="display:flex; gap:0.5rem">
       <baps-tag value="Annadan Seva" severity="contrast" />
       <baps-tag value="General Fund" />
@@ -167,23 +170,24 @@ export const cardSnippets: Record<string, SnippetSet> = {
     <div card-footer>Updated 12 April 2026</div>
   </baps-card>
 </div>`,
-    custom: `<!-- The action slot nests a button. That used to be the reason these
-     examples had no snippets; button now has its own standalone partial and a
-     drift guard, so the nested control is as real here as the card is.
-     severity="secondary" + [text]="true" -> class="baps-button--ghost-secondary" -->
+    custom: `<!-- severity="secondary" + [text]="true" -> class="baps-button--ghost-secondary" -->
 <div style="max-width: 420px">
   <baps-card>
-    <span card-title>Registrations this week</span>
-    <span card-subtitle>Yuva Sabha — 3 May</span>
-    <div card-actions>
-    <button type="button" class="baps-button baps-button--ghost-secondary">
-      <span class="baps-button__label">Export</span>
-    </button>
+    <div class="baps-card__header">
+      <span card-title>Registrations this week</span>
+      <span card-subtitle>Yuva Sabha — 3 May</span>
+      <div card-actions>
+      <button type="button" class="baps-button baps-button--ghost-secondary">
+        <span class="baps-button__label">Export</span>
+      </button>
+      </div>
     </div>
-
-    <p style="margin: 0">128 members have registered so far. Capacity closes on 1 May.</p>
-
-    <div card-footer>Updated 12 April 2026</div>
+    <div class="baps-card__body">
+      <p style="margin: 0">128 members have registered so far. Capacity closes on 1 May.</p>
+    </div>
+    <div class="baps-card__footer">
+      <div card-footer>Updated 12 April 2026</div>
+    </div>
   </baps-card>
 </div>`,
     react: `${SETUP}
@@ -216,17 +220,21 @@ export default function Example() {
   return (
     <div style={{ maxWidth: 420 }}>
       <baps-card>
-        <span card-title="">Registrations this week</span>
-        <span card-subtitle="">Yuva Sabha — 3 May</span>
-        <div card-actions="">
-          <button type="button" className="baps-button baps-button--ghost-secondary">
-            <span className="baps-button__label">Export</span>
-          </button>
+        <div className="baps-card__header">
+          <span card-title="">Registrations this week</span>
+          <span card-subtitle="">Yuva Sabha — 3 May</span>
+          <div card-actions="">
+            <button type="button" className="baps-button baps-button--ghost-secondary">
+              <span className="baps-button__label">Export</span>
+            </button>
+          </div>
         </div>
-
-        <p style={{ margin: 0 }}>128 members have registered so far. Capacity closes on 1 May.</p>
-
-        <div card-footer="">Updated 12 April 2026</div>
+        <div className="baps-card__body">
+          <p style={{ margin: 0 }}>128 members have registered so far. Capacity closes on 1 May.</p>
+        </div>
+        <div className="baps-card__footer">
+          <div card-footer="">Updated 12 April 2026</div>
+        </div>
       </baps-card>
     </div>
   );
@@ -249,23 +257,24 @@ export default function Example() {
     <div card-footer>Updated 12 April 2026</div>
   </baps-card>
 </div>`,
-    custom: `<!-- The action slot nests a button. That used to be the reason these
-     examples had no snippets; button now has its own standalone partial and a
-     drift guard, so the nested control is as real here as the card is.
-     severity="secondary" + [text]="true" -> class="baps-button--ghost-secondary" -->
+    custom: `<!-- severity="secondary" + [text]="true" -> class="baps-button--ghost-secondary" -->
 <div style="max-width: 420px">
   <baps-card class="baps-card-divided">
-    <span card-title>Registrations this week</span>
-    <span card-subtitle>Yuva Sabha — 3 May</span>
-    <div card-actions>
-    <button type="button" class="baps-button baps-button--ghost-secondary">
-      <span class="baps-button__label">Export</span>
-    </button>
+    <div class="baps-card__header">
+      <span card-title>Registrations this week</span>
+      <span card-subtitle>Yuva Sabha — 3 May</span>
+      <div card-actions>
+      <button type="button" class="baps-button baps-button--ghost-secondary">
+        <span class="baps-button__label">Export</span>
+      </button>
+      </div>
     </div>
-
-    <p style="margin: 0">128 members have registered so far. Capacity closes on 1 May.</p>
-
-    <div card-footer>Updated 12 April 2026</div>
+    <div class="baps-card__body">
+      <p style="margin: 0">128 members have registered so far. Capacity closes on 1 May.</p>
+    </div>
+    <div class="baps-card__footer">
+      <div card-footer>Updated 12 April 2026</div>
+    </div>
   </baps-card>
 </div>`,
     react: `${SETUP}
@@ -298,17 +307,21 @@ export default function Example() {
   return (
     <div style={{ maxWidth: 420 }}>
       <baps-card className="baps-card-divided">
-        <span card-title="">Registrations this week</span>
-        <span card-subtitle="">Yuva Sabha — 3 May</span>
-        <div card-actions="">
-          <button type="button" className="baps-button baps-button--ghost-secondary">
-            <span className="baps-button__label">Export</span>
-          </button>
+        <div className="baps-card__header">
+          <span card-title="">Registrations this week</span>
+          <span card-subtitle="">Yuva Sabha — 3 May</span>
+          <div card-actions="">
+            <button type="button" className="baps-button baps-button--ghost-secondary">
+              <span className="baps-button__label">Export</span>
+            </button>
+          </div>
         </div>
-
-        <p style={{ margin: 0 }}>128 members have registered so far. Capacity closes on 1 May.</p>
-
-        <div card-footer="">Updated 12 April 2026</div>
+        <div className="baps-card__body">
+          <p style={{ margin: 0 }}>128 members have registered so far. Capacity closes on 1 May.</p>
+        </div>
+        <div className="baps-card__footer">
+          <div card-footer="">Updated 12 April 2026</div>
+        </div>
       </baps-card>
     </div>
   );
@@ -345,17 +358,21 @@ export default function Example() {
 </div>`,
     custom: `<div style="display: grid; gap: 1rem; max-width: 420px">
   <baps-card class="baps-card-interactive" role="button" tabindex="0">
-    <span card-title>Yuva Sabha</span>
-    <span card-subtitle>3 May, 4:00 PM</span>
-    <div card-actions>
-      <span class="baps-tag baps-tag--success"><span class="baps-tag__label">Open</span></span>
+    <div class="baps-card__header">
+      <span card-title>Yuva Sabha</span>
+      <span card-subtitle>3 May, 4:00 PM</span>
+      <div card-actions>
+        <span class="baps-tag baps-tag--success"><span class="baps-tag__label">Open</span></span>
+      </div>
     </div>
   </baps-card>
   <baps-card class="baps-card-interactive" role="button" tabindex="0">
-    <span card-title>Annadan Seva</span>
-    <span card-subtitle>Ongoing</span>
-    <div card-actions>
-      <span class="baps-tag baps-tag--grey"><span class="baps-tag__label">Full</span></span>
+    <div class="baps-card__header">
+      <span card-title>Annadan Seva</span>
+      <span card-subtitle>Ongoing</span>
+      <div card-actions>
+        <span class="baps-tag baps-tag--grey"><span class="baps-tag__label">Full</span></span>
+      </div>
     </div>
   </baps-card>
 </div>`,
@@ -413,12 +430,14 @@ export default function Interactive({ onOpen }) {
           onClick={() => onOpen(title)}
           onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onOpen(title)}
         >
-          <span card-title="">{title}</span>
-          <span card-subtitle="">{subtitle}</span>
-          <div card-actions="">
-            <span className={\`baps-tag baps-tag--\${severity}\`}>
-              <span className="baps-tag__label">{tag}</span>
-            </span>
+          <div className="baps-card__header">
+            <span card-title="">{title}</span>
+            <span card-subtitle="">{subtitle}</span>
+            <div card-actions="">
+              <span className={\`baps-tag baps-tag--\${severity}\`}>
+                <span className="baps-tag__label">{tag}</span>
+              </span>
+            </div>
           </div>
         </baps-card>
       ))}
@@ -434,16 +453,17 @@ export default function Interactive({ onOpen }) {
     primeng: `<div style="max-width: 420px">
   <baps-card>
     <span style="display:block; margin-bottom: 0.5rem">Donations this month</span>
-    <div style="font-size: 1.75rem; font-weight: 700">₹ 3,42,600</div>
+    <div style="font-size: 1.75rem; font-weight: var(--font-weight-bold)">₹ 3,42,600</div>
   </baps-card>
 </div>`,
-    custom: `<!-- Identical markup: baps-card is not a PrimeNG wrapper, so the element the
-     Angular component renders is the element you write by hand. Only the inputs
-     change - they become classes. -->
+    custom: `<!-- The same elements the Angular component renders, written by hand: the
+     header, body and footer wrappers included. Inputs become classes. -->
 <div style="max-width: 420px">
   <baps-card>
-    <span style="display:block; margin-bottom: 0.5rem">Donations this month</span>
-    <div style="font-size: 1.75rem; font-weight: 700">₹ 3,42,600</div>
+    <div class="baps-card__body">
+      <span style="display:block; margin-bottom: 0.5rem">Donations this month</span>
+      <div style="font-size: 1.75rem; font-weight: var(--font-weight-bold)">₹ 3,42,600</div>
+    </div>
   </baps-card>
 </div>`,
     react: `${SETUP}
@@ -453,7 +473,7 @@ export function BodyOnly() {
     <div style={{ maxWidth: 420 }}>
       <baps-card>
         <span style={{ display: 'block', marginBottom: '0.5rem' }}>Donations this month</span>
-        <div style={{ fontSize: '1.75rem', fontWeight: 700 }}>₹ 3,42,600</div>
+        <div style={{ fontSize: '1.75rem', fontWeight: 'var(--font-weight-bold)' }}>₹ 3,42,600</div>
       </baps-card>
     </div>
   );
@@ -466,8 +486,10 @@ export default function BodyOnly() {
   return (
     <div style={{ maxWidth: 420 }}>
       <baps-card>
-        <span style={{ display: 'block', marginBottom: '0.5rem' }}>Donations this month</span>
-        <div style={{ fontSize: '1.75rem', fontWeight: 700 }}>₹ 3,42,600</div>
+        <div className="baps-card__body">
+          <span style={{ display: 'block', marginBottom: '0.5rem' }}>Donations this month</span>
+          <div style={{ fontSize: '1.75rem', fontWeight: 'var(--font-weight-bold)' }}>₹ 3,42,600</div>
+        </div>
       </baps-card>
     </div>
   );
@@ -494,16 +516,28 @@ export default function BodyOnly() {
      [divided]="true"  -> class="baps-card-divided" -->
 <div style="display: grid; gap: 1rem; max-width: 420px">
   <baps-card>
-    <span card-title>default</span>
-    24px — the standard content card.
+    <div class="baps-card__header">
+      <span card-title>default</span>
+    </div>
+    <div class="baps-card__body">
+      24px — the standard content card.
+    </div>
   </baps-card>
   <baps-card class="baps-card-compact">
-    <span card-title>compact</span>
-    16px — dense or table-adjacent.
+    <div class="baps-card__header">
+      <span card-title>compact</span>
+    </div>
+    <div class="baps-card__body">
+      16px — dense or table-adjacent.
+    </div>
   </baps-card>
   <baps-card class="baps-card-flush baps-card-divided">
-    <span card-title style="padding: 1rem 1rem 0">none</span>
-    <div style="padding: 1rem">0 — the body supplies its own gutters.</div>
+    <div class="baps-card__header">
+      <span card-title style="padding: 1rem 1rem 0">none</span>
+    </div>
+    <div class="baps-card__body">
+      <div style="padding: 1rem">0 — the body supplies its own gutters.</div>
+    </div>
   </baps-card>
 </div>`,
     react: `export function PaddingSteps() {
@@ -530,16 +564,28 @@ export default function PaddingSteps() {
   return (
     <div style={{ display: 'grid', gap: '1rem', maxWidth: 420 }}>
       <baps-card>
-        <span card-title="">default</span>
-        24px — the standard content card.
+        <div className="baps-card__header">
+          <span card-title="">default</span>
+        </div>
+        <div className="baps-card__body">
+          24px — the standard content card.
+        </div>
       </baps-card>
       <baps-card className="baps-card-compact">
-        <span card-title="">compact</span>
-        16px — dense or table-adjacent.
+        <div className="baps-card__header">
+          <span card-title="">compact</span>
+        </div>
+        <div className="baps-card__body">
+          16px — dense or table-adjacent.
+        </div>
       </baps-card>
       <baps-card className="baps-card-flush baps-card-divided">
-        <span card-title="" style={{ padding: '1rem 1rem 0' }}>none</span>
-        <div style={{ padding: '1rem' }}>0 — the body supplies its own gutters.</div>
+        <div className="baps-card__header">
+          <span card-title="" style={{ padding: '1rem 1rem 0' }}>none</span>
+        </div>
+        <div className="baps-card__body">
+          <div style={{ padding: '1rem' }}>0 — the body supplies its own gutters.</div>
+        </div>
       </baps-card>
     </div>
   );
@@ -562,14 +608,22 @@ export default function PaddingSteps() {
     custom: `<!-- [raised]="true" -> class="baps-card-raised" -->
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 640px">
   <baps-card>
-    <span card-title>At rest</span>
-    <span card-subtitle>Hairline border, no shadow</span>
-    This is what almost every card should be.
+    <div class="baps-card__header">
+      <span card-title>At rest</span>
+      <span card-subtitle>Hairline border, no shadow</span>
+    </div>
+    <div class="baps-card__body">
+      This is what almost every card should be.
+    </div>
   </baps-card>
   <baps-card class="baps-card-raised">
-    <span card-title>Raised</span>
-    <span card-subtitle>Brand shadow</span>
-    Only for cards that float above the page.
+    <div class="baps-card__header">
+      <span card-title>Raised</span>
+      <span card-subtitle>Brand shadow</span>
+    </div>
+    <div class="baps-card__body">
+      Only for cards that float above the page.
+    </div>
   </baps-card>
 </div>`,
     react: `export function RestVsRaised() {
@@ -594,14 +648,22 @@ export default function RestVsRaised() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', maxWidth: 640 }}>
       <baps-card>
-        <span card-title="">At rest</span>
-        <span card-subtitle="">Hairline border, no shadow</span>
-        This is what almost every card should be.
+        <div className="baps-card__header">
+          <span card-title="">At rest</span>
+          <span card-subtitle="">Hairline border, no shadow</span>
+        </div>
+        <div className="baps-card__body">
+          This is what almost every card should be.
+        </div>
       </baps-card>
       <baps-card className="baps-card-raised">
-        <span card-title="">Raised</span>
-        <span card-subtitle="">Brand shadow</span>
-        Only for cards that float above the page.
+        <div className="baps-card__header">
+          <span card-title="">Raised</span>
+          <span card-subtitle="">Brand shadow</span>
+        </div>
+        <div className="baps-card__body">
+          Only for cards that float above the page.
+        </div>
       </baps-card>
     </div>
   );

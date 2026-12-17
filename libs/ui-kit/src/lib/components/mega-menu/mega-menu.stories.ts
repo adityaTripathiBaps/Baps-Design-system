@@ -13,11 +13,11 @@ const items: MegaMenuItem[] = [
     items: [
       [
         {
-          label: 'Living Room',
+          label: 'Living room',
           items: [
             { label: 'Accessories' },
             { label: 'Armchair' },
-            { label: 'Coffee Table' },
+            { label: 'Coffee table' },
           ],
         },
         {

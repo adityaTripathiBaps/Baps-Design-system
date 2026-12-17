@@ -80,17 +80,17 @@ export const accordionSnippets: Record<string, SnippetSet> = {
       ></baps-multi-select>
     </baps-accordion-panel>
 
-    <baps-accordion-panel value="submitted" label="Submitted At" [count]="1">
+    <baps-accordion-panel value="submitted" label="Submitted at" [count]="1">
       <div class="baps-accordion-row">
-        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="week" label="Last Week" [(ngModel)]="period" /></div>
-        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="month" label="Last Month" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="week" label="Last week" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="month" label="Last month" [(ngModel)]="period" /></div>
       </div>
       <div class="baps-accordion-row">
-        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="quarter" label="Last Quarter" [(ngModel)]="period" /></div>
-        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="6month" label="Last 6 Month" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="quarter" label="Last quarter" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="6month" label="Last 6 months" [(ngModel)]="period" /></div>
       </div>
       <div class="baps-accordion-row">
-        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="custom" label="Custom Date Range" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="period" radioValue="custom" label="Custom date range" [(ngModel)]="period" /></div>
       </div>
       <div class="baps-accordion-daterange">
         <baps-datepicker appendTo="body" ariaLabel="From date" [(ngModel)]="from"></baps-datepicker>
@@ -195,14 +195,14 @@ export function FilterPanel() {
           />
         </BapsAccordionPanel>
 
-        <BapsAccordionPanel value="submitted" label="Submitted At" count={1}>
+        <BapsAccordionPanel value="submitted" label="Submitted at" count={1}>
           {/* One name across all five, so the browser groups them and the
               arrow keys move between them without any JS. */}
           <div className="baps-accordion-row">
             <div className="baps-accordion-cell">
               <BapsRadio
                 name="period"
-                label="Last Week"
+                label="Last week"
                 value="week"
                 checked={period === 'week'}
                 onChange={() => setPeriod('week')}
@@ -211,7 +211,7 @@ export function FilterPanel() {
             <div className="baps-accordion-cell">
               <BapsRadio
                 name="period"
-                label="Last Month"
+                label="Last month"
                 value="month"
                 checked={period === 'month'}
                 onChange={() => setPeriod('month')}
@@ -222,7 +222,7 @@ export function FilterPanel() {
             <div className="baps-accordion-cell">
               <BapsRadio
                 name="period"
-                label="Custom Date Range"
+                label="Custom date range"
                 value="custom"
                 checked={period === 'custom'}
                 onChange={() => setPeriod('custom')}
@@ -365,14 +365,14 @@ export default function FilterPanel() {
           />
         </BapsAccordionPanel>
 
-        <BapsAccordionPanel value="submitted" label="Submitted At" count={1}>
+        <BapsAccordionPanel value="submitted" label="Submitted at" count={1}>
           {/* One name across all five, so the browser groups them and the
               arrow keys move between them without any JS. */}
           <div className="baps-accordion-row">
             <div className="baps-accordion-cell">
               <BapsRadio
                 name="period"
-                label="Last Week"
+                label="Last week"
                 value="week"
                 checked={period === 'week'}
                 onChange={() => setPeriod('week')}
@@ -381,7 +381,7 @@ export default function FilterPanel() {
             <div className="baps-accordion-cell">
               <BapsRadio
                 name="period"
-                label="Last Month"
+                label="Last month"
                 value="month"
                 checked={period === 'month'}
                 onChange={() => setPeriod('month')}
@@ -392,7 +392,7 @@ export default function FilterPanel() {
             <div className="baps-accordion-cell">
               <BapsRadio
                 name="period"
-                label="Custom Date Range"
+                label="Custom date range"
                 value="custom"
                 checked={period === 'custom'}
                 onChange={() => setPeriod('custom')}
@@ -831,13 +831,13 @@ export default function AccordionBrands() {
   // `regular` is a boolean on the host component.
   SamparkFilterSections: {
     primeng: `<baps-accordion brand="sampark" [multiple]="true" [value]="['type']">
-  <baps-accordion-panel value="type" label="Project Type" [count]="1" [divider]="true">
+  <baps-accordion-panel value="type" label="Project type" [count]="1" [divider]="true">
     <baps-checkbox brand="sampark" [binary]="true" label="Regular" [(ngModel)]="regular" />
   </baps-accordion-panel>
-  <baps-accordion-panel value="sampark" label="Sampark Type" [count]="0" [divider]="true">
+  <baps-accordion-panel value="sampark" label="Sampark type" [count]="0" [divider]="true">
     <div>Body</div>
   </baps-accordion-panel>
-  <baps-accordion-panel value="scope" label="Location Scope" [count]="0">
+  <baps-accordion-panel value="scope" label="Location scope" [count]="0">
     <div>Body</div>
   </baps-accordion-panel>
 </baps-accordion>`,

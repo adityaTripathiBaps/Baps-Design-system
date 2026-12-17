@@ -269,7 +269,7 @@ export const SamparkLabelTones: StoryObj<BapsCheckbox> = {
     props: { a: false, b: true, c: true },
     template: `
       <div class="baps-ds-sampark" style="display: grid; gap: 12px">
-        <baps-checkbox brand="sampark" labelTone="muted" label="Start Date" [(ngModel)]="a"></baps-checkbox>
+        <baps-checkbox brand="sampark" labelTone="muted" label="Start date" [(ngModel)]="a"></baps-checkbox>
         <baps-checkbox brand="sampark" labelTone="muted" label="Female" [(ngModel)]="b"></baps-checkbox>
         <baps-checkbox brand="sampark" label="Family (locked filter option)" [(ngModel)]="c" [disabled]="true"></baps-checkbox>
       </div>

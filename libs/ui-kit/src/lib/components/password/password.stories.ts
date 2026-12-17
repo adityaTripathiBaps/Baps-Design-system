@@ -112,7 +112,7 @@ export const Filled: Story = {
   render: () => ({ props: { value: '' }, template: field('Password', 'pw-filled', 'variant="filled" [feedback]="false"') }),
 };
 
-/** PrimeNG "Float Label". */
+/** PrimeNG "Float label". */
 export const FloatLabel: Story = {
   render: () => ({
     props: { value: '' },

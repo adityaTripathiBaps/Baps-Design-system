@@ -78,7 +78,7 @@ export const BodyOnly: Story = {
       <div style="max-width: 420px">
         <baps-card [brand]="brand" [padding]="padding">
           <span class="eyebrow" style="display:block; margin-bottom: 0.5rem">Donations this month</span>
-          <div style="font-size: 1.75rem; font-weight: 700">₹ 3,42,600</div>
+          <div style="font-size: 1.75rem; font-weight: var(--font-weight-bold)">₹ 3,42,600</div>
         </baps-card>
       </div>
     `,
@@ -178,7 +178,7 @@ export const DashboardTiles: Story = {
       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem">
         <baps-card [brand]="brand">
           <span class="eyebrow" style="display:block; margin-bottom:0.5rem">Registrations this week</span>
-          <div style="font-size:1.75rem; font-weight:700; margin-bottom:0.75rem">128</div>
+          <div style="font-size:1.75rem; font-weight:var(--font-weight-bold); margin-bottom:0.75rem">128</div>
           <baps-progressbar [value]="72" severity="success" [brand]="brand" ariaLabel="Campaign progress" />
           <p style="margin:0.5rem 0 0; font-size:0.875rem; color:var(--card-sampark-subtitle-color)">
             72% of the Yuva Sabha capacity
@@ -187,7 +187,7 @@ export const DashboardTiles: Story = {
 
         <baps-card [brand]="brand">
           <span class="eyebrow" style="display:block; margin-bottom:0.5rem">Donations this month</span>
-          <div style="font-size:1.75rem; font-weight:700; margin-bottom:0.75rem">₹ 3,42,600</div>
+          <div style="font-size:1.75rem; font-weight:var(--font-weight-bold); margin-bottom:0.75rem">₹ 3,42,600</div>
           <div style="display:flex; gap:0.5rem">
             <baps-tag value="Annadan Seva" severity="contrast" [brand]="brand" />
             <baps-tag value="General Fund" [brand]="brand" />

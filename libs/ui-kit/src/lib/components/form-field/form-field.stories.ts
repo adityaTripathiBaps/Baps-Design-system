@@ -335,7 +335,7 @@ export const Sizes: Story = {
 
 /** Float label — the label sits as placeholder and floats up on focus/value. */
 export const FloatLabelExample: Story = {
-  name: 'Float Label',
+  name: 'Float label',
   render: () => ({
     props: { value: '' },
     template: `
@@ -448,7 +448,7 @@ export const SamparkStates: Story = {
 export const SamparkSizes: Story = {
   // Pinned to one brand — hidden from the other brand's sidebar.
   tags: ['!ds:mybky'],
-  name: 'Sampark Sizes',
+  name: 'Sampark sizes',
   render: () => ({
     props: { small: '', medium: '', large: '' },
     template: `
@@ -468,7 +468,7 @@ export const SamparkSizes: Story = {
 export const SamparkFloatLabel: Story = {
   // Pinned to one brand — hidden from the other brand's sidebar.
   tags: ['!ds:mybky'],
-  name: 'Sampark Float Label',
+  name: 'Sampark float label',
   render: () => ({
     props: { value: '' },
     template: `
@@ -490,7 +490,7 @@ export const SamparkFloatLabel: Story = {
 export const SamparkWithIcon: Story = {
   // Pinned to one brand — hidden from the other brand's sidebar.
   tags: ['!ds:mybky'],
-  name: 'Sampark With Icon',
+  name: 'Sampark with icon',
   render: () => ({
     props: { value: '' },
     template: `
@@ -513,7 +513,7 @@ export const SamparkWithIcon: Story = {
  */
 export const SamparkHorizontal: Story = {
   tags: ['!ds:mybky'],
-  name: 'Sampark Horizontal',
+  name: 'Sampark horizontal',
   render: () => ({
     props: { empty: '', filled: 'Aditya', bad: 'Aditya' },
     template: `
@@ -534,9 +534,9 @@ export const SamparkHorizontal: Story = {
             <baps-icon class="field__icon" name="user" size="sm" />
             <input id="h-2" bapsInputText [(ngModel)]="filled" placeholder="Enter user name" maxlength="200" />
             <span class="field__actions">
-              <baps-link href="#">Link Text</baps-link>
+              <baps-link href="#">Link text</baps-link>
               <span class="field__divider" aria-hidden="true"></span>
-              <baps-link href="#">Link Text</baps-link>
+              <baps-link href="#">Link text</baps-link>
             </span>
             <span class="input-char-count">{{ filled.length }} / 200</span>
           </div>
@@ -578,7 +578,7 @@ export const SamparkHorizontal: Story = {
  */
 export const SamparkInputShell: Story = {
   tags: ['!ds:mybky'],
-  name: 'Sampark Input Shell',
+  name: 'Sampark input shell',
   render: () => ({
     props: { v: '', name: 'Gaurang Patel', on: true },
     template: `
@@ -618,7 +618,7 @@ export const SamparkInputShell: Story = {
         <div class="field" style="display:flex; flex-direction:column;">
           <label for="sh-5">Leading action button</label>
           <div class="baps-input-shell">
-            <button type="button" class="baps-input-shell__button">Button Text</button>
+            <button type="button" class="baps-input-shell__button">Button text</button>
             <input id="sh-5" bapsInputText placeholder="Enter user name" />
           </div>
         </div>
@@ -626,13 +626,13 @@ export const SamparkInputShell: Story = {
           <label for="sh-6">Trailing action button</label>
           <div class="baps-input-shell">
             <input id="sh-6" bapsInputText placeholder="Enter user name" />
-            <button type="button" class="baps-input-shell__button">Button Text</button>
+            <button type="button" class="baps-input-shell__button">Button text</button>
           </div>
         </div>
         <div class="field" style="display:flex; flex-direction:column;">
           <label for="sh-7">Leading badge</label>
           <div class="baps-input-shell">
-            <baps-tag class="baps-input-shell__badge" value="Badge Text" />
+            <baps-tag class="baps-input-shell__badge" value="Badge text" />
             <input id="sh-7" bapsInputText placeholder="Enter user name" />
           </div>
         </div>
@@ -640,7 +640,7 @@ export const SamparkInputShell: Story = {
           <label for="sh-8">Trailing badge</label>
           <div class="baps-input-shell">
             <input id="sh-8" bapsInputText placeholder="Enter user name" />
-            <baps-tag class="baps-input-shell__badge" value="Badge Text" />
+            <baps-tag class="baps-input-shell__badge" value="Badge text" />
           </div>
         </div>
         <div class="field" style="display:flex; flex-direction:column;">
@@ -688,7 +688,7 @@ export const TextareaExample: Story = {
 export const SamparkTextarea: Story = {
   // Pinned to one brand — hidden from the other brand's sidebar.
   tags: ['!ds:mybky'],
-  name: 'Sampark Textarea',
+  name: 'Sampark textarea',
   render: () => ({
     props: {
       message: '',
@@ -746,19 +746,19 @@ export const Dropdowns: Story = {
     template: `
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:560px;">
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-          <label style="font-weight:500;">Default Dropdown</label>
-          <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select City"></p-select>
+          <label style="font-weight:500;">Default dropdown</label>
+          <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select city"></p-select>
         </div>
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
           <label style="font-weight:500;">MultiSelect</label>
-          <p-multiselect appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select Cities" display="chip"></p-multiselect>
+          <p-multiselect appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip"></p-multiselect>
         </div>
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
           <label style="font-weight:500;">DatePicker</label>
-          <p-datepicker appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select Date"></p-datepicker>
+          <p-datepicker appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select date"></p-datepicker>
         </div>
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-          <label style="font-weight:500;">Disabled Dropdown</label>
+          <label style="font-weight:500;">Disabled dropdown</label>
           <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="disabledCity" optionLabel="label" optionValue="value" [disabled]="true"></p-select>
         </div>
       </div>
@@ -772,7 +772,7 @@ export const Dropdowns: Story = {
 export const SamparkDropdowns: Story = {
   // Pinned to one brand — hidden from the other brand's sidebar.
   tags: ['!ds:mybky'],
-  name: 'Sampark Dropdowns',
+  name: 'Sampark dropdowns',
   render: () => ({
     props: {
       cities: [
@@ -793,27 +793,27 @@ export const SamparkDropdowns: Story = {
       <div class="baps-ds-sampark">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:560px;">
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-            <label style="font-weight:500;">Default Dropdown</label>
-            <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select City"></p-select>
+            <label style="font-weight:500;">Default dropdown</label>
+            <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select city"></p-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
             <label style="font-weight:500;">MultiSelect</label>
-            <p-multiselect appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select Cities" display="chip"></p-multiselect>
+            <p-multiselect appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip"></p-multiselect>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
             <label style="font-weight:500;">DatePicker</label>
-            <p-datepicker appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select Date"></p-datepicker>
+            <p-datepicker appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select date"></p-datepicker>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-            <label style="font-weight:500;">Disabled Dropdown</label>
+            <label style="font-weight:500;">Disabled dropdown</label>
             <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="disabledCity" optionLabel="label" optionValue="value" [disabled]="true"></p-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-            <label style="font-weight:500;">Warning Dropdown</label>
+            <label style="font-weight:500;">Warning dropdown</label>
             <p-select appendTo="body" class="p-inputtext-warning" [checkmark]="true" [options]="cities" [(ngModel)]="warningCity" optionLabel="label" optionValue="value"></p-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-            <label style="font-weight:500;">Invalid Dropdown</label>
+            <label style="font-weight:500;">Invalid dropdown</label>
             <p-select appendTo="body" [invalid]="true" [options]="cities" [(ngModel)]="invalidCity" optionLabel="label" optionValue="value" placeholder="Required"></p-select>
           </div>
         </div>
@@ -828,7 +828,7 @@ export const SamparkDropdowns: Story = {
 export const SamparkDropdownSizes: Story = {
   // Pinned to one brand — hidden from the other brand's sidebar.
   tags: ['!ds:mybky'],
-  name: 'Sampark Dropdown Sizes',
+  name: 'Sampark dropdown sizes',
   render: () => ({
     props: {
       cities: [

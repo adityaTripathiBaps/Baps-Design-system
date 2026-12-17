@@ -71,7 +71,7 @@ type Story = StoryObj<BapsAccordion>;
  * shows rather than placeholder text: chips (`baps-multi-select` with
  * `display="chip"`) for Category and response, checkboxes for the yes/no and
  * status sections, and radios plus a two-`baps-datepicker` range for
- * "Submitted At".
+ * "Submitted at".
  *
  * Written with `baps-accordion` / `baps-accordion-panel`, so the header
  * badge, the label, the body wrapper and the divider are inputs rather than
@@ -136,19 +136,19 @@ export const FilterPanel: Story = {
 
           <baps-accordion-panel
             value="submitted"
-            label="Submitted At"
+            label="Submitted at"
             [count]="1"
           >
             <div class="baps-accordion-row">
-              <div class="baps-accordion-cell"><baps-radio name="period" radioValue="week" label="Last Week" [(ngModel)]="period" /></div>
-              <div class="baps-accordion-cell"><baps-radio name="period" radioValue="month" label="Last Month" [(ngModel)]="period" /></div>
+              <div class="baps-accordion-cell"><baps-radio name="period" radioValue="week" label="Last week" [(ngModel)]="period" /></div>
+              <div class="baps-accordion-cell"><baps-radio name="period" radioValue="month" label="Last month" [(ngModel)]="period" /></div>
             </div>
             <div class="baps-accordion-row">
-              <div class="baps-accordion-cell"><baps-radio name="period" radioValue="quarter" label="Last Quarter" [(ngModel)]="period" /></div>
-              <div class="baps-accordion-cell"><baps-radio name="period" radioValue="6month" label="Last 6 Month" [(ngModel)]="period" /></div>
+              <div class="baps-accordion-cell"><baps-radio name="period" radioValue="quarter" label="Last quarter" [(ngModel)]="period" /></div>
+              <div class="baps-accordion-cell"><baps-radio name="period" radioValue="6month" label="Last 6 months" [(ngModel)]="period" /></div>
             </div>
             <div class="baps-accordion-row">
-              <div class="baps-accordion-cell"><baps-radio name="period" radioValue="custom" label="Custom Date Range" [(ngModel)]="period" /></div>
+              <div class="baps-accordion-cell"><baps-radio name="period" radioValue="custom" label="Custom date range" [(ngModel)]="period" /></div>
             </div>
             <div class="baps-accordion-daterange">
               <baps-datepicker appendTo="body" ariaLabel="From date" [(ngModel)]="from"></baps-datepicker>
@@ -487,15 +487,15 @@ export const SamparkFilterSections: Story = {
     template: `
       <div style="width: 436px">
         <baps-accordion brand="sampark" [multiple]="true" [value]="open">
-          <baps-accordion-panel value="type" label="Project Type" [count]="1" [divider]="true">
+          <baps-accordion-panel value="type" label="Project type" [count]="1" [divider]="true">
             <div style="display: flex; gap: 12px">
               <baps-checkbox brand="sampark" [binary]="true" [(ngModel)]="checked" label="Regular"></baps-checkbox>
             </div>
           </baps-accordion-panel>
-          <baps-accordion-panel value="sampark" label="Sampark Type" [count]="0" [divider]="true">
+          <baps-accordion-panel value="sampark" label="Sampark type" [count]="0" [divider]="true">
             <div>Body</div>
           </baps-accordion-panel>
-          <baps-accordion-panel value="scope" label="Location Scope" [count]="0">
+          <baps-accordion-panel value="scope" label="Location scope" [count]="0">
             <div>Body</div>
           </baps-accordion-panel>
         </baps-accordion>

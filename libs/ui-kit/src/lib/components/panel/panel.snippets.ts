@@ -57,7 +57,7 @@ export const panelSnippets: Record<string, SnippetSet> = {
       header={
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
           <BapsAvatar label="R" shape="circle" />
-          <span style={{ fontWeight: 600 }}>Robbinsville</span>
+          <span style={{ fontWeight: 'var(--font-weight-semibold)' }}>Robbinsville</span>
         </span>
       }
       icons={

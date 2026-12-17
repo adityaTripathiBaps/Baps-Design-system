@@ -58,10 +58,10 @@ const templates = [
     description:
       'Celebrate the spirit of Diwali through seva and be a part of the grand festivities at the Mandir.',
     project: 'Family',
-    sampark: 'Home Visit',
+    sampark: 'Home visit',
     scope: 'North America',
     level: 'Center',
-    departments: ['Satsang Network'],
+    departments: ['Satsang network'],
     more: '1',
     duration: '01 Oct 2025 - 15 Nov 2025',
     cadence: 'Once  (30-45 days)',
@@ -75,10 +75,10 @@ const templates = [
     description:
       'Systematically connects with newly joined families and ensures smooth integration into satsang.',
     project: 'Family',
-    sampark: 'Home Visit',
+    sampark: 'Home visit',
     scope: 'NorthEast',
     level: 'Center',
-    departments: ['Satsang Network'],
+    departments: ['Satsang network'],
     more: '+2',
     duration: '01 Jan 2025 - 31 Dec 2025',
     cadence: 'Every Qtr (10-15 days)',
@@ -91,7 +91,7 @@ const templates = [
     name: 'Event Participation Outreach',
     description: 'Tracks invitations, confirmations, and follow-ups for mandal or shibir events.',
     project: 'Family',
-    sampark: 'Home Visit',
+    sampark: 'Home visit',
     scope: 'SouthWest',
     level: 'Center',
     departments: ['BKY', 'Outreach'],
@@ -124,10 +124,10 @@ const templates = [
     description:
       'Captures health, career, or personal concerns to provide appropriate sahay, guidance, or prarthana.',
     project: 'Family',
-    sampark: 'Home Visit',
+    sampark: 'Home visit',
     scope: 'East',
     level: 'Center',
-    departments: ['Satsang Network'],
+    departments: ['Satsang network'],
     more: '+3',
     duration: '01 Jan 2025 - 31 Dec 2025',
     cadence: 'Every Qtr (10-15 days)',
@@ -141,7 +141,7 @@ const templates = [
     description:
       'Focuses on parents of balaks/balikas to understand attendance, behaviour, and satsang needs.',
     project: 'Family',
-    sampark: 'Home Visit',
+    sampark: 'Home visit',
     scope: 'Canada',
     level: 'Center',
     departments: ['Bal', 'Balika', 'BKY'],
@@ -157,10 +157,10 @@ const templates = [
     description:
       'A structured approach for sending greetings, prasang sharings, and annual festival sampark.',
     project: 'Family',
-    sampark: 'Home Visit',
+    sampark: 'Home visit',
     scope: 'North America',
     level: 'Center',
-    departments: ['Satsang Network'],
+    departments: ['Satsang network'],
     more: '+1',
     duration: '12 Jun 2025 - 18 Jun 2025',
     cadence: 'Once (7 days)',
@@ -177,7 +177,7 @@ const templates = [
     sampark: 'Phone Call',
     scope: 'North America',
     level: 'Center',
-    departments: ['Satsang Network'],
+    departments: ['Satsang network'],
     more: '+2',
     duration: '15 Aug 2025 - 30 Nov 2025',
     cadence: 'Ad-hoc (5-7 days)',
@@ -266,16 +266,16 @@ function groupCounts(rows: { location: string }[]): Record<string, number> {
 
 /** Karyakar assignments, Figma node 18708:93907. */
 const karyakars = [
-  { initials: 'YS', name: 'Yash Shah', role: 'G-Sampark', count: 4, center: 'Bordentown', mandal: 'Yuvak', network: 'Satsang Network', status: 'Pending', tasks: 2 },
+  { initials: 'YS', name: 'Yash Shah', role: 'G-Sampark', count: 4, center: 'Bordentown', mandal: 'Yuvak', network: 'Satsang network', status: 'Pending', tasks: 2 },
   { initials: 'UP', name: 'Uttara Patel', role: 'G-Sampark', count: 4, center: 'Bordentown', mandal: 'Yuvti', network: 'iSatsang Network', status: 'Pending', tasks: 2 },
   { initials: 'LR', name: 'Lakshmi Rao', role: 'G-Sampark', count: 4, center: 'Bordentown', mandal: 'Sanyukta', network: 'iSatsang Network', status: 'Pending', tasks: 2 },
-  { initials: 'VK', name: 'Vedant Kothari', role: 'G-Sampark', count: 4, center: 'Dayton North', mandal: 'Sanyukta', network: 'Satsang Network', status: 'Pending', tasks: 2 },
+  { initials: 'VK', name: 'Vedant Kothari', role: 'G-Sampark', count: 4, center: 'Dayton North', mandal: 'Sanyukta', network: 'Satsang network', status: 'Pending', tasks: 2 },
   { initials: 'TJ', name: 'Tanvi Joshi', role: 'G-Sampark', count: 4, center: 'Dayton North', mandal: 'Yuvti', network: 'iSatsang Network', status: 'Pending', tasks: 2 },
-  { initials: 'RP', name: 'Rohan Patel', role: 'G-Sampark', count: 4, center: 'Dayton North', mandal: 'Yuvak', network: 'Satsang Network', status: 'Pending', tasks: 2 },
+  { initials: 'RP', name: 'Rohan Patel', role: 'G-Sampark', count: 4, center: 'Dayton North', mandal: 'Yuvak', network: 'Satsang network', status: 'Pending', tasks: 2 },
   { initials: 'SH', name: 'Shruti Gohel', role: 'G-Sampark', count: 4, center: 'Dayton North', mandal: 'Sanyukta', network: 'iSatsang Network', status: 'Pending', tasks: 2 },
   { initials: 'DJ', name: 'Divya Jain', role: 'G-Sampark', count: 4, center: 'Bordentown', mandal: 'Yuvti', network: 'iSatsang Network', status: 'Pending', tasks: 2 },
-  { initials: 'DP', name: 'Devang Patel', role: 'G-Sampark', count: 4, center: 'Dayton North', mandal: 'Yuvak', network: 'Satsang Network', status: 'Complete', tasks: 2 },
-  { initials: 'MN', name: 'Milan Patel', role: 'G-Sampark', count: 4, center: 'Dayton North', mandal: 'Yuvak', network: 'Satsang Network', status: 'Complete', tasks: 2 },
+  { initials: 'DP', name: 'Devang Patel', role: 'G-Sampark', count: 4, center: 'Dayton North', mandal: 'Yuvak', network: 'Satsang network', status: 'Complete', tasks: 2 },
+  { initials: 'MN', name: 'Milan Patel', role: 'G-Sampark', count: 4, center: 'Dayton North', mandal: 'Yuvak', network: 'Satsang network', status: 'Complete', tasks: 2 },
 ];
 
 /** Figma status chip mapping: Upcoming → info, Active → warn, Archived → grey. */
@@ -409,12 +409,12 @@ export const Default: StoryObj<BapsTable> = {
       <baps-table [value]="value" [brand]="brand" [size]="size" [tableStyle]="{ 'min-width': '102rem' }">
         <ng-template pTemplate="header">
           <tr>
-            <th style="width: 21.25rem">Template Name</th>
-            <th style="width: 12.5rem">Project / Sampark Type</th>
-            <th style="width: 12.5rem">Location Scope / Level</th>
+            <th style="width: 21.25rem">Template name</th>
+            <th style="width: 12.5rem">Project / Sampark type</th>
+            <th style="width: 12.5rem">Location scope / level</th>
             <th style="width: 14.0625rem">Department/s</th>
             <th style="width: 14.0625rem">Duration</th>
-            <th style="width: 14.0625rem">Created By</th>
+            <th style="width: 14.0625rem">Created by</th>
             <th style="width: 7.5rem">Status</th>
             <th style="width: 6.0625rem">
               <i class="pi pi-objects-column" aria-hidden="true"></i>
@@ -526,7 +526,7 @@ export const ColumnReorderInteraction: StoryObj<BapsTable> = {
     const props = {
       ...args,
       columns,
-      rows: [{ name: 'Home Visit', scope: 'North America', status: 'Draft' }],
+      rows: [{ name: 'Home visit', scope: 'North America', status: 'Draft' }],
       onColReorder: (event: { dragIndex?: number; dropIndex?: number }) => {
         if (event.dragIndex === undefined || event.dropIndex === undefined)
           return;
@@ -635,12 +635,12 @@ export const Compact: StoryObj<BapsTable> = {
  * rather than asking PrimeNG to measure the live DOM.
  */
 const tableColumns: BapsTableColumnConfigColumn[] = [
-  { key: 'name', label: 'Template Name', locked: true, visible: true },
-  { key: 'project', label: 'Project / Sampark Type', visible: true },
-  { key: 'scope', label: 'Location Scope / Level', visible: true },
+  { key: 'name', label: 'Template name', locked: true, visible: true },
+  { key: 'project', label: 'Project / Sampark type', visible: true },
+  { key: 'scope', label: 'Location scope / level', visible: true },
   { key: 'departments', label: 'Department/s', visible: true },
   { key: 'duration', label: 'Duration', visible: true },
-  { key: 'createdBy', label: 'Created By', visible: true },
+  { key: 'createdBy', label: 'Created by', visible: true },
   { key: 'status', label: 'Status', visible: true },
 ];
 
@@ -688,13 +688,13 @@ export const WithColumnConfig: StoryObj<BapsTable> = {
         <ng-template pTemplate="header">
           <tr>
             @if (columns[0].visible) {
-              <th [class.dt-frozen-left]="isFrozenLeft(columns[0])" [style.left.px]="frozenLeftOffset(0)" style="width: 21.25rem">Template Name</th>
+              <th [class.dt-frozen-left]="isFrozenLeft(columns[0])" [style.left.px]="frozenLeftOffset(0)" style="width: 21.25rem">Template name</th>
             }
             @if (columns[1].visible) {
-              <th [class.dt-frozen-left]="isFrozenLeft(columns[1])" [style.left.px]="frozenLeftOffset(1)" style="width: 12.5rem">Project / Sampark Type</th>
+              <th [class.dt-frozen-left]="isFrozenLeft(columns[1])" [style.left.px]="frozenLeftOffset(1)" style="width: 12.5rem">Project / Sampark type</th>
             }
             @if (columns[2].visible) {
-              <th [class.dt-frozen-left]="isFrozenLeft(columns[2])" [style.left.px]="frozenLeftOffset(2)" style="width: 12.5rem">Location Scope / Level</th>
+              <th [class.dt-frozen-left]="isFrozenLeft(columns[2])" [style.left.px]="frozenLeftOffset(2)" style="width: 12.5rem">Location scope / level</th>
             }
             @if (columns[3].visible) {
               <th [class.dt-frozen-left]="isFrozenLeft(columns[3])" [style.left.px]="frozenLeftOffset(3)" style="width: 14.0625rem">Department/s</th>
@@ -703,7 +703,7 @@ export const WithColumnConfig: StoryObj<BapsTable> = {
               <th [class.dt-frozen-left]="isFrozenLeft(columns[4])" [style.left.px]="frozenLeftOffset(4)" style="width: 14.0625rem">Duration</th>
             }
             @if (columns[5].visible) {
-              <th [class.dt-frozen-left]="isFrozenLeft(columns[5])" [style.left.px]="frozenLeftOffset(5)" style="width: 14.0625rem">Created By</th>
+              <th [class.dt-frozen-left]="isFrozenLeft(columns[5])" [style.left.px]="frozenLeftOffset(5)" style="width: 14.0625rem">Created by</th>
             }
             @if (columns[6].visible) {
               <th [class.dt-frozen-left]="isFrozenLeft(columns[6])" [style.left.px]="frozenLeftOffset(6)" style="width: 7.5rem">Status</th>
@@ -841,12 +841,12 @@ export const WithPagination: StoryObj<BapsTable> = {
           >
             <ng-template pTemplate="header">
               <tr>
-                <th class="dt-frozen-left" [style.left.px]="0" style="width: 21.25rem">Template Name</th>
-                <th style="width: 12.5rem">Project / Sampark Type</th>
-                <th style="width: 12.5rem">Location Scope / Level</th>
+                <th class="dt-frozen-left" [style.left.px]="0" style="width: 21.25rem">Template name</th>
+                <th style="width: 12.5rem">Project / Sampark type</th>
+                <th style="width: 12.5rem">Location scope / level</th>
                 <th style="width: 14.0625rem">Department/s</th>
                 <th style="width: 14.0625rem">Duration</th>
-                <th style="width: 14.0625rem">Created By</th>
+                <th style="width: 14.0625rem">Created by</th>
                 <th style="width: 7.5rem">Status</th>
                 <th class="dt-frozen-right baps-table-config-cell" style="width: 6.0625rem">
                   <button type="button" class="baps-table-action" aria-label="Column settings">
@@ -978,13 +978,13 @@ export const FullListingPage: StoryObj<BapsTable> = {
             <ng-template pTemplate="header">
               <tr>
                 @if (columns[0].visible) {
-                  <th [class.dt-frozen-left]="isFrozenLeft(columns[0])" [style.left.px]="frozenLeftOffset(0)" style="width: 21.25rem">Template Name</th>
+                  <th [class.dt-frozen-left]="isFrozenLeft(columns[0])" [style.left.px]="frozenLeftOffset(0)" style="width: 21.25rem">Template name</th>
                 }
                 @if (columns[1].visible) {
-                  <th [class.dt-frozen-left]="isFrozenLeft(columns[1])" [style.left.px]="frozenLeftOffset(1)" style="width: 12.5rem">Project / Sampark Type</th>
+                  <th [class.dt-frozen-left]="isFrozenLeft(columns[1])" [style.left.px]="frozenLeftOffset(1)" style="width: 12.5rem">Project / Sampark type</th>
                 }
                 @if (columns[2].visible) {
-                  <th [class.dt-frozen-left]="isFrozenLeft(columns[2])" [style.left.px]="frozenLeftOffset(2)" style="width: 12.5rem">Location Scope / Level</th>
+                  <th [class.dt-frozen-left]="isFrozenLeft(columns[2])" [style.left.px]="frozenLeftOffset(2)" style="width: 12.5rem">Location scope / level</th>
                 }
                 @if (columns[3].visible) {
                   <th [class.dt-frozen-left]="isFrozenLeft(columns[3])" [style.left.px]="frozenLeftOffset(3)" style="width: 14.0625rem">Department/s</th>
@@ -993,7 +993,7 @@ export const FullListingPage: StoryObj<BapsTable> = {
                   <th [class.dt-frozen-left]="isFrozenLeft(columns[4])" [style.left.px]="frozenLeftOffset(4)" style="width: 14.0625rem">Duration</th>
                 }
                 @if (columns[5].visible) {
-                  <th [class.dt-frozen-left]="isFrozenLeft(columns[5])" [style.left.px]="frozenLeftOffset(5)" style="width: 14.0625rem">Created By</th>
+                  <th [class.dt-frozen-left]="isFrozenLeft(columns[5])" [style.left.px]="frozenLeftOffset(5)" style="width: 14.0625rem">Created by</th>
                 }
                 @if (columns[6].visible) {
                   <th [class.dt-frozen-left]="isFrozenLeft(columns[6])" [style.left.px]="frozenLeftOffset(6)" style="width: 7.5rem">Status</th>
@@ -1137,22 +1137,22 @@ export const SortableStickyPaginated: StoryObj<BapsTable> = {
           <tr>
             <th style="width: 21.25rem">
               <button type="button" class="baps-th-sort" (click)="t.sort('name', $event)">
-                Template Name <baps-sort-icon [order]="t.sortOrderOf('name')" [index]="t.sortIndexOf('name')" />
+                Template name <baps-sort-icon [order]="t.sortOrderOf('name')" [index]="t.sortIndexOf('name')" />
               </button>
             </th>
             <th style="width: 12.5rem">
               <button type="button" class="baps-th-sort" (click)="t.sort('project', $event)">
-                Project / Sampark Type <baps-sort-icon [order]="t.sortOrderOf('project')" [index]="t.sortIndexOf('project')" />
+                Project / Sampark type <baps-sort-icon [order]="t.sortOrderOf('project')" [index]="t.sortIndexOf('project')" />
               </button>
             </th>
             <th style="width: 12.5rem">
               <button type="button" class="baps-th-sort" (click)="t.sort('scope', $event)">
-                Location Scope / Level <baps-sort-icon [order]="t.sortOrderOf('scope')" [index]="t.sortIndexOf('scope')" />
+                Location scope / level <baps-sort-icon [order]="t.sortOrderOf('scope')" [index]="t.sortIndexOf('scope')" />
               </button>
             </th>
             <th style="width: 14.0625rem">
               <button type="button" class="baps-th-sort" (click)="t.sort('createdBy', $event)">
-                Created By <baps-sort-icon [order]="t.sortOrderOf('createdBy')" [index]="t.sortIndexOf('createdBy')" />
+                Created by <baps-sort-icon [order]="t.sortOrderOf('createdBy')" [index]="t.sortIndexOf('createdBy')" />
               </button>
             </th>
             <th style="width: 7.5rem">
@@ -1509,7 +1509,7 @@ export const Loading: StoryObj<BapsTable> = {
     template: `
       <baps-table [value]="value" [brand]="brand" [loading]="loading">
         <ng-template pTemplate="header">
-          <tr><th>Template Name</th><th>Status</th></tr>
+          <tr><th>Template name</th><th>Status</th></tr>
         </ng-template>
         <ng-template pTemplate="body" let-row>
           <tr><td>{{ row.name }}</td><td>{{ row.status }}</td></tr>
@@ -1527,7 +1527,7 @@ export const Empty: StoryObj<BapsTable> = {
     template: `
       <baps-table [value]="value" [brand]="brand">
         <ng-template pTemplate="header">
-          <tr><th>Template Name</th><th>Status</th></tr>
+          <tr><th>Template name</th><th>Status</th></tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
           <tr><td colspan="2">No templates match these filters</td></tr>
@@ -1549,10 +1549,10 @@ export const SamparkEmptyFillsBody: StoryObj<BapsTable> = {
     template: `
       <baps-table [value]="value" [brand]="brand" [scrollable]="true" scrollHeight="320px">
         <ng-template pTemplate="header">
-          <tr><th>Project Name</th><th>Duration</th></tr>
+          <tr><th>Project name</th><th>Duration</th></tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
-          <tr class="baps-table-empty"><td colspan="2">No Records Found</td></tr>
+          <tr class="baps-table-empty"><td colspan="2">No records found</td></tr>
         </ng-template>
       </baps-table>
     `,
@@ -1572,7 +1572,7 @@ export const SamparkFormDensity: StoryObj<BapsTable> = {
       <div class="baps-ds-sampark" style="max-width:480px">
         <baps-table [value]="rows" brand="sampark" styleClass="baps-table-form">
           <ng-template pTemplate="header">
-            <tr><th style="width:180px">Location Level</th><th style="width:200px">Owner Department</th><th>Note</th></tr>
+            <tr><th style="width:180px">Location level</th><th style="width:200px">Owner department</th><th>Note</th></tr>
           </ng-template>
           <ng-template pTemplate="body" let-row>
             <tr>
@@ -1601,7 +1601,7 @@ export const SamparkFormDensity: StoryObj<BapsTable> = {
 export const PageScopeLeavesRawTableInteraction: StoryObj<BapsTable> = {
   name: 'Interaction — page scope skips a raw p-table',
   render: () => ({
-    props: { rows: [{ name: 'Home Visit' }] },
+    props: { rows: [{ name: 'Home visit' }] },
     template: `
       <div class="baps-ds-sampark" style="display:grid; gap:1rem">
         <div data-testid="raw">
@@ -1647,7 +1647,7 @@ export const CellTypes: StoryObj<BapsTable> = {
     props: {
       ...args,
       rows: [
-        { name: 'Regional Leadership Seminar 2024', edited: 'Last Edited : 23/07/2024, 2:00 PM', groups: '2 Groups', badge: 'Badge Text', owner: 'Gaurang Patel', done: 20, priority: true, active: false, amount: 1000, selected: false },
+        { name: 'Regional Leadership Seminar 2024', edited: 'Last Edited : 23/07/2024, 2:00 PM', groups: '2 Groups', badge: 'Badge text', owner: 'Gaurang Patel', done: 20, priority: true, active: false, amount: 1000, selected: false },
         { name: 'Youth Shibir 2024', edited: 'Last Edited : 21/07/2024, 4:30 PM', groups: '5 Groups', badge: 'Outreach', owner: '', done: 64, priority: false, active: true, amount: 125000, selected: true },
       ],
     },
@@ -1658,10 +1658,10 @@ export const CellTypes: StoryObj<BapsTable> = {
             <th style="width: 2.5rem"><span class="p-hidden-accessible">Select</span></th>
             <th style="width: 21rem">Text</th>
             <th style="width: 14.6875rem">Link</th>
-            <th style="width: 12rem">Badge Group</th>
-            <th style="width: 15rem">Input Box</th>
+            <th style="width: 12rem">Badge group</th>
+            <th style="width: 15rem">Input box</th>
             <th style="width: 3.25rem"><span class="p-hidden-accessible">Avatar</span></th>
-            <th style="width: 9.75rem">Avatar Group</th>
+            <th style="width: 9.75rem">Avatar group</th>
             <th style="width: 9.375rem">Progress</th>
             <th style="width: 2.5rem"><span class="p-hidden-accessible">Priority</span></th>
             <th style="width: 3.25rem"><span class="p-hidden-accessible">Active</span></th>
@@ -1712,7 +1712,7 @@ export const CellTypes: StoryObj<BapsTable> = {
             <td class="baps-table-cell-num">{{ row.amount | number }}</td>
             <td class="baps-table-cell-end">
               <span class="baps-table-cell-end__row">
-                <baps-button label="Button Text" severity="secondary" outlined size="small" />
+                <baps-button label="Button text" severity="secondary" outlined size="small" />
                 <button type="button" class="baps-table-action" [attr.aria-label]="'More actions for ' + row.name">
                   <i class="pi pi-ellipsis-h" aria-hidden="true"></i>
                 </button>
@@ -1748,7 +1748,7 @@ export const DeclarativeFullListing: StoryObj<BapsTable> = {
     const columns: BapsTableColumn[] = [
       {
         key: 'name',
-        header: 'Template Name',
+        header: 'Template name',
         type: 'lead',
         avatarField: 'avatar',
         secondaryField: 'description',
@@ -1760,14 +1760,14 @@ export const DeclarativeFullListing: StoryObj<BapsTable> = {
       },
       {
         key: 'project',
-        header: 'Project / Sampark Type',
+        header: 'Project / Sampark type',
         secondaryField: 'sampark',
         width: '12.5rem',
         widthPx: 200,
       },
       {
         key: 'scope',
-        header: 'Location Scope / Level',
+        header: 'Location scope / level',
         secondaryField: 'level',
         width: '12.5rem',
         widthPx: 200,
@@ -1791,7 +1791,7 @@ export const DeclarativeFullListing: StoryObj<BapsTable> = {
       },
       {
         key: 'createdBy',
-        header: 'Created By',
+        header: 'Created by',
         secondaryField: 'createdOn',
         width: '14.0625rem',
         widthPx: 225,
@@ -1859,10 +1859,10 @@ export const DeclarativeCellTypes: StoryObj<BapsTable> = {
       { key: 'selected', type: 'checkbox', ariaLabel: 'Select', width: '2.75rem' },
       { key: 'name', header: 'Text', secondaryField: 'edited', width: '13.75rem' },
       { key: 'groups', header: 'Link', type: 'link', secondaryField: 'edited', width: '12.5rem' },
-      { key: 'badge', header: 'Badge Group', type: 'badges', width: '11.25rem' },
-      { key: 'owner', header: 'Input Box', type: 'input', placeholder: 'Enter user name', width: '13.75rem' },
+      { key: 'badge', header: 'Badge group', type: 'badges', width: '11.25rem' },
+      { key: 'owner', header: 'Input box', type: 'input', placeholder: 'Enter user name', width: '13.75rem' },
       { key: 'avatar', header: 'Avatar', type: 'avatar', width: '5rem' },
-      { key: 'team', header: 'Avatar Group', type: 'avatar-group', width: '9.75rem' },
+      { key: 'team', header: 'Avatar group', type: 'avatar-group', width: '9.75rem' },
       { key: 'done', header: 'Progress', type: 'progress', width: '9.375rem' },
       { key: 'priority', header: 'Priority', type: 'priority', width: '5.5rem' },
       { key: 'active', header: 'Active', type: 'toggle', width: '5rem' },
@@ -1873,7 +1873,7 @@ export const DeclarativeCellTypes: StoryObj<BapsTable> = {
         type: 'actions',
         width: '11.25rem',
         actions: [
-          { action: 'primary', label: 'Button Text', severity: 'secondary', outlined: true },
+          { action: 'primary', label: 'Button text', severity: 'secondary', outlined: true },
           { action: 'more', icon: 'pi pi-ellipsis-h', ariaLabel: 'More actions' },
         ],
       },
@@ -1888,7 +1888,7 @@ export const DeclarativeCellTypes: StoryObj<BapsTable> = {
             name: 'Regional Leadership Seminar',
             edited: 'Last Edited : 23/07/2024',
             groups: '2 Groups',
-            badge: 'Badge Text',
+            badge: 'Badge text',
             owner: '',
             avatar: 'GP',
             team: ['RW', 'SP', 'DG', '+2'],

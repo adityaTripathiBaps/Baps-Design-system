@@ -371,7 +371,7 @@ export const SamparkFilterSelectAllFooter: Story = {
         <div style="width:256px">
           <baps-multi-select brand="sampark" ariaLabel="Then by" appendTo="body" optionLabel="name" placeholder="Select field(s)" [filter]="true" filterPlaceholder="Search" [showToggleAll]="true" [options]="options" [(ngModel)]="model">
             <ng-template pTemplate="footer">
-              <baps-button brand="sampark" label="Add Field(s)" [disabled]="!model?.length"></baps-button>
+              <baps-button brand="sampark" label="Add field(s)" [disabled]="!model?.length"></baps-button>
             </ng-template>
           </baps-multi-select>
         </div>

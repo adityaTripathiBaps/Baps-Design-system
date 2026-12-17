@@ -18,7 +18,7 @@ const model = `items: MegaMenuItem[] = [
     icon: 'pi pi-box',
     items: [
       // each inner array is a column; each column holds groups
-      [{ label: 'Living Room', items: [{ label: 'Armchair' }, { label: 'Coffee Table' }] }],
+      [{ label: 'Living room', items: [{ label: 'Armchair' }, { label: 'Coffee table' }] }],
       [{ label: 'Bedroom', items: [{ label: 'Bed' }, { label: 'Cupboard' }] }],
     ],
   },

@@ -5,7 +5,7 @@ import { BapsButton } from '../button/button.component';
 import { BapsSteps } from './steps.component';
 
 const items = [
-  { label: 'Personal Info' },
+  { label: 'Personal info' },
   { label: 'Reservation' },
   { label: 'Review' },
 ];

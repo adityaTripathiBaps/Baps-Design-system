@@ -20,7 +20,7 @@ const run = (e: BapsTerminalCommand) => {
       e.respond('Today is ' + new Date().toDateString());
       break;
     case 'greet':
-      e.respond('Hola ' + args.join(' ') + '!');
+      e.respond('Hello, ' + args.join(' '));
       break;
     case 'random':
       e.respond(String(Math.floor(Math.random() * 100)));

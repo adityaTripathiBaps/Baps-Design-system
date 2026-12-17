@@ -183,8 +183,8 @@ export const AllVariants: Story = {
         <baps-button label="Secondary" severity="secondary" />
         <baps-button label="Danger" severity="danger" />
         <baps-button label="Warning" severity="warn" />
-        <baps-button label="Primary Ghost" severity="primary" [text]="true" />
-        <baps-button label="Secondary Ghost" severity="secondary" [text]="true" />
+        <baps-button label="Primary ghost" severity="primary" [text]="true" />
+        <baps-button label="Secondary ghost" severity="secondary" [text]="true" />
       </div>
     `,
   }),
@@ -233,7 +233,7 @@ export const WithIcons: Story = {
     template: `
       <div style="display:flex; flex-direction:column; gap: 16px;">
         <div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-          <baps-button label="Add Filter" icon="add-to-filter" severity="primary" />
+          <baps-button label="Add filter" icon="add-to-filter" severity="primary" />
           <baps-button label="Add to Filter" icon="add-to-filter" iconPos="right" severity="success" />
           <baps-button label="Create" icon="plus" severity="primary" />
           <baps-button label="Search" icon="search-2" severity="secondary" />
@@ -241,8 +241,8 @@ export const WithIcons: Story = {
           <baps-button label="PrimeIcon" icon="pi pi-check" iconPos="right" severity="info" />
         </div>
         <div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-          <baps-button label="Top Icon" icon="settings" iconPos="top" severity="secondary" [outlined]="true" />
-          <baps-button label="Bottom Icon" icon="download" iconPos="bottom" severity="secondary" [outlined]="true" />
+          <baps-button label="Top icon" icon="settings" iconPos="top" severity="secondary" [outlined]="true" />
+          <baps-button label="Bottom icon" icon="download" iconPos="bottom" severity="secondary" [outlined]="true" />
         </div>
       </div>
     `,
@@ -291,7 +291,7 @@ export const SamparkVariants: Story = {
       <div style="display:flex; gap: 12px; flex-wrap: wrap; align-items: center;">
         <baps-button brand="sampark" label="Primary" severity="primary" />
         <baps-button brand="sampark" label="Secondary" severity="secondary" [outlined]="true" />
-        <baps-button brand="sampark" label="Primary Ghost" severity="primary" [text]="true" />
+        <baps-button brand="sampark" label="Primary ghost" severity="primary" [text]="true" />
         <baps-button brand="sampark" label="Link" [link]="true" />
       </div>
     `,

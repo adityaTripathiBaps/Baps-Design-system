@@ -4,12 +4,13 @@
  * ## There is a React component now, and the snippets use it
 
 This file predates `BapsTable`. It was written when the only way to get a
-table outside Angular was to hand-write one, and its older entry still shows
-that: a plain `<table>` carrying the design system's BEM vocabulary, with the
-`--table-*` custom properties set directly because the Sampark skin targets
-`baps-table .p-datatable-*` and a bare `<table>` never matches it.
+table outside Angular was to hand-write one. Its last hand-written entry,
+WithColumnConfig, was moved onto the package on 2026-12-11: once
+check-snippets read the constants it was built from, it reported 22 raw hex
+colours, two literal font weights and 10 classes no stylesheet defines
+(baps-drawer, baps-table-container, …), so a React app rendered it unstyled.
 
-That approach still works and is worth knowing. It is no longer what a
+Hand-writing a table is no longer what a
 consumer should reach for first. `@org/ui-kit-react` ships `BapsTable`, which
 emits the 19 `.p-datatable-*` selectors `table.css` actually targets, so the
 skin applies without PrimeNG and without hand-written class strings. New
@@ -61,9 +62,9 @@ virtual scroll, row expansion, column resize and reorder.
  *
  * ## Interactive flag
  *
- * The WithColumnConfig snippet carries `interactive: true` because column
- * visibility and the config drawer need React state. The setup note under the
- * React tab explains this.
+ * WithColumnConfig no longer carries `interactive: true`: its React block
+ * implements the state (useState for the columns and the config panel), so
+ * the "markup and styles only" note would be false.
  */
 /*
  * Route B: no Custom tab.
@@ -81,7 +82,7 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 
 export type { SnippetSet };
 
-const SETUP = setupFor('table', true);
+const SETUP = setupFor('table', true, '@org/ui-kit-react/styles');
 
 /* ── Shared data, identical to table.stories.ts ──────────────────────── */
 const DATA = `
@@ -89,23 +90,23 @@ const templates = [
   {
     name: 'Diwali New Year Prasad - 2025',
     description: 'Celebrate the spirit of Diwali through seva and be a part of the grand festivities at the Mandir.',
-    project: 'Family', sampark: 'Home Visit', scope: 'North America', level: 'Center',
-    departments: ['Satsang Network'], more: '1',
+    project: 'Family', sampark: 'Home visit', scope: 'North America', level: 'Center',
+    departments: ['Satsang network'], more: '1',
     duration: '01 Oct 2025 - 15 Nov 2025', cadence: 'Once  (30-45 days)', recurring: false,
     createdBy: 'Rajesh Haripara', createdOn: 'Created on : 01 Jan 2025', status: 'Draft',
   },
   {
     name: 'New Family Introduction Drive',
     description: 'Systematically connects with newly joined families and ensures smooth integration into satsang.',
-    project: 'Family', sampark: 'Home Visit', scope: 'NorthEast', level: 'Center',
-    departments: ['Satsang Network'], more: '+2',
+    project: 'Family', sampark: 'Home visit', scope: 'NorthEast', level: 'Center',
+    departments: ['Satsang network'], more: '+2',
     duration: '01 Jan 2025 - 31 Dec 2025', cadence: 'Every Qtr (10-15 days)', recurring: true,
     createdBy: 'Rajesh Haripara', createdOn: 'Created on : 01 Jan 2025', status: 'Published',
   },
   {
     name: 'Event Participation Outreach',
     description: 'Tracks invitations, confirmations, and follow-ups for mandal or shibir events.',
-    project: 'Family', sampark: 'Home Visit', scope: 'SouthWest', level: 'Center',
+    project: 'Family', sampark: 'Home visit', scope: 'SouthWest', level: 'Center',
     departments: ['BKY', 'Outreach'], more: '+1',
     duration: '12 Jun 2025 - 18 Jun 2025', cadence: 'Once (7 days)', recurring: false,
     createdBy: 'Rajesh Haripara', createdOn: 'Created on : 01 Jan 2025', status: 'Published',
@@ -121,15 +122,15 @@ const templates = [
   {
     name: 'Family Well-Being Check-In',
     description: 'Captures health, career, or personal concerns to provide appropriate sahay, guidance, or prarthana.',
-    project: 'Family', sampark: 'Home Visit', scope: 'East', level: 'Center',
-    departments: ['Satsang Network'], more: '+3',
+    project: 'Family', sampark: 'Home visit', scope: 'East', level: 'Center',
+    departments: ['Satsang network'], more: '+3',
     duration: '01 Jan 2025 - 31 Dec 2025', cadence: 'Every Qtr (10-15 days)', recurring: true,
     createdBy: 'Rajesh Haripara', createdOn: 'Created on : 01 Jan 2025', status: 'Published',
   },
   {
     name: 'Bal Parent Sampark Plan',
     description: 'Focuses on parents of balaks/balikas to understand attendance, behaviour, and satsang needs.',
-    project: 'Family', sampark: 'Home Visit', scope: 'Canada', level: 'Center',
+    project: 'Family', sampark: 'Home visit', scope: 'Canada', level: 'Center',
     departments: ['Bal', 'Balika', 'BKY'],
     duration: '01 Jan 2025 - 31 Dec 2025', cadence: 'Half Yearly (10-15 days)', recurring: true,
     createdBy: 'Rajesh Haripara', createdOn: 'Created on : 01 Jan 2025', status: 'Published',
@@ -137,8 +138,8 @@ const templates = [
   {
     name: 'Festive Greetings & Mahotsav Touchpoints',
     description: 'A structured approach for sending greetings, prasang sharings, and annual festival sampark.',
-    project: 'Family', sampark: 'Home Visit', scope: 'North America', level: 'Center',
-    departments: ['Satsang Network'], more: '+1',
+    project: 'Family', sampark: 'Home visit', scope: 'North America', level: 'Center',
+    departments: ['Satsang network'], more: '+1',
     duration: '12 Jun 2025 - 18 Jun 2025', cadence: 'Once (7 days)', recurring: false,
     createdBy: 'Rajesh Haripara', createdOn: 'Created on : 01 Jan 2025', status: 'Published',
   },
@@ -146,7 +147,7 @@ const templates = [
     name: 'Niyam & Daily Satsang Progress Sampark',
     description: "Helps track members' niyam adherence and offers motivation for daily spiritual practices.",
     project: 'Individual', sampark: 'Phone Call', scope: 'North America', level: 'Center',
-    departments: ['Satsang Network'], more: '+2',
+    departments: ['Satsang network'], more: '+2',
     duration: '15 Aug 2025 - 30 Nov 2025', cadence: 'Ad-hoc (5-7 days)', recurring: true,
     createdBy: 'Rajesh Haripara', createdOn: 'Created on : 01 Jan 2025', status: 'Archived',
   },
@@ -160,258 +161,38 @@ const statusSeverity: Record<string, string | undefined> = {
 `;
 
 /* ── Column config data ──────────────────────────────────────────────── */
+// What the WithColumnConfig example renders. Frozen columns are not in the
+// React BapsTable (a public-API decision, see the header), so the Angular
+// example's pinned name column and frozen-right actions are not reproduced.
 const COLUMNS = `
 const initialColumns = [
-  { key: 'name', label: 'Template Name', locked: true, visible: true },
-  { key: 'project', label: 'Project / Sampark Type', visible: true },
-  { key: 'scope', label: 'Location Scope / Level', visible: true },
+  { key: 'name', label: 'Template name', locked: true, visible: true },
+  { key: 'project', label: 'Project / Sampark type', visible: true },
+  { key: 'scope', label: 'Location scope / level', visible: true },
   { key: 'departments', label: 'Department/s', visible: true },
   { key: 'duration', label: 'Duration', visible: true },
-  { key: 'createdBy', label: 'Created By', visible: true },
+  { key: 'createdBy', label: 'Created by', visible: true },
   { key: 'status', label: 'Status', visible: true },
 ];
 
-const COLUMN_WIDTHS: Record<string, string> = {
-  name: '21.25rem', project: '12.5rem', scope: '12.5rem',
-  departments: '14.0625rem', duration: '14.0625rem',
-  createdBy: '14.0625rem', status: '7.5rem',
-};
+const secondary = { fontSize: 'var(--font-size-xs)', color: 'var(--color-sampark-text-secondary)' };
 
-const COLUMN_WIDTH_PX = [340, 200, 200, 225, 225, 225, 120];
-`;
-
-/* ── SVG for the lead-cell avatar ────────────────────────────────────── */
-const GRID_SVG = `
-const GridIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
-       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect width="7" height="7" x="3" y="3" rx="1" />
-    <rect width="7" height="7" x="14" y="3" rx="1" />
-    <rect width="7" height="7" x="14" y="14" rx="1" />
-    <rect width="7" height="7" x="3" y="14" rx="1" />
-  </svg>
-);
-`;
-
-/* ── Tag helper for React/Next (replaces baps-tag) ───────────────────── */
-const TAG_HELPER = `
-function Tag({ value, severity }: { value: string; severity?: string }) {
-  const cls = ['baps-tag', 'baps-sampark'];
-  if (severity === 'success') cls.push('baps-tag--success');
-  else if (severity === 'warn') cls.push('baps-tag--warn');
-  else if (severity === 'contrast') cls.push('baps-tag--contrast');
-  return (
-    <span className={cls.join(' ')}>
-      <span className="baps-tag__label">{value}</span>
+// One cell renderer per column key: the main value, and the muted line under it.
+const CELLS = {
+  name: (row) => (<><div>{row.name}</div><small style={secondary}>{row.description}</small></>),
+  project: (row) => (<><div>{row.project}</div><small style={secondary}>{row.sampark}</small></>),
+  scope: (row) => (<><div>{row.scope}</div><small style={secondary}>{row.level}</small></>),
+  departments: (row) => (
+    <span style={{ display: 'inline-flex', gap: 'var(--space-1)' }}>
+      {row.departments.map((d) => <BapsTag key={d} brand="sampark" value={d} />)}
+      {row.more ? <BapsTag brand="sampark" value={row.more} /> : null}
     </span>
-  );
-}
+  ),
+  duration: (row) => (<><div>{row.duration}</div><small style={secondary}>{row.cadence}</small></>),
+  createdBy: (row) => (<><div>{row.createdBy}</div><small style={secondary}>{row.createdOn}</small></>),
+  status: (row) => <BapsTag brand="sampark" value={row.status} severity={statusSeverity[row.status]} />,
+};
 `;
-
-/* ── Column Config drawer (React state-driven) ───────────────────────── */
-const CONFIG_DRAWER = `
-function ColumnConfigDrawer({
-  visible, columns, onClose, onApply, onReset,
-}: {
-  visible: boolean;
-  columns: { key: string; label: string; locked?: boolean; visible: boolean }[];
-  onClose: () => void;
-  onApply: (cols: typeof columns) => void;
-  onReset: () => void;
-}) {
-  const [draft, setDraft] = React.useState(columns.map(c => ({ ...c })));
-  React.useEffect(() => { setDraft(columns.map(c => ({ ...c }))); }, [columns, visible]);
-
-  if (!visible) return null;
-
-  const toggle = (key: string) =>
-    setDraft(prev => prev.map(c => c.key === key ? { ...c, visible: !c.visible } : c));
-
-  return (
-    <div className="baps-drawer-backdrop" onClick={onClose}>
-      <aside className="baps-drawer baps-sampark" onClick={e => e.stopPropagation()}
-             role="dialog" aria-label="Configure columns">
-        <div className="baps-drawer__header">
-          <h2 className="baps-drawer__title">Fields</h2>
-          <button type="button" className="baps-drawer__close" onClick={onClose} aria-label="Close">
-            <i className="pi pi-times" aria-hidden="true" />
-          </button>
-        </div>
-        <div className="baps-drawer__body">
-          {draft.map(col => (
-            <label key={col.key} className="baps-column-config__row">
-              <input type="checkbox" checked={col.visible} disabled={col.locked}
-                     onChange={() => toggle(col.key)} />
-              <span>{col.label}</span>
-              {col.locked && <i className="pi pi-lock" aria-hidden="true" style={{ opacity: 0.4 }} />}
-            </label>
-          ))}
-        </div>
-        <div className="baps-drawer__footer">
-          <button type="button" className="baps-button baps-sampark baps-button--ghost-secondary"
-                  onClick={onReset}>Reset Default</button>
-          <button type="button" className="baps-button baps-sampark baps-button--primary"
-                  onClick={() => { onApply(draft); onClose(); }}>Apply</button>
-        </div>
-      </aside>
-    </div>
-  );
-}
-`;
-
-/* ── The table body markup shared by React and Next ──────────────────── */
-const TABLE_BODY = `
-      <div className="baps-table-container" style={{ maxHeight: '25rem', overflow: 'auto',
-           border: '1px solid var(--table-border, var(--color-sampark-border-default, #e1e0e0))',
-           borderRadius: 'var(--radius-sampark-default, 0.25rem)',
-           boxShadow: 'var(--shadow-sampark-xs, 0 1px 2px rgba(16,24,40,0.15))' }}>
-        <table role="table" style={{ minWidth: '102rem', borderCollapse: 'separate', borderSpacing: 0, width: '100%' }}>
-          <thead>
-            <tr>
-              {columns.filter(c => c.visible).map((col, i) => {
-                const frozen = col.locked || col.frozen;
-                const left = frozen ? columns.filter((c2, j) => j < columns.indexOf(col) && (c2.locked || c2.frozen))
-                  .reduce((sum, c2) => sum + COLUMN_WIDTH_PX[initialColumns.findIndex(ic => ic.key === c2.key)], 0) : undefined;
-                return (
-                  <th key={col.key}
-                      className={frozen ? 'dt-frozen-left' : ''}
-                      style={{
-                        width: COLUMN_WIDTHS[col.key],
-                        left: left != null ? \`\${left}px\` : undefined,
-                        position: frozen ? 'sticky' : undefined,
-                        zIndex: frozen ? 2 : undefined,
-                        height: '2.5rem',
-                        background: 'var(--table-header-bg, var(--color-sampark-mono-10, #f8f7f7))',
-                        color: 'var(--table-header-text, var(--color-sampark-mono-60, #9f9c9c))',
-                        borderRight: '1px solid var(--table-border, #e1e0e0)',
-                        borderBottom: '1px solid var(--table-border, #e1e0e0)',
-                        padding: '0 0.75rem',
-                        fontSize: '0.875rem', fontWeight: 600, lineHeight: 1.3,
-                        whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-                      }}>
-                    {col.label}
-                  </th>
-                );
-              })}
-              <th className="dt-frozen-right" style={{
-                width: '6.0625rem', position: 'sticky', right: 0, zIndex: 2,
-                background: 'var(--table-header-bg, #f8f7f7)',
-                borderBottom: '1px solid var(--table-border, #e1e0e0)',
-                textAlign: 'center',
-              }}>
-                <button type="button" className="baps-table-action"
-                        aria-label="Column settings" onClick={() => setShowConfig(true)}>
-                  <i className="pi pi-objects-column" aria-hidden="true" />
-                </button>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {templates.map((row) => (
-              <tr key={row.name} style={{
-                background: 'var(--table-row-bg, #fff)',
-                transition: 'background 120ms ease',
-              }}
-              onMouseEnter={e => (e.currentTarget.style.background = 'var(--table-row-hover, #f3f2f2)')}
-              onMouseLeave={e => (e.currentTarget.style.background = 'var(--table-row-bg, #fff)')}>
-                {columns.filter(c => c.visible).map((col) => {
-                  const frozen = col.locked || col.frozen;
-                  const left = frozen ? columns.filter((c2, j) => j < columns.indexOf(col) && (c2.locked || c2.frozen))
-                    .reduce((sum, c2) => sum + COLUMN_WIDTH_PX[initialColumns.findIndex(ic => ic.key === c2.key)], 0) : undefined;
-                  const cellStyle: React.CSSProperties = {
-                    padding: col.key === 'name' ? '0.625rem 1rem' : '1.125rem 1rem',
-                    borderRight: '1px solid var(--table-border, #e1e0e0)',
-                    borderBottom: '1px solid var(--table-border, #e1e0e0)',
-                    fontSize: '0.875rem', color: 'var(--table-body-text, #151414)',
-                    position: frozen ? 'sticky' : undefined,
-                    left: left != null ? \`\${left}px\` : undefined,
-                    zIndex: frozen ? 1 : undefined,
-                    background: 'inherit',
-                  };
-                  return (
-                    <td key={col.key} style={cellStyle}
-                        className={col.key === 'name' ? 'baps-table-cell-lead' : ''}>
-                      {col.key === 'name' && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <span className="baps-avatar baps-avatar-secondary" style={{
-                            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                            width: '2rem', height: '2rem', borderRadius: '50%',
-                            background: 'var(--color-sampark-mono-10, #f8f7f7)',
-                            color: 'var(--color-sampark-text-secondary, #9f9c9c)',
-                          }}>
-                            <GridIcon />
-                          </span>
-                          <span className="baps-table-cell" style={{
-                            display: 'flex', flexDirection: 'column', gap: '0.5rem', minWidth: 0,
-                          }}>
-                            <span style={{ fontWeight: 500 }}>{row.name}</span>
-                            <small style={{
-                              fontSize: '0.75rem', color: 'var(--table-secondary-text, #9f9c9c)',
-                              overflow: 'hidden', textOverflow: 'ellipsis',
-                            }}>{row.description}</small>
-                          </span>
-                        </div>
-                      )}
-                      {col.key === 'project' && (
-                        <span className="baps-table-cell" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                          <span>{row.project}</span>
-                          <small style={{ fontSize: '0.75rem', color: 'var(--table-secondary-text, #9f9c9c)' }}>{row.sampark}</small>
-                        </span>
-                      )}
-                      {col.key === 'scope' && (
-                        <span className="baps-table-cell" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                          <span>{row.scope}</span>
-                          <small style={{ fontSize: '0.75rem', color: 'var(--table-secondary-text, #9f9c9c)' }}>{row.level}</small>
-                        </span>
-                      )}
-                      {col.key === 'departments' && (
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', flexWrap: 'wrap' }}>
-                          {row.departments.map(d => (
-                            <Tag key={d} value={d} severity={d === 'Outreach' ? undefined : 'contrast'} />
-                          ))}
-                          {row.more && <Tag value={row.more} />}
-                        </span>
-                      )}
-                      {col.key === 'duration' && (
-                        <span className="baps-table-cell" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                          <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            {row.duration}
-                            {row.recurring && <i className="pi pi-sync" aria-hidden="true" />}
-                          </span>
-                          <small style={{ fontSize: '0.75rem', color: 'var(--table-secondary-text, #9f9c9c)' }}>{row.cadence}</small>
-                        </span>
-                      )}
-                      {col.key === 'createdBy' && (
-                        <span className="baps-table-cell" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                          <span>{row.createdBy}</span>
-                          <small style={{ fontSize: '0.75rem', color: 'var(--table-secondary-text, #9f9c9c)' }}>{row.createdOn}</small>
-                        </span>
-                      )}
-                      {col.key === 'status' && (
-                        <Tag value={row.status} severity={statusSeverity[row.status]} />
-                      )}
-                    </td>
-                  );
-                })}
-                <td className="dt-frozen-right" style={{
-                  position: 'sticky', right: 0, zIndex: 1,
-                  borderBottom: '1px solid var(--table-border, #e1e0e0)',
-                  background: 'inherit', padding: '0.625rem 1rem',
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                    <button type="button" className="baps-table-action" aria-label="Edit">
-                      <i className="pi pi-pencil" aria-hidden="true" />
-                    </button>
-                    <button type="button" className="baps-table-action" aria-label="Delete">
-                      <i className="pi pi-trash" aria-hidden="true" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>`;
 
 export const tableSnippets: Record<string, SnippetSet> = {
   // Angular uses PrimeNG row-group templates plus BapsTable's controlled
@@ -443,6 +224,8 @@ export const tableSnippets: Record<string, SnippetSet> = {
 </baps-table>`,
     react: `${SETUP}
 
+import { BapsTable } from '@org/ui-kit-react';
+
 /* No grouping prop — see the note on this entry. Grouping in the caller keeps
    the table dumb and the collapsed state wherever it already lives. */
 export function GroupedProjects({ rows }) {
@@ -462,6 +245,8 @@ export function GroupedProjects({ rows }) {
   );
 }`,
     next: `${SETUP}
+
+import { BapsTable } from '@org/ui-kit-react';
 
 /* No 'use client': grouping is a pure transform and can run on the server. */
 export default function GroupedProjects({ rows }) {
@@ -496,6 +281,8 @@ export default function GroupedProjects({ rows }) {
   (columnsChange)="columns = $event"
 />`,
     react: `${SETUP}
+
+import { BapsButton, BapsPagination, BapsTable, BapsTableColumnConfig, BapsToolbar } from '@org/ui-kit-react';
 
 export function ListingPage({ rows, total }) {
   const [columns, setColumns] = useState(ALL_COLUMNS);
@@ -539,6 +326,8 @@ export function ListingPage({ rows, total }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsButton, BapsPagination, BapsTable, BapsTableColumnConfig, BapsToolbar } from '@org/ui-kit-react';
 
 /* 'use client' for the panel and the page offset. The rows themselves can
    still be fetched on the server and passed in. */
@@ -588,6 +377,8 @@ export default function ListingPage({ rows, total }) {
 </baps-table>`,
     react: `${SETUP}
 
+import { BapsTable } from '@org/ui-kit-react';
+
 const LEVEL_COLUMNS = [
   {
     field: 'name',
@@ -610,6 +401,8 @@ export function LevelsTable({ rows }) {
   return <BapsTable columns={LEVEL_COLUMNS} value={rows} />;
 }`,
     next: `${SETUP}
+
+import { BapsTable } from '@org/ui-kit-react';
 
 /* No 'use client': render functions run wherever the table does, and nothing
    here holds state. */
@@ -634,6 +427,8 @@ export default function LevelsTable({ rows }) {
 </baps-table>`,
     react: `${SETUP}
 
+import { BapsAvatar, BapsTable, BapsTag } from '@org/ui-kit-react';
+
 const ASSIGNMENT_COLUMNS = [
   {
     field: 'name',
@@ -657,6 +452,8 @@ export function AssignmentsTable({ rows }) {
 }`,
     next: `${SETUP}
 
+import { BapsTable } from '@org/ui-kit-react';
+
 export default function AssignmentsTable({ rows }) {
   return <BapsTable columns={ASSIGNMENT_COLUMNS} value={rows} />;
 }`,
@@ -668,6 +465,8 @@ export default function AssignmentsTable({ rows }) {
   WithPagination: {
     primeng: `<baps-table [value]="rows" [paginator]="true" [rows]="10" [totalRecords]="total" />`,
     react: `${SETUP}
+
+import { BapsPagination, BapsTable } from '@org/ui-kit-react';
 
 export function PagedTable({ rows }) {
   const [first, setFirst] = useState(0);
@@ -688,6 +487,8 @@ export function PagedTable({ rows }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsPagination, BapsTable } from '@org/ui-kit-react';
 
 /* 'use client' for the page offset. Lift it to a search param if the page
    should survive a refresh or be shareable. */
@@ -726,6 +527,8 @@ export default function PagedTable({ rows }) {
 />`,
     react: `${SETUP}
 
+import { BapsPagination, BapsTable } from '@org/ui-kit-react';
+
 export function ServerSortedTable({ rows, total, onQuery }) {
   const [sort, setSort] = useState({ field: 'name', order: 1 });
   const [first, setFirst] = useState(0);
@@ -762,6 +565,8 @@ export function ServerSortedTable({ rows, total, onQuery }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsPagination, BapsTable } from '@org/ui-kit-react';
 
 /* Sorting and paging both belong in the URL for a server-backed listing, so
    this is the component that should read searchParams in a real app. */
@@ -813,6 +618,8 @@ export default function ServerSortedTable({ rows, total, onQuery }) {
 </baps-table>`,
     react: `${SETUP}
 
+import { BapsTable } from '@org/ui-kit-react';
+
 const COLUMNS = [
   { field: 'name', header: 'Name', sortable: true },
   { field: 'centre', header: 'Centre', sortable: true },
@@ -832,6 +639,8 @@ export function MemberTable({ onSort }) {
   return <BapsTable columns={COLUMNS} value={ROWS} onSort={onSort} />;
 }`,
     next: `${SETUP}
+
+import { BapsTable } from '@org/ui-kit-react';
 
 /* No 'use client': uncontrolled sorting lives inside the component, and this
    page holds nothing of its own. Add it when you lift sortField up. */
@@ -860,10 +669,14 @@ export default function MemberTable() {
     primeng: `<baps-table [value]="rows" size="small" />`,
     react: `${SETUP}
 
+import { BapsTable } from '@org/ui-kit-react';
+
 export function CompactTable() {
   return <BapsTable columns={COLUMNS} value={ROWS} size="small" />;
 }`,
     next: `${SETUP}
+
+import { BapsTable } from '@org/ui-kit-react';
 
 export default function CompactTable() {
   return <BapsTable columns={COLUMNS} value={ROWS} size="small" />;
@@ -876,12 +689,16 @@ export default function CompactTable() {
     primeng: `<baps-table [value]="rows" [loading]="true" />`,
     react: `${SETUP}
 
+import { BapsTable } from '@org/ui-kit-react';
+
 export function LoadingTable({ loading }) {
   // aria-busy goes on the scroll container; the mask over it is decoration
   // and is marked aria-hidden.
   return <BapsTable columns={COLUMNS} value={ROWS} loading={loading} />;
 }`,
     next: `${SETUP}
+
+import { BapsTable } from '@org/ui-kit-react';
 
 export default function LoadingTable({ loading }) {
   return <BapsTable columns={COLUMNS} value={ROWS} loading={loading} />;
@@ -898,6 +715,8 @@ export default function LoadingTable({ loading }) {
 </baps-table>`,
     react: `${SETUP}
 
+import { BapsTable } from '@org/ui-kit-react';
+
 export function EmptyTable() {
   // emptyMessage takes a node, so it can carry an illustration or a "clear
   // filters" action instead of a sentence.
@@ -905,13 +724,14 @@ export function EmptyTable() {
 }`,
     next: `${SETUP}
 
+import { BapsTable } from '@org/ui-kit-react';
+
 export default function EmptyTable() {
   return <BapsTable columns={COLUMNS} value={[]} emptyMessage="No results found" />;
 }`,
   },
 
   WithColumnConfig: {
-    interactive: true,
     primeng: `<baps-table
   [value]="value"
   [brand]="brand"
@@ -922,13 +742,13 @@ export default function EmptyTable() {
   <ng-template pTemplate="header">
     <tr>
       @if (columns[0].visible) {
-        <th [class.dt-frozen-left]="isFrozenLeft(columns[0])" [style.left.px]="frozenLeftOffset(0)" style="width: 21.25rem">Template Name</th>
+        <th [class.dt-frozen-left]="isFrozenLeft(columns[0])" [style.left.px]="frozenLeftOffset(0)" style="width: 21.25rem">Template name</th>
       }
       @if (columns[1].visible) {
-        <th [class.dt-frozen-left]="isFrozenLeft(columns[1])" [style.left.px]="frozenLeftOffset(1)" style="width: 12.5rem">Project / Sampark Type</th>
+        <th [class.dt-frozen-left]="isFrozenLeft(columns[1])" [style.left.px]="frozenLeftOffset(1)" style="width: 12.5rem">Project / Sampark type</th>
       }
       @if (columns[2].visible) {
-        <th [class.dt-frozen-left]="isFrozenLeft(columns[2])" [style.left.px]="frozenLeftOffset(2)" style="width: 12.5rem">Location Scope / Level</th>
+        <th [class.dt-frozen-left]="isFrozenLeft(columns[2])" [style.left.px]="frozenLeftOffset(2)" style="width: 12.5rem">Location scope / level</th>
       }
       @if (columns[3].visible) {
         <th [class.dt-frozen-left]="isFrozenLeft(columns[3])" [style.left.px]="frozenLeftOffset(3)" style="width: 14.0625rem">Department/s</th>
@@ -937,7 +757,7 @@ export default function EmptyTable() {
         <th [class.dt-frozen-left]="isFrozenLeft(columns[4])" [style.left.px]="frozenLeftOffset(4)" style="width: 14.0625rem">Duration</th>
       }
       @if (columns[5].visible) {
-        <th [class.dt-frozen-left]="isFrozenLeft(columns[5])" [style.left.px]="frozenLeftOffset(5)" style="width: 14.0625rem">Created By</th>
+        <th [class.dt-frozen-left]="isFrozenLeft(columns[5])" [style.left.px]="frozenLeftOffset(5)" style="width: 14.0625rem">Created by</th>
       }
       @if (columns[6].visible) {
         <th [class.dt-frozen-left]="isFrozenLeft(columns[6])" [style.left.px]="frozenLeftOffset(6)" style="width: 7.5rem">Status</th>
@@ -966,61 +786,92 @@ export default function EmptyTable() {
 />`,
     react: `${SETUP}
 
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { BapsButton, BapsTable, BapsTableColumnConfig, BapsTag } from '@org/ui-kit-react';
 ${DATA}
 ${COLUMNS}
-${GRID_SVG}
-${TAG_HELPER}
-${CONFIG_DRAWER}
-
 export function WithColumnConfig() {
-  const [columns, setColumns] = useState(initialColumns.map(c => ({ ...c })));
+  const [columns, setColumns] = useState(initialColumns);
   const [showConfig, setShowConfig] = useState(false);
-${TABLE_BODY}
+
+  // Hidden columns drop out; the last column carries the settings trigger.
+  const tableColumns = [
+    ...columns
+      .filter((c) => c.visible)
+      .map((c) => ({ field: c.key, header: c.label, body: CELLS[c.key] })),
+    {
+      field: 'actions',
+      header: (
+        <BapsButton brand="sampark" variant="ghost" icon="columns" aria-label="Column settings"
+          onClick={() => setShowConfig(true)} />
+      ),
+      body: () => (
+        <span style={{ display: 'inline-flex', gap: 'var(--space-1)' }}>
+          <BapsButton brand="sampark" variant="ghost" icon="edit" aria-label="Edit" />
+          <BapsButton brand="sampark" variant="ghost" icon="trash" aria-label="Delete" />
+        </span>
+      ),
+    },
+  ];
 
   return (
-    <div className="baps-ds-sampark">
-      <div className="baps-table-surface" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
-{TABLE_BODY}
-      </div>
-      <ColumnConfigDrawer
+    <>
+      <BapsTable brand="sampark" columns={tableColumns} value={templates} scrollable scrollHeight="25rem" />
+      <BapsTableColumnConfig
+        brand="sampark"
         visible={showConfig}
+        onVisibleChange={setShowConfig}
         columns={columns}
-        onClose={() => setShowConfig(false)}
-        onApply={(next) => setColumns(next)}
-        onReset={() => setColumns(initialColumns.map(c => ({ ...c })))}
+        defaultColumns={initialColumns}
+        onColumnsChange={setColumns}
       />
-    </div>
+    </>
   );
 }`,
     next: `'use client';
 
 ${SETUP}
 
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { BapsButton, BapsTable, BapsTableColumnConfig, BapsTag } from '@org/ui-kit-react';
 ${DATA}
 ${COLUMNS}
-${GRID_SVG}
-${TAG_HELPER}
-${CONFIG_DRAWER}
-
 export default function WithColumnConfig() {
-  const [columns, setColumns] = useState(initialColumns.map(c => ({ ...c })));
+  const [columns, setColumns] = useState(initialColumns);
   const [showConfig, setShowConfig] = useState(false);
 
+  // Hidden columns drop out; the last column carries the settings trigger.
+  const tableColumns = [
+    ...columns
+      .filter((c) => c.visible)
+      .map((c) => ({ field: c.key, header: c.label, body: CELLS[c.key] })),
+    {
+      field: 'actions',
+      header: (
+        <BapsButton brand="sampark" variant="ghost" icon="columns" aria-label="Column settings"
+          onClick={() => setShowConfig(true)} />
+      ),
+      body: () => (
+        <span style={{ display: 'inline-flex', gap: 'var(--space-1)' }}>
+          <BapsButton brand="sampark" variant="ghost" icon="edit" aria-label="Edit" />
+          <BapsButton brand="sampark" variant="ghost" icon="trash" aria-label="Delete" />
+        </span>
+      ),
+    },
+  ];
+
   return (
-    <div className="baps-ds-sampark">
-      <div className="baps-table-surface" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
-${TABLE_BODY}
-      </div>
-      <ColumnConfigDrawer
+    <>
+      <BapsTable brand="sampark" columns={tableColumns} value={templates} scrollable scrollHeight="25rem" />
+      <BapsTableColumnConfig
+        brand="sampark"
         visible={showConfig}
+        onVisibleChange={setShowConfig}
         columns={columns}
-        onClose={() => setShowConfig(false)}
-        onApply={(next) => setColumns(next)}
-        onReset={() => setColumns(initialColumns.map(c => ({ ...c })))}
+        defaultColumns={initialColumns}
+        onColumnsChange={setColumns}
       />
-    </div>
+    </>
   );
 }`,
   },
@@ -1048,10 +899,10 @@ ${TABLE_BODY}
   SamparkEmptyFillsBody: {
     primeng: `<baps-table [value]="[]" brand="sampark" [scrollable]="true" scrollHeight="320px">
   <ng-template pTemplate="header">
-    <tr><th>Project Name</th><th>Duration</th></tr>
+    <tr><th>Project name</th><th>Duration</th></tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">
-    <tr class="baps-table-empty"><td colspan="2">No Records Found</td></tr>
+    <tr class="baps-table-empty"><td colspan="2">No records found</td></tr>
   </ng-template>
 </baps-table>`,
   },
@@ -1060,7 +911,7 @@ ${TABLE_BODY}
   DeclarativeFullListing: {
     primeng: `<!-- The host provides pageRows (the current page), total, first, onPage(),
      onCellAction() and columns: BapsTableColumn[], for example:
-  { key: 'name', header: 'Template Name', type: 'lead', avatarField: 'avatar',
+  { key: 'name', header: 'Template name', type: 'lead', avatarField: 'avatar',
     secondaryField: 'description', width: '21.25rem', widthPx: 340,
     sortable: true, frozen: 'left', locked: true },
   { key: 'departments', header: 'Department/s', type: 'badges', moreField: 'more',
@@ -1092,12 +943,12 @@ ${TABLE_BODY}
      columns: BapsTableColumn[], one entry per cell type, for example:
   { key: 'selected', type: 'checkbox', ariaLabel: 'Select', width: '2.75rem' },
   { key: 'name', header: 'Text', secondaryField: 'edited', width: '13.75rem' },
-  { key: 'owner', header: 'Input Box', type: 'input', placeholder: 'Enter user name', width: '13.75rem' },
+  { key: 'owner', header: 'Input box', type: 'input', placeholder: 'Enter user name', width: '13.75rem' },
   { key: 'done', header: 'Progress', type: 'progress', width: '9.375rem' },
   { key: 'amount', header: 'Amount', type: 'number', width: '8.75rem' },
   { key: 'actions', header: 'Actions', type: 'actions', width: '11.25rem',
     actions: [
-      { action: 'primary', label: 'Button Text', severity: 'secondary', outlined: true },
+      { action: 'primary', label: 'Button text', severity: 'secondary', outlined: true },
       { action: 'more', icon: 'pi pi-ellipsis-h', ariaLabel: 'More actions' },
     ] }
   The other types: link, badges, avatar, avatar-group, priority, toggle.

@@ -51,7 +51,7 @@ const meta: Meta<SplitButtonArgs> = {
     brand: { control: 'radio', options: ['mybky', 'sampark'] },
   },
   args: {
-    label: 'Button Text',
+    label: 'Button text',
     icon: 'pi pi-clock',
     severity: 'primary',
     size: undefined,
@@ -100,16 +100,16 @@ export const WithCount: Story = {
     template: `
       <div style="display:grid; gap:16px; justify-items:start;">
         <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
-          <baps-split-button brand="sampark" label="Button Text" icon="pi pi-clock" [count]="8" countLabel="8 pending approvals" [model]="model"></baps-split-button>
-          <baps-split-button brand="sampark" label="Button Text" icon="pi pi-clock" [count]="12" countLabel="12 pending approvals" [model]="model"></baps-split-button>
-          <baps-split-button brand="sampark" label="Button Text" icon="pi pi-clock" [count]="0" countLabel="No pending approvals" [model]="model"></baps-split-button>
-          <baps-split-button brand="sampark" label="Button Text" icon="pi pi-clock" [count]="8" [disabled]="true" [model]="model"></baps-split-button>
+          <baps-split-button brand="sampark" label="Button text" icon="pi pi-clock" [count]="8" countLabel="8 pending approvals" [model]="model"></baps-split-button>
+          <baps-split-button brand="sampark" label="Button text" icon="pi pi-clock" [count]="12" countLabel="12 pending approvals" [model]="model"></baps-split-button>
+          <baps-split-button brand="sampark" label="Button text" icon="pi pi-clock" [count]="0" countLabel="No pending approvals" [model]="model"></baps-split-button>
+          <baps-split-button brand="sampark" label="Button text" icon="pi pi-clock" [count]="8" [disabled]="true" [model]="model"></baps-split-button>
         </div>
         <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
-          <baps-split-button brand="mybky" label="Button Text" icon="pi pi-clock" [count]="8" countLabel="8 pending approvals" [model]="model"></baps-split-button>
-          <baps-split-button brand="mybky" label="Button Text" icon="pi pi-clock" [count]="12" countLabel="12 pending approvals" [model]="model"></baps-split-button>
-          <baps-split-button brand="mybky" label="Button Text" icon="pi pi-clock" [count]="0" countLabel="No pending approvals" [model]="model"></baps-split-button>
-          <baps-split-button brand="mybky" label="Button Text" icon="pi pi-clock" [count]="8" [disabled]="true" [model]="model"></baps-split-button>
+          <baps-split-button brand="mybky" label="Button text" icon="pi pi-clock" [count]="8" countLabel="8 pending approvals" [model]="model"></baps-split-button>
+          <baps-split-button brand="mybky" label="Button text" icon="pi pi-clock" [count]="12" countLabel="12 pending approvals" [model]="model"></baps-split-button>
+          <baps-split-button brand="mybky" label="Button text" icon="pi pi-clock" [count]="0" countLabel="No pending approvals" [model]="model"></baps-split-button>
+          <baps-split-button brand="mybky" label="Button text" icon="pi pi-clock" [count]="8" [disabled]="true" [model]="model"></baps-split-button>
         </div>
       </div>
     `,
@@ -129,11 +129,11 @@ export const MyBKY: Story = {
     props: { model: MODEL },
     template: `
       <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
-        <baps-split-button brand="mybky" label="Button Text" icon="pi pi-clock" [model]="model"></baps-split-button>
-        <baps-split-button brand="mybky" label="Button Text" icon="pi pi-clock" severity="secondary" [model]="model"></baps-split-button>
-        <baps-split-button brand="mybky" label="Button Text" icon="pi pi-clock" severity="danger" [model]="model"></baps-split-button>
-        <baps-split-button brand="mybky" label="Button Text" icon="pi pi-clock" severity="warn" [model]="model"></baps-split-button>
-        <baps-split-button brand="mybky" label="Button Text" icon="pi pi-clock" [disabled]="true" [model]="model"></baps-split-button>
+        <baps-split-button brand="mybky" label="Button text" icon="pi pi-clock" [model]="model"></baps-split-button>
+        <baps-split-button brand="mybky" label="Button text" icon="pi pi-clock" severity="secondary" [model]="model"></baps-split-button>
+        <baps-split-button brand="mybky" label="Button text" icon="pi pi-clock" severity="danger" [model]="model"></baps-split-button>
+        <baps-split-button brand="mybky" label="Button text" icon="pi pi-clock" severity="warn" [model]="model"></baps-split-button>
+        <baps-split-button brand="mybky" label="Button text" icon="pi pi-clock" [disabled]="true" [model]="model"></baps-split-button>
       </div>
     `,
   }),
@@ -146,20 +146,20 @@ export const Matrix: Story = {
     template: `
       <div style="display:flex; flex-direction:column; gap:16px; align-items:flex-start;">
         <div style="display:flex; gap:16px; align-items:center;">
-          <baps-split-button label="Button Text" icon="pi pi-clock" size="small" [model]="model"></baps-split-button>
-          <baps-split-button label="Button Text" icon="pi pi-clock" [model]="model"></baps-split-button>
-          <baps-split-button label="Button Text" icon="pi pi-clock" size="large" [model]="model"></baps-split-button>
-          <baps-split-button label="Button Text" icon="pi pi-clock" size="xlarge" [model]="model"></baps-split-button>
+          <baps-split-button label="Button text" icon="pi pi-clock" size="small" [model]="model"></baps-split-button>
+          <baps-split-button label="Button text" icon="pi pi-clock" [model]="model"></baps-split-button>
+          <baps-split-button label="Button text" icon="pi pi-clock" size="large" [model]="model"></baps-split-button>
+          <baps-split-button label="Button text" icon="pi pi-clock" size="xlarge" [model]="model"></baps-split-button>
         </div>
         <div style="display:flex; gap:16px; align-items:center;">
-          <baps-split-button label="Button Text" icon="pi pi-clock" severity="secondary" size="small" [model]="model"></baps-split-button>
-          <baps-split-button label="Button Text" icon="pi pi-clock" severity="secondary" [model]="model"></baps-split-button>
-          <baps-split-button label="Button Text" icon="pi pi-clock" severity="secondary" size="large" [model]="model"></baps-split-button>
-          <baps-split-button label="Button Text" icon="pi pi-clock" severity="secondary" size="xlarge" [model]="model"></baps-split-button>
+          <baps-split-button label="Button text" icon="pi pi-clock" severity="secondary" size="small" [model]="model"></baps-split-button>
+          <baps-split-button label="Button text" icon="pi pi-clock" severity="secondary" [model]="model"></baps-split-button>
+          <baps-split-button label="Button text" icon="pi pi-clock" severity="secondary" size="large" [model]="model"></baps-split-button>
+          <baps-split-button label="Button text" icon="pi pi-clock" severity="secondary" size="xlarge" [model]="model"></baps-split-button>
         </div>
         <div style="display:flex; gap:16px; align-items:center;">
-          <baps-split-button label="Button Text" icon="pi pi-clock" [disabled]="true" [model]="model"></baps-split-button>
-          <baps-split-button label="Button Text" icon="pi pi-clock" severity="secondary" [disabled]="true" [model]="model"></baps-split-button>
+          <baps-split-button label="Button text" icon="pi pi-clock" [disabled]="true" [model]="model"></baps-split-button>
+          <baps-split-button label="Button text" icon="pi pi-clock" severity="secondary" [disabled]="true" [model]="model"></baps-split-button>
         </div>
       </div>
     `,

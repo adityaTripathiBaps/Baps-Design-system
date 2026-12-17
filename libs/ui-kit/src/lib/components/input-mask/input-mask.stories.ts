@@ -86,7 +86,7 @@ export const Optional: Story = {
 
 /** PrimeNG "SlotChar": the character shown in each empty slot. */
 export const SlotChar: Story = {
-  render: () => ({ props: { value: null }, template: field('Date', 'im-slot', 'mask="99/99/9999" slotChar="mm/dd/yyyy" placeholder="mm/dd/yyyy"') }),
+  render: () => ({ props: { value: null }, template: field('Date', 'im-slot', 'mask="99/99/9999" slotChar="dd/mm/yyyy" placeholder="dd/mm/yyyy"') }),
 };
 
 /** PrimeNG "Filled". */
@@ -94,7 +94,7 @@ export const Filled: Story = {
   render: () => ({ props: { value: null }, template: field('Serial', 'im-filled', 'mask="99-999999" placeholder="99-999999" variant="filled"') }),
 };
 
-/** PrimeNG "Float Label". */
+/** PrimeNG "Float label". */
 export const FloatLabel: Story = {
   render: () => ({
     props: { value: null },

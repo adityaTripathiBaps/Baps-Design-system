@@ -123,7 +123,7 @@ export default function Example() {
 <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
   <button type="button" class="baps-button baps-button--primary">
     <baps-icon style="--baps-icon-size: 18px"><span class="baps-icon__glyph" aria-hidden="true"><!-- BAPS_ICONS['add-to-filter'] --></span></baps-icon>
-    <span class="baps-button__label">Add Filter</span>
+    <span class="baps-button__label">Add filter</span>
   </button>
   <button type="button" class="baps-button baps-button--primary">
     <baps-icon style="--baps-icon-size: 18px"><span class="baps-icon__glyph" aria-hidden="true"><!-- BAPS_ICONS['plus'] --></span></baps-icon>
@@ -143,7 +143,7 @@ export default function Example() {
 export function WithIcons() {
   return (
     <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-      <BapsButton label="Add Filter" icon="add-to-filter" />
+      <BapsButton label="Add filter" icon="add-to-filter" />
       <BapsButton label="Create" icon="plus" />
       <BapsButton label="Search" icon="search-2" severity="secondary" />
       <BapsButton label="Delete" icon="trash" severity="danger" />
@@ -157,7 +157,7 @@ ${SETUP}
 export default function WithIcons() {
   return (
     <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-      <BapsButton label="Add Filter" icon="add-to-filter" />
+      <BapsButton label="Add filter" icon="add-to-filter" />
       <BapsButton label="Create" icon="plus" />
       <BapsButton label="Search" icon="search-2" severity="secondary" />
       <BapsButton label="Delete" icon="trash" severity="danger" />
@@ -168,14 +168,14 @@ export default function WithIcons() {
      the story also shows, success and info, are PrimeNG's own and carry no
      BAPS button token — they render through the generic preset. -->
 <div style="display:flex; gap: 12px; flex-wrap: wrap; align-items: center;">
-  <baps-button label="Add Filter" icon="add-to-filter" severity="primary" />
+  <baps-button label="Add filter" icon="add-to-filter" severity="primary" />
   <baps-button label="Add to Filter" icon="add-to-filter" iconPos="right" severity="success" />
   <baps-button label="Create" icon="plus" severity="primary" />
   <baps-button label="Search" icon="search-2" severity="secondary" />
   <baps-button label="Delete" icon="trash" severity="danger" />
   <baps-button label="PrimeIcon" icon="pi pi-check" iconPos="right" severity="info" />
-  <baps-button label="Top Icon" icon="settings" iconPos="top" severity="secondary" [outlined]="true" />
-  <baps-button label="Bottom Icon" icon="download" iconPos="bottom" severity="secondary" [outlined]="true" />
+  <baps-button label="Top icon" icon="settings" iconPos="top" severity="secondary" [outlined]="true" />
+  <baps-button label="Bottom icon" icon="download" iconPos="bottom" severity="secondary" [outlined]="true" />
 </div>`,
   },
 
@@ -187,8 +187,8 @@ export default function WithIcons() {
   <button type="button" class="baps-button baps-button--secondary"><span class="baps-button__label">Secondary</span></button>
   <button type="button" class="baps-button baps-button--danger"><span class="baps-button__label">Danger</span></button>
   <button type="button" class="baps-button baps-button--warn"><span class="baps-button__label">Warning</span></button>
-  <button type="button" class="baps-button baps-button--ghost-primary"><span class="baps-button__label">Primary Ghost</span></button>
-  <button type="button" class="baps-button baps-button--ghost-secondary"><span class="baps-button__label">Secondary Ghost</span></button>
+  <button type="button" class="baps-button baps-button--ghost-primary"><span class="baps-button__label">Primary ghost</span></button>
+  <button type="button" class="baps-button baps-button--ghost-secondary"><span class="baps-button__label">Secondary ghost</span></button>
 </div>`,
     react: `${SETUP}
 
@@ -199,8 +199,8 @@ export function AllVariants() {
       <BapsButton label="Secondary" severity="secondary" />
       <BapsButton label="Danger" severity="danger" />
       <BapsButton label="Warning" severity="warn" />
-      <BapsButton label="Primary Ghost" variant="ghost" />
-      <BapsButton label="Secondary Ghost" severity="secondary" variant="ghost" />
+      <BapsButton label="Primary ghost" variant="ghost" />
+      <BapsButton label="Secondary ghost" severity="secondary" variant="ghost" />
     </div>
   );
 }`,
@@ -215,8 +215,8 @@ export default function AllVariants() {
       <BapsButton label="Secondary" severity="secondary" />
       <BapsButton label="Danger" severity="danger" />
       <BapsButton label="Warning" severity="warn" />
-      <BapsButton label="Primary Ghost" variant="ghost" />
-      <BapsButton label="Secondary Ghost" severity="secondary" variant="ghost" />
+      <BapsButton label="Primary ghost" variant="ghost" />
+      <BapsButton label="Secondary ghost" severity="secondary" variant="ghost" />
     </div>
   );
 }`,
@@ -225,8 +225,8 @@ export default function AllVariants() {
   <baps-button label="Secondary" severity="secondary" />
   <baps-button label="Danger" severity="danger" />
   <baps-button label="Warning" severity="warn" />
-  <baps-button label="Primary Ghost" severity="primary" [text]="true" />
-  <baps-button label="Secondary Ghost" severity="secondary" [text]="true" />
+  <baps-button label="Primary ghost" severity="primary" [text]="true" />
+  <baps-button label="Secondary ghost" severity="secondary" [text]="true" />
 </div>`,
   },
 
@@ -406,7 +406,7 @@ export default function States() {
 <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
   <button type="button" class="baps-button baps-sampark baps-button--primary"><span class="baps-button__label">Primary</span></button>
   <button type="button" class="baps-button baps-sampark baps-button--secondary baps-button--outlined"><span class="baps-button__label">Secondary</span></button>
-  <button type="button" class="baps-button baps-sampark baps-button--ghost-primary"><span class="baps-button__label">Primary Ghost</span></button>
+  <button type="button" class="baps-button baps-sampark baps-button--ghost-primary"><span class="baps-button__label">Primary ghost</span></button>
   <button type="button" class="baps-button baps-sampark baps-button--link"><span class="baps-button__label">Link</span></button>
 </div>`,
     react: `${SETUP}
@@ -416,7 +416,7 @@ export function SamparkVariants() {
     <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
       <BapsButton brand="sampark" label="Primary" />
       <BapsButton brand="sampark" label="Secondary" severity="secondary" outlined />
-      <BapsButton brand="sampark" label="Primary Ghost" variant="ghost" />
+      <BapsButton brand="sampark" label="Primary ghost" variant="ghost" />
       <BapsButton brand="sampark" label="Link" variant="link" />
     </div>
   );
@@ -430,7 +430,7 @@ export default function SamparkVariants() {
     <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
       <BapsButton brand="sampark" label="Primary" />
       <BapsButton brand="sampark" label="Secondary" severity="secondary" outlined />
-      <BapsButton brand="sampark" label="Primary Ghost" variant="ghost" />
+      <BapsButton brand="sampark" label="Primary ghost" variant="ghost" />
       <BapsButton brand="sampark" label="Link" variant="link" />
     </div>
   );
@@ -438,7 +438,7 @@ export default function SamparkVariants() {
     primeng: `<div style="display:flex; gap: 12px; flex-wrap: wrap; align-items: center;">
   <baps-button brand="sampark" label="Primary" severity="primary" />
   <baps-button brand="sampark" label="Secondary" severity="secondary" [outlined]="true" />
-  <baps-button brand="sampark" label="Primary Ghost" severity="primary" [text]="true" />
+  <baps-button brand="sampark" label="Primary ghost" severity="primary" [text]="true" />
   <baps-button brand="sampark" label="Link" [link]="true" />
 </div>`,
   },

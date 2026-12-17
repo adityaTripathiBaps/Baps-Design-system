@@ -25,7 +25,7 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 /** Re-exported so the .mdx and the docs blocks keep importing it from here. */
 export type { SnippetSet };
 
-const SETUP = setupFor('toast');
+const SETUP = setupFor('toast', false, '@org/ui-kit-react/styles');
 
 export const toastSnippets: Record<string, SnippetSet> = {
   // One container, pushed from anywhere.
@@ -39,6 +39,8 @@ export const toastSnippets: Record<string, SnippetSet> = {
        detail: 'Project updated.',
      }); -->`,
     react: `${SETUP}
+
+import { BapsButton, BapsToastProvider } from '@org/ui-kit-react';
 
 export function App({ children }) {
   // The provider IS the container — it portals one to document.body itself,
@@ -62,6 +64,8 @@ export function SaveButton() {
 
 ${SETUP}
 
+import { BapsToastProvider } from '@org/ui-kit-react';
+
 /* 'use client' for the provider: the queue is state and the timers are
    browser timers. Mount it in the root layout so one container serves every
    route. */
@@ -76,6 +80,8 @@ export default function ToastRoot({ children }) {
     primeng: `<baps-toast position="bottom-center" />`,
     react: `${SETUP}
 
+import { BapsToastProvider } from '@org/ui-kit-react';
+
 export function App({ children }) {
   // Placement is a prop on the provider, because the provider owns the
   // container the messages land in.
@@ -86,6 +92,8 @@ export function App({ children }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsToastProvider } from '@org/ui-kit-react';
 
 export default function ToastRoot({ children }) {
   return (
@@ -100,6 +108,8 @@ export default function ToastRoot({ children }) {
   NoDuplicates: {
     primeng: `<baps-toast [preventDuplicates]="true" />`,
     react: `${SETUP}
+
+import { BapsButton, BapsToastProvider } from '@org/ui-kit-react';
 
 /* preventDuplicates on the provider, not a guard at every call site. The
    container is a live region, so a duplicate is the same sentence read out
@@ -125,6 +135,8 @@ export function SyncButton({ onSync }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsToastProvider } from '@org/ui-kit-react';
 
 /* Same prop, same reason. Messages are matched on severity, summary and
    detail — what the reader actually hears — so a message that differs in any

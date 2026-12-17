@@ -27,7 +27,7 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 /** Re-exported so the .mdx and the docs blocks keep importing it from here. */
 export type { SnippetSet };
 
-const SETUP = setupFor('dialog');
+const SETUP = setupFor('dialog', false, '@org/ui-kit-react/styles');
 
 export const dialogSnippets: Record<string, SnippetSet> = {
   // A form inside. The submit button sits in the footer and the form is in
@@ -42,6 +42,8 @@ export const dialogSnippets: Record<string, SnippetSet> = {
   </ng-template>
 </baps-dialog>`,
     react: `${SETUP}
+
+import { BapsButton, BapsDialog, BapsInputText } from '@org/ui-kit-react';
 
 export function RenameDialog({ open, onOpenChange, onSave }) {
   const [name, setName] = useState('');
@@ -84,6 +86,8 @@ export function RenameDialog({ open, onOpenChange, onSave }) {
 
 ${SETUP}
 
+import { BapsButton, BapsDialog, BapsInputText } from '@org/ui-kit-react';
+
 export default function RenameDialog({ open, onOpenChange, onSave }) {
   const [name, setName] = useState('');
 
@@ -117,6 +121,8 @@ export default function RenameDialog({ open, onOpenChange, onSave }) {
 </baps-dialog>`,
     react: `${SETUP}
 
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
 export function DeleteDialog({ open, onOpenChange, onDelete }) {
   return (
     <BapsDialog
@@ -145,6 +151,8 @@ export function DeleteDialog({ open, onOpenChange, onDelete }) {
 
 ${SETUP}
 
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
 export default function DeleteDialog({ open, onOpenChange, onDelete }) {
   return (
     <BapsDialog
@@ -172,6 +180,8 @@ export default function DeleteDialog({ open, onOpenChange, onDelete }) {
 </baps-dialog>`,
     react: `${SETUP}
 
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
 export function ProjectDialog() {
   const [open, setOpen] = useState(false);
 
@@ -189,6 +199,8 @@ export function ProjectDialog() {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
 
 /* 'use client': the dialog portals and owns focus while open. */
 export default function ProjectDialog() {
@@ -210,6 +222,8 @@ export default function ProjectDialog() {
     primeng: `<baps-dialog [visible]="true" header="Project details" />`,
     react: `${SETUP}
 
+import { BapsDialog } from '@org/ui-kit-react';
+
 export function AlwaysOpenDialog() {
   // Still controlled: visible is a prop even when it never changes, so the
   // component never disagrees with the caller about what is on screen.
@@ -222,6 +236,8 @@ export function AlwaysOpenDialog() {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsDialog } from '@org/ui-kit-react';
 
 export default function AlwaysOpenDialog() {
   return (
@@ -238,6 +254,8 @@ export default function AlwaysOpenDialog() {
     primeng: `<baps-dialog [(visible)]="visible" brand="mybky" header="Project details" />`,
     react: `${SETUP}
 
+import { BapsDialog } from '@org/ui-kit-react';
+
 export function MyBkyDialog({ open, onOpenChange }) {
   return (
     <BapsDialog visible={open} onVisibleChange={onOpenChange} header="Project details">
@@ -248,6 +266,8 @@ export function MyBkyDialog({ open, onOpenChange }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsDialog } from '@org/ui-kit-react';
 
 export default function MyBkyDialog({ open, onOpenChange }) {
   return (

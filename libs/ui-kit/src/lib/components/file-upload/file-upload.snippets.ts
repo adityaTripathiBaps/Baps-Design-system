@@ -48,7 +48,7 @@ export const fileUploadSnippets: Record<string, SnippetSet> = {
          button is a second tab stop whose Enter both clicks it and bubbles to
          the zone, opening the picker twice. -->
     <button inert type="button" class="baps-button baps-button--secondary baps-button--s">
-      <span class="baps-button__label">Upload Image</span>
+      <span class="baps-button__label">Upload image</span>
     </button>
     <p class="baps-file-upload-hint">Click to upload or drag and drop</p>
     <p class="baps-file-upload-hint">SVG, PNG, JPG or GIF (max. 800×400px)</p>
@@ -81,7 +81,7 @@ export const fileUploadSnippets: Record<string, SnippetSet> = {
            button is a second tab stop whose Enter both clicks it and bubbles to
            the zone, opening the picker twice. -->
       <button inert type="button" class="baps-button baps-button--secondary baps-button--s">
-        <span class="baps-button__label">Upload Image</span>
+        <span class="baps-button__label">Upload image</span>
       </button>
       <p class="baps-file-upload-hint">Click to upload or drag and drop</p>
       <p class="baps-file-upload-hint">SVG, PNG, JPG or GIF (max. 800×400px)</p>
@@ -108,7 +108,7 @@ export const fileUploadSnippets: Record<string, SnippetSet> = {
            button is a second tab stop whose Enter both clicks it and bubbles to
            the zone, opening the picker twice. -->
       <button inert type="button" class="baps-button baps-button--secondary baps-button--s">
-        <span class="baps-button__label">Upload Image</span>
+        <span class="baps-button__label">Upload image</span>
       </button>
       <p class="baps-file-upload-hint">Click to upload or drag and drop</p>
       <p class="baps-file-upload-hint">SVG, PNG, JPG or GIF (max. 800×400px)</p>
@@ -135,7 +135,7 @@ export const fileUploadSnippets: Record<string, SnippetSet> = {
            button is a second tab stop whose Enter both clicks it and bubbles to
            the zone, opening the picker twice. -->
       <button inert type="button" class="baps-button baps-button--secondary baps-button--s" disabled>
-        <span class="baps-button__label">Upload Image</span>
+        <span class="baps-button__label">Upload image</span>
       </button>
       <p class="baps-file-upload-hint">Click to upload or drag and drop</p>
       <p class="baps-file-upload-hint">SVG, PNG, JPG or GIF (max. 800×400px)</p>

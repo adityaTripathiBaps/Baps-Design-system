@@ -52,7 +52,7 @@ export function Playground() {
             <div className="p-drawer-header">
               <span className="p-drawer-title">Filters</span>
               <div className="baps-drawer__actions">
-                <button className="baps-button baps-button--ghost-secondary baps-button--s" onClick={() => setVisible(false)}>Clear All</button>
+                <button className="baps-button baps-button--ghost-secondary baps-button--s" onClick={() => setVisible(false)}>Clear all</button>
                 <button className="baps-button baps-button--primary baps-button--s" onClick={() => setVisible(false)}>Apply</button>
               </div>
               <button className="p-drawer-close p-link" type="button" onClick={() => setVisible(false)}>
@@ -96,7 +96,7 @@ export default function Playground() {
             <div className="p-drawer-header">
               <span className="p-drawer-title">Filters</span>
               <div className="baps-drawer__actions">
-                <button className="baps-button baps-button--ghost-secondary baps-button--s" onClick={() => setVisible(false)}>Clear All</button>
+                <button className="baps-button baps-button--ghost-secondary baps-button--s" onClick={() => setVisible(false)}>Clear all</button>
                 <button className="baps-button baps-button--primary baps-button--s" onClick={() => setVisible(false)}>Apply</button>
               </div>
               <button className="p-drawer-close p-link" type="button" onClick={() => setVisible(false)}>
@@ -161,7 +161,7 @@ export function Open() {
 
 <baps-drawer [(visible)]="visible" header="Filters" width="max(31.25rem, 26.05vw)" appendTo="body">
   <div drawer-actions>
-    <baps-button label="Clear All" severity="secondary" [outlined]="true" />
+    <baps-button label="Clear all" severity="secondary" [outlined]="true" />
     <baps-button label="Apply" />
   </div>
 
@@ -175,15 +175,15 @@ export function Open() {
 
     <baps-accordion-panel value="duration" label="Duration" [count]="1">
       <div class="baps-accordion-row">
-        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="week" label="Last Week" [(ngModel)]="period" /></div>
-        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="month" label="Last Month" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="week" label="Last week" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="month" label="Last month" [(ngModel)]="period" /></div>
       </div>
       <div class="baps-accordion-row">
-        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="quarter" label="Last Quarter" [(ngModel)]="period" /></div>
-        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="6month" label="Last 6 Month" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="quarter" label="Last quarter" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="6month" label="Last 6 months" [(ngModel)]="period" /></div>
       </div>
       <div class="baps-accordion-row">
-        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="custom" label="Custom Date Range" [(ngModel)]="period" /></div>
+        <div class="baps-accordion-cell"><baps-radio name="duration" radioValue="custom" label="Custom date range" [(ngModel)]="period" /></div>
       </div>
       <div class="baps-accordion-daterange">
         <baps-datepicker dateFormat="dd M, yy" [showIcon]="true" iconDisplay="input" ariaLabel="From date" [(ngModel)]="from"></baps-datepicker>
@@ -192,7 +192,7 @@ export function Open() {
       </div>
     </baps-accordion-panel>
 
-    <baps-accordion-panel value="progress" label="Sampark Progress" [count]="1">
+    <baps-accordion-panel value="progress" label="Sampark progress" [count]="1">
       <div class="baps-accordion-slider">
         <baps-slider [range]="true" [(ngModel)]="progress" ariaLabel="Sampark progress range" />
       </div>
@@ -217,7 +217,7 @@ export function FilterPanel() {
         <span className="p-drawer-title">Filters</span>
       </div>
       <div className="p-drawer-content">
-        <label><input type="checkbox" /> Filter Option</label>
+        <label><input type="checkbox" /> Filter option</label>
       </div>
     </div>
   );
@@ -233,7 +233,7 @@ export function FilterPanel() {
         <span className="p-drawer-title">Filters</span>
       </div>
       <div className="p-drawer-content">
-        <label><input type="checkbox" /> Filter Option</label>
+        <label><input type="checkbox" /> Filter option</label>
       </div>
     </div>
   );
@@ -342,7 +342,7 @@ export function NonDismissible() {
   return (
     <div className="p-drawer p-component p-drawer-right baps-ds-sampark" style={{ position: 'relative', transform: 'none', width: '400px', height: '200px' }}>
       <div className="p-drawer-header">
-        <span className="p-drawer-title">Required Action</span>
+        <span className="p-drawer-title">Required action</span>
         {/* No close button rendered */}
       </div>
       <div className="p-drawer-content">You must click accept or decline.</div>
@@ -357,7 +357,7 @@ export function NonDismissible() {
   return (
     <div className="p-drawer p-component p-drawer-right baps-ds-sampark" style={{ position: 'relative', transform: 'none', width: '400px', height: '200px' }}>
       <div className="p-drawer-header">
-        <span className="p-drawer-title">Required Action</span>
+        <span className="p-drawer-title">Required action</span>
         {/* No close button rendered */}
       </div>
       <div className="p-drawer-content">You must click accept or decline.</div>
@@ -370,7 +370,7 @@ export function NonDismissible() {
     primeng: `<baps-drawer [(visible)]="open" header="Tags" position="bottom" styleClass="baps-drawer-sheet" brand="sampark">
   …list…
   <div drawer-footer>
-    <baps-button label="Clear All" severity="secondary" [outlined]="true" size="xlarge" />
+    <baps-button label="Clear all" severity="secondary" [outlined]="true" size="xlarge" />
     <baps-button label="Apply" size="xlarge" />
   </div>
 </baps-drawer>`,

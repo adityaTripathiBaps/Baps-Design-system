@@ -21,7 +21,7 @@ export const Playground: Story = {
   args: { inputId: 'cp-playground', inline: false, format: 'hex', disabled: false },
   argTypes: { format: { control: 'inline-radio', options: ['hex', 'rgb', 'hsb'] } },
   render: (args) => ({
-    props: { ...args, color: '#5f78b8' },
+    props: { ...args, color: '#6466f1' },
     template: `<div style="${row}">
       <label [for]="inputId">Colour</label>
       <baps-color-picker [inputId]="inputId" [inline]="inline" [format]="format" [disabled]="disabled" [(ngModel)]="color" />
@@ -33,7 +33,7 @@ export const Playground: Story = {
 /** PrimeNG "Basic": a swatch that opens the picker in a popup. */
 export const Basic: Story = {
   render: () => ({
-    props: { color: '#5f78b8' },
+    props: { color: '#6466f1' },
     template: `<div style="${row}">
       <label for="cp-basic">Colour</label>
       <baps-color-picker inputId="cp-basic" [(ngModel)]="color" />
@@ -45,7 +45,7 @@ export const Basic: Story = {
 /** PrimeNG "Inline": the picker sits in the page. */
 export const Inline: Story = {
   render: () => ({
-    props: { color: '#5f78b8' },
+    props: { color: '#6466f1' },
     template: `<div style="${row}">
       <baps-color-picker [inline]="true" [(ngModel)]="color" />
       <code>{{ color }}</code>
@@ -74,7 +74,7 @@ export const Format: Story = {
 /** PrimeNG "Disabled". */
 export const Disabled: Story = {
   render: () => ({
-    props: { color: '#5f78b8' },
+    props: { color: '#6466f1' },
     template: `<baps-color-picker [(ngModel)]="color" [disabled]="true" />`,
   }),
 };

@@ -150,7 +150,7 @@ export const Open: Story = {};
 
 /**
  * The Sampark Portal filter panel this component was built from: title,
- * `Clear All` / `Apply` actions and the close button on one header row, over a
+ * `Clear all` / `Apply` actions and the close button on one header row, over a
  * scrolling body of collapsible sections.
  *
  * The body is a `baps-accordion`, not hand-built sections. That is what
@@ -204,7 +204,7 @@ export const FilterPanel: Story = {
 
       <baps-drawer [(visible)]="visible" [header]="header" [position]="position" [width]="width" [appendTo]="appendTo" [brand]="brand">
         <div drawer-actions>
-          <baps-button label="Clear All" severity="secondary" [outlined]="true" [brand]="brand" />
+          <baps-button label="Clear all" severity="secondary" [outlined]="true" [brand]="brand" />
           <baps-button label="Apply" [brand]="brand" />
         </div>
 
@@ -219,15 +219,15 @@ export const FilterPanel: Story = {
 
           <baps-accordion-panel value="duration" label="Duration" [count]="1">
             <div class="baps-accordion-row">
-              <div class="baps-accordion-cell"><baps-radio [brand]="brand" name="duration" radioValue="week" label="Last Week" [(ngModel)]="period" /></div>
-              <div class="baps-accordion-cell"><baps-radio [brand]="brand" name="duration" radioValue="month" label="Last Month" [(ngModel)]="period" /></div>
+              <div class="baps-accordion-cell"><baps-radio [brand]="brand" name="duration" radioValue="week" label="Last week" [(ngModel)]="period" /></div>
+              <div class="baps-accordion-cell"><baps-radio [brand]="brand" name="duration" radioValue="month" label="Last month" [(ngModel)]="period" /></div>
             </div>
             <div class="baps-accordion-row">
-              <div class="baps-accordion-cell"><baps-radio [brand]="brand" name="duration" radioValue="quarter" label="Last Quarter" [(ngModel)]="period" /></div>
-              <div class="baps-accordion-cell"><baps-radio [brand]="brand" name="duration" radioValue="6month" label="Last 6 Month" [(ngModel)]="period" /></div>
+              <div class="baps-accordion-cell"><baps-radio [brand]="brand" name="duration" radioValue="quarter" label="Last quarter" [(ngModel)]="period" /></div>
+              <div class="baps-accordion-cell"><baps-radio [brand]="brand" name="duration" radioValue="6month" label="Last 6 months" [(ngModel)]="period" /></div>
             </div>
             <div class="baps-accordion-row">
-              <div class="baps-accordion-cell"><baps-radio [brand]="brand" name="duration" radioValue="custom" label="Custom Date Range" [(ngModel)]="period" /></div>
+              <div class="baps-accordion-cell"><baps-radio [brand]="brand" name="duration" radioValue="custom" label="Custom date range" [(ngModel)]="period" /></div>
             </div>
             <div class="baps-accordion-daterange">
               <baps-datepicker [brand]="brand" dateFormat="dd M, yy" [showIcon]="true" iconDisplay="input" ariaLabel="From date" [(ngModel)]="from"></baps-datepicker>
@@ -236,7 +236,7 @@ export const FilterPanel: Story = {
             </div>
           </baps-accordion-panel>
 
-          <baps-accordion-panel value="progress" label="Sampark Progress" [count]="1">
+          <baps-accordion-panel value="progress" label="Sampark progress" [count]="1">
             <div class="baps-accordion-slider">
               <baps-slider [brand]="brand" [range]="true" [(ngModel)]="progress" ariaLabel="Sampark progress range" />
             </div>
@@ -409,7 +409,7 @@ export const SamparkOverlayInsideDrawerInteraction: Story = {
           [options]="types"
           optionLabel="name"
           [(ngModel)]="picked"
-          placeholder="Select Location Type"
+          placeholder="Select location type"
           appendTo="body"
         ></baps-multi-select>
       </baps-drawer>
@@ -423,7 +423,7 @@ export const SamparkOverlayInsideDrawerInteraction: Story = {
     try {
       const page = within(doc.body);
       const drawer = await waitFor(() => doc.querySelector('.p-drawer') as HTMLElement, { timeout: 8000 });
-      await userEvent.click(page.getByText('Select Location Type'));
+      await userEvent.click(page.getByText('Select location type'));
       await waitFor(() => expect(doc.querySelector('.p-multiselect-overlay')).toBeInTheDocument(), { timeout: 8000 });
       await waitFor(() => expect(getComputedStyle(drawer).zIndex).toBe('3001'));
       await expect(getComputedStyle(drawer, '::after').content).toBe('none');
@@ -480,7 +480,7 @@ export const SamparkBottomSheet: Story = {
             </label>
           }
           <div drawer-footer>
-            <baps-button label="Clear All" severity="secondary" [outlined]="true" size="xlarge" brand="sampark" (click)="open = false" />
+            <baps-button label="Clear all" severity="secondary" [outlined]="true" size="xlarge" brand="sampark" (click)="open = false" />
             <baps-button label="Apply" size="xlarge" brand="sampark" (click)="open = false" />
           </div>
         </baps-drawer>

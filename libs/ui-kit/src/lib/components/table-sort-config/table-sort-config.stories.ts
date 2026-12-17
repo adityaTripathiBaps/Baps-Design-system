@@ -50,12 +50,12 @@ export default meta;
 type Story = StoryObj<BapsTableSortConfig>;
 
 const FIELDS = [
-  { key: 'name', label: 'Project Name' },
-  { key: 'samparkType', label: 'Project Sampark Type' },
+  { key: 'name', label: 'Project name' },
+  { key: 'samparkType', label: 'Project Sampark type' },
   { key: 'location', label: 'Location' },
   { key: 'karyakars', label: '# Karyakars' },
   { key: 'families', label: '# Families' },
-  { key: 'createdBy', label: 'Created By' },
+  { key: 'createdBy', label: 'Created by' },
 ];
 
 /**

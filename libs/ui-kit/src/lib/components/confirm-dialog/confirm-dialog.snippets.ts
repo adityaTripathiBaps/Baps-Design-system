@@ -27,7 +27,7 @@ export class MyComponent {
 
   open(): void {
     this.confirm.confirm({
-      header: 'Confirm Action',
+      header: 'Confirm action',
       message: 'Are you sure you want to proceed?',
       icon: 'pi pi-question-circle',
       accept: () => console.log('Accepted'),
@@ -50,7 +50,7 @@ function ConfirmExample() {
 
   const handleClick = async () => {
     const accepted = await confirm.confirm({
-      header: 'Confirm Action',
+      header: 'Confirm action',
       message: 'Are you sure you want to proceed?',
       icon: 'pi pi-question-circle',
     });
@@ -76,7 +76,7 @@ function ConfirmExample() {
 
   const handleClick = async () => {
     const accepted = await confirm.confirm({
-      header: 'Confirm Action',
+      header: 'Confirm action',
       message: 'Are you sure you want to proceed?',
       icon: 'pi pi-question-circle',
     });
@@ -89,7 +89,7 @@ function ConfirmExample() {
 
   DeleteConfirmation: {
     primeng: `this.confirm.confirm({
-  header: 'Confirm Deletion',
+  header: 'Confirm deletion',
   message: 'This will permanently remove the member. This action cannot be undone.',
   icon: 'pi pi-exclamation-triangle',
   acceptLabel: 'Delete',
@@ -105,7 +105,7 @@ function DeleteButton() {
 
   const handleDelete = async () => {
     const accepted = await confirm.confirm({
-      header: 'Confirm Deletion',
+      header: 'Confirm deletion',
       message: 'This will permanently remove the member. This action cannot be undone.',
       icon: 'pi pi-exclamation-triangle',
       acceptLabel: 'Delete',
@@ -115,7 +115,7 @@ function DeleteButton() {
     if (accepted) deleteMember();
   };
 
-  return <button onClick={handleDelete}>Delete Member</button>;
+  return <button onClick={handleDelete}>Delete member</button>;
 }`,
   },
 

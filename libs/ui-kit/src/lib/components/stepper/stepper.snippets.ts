@@ -29,7 +29,7 @@ export const stepperSnippets: Record<string, SnippetSet> = {
   Default: {
     primeng: `<div style="width:56rem; max-width:100%">
   <baps-stepper [value]="2">
-    <baps-step [value]="1" label="Basic Info" icon="info-circle" status="completed">
+    <baps-step [value]="1" label="Basic info" icon="info-circle" status="completed">
       <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
     </baps-step>
     <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
@@ -38,7 +38,7 @@ export const stepperSnippets: Record<string, SnippetSet> = {
     <baps-step [value]="3" label="Payment" icon="wallet-money">
       <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
     </baps-step>
-    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+    <baps-step [value]="4" label="Promo code" icon="bill-list">
       <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
     </baps-step>
     <baps-step [value]="5" label="Rooming" icon="bedside-table">
@@ -57,28 +57,49 @@ export const stepperSnippets: Record<string, SnippetSet> = {
 </div>`,
     react: `${SETUP}
 
-import { useState } from 'react';
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
 
 export function Default() {
-  const [active, setActive] = useState(1);
-
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        {[1, 2, 3].map(step => (
-          <li key={step} className={\`p-stepper-action \${active === step ? 'p-highlight' : ''}\`} role="presentation">
-            <button className="p-stepper-action" role="tab" aria-selected={active === step} onClick={() => setActive(step)}>
-              <span className="p-stepper-number">{step}</span>
-              <span className="p-stepper-title">Header {step}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div className="p-stepper-panels">
-        <div className="p-stepper-panel" role="tabpanel">
-          Content {active}
-        </div>
-      </div>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={2}>
+        <BapsStepList>
+          <BapsStep value={1} label="Basic info" icon="info-circle" status="completed" />
+          <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
+          <BapsStep value={3} label="Payment" icon="wallet-money" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
+          <BapsStep value={5} label="Rooming" icon="bedside-table" />
+          <BapsStep value={6} label="Daycare" icon="confetti" />
+          <BapsStep value={7} label="Forms" icon="clipboard-list" />
+          <BapsStep value={8} label="Features" icon="settings" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Basic Info panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Eligibility panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Payment panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Promo Code panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Rooming panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Daycare panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={7}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Forms panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={8}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Features panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -86,30 +107,51 @@ export function Default() {
 
 ${SETUP}
 
-/* 'use client': which step is active is React state and the step headers
-   are buttons, so this renders nothing useful on the server. */
-import { useState } from 'react';
+/* 'use client': BapsStepper keeps the active step in React state and the step
+   headers are buttons, so it has to run in the browser. */
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
 
 export default function Default() {
-  const [active, setActive] = useState(1);
-
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        {[1, 2, 3].map(step => (
-          <li key={step} className={\`p-stepper-action \${active === step ? 'p-highlight' : ''}\`} role="presentation">
-            <button className="p-stepper-action" role="tab" aria-selected={active === step} onClick={() => setActive(step)}>
-              <span className="p-stepper-number">{step}</span>
-              <span className="p-stepper-title">Header {step}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div className="p-stepper-panels">
-        <div className="p-stepper-panel" role="tabpanel">
-          Content {active}
-        </div>
-      </div>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={2}>
+        <BapsStepList>
+          <BapsStep value={1} label="Basic info" icon="info-circle" status="completed" />
+          <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
+          <BapsStep value={3} label="Payment" icon="wallet-money" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
+          <BapsStep value={5} label="Rooming" icon="bedside-table" />
+          <BapsStep value={6} label="Daycare" icon="confetti" />
+          <BapsStep value={7} label="Forms" icon="clipboard-list" />
+          <BapsStep value={8} label="Features" icon="settings" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Basic Info panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Eligibility panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Payment panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Promo Code panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Rooming panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Daycare panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={7}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Forms panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={8}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Features panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -123,7 +165,7 @@ export default function Default() {
     <baps-step [value]="2" label="Active" icon="checklist">
       <div style="padding:1.5rem 0; font-size:0.875rem">Active panel</div>
     </baps-step>
-    <baps-step [value]="3" label="In Progress" icon="wallet-money" status="in-progress">
+    <baps-step [value]="3" label="In progress" icon="wallet-money" status="in-progress">
       <div style="padding:1.5rem 0; font-size:0.875rem">In Progress panel</div>
     </baps-step>
     <baps-step [value]="4" label="Invalid" icon="bill-list" status="invalid" [required]="true">
@@ -139,23 +181,41 @@ export default function Default() {
 </div>`,
     react: `${SETUP}
 
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
 export function States() {
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action p-highlight" role="presentation">
-          <button className="p-stepper-action" role="tab" aria-selected={true}>
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">Active</span>
-          </button>
-        </li>
-        <li className="p-stepper-action" role="presentation">
-          <button className="p-stepper-action" role="tab" disabled>
-            <span className="p-stepper-number">2</span>
-            <span className="p-stepper-title">Disabled</span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={2}>
+        <BapsStepList>
+          <BapsStep value={1} label="Completed" icon="info-circle" status="completed" />
+          <BapsStep value={2} label="Active" icon="checklist" />
+          <BapsStep value={3} label="In progress" icon="wallet-money" status="in-progress" />
+          <BapsStep value={4} label="Invalid" icon="bill-list" status="invalid" required={true} />
+          <BapsStep value={5} label="Default" icon="bedside-table" />
+          <BapsStep value={6} label="Locked" icon="settings" locked={true} />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Completed panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Active panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>In Progress panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Invalid panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Default panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Locked panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -163,23 +223,43 @@ export function States() {
 
 ${SETUP}
 
-export function States() {
+/* 'use client': BapsStepper keeps the active step in React state and the step
+   headers are buttons, so it has to run in the browser. */
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
+export default function States() {
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action p-highlight" role="presentation">
-          <button className="p-stepper-action" role="tab" aria-selected={true}>
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">Active</span>
-          </button>
-        </li>
-        <li className="p-stepper-action" role="presentation">
-          <button className="p-stepper-action" role="tab" disabled>
-            <span className="p-stepper-number">2</span>
-            <span className="p-stepper-title">Disabled</span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={2}>
+        <BapsStepList>
+          <BapsStep value={1} label="Completed" icon="info-circle" status="completed" />
+          <BapsStep value={2} label="Active" icon="checklist" />
+          <BapsStep value={3} label="In progress" icon="wallet-money" status="in-progress" />
+          <BapsStep value={4} label="Invalid" icon="bill-list" status="invalid" required={true} />
+          <BapsStep value={5} label="Default" icon="bedside-table" />
+          <BapsStep value={6} label="Locked" icon="settings" locked={true} />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Completed panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Active panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>In Progress panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Invalid panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Default panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Locked panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -187,7 +267,7 @@ export function States() {
   ActiveAndCompleted: {
     primeng: `<div style="width:56rem; max-width:100%">
   <baps-stepper [value]="1">
-    <baps-step [value]="1" label="Basic Info" icon="info-circle" status="completed">
+    <baps-step [value]="1" label="Basic info" icon="info-circle" status="completed">
       <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
     </baps-step>
     <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
@@ -196,7 +276,7 @@ export function States() {
     <baps-step [value]="3" label="Payment" icon="wallet-money">
       <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
     </baps-step>
-    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+    <baps-step [value]="4" label="Promo code" icon="bill-list">
       <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
     </baps-step>
     <baps-step [value]="5" label="Rooming" icon="bedside-table">
@@ -215,23 +295,49 @@ export function States() {
 </div>`,
     react: `${SETUP}
 
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
 export function ActiveAndCompleted() {
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action p-stepper-completed" role="presentation">
-          <button className="p-stepper-action" role="tab">
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">Completed</span>
-          </button>
-        </li>
-        <li className="p-stepper-action p-highlight" role="presentation">
-          <button className="p-stepper-action" role="tab" aria-selected={true}>
-            <span className="p-stepper-number">2</span>
-            <span className="p-stepper-title">Active</span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={1}>
+        <BapsStepList>
+          <BapsStep value={1} label="Basic info" icon="info-circle" status="completed" />
+          <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
+          <BapsStep value={3} label="Payment" icon="wallet-money" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
+          <BapsStep value={5} label="Rooming" icon="bedside-table" />
+          <BapsStep value={6} label="Daycare" icon="confetti" />
+          <BapsStep value={7} label="Forms" icon="clipboard-list" />
+          <BapsStep value={8} label="Features" icon="settings" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Basic Info panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Eligibility panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Payment panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Promo Code panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Rooming panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Daycare panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={7}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Forms panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={8}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Features panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -239,23 +345,51 @@ export function ActiveAndCompleted() {
 
 ${SETUP}
 
-export function ActiveAndCompleted() {
+/* 'use client': BapsStepper keeps the active step in React state and the step
+   headers are buttons, so it has to run in the browser. */
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
+export default function ActiveAndCompleted() {
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action p-stepper-completed" role="presentation">
-          <button className="p-stepper-action" role="tab">
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">Completed</span>
-          </button>
-        </li>
-        <li className="p-stepper-action p-highlight" role="presentation">
-          <button className="p-stepper-action" role="tab" aria-selected={true}>
-            <span className="p-stepper-number">2</span>
-            <span className="p-stepper-title">Active</span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={1}>
+        <BapsStepList>
+          <BapsStep value={1} label="Basic info" icon="info-circle" status="completed" />
+          <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
+          <BapsStep value={3} label="Payment" icon="wallet-money" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
+          <BapsStep value={5} label="Rooming" icon="bedside-table" />
+          <BapsStep value={6} label="Daycare" icon="confetti" />
+          <BapsStep value={7} label="Forms" icon="clipboard-list" />
+          <BapsStep value={8} label="Features" icon="settings" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Basic Info panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Eligibility panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Payment panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Promo Code panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Rooming panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Daycare panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={7}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Forms panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={8}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Features panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -263,7 +397,7 @@ export function ActiveAndCompleted() {
   RequiredSteps: {
     primeng: `<div style="width:56rem; max-width:100%">
   <baps-stepper [value]="1">
-    <baps-step [value]="1" label="Basic Info" icon="info-circle" [required]="true">
+    <baps-step [value]="1" label="Basic info" icon="info-circle" [required]="true">
       <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
     </baps-step>
     <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
@@ -272,7 +406,7 @@ export function ActiveAndCompleted() {
     <baps-step [value]="3" label="Payment" icon="wallet-money">
       <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
     </baps-step>
-    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+    <baps-step [value]="4" label="Promo code" icon="bill-list">
       <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
     </baps-step>
     <baps-step [value]="5" label="Rooming" icon="bedside-table">
@@ -291,20 +425,49 @@ export function ActiveAndCompleted() {
 </div>`,
     react: `${SETUP}
 
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
 export function RequiredSteps() {
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action" role="presentation">
-          <button className="p-stepper-action" role="tab">
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">
-              Header
-              <span style={{ color: 'red', marginLeft: '4px' }}>*</span>
-            </span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={1}>
+        <BapsStepList>
+          <BapsStep value={1} label="Basic info" icon="info-circle" required={true} />
+          <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
+          <BapsStep value={3} label="Payment" icon="wallet-money" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
+          <BapsStep value={5} label="Rooming" icon="bedside-table" />
+          <BapsStep value={6} label="Daycare" icon="confetti" />
+          <BapsStep value={7} label="Forms" icon="clipboard-list" />
+          <BapsStep value={8} label="Features" icon="settings" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Basic Info panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Eligibility panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Payment panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Promo Code panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Rooming panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Daycare panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={7}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Forms panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={8}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Features panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -312,20 +475,51 @@ export function RequiredSteps() {
 
 ${SETUP}
 
-export function RequiredSteps() {
+/* 'use client': BapsStepper keeps the active step in React state and the step
+   headers are buttons, so it has to run in the browser. */
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
+export default function RequiredSteps() {
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action" role="presentation">
-          <button className="p-stepper-action" role="tab">
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">
-              Header
-              <span style={{ color: 'red', marginLeft: '4px' }}>*</span>
-            </span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={1}>
+        <BapsStepList>
+          <BapsStep value={1} label="Basic info" icon="info-circle" required={true} />
+          <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
+          <BapsStep value={3} label="Payment" icon="wallet-money" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
+          <BapsStep value={5} label="Rooming" icon="bedside-table" />
+          <BapsStep value={6} label="Daycare" icon="confetti" />
+          <BapsStep value={7} label="Forms" icon="clipboard-list" />
+          <BapsStep value={8} label="Features" icon="settings" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Basic Info panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Eligibility panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Payment panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Promo Code panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Rooming panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Daycare panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={7}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Forms panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={8}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Features panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -333,7 +527,7 @@ export function RequiredSteps() {
   Linear: {
     primeng: `<div style="width:56rem; max-width:100%">
   <baps-stepper [value]="1" [linear]="true">
-    <baps-step [value]="1" label="Basic Info" icon="info-circle" status="completed">
+    <baps-step [value]="1" label="Basic info" icon="info-circle" status="completed">
       <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
     </baps-step>
     <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
@@ -342,7 +536,7 @@ export function RequiredSteps() {
     <baps-step [value]="3" label="Payment" icon="wallet-money">
       <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
     </baps-step>
-    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+    <baps-step [value]="4" label="Promo code" icon="bill-list">
       <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
     </baps-step>
     <baps-step [value]="5" label="Rooming" icon="bedside-table">
@@ -361,17 +555,49 @@ export function RequiredSteps() {
 </div>`,
     react: `${SETUP}
 
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
 export function Linear() {
   return (
-    <div className="p-stepper p-component p-stepper-linear">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action p-highlight" role="presentation">
-          <button className="p-stepper-action" role="tab" aria-selected={true}>
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">Linear Flow</span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={1} linear={true}>
+        <BapsStepList>
+          <BapsStep value={1} label="Basic info" icon="info-circle" status="completed" />
+          <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
+          <BapsStep value={3} label="Payment" icon="wallet-money" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
+          <BapsStep value={5} label="Rooming" icon="bedside-table" />
+          <BapsStep value={6} label="Daycare" icon="confetti" />
+          <BapsStep value={7} label="Forms" icon="clipboard-list" />
+          <BapsStep value={8} label="Features" icon="settings" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Basic Info panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Eligibility panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Payment panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Promo Code panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Rooming panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Daycare panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={7}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Forms panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={8}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Features panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -379,17 +605,51 @@ export function Linear() {
 
 ${SETUP}
 
-export function Linear() {
+/* 'use client': BapsStepper keeps the active step in React state and the step
+   headers are buttons, so it has to run in the browser. */
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
+export default function Linear() {
   return (
-    <div className="p-stepper p-component p-stepper-linear">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action p-highlight" role="presentation">
-          <button className="p-stepper-action" role="tab" aria-selected={true}>
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">Linear Flow</span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={1} linear={true}>
+        <BapsStepList>
+          <BapsStep value={1} label="Basic info" icon="info-circle" status="completed" />
+          <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
+          <BapsStep value={3} label="Payment" icon="wallet-money" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
+          <BapsStep value={5} label="Rooming" icon="bedside-table" />
+          <BapsStep value={6} label="Daycare" icon="confetti" />
+          <BapsStep value={7} label="Forms" icon="clipboard-list" />
+          <BapsStep value={8} label="Features" icon="settings" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Basic Info panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Eligibility panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Payment panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Promo Code panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Rooming panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Daycare panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={7}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Forms panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={8}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Features panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -397,7 +657,7 @@ export function Linear() {
   FirstStep: {
     primeng: `<div style="width:56rem; max-width:100%">
   <baps-stepper [value]="1">
-    <baps-step [value]="1" label="Basic Info" icon="info-circle">
+    <baps-step [value]="1" label="Basic info" icon="info-circle">
       <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
     </baps-step>
     <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
@@ -406,7 +666,7 @@ export function Linear() {
     <baps-step [value]="3" label="Payment" icon="wallet-money">
       <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
     </baps-step>
-    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+    <baps-step [value]="4" label="Promo code" icon="bill-list">
       <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
     </baps-step>
     <baps-step [value]="5" label="Rooming" icon="bedside-table">
@@ -425,17 +685,49 @@ export function Linear() {
 </div>`,
     react: `${SETUP}
 
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
 export function FirstStep() {
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action p-highlight" role="presentation">
-          <button className="p-stepper-action" role="tab" aria-selected={true}>
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">First Step Active</span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={1}>
+        <BapsStepList>
+          <BapsStep value={1} label="Basic info" icon="info-circle" />
+          <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
+          <BapsStep value={3} label="Payment" icon="wallet-money" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
+          <BapsStep value={5} label="Rooming" icon="bedside-table" />
+          <BapsStep value={6} label="Daycare" icon="confetti" />
+          <BapsStep value={7} label="Forms" icon="clipboard-list" />
+          <BapsStep value={8} label="Features" icon="settings" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Basic Info panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Eligibility panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Payment panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Promo Code panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Rooming panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Daycare panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={7}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Forms panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={8}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Features panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -443,17 +735,51 @@ export function FirstStep() {
 
 ${SETUP}
 
-export function FirstStep() {
+/* 'use client': BapsStepper keeps the active step in React state and the step
+   headers are buttons, so it has to run in the browser. */
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
+export default function FirstStep() {
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action p-highlight" role="presentation">
-          <button className="p-stepper-action" role="tab" aria-selected={true}>
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">First Step Active</span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '56rem', maxWidth: '100%' }}>
+      <BapsStepper defaultValue={1}>
+        <BapsStepList>
+          <BapsStep value={1} label="Basic info" icon="info-circle" />
+          <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
+          <BapsStep value={3} label="Payment" icon="wallet-money" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
+          <BapsStep value={5} label="Rooming" icon="bedside-table" />
+          <BapsStep value={6} label="Daycare" icon="confetti" />
+          <BapsStep value={7} label="Forms" icon="clipboard-list" />
+          <BapsStep value={8} label="Features" icon="settings" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Basic Info panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Eligibility panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Payment panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={4}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Promo Code panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={5}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Rooming panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={6}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Daycare panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={7}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Forms panel</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={8}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Features panel</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -487,17 +813,30 @@ export function FirstStep() {
 </div>`,
     react: `${SETUP}
 
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
 export function Numbered() {
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action p-highlight" role="presentation">
-          <button className="p-stepper-action" role="tab" aria-selected={true}>
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">Numbered</span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '40rem', maxWidth: '100%' }}>
+      {/* No icon on a BapsStep = the numbered header (number, then label). */}
+      <BapsStepper defaultValue={2} brand="mybky">
+        <BapsStepList>
+          <BapsStep value={1} label="Details" />
+          <BapsStep value={2} label="Departments" />
+          <BapsStep value={3} label="Review" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Name the template and pick its type.</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Choose which departments it applies to.</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Check everything, then publish.</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -505,17 +844,32 @@ export function Numbered() {
 
 ${SETUP}
 
-export function Numbered() {
+/* 'use client': BapsStepper keeps the active step in React state and the step
+   headers are buttons, so it has to run in the browser. */
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
+export default function Numbered() {
   return (
-    <div className="p-stepper p-component">
-      <ul className="p-stepper-nav" role="tablist">
-        <li className="p-stepper-action p-highlight" role="presentation">
-          <button className="p-stepper-action" role="tab" aria-selected={true}>
-            <span className="p-stepper-number">1</span>
-            <span className="p-stepper-title">Numbered</span>
-          </button>
-        </li>
-      </ul>
+    <div style={{ width: '40rem', maxWidth: '100%' }}>
+      {/* No icon on a BapsStep = the numbered header (number, then label). */}
+      <BapsStepper defaultValue={2} brand="mybky">
+        <BapsStepList>
+          <BapsStep value={1} label="Details" />
+          <BapsStep value={2} label="Departments" />
+          <BapsStep value={3} label="Review" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Name the template and pick its type.</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Choose which departments it applies to.</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Check everything, then publish.</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -549,19 +903,30 @@ export function Numbered() {
 </div>`,
     react: `${SETUP}
 
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
 export function NumberedSampark() {
   return (
-    <div className="baps-ds-sampark">
-      <div className="p-stepper p-component">
-        <ul className="p-stepper-nav" role="tablist">
-          <li className="p-stepper-action p-highlight" role="presentation">
-            <button className="p-stepper-action" role="tab" aria-selected={true}>
-              <span className="p-stepper-number">1</span>
-              <span className="p-stepper-title">Sampark Variant</span>
-            </button>
-          </li>
-        </ul>
-      </div>
+    <div style={{ width: '40rem', maxWidth: '100%' }}>
+      {/* brand="sampark" puts the Sampark numbered skin on this stepper. */}
+      <BapsStepper defaultValue={2} brand="sampark">
+        <BapsStepList>
+          <BapsStep value={1} label="Details" />
+          <BapsStep value={2} label="Departments" />
+          <BapsStep value={3} label="Review" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Name the template and pick its type.</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Choose which departments it applies to.</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Check everything, then publish.</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -569,19 +934,32 @@ export function NumberedSampark() {
 
 ${SETUP}
 
-export function NumberedSampark() {
+/* 'use client': BapsStepper keeps the active step in React state and the step
+   headers are buttons, so it has to run in the browser. */
+import { BapsStepper, BapsStepList, BapsStep, BapsStepPanels, BapsStepPanel } from '@org/ui-kit-react';
+
+export default function NumberedSampark() {
   return (
-    <div className="baps-ds-sampark">
-      <div className="p-stepper p-component">
-        <ul className="p-stepper-nav" role="tablist">
-          <li className="p-stepper-action p-highlight" role="presentation">
-            <button className="p-stepper-action" role="tab" aria-selected={true}>
-              <span className="p-stepper-number">1</span>
-              <span className="p-stepper-title">Sampark Variant</span>
-            </button>
-          </li>
-        </ul>
-      </div>
+    <div style={{ width: '40rem', maxWidth: '100%' }}>
+      {/* brand="sampark" puts the Sampark numbered skin on this stepper. */}
+      <BapsStepper defaultValue={2} brand="sampark">
+        <BapsStepList>
+          <BapsStep value={1} label="Details" />
+          <BapsStep value={2} label="Departments" />
+          <BapsStep value={3} label="Review" />
+        </BapsStepList>
+        <BapsStepPanels>
+          <BapsStepPanel value={1}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Name the template and pick its type.</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={2}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Choose which departments it applies to.</div>
+          </BapsStepPanel>
+          <BapsStepPanel value={3}>
+            <div style={{ padding: '1.5rem 0', fontSize: '0.875rem' }}>Check everything, then publish.</div>
+          </BapsStepPanel>
+        </BapsStepPanels>
+      </BapsStepper>
     </div>
   );
 }`,
@@ -589,7 +967,7 @@ export function NumberedSampark() {
   Wrapper: {
     primeng: `<div style="width:56rem; max-width:100%">
   <baps-stepper [value]="2">
-    <baps-step [value]="1" label="Basic Info" icon="info-circle" status="completed">
+    <baps-step [value]="1" label="Basic info" icon="info-circle" status="completed">
       <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
     </baps-step>
     <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
@@ -598,7 +976,7 @@ export function NumberedSampark() {
     <baps-step [value]="3" label="Payment" icon="wallet-money">
       <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
     </baps-step>
-    <baps-step [value]="4" label="Promo Code" icon="bill-list">
+    <baps-step [value]="4" label="Promo code" icon="bill-list">
       <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
     </baps-step>
     <baps-step [value]="5" label="Features" icon="settings" [locked]="true">
@@ -618,10 +996,10 @@ export function Wrapper() {
     <div style={{ width: '56rem', maxWidth: '100%' }}>
       <BapsStepper value={current} onValueChange={setCurrent} brand="mybky">
         <BapsStepList>
-          <BapsStep value={1} label="Basic Info" icon="info-circle" status="completed" />
+          <BapsStep value={1} label="Basic info" icon="info-circle" status="completed" />
           <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
           <BapsStep value={3} label="Payment" icon="wallet-money" />
-          <BapsStep value={4} label="Promo Code" icon="bill-list" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
           <BapsStep value={5} label="Features" icon="settings" locked={true} />
         </BapsStepList>
         <BapsStepPanels>
@@ -659,10 +1037,10 @@ export default function Wrapper() {
     <div style={{ width: '56rem', maxWidth: '100%' }}>
       <BapsStepper value={current} onValueChange={setCurrent} brand="mybky">
         <BapsStepList>
-          <BapsStep value={1} label="Basic Info" icon="info-circle" status="completed" />
+          <BapsStep value={1} label="Basic info" icon="info-circle" status="completed" />
           <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
           <BapsStep value={3} label="Payment" icon="wallet-money" />
-          <BapsStep value={4} label="Promo Code" icon="bill-list" />
+          <BapsStep value={4} label="Promo code" icon="bill-list" />
           <BapsStep value={5} label="Features" icon="settings" locked={true} />
         </BapsStepList>
         <BapsStepPanels>

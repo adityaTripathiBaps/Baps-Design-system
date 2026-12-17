@@ -62,7 +62,7 @@ export const Playground: Story = {
         </baps-overlaybadge>
 
         <input toolbar-right bapsInputText class="search-input" placeholder="Search" aria-label="Search" />
-        <baps-button toolbar-right label="Create Project" icon="pi pi-plus" />
+        <baps-button toolbar-right label="Create project" icon="pi pi-plus" />
         <baps-overlaybadge toolbar-right value="3" severity="danger">
           <baps-button icon="pi pi-filter" ariaLabel="Filter" [text]="true" severity="secondary" />
         </baps-overlaybadge>
@@ -87,7 +87,7 @@ export const SamparkListPage: Story = {
             <input bapsInputText brand="sampark" class="w-full" placeholder="Search templates" aria-label="Search templates" />
           </baps-iconfield>
           <baps-divider toolbar-right layout="vertical" size="compact" brand="sampark"></baps-divider>
-          <baps-button toolbar-right label="Add Template" icon="plus" brand="sampark"></baps-button>
+          <baps-button toolbar-right label="Add template" icon="plus" brand="sampark"></baps-button>
           <baps-divider toolbar-right layout="vertical" size="compact" brand="sampark"></baps-divider>
           <baps-overlaybadge toolbar-right brand="sampark" value="2" severity="danger" badgeSize="small">
             <baps-button icon="filter" ariaLabel="Filter" [text]="true" severity="secondary" brand="sampark"></baps-button>

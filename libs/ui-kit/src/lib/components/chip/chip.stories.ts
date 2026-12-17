@@ -69,7 +69,7 @@ export const Default: Story = {};
 export const WithIcon: Story = {
   render: () => ({
     template: `
-      <baps-chip icon="pi pi-users" label="Satsang Network"></baps-chip>
+      <baps-chip icon="pi pi-users" label="Satsang network"></baps-chip>
     `,
   }),
 };
@@ -83,7 +83,7 @@ export const Removable: Story = {
     template: `
       <div style="display:flex; gap:0.5rem; align-items:center">
         <baps-chip label="Hover me" [removable]="true"></baps-chip>
-        <baps-chip icon="pi pi-users" label="Satsang Network" [removable]="true"></baps-chip>
+        <baps-chip icon="pi pi-users" label="Satsang network" [removable]="true"></baps-chip>
         <baps-chip image="https://primefaces.org/cdn/primeng/images/avatar/amyelsner.png" label="Amy Elsner" [removable]="true"></baps-chip>
       </div>
     `,
@@ -99,8 +99,8 @@ export const Group: Story = {
     template: `
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap">
         <baps-chip label="BAPS"></baps-chip>
-        <baps-chip label="Design System"></baps-chip>
-        <baps-chip label="Satsang Network"></baps-chip>
+        <baps-chip label="Design system"></baps-chip>
+        <baps-chip label="Satsang network"></baps-chip>
         <baps-chip label="Robbinsville"></baps-chip>
         <baps-chip label="Akshardham"></baps-chip>
       </div>

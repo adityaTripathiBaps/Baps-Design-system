@@ -96,7 +96,7 @@ export const Default: Story = {
       onHide: action('hide'),
       open(svc: BapsConfirmationService) {
         svc.confirm({
-          header: 'Confirm Action',
+          header: 'Confirm action',
           message: 'Are you sure you want to proceed?',
           icon: 'pi pi-question-circle',
         });
@@ -128,7 +128,7 @@ export const DeleteConfirmation: Story = {
       onHide: action('hide'),
       open(svc: BapsConfirmationService) {
         svc.confirm({
-          header: 'Confirm Deletion',
+          header: 'Confirm deletion',
           message:
             'This will permanently remove the member and all related records. This action cannot be undone.',
           icon: 'pi pi-exclamation-triangle',
@@ -141,7 +141,7 @@ export const DeleteConfirmation: Story = {
     },
     template: `
       <baps-confirm-dialog-demo #demo [brand]="brand" (hide)="onHide()">
-        <baps-button label="Delete Member" severity="danger" [brand]="brand" (click)="open(demo.svc)" />
+        <baps-button label="Delete member" severity="danger" [brand]="brand" (click)="open(demo.svc)" />
       </baps-confirm-dialog-demo>
     `,
   }),
@@ -189,7 +189,7 @@ export const Sampark: Story = {
       onHide: action('hide'),
       open(svc: BapsConfirmationService) {
         svc.confirm({
-          header: 'Confirm Action',
+          header: 'Confirm action',
           message: 'Are you sure you want to proceed?',
           icon: 'pi pi-question-circle',
         });
@@ -237,7 +237,7 @@ export const OpenCloseInteraction: Story = {
       onHide: action('hide'),
       open(svc: BapsConfirmationService) {
         svc.confirm({
-          header: 'Confirm Action',
+          header: 'Confirm action',
           message: 'Are you sure you want to proceed?',
           icon: 'pi pi-question-circle',
         });
@@ -245,7 +245,7 @@ export const OpenCloseInteraction: Story = {
     },
     template: `
       <baps-confirm-dialog-demo #demo [brand]="brand" (hide)="onHide()">
-        <baps-button label="Open Dialog" [brand]="brand" (click)="open(demo.svc)" />
+        <baps-button label="Open dialog" [brand]="brand" (click)="open(demo.svc)" />
       </baps-confirm-dialog-demo>
     `,
   }),
@@ -253,7 +253,7 @@ export const OpenCloseInteraction: Story = {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Open Dialog' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
     await waitFor(
       () =>
         expect(

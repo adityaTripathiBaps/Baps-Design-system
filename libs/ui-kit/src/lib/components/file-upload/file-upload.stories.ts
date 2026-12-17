@@ -55,7 +55,7 @@ const meta: Meta<FileUploadArgs> = {
     multiple: false,
     disabled: false,
     invalid: false,
-    buttonLabel: 'Upload Image',
+    buttonLabel: 'Upload image',
     hint: 'Click to upload or drag and drop',
     description: 'SVG, PNG, JPG or GIF (max. 800×400px)',
   },
@@ -123,7 +123,7 @@ export const UploadInteraction: StoryObj<
       <div style="max-width:518px;">
         <baps-file-upload
           accept="image/*"
-          buttonLabel="Upload Image"
+          buttonLabel="Upload image"
           (filesSelected)="onSelected($event)"
         ></baps-file-upload>
       </div>

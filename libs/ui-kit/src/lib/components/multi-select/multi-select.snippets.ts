@@ -144,7 +144,7 @@ export function Example() {
   SamparkFilterSelectAllFooter: {
     primeng: `<baps-multi-select brand="sampark" ariaLabel="Then by" appendTo="body" optionLabel="name" placeholder="Select field(s)" [filter]="true" filterPlaceholder="Search" [showToggleAll]="true" [options]="options" [(ngModel)]="model">
   <ng-template pTemplate="footer">
-    <baps-button brand="sampark" label="Add Field(s)" [disabled]="!model?.length" />
+    <baps-button brand="sampark" label="Add field(s)" [disabled]="!model?.length" />
   </ng-template>
 </baps-multi-select>
 

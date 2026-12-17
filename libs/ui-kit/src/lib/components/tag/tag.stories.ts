@@ -334,7 +334,7 @@ const TAG_SIZES = ['xs', 's', 'm', 'l'] as const;
  * unreadable. Reach for the focused stories above when you want paste-ready markup.
  */
 export const FullMatrix: Story = {
-  name: 'Full Matrix',
+  name: 'Full matrix',
   render: () => ({
     props: { severities: TAG_SEVERITIES, sizes: TAG_SIZES },
     template: `
@@ -345,8 +345,8 @@ export const FullMatrix: Story = {
                         text-transform:uppercase; color:#6f777d; margin-bottom:.5rem">{{ s ?? 'grey' }}</div>
             <div style="display:flex; flex-wrap:wrap; gap:.75rem; align-items:center">
               @for (z of sizes; track z) {
-                <baps-tag [severity]="s" [size]="z" value="Badge Text"></baps-tag>
-                <baps-tag [severity]="s" [size]="z" value="Badge Text" [chevron]="true"></baps-tag>
+                <baps-tag [severity]="s" [size]="z" value="Badge text"></baps-tag>
+                <baps-tag [severity]="s" [size]="z" value="Badge text" [chevron]="true"></baps-tag>
                 <baps-tag [severity]="s" [size]="z" icon="pi pi-clock" [chevron]="true"></baps-tag>
                 <baps-tag [severity]="s" [size]="z" icon="pi pi-clock"></baps-tag>
               }
@@ -358,7 +358,7 @@ export const FullMatrix: Story = {
                       text-transform:uppercase; color:#6f777d; margin-bottom:.5rem">disabled</div>
           <div style="display:flex; flex-wrap:wrap; gap:.75rem; align-items:center">
             @for (z of sizes; track z) {
-              <baps-tag [size]="z" value="Badge Text" [disabled]="true"></baps-tag>
+              <baps-tag [size]="z" value="Badge text" [disabled]="true"></baps-tag>
               <baps-tag [size]="z" icon="pi pi-clock" [chevron]="true" [disabled]="true"></baps-tag>
               <baps-tag [size]="z" icon="pi pi-clock" [disabled]="true"></baps-tag>
             }

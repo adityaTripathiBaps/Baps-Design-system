@@ -56,7 +56,7 @@ export const fieldsetSnippets: Record<string, SnippetSet> = {
       legend={
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
           <BapsAvatar label="P" shape="circle" />
-          <span style={{ fontWeight: 600 }}>Patel family</span>
+          <span style={{ fontWeight: 'var(--font-weight-semibold)' }}>Patel family</span>
         </span>
       }
     >

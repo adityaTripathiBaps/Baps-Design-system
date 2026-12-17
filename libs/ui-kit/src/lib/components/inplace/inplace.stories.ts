@@ -40,7 +40,7 @@ export const Playground: Story = {
       [disabled]="disabled"
       [closeAriaLabel]="closeAriaLabel"
     >
-      <ng-template pTemplate="display">View Content</ng-template>
+      <ng-template pTemplate="display">View content</ng-template>
       <ng-template pTemplate="content">
         <p style="margin:0">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -54,7 +54,7 @@ export const Playground: Story = {
 export const Basic: Story = {
   render: () => ({
     template: `<baps-inplace>
-      <ng-template pTemplate="display">View Content</ng-template>
+      <ng-template pTemplate="display">View content</ng-template>
       <ng-template pTemplate="content">
         <p style="margin:0">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -85,7 +85,7 @@ export const Image: Story = {
   render: () => ({
     template: `<baps-inplace>
       <ng-template pTemplate="display">
-        <span style="display:inline-flex;align-items:center;gap:var(--space-2)"><i class="pi pi-search"></i><span>View Picture</span></span>
+        <span style="display:inline-flex;align-items:center;gap:var(--space-2)"><i class="pi pi-search"></i><span>View picture</span></span>
       </ng-template>
       <ng-template pTemplate="content">
         <img src="https://primefaces.org/cdn/primeng/images/demo/galleria/galleria5.jpg" alt="Nature" style="display:block;max-width:100%;width:24rem" />
@@ -119,7 +119,7 @@ export const Lazy: Story = {
     return {
       props: { rows, load: () => setTimeout(() => rows.set(ROWS), 400) },
       template: `<baps-inplace (activated)="load()">
-        <ng-template pTemplate="display">View Data</ng-template>
+        <ng-template pTemplate="display">View data</ng-template>
         <ng-template pTemplate="content">
           <baps-table [value]="rows()">
             <ng-template pTemplate="header"><tr><th>Code</th><th>Name</th><th>Category</th><th>Quantity</th></tr></ng-template>

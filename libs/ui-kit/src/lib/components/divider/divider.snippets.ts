@@ -55,7 +55,7 @@ export const dividerSnippets: Record<string, SnippetSet> = {
     ),
   },
   SamparkHorizontalInColumn: {
-    primeng: `<span>Default Project Creation</span>
+    primeng: `<span>Default project creation</span>
 <baps-divider brand="sampark" />
 <span>Turn this on to auto-create the project.</span>`,
   },

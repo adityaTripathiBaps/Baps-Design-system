@@ -30,7 +30,7 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 /** Re-exported so the .mdx and the docs blocks keep importing it from here. */
 export type { SnippetSet };
 
-const SETUP = setupFor('tooltip');
+const SETUP = setupFor('tooltip', false, '@org/ui-kit-react/styles');
 
 export const tooltipSnippets: Record<string, SnippetSet> = {
   // The plain bubble: one string on an existing element.
@@ -39,6 +39,8 @@ export const tooltipSnippets: Record<string, SnippetSet> = {
   Archive
 </button>`,
     react: `${SETUP}
+
+import { BapsTooltip } from '@org/ui-kit-react';
 
 export function ArchiveButton({ onArchive }) {
   // The tooltip wraps the trigger rather than being an attribute on it,
@@ -54,6 +56,8 @@ export function ArchiveButton({ onArchive }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsTooltip } from '@org/ui-kit-react';
 
 /* 'use client': the bubble is shown on hover and focus, and it portals. */
 export default function ArchiveButton({ onArchive }) {
@@ -80,6 +84,8 @@ export default function ArchiveButton({ onArchive }) {
 </button>`,
     react: `${SETUP}
 
+import { BapsTooltip } from '@org/ui-kit-react';
+
 export function LockedFieldHint({ onLearnMore }) {
   return (
     <BapsTooltip
@@ -102,6 +108,8 @@ export function LockedFieldHint({ onLearnMore }) {
 
 ${SETUP}
 
+import { BapsTooltip } from '@org/ui-kit-react';
+
 /* A link inside the bubble only works if it stays open while the pointer
    travels to it. That is the component's job, not the caller's — but it is
    why a hand-rolled tooltip usually cannot carry a link at all. */
@@ -123,7 +131,7 @@ export default function LockedFieldHint({ onLearnMore }) {
   },
   // Angular only: tooltipAlign is an input of the bapsTooltip directive.
   ArrowAlignments: {
-    primeng: `<!-- Figma "Bottom Left": card above, arrow 12px from its left edge -->
+    primeng: `<!-- Figma "Bottom left": card above, arrow 12px from its left edge -->
 <baps-button label="Share" bapsTooltip="Copy the link" tooltipPosition="top" tooltipAlign="start" />`,
   },
 };

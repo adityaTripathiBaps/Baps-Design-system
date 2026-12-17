@@ -258,7 +258,7 @@ export const RichTemplatePanelList: Story = {
     },
     template: `
       <div style="max-width: 340px;">
-        <h4 style="margin: 0 0 12px 0; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: var(--color-sampark-text-primary, #151414);">Select User Role</h4>
+        <h4 style="margin: 0 0 12px 0; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: var(--color-sampark-text-primary, #151414);">Select user role</h4>
         <baps-listbox
           [ariaLabel]="ariaLabel"
           [options]="options"
@@ -334,7 +334,7 @@ export const DisabledAndInvalid: Story = {
     template: `
       <div style="display: flex; flex-direction: column; gap: 24px; max-width: 320px;">
         <div>
-          <h4 style="margin: 0 0 8px 0; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: var(--color-sampark-text-secondary, #595656);">Some Disabled Options</h4>
+          <h4 style="margin: 0 0 8px 0; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: var(--color-sampark-text-secondary, #595656);">Some disabled options</h4>
           <baps-listbox
             [ariaLabel]="ariaLabel"
             [options]="options"
@@ -346,7 +346,7 @@ export const DisabledAndInvalid: Story = {
         </div>
 
         <div>
-          <h4 style="margin: 0 0 8px 0; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: var(--color-sampark-text-secondary, #595656);">Entire Listbox Disabled</h4>
+          <h4 style="margin: 0 0 8px 0; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: var(--color-sampark-text-secondary, #595656);">Entire listbox disabled</h4>
           <baps-listbox
             [ariaLabel]="ariaLabel"
             [options]="options"
@@ -358,7 +358,7 @@ export const DisabledAndInvalid: Story = {
         </div>
 
         <div>
-          <h4 style="margin: 0 0 8px 0; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: var(--color-sampark-text-secondary, #595656);">Readonly Listbox</h4>
+          <h4 style="margin: 0 0 8px 0; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: var(--color-sampark-text-secondary, #595656);">Readonly listbox</h4>
           <baps-listbox
             [ariaLabel]="ariaLabel"
             [options]="options"

@@ -34,7 +34,7 @@ const simple = (closable: boolean) => `${setup('BapsInplace')}
 export function Example() {
   return (
     <BapsInplace${closable ? '\n      closable\n      closeAriaLabel="Close"' : ''}
-      display="View Content"
+      display="View content"
       content={<p style={{ margin: 0 }}>${LOREM}</p>}
     />
   );
@@ -68,23 +68,23 @@ export const inplaceSnippets: Record<string, SnippetSet> = {
   Playground: set(
     simple(true),
     `<baps-inplace [closable]="true" closeAriaLabel="Close">
-  <ng-template pTemplate="display">View Content</ng-template>
+  <ng-template pTemplate="display">View content</ng-template>
   <ng-template pTemplate="content">
     <p>${LOREM}</p>
   </ng-template>
 </baps-inplace>`,
-    both('View Content', `<p style="margin: 0">${LOREM}</p>
+    both('View content', `<p style="margin: 0">${LOREM}</p>
       ${TIMES_BUTTON}`),
   ),
   Basic: set(
     simple(false),
     `<baps-inplace>
-  <ng-template pTemplate="display">View Content</ng-template>
+  <ng-template pTemplate="display">View content</ng-template>
   <ng-template pTemplate="content">
     <p>${LOREM}</p>
   </ng-template>
 </baps-inplace>`,
-    both('View Content', `<p style="margin: 0">${LOREM}</p>`),
+    both('View content', `<p style="margin: 0">${LOREM}</p>`),
   ),
   Input: set(
     `${setup('BapsButton, BapsInplace, BapsInputText', true, true)}
@@ -125,7 +125,7 @@ export function Example() {
       display={
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
           <i className="pi pi-search" aria-hidden="true" />
-          <span>View Picture</span>
+          <span>View picture</span>
         </span>
       }
       content={<img src="/images/nature.jpg" alt="Nature" style={{ display: 'block', maxWidth: '100%', width: '24rem' }} />}
@@ -134,14 +134,14 @@ export function Example() {
 }`,
     `<baps-inplace>
   <ng-template pTemplate="display">
-    <i class="pi pi-search"></i> <span>View Picture</span>
+    <i class="pi pi-search"></i> <span>View picture</span>
   </ng-template>
   <ng-template pTemplate="content">
     <img src="/images/nature.jpg" alt="Nature" />
   </ng-template>
 </baps-inplace>`,
     both(
-      `<span style="display: inline-flex; align-items: center; gap: var(--space-2)"><i class="pi pi-search" aria-hidden="true"></i><span>View Picture</span></span>`,
+      `<span style="display: inline-flex; align-items: center; gap: var(--space-2)"><i class="pi pi-search" aria-hidden="true"></i><span>View picture</span></span>`,
       `<img src="/images/nature.jpg" alt="Nature" style="display: block; max-width: 100%; width: 24rem" />`,
     ),
   ),
@@ -166,19 +166,19 @@ export function Example() {
   return (
     <BapsInplace
       onActivate={load}
-      display="View Data"
+      display="View data"
       content={<BapsTable columns={COLUMNS} value={rows} />}
     />
   );
 }`,
     `<!-- load() fetches the rows the first time the content opens -->
 <baps-inplace (activated)="load()">
-  <ng-template pTemplate="display">View Data</ng-template>
+  <ng-template pTemplate="display">View data</ng-template>
   <ng-template pTemplate="content">
     <baps-table [value]="rows">…</baps-table>
   </ng-template>
 </baps-inplace>`,
     `<!-- Fetch and render the table when the content opens (table.css for its look). -->
-${both('View Data', '<!-- your table -->')}`,
+${both('View data', '<!-- your table -->')}`,
   ),
 };

@@ -472,7 +472,7 @@ export default function Example() {
     [progress]="60"
     progressLabel="60% uploaded..."
     primaryAction="Cancel"
-    secondaryAction="Upload Other"
+    secondaryAction="Upload other"
   />
 
   <baps-alert
@@ -498,7 +498,7 @@ export default function Example() {
     [progress]="25"
     progressLabel="25% uploaded..."
     primaryAction="Retry"
-    secondaryAction="Upload Other"
+    secondaryAction="Upload other"
   />
 
   <baps-alert
@@ -548,7 +548,7 @@ export default function Example() {
       </div>
       <div class="baps-alert-card__actions">
         <button type="button" class="baps-alert-card__action baps-alert-card__action--primary">Cancel</button>
-        <button type="button" class="baps-alert-card__action baps-alert-card__action--secondary">Upload Other</button>
+        <button type="button" class="baps-alert-card__action baps-alert-card__action--secondary">Upload other</button>
       </div>
       </div>
     </div>
@@ -622,7 +622,7 @@ export default function Example() {
       </div>
       <div class="baps-alert-card__actions">
         <button type="button" class="baps-alert-card__action baps-alert-card__action--primary">Retry</button>
-        <button type="button" class="baps-alert-card__action baps-alert-card__action--secondary">Upload Other</button>
+        <button type="button" class="baps-alert-card__action baps-alert-card__action--secondary">Upload other</button>
       </div>
       </div>
     </div>
@@ -776,7 +776,7 @@ export function Example() {
         progress={60}
         progressLabel="60% uploaded..."
         primaryAction="Cancel"
-        secondaryAction="Upload Other"
+        secondaryAction="Upload other"
       />
       <AlertCard
         severity="success"
@@ -798,7 +798,7 @@ export function Example() {
         progress={25}
         progressLabel="25% uploaded..."
         primaryAction="Retry"
-        secondaryAction="Upload Other"
+        secondaryAction="Upload other"
       />
       <AlertCard
         avatarLabel="GP"
@@ -938,7 +938,7 @@ export default function Example() {
         progress={60}
         progressLabel="60% uploaded..."
         primaryAction="Cancel"
-        secondaryAction="Upload Other"
+        secondaryAction="Upload other"
       />
       <AlertCard
         severity="success"
@@ -960,7 +960,7 @@ export default function Example() {
         progress={25}
         progressLabel="25% uploaded..."
         primaryAction="Retry"
-        secondaryAction="Upload Other"
+        secondaryAction="Upload other"
       />
       <AlertCard
         avatarLabel="GP"
@@ -987,7 +987,7 @@ export default function Example() {
   severity="info"
   appearance="inline"
   [closable]="true"
-  title="Document Update"
+  title="Document update"
   text="A new file has been uploaded to your center."
   (closed)="dismissed = true"
 />`,
@@ -996,7 +996,7 @@ export default function Example() {
     <span class="baps-alert__bar" aria-hidden="true"></span>
     <span class="baps-alert__icon" aria-hidden="true"><i class="pi pi-info-circle"></i></span>
     <span class="baps-alert__content">
-      <span class="baps-alert__title">Document Update</span>
+      <span class="baps-alert__title">Document update</span>
       <span class="baps-alert__text">A new file has been uploaded to your center.</span>
     </span>
     <button type="button" class="baps-alert__close" aria-label="Close">
@@ -1020,7 +1020,7 @@ export function Example() {
           <i className="pi pi-info-circle" />
         </span>
         <span className="baps-alert__content">
-          <span className="baps-alert__title">Document Update</span>
+          <span className="baps-alert__title">Document update</span>
           <span className="baps-alert__text">A new file has been uploaded to your center.</span>
         </span>
         <button
@@ -1053,7 +1053,7 @@ export default function Example() {
           <i className="pi pi-info-circle" />
         </span>
         <span className="baps-alert__content">
-          <span className="baps-alert__title">Document Update</span>
+          <span className="baps-alert__title">Document update</span>
           <span className="baps-alert__text">A new file has been uploaded to your center.</span>
         </span>
         <button

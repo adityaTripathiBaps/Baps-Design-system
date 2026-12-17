@@ -61,7 +61,7 @@ export const Default: Story = {
     props: args,
     template: `
       <div style="padding:var(--space-6)">
-        <baps-button label="Open Menu" [brand]="brand" (click)="menu.toggle($event)" />
+        <baps-button label="Open menu" [brand]="brand" (click)="menu.toggle($event)" />
         <baps-menu #menu [model]="model" [popup]="popup" [brand]="brand" />
       </div>
     `,
@@ -76,7 +76,7 @@ export const Submenus: Story = {
     props: args,
     template: `
       <div style="padding:var(--space-6)">
-        <baps-button label="User Menu" [brand]="brand" (click)="menu.toggle($event)" />
+        <baps-button label="User menu" [brand]="brand" (click)="menu.toggle($event)" />
         <baps-menu #menu [model]="model" [popup]="popup" [brand]="brand" />
       </div>
     `,
@@ -105,7 +105,7 @@ export const Sampark: Story = {
     props: args,
     template: `
       <div class="baps-ds-sampark" style="padding:var(--space-6)">
-        <baps-button label="Sampark Menu" brand="sampark" (click)="menu.toggle($event)" />
+        <baps-button label="Sampark menu" brand="sampark" (click)="menu.toggle($event)" />
         <baps-menu #menu [model]="model" [popup]="popup" brand="sampark" />
       </div>
     `,

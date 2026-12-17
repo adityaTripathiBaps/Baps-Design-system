@@ -86,7 +86,7 @@ export const inputMaskSnippets: Record<string, SnippetSet> = {
     f('Serial number', 'im-serial', ...same('mask="a*-999-a999" placeholder="a*-999-a999"')),
   ]),
   Optional: fields([f('Phone and extension', 'im-opt', ...same('mask="(999) 999-9999? x99999" placeholder="(999) 999-9999? x99999"'))]),
-  SlotChar: fields([f('Date', 'im-slot', ...same('mask="99/99/9999" slotChar="mm/dd/yyyy" placeholder="mm/dd/yyyy"'))]),
+  SlotChar: fields([f('Date', 'im-slot', ...same('mask="99/99/9999" slotChar="dd/mm/yyyy" placeholder="dd/mm/yyyy"'))]),
   Filled: fields([f('Serial', 'im-filled', ...same('mask="99-999999" placeholder="99-999999" variant="filled"'))]),
   FloatLabel: inLabel('Float', 'im-float'),
   IftaLabel: inLabel('Ifta', 'im-ifta'),

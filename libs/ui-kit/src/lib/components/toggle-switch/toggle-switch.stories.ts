@@ -34,7 +34,7 @@ const meta: Meta<BapsToggleSwitch> = {
     brand: { control: 'select', options: ['mybky', 'sampark'] },
   },
   args: {
-    label: 'Placeholder Text',
+    label: 'Placeholder text',
     disabled: false,
     readonly: false,
     size: 'md',
@@ -168,7 +168,7 @@ export const SamparkSizes: Story = {
 
 /**
  * The `label` input — every variant in Figma node 13197:89115 "Switch" is
- * `track + "Placeholder Text"`, so this, not the bare track, is the normal
+ * `track + "Placeholder text"`, so this, not the bare track, is the normal
  * shape. The component renders a real `<label [for]>` against its own
  * `inputId`, so the text is clickable and the switch has an accessible name;
  * the disabled row greys to the same Mono/40 `baps-checkbox` uses.

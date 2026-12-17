@@ -44,7 +44,7 @@ const meta: Meta<Args> = {
     severity: 'info',
     appearance: 'inline',
     closable: true,
-    title: 'Document Update',
+    title: 'Document update',
     text: 'A new file has been uploaded to your center.',
   },
   render: (args) => ({
@@ -180,7 +180,7 @@ export const Card: Story = {
           [progress]="60"
           progressLabel="60% uploaded..."
           primaryAction="Cancel"
-          secondaryAction="Upload Other"
+          secondaryAction="Upload other"
         ></baps-alert>
 
         <baps-alert
@@ -206,7 +206,7 @@ export const Card: Story = {
           [progress]="25"
           progressLabel="25% uploaded..."
           primaryAction="Retry"
-          secondaryAction="Upload Other"
+          secondaryAction="Upload other"
         ></baps-alert>
 
         <baps-alert

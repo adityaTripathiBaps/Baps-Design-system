@@ -15,7 +15,7 @@ import { BapsMenu, BapsButton, type BapsMenuRef, type MenuItem } from '@org/ui-k
 
 export const menuSnippets: Record<string, SnippetSet> = {
   Default: {
-    primeng: `<baps-button label="Open Menu" (click)="menu.toggle($event)" />
+    primeng: `<baps-button label="Open menu" (click)="menu.toggle($event)" />
 <baps-menu #menu [model]="items" [popup]="true" />`,
     react: `${SETUP}
 
@@ -30,7 +30,7 @@ export function DefaultMenu() {
 
   return (
     <div>
-      <BapsButton label="Open Menu" onClick={(e) => menuRef.current?.toggle(e)} />
+      <BapsButton label="Open menu" onClick={(e) => menuRef.current?.toggle(e)} />
       <BapsMenu ref={menuRef} model={items} popup />
     </div>
   );
@@ -50,7 +50,7 @@ export default function DefaultMenu() {
 
   return (
     <div>
-      <BapsButton label="Open Menu" onClick={(e) => menuRef.current?.toggle(e)} />
+      <BapsButton label="Open menu" onClick={(e) => menuRef.current?.toggle(e)} />
       <BapsMenu ref={menuRef} model={items} popup />
     </div>
   );
@@ -58,7 +58,7 @@ export default function DefaultMenu() {
   },
 
   Submenus: {
-    primeng: `<baps-button label="User Menu" (click)="menu.toggle($event)" />
+    primeng: `<baps-button label="User menu" (click)="menu.toggle($event)" />
 <baps-menu #menu [model]="groupedItems" [popup]="true" />`,
     react: `${SETUP}
 
@@ -84,7 +84,7 @@ export function SubmenuDemo() {
 
   return (
     <div>
-      <BapsButton label="User Menu" onClick={(e) => menuRef.current?.toggle(e)} />
+      <BapsButton label="User menu" onClick={(e) => menuRef.current?.toggle(e)} />
       <BapsMenu ref={menuRef} model={groupedItems} popup />
     </div>
   );
@@ -115,7 +115,7 @@ export default function SubmenuDemo() {
 
   return (
     <div>
-      <BapsButton label="User Menu" onClick={(e) => menuRef.current?.toggle(e)} />
+      <BapsButton label="User menu" onClick={(e) => menuRef.current?.toggle(e)} />
       <BapsMenu ref={menuRef} model={groupedItems} popup />
     </div>
   );
@@ -151,7 +151,7 @@ export default function InlineMenu() {
   },
 
   Sampark: {
-    primeng: `<baps-button label="Sampark Menu" brand="sampark" (click)="menu.toggle($event)" />
+    primeng: `<baps-button label="Sampark menu" brand="sampark" (click)="menu.toggle($event)" />
 <baps-menu #menu [model]="items" [popup]="true" brand="sampark" />`,
     react: `${SETUP}
 
@@ -166,7 +166,7 @@ export function SamparkMenu() {
 
   return (
     <div className="baps-ds-sampark">
-      <BapsButton label="Sampark Menu" brand="sampark" onClick={(e) => menuRef.current?.toggle(e)} />
+      <BapsButton label="Sampark menu" brand="sampark" onClick={(e) => menuRef.current?.toggle(e)} />
       <BapsMenu ref={menuRef} model={items} popup brand="sampark" />
     </div>
   );
@@ -186,7 +186,7 @@ export default function SamparkMenu() {
 
   return (
     <div className="baps-ds-sampark">
-      <BapsButton label="Sampark Menu" brand="sampark" onClick={(e) => menuRef.current?.toggle(e)} />
+      <BapsButton label="Sampark menu" brand="sampark" onClick={(e) => menuRef.current?.toggle(e)} />
       <BapsMenu ref={menuRef} model={items} popup brand="sampark" />
     </div>
   );

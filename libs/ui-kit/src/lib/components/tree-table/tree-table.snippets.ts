@@ -31,7 +31,7 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 /** Re-exported so the .mdx and the docs blocks keep importing it from here. */
 export type { SnippetSet };
 
-const SETUP = setupFor('tree-table');
+const SETUP = setupFor('tree-table', false, '@org/ui-kit-react/styles');
 
 export const treeTableSnippets: Record<string, SnippetSet> = {
   // Expansion is uncontrolled here: the component tracks its own open keys.
@@ -59,6 +59,8 @@ export const treeTableSnippets: Record<string, SnippetSet> = {
   </ng-template>
 </baps-tree-table>`,
     react: `${SETUP}
+
+import { BapsTreeTable } from '@org/ui-kit-react';
 
 const NODES = [
   {
@@ -105,6 +107,8 @@ export function LocationTree({ onBranchToggle }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsTreeTable } from '@org/ui-kit-react';
 
 /* 'use client' because the component owns the expanded keys. Lift them with
    expandedKeys + onToggle if the open branches belong in the URL. */
@@ -155,12 +159,16 @@ export default function LocationTree({ onBranchToggle }) {
 </baps-tree-table>`,
     react: `${SETUP}
 
+import { BapsTreeTable } from '@org/ui-kit-react';
+
 export function EmptyTree() {
   // emptyMessage takes a node, so it can be an illustration or an action
   // rather than a sentence.
   return <BapsTreeTable value={[]} columns={COLUMNS} emptyMessage="No results found" />;
 }`,
     next: `${SETUP}
+
+import { BapsTreeTable } from '@org/ui-kit-react';
 
 /* No 'use client': an empty tree holds no state. */
 export default function EmptyTree() {
@@ -175,12 +183,16 @@ export default function EmptyTree() {
     primeng: `<baps-tree-table [value]="nodes" [loading]="true" />`,
     react: `${SETUP}
 
+import { BapsTreeTable } from '@org/ui-kit-react';
+
 export function LoadingTree({ loading }) {
   return <BapsTreeTable value={NODES} columns={COLUMNS} loading={loading} />;
 }`,
     next: `'use client';
 
 ${SETUP}
+
+import { BapsTreeTable } from '@org/ui-kit-react';
 
 export default function LoadingTree({ loading }) {
   return <BapsTreeTable value={NODES} columns={COLUMNS} loading={loading} />;

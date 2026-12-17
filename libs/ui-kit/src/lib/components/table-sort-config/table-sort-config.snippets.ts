@@ -34,7 +34,7 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 /** Re-exported so the .mdx and the docs blocks keep importing it from here. */
 export type { SnippetSet };
 
-const SETUP = setupFor('table-sort-config');
+const SETUP = setupFor('table-sort-config', false, '@org/ui-kit-react/styles');
 
 export const tableSortConfigSnippets: Record<string, SnippetSet> = {
   // Rows the caller already has, plus the locked default underneath them.
@@ -47,6 +47,8 @@ export const tableSortConfigSnippets: Record<string, SnippetSet> = {
   (sortChange)="sortRows = $event"
 />`,
     react: `${SETUP}
+
+import { BapsTableSortConfig } from '@org/ui-kit-react';
 
 const FIELDS = [
   { key: 'name', label: 'Name' },
@@ -72,6 +74,8 @@ export function SortPanel({ open, onOpenChange, onApply }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsTableSortConfig } from '@org/ui-kit-react';
 
 /* 'use client' because the panel is a drawer that owns open state and staged
    edits. The sort it emits can go straight into a search param. */
@@ -106,6 +110,8 @@ export default function SortPanel({ open, onOpenChange, onApply }) {
 />`,
     react: `${SETUP}
 
+import { BapsTableSortConfig } from '@org/ui-kit-react';
+
 export function DefaultOnlyPanel({ open, onOpenChange }) {
   // No defaultRows at all — defaultSort alone seeds the list, and the row it
   // produces is locked, so it has no remove button.
@@ -121,6 +127,8 @@ export function DefaultOnlyPanel({ open, onOpenChange }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsTableSortConfig } from '@org/ui-kit-react';
 
 export default function DefaultOnlyPanel({ open, onOpenChange }) {
   return (
@@ -140,6 +148,8 @@ export default function DefaultOnlyPanel({ open, onOpenChange }) {
     primeng: `<baps-table-sort-config [(visible)]="sortOpen" [fields]="fields" [rows]="[]" />`,
     react: `${SETUP}
 
+import { BapsTableSortConfig } from '@org/ui-kit-react';
+
 export function EmptySortPanel({ open, onOpenChange }) {
   return (
     <BapsTableSortConfig
@@ -153,6 +163,8 @@ export function EmptySortPanel({ open, onOpenChange }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsTableSortConfig } from '@org/ui-kit-react';
 
 export default function EmptySortPanel({ open, onOpenChange }) {
   return (
@@ -173,6 +185,8 @@ export default function EmptySortPanel({ open, onOpenChange }) {
     primeng: `<baps-button label="Sort" (click)="sortOpen = true" />
 <baps-table-sort-config [(visible)]="sortOpen" [fields]="fields" [rows]="sortRows" />`,
     react: `${SETUP}
+
+import { BapsButton, BapsTableSortConfig } from '@org/ui-kit-react';
 
 export function SortFromToolbar({ onApply }) {
   const [open, setOpen] = useState(false);
@@ -195,6 +209,8 @@ export function SortFromToolbar({ onApply }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsButton, BapsTableSortConfig } from '@org/ui-kit-react';
 
 export default function SortFromToolbar({ onApply }) {
   const [open, setOpen] = useState(false);

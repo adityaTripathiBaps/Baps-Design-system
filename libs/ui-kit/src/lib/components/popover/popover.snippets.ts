@@ -24,7 +24,7 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 /** Re-exported so the .mdx and the docs blocks keep importing it from here. */
 export type { SnippetSet };
 
-const SETUP = setupFor('popover');
+const SETUP = setupFor('popover', false, '@org/ui-kit-react/styles');
 
 export const popoverSnippets: Record<string, SnippetSet> = {
   // Trigger plus panel. The trigger owns the open state in both frameworks.
@@ -34,6 +34,8 @@ export const popoverSnippets: Record<string, SnippetSet> = {
   <p>Last synced 4 minutes ago.</p>
 </baps-popover>`,
     react: `${SETUP}
+
+import { BapsButton, BapsPopover } from '@org/ui-kit-react';
 
 export function SyncDetails() {
   const [open, setOpen] = useState(false);
@@ -57,6 +59,8 @@ export function SyncDetails() {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsButton, BapsPopover } from '@org/ui-kit-react';
 
 /* 'use client': the panel is positioned at open time and portals. */
 export default function SyncDetails() {
@@ -88,6 +92,8 @@ export default function SyncDetails() {
 </baps-popover>`,
     react: `${SETUP}
 
+import { BapsButton, BapsPopover } from '@org/ui-kit-react';
+
 export function RemoveConfirm({ onRemove }) {
   const [open, setOpen] = useState(false);
 
@@ -114,6 +120,8 @@ export function RemoveConfirm({ onRemove }) {
 
 ${SETUP}
 
+import { BapsButton, BapsPopover } from '@org/ui-kit-react';
+
 export default function RemoveConfirm({ onRemove }) {
   const [open, setOpen] = useState(false);
 
@@ -139,6 +147,8 @@ export default function RemoveConfirm({ onRemove }) {
     primeng: `<baps-popover #op appendTo="body" />`,
     react: `${SETUP}
 
+import { BapsButton, BapsPopover } from '@org/ui-kit-react';
+
 export function AnchoredPopover({ placement = 'bottom' }) {
   const [open, setOpen] = useState(false);
 
@@ -156,6 +166,8 @@ export function AnchoredPopover({ placement = 'bottom' }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsButton, BapsPopover } from '@org/ui-kit-react';
 
 export default function AnchoredPopover({ placement = 'bottom' }) {
   const [open, setOpen] = useState(false);

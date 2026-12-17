@@ -18,11 +18,11 @@ import { BapsButton } from '../button/button.component';
  * forces `styleClass="baps-ds-sampark"`.
  */
 const COLUMNS: BapsTableColumnConfigColumn[] = [
-  { key: 'name', label: 'Karyakar Name', locked: true },
+  { key: 'name', label: 'Karyakar name', locked: true },
   { key: 'centre', label: 'Centre', frozen: true },
   { key: 'mandal', label: 'Mandal', visible: true, group: 'Satsang' },
   { key: 'department', label: 'Department', visible: true, group: 'Satsang' },
-  { key: 'seva', label: 'Seva Role', visible: true, group: 'Satsang' },
+  { key: 'seva', label: 'Seva role', visible: true, group: 'Satsang' },
   { key: 'phone', label: 'Mobile', visible: true, group: 'Contact' },
   { key: 'email', label: 'Email', visible: false, group: 'Contact' },
   { key: 'address', label: 'Address', visible: false, group: 'Contact' },

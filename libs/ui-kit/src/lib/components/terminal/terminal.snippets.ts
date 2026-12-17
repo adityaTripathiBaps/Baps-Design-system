@@ -16,7 +16,7 @@ export type { SnippetSet };
 const RUN = `function run(e: BapsTerminalCommand) {
   const [cmd, ...args] = e.command.trim().split(' ');
   if (cmd === 'date') e.respond('Today is ' + new Date().toDateString());
-  else if (cmd === 'greet') e.respond('Hola ' + args.join(' ') + '!');
+  else if (cmd === 'greet') e.respond('Hello, ' + args.join(' '));
   else e.respond('Unknown command: ' + cmd);
 }`;
 
@@ -43,7 +43,7 @@ const CUSTOM = `<baps-terminal>
       <div class="p-terminal-command">
         <span class="p-terminal-prompt-label">kit $</span>
         <span class="p-terminal-command-value">greet Ram</span>
-        <div class="p-terminal-command-response" aria-live="polite">Hola Ram!</div>
+        <div class="p-terminal-command-response" aria-live="polite">Hello, Ram</div>
       </div>
     </div>
     <div class="p-terminal-prompt">

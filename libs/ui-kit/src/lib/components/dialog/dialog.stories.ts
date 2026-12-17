@@ -84,7 +84,7 @@ const meta: Meta<BapsDialog> = {
     // toolbar sets, which is what every other component here does. The
     // MyBky story stays pinned, because pinning is its point.
     styleClass: '',
-    header: 'Cancel Document Upload',
+    header: 'Cancel document upload',
     width: '31.25rem',
     align: 'center',
     actionsAlign: 'center',
@@ -170,14 +170,14 @@ export const Default: Story = {
               severity="secondary"
               [outlined]="true"
               size="small"
-              label="Continue Upload"
+              label="Continue upload"
               (click)="visible = false"
             />
             <baps-button
               [brand]="brand"
               severity="danger"
               size="small"
-              label="Yes, Cancel"
+              label="Yes, cancel"
               (click)="visible = false"
             />
           </div>
@@ -220,7 +220,7 @@ export const MyBky: Story = {
 };
 
 /**
- * The larger form modal (Figma 17512:83001 "Auto Assign Families"): the same
+ * The larger form modal (Figma 17512:83001 "Auto assign families"): the same
  * 32px shell at 600px with `align="start"`, because a column of checkboxes,
  * switches and helper text has to read as a left-aligned form. The button pair
  * below stays centred and equal-width — that part of the shell does not change
@@ -230,7 +230,7 @@ export const MyBky: Story = {
  */
 export const FormModal: Story = {
   args: {
-    header: 'Auto Assign Families',
+    header: 'Auto assign families',
     width: '37.5rem',
     align: 'start',
     visible: false,
@@ -262,7 +262,7 @@ export const FormModal: Story = {
                 [brand]="args.brand"
                 [binary]="true"
                 [(ngModel)]="ui.regularFirst"
-                label="Equally Assign"
+                label="Equally assign"
               />
               <baps-divider [brand]="args.brand" />
               <small>The system will equally distribute families across all Karyakars.</small>
@@ -272,7 +272,7 @@ export const FormModal: Story = {
                 [brand]="args.brand"
                 [binary]="true"
                 [(ngModel)]="ui.previousLinkage"
-                label="Fixed Assign"
+                label="Fixed assign"
               />
               <small>5 Min &ndash; 15 Max</small>
             </div>
@@ -299,7 +299,7 @@ export const FormModal: Story = {
             <baps-button
               [brand]="args.brand"
               size="small"
-              label="Auto Assign"
+              label="Auto assign"
               (click)="ui.open = false"
             />
           </div>

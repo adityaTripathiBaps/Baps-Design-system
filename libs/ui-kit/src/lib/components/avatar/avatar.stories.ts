@@ -225,27 +225,27 @@ export const SamparkVariants: Story = {
       <div style="display:grid; grid-template-columns:repeat(4, max-content); gap:20px 28px; align-items:center;">
         <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
           <baps-avatar brand="sampark" label="GP" />
-          <code style="font-size:11px;">Initial Primary</code>
+          <code style="font-size:11px;">Initial primary</code>
         </div>
         <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
           <baps-avatar brand="sampark" label="GP" variant="secondary" />
-          <code style="font-size:11px;">Initial Secondary</code>
+          <code style="font-size:11px;">Initial secondary</code>
         </div>
         <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
           <baps-avatar brand="sampark">${USER_ICON_SVG}</baps-avatar>
-          <code style="font-size:11px;">Icon Primary</code>
+          <code style="font-size:11px;">Icon primary</code>
         </div>
         <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
           <baps-avatar brand="sampark" variant="secondary">${USER_ICON_SVG}</baps-avatar>
-          <code style="font-size:11px;">Icon Secondary</code>
+          <code style="font-size:11px;">Icon secondary</code>
         </div>
         <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
           <baps-avatar brand="sampark" variant="success">${USER_ICON_SVG}</baps-avatar>
-          <code style="font-size:11px;">Icon Success</code>
+          <code style="font-size:11px;">Icon success</code>
         </div>
         <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
           <baps-avatar brand="sampark" variant="error">${USER_ICON_SVG}</baps-avatar>
-          <code style="font-size:11px;">Icon Error</code>
+          <code style="font-size:11px;">Icon error</code>
         </div>
         <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
           <baps-avatar brand="sampark" image="https://picsum.photos/id/64/200/200" />
@@ -434,7 +434,7 @@ export const MyBkyStatuses: Story = {
  * avatars it lays out.
  */
 export const MyBkyGroupSizes: Story = {
-  name: 'Group Sizes',
+  name: 'Group sizes',
   tags: ['!ds:sampark'],
   parameters: {
     design: {
@@ -464,7 +464,7 @@ export const MyBkyGroupSizes: Story = {
 };
 
 export const SamparkGroupSizes: Story = {
-  name: 'Group Sizes',
+  name: 'Group sizes',
   tags: ['!ds:mybky'],
   parameters: {
     design: {

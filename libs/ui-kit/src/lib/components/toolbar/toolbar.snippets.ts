@@ -20,7 +20,7 @@ export const toolbarSnippets: Record<string, SnippetSet> = {
     <input type="text" class="baps-toolbar__search" placeholder="Search" aria-label="Search" />
     <button type="button" class="baps-button baps-sampark baps-button--primary">
       <i class="pi pi-plus" aria-hidden="true"></i>
-      <span class="baps-button__label">Create Project</span>
+      <span class="baps-button__label">Create project</span>
     </button>
     <div class="baps-overlaybadge" data-badge="3" data-severity="danger">
       <button type="button" class="baps-button baps-sampark baps-button--ghost-secondary baps-button--icon-only" aria-label="Filter">
@@ -53,7 +53,7 @@ export function Example() {
           <input type="text" className="search-input" placeholder="Search" aria-label="Search" />
           <button type="button" className="baps-button baps-sampark baps-button--primary">
             <i className="pi pi-plus" aria-hidden="true" />
-            <span className="baps-button__label">Create Project</span>
+            <span className="baps-button__label">Create project</span>
           </button>
           <div className="baps-overlaybadge" data-badge="3" data-severity="danger">
             <button type="button" className="baps-button baps-sampark baps-button--ghost-secondary baps-button--icon-only" aria-label="Filter">
@@ -91,7 +91,7 @@ export default function Example() {
           <input type="text" className="search-input" placeholder="Search" aria-label="Search" />
           <button type="button" className="baps-button baps-sampark baps-button--primary">
             <i className="pi pi-plus" aria-hidden="true" />
-            <span className="baps-button__label">Create Project</span>
+            <span className="baps-button__label">Create project</span>
           </button>
           <div className="baps-overlaybadge" data-badge="3" data-severity="danger">
             <button type="button" className="baps-button baps-sampark baps-button--ghost-secondary baps-button--icon-only" aria-label="Filter">
@@ -114,7 +114,7 @@ export default function Example() {
   </baps-overlaybadge>
 
   <input toolbar-right bapsInputText class="search-input" placeholder="Search" aria-label="Search" />
-  <baps-button toolbar-right label="Create Project" icon="pi pi-plus" />
+  <baps-button toolbar-right label="Create project" icon="pi pi-plus" />
   <baps-overlaybadge toolbar-right value="3" severity="danger">
     <baps-button icon="pi pi-filter" ariaLabel="Filter" [text]="true" severity="secondary" />
   </baps-overlaybadge>
@@ -183,7 +183,7 @@ export default function SearchOnly() {
     <input bapsInputText brand="sampark" placeholder="Search templates" aria-label="Search templates" />
   </baps-iconfield>
   <baps-divider toolbar-right layout="vertical" size="compact" brand="sampark" />
-  <baps-button toolbar-right label="Add Template" icon="plus" brand="sampark" />
+  <baps-button toolbar-right label="Add template" icon="plus" brand="sampark" />
   <baps-divider toolbar-right layout="vertical" size="compact" brand="sampark" />
   <baps-overlaybadge toolbar-right brand="sampark" value="2" severity="danger" badgeSize="small">
     <baps-button icon="filter" ariaLabel="Filter" [text]="true" severity="secondary" brand="sampark" />

@@ -42,11 +42,12 @@
  *     label set     role="img" + aria-label
  *     label unset   aria-hidden="true"
  *
- * ## The Library example has no snippet
+ * ## The Library example
  *
  * `components-icon--library` renders `<baps-icon-gallery />`, a docs-only
- * component that lists the registry. There is no app markup for it, and
- * inventing some would document something that does not exist.
+ * component that lists the registry. It is not exported, so no tab may show
+ * it as app code (the Copy prompt sends a tab's code as-is). Every tab instead
+ * shows the same small gallery built from `baps-icon` / `BapsIcon`.
  */
 import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 
@@ -289,7 +290,23 @@ export default function Example() {
   // annotated — the annotation is what makes a typo a compile error instead
   // of a blank tile. Recorded as an open decision; see BRAIN.md.
   Library: {
-    primeng: `<baps-icon-gallery />`,
+    // names: BapsIconName[] (or BAPS_ALL_ICON_NAMES for the whole set), query
+    // and copied are the host component's; FormsModule for ngModel.
+    primeng: `<input type="search" aria-label="Filter icons by name" placeholder="Filter by name" [(ngModel)]="query" />
+
+<ul style="display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0">
+  @for (name of names; track name) {
+    @if (name.includes(query.trim().toLowerCase())) {
+      <li>
+        <button type="button" (click)="copy(name)">
+          <baps-icon [name]="name" size="lg" />
+          <span>{{ name }}</span>
+          <span role="status">{{ copied === name ? 'Copied' : '' }}</span>
+        </button>
+      </li>
+    }
+  }
+</ul>`,
     react: `${SETUP}
 
 import { useMemo, useState } from 'react';

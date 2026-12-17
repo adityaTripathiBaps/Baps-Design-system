@@ -91,7 +91,7 @@ export const Default: StoryObj<TooltipArgs> = {};
 export const SamparkRichCard: StoryObj = {
   // Pinned to one brand — hidden from the other brand's sidebar.
   tags: ['!ds:mybky'],
-  name: 'Sampark Rich Card',
+  name: 'Sampark rich card',
   render: () => ({
     template: `
       <div style="padding: 80px; display: flex; gap: 24px; justify-content: center;">
@@ -217,7 +217,7 @@ export const DisabledInteraction: StoryObj<TooltipArgs> = {
 
 /**
  * The twelve Figma beak types ("🟢 Component Library" Tooltips, 653:7324).
- * Figma names a type by where the BEAK sits on the card. "Bottom Left" is a
+ * Figma names a type by where the BEAK sits on the card. "Bottom left" is a
  * beak on the card's bottom edge, toward the left, so the card is above the
  * host and extends to the right. In the kit that is `tooltipPosition="top"`
  * plus `tooltipAlign="start"`. Hover or focus a button to see its tooltip.
@@ -226,18 +226,18 @@ export const ArrowAlignments: StoryObj<TooltipArgs> = {
   render: () => ({
     props: {
       types: [
-        { name: 'Bottom Left', position: 'top', align: 'start' },
-        { name: 'Bottom Center', position: 'top', align: 'center' },
-        { name: 'Bottom Right', position: 'top', align: 'end' },
-        { name: 'Top Left', position: 'bottom', align: 'start' },
-        { name: 'Top Center', position: 'bottom', align: 'center' },
-        { name: 'Top Right', position: 'bottom', align: 'end' },
-        { name: 'Left Top', position: 'right', align: 'start' },
-        { name: 'Left Center', position: 'right', align: 'center' },
-        { name: 'Left Bottom', position: 'right', align: 'end' },
-        { name: 'Right Top', position: 'left', align: 'start' },
-        { name: 'Right Center', position: 'left', align: 'center' },
-        { name: 'Right Bottom', position: 'left', align: 'end' },
+        { name: 'Bottom left', position: 'top', align: 'start' },
+        { name: 'Bottom center', position: 'top', align: 'center' },
+        { name: 'Bottom right', position: 'top', align: 'end' },
+        { name: 'Top left', position: 'bottom', align: 'start' },
+        { name: 'Top center', position: 'bottom', align: 'center' },
+        { name: 'Top right', position: 'bottom', align: 'end' },
+        { name: 'Left top', position: 'right', align: 'start' },
+        { name: 'Left center', position: 'right', align: 'center' },
+        { name: 'Left bottom', position: 'right', align: 'end' },
+        { name: 'Right top', position: 'left', align: 'start' },
+        { name: 'Right center', position: 'left', align: 'center' },
+        { name: 'Right bottom', position: 'left', align: 'end' },
       ],
     },
     template: `

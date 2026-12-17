@@ -70,7 +70,7 @@ export const timelineSnippets: Record<string, SnippetSet> = {
       )}
       content={(e) => (
         <BapsCard>
-          <div style={{ fontWeight: 600 }}>{e.status}</div>
+          <div style={{ fontWeight: 'var(--font-weight-semibold)' }}>{e.status}</div>
           <div>{e.date}</div>
         </BapsCard>
       )}

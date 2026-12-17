@@ -33,7 +33,7 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 /** Re-exported so the .mdx and the docs blocks keep importing it from here. */
 export type { SnippetSet };
 
-const SETUP = setupFor('table-column-config');
+const SETUP = setupFor('table-column-config', false, '@org/ui-kit-react/styles');
 
 export const tableColumnConfigSnippets: Record<string, SnippetSet> = {
   // The controls story. Every bucket is represented, which is the point —
@@ -46,6 +46,8 @@ export const tableColumnConfigSnippets: Record<string, SnippetSet> = {
   (columnsChange)="columns = $event"
 />`,
     react: `${SETUP}
+
+import { BapsTableColumnConfig } from '@org/ui-kit-react';
 
 const COLUMNS = [
   { key: 'name', label: 'Name', locked: true },
@@ -71,6 +73,8 @@ export function ColumnPanel({ open, onOpenChange, onApply }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsTableColumnConfig } from '@org/ui-kit-react';
 
 /* 'use client' because the panel is a drawer holding staged edits. The
    applied column set can then be persisted wherever it belongs. */
@@ -102,6 +106,8 @@ export default function ColumnPanel({ open, onOpenChange, onApply }) {
 <baps-table-column-config [(visible)]="configOpen" [columns]="columns" />`,
     react: `${SETUP}
 
+import { BapsButton, BapsTable, BapsTableColumnConfig } from '@org/ui-kit-react';
+
 export function ColumnsFromToolbar({ rows }) {
   const [columns, setColumns] = useState(COLUMNS);
   const [open, setOpen] = useState(true);
@@ -131,6 +137,8 @@ export function ColumnsFromToolbar({ rows }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsButton, BapsTable, BapsTableColumnConfig } from '@org/ui-kit-react';
 
 export default function ColumnsFromToolbar({ rows }) {
   const [columns, setColumns] = useState(COLUMNS);
@@ -164,6 +172,8 @@ export default function ColumnsFromToolbar({ rows }) {
 />`,
     react: `${SETUP}
 
+import { BapsTableColumnConfig } from '@org/ui-kit-react';
+
 export function NoPinPanel({ open, onOpenChange }) {
   return (
     <BapsTableColumnConfig
@@ -177,6 +187,8 @@ export function NoPinPanel({ open, onOpenChange }) {
     next: `'use client';
 
 ${SETUP}
+
+import { BapsTableColumnConfig } from '@org/ui-kit-react';
 
 export default function NoPinPanel({ open, onOpenChange }) {
   return (

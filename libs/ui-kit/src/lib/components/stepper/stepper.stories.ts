@@ -22,10 +22,10 @@ interface RailStep {
 }
 
 const WIZARD_STEPS: RailStep[] = [
-  { index: 1, label: 'Basic Info', icon: 'info-circle', status: 'completed' },
+  { index: 1, label: 'Basic info', icon: 'info-circle', status: 'completed' },
   { index: 2, label: 'Eligibility', icon: 'checklist', required: true },
   { index: 3, label: 'Payment', icon: 'wallet-money' },
-  { index: 4, label: 'Promo Code', icon: 'bill-list' },
+  { index: 4, label: 'Promo code', icon: 'bill-list' },
   { index: 5, label: 'Rooming', icon: 'bedside-table' },
   { index: 6, label: 'Daycare', icon: 'confetti' },
   { index: 7, label: 'Forms', icon: 'clipboard-list' },
@@ -305,7 +305,7 @@ export const States: Story = {
     steps: [
       { index: 1, label: 'Completed', icon: 'info-circle', status: 'completed' },
       { index: 2, label: 'Active', icon: 'checklist' },
-      { index: 3, label: 'In Progress', icon: 'wallet-money', status: 'in-progress' },
+      { index: 3, label: 'In progress', icon: 'wallet-money', status: 'in-progress' },
       { index: 4, label: 'Invalid', icon: 'bill-list', status: 'invalid', required: true },
       { index: 5, label: 'Default', icon: 'bedside-table' },
       { index: 6, label: 'Locked', icon: 'settings', locked: true },
@@ -454,7 +454,7 @@ export const Wrapper: Story = {
     template: `
       <div style="width:56rem; max-width:100%">
         <baps-stepper [(value)]="current" [brand]="brand" [linear]="linear">
-          <baps-step [value]="1" label="Basic Info" icon="info-circle" status="completed">
+          <baps-step [value]="1" label="Basic info" icon="info-circle" status="completed">
             <div style="padding:1.5rem 0; font-size:0.875rem">Basic Info panel</div>
           </baps-step>
           <baps-step [value]="2" label="Eligibility" icon="checklist" [required]="true">
@@ -463,7 +463,7 @@ export const Wrapper: Story = {
           <baps-step [value]="3" label="Payment" icon="wallet-money">
             <div style="padding:1.5rem 0; font-size:0.875rem">Payment panel</div>
           </baps-step>
-          <baps-step [value]="4" label="Promo Code" icon="bill-list">
+          <baps-step [value]="4" label="Promo code" icon="bill-list">
             <div style="padding:1.5rem 0; font-size:0.875rem">Promo Code panel</div>
           </baps-step>
           <baps-step [value]="5" label="Features" icon="settings" [locked]="true">

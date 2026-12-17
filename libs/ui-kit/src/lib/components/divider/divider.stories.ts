@@ -28,7 +28,7 @@ const meta: Meta<BapsDivider> = {
       <div>
         <p>Section 1</p>
         <baps-divider [layout]="layout" [align]="align" [type]="type" [size]="size" [brand]="brand">
-          <b>Divider Text</b>
+          <b>Divider text</b>
         </baps-divider>
         <p>Section 2</p>
       </div>
@@ -158,7 +158,7 @@ export const SamparkHorizontalInColumn: StoryObj<BapsDivider> = {
   render: () => ({
     template: `
       <div class="baps-ds-sampark" style="display: flex; flex-direction: column; gap: 8px; width: 420px">
-        <span>Default Project Creation</span>
+        <span>Default project creation</span>
         <baps-divider brand="sampark"></baps-divider>
         <span>Turn this on to auto-create the project.</span>
       </div>
