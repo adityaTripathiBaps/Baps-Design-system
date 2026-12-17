@@ -123,6 +123,7 @@ export class BapsInputMask implements ControlValueAccessor {
    * like a DOM event also gets the native `keydown` that bubbles from the
    * input, so a `(keydown)` binding on the host fires twice per key.
    */
+  // eslint-disable-next-line @angular-eslint/no-output-native -- deprecated alias, kept until the next major
   @Output() readonly keydown = new EventEmitter<Event>();
   @Output() readonly cleared = new EventEmitter<any>();
 
