@@ -218,8 +218,7 @@
     .p-drawer.baps-drawer-sampark,
     .baps-ds-sampark .p-drawer:is(.baps-drawer-mybky, .baps-drawer-sampark)
   )
-  .baps-drawer__close
-  .p-button {
+  :is(.baps-drawer__close .p-button, .baps-drawer__close.baps-button) {
   order: 2;
   flex: none;
   /* SPM dev's drawer close is Mono/100 in a 4px-radius box (parity T-10,
@@ -241,8 +240,7 @@
     .p-drawer.baps-drawer-sampark,
     .baps-ds-sampark .p-drawer:is(.baps-drawer-mybky, .baps-drawer-sampark)
   )
-  .baps-drawer__close
-  .p-button:hover {
+  :is(.baps-drawer__close .p-button, .baps-drawer__close.baps-button):hover {
   color: var(--color-sampark-text-primary, #151414);
 }
 

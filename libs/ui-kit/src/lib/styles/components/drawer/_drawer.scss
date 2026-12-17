@@ -151,13 +151,17 @@
   flex: none;
 }
 
-.p-drawer.baps-drawer-mybky .baps-drawer__close .p-button {
+/* React renders the close as one <button class="baps-button baps-drawer__close">
+   with no inner .p-button; the second selector reaches it. */
+.p-drawer.baps-drawer-mybky
+  :is(.baps-drawer__close .p-button, .baps-drawer__close.baps-button) {
   width: 2rem;
   height: 2rem;
   color: var(--color-mybky-text-secondary, #2b2f32);
 }
 
-.p-drawer.baps-drawer-mybky .baps-drawer__close .p-button:hover {
+.p-drawer.baps-drawer-mybky
+  :is(.baps-drawer__close .p-button, .baps-drawer__close.baps-button):hover {
   color: var(--color-mybky-text-primary, #181b1d);
 }
 
@@ -167,4 +171,82 @@
    Prevents clicks on the mask while it is fading out. */
 .p-overlay-mask-leave-active {
   pointer-events: none !important;
+}
+
+/* ── Native <dialog> panel (React BapsDrawer, plain HTML) ─────────────────
+   The Angular wrapper gets its frame from PrimeNG's theme: a fixed mask that
+   places the panel on its edge, the header row, the scrolling content and the
+   20rem side width. React and Custom have no PrimeNG theme and render a
+   native <dialog>, whose UA styles centre it with a border and 1em padding;
+   measured in a React app, the column-config drawer sat in the middle of the
+   screen. These rules supply that frame. :where() keeps them at zero
+   specificity, so every brand rule above and in _drawer-sampark.scss still
+   wins; author rules beat the UA sheet whatever the specificity. */
+:where(dialog.p-drawer) {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+/* A closed <dialog> must stay hidden. The browser hides it with a UA rule,
+   and every author display rule beats that whatever its specificity: the
+   brand rules' display: flex kept a closed React drawer on screen after
+   dialog.close(). !important because those brand rules outrank anything
+   this block may otherwise say, and nothing should ever show a closed one. */
+dialog.p-drawer:not([open]) {
+  display: none !important;
+}
+:where(dialog.p-drawer.p-drawer-left) {
+  right: auto;
+  width: 20rem;
+  height: 100%;
+}
+:where(dialog.p-drawer.p-drawer-right) {
+  left: auto;
+  width: 20rem;
+  height: 100%;
+}
+:where(dialog.p-drawer.p-drawer-top) {
+  bottom: auto;
+  width: 100%;
+  height: 10rem;
+}
+:where(dialog.p-drawer.p-drawer-bottom) {
+  top: auto;
+  width: 100%;
+  height: 10rem;
+}
+:where(dialog.p-drawer.p-drawer-full) {
+  width: 100%;
+  height: 100%;
+}
+:where(dialog.p-drawer) .p-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+:where(dialog.p-drawer) .p-drawer-title {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-semibold, 600);
+}
+:where(dialog.p-drawer) .p-drawer-content {
+  overflow-y: auto;
+  flex-grow: 1;
+}
+/* The scrim. Same values the Angular maskStyle hands PrimeNG's mask. */
+dialog.p-drawer.baps-drawer-mybky::backdrop {
+  background: var(--p-mask-background, rgba(0, 0, 0, 0.32));
+  backdrop-filter: blur(var(--drawer-mybky-backdrop-blur, 25px));
+}
+dialog.p-drawer.baps-drawer-sampark::backdrop,
+.baps-ds-sampark dialog.p-drawer::backdrop {
+  background: var(--drawer-sampark-mask-background, rgba(0, 0, 0, 0.32));
+  backdrop-filter: none;
 }

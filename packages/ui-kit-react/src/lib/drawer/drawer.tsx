@@ -134,6 +134,17 @@ export const BapsDrawer = forwardRef<HTMLDialogElement, BapsDrawerProps>(
       return null;
     }
 
+    // The button the Angular wrapper renders: secondary, text, autofocused.
+    const closeButton = {
+      className: 'baps-drawer__close',
+      variant: 'ghost',
+      severity: 'secondary',
+      icon: <i className="pi pi-times" aria-hidden="true"></i>,
+      'aria-label': ariaCloseLabel,
+      onClick: handleClose,
+      autoFocus: true,
+    } as const;
+
     const content = (
       <dialog
         ref={dialogRef}
@@ -141,46 +152,34 @@ export const BapsDrawer = forwardRef<HTMLDialogElement, BapsDrawerProps>(
           'p-drawer p-component',
           `p-drawer-${position}`,
           fullScreen && 'p-drawer-full',
-          brand === 'sampark' && 'baps-ds-sampark baps-sampark',
+          `baps-drawer-${brand}`,
           className
         )}
-        style={{
-          padding: 0,
-          border: 'none',
-          background: 'transparent',
-          ...style,
-        }}
+        style={style}
         onCancel={handleCancel}
         onClick={handleBackdropClick}
         aria-modal={modal ? 'true' : undefined}
         {...nativeProps}
       >
+        {/* Same order as PrimeNG's header template (actions, close, title);
+            the skin's order rules put the title first. */}
         <div className="p-drawer-header">
-          {actions && <div className="baps-drawer-actions">{actions}</div>}
-          {closable && (
-            <BapsButton
-              className="baps-drawer-close"
-              variant="ghost"
-              icon={<i className="pi pi-times" aria-hidden="true"></i>}
-              severity="secondary"
-              aria-label={ariaCloseLabel}
-              brand={brand as any}
-              onClick={handleClose}
-              autoFocus
-            />
-          )}
+          <div className="baps-drawer__actions">{actions}</div>
+          {closable &&
+            (brand === 'sampark' ? (
+              <BapsButton {...closeButton} brand="sampark" />
+            ) : (
+              <BapsButton {...closeButton} />
+            ))}
           {header && <div className="p-drawer-title">{header}</div>}
         </div>
-        
+
         <div className="p-drawer-content">
           {children}
         </div>
 
-        {footer && (
-          <div className="p-drawer-footer">
-            {footer}
-          </div>
-        )}
+        {/* Always present, like Angular's; the skin collapses it when empty. */}
+        <div className="p-drawer-footer">{footer}</div>
       </dialog>
     );
 
