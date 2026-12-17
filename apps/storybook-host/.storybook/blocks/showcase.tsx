@@ -835,6 +835,9 @@ const ThemeSheet = ({
   return (
     <div
       className="baps-docs-sheet"
+      // A dark theme fills the whole screen with its own ground, so the light
+      // docs page no longer shows through the backdrop around the panel.
+      style={t.mode === 'dark' ? { background: r.ground } : undefined}
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <button

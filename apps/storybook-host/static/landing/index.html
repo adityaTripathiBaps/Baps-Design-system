@@ -67,7 +67,9 @@
   --max: 80rem;
   color-scheme: light;
 }
-:root[data-theme='dark'] {
+/* data-scene='dark': the dark-mode story stage turns the whole page dark while
+   it is on screen, whatever the Light/Dark toggle says. */
+:root[data-theme='dark'], :root[data-scene='dark'], .scene-dark {
   --l-paper: var(--color-mybky-dark-surface-ground);
   --l-panel: var(--color-mybky-dark-surface-card);
   --l-panel-2: var(--color-mybky-dark-surface-hover);
@@ -106,7 +108,7 @@
   --l-radius-sm: var(--radius-sampark-default);
   --l-shadow: var(--shadow-sampark-xl);
 }
-:root[data-brand='sampark'][data-theme='dark'] {
+:root[data-brand='sampark']:is([data-theme='dark'], [data-scene='dark']), :root[data-brand='sampark'] .scene-dark {
   --l-paper: var(--color-sampark-dark-surface-ground);
   --l-panel: var(--color-sampark-dark-surface-card);
   --l-panel-2: var(--color-sampark-dark-surface-hover);
@@ -122,7 +124,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--l-paper); color: var(--l-text); font: var(--font-size-md) / var(--font-line-height-relaxed) var(--f-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; background: var(--l-paper); color: var(--l-text); font: var(--font-size-md) / var(--font-line-height-relaxed) var(--f-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color var(--t-scene) var(--ease), color var(--t-scene) var(--ease); }
 /* Paper grain: a fixed SVG noise overlay, barely there. */
 body::after { content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 h1, h2, h3 { color: var(--l-ink); margin: 0; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
@@ -213,6 +215,13 @@ em.s { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter
 .steps { list-style: none; margin: 0; padding: 0; }
 .step { min-height: 95vh; display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); padding: var(--space-10) 0; opacity: 0.28; transition: opacity var(--t-scene) var(--ease); }
 .step.on { opacity: 1; }
+/* The dark-mode stage: a full-width dark band behind it, so scrolling slides
+   the dark up from the bottom of the screen. The band stays solid; only the
+   copy dims like the other steps. */
+.step.scene-dark { position: relative; opacity: 1; color: var(--l-text); }
+.step.scene-dark::before { content: ''; position: absolute; z-index: -1; inset: -6vh -100vw; background: var(--l-paper); }
+.step.scene-dark > * { opacity: 0.28; transition: opacity var(--t-scene) var(--ease); }
+.step.scene-dark.on > * { opacity: 1; }
 .step h3 { font-size: clamp(var(--font-size-3xl), 3vw, var(--font-size-5xl)); }
 .step p { font-size: var(--font-size-lg); max-width: 30rem; }
 .step ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -825,7 +834,7 @@ footer a:hover { color: var(--l-accent); }
     $('#radiusLabel').textContent = brand === 'mybky' ? 'radius · sm · md · pill · full' : 'radius · sm · default · md · full';
   };
   stepsEl.innerHTML = STEPS.map(([name, h, p, chips], i) => `
-    <li class="step" data-step="${i}">
+    <li class="step${name === 'Dark mode' ? ' scene-dark' : ''}" data-step="${i}">
       <span class="mono"><b>${pad(i + 1)}</b> / ${pad(STEPS.length)} · ${name}</span>
       <h3>${h}</h3>
       <p>${p}</p>
@@ -837,6 +846,8 @@ footer a:hover { color: var(--l-accent); }
     if (i === cur) return;
     cur = i;
     $$('.step').forEach((s, n) => s.classList.toggle('on', n === i));
+    if (STEPS[i][0] === 'Dark mode') root.dataset.scene = 'dark';
+    else delete root.dataset.scene;
     layers.forEach((l, n) => {
       l.classList.toggle('on', n === i);
       if (!l.frame) return;
