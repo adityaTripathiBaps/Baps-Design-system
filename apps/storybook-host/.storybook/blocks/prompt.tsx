@@ -106,13 +106,55 @@ const byAttribute = new Map(
 export const importsFor = (code: string) => {
   const found = new Set<string>();
   for (const m of code.matchAll(/<(baps-[\w-]+)/g)) {
-    const cls = byElement.get(m[1]);
-    if (cls) found.add(cls);
+    // documentation.json is regenerated only when Storybook starts, so a
+    // component added since has no entry yet; its class follows the tag.
+    found.add(byElement.get(m[1]) ?? pascal(m[1]));
   }
   for (const [attr, cls] of byAttribute) {
     if (new RegExp(`\\s${attr}(\\s|=|>|/)`, 'i').test(code)) found.add(cls);
   }
   return [...found].sort();
+};
+
+/* PrimeNG elements the kit uses unwrapped (a baps directive or stylesheet on
+   PrimeNG's own element: primeng-wrapper.md § When NOT to wrap). Tag →
+   [module, class], read from primeng 21.1.3's own selectors. */
+const PRIMENG: Record<string, [string, string]> = {
+  'p-accordion': ['accordion', 'Accordion'],
+  'p-accordion-panel': ['accordion', 'AccordionPanel'],
+  'p-accordion-header': ['accordion', 'AccordionHeader'],
+  'p-accordion-content': ['accordion', 'AccordionContent'],
+  'p-tabs': ['tabs', 'Tabs'],
+  'p-tablist': ['tabs', 'TabList'],
+  'p-tab': ['tabs', 'Tab'],
+  'p-tabpanels': ['tabs', 'TabPanels'],
+  'p-tabpanel': ['tabs', 'TabPanel'],
+  'p-stepper': ['stepper', 'Stepper'],
+  'p-step-list': ['stepper', 'StepList'],
+  'p-step': ['stepper', 'Step'],
+  'p-step-panels': ['stepper', 'StepPanels'],
+  'p-step-panel': ['stepper', 'StepPanel'],
+  'p-select': ['select', 'Select'],
+  'p-multiselect': ['multiselect', 'MultiSelect'],
+  'p-inputgroup': ['inputgroup', 'InputGroup'],
+  'p-inputgroup-addon': ['inputgroupaddon', 'InputGroupAddon'],
+  'p-datepicker': ['datepicker', 'DatePicker'],
+  'p-metergrouplabel': ['metergroup', 'MeterGroupLabel'],
+  'p-button': ['button', 'Button'],
+  'p-table': ['table', 'Table'],
+};
+
+/** PrimeNG classes the markup needs, grouped by module. */
+export const primengImportsFor = (code: string) => {
+  const byModule = new Map<string, Set<string>>();
+  for (const m of code.matchAll(/<(p-[\w-]+)/g)) {
+    const hit = PRIMENG[m[1]];
+    if (hit)
+      byModule.set(hit[0], (byModule.get(hit[0]) ?? new Set()).add(hit[1]));
+  }
+  return [...byModule]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([mod, set]) => [mod, [...set].sort()] as const);
 };
 
 /* ── Prompt ────────────────────────────────────────────────────────────────
@@ -171,9 +213,10 @@ export const storybookUrl = (path: string) => {
 /** A link an AI tool (or a teammate) could actually open: not this machine. */
 const publicDocsUrl = (path?: string) => {
   if (!path) return undefined;
-  const host = (
-    window.top?.location.hostname ?? window.location.hostname
-  ).toLowerCase();
+  const host = (window.top?.location.hostname ?? window.location.hostname)
+    .toLowerCase()
+    // An IPv6 host comes bracketed: `[::1]`.
+    .replace(/^\[|\]$/g, '');
   const local =
     host === 'localhost' ||
     host === '::1' ||
@@ -281,15 +324,22 @@ const pageSection = (
     : undefined;
 };
 
-/* Rules every prompt carries — the non-negotiables from AGENTS.md and the
-   design-language / content-voice rules the docs pages repeat. */
+/* Rules every prompt carries: the design system standard, condensed from
+   .agents/rules/ — design-language, content-voice, styling-tokens,
+   brand-theming and accessibility. A rule here that an example contradicts
+   says so and names which wins, so the reader is never left to pick. */
 const RULES = [
-  '## Rules',
-  '- Design tokens only (the --color-*, --space-*, --radius-* CSS variables). No hard-coded colour, spacing, radius, shadow or font value.',
-  '- MyBKY is the default brand. A Sampark app sets class="baps-ds-sampark" on <body> once; do not re-style per page.',
-  '- Keep the native elements and ARIA the docs show: a button stays a <button>, disabled uses the disabled attribute, labels stay attached.',
-  '- Icons are Lucide, stroke-width 1.75.',
-  '- Copy is sentence case, with no exclamation marks and no emoji.',
+  '## Rules — the design system standard',
+  '- Design tokens only (the --color-*, --space-*, --radius-* CSS variables). No hard-coded colour, spacing, radius, shadow, font size or duration. A token with a fallback, var(--token, value), is fine. The one exception is the html base rule in Setup.',
+  "- Inline styles on the example's own wrapper (max-width, gap, padding) lay out the docs page. In the app, lay out with your own layout and --space-* tokens, not those literals.",
+  '- One brand per app. MyBKY is the default and needs no class. A Sampark app sets class="baps-ds-sampark" on <html> (not on a subtree: overlays are appended to <body>) and never uses MyBKY presets, tokens or brand="mybky". Fix a wrong-brand colour with the root class or the brand input, never with app CSS.',
+  '- Dark mode is the class baps-dark on <html>, never a media query.',
+  '- Keep the native elements and ARIA the docs show: a button stays a <button>, disabled uses the disabled attribute. Every field has a label wired to it (a wrapping <label> or for/id). An icon-only button gets an aria-label saying what it does ("Configure fields", not "sliders icon"); a control with a visible label needs none.',
+  '- Surfaces: hairline borders separate content. A card at rest has no shadow; use the kit card, not a hand-rolled panel. Shadows only on floating elements (menus, dialogs, toasts).',
+  '- Motion: 120ms hover, 220ms transitions, easing cubic-bezier(0.16, 1, 0.3, 1). No bounce, no scale or shadow jump on hover, no auto-playing animation. No glassmorphism, no gradients in chrome.',
+  "- Icons: a new icon is Lucide through the kit's icon component (stroke-width 1.75): 16px in dense tables, 20px in nav, 24px in tab bars, 32px in empty states. Where a component's icon input takes a PrimeIcons class (pi pi-*), as the example shows, keep that class: the kit ships both, and the example wins.",
+  '- Copy: sentence case, no exclamation marks, no emoji. Dates day-first (25 April 2026), times 12-hour with a space (6:30 PM), currency with Indian grouping (₹ 2,100). An error says what is wrong ("This PAN already exists on record"), never "Something went wrong".',
+  '- No Tailwind, no CSS-in-JS, no other UI library.',
 ];
 
 const ASK = [
@@ -298,6 +348,22 @@ const ASK = [
   '- Which brand does the screen run under: MyBKY (the default) or Sampark?',
   '- Which loading, empty and error states are needed?',
   '- Where in the app does it belong?',
+];
+
+/* The app's own base rules, outside Angular (snippet-setup.ts explains why
+   both feature-settings lines matter), and the font file the kit's
+   stylesheet pulls in. */
+const BASE_CSS = [
+  "- The base rules are the app's own; no kit stylesheet applies them. In the global stylesheet:",
+  '```css',
+  'html {',
+  '  font-size: 16px;',
+  '  font-family: var(--font-family);',
+  '  font-feature-settings: var(--font-feature-settings);',
+  '}',
+  '*, ::before, ::after { box-sizing: border-box; }',
+  'button, input, textarea, select { font-family: inherit; font-feature-settings: inherit; }',
+  '```',
 ];
 
 const ANGULAR_SETUP = [
@@ -309,10 +375,11 @@ const ANGULAR_SETUP = [
   '// app.config.ts',
   "import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';",
   "import { providePrimeNG } from 'primeng/config';",
-  "import { MyBky } from '@org/ui-kit'; // a Sampark app uses Sampark",
+  "import { MyBky } from '@org/ui-kit'; // a Sampark app: Sampark, and provideBapsBrand below",
   '',
   'providers: [',
   '  provideAnimationsAsync(), // not provideAnimations()',
+  "  // Sampark app only: provideBapsBrand('sampark'), so every kit brand input defaults to Sampark.",
   '  providePrimeNG({',
   '    ripple: true,',
   '    theme: {',
@@ -370,9 +437,33 @@ export const buildPrompt = ({
   const notFor = storyId
     ? pageSection(storyId, 'when-not-to-use', 900)
     : undefined;
+  // A Brands example sets both brands side by side, which only the docs may.
+  const shown = [
+    code,
+    snippets?.primeng,
+    snippets?.react,
+    snippets?.next,
+    snippets?.custom,
+  ].join('\n');
+  const bothBrands =
+    /brand[=:]\s*["'{]*mybky/.test(shown) &&
+    /brand[=:]\s*["'{]*sampark/.test(shown);
   const pageNotes = [
+    ...(bothBrands
+      ? [
+          '',
+          'This example shows both brands side by side for comparison, which only the docs do. The app renders one brand: keep the half for the brand I name and drop the other.',
+        ]
+      : []),
     ...(accessibility ? ['', '## Accessibility', accessibility] : []),
     ...(notFor ? ['', '## When not to use', notFor] : []),
+    // Both sections come from the Angular docs page.
+    ...((accessibility || notFor) && framework !== 'primeng'
+      ? [
+          '',
+          `The two sections above are from the Angular docs: <baps-*> tags and inputs such as ariaLabel are Angular names. ${framework === 'custom' ? 'In plain HTML they become the classes and attributes the markup above shows.' : 'Use the matching props of the component in this stack.'}`,
+        ]
+      : []),
   ];
   const head = [
     `# ${title}`,
@@ -388,6 +479,7 @@ export const buildPrompt = ({
       (selector ? `<${selector} />` : '')
     ).trim();
     const imports = importsFor(markup);
+    const primeng = primengImportsFor(markup);
     const usesNgModel = /ngModel/.test(markup);
     const bound = boundNames(markup);
     const file = [
@@ -396,10 +488,14 @@ export const buildPrompt = ({
       ...(imports.length
         ? [`import { ${imports.join(', ')} } from '@org/ui-kit';`]
         : []),
+      ...primeng.map(
+        ([mod, classes]) =>
+          `import { ${classes.join(', ')} } from 'primeng/${mod}';`,
+      ),
       '',
       '@Component({',
       `  selector: 'app-${slug}',`,
-      `  imports: [${[...(usesNgModel ? ['FormsModule'] : []), ...imports].join(', ')}],`,
+      `  imports: [${[...(usesNgModel ? ['FormsModule'] : []), ...imports, ...primeng.flatMap(([, c]) => c)].join(', ')}],`,
       '  template: `',
       indent(markup, '    '),
       '  `,',
@@ -422,7 +518,7 @@ export const buildPrompt = ({
       ...ANGULAR_SETUP,
       '',
       `## Usage — ${example ?? name}`,
-      `A standalone component (for example src/app/components/${slug}/${slug}.component.ts). Every <baps-*> element and baps* directive the template uses is in its imports array.`,
+      `A standalone component (for example src/app/components/${slug}/${slug}.component.ts). Every <baps-*> element, baps* directive and p-* element the template uses is in its imports array.`,
       ...fence('ts', file),
       ...(api?.length
         ? [
@@ -435,7 +531,7 @@ export const buildPrompt = ({
       ...pageNotes,
       '',
       ...RULES,
-      '- Never import PrimeNG components directly; use the <baps-*> wrappers.',
+      "- Use the <baps-*> wrapper wherever the kit has one; never swap one for its PrimeNG original. A few components are PrimeNG's own element styled by a baps directive or the kit stylesheet (Tabs, Accordion, Stepper): keep that p-* markup as the example writes it, imported from primeng/*.",
       "- Replace example image paths with the app's own assets.",
       '',
       ...ASK,
@@ -450,8 +546,12 @@ export const buildPrompt = ({
       'Task: add this example to a page that does not use Angular (plain HTML and CSS).',
       '',
       '## Setup (once per page)',
-      `- Load tokens.css (from the @org/tokens build), the layout fonts and the component stylesheet from @org/ui-kit (styles/components/${kebab(name)}). There is no published package for these stylesheets yet: if they are not in the project, ask me for them — do not rewrite them.`,
-      '- Sampark page: class="baps-ds-sampark" on <body>.',
+      '- Load two stylesheets once: @org/tokens/css (the tokens) and @org/ui-kit/styles (the whole kit, with the Inter font).',
+      `- Only this component: @org/ui-kit/styles/${kebab(name)} instead of the whole kit. It carries ${kebab(name)} and what it composes, but not the font, so the page supplies the typeface.`,
+      '- A page with no bundler links the files from the installed packages: node_modules/@org/tokens/build/css/tokens.css and node_modules/@org/ui-kit/styles/index.css. If the packages are not installed, ask me for them — do not rewrite the stylesheets.',
+      ...BASE_CSS,
+      '- Linked directly, the stylesheet finds its fonts folder beside it. Through a bundler, the bundler must handle .ttf files.',
+      '- Sampark page: class="baps-ds-sampark" on <html>.',
       '',
       ...(markup
         ? [
@@ -503,11 +603,13 @@ export const buildPrompt = ({
             "import '@org/tokens/css';",
             "import '@org/ui-kit-react/styles';",
             '```',
+            ...BASE_CSS,
+            '- The kit stylesheet loads the Inter font from .ttf files, so the bundler must handle font files (Vite and Next do; esbuild needs a file loader for .ttf).',
           ]
         : [
             `- Follow the setup comment at the top of the code below, in ${entry}. If @org/tokens or @org/ui-kit does not resolve in this app, stop and ask me — do not rewrite the stylesheets.`,
           ]),
-      `- Sampark app: className="baps-ds-sampark" on <body>${next ? ' in app/layout.tsx' : ''}.`,
+      `- Sampark app: the class baps-ds-sampark on <html>${next ? ' (className in app/layout.tsx)' : ' (in index.html)'}, and brand="sampark" on every Baps* component that takes a brand prop. Some props exist only for one brand, so the type checker enforces it.`,
       ...(next
         ? [
             "- Add 'use client' only to a module that supplies event handlers, state or effects.",
@@ -520,6 +622,11 @@ export const buildPrompt = ({
             ...fence('tsx', own),
             '',
             'Keep the imports, props and every className exactly as written. Do not add Tailwind or another UI library.',
+            ...(usesPackage
+              ? [
+                  `For other variants, read the props in @org/ui-kit-react's type declarations (the Baps* component's .d.ts) — do not invent props or add classes.`,
+                ]
+              : []),
             ...(snippets?.interactive ? ['', `Note: ${INTERACTIVE_NOTE}`] : []),
           ]
         : [
