@@ -20,32 +20,32 @@ export type BapsConfirmPopupSeverity = 'primary' | 'secondary' | 'danger' | 'suc
 export interface BapsConfirmPopupProps {
   /** The element that asked. The popup is open while this is set. */
   target: HTMLElement | null;
-  message?: ReactNode;
+  message?: ReactNode | undefined;
   /** Icon class, e.g. 'pi pi-exclamation-triangle'. */
-  icon?: string;
+  icon?: string | undefined;
   /** Replaces the icon and message, as PrimeNG's `content` template. */
   content?: ReactNode;
-  acceptLabel?: string;
-  rejectLabel?: string;
-  acceptIcon?: string;
-  rejectIcon?: string;
-  acceptVisible?: boolean;
-  rejectVisible?: boolean;
-  acceptSeverity?: BapsConfirmPopupSeverity;
-  rejectSeverity?: BapsConfirmPopupSeverity;
-  acceptButtonStyleClass?: string;
-  rejectButtonStyleClass?: string;
+  acceptLabel?: string | undefined;
+  rejectLabel?: string | undefined;
+  acceptIcon?: string | undefined;
+  rejectIcon?: string | undefined;
+  acceptVisible?: boolean | undefined;
+  rejectVisible?: boolean | undefined;
+  acceptSeverity?: BapsConfirmPopupSeverity | undefined;
+  rejectSeverity?: BapsConfirmPopupSeverity | undefined;
+  acceptButtonStyleClass?: string | undefined;
+  rejectButtonStyleClass?: string | undefined;
   /** Which button takes focus on open. Default 'accept'. */
-  defaultFocus?: 'accept' | 'reject' | 'none';
+  defaultFocus?: 'accept' | 'reject' | 'none' | undefined;
   /** Escape rejects. Default true. */
-  closeOnEscape?: boolean;
+  closeOnEscape?: boolean | undefined;
   /** A click outside closes without accepting or rejecting. Default true. */
   dismissable?: boolean;
   onAccept?: () => void;
   onReject?: () => void;
   /** Every close: accept, reject, outside click, scroll or resize. */
   onHide?: () => void;
-  ariaLabel?: string;
+  ariaLabel?: string | undefined;
   appendTo?: BapsPortalTarget;
   baseZIndex?: number;
   className?: string;
@@ -160,9 +160,9 @@ export function BapsConfirmPopup({
   const trap = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'Tab' || !ref.current) return;
     const items = [...ref.current.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input, [tabindex]:not([tabindex="-1"])')];
-    if (!items.length) return;
     const first = items[0];
     const last = items[items.length - 1];
+    if (!first || !last) return;
     if (e.shiftKey && document.activeElement === first) {
       last.focus();
       e.preventDefault();
