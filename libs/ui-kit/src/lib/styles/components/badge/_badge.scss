@@ -4,6 +4,14 @@ baps-badge {
   display: inline-flex;
 }
 
+/* React's badgeDisabled sets the hidden attribute, and the display rule below
+   outranks the browser's [hidden] { display: none }: every disabled badge
+   still showed (the stepper's required dot on every step, measured). Angular
+   hides it with an inline style, so this changes nothing there. */
+baps-badge .p-badge[hidden] {
+  display: none;
+}
+
 baps-badge .p-badge {
   box-sizing: border-box;
   display: inline-flex;
