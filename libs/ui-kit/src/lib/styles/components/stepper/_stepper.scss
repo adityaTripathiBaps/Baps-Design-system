@@ -213,6 +213,14 @@ p-stepper .p-steplist:has(.baps-step__btn) .p-stepper-separator {
 }
 
 /* ═══ ROUTE 1 — plain p-step (number + title) ═════════════════════════ */
+/* PrimeNG's header is a <button>, and neither its preset nor the browser
+   lets a button inherit the page font: the numbered titles rendered in Arial
+   while everything around them was Inter (measured in Storybook). */
+p-stepper .p-step-header {
+  font-family: inherit;
+  font-feature-settings: inherit;
+}
+
 /* Base = COMPLETED. PrimeNG v21 puts only .p-step and .p-step-active on a
    step — there is no .p-step-completed (measured in the rendered DOM; an
    earlier version of this file keyed off that class and the rule silently
@@ -720,6 +728,93 @@ p-stepper .baps-step .p-overlaybadge .p-badge {
   transition: transform var(--baps-step-motion), width var(--baps-step-motion),
     height var(--baps-step-motion);
 }
+
+/* ── Frame without PrimeNG's theme (React BapsStepper) ──
+   Angular gets the stepper's layout from PrimeNG's preset: the flex rail, the
+   list reset, the header button, the separator line, the panels' padding.
+   React renders the same elements but has no preset, so the rail measured
+   277px wide and inline, with list bullets (Storybook vs a React app). The
+   values below are the ones Angular computes. Scoped to the React marker
+   because these are unlayered: in Angular they would outrank PrimeNG's
+   layered preset. :where() keeps them under every rule above. */
+:where(p-stepper[data-baps-framework='react']) {
+  --baps-step-separator-done: var(--color-mybky-primary-default, #5f78b8);
+}
+:where(.baps-ds-sampark p-stepper[data-baps-framework='react'], p-stepper.baps-sampark[data-baps-framework='react']) {
+  --baps-step-separator-done: var(--color-sampark-primary-default, #c96868);
+}
+:where(p-stepper[data-baps-framework='react']) .p-steplist {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+:where(p-stepper[data-baps-framework='react']) .p-step {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+:where(p-stepper[data-baps-framework='react']) .p-step:last-of-type {
+  flex: initial;
+}
+:where(p-stepper[data-baps-framework='react']) .p-step-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+:where(p-stepper[data-baps-framework='react']) .p-step-active .p-step-header {
+  cursor: default;
+}
+:where(p-stepper[data-baps-framework='react']) .p-step-number {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  line-height: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+:where(p-stepper[data-baps-framework='react']) .p-step-title {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+:where(p-stepper[data-baps-framework='react']) .p-stepper-separator {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  height: 2px;
+  background: var(--baps-step-line);
+}
+:where(p-stepper[data-baps-framework='react']) .p-step:has(~ .p-step-active) .p-stepper-separator {
+  background: var(--baps-step-separator-done);
+}
+:where(p-stepper[data-baps-framework='react']) .p-steppanels {
+  padding: 0.875rem 0.5rem 1.125rem;
+}
+:where(p-stepper[data-baps-framework='react']) .p-steppanel {
+  color: var(--baps-step-text);
+}
+/* BapsOverlayBadge offsets its badge host by half the badge; the rail's own
+   transform on .p-badge (above) already does that, as it does in Angular. */
+p-stepper .baps-step .p-overlaybadge > baps-badge {
+  transform: none;
+}
+
 
 /* ── Responsive ──
    Breakpoints and sizes from the events-ui wizard. Every step re-states the

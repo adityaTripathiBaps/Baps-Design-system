@@ -1,15 +1,26 @@
 import {
   type HTMLAttributes,
   type ReactNode,
+  Children,
   createContext,
-  useContext,
-  useState,
-  useMemo,
-  useCallback,
+  createElement,
   forwardRef,
+  useCallback,
+  useContext,
+  useId,
+  useMemo,
+  useState,
 } from 'react';
 import { BapsIcon, type BapsIconName } from '../icon/icon.js';
 import { BapsOverlayBadge } from '../badge/overlay-badge.js';
+
+/*
+ * The kit's stepper skin (_stepper.scss) is keyed on the elements PrimeNG's
+ * Angular stepper renders: `p-stepper`, `p-step-list`, `p-step`,
+ * `p-stepper-separator`, `p-step-panels`, `p-step-panel`. This port renders
+ * those same custom elements with the same classes and ARIA, so the one
+ * stylesheet dresses both frameworks. With divs it rendered unstyled.
+ */
 
 export type StepperValue = string | number;
 
@@ -24,6 +35,9 @@ export interface BapsStepperContextValue {
 
 const BapsStepperContext = createContext<BapsStepperContextValue | null>(null);
 
+/** Whether a step is the last in its list: PrimeNG draws no separator after it. */
+const BapsStepLastContext = createContext(false);
+
 function useStepperContext() {
   const context = useContext(BapsStepperContext);
   if (!context) {
@@ -36,26 +50,21 @@ const joinClassNames = (
   ...names: Array<string | false | null | undefined>
 ): string => names.filter(Boolean).join(' ');
 
-// Generate a simple unique ID for accessibility ties if none provided
-let nextId = 0;
-function useId(providedId?: string) {
-  const [id] = useState(() => providedId || `baps-stepper-${nextId++}`);
-  return id;
-}
-
 // --- Root ---
 
-export interface BapsStepperProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
+export interface BapsStepperProps
+  extends Omit<HTMLAttributes<HTMLElement>, 'onChange' | 'defaultValue'> {
   value?: StepperValue;
   defaultValue?: StepperValue;
   onValueChange?: (value: StepperValue) => void;
   brand?: 'mybky' | 'sampark';
+  /** Only the current step can be clicked: the same rule as PrimeNG's `linear`. */
   linear?: boolean;
   railPosition?: 'top' | 'bottom';
   children: ReactNode;
 }
 
-export const BapsStepper = forwardRef<HTMLDivElement, BapsStepperProps>(
+export const BapsStepper = forwardRef<HTMLElement, BapsStepperProps>(
   (
     {
       value,
@@ -71,52 +80,54 @@ export const BapsStepper = forwardRef<HTMLDivElement, BapsStepperProps>(
     },
     ref
   ) => {
-    const id = useId(providedId);
-    const initialValue = defaultValue ?? '';
-    const [uncontrolledValue, setUncontrolledValue] = useState(initialValue);
-    
+    const generatedId = useId();
+    const id = providedId ?? `baps-stepper-${generatedId.replace(/:/g, '')}`;
+    const [uncontrolledValue, setUncontrolledValue] = useState<StepperValue>(
+      defaultValue ?? ''
+    );
+
     const isControlled = value !== undefined;
     const currentValue = isControlled ? value : uncontrolledValue;
 
     const handleValueChange = useCallback(
       (newValue: StepperValue) => {
-        if (!isControlled) {
-          setUncontrolledValue(newValue);
-        }
+        if (!isControlled) setUncontrolledValue(newValue);
         onValueChange?.(newValue);
       },
       [isControlled, onValueChange]
     );
 
     const contextValue = useMemo(
-      () => ({ 
-        value: currentValue, 
-        linear, 
+      () => ({
+        value: currentValue,
+        linear,
         onValueChange: handleValueChange,
         brand,
         railPosition,
-        id
+        id,
       }),
       [currentValue, linear, handleValueChange, brand, railPosition, id]
     );
 
     return (
       <BapsStepperContext.Provider value={contextValue}>
-        <div
-          ref={ref}
-          id={id}
-          className={joinClassNames(
-            'p-stepper p-component',
-            brand === 'sampark' && 'baps-sampark',
-            linear && 'p-stepper-linear',
-            className
-          )}
-          data-pc-name="stepper"
-          data-pc-section="root"
-          {...nativeProps}
-        >
-          {children}
-        </div>
+        {createElement(
+          'p-stepper',
+          {
+            ...nativeProps,
+            ref,
+            id,
+            role: 'tablist',
+            // Opts into the frame PrimeNG's preset gives Angular (_stepper.scss).
+            'data-baps-framework': 'react',
+            className: joinClassNames(
+              'p-component p-stepper',
+              brand === 'sampark' && 'baps-sampark',
+              className
+            ),
+          },
+          children
+        )}
       </BapsStepperContext.Provider>
     );
   }
@@ -125,22 +136,28 @@ BapsStepper.displayName = 'BapsStepper';
 
 // --- StepList ---
 
-export interface BapsStepListProps extends HTMLAttributes<HTMLDivElement> {
+export interface BapsStepListProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
 }
 
-export const BapsStepList = forwardRef<HTMLDivElement, BapsStepListProps>(
+export const BapsStepList = forwardRef<HTMLElement, BapsStepListProps>(
   ({ className, children, ...nativeProps }, ref) => {
-    return (
-      <div 
-        ref={ref}
-        className={joinClassNames('baps-stepper-rail-wrap', className)}
-        {...nativeProps}
-      >
-        <ul className="p-stepper-nav" role="tablist" data-pc-section="nav">
-          {children}
-        </ul>
-      </div>
+    const steps = Children.toArray(children);
+    return createElement(
+      'p-step-list',
+      {
+        ...nativeProps,
+        ref,
+        className: joinClassNames('p-steplist', className),
+      },
+      steps.map((step, i) => (
+        <BapsStepLastContext.Provider
+          key={i}
+          value={i === steps.length - 1}
+        >
+          {step}
+        </BapsStepLastContext.Provider>
+      ))
     );
   }
 );
@@ -148,18 +165,22 @@ BapsStepList.displayName = 'BapsStepList';
 
 // --- Step ---
 
-export interface BapsStepProps extends Omit<HTMLAttributes<HTMLLIElement>, 'value'> {
+export interface BapsStepProps
+  extends Omit<HTMLAttributes<HTMLElement>, 'value'> {
   value: StepperValue;
   label?: string;
+  /** With an icon the step renders the icon rail; without, PrimeNG's number and title. */
   icon?: BapsIconName;
   status?: 'completed' | 'in-progress' | 'invalid';
+  /** The red dot on the icon slot. The numbered shape has none. */
   required?: boolean;
   locked?: boolean;
   disabled?: boolean;
+  /** The number shown in the numbered shape. Defaults to `value`. */
   index?: number;
 }
 
-export const BapsStep = forwardRef<HTMLLIElement, BapsStepProps>(
+export const BapsStep = forwardRef<HTMLElement, BapsStepProps>(
   (
     {
       value,
@@ -169,52 +190,51 @@ export const BapsStep = forwardRef<HTMLLIElement, BapsStepProps>(
       required = false,
       locked = false,
       disabled = false,
-      index, // For numbered steps
+      index,
       className,
+      children,
       ...nativeProps
     },
     ref
   ) => {
-    const { value: activeValue, linear, onValueChange, id } = useStepperContext();
-    
-    const isActive = activeValue === value;
-    const isCompleted = status === 'completed';
-    const isLocked = locked || (linear && !isActive && !isCompleted); // Basic linear logic
-    const isDisabled = disabled || isLocked;
+    const { value: activeValue, linear, onValueChange, id } =
+      useStepperContext();
+    const isLast = useContext(BapsStepLastContext);
 
-    const handleClick = () => {
-      if (!isDisabled) {
-        onValueChange(value);
-      }
+    const isActive = activeValue === value && !locked;
+    // PrimeNG's isStepDisabled: every step but the open one, when linear.
+    const isStepDisabled = !isActive && (linear || disabled);
+    const stepId = `${id}_step_${value}`;
+    const panelId = `${id}_steppanel_${value}`;
+    const text = label ?? children;
+
+    const activate = () => {
+      if (!isStepDisabled) onValueChange(value);
     };
 
-    const getBtnClass = () => {
-      const parts = ['baps-step__btn'];
-      if (isActive) parts.push('baps-step__btn--active');
-      else if (status) parts.push('baps-step__btn--' + status);
-      if (locked) parts.push('baps-step__btn--locked');
-      return parts.join(' ');
-    };
+    const separator = isLast
+      ? null
+      : createElement('p-stepper-separator', {
+          className: 'p-stepper-separator',
+        });
 
-    // If icon is provided, render BAPS custom step rail shape
+    let body: ReactNode;
     if (icon) {
-      return (
-        <li
-          ref={ref}
-          className={joinClassNames('p-stepper-action', isActive && 'p-highlight', className)}
-          role="presentation"
-          {...nativeProps}
-        >
-          <button
-            type="button"
-            className="p-stepper-action"
-            style={{ display: 'none' }} // Hide native prime button in custom mode? Wait, Angular just stamped custom content in ng-template
-          ></button>
-          
+      // active > status; locked rides along. Same order as the Angular wrapper.
+      const btnClass = joinClassNames(
+        'baps-step__btn',
+        isActive
+          ? 'baps-step__btn--active'
+          : status && `baps-step__btn--${status}`,
+        locked && 'baps-step__btn--locked'
+      );
+      body = (
+        <>
           <span className="baps-step__connector"></span>
           <span className="baps-step">
             <span className="baps-step__icon-wrap">
               <BapsOverlayBadge
+                className="p-overlaybadge"
                 severity="danger"
                 badgeSize="small"
                 badgeDisabled={!required}
@@ -222,14 +242,14 @@ export const BapsStep = forwardRef<HTMLLIElement, BapsStepProps>(
                 <button
                   type="button"
                   role="tab"
-                  className={getBtnClass()}
-                  disabled={isLocked}
-                  id={`${id}_step_${value}`}
-                  aria-controls={`${id}_steppanel_${value}`}
+                  className={btnClass}
+                  disabled={locked}
+                  id={stepId}
+                  aria-controls={panelId}
                   aria-selected={isActive}
                   aria-label={label}
                   aria-current={isActive ? 'step' : undefined}
-                  onClick={handleClick}
+                  onClick={activate}
                 >
                   <BapsIcon
                     className="baps-step__icon"
@@ -242,41 +262,44 @@ export const BapsStep = forwardRef<HTMLLIElement, BapsStepProps>(
             <span className="baps-step__label">{label}</span>
           </span>
           <span className="baps-step__connector"></span>
-        </li>
+        </>
+      );
+    } else {
+      body = (
+        <button
+          type="button"
+          className="p-step-header"
+          tabIndex={isStepDisabled ? -1 : 0}
+          id={stepId}
+          role="tab"
+          aria-controls={panelId}
+          disabled={isStepDisabled}
+          onClick={activate}
+        >
+          <span className="p-step-number">{index ?? value}</span>
+          <span className="p-step-title">{text}</span>
+        </button>
       );
     }
 
-    // Standard prime numbered step
-    return (
-      <li
-        ref={ref}
-        className={joinClassNames(
-          'p-stepper-action',
-          isActive && 'p-highlight',
-          isCompleted && 'p-stepper-completed',
+    return createElement(
+      'p-step',
+      {
+        ...nativeProps,
+        ref,
+        role: 'presentation',
+        'aria-current': isActive ? 'step' : undefined,
+        'data-p-active': String(isActive),
+        'data-p-disabled': String(isStepDisabled),
+        className: joinClassNames(
+          'p-step',
+          isActive && 'p-step-active',
+          isStepDisabled && 'p-disabled',
           className
-        )}
-        role="presentation"
-        {...nativeProps}
-      >
-        <button
-          type="button"
-          role="tab"
-          className="p-stepper-action"
-          disabled={isDisabled}
-          id={`${id}_step_${value}`}
-          aria-controls={`${id}_steppanel_${value}`}
-          aria-selected={isActive}
-          aria-current={isActive ? 'step' : undefined}
-          onClick={handleClick}
-        >
-          <span className="p-stepper-number">{index !== undefined ? index : value}</span>
-          <span className="p-stepper-title">
-            {label}
-            {required && <span style={{ color: 'red', marginLeft: '4px' }}>*</span>}
-          </span>
-        </button>
-      </li>
+        ),
+      },
+      body,
+      separator
     );
   }
 );
@@ -284,51 +307,50 @@ BapsStep.displayName = 'BapsStep';
 
 // --- StepPanels ---
 
-export interface BapsStepPanelsProps extends HTMLAttributes<HTMLDivElement> {
+export interface BapsStepPanelsProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
 }
 
-export const BapsStepPanels = forwardRef<HTMLDivElement, BapsStepPanelsProps>(
-  ({ className, children, ...nativeProps }, ref) => {
-    return (
-      <div 
-        ref={ref}
-        className={joinClassNames('p-stepper-panels', className)}
-        data-pc-section="panels"
-        {...nativeProps}
-      >
-        {children}
-      </div>
-    );
-  }
+export const BapsStepPanels = forwardRef<HTMLElement, BapsStepPanelsProps>(
+  ({ className, children, ...nativeProps }, ref) =>
+    createElement(
+      'p-step-panels',
+      {
+        ...nativeProps,
+        ref,
+        className: joinClassNames('p-steppanels', className),
+      },
+      children
+    )
 );
 BapsStepPanels.displayName = 'BapsStepPanels';
 
 // --- StepPanel ---
 
-export interface BapsStepPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'value'> {
+export interface BapsStepPanelProps
+  extends Omit<HTMLAttributes<HTMLElement>, 'value'> {
   value: StepperValue;
   children: ReactNode;
 }
 
-export const BapsStepPanel = forwardRef<HTMLDivElement, BapsStepPanelProps>(
+export const BapsStepPanel = forwardRef<HTMLElement, BapsStepPanelProps>(
   ({ value, className, children, ...nativeProps }, ref) => {
     const { value: activeValue, id } = useStepperContext();
-    const isActive = activeValue === value;
+    if (activeValue !== value) return null;
 
-    if (!isActive) return null;
-
-    return (
-      <div
-        ref={ref}
-        className={joinClassNames('p-stepper-panel', className)}
-        role="tabpanel"
-        id={`${id}_steppanel_${value}`}
-        aria-labelledby={`${id}_step_${value}`}
-        data-pc-name="steppanel"
-        {...nativeProps}
-      >
-        {children}
+    return createElement(
+      'p-step-panel',
+      {
+        ...nativeProps,
+        ref,
+        role: 'tabpanel',
+        id: `${id}_steppanel_${value}`,
+        'aria-controls': `${id}_step_${value}`,
+        'data-p-active': 'true',
+        className: joinClassNames('p-steppanel', className),
+      },
+      <div className="p-steppanel-content-wrapper">
+        <div className="p-steppanel-content">{children}</div>
       </div>
     );
   }
