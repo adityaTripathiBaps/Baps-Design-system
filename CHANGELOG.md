@@ -8,6 +8,7 @@ classification and deprecation policy.
 
 ### Fixed
 
+- **Docs: OrderList Custom filter pads for its search icon.** The Custom markup wrapped the filter in a <div class="p-iconfield">, while the kit input skin keys the icon padding on PrimeNG's p-iconfield element, so the filter took 40px on the wrong side in MyBKY and none in Sampark. It now writes <p-iconfield class="p-iconfield p-iconfield-left">, as Angular and React render it. Found by the new check-order-list-drift guard. Docs only, no package change.
 - **`@org/ui-kit` declares `@angular/router` as a peer.** `baps-steps` imports it (an optional `Router` inject), and `ui-kit:lint` failed on the missing peer. Apps on Angular 21 already have it.
 - **React BapsConfirmPopup compiles under `exactOptionalPropertyTypes`.** `BapsConfirmProvider` passes possibly-undefined options through, and the focus trap read `items[0]` without a guard; `verify-consumers` (strict React fixture) failed on both.
 - **Docs: Component status counts Password.** Its snippets are built in a typed map and exported through `Object.fromEntries`, which `check-snippets` did not read, so the page said 0 of 14; it now reads 14 of 14, 90 of 90 components.

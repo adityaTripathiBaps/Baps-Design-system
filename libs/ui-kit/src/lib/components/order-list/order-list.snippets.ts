@@ -97,10 +97,12 @@ ${BUTTONS}
       o.filter
         ? `
     <div class="p-listbox-header">
-      <div class="p-iconfield">
+      <!-- PrimeNG's p-iconfield element, as Angular and React render it: the
+           kit input skin keys the filter's icon padding on the tag. -->
+      <p-iconfield class="p-iconfield p-iconfield-left">
         <input type="text" role="searchbox" class="p-listbox-filter p-inputtext p-component" placeholder="Search steps" aria-owns="steps_list">
         <span class="p-inputicon">${glyph('search')}</span>
-      </div>
+      </p-iconfield>
     </div>`
         : ''
     }
