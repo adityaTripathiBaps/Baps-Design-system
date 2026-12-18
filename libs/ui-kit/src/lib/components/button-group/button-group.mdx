@@ -35,6 +35,8 @@ Put `baps-button`s directly inside the tag. Wrapping them in another element bre
   snippets={buttonGroupSnippets.Playground}
 />
 
+The controls below are not inputs of `baps-button-group`: the Playground passes them to every `baps-button` in the bar.
+
 <Controls of={ButtonGroupStories.Playground} />
 
 ### Basic
@@ -48,6 +50,20 @@ Put `baps-button`s directly inside the tag. Wrapping them in another element bre
 <Canvas of={ButtonGroupStories.Outlined} />
 
 <FrameworkTabs of={ButtonGroupStories.Outlined} snippets={buttonGroupSnippets.Outlined} />
+
+### MyBKY skin
+
+<Canvas of={ButtonGroupStories.MyBKYSkin} />
+
+<FrameworkTabs of={ButtonGroupStories.MyBKYSkin} snippets={buttonGroupSnippets.MyBKYSkin} />
+
+### Sampark skin
+
+`brand="sampark"` goes on each `baps-button`; the group itself has no brand.
+
+<Canvas of={ButtonGroupStories.SamparkSkin} />
+
+<FrameworkTabs of={ButtonGroupStories.SamparkSkin} snippets={buttonGroupSnippets.SamparkSkin} />
 
 ## Inputs
 

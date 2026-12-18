@@ -76,4 +76,103 @@ ${outlined('Week')}
 ${outlined('Month')}
 </div>`,
   ),
+  MyBKYSkin: set(
+`    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
+      <BapsButtonGroup>
+        <BapsButton label="Save" icon="check" />
+        <BapsButton label="Delete" icon="trash" />
+        <BapsButton label="Cancel" icon="x" />
+      </BapsButtonGroup>
+      <BapsButtonGroup>
+        <BapsButton label="Save" severity="secondary" outlined />
+        <BapsButton label="Delete" severity="secondary" outlined />
+        <BapsButton label="Cancel" severity="secondary" outlined />
+      </BapsButtonGroup>
+    </div>`,
+`<baps-button-group>
+  <baps-button label="Save" icon="check" />
+  <baps-button label="Delete" icon="trash" />
+  <baps-button label="Cancel" icon="x" />
+</baps-button-group>
+<baps-button-group>
+  <baps-button label="Save" severity="secondary" outlined />
+  <baps-button label="Delete" severity="secondary" outlined />
+  <baps-button label="Cancel" severity="secondary" outlined />
+</baps-button-group>`,
+`<div role="group" class="baps-button-group">
+  <button type="button" class="baps-button baps-button--primary">
+    <baps-icon style="--baps-icon-size: 18px"><span class="baps-icon__glyph" aria-hidden="true"><!-- BAPS_ICONS['check'] --></span></baps-icon>
+    <span class="baps-button__label">Save</span>
+  </button>
+  <button type="button" class="baps-button baps-button--primary">
+    <baps-icon style="--baps-icon-size: 18px"><span class="baps-icon__glyph" aria-hidden="true"><!-- BAPS_ICONS['trash'] --></span></baps-icon>
+    <span class="baps-button__label">Delete</span>
+  </button>
+  <button type="button" class="baps-button baps-button--primary">
+    <baps-icon style="--baps-icon-size: 18px"><span class="baps-icon__glyph" aria-hidden="true"><!-- BAPS_ICONS['x'] --></span></baps-icon>
+    <span class="baps-button__label">Cancel</span>
+  </button>
+</div>
+<div role="group" class="baps-button-group">
+  <button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+    <span class="baps-button__label">Save</span>
+  </button>
+  <button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+    <span class="baps-button__label">Delete</span>
+  </button>
+  <button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+    <span class="baps-button__label">Cancel</span>
+  </button>
+</div>`,
+  ),
+  SamparkSkin: set(
+`    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
+      <BapsButtonGroup>
+        <BapsButton brand="sampark" label="Save" icon="check" />
+        <BapsButton brand="sampark" label="Delete" icon="trash" />
+        <BapsButton brand="sampark" label="Cancel" icon="x" />
+      </BapsButtonGroup>
+      <BapsButtonGroup>
+        <BapsButton brand="sampark" label="Save" severity="secondary" outlined />
+        <BapsButton brand="sampark" label="Delete" severity="secondary" outlined />
+        <BapsButton brand="sampark" label="Cancel" severity="secondary" outlined />
+      </BapsButtonGroup>
+    </div>`,
+`<baps-button-group>
+  <baps-button brand="sampark" label="Save" icon="check" />
+  <baps-button brand="sampark" label="Delete" icon="trash" />
+  <baps-button brand="sampark" label="Cancel" icon="x" />
+</baps-button-group>
+<baps-button-group>
+  <baps-button brand="sampark" label="Save" severity="secondary" outlined />
+  <baps-button brand="sampark" label="Delete" severity="secondary" outlined />
+  <baps-button brand="sampark" label="Cancel" severity="secondary" outlined />
+</baps-button-group>`,
+`<!-- .baps-sampark on each button is what brand="sampark" adds. -->
+<div role="group" class="baps-button-group">
+  <button type="button" class="baps-button baps-sampark baps-button--primary">
+    <baps-icon style="--baps-icon-size: 18px"><span class="baps-icon__glyph" aria-hidden="true"><!-- BAPS_ICONS['check'] --></span></baps-icon>
+    <span class="baps-button__label">Save</span>
+  </button>
+  <button type="button" class="baps-button baps-sampark baps-button--primary">
+    <baps-icon style="--baps-icon-size: 18px"><span class="baps-icon__glyph" aria-hidden="true"><!-- BAPS_ICONS['trash'] --></span></baps-icon>
+    <span class="baps-button__label">Delete</span>
+  </button>
+  <button type="button" class="baps-button baps-sampark baps-button--primary">
+    <baps-icon style="--baps-icon-size: 18px"><span class="baps-icon__glyph" aria-hidden="true"><!-- BAPS_ICONS['x'] --></span></baps-icon>
+    <span class="baps-button__label">Cancel</span>
+  </button>
+</div>
+<div role="group" class="baps-button-group">
+  <button type="button" class="baps-button baps-sampark baps-button--secondary baps-button--outlined">
+    <span class="baps-button__label">Save</span>
+  </button>
+  <button type="button" class="baps-button baps-sampark baps-button--secondary baps-button--outlined">
+    <span class="baps-button__label">Delete</span>
+  </button>
+  <button type="button" class="baps-button baps-sampark baps-button--secondary baps-button--outlined">
+    <span class="baps-button__label">Cancel</span>
+  </button>
+</div>`,
+  ),
 };

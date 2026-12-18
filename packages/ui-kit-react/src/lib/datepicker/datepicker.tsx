@@ -12,6 +12,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
   type ReactElement,
+  type ReactNode,
   type Ref,
   type SyntheticEvent,
 } from 'react';
@@ -52,6 +53,11 @@ type BaseProps = NativeProps &
     inline?: boolean;
     showIcon?: boolean;
     iconDisplay?: 'input' | 'button';
+    /**
+     * The glyph inside the input when `iconDisplay="input"`: Angular's
+     * `inputicon` template. Decorative, as the default calendar is.
+     */
+    inputIcon?: ReactNode;
     showButtonBar?: boolean;
     showClear?: boolean;
     showOtherMonths?: boolean;
@@ -251,6 +257,7 @@ export function BapsDatepicker({
   inline = false,
   showIcon = false,
   iconDisplay = 'button',
+  inputIcon,
   showButtonBar = false,
   showClear = false,
   showOtherMonths = true,
@@ -745,7 +752,7 @@ export function BapsDatepicker({
     <div className="p-datepicker-input-group">
       {iconDisplay === 'input' && showIcon && (
         <span className="p-datepicker-input-icon" aria-hidden="true">
-          <BapsIcon name="calendar" size="inherit" />
+          {inputIcon ?? <BapsIcon name="calendar" size="inherit" />}
         </span>
       )}
       <input

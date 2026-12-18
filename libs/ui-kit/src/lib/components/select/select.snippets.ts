@@ -38,6 +38,54 @@ export function Default() {
   );
 }`;
 
+
+/* Role examples: one controlled select each, as [(ngModel)]="role". */
+const ROLE_SETUP = `${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsSelect } from '@org/ui-kit-react';
+
+const roles = [
+  { label: 'Region', value: 'R' },
+  { label: 'Centre', value: 'C' },
+];`;
+
+const role = (name: string, props: string, initial = "'R'") => {
+  const body = `export function ${name}() {
+  const [role, setRole] = useState<string | null>(${initial});
+  return (
+    <BapsSelect
+      brand="sampark"
+      ariaLabel="Role"
+      options={roles}
+      value={role}
+      onValueChange={(next) => setRole(next)}${props}
+    />
+  );
+}`;
+  return {
+    react: `${ROLE_SETUP}\n\n${body}`,
+    next: "'use client';\n\n" + `${ROLE_SETUP}\n\n${body.replace('export function', 'export default function')}`,
+  };
+};
+
+const R = {
+  ItemTemplate: role(
+    'ItemTemplate',
+    `
+      renderOption={(option) => (
+        <span>
+          <strong>{option.value}</strong> · {option.label}
+        </span>
+      )}`,
+  ),
+  ToggleOnClick: role('ToggleOnClick', `
+      toggleOnClick`),
+  Loading: role('Loading', `
+      placeholder="Loading roles"
+      loading`, 'null'),
+};
+
 export const selectSnippets: Record<string, SnippetSet> = {
   Default: {
     react: EXAMPLE,
@@ -56,6 +104,7 @@ ${EXAMPLE.replace('export function Default()', 'export default function Default(
 />`,
   },
   ItemTemplate: {
+    ...R.ItemTemplate,
     primeng: `<baps-select brand="sampark" ariaLabel="Role" appendTo="body" [options]="roles" optionLabel="name" optionValue="code" [(ngModel)]="role">
   <ng-template pTemplate="item" let-option>
     <span><strong>{{ option.code }}</strong> · {{ option.name }}</span>
@@ -63,9 +112,11 @@ ${EXAMPLE.replace('export function Default()', 'export default function Default(
 </baps-select>`,
   },
   ToggleOnClick: {
+    ...R.ToggleOnClick,
     primeng: `<baps-select brand="sampark" ariaLabel="Role" [options]="roles" optionLabel="name" optionValue="code" [toggleOnClick]="true" [(ngModel)]="role" />`,
   },
   Loading: {
+    ...R.Loading,
     primeng: `<baps-select brand="sampark" ariaLabel="Role" placeholder="Loading roles" [options]="roles" optionLabel="name" [loading]="true" />`,
   },
 };

@@ -31,15 +31,16 @@ const buttons = () => [
   ...document.querySelectorAll('baps-input-number button'),
 ];
 
-test('BapsInputNumber defaults to named, keyboard-reachable spinner buttons', async (t) => {
+test('BapsInputNumber defaults to horizontal, named, keyboard-reachable spinner buttons', async (t) => {
   t.after(teardown);
   await render({ value: 2 });
 
   assert.equal(buttons().length, 2);
   assert.deepEqual(
     buttons().map((button) => button.getAttribute('aria-label')),
-    ['Increase value', 'Decrease value'],
+    ['Decrease value', 'Increase value'],
   );
+  assert.ok(document.querySelector('.baps-input-number__control--horizontal'));
   assert.ok(buttons().every((button) => button.tabIndex === 0));
 });
 
@@ -55,8 +56,8 @@ test('BapsInputNumber clamps button changes and reports the formatted value', as
   });
 
   assert.equal(input().value, '10');
-  assert.equal(buttons()[0].disabled, true);
-  buttons()[1].click();
+  assert.equal(buttons()[1].disabled, true, 'increase disabled at max');
+  buttons()[0].click();
   await flush();
 
   assert.equal(seen.at(-1).value, 9);
@@ -113,4 +114,50 @@ test('BapsInputNumber disables the input and spinner buttons natively', async (t
 
   assert.equal(input().disabled, true);
   assert.ok(buttons().every((button) => button.disabled));
+});
+
+test('BapsInputNumber formats locale, currency, prefix and suffix, and parses them back', async (t) => {
+  t.after(teardown);
+  await render({ value: 1234.5, locale: 'de-DE', minFractionDigits: 2, showButtons: false });
+  assert.equal(input().value, '1.234,50');
+  teardown();
+  await render({ value: 1500, mode: 'currency', currency: 'USD', locale: 'en-US', showButtons: false });
+  assert.equal(input().value, '$1,500.00');
+  teardown();
+  const seen = [];
+  await render({ prefix: 'Expires in ', suffix: ' days', showButtons: false, onInput: (d) => seen.push(d.value) });
+  const valueSetter = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, 'value').set;
+  valueSetter.call(input(), 'Expires in 12 days');
+  input().dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  await flush();
+  assert.deepEqual(seen, [12]);
+});
+
+test('BapsInputNumber layouts, step, clear, invalid, filled and readonly', async (t) => {
+  t.after(teardown);
+  const seen = [];
+  await render({ value: 1, buttonLayout: 'vertical', step: 0.25, onInput: (d) => seen.push(d.value) });
+  assert.deepEqual(buttons().map((b) => b.getAttribute('aria-label')), ['Increase value', 'Decrease value']);
+  assert.ok(document.querySelector('.baps-input-number__control--vertical'));
+  buttons()[0].click();
+  await flush();
+  assert.equal(seen.at(-1), 1.25);
+  teardown();
+  await render({ value: 3, buttonLayout: 'stacked' });
+  assert.ok(document.querySelector('.baps-input-number__buttons'));
+  teardown();
+  let cleared = false;
+  const cleared_values = [];
+  await render({ value: 7, showClear: true, invalid: true, variant: 'filled', showButtons: false, onClear: () => (cleared = true), onInput: (d) => cleared_values.push(d.value) });
+  assert.match(input().className, /p-invalid/);
+  assert.match(input().className, /p-variant-filled/);
+  assert.match(document.querySelector('.p-inputnumber').className, /p-invalid/);
+  document.querySelector('.p-inputnumber-clear-icon').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  await flush();
+  assert.equal(cleared, true);
+  assert.deepEqual(cleared_values, [null], 'controlled: reports null, the owner clears');
+  teardown();
+  await render({ value: 5, readOnly: true });
+  assert.equal(input().readOnly, true);
+  assert.ok(buttons().every((b) => b.disabled));
 });

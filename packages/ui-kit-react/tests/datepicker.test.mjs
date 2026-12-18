@@ -31,3 +31,21 @@ test('BapsDatepicker handles range transitions and renders an accessible inline 
   assert.match(html, /role="grid"/);
   assert.match(html, /aria-selected="true"/);
 });
+
+test('BapsDatepicker inputIcon replaces the calendar glyph inside the input', () => {
+  const custom = renderToStaticMarkup(
+    createElement(BapsDatepicker, {
+      ariaLabel: 'From',
+      showIcon: true,
+      iconDisplay: 'input',
+      inputIcon: createElement('b', { className: 'my-glyph' }),
+    }),
+  );
+  assert.match(custom, /<span class="p-datepicker-input-icon" aria-hidden="true"><b class="my-glyph"><\/b><\/span>/);
+
+  const fallback = renderToStaticMarkup(
+    createElement(BapsDatepicker, { ariaLabel: 'From', showIcon: true, iconDisplay: 'input' }),
+  );
+  assert.ok(fallback.includes('p-datepicker-input-icon'));
+  assert.ok(!fallback.includes('my-glyph'));
+});

@@ -84,7 +84,7 @@ export const avatarSnippets: Record<string, SnippetSet> = {
 </div>`,
     react: `${SETUP}
 
-const SIZES = ['xs', 's', 'm', 'l', 'xl', '2xl'];
+const SIZES = ['xs', 's', 'm', 'l', 'xl', '2xl'] as const;
 
 export function MyBkyGroupSizes() {
   return (
@@ -105,7 +105,7 @@ export function MyBkyGroupSizes() {
 }`,
     next: `${SETUP}
 
-const SIZES = ['xs', 's', 'm', 'l', 'xl', '2xl'];
+const SIZES = ['xs', 's', 'm', 'l', 'xl', '2xl'] as const;
 
 export default function MyBkyGroupSizes() {
   return (
@@ -145,7 +145,7 @@ export default function MyBkyGroupSizes() {
 </div>`,
     react: `${SETUP}
 
-const SIZES = ['xs', 's', 'm', 'l', 'xl', '2xl'];
+const SIZES = ['xs', 's', 'm', 'l', 'xl', '2xl'] as const;
 
 export function SamparkGroupSizes() {
   return (
@@ -166,7 +166,7 @@ export function SamparkGroupSizes() {
 }`,
     next: `${SETUP}
 
-const SIZES = ['xs', 's', 'm', 'l', 'xl', '2xl'];
+const SIZES = ['xs', 's', 'm', 'l', 'xl', '2xl'] as const;
 
 export default function SamparkGroupSizes() {
   return (
@@ -224,7 +224,7 @@ export default function SamparkGroupSizes() {
 </div>`,
     react: `${SETUP}
 
-const VARIANTS = ['primary', 'secondary', 'warning', 'success', 'error', 'info'];
+const VARIANTS = ['primary', 'secondary', 'warning', 'success', 'error', 'info'] as const;
 const SHAPES = ['initial', 'icon', 'image'];
 
 /* The Lucide user glyph at stroke-width 1.75, which is what
@@ -277,7 +277,7 @@ export function MyBkyStatuses() {
 
 /* No 'use client': this is markup. Put the image under /public and Next serves
    it from the same path. */
-const VARIANTS = ['primary', 'secondary', 'warning', 'success', 'error', 'info'];
+const VARIANTS = ['primary', 'secondary', 'warning', 'success', 'error', 'info'] as const;
 const SHAPES = ['initial', 'icon', 'image'];
 
 function UserIcon() {
@@ -329,7 +329,40 @@ export default function MyBkyStatuses() {
   // The meta's own args at the MyBKY defaults: initials in a circle. The
   // other inputs are at their defaults and are left off rather than written
   // out — size="m" and variant="primary" are what the component already does.
-  HtmlCss: {},
+  HtmlCss: {
+    primeng: `<!-- The plain classes, no component: initials in a circle. role="img" and
+     aria-label give it the name the initials only hint at. -->
+<span
+  class="baps-avatar-html baps-avatar-html--m baps-avatar-html--circle"
+  role="img"
+  aria-label="Aditya Tripathi"
+>AT</span>`,
+    react: `${SETUP}
+
+/* The plain classes, no component — for an avatar inside markup you already
+   own. Use BapsAvatar when it is a component. */
+export function Example() {
+  return (
+      <span
+        className="baps-avatar-html baps-avatar-html--m baps-avatar-html--circle"
+        role="img"
+        aria-label="Aditya Tripathi"
+      >AT</span>
+  );
+}`,
+    next: `${SETUP}
+
+/* No 'use client': plain markup. */
+export default function Example() {
+  return (
+      <span
+        className="baps-avatar-html baps-avatar-html--m baps-avatar-html--circle"
+        role="img"
+        aria-label="Aditya Tripathi"
+      >AT</span>
+  );
+}`,
+  },
 
   // The same three content modes as Types, but with no component at all —
   // `.baps-avatar-html` is the framework-free class, so this is the shape a

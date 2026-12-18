@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
+import { componentWrapperDecorator, moduleMetadata } from '@storybook/angular';
 import type { MegaMenuItem } from 'primeng/api';
 import { SharedModule } from 'primeng/api';
 import { BapsAvatar } from '../avatar/avatar.component';
@@ -73,6 +73,10 @@ const meta: Meta<BapsMegaMenu> = {
   component: BapsMegaMenu,
   decorators: [
     moduleMetadata({ imports: [BapsMegaMenu, BapsAvatar, SharedModule] }),
+    // The panel is absolutely positioned under the bar, and the docs canvas
+    // clips and scrolls whatever overflows it: an open Furniture panel (389px,
+    // measured 2026-12-18) showed one row. Padding reserves its room.
+    componentWrapperDecorator((story) => `<div style="padding-block-end: 25rem">${story}</div>`),
   ],
 };
 export default meta;

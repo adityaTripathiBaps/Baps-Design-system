@@ -187,8 +187,10 @@ export function BapsTable<T>({
   const body = (
     <tbody className="p-datatable-tbody">
       {rows.length === 0 ? (
-        <tr>
-          <td className="p-datatable-empty-message" colSpan={columns.length}>
+        // The class is on the row, as on PrimeNG's emptymessage row: every
+        // kit rule (centred text, Sampark's fill-the-body) keys off the tr.
+        <tr className="p-datatable-empty-message">
+          <td colSpan={columns.length}>
             {emptyMessage}
           </td>
         </tr>

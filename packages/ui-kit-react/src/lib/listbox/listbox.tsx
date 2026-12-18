@@ -12,6 +12,7 @@ import {
   type SyntheticEvent,
   useId,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import { BapsAvatar } from '../avatar/avatar.js';
@@ -22,6 +23,10 @@ import {
   getOptionText,
 } from '../internal/collection.js';
 import type { BapsSelectBrand, BapsSelectOption } from '../select/select.js';
+
+/** PrimeNG's CheckIcon. */
+const CHECK_D =
+  'M4.86199 11.5948C4.78717 11.5923 4.71366 11.5745 4.64596 11.5426C4.57826 11.5107 4.51779 11.4652 4.46827 11.4091L0.753985 7.69483C0.683167 7.64891 0.623706 7.58751 0.580092 7.51525C0.536478 7.44299 0.509851 7.36177 0.502221 7.27771C0.49459 7.19366 0.506156 7.10897 0.536046 7.03004C0.565935 6.95111 0.613367 6.88 0.674759 6.82208C0.736151 6.76416 0.8099 6.72095 0.890436 6.69571C0.970973 6.67046 1.05619 6.66385 1.13966 6.67635C1.22313 6.68886 1.30266 6.72017 1.37226 6.76792C1.44186 6.81567 1.4997 6.8786 1.54141 6.95197L4.86199 10.2503L12.6397 2.49483C12.7444 2.42694 12.8689 2.39617 12.9932 2.40745C13.1174 2.41873 13.2343 2.47141 13.3251 2.55705C13.4159 2.64268 13.4753 2.75632 13.4938 2.87973C13.5123 3.00315 13.4888 3.1292 13.4271 3.23768L5.2557 11.4091C5.20618 11.4652 5.14571 11.5107 5.07801 11.5426C5.01031 11.5745 4.9368 11.5923 4.86199 11.5948Z';
 
 export interface BapsListboxOption<
   Value = string,
@@ -65,6 +70,29 @@ type BapsListboxBaseProps<Value> = BapsListboxNativeProps &
     brand?: BapsSelectBrand;
     listClassName?: string;
     maxHeight?: string;
+    /** A check before the selected option; pair with `highlightOnSelect={false}`. */
+    checkmark?: boolean;
+    /** Tint selected rows. Default true. */
+    highlightOnSelect?: boolean;
+    /** Alternate row shading. */
+    striped?: boolean;
+    /** Fill the width of the container. */
+    fluid?: boolean;
+    /** Render only the rows in view. Needs `virtualScrollItemSize` and `maxHeight`. */
+    virtualScroll?: boolean;
+    /** Row height in px for `virtualScroll`. */
+    virtualScrollItemSize?: number;
+    /** Drag rows to reorder; the new order goes to `onReorder`. */
+    dragdrop?: boolean;
+    onReorder?: (options: BapsListboxOption<Value>[]) => void;
+    /** Focus the selected (or first) option when the list takes focus. */
+    autoOptionFocus?: boolean;
+    /** Moving focus with the arrow keys also selects (single selection). */
+    selectOnFocus?: boolean;
+    /** The pointer moves the focus ring. Default true. */
+    focusOnHover?: boolean;
+    /** Shown when a filter query matches nothing. Default `emptyMessage`. */
+    emptyFilterMessage?: ReactNode;
     renderOption?: (
       option: BapsListboxOption<Value>,
       state: { active: boolean; selected: boolean },
@@ -163,6 +191,18 @@ export function BapsListbox<Value = string>(
     brand = 'mybky',
     listClassName,
     maxHeight,
+    checkmark = false,
+    highlightOnSelect = true,
+    striped = false,
+    fluid = false,
+    virtualScroll = false,
+    virtualScrollItemSize,
+    dragdrop = false,
+    onReorder,
+    autoOptionFocus = false,
+    selectOnFocus = false,
+    focusOnHover = true,
+    emptyFilterMessage,
     renderOption,
     onFilterChange,
     getFormValue = String,
@@ -249,13 +289,15 @@ export function BapsListbox<Value = string>(
     if (disabled) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      setActiveIndex((current) =>
-        findEnabledIndex(
-          collectionOptions,
-          current,
-          event.key === 'ArrowDown' ? 1 : -1,
-        ),
+      const next = findEnabledIndex(
+        collectionOptions,
+        activeIndex,
+        event.key === 'ArrowDown' ? 1 : -1,
       );
+      setActiveIndex(next);
+      scrollRowIntoView(next);
+      const option = flatOptions[next]?.option;
+      if (selectOnFocus && !multiple && option) commitOption(option, event);
       return;
     }
     if (event.key === 'Home' || event.key === 'End') {
@@ -294,8 +336,38 @@ export function BapsListbox<Value = string>(
     ...(maxHeight === undefined ? {} : { '--listbox-max-height': maxHeight }),
   };
 
+  // Virtual scroll: a fixed row height windows the list to what is in view.
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scrollTop, setScrollTop] = useState(0);
+  const rowSize = virtualScroll && virtualScrollItemSize ? virtualScrollItemSize : 0;
+  const viewport = Number.parseFloat(maxHeight ?? '') || 0;
+  const windowStart = rowSize ? Math.max(0, Math.floor(scrollTop / rowSize) - 5) : 0;
+  const windowEnd = rowSize
+    ? Math.min(flatOptions.length, windowStart + Math.ceil((viewport || 240) / rowSize) + 10)
+    : flatOptions.length;
+  const scrollRowIntoView = (index: number) => {
+    const container = containerRef.current;
+    if (!rowSize || !container || index < 0) return;
+    const top = index * rowSize;
+    if (top < container.scrollTop) container.scrollTop = top;
+    else if (top + rowSize > container.scrollTop + container.clientHeight)
+      container.scrollTop = top + rowSize - container.clientHeight;
+  };
+
+  // Drag and drop: HTML5 drag events reorder the flat option list.
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const dropAt = (to: number) => {
+    if (dragIndex === null || dragIndex === to) return;
+    const next = flatOptions.map((entry) => entry.option);
+    const [moved] = next.splice(dragIndex, 1);
+    if (moved) next.splice(to, 0, moved);
+    onReorder?.(next);
+  };
+
   let previousGroup: string | undefined;
-  const listItems = flatOptions.map((entry, index) => {
+  const visible = rowSize ? flatOptions.slice(windowStart, windowEnd) : flatOptions;
+  const listItems = visible.map((entry, offset) => {
+    const index = offset + windowStart;
     const { option, groupKey, groupLabel } = entry;
     const selected = isSelected(option);
     const active = index === activeIndex;
@@ -310,17 +382,39 @@ export function BapsListbox<Value = string>(
         aria-disabled={option.disabled || undefined}
         className={joinClassNames(
           'p-listbox-option',
-          selected && 'p-listbox-option-selected',
+          selected && highlightOnSelect && 'p-listbox-option-selected',
           active && 'p-focus',
           option.disabled && 'p-disabled',
         )}
+        style={rowSize ? { height: rowSize, boxSizing: 'border-box' } : undefined}
+        draggable={dragdrop && !disabled ? true : undefined}
+        onDragStart={dragdrop ? () => setDragIndex(index) : undefined}
+        onDragOver={dragdrop ? (event) => event.preventDefault() : undefined}
+        onDrop={
+          dragdrop
+            ? (event) => {
+                event.preventDefault();
+                dropAt(index);
+                setDragIndex(null);
+              }
+            : undefined
+        }
+        onDragEnd={dragdrop ? () => setDragIndex(null) : undefined}
         onPointerMove={() => {
-          if (!option.disabled) setActiveIndex(index);
+          if (focusOnHover && !option.disabled) setActiveIndex(index);
         }}
         onClick={(event) =>
           commitOption(option, event, event.ctrlKey || event.metaKey)
         }
       >
+        {checkmark &&
+          (selected ? (
+            <svg className="p-listbox-option-check-icon p-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
+              <path d={CHECK_D} fill="currentColor" />
+            </svg>
+          ) : (
+            <svg className="p-listbox-option-blank-icon p-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false" />
+          ))}
         {multiple && checkbox && (
           <span
             className={joinClassNames(
@@ -412,8 +506,11 @@ export function BapsListbox<Value = string>(
     <div
       className={joinClassNames(
         'p-listbox p-component',
+        striped && 'p-listbox-striped',
         disabled && 'p-disabled',
         invalid && 'p-invalid',
+        fluid && 'p-listbox-fluid',
+        dragIndex !== null && 'p-listbox-dragging',
         listClassName,
       )}
     >
@@ -443,7 +540,11 @@ export function BapsListbox<Value = string>(
           />
         </div>
       )}
-      <div className="p-listbox-list-container">
+      <div
+        className="p-listbox-list-container"
+        ref={containerRef}
+        onScroll={rowSize ? (event) => setScrollTop(event.currentTarget.scrollTop) : undefined}
+      >
         <ul
           id={listboxId}
           className="p-listbox-list"
@@ -462,10 +563,18 @@ export function BapsListbox<Value = string>(
               : undefined
           }
           onKeyDown={handleKeyDown}
+          onFocus={(event) => {
+            if (!autoOptionFocus || activeIndex >= 0 || event.target !== event.currentTarget) return;
+            const selectedIndex = flatOptions.findIndex((entry) => isSelected(entry.option) && !entry.option.disabled);
+            setActiveIndex(selectedIndex >= 0 ? selectedIndex : findEdgeEnabledIndex(collectionOptions, 'first'));
+          }}
+          style={rowSize ? { paddingTop: windowStart * rowSize, paddingBottom: (flatOptions.length - windowEnd) * rowSize } : undefined}
         >
           {listItems}
           {flatOptions.length === 0 && (
-            <li className="p-listbox-empty-message">{emptyMessage}</li>
+            <li className="p-listbox-empty-message">
+              {filter && query.trim() ? (emptyFilterMessage ?? emptyMessage) : emptyMessage}
+            </li>
           )}
         </ul>
       </div>

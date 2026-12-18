@@ -227,6 +227,15 @@ export type BapsAvatarSize = 'xs' | 's' | 'm' | 'l' | 'xl' | '2xl' | 'normal' | 
       background: transparent;
       border: none;
     }
+    /* With no border there is nothing for hover to recolour, and a photo
+       showed no hover at all (only the 0.12 lift shadow). The same hover
+       colour draws as a 1px ring outside the photo, so the box does not move. */
+    baps-avatar:hover .p-avatar.p-avatar-image {
+      box-shadow:
+        0 0 0 1px var(--baps-avatar-border-hover),
+        0 1px 4px 0 rgba(16, 24, 40, 0.12),
+        0 2px 4px 0 rgba(16, 24, 40, 0.06) !important;
+    }
 
     /* ── Dark, for the five variants above ──
        Each light variant is a pale SURFACE with mid-tone ink (success/10 fill,

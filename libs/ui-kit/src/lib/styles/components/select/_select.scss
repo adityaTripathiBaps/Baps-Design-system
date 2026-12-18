@@ -896,8 +896,10 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
 .p-cascadeselect-option .p-cascadeselect-option-content,
 .p-treeselect-overlay .p-tree-node-content,
 .p-autocomplete-option {
-  min-height: 48px !important;
-  padding: var(--select-option-padding-y, 0) var(--select-option-padding-x) !important;
+  /* Height comes from padding, not a pinned min-height (user call
+     2026-12-18): 15px + 18.2px line + 15px = the 48px MyBKY row, and a taller
+     row (two-line template, checkbox) grows instead of overflowing. */
+  padding: var(--select-option-padding-y, 0.9375rem) var(--select-option-padding-x) !important;
   border-radius: var(--select-option-radius) !important;
   color: var(--select-option-text) !important;
   font-size: 0.875rem !important;
@@ -941,6 +943,10 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
 .p-autocomplete-option.p-focus:not(.p-disabled),
 .p-cascadeselect-option:not(.p-disabled):hover
   > .p-cascadeselect-option-content,
+/* The open group path (PrimeNG's option-active): tinted like hover, so the
+   route to the selected leaf reads when the panel reopens. */
+.p-cascadeselect-option.p-cascadeselect-option-active:not(.p-cascadeselect-option-selected)
+  > .p-cascadeselect-option-content,
 .p-treeselect-overlay .p-tree-node-content:not(.p-disabled):hover {
   background: var(--p-primary-50, var(--select-option-active-bg)) !important;
   color: var(--select-option-text) !important;
@@ -953,6 +959,8 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
 .p-select-option[data-p-selected='true'],
 .p-multiselect-option.p-multiselect-option-selected,
 .p-autocomplete-option.p-autocomplete-option-selected,
+.p-cascadeselect-option.p-cascadeselect-option-selected
+  > .p-cascadeselect-option-content,
 .p-treeselect-overlay .p-tree-node-content.p-tree-node-selected {
   background: var(--p-primary-50, var(--select-option-active-bg)) !important;
   color: var(--select-option-selected-text) !important;
@@ -1317,4 +1325,22 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
 .p-multiselect-overlay .p-multiselect-list-container::-webkit-scrollbar-thumb {
   background: var(--color-mybky-mono-300, #e4ecf1);
   border-radius: 99px;
+}
+
+/* Loading spinner. React has no PrimeNG runtime CSS, so p-icon-spin has no
+   animation there; this gives both frameworks the same 2s turn PrimeNG uses. */
+:is(baps-select, .baps-select) .p-select-loading-icon.p-icon-spin {
+  animation: baps-select-spin 2s linear infinite;
+}
+
+@keyframes baps-select-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(baps-select, .baps-select) .p-select-loading-icon.p-icon-spin {
+    animation: none;
+  }
 }

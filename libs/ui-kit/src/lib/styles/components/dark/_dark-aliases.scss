@@ -63,9 +63,24 @@
   caret-color: var(--p-primary-color);
 }
 
+/* Fallbacks: a docs-only page (MDX, no Angular story) has no PrimeNG theme
+   vars, and an undefined var made this whole rule invalid, i.e. a transparent
+   selection on dark docs pages (measured 2026-12-18). */
 .baps-dark ::selection {
-  background: color-mix(in srgb, var(--p-primary-color), transparent 70%);
-  color: var(--p-text-color);
+  background: color-mix(
+    in srgb,
+    var(--p-primary-color, var(--color-mybky-primary-default)),
+    transparent 70%
+  );
+  color: var(--p-text-color, var(--color-mybky-dark-text-primary));
+}
+
+.baps-dark :is(.baps-ds-sampark, .baps-ds-sampark *)::selection {
+  background: color-mix(
+    in srgb,
+    var(--p-primary-color, var(--color-sampark-primary-60)),
+    transparent 70%
+  );
 }
 
 

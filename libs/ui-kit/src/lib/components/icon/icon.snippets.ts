@@ -216,7 +216,7 @@ export default function Sizes() {
 const SWATCHES = [
   ['var(--color-sampark-primary-default)', 'trash', 'Sampark maroon'],
   ['var(--color-mybky-primary-default)', 'info-circle', 'MyBKY blue'],
-];
+] as const;
 
 export function InheritsColour() {
   return (
@@ -238,7 +238,7 @@ export function InheritsColour() {
 const SWATCHES = [
   ['var(--color-sampark-primary-default)', 'trash', 'Sampark maroon'],
   ['var(--color-mybky-primary-default)', 'info-circle', 'MyBKY blue'],
-];
+] as const;
 
 export default function InheritsColour() {
   return (
@@ -310,11 +310,11 @@ export default function Example() {
     react: `${SETUP}
 
 import { useMemo, useState } from 'react';
-import { BapsIcon, type BapsIconName } from '@org/ui-kit-react';
+import { type BapsIconName } from '@org/ui-kit-react';
 
 // The names you actually use. Typed, so a renamed or misspelt glyph fails
 // the build rather than rendering an empty tile.
-const NAMES: BapsIconName[] = ['notification', 'user', 'trash', 'search'];
+const NAMES: BapsIconName[] = ['notification', 'user', 'trash', 'search-2'];
 
 export function IconGallery() {
   const [query, setQuery] = useState('');
@@ -367,13 +367,13 @@ export function IconGallery() {
 ${SETUP}
 
 import { useMemo, useState } from 'react';
-import { BapsIcon, type BapsIconName } from '@org/ui-kit-react';
+import { type BapsIconName } from '@org/ui-kit-react';
 
 /* 'use client': the filter is state and the copy button reaches for
    navigator.clipboard, neither of which exists on the server. The icons
    themselves are server-renderable — it is the gallery around them that is
    not. */
-const NAMES: BapsIconName[] = ['notification', 'user', 'trash', 'search'];
+const NAMES: BapsIconName[] = ['notification', 'user', 'trash', 'search-2'];
 
 export default function IconGallery() {
   const [query, setQuery] = useState('');

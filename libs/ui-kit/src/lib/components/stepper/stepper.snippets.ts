@@ -994,7 +994,7 @@ export function Wrapper() {
 
   return (
     <div style={{ width: '56rem', maxWidth: '100%' }}>
-      <BapsStepper value={current} onValueChange={setCurrent} brand="mybky">
+      <BapsStepper value={current} onValueChange={(next) => setCurrent(Number(next))} brand="mybky">
         <BapsStepList>
           <BapsStep value={1} label="Basic info" icon="info-circle" status="completed" />
           <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
@@ -1035,7 +1035,7 @@ export default function Wrapper() {
 
   return (
     <div style={{ width: '56rem', maxWidth: '100%' }}>
-      <BapsStepper value={current} onValueChange={setCurrent} brand="mybky">
+      <BapsStepper value={current} onValueChange={(next) => setCurrent(Number(next))} brand="mybky">
         <BapsStepList>
           <BapsStep value={1} label="Basic info" icon="info-circle" status="completed" />
           <BapsStep value={2} label="Eligibility" icon="checklist" required={true} />
@@ -1089,7 +1089,7 @@ export function WrapperNumbered() {
 
   return (
     <div style={{ width: '40rem', maxWidth: '100%' }}>
-      <BapsStepper value={current} onValueChange={setCurrent} brand="mybky">
+      <BapsStepper value={current} onValueChange={(next) => setCurrent(Number(next))} brand="mybky">
         <BapsStepList>
           <BapsStep value={1} label="Details" />
           <BapsStep value={2} label="Departments" />
@@ -1122,7 +1122,7 @@ export default function WrapperNumbered() {
 
   return (
     <div style={{ width: '40rem', maxWidth: '100%' }}>
-      <BapsStepper value={current} onValueChange={setCurrent} brand="mybky">
+      <BapsStepper value={current} onValueChange={(next) => setCurrent(Number(next))} brand="mybky">
         <BapsStepList>
           <BapsStep value={1} label="Details" />
           <BapsStep value={2} label="Departments" />

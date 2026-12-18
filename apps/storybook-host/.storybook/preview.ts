@@ -517,6 +517,23 @@ const preview: Preview = {
     comparison: false,
   },
   parameters: {
+    // ── Viewport: the kit's own breakpoints, not Storybook's phone models ─
+    //
+    // Every @media rule in libs/ui-kit is max-width and 767px is the shared
+    // split (navbar, toolbar, internal navbar, Sampark drawer) — see
+    // Foundations › Grid & Layout. 320 is the WCAG 1.4.10 reflow width; 1024
+    // and 1440 bracket the admin layout. Each preset sits on one side of a
+    // real rule, so switching presets shows an actual layout change.
+    viewport: {
+      viewports: {
+        reflow: { name: 'Reflow — 320', styles: { width: '320px', height: '640px' }, type: 'mobile' },
+        mobile: { name: 'Mobile — 375', styles: { width: '375px', height: '812px' }, type: 'mobile' },
+        mobileMax: { name: 'Mobile max — 767', styles: { width: '767px', height: '1024px' }, type: 'mobile' },
+        tablet: { name: 'Tablet — 768', styles: { width: '768px', height: '1024px' }, type: 'tablet' },
+        laptop: { name: 'Laptop — 1024', styles: { width: '1024px', height: '768px' }, type: 'desktop' },
+        desktop: { name: 'Desktop — 1440', styles: { width: '1440px', height: '900px' }, type: 'desktop' },
+      },
+    },
     // ── Actions: why there is NO argTypesRegex here ──────────────────────
     //
     // `actions: { argTypesRegex: … }` is the usual one-line way to make every

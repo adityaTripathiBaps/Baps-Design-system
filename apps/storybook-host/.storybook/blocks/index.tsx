@@ -19,6 +19,7 @@
 import React, { useEffect, useState } from 'react';
 import { Canvas, Controls, Source, useOf } from '@storybook/blocks';
 import { INTERACTIVE_NOTE, setFramework, useFramework, useRegisterSnippets, type PromptFramework } from './prompt';
+import { GENERATED_CUSTOM } from '../../../../libs/ui-kit/src/lib/docs/custom-snippets.generated';
 
 /** Source only accepts the languages Prism is loaded for, so mirror its type. */
 type SourceLanguage = React.ComponentProps<typeof Source>['language'];
@@ -439,7 +440,7 @@ const LANGUAGE: Record<string, SourceLanguage> = {
 
 export const FrameworkTabs = ({
   of,
-  snippets,
+  snippets: authored,
   hideCustom,
 }: {
   of: unknown;
@@ -469,7 +470,19 @@ export const FrameworkTabs = ({
 
      useOf returns the resolved doc entry; a non-story target registers
      nothing, which is also what happens when snippets is undefined. */
-  const resolved = useOf(of as never) as { type?: string; story?: { id: string } };
+  const resolved = useOf(of as never) as {
+    type?: string;
+    story?: { id: string; parameters?: { fileName?: string } };
+  };
+  /* An example with a React block and no authored Custom markup gets the
+     markup its React block renders (tools/gen-custom-snippets.mjs; drift
+     checked by tools/check-custom-drift.mjs). Authored markup always wins. */
+  const snippets = React.useMemo(() => {
+    if (!authored || authored.custom !== undefined || resolved.type !== 'story') return authored;
+    const dir = resolved.story?.parameters?.fileName?.match(/components\/([^/]+)\/[^/]+\.stories\.ts$/)?.[1];
+    const custom = dir ? GENERATED_CUSTOM[dir]?.[resolved.story?.id.split('--')[1] ?? ''] : undefined;
+    return custom ? { ...authored, custom } : authored;
+  }, [authored, resolved]);
   const registered = React.useMemo(
     () => snippets && { ...snippets, customIsSource: !hideCustom && !snippets.custom },
     [snippets, hideCustom],

@@ -72,7 +72,7 @@ export const indicatorSnippets: Record<string, SnippetSet> = {
 </div>`,
     react: `${SETUP}
 
-const SIZES = ['s', 'm', 'l', 'xl'];
+const SIZES = ['s', 'm', 'l', 'xl'] as const;
 
 export function NotificationCounts({ count = 3 }) {
   return (
@@ -93,7 +93,7 @@ export function NotificationCounts({ count = 3 }) {
 }`,
     next: `${SETUP}
 
-const SIZES = ['s', 'm', 'l', 'xl'];
+const SIZES = ['s', 'm', 'l', 'xl'] as const;
 
 export default function NotificationCounts({ count = 3 }) {
   return (
@@ -154,7 +154,7 @@ export default function NotificationCounts({ count = 3 }) {
 </div>`,
     react: `${SETUP}
 
-const SIZES = ['m', 'l', 'xl'];
+const SIZES = ['m', 'l', 'xl'] as const;
 
 /* stroke-width 3, not the icon set's 1.75: an indicator is small enough that
    the thinner stroke disappears. */
@@ -184,7 +184,7 @@ export function IconBadge() {
 }`,
     next: `${SETUP}
 
-const SIZES = ['m', 'l', 'xl'];
+const SIZES = ['m', 'l', 'xl'] as const;
 
 const Tick = () => (
   <svg
@@ -271,8 +271,8 @@ export default function IconBadge() {
 </div>`,
     react: `${SETUP}
 
-const SEVERITIES = ['success', 'error', 'info', 'warning', 'grey'];
-const SIZES = ['s', 'm', 'l', 'xl'];
+const SEVERITIES = ['success', 'error', 'info', 'warning', 'grey'] as const;
+const SIZES = ['s', 'm', 'l', 'xl'] as const;
 
 export function StatusDot() {
   return (
@@ -290,8 +290,8 @@ export function StatusDot() {
 }`,
     next: `${SETUP}
 
-const SEVERITIES = ['success', 'error', 'info', 'warning', 'grey'];
-const SIZES = ['s', 'm', 'l', 'xl'];
+const SEVERITIES = ['success', 'error', 'info', 'warning', 'grey'] as const;
+const SIZES = ['s', 'm', 'l', 'xl'] as const;
 
 export default function StatusDot() {
   return (
@@ -371,56 +371,12 @@ export default function WithRing() {
 <baps-indicator class="baps-indicator--error baps-indicator--m"><span class="baps-indicator__inner" aria-hidden="true"></span></baps-indicator>`,
     react: `${SETUP}
 
-/* One component for every variant on this page. Each input is a class, so
-   this is a join rather than a lookup table. */
-function Indicator({ severity = 'error', size = 'm', ring, text, disabled, label, children }) {
-  const cls = [
-    'baps-indicator',
-    \`baps-indicator--\${severity}\`,
-    \`baps-indicator--\${size}\`,
-    ring && 'baps-indicator--ring',
-    text && 'baps-indicator--text',
-    disabled && 'baps-indicator--disabled',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  return (
-    <baps-indicator className={cls} role={label ? 'status' : undefined} aria-label={label}>
-      <span className="baps-indicator__inner" aria-hidden={label ? undefined : true}>
-        {children}
-      </span>
-    </baps-indicator>
-  );
-}
-
 export function Example() {
   return <BapsIndicator severity="error" size="m" />;
 }`,
     next: `${SETUP}
 
 /* No 'use client': an indicator is markup. */
-function Indicator({ severity = 'error', size = 'm', ring, text, disabled, label, children }) {
-  const cls = [
-    'baps-indicator',
-    \`baps-indicator--\${severity}\`,
-    \`baps-indicator--\${size}\`,
-    ring && 'baps-indicator--ring',
-    text && 'baps-indicator--text',
-    disabled && 'baps-indicator--disabled',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  return (
-    <baps-indicator className={cls} role={label ? 'status' : undefined} aria-label={label}>
-      <span className="baps-indicator__inner" aria-hidden={label ? undefined : true}>
-        {children}
-      </span>
-    </baps-indicator>
-  );
-}
-
 export default function Example() {
   return <BapsIndicator severity="error" size="m" />;
 }`,

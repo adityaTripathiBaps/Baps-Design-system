@@ -167,7 +167,6 @@ export const formFieldSnippets: Record<string, SnippetSet> = {
     </BapsIconField>`,
     ),
   },
-  // Angular only: a layout over existing field markup, with no React example yet.
   SamparkHorizontal: {
     primeng: `<div class="field field--horizontal">
   <label for="name">User name <span class="p-error">*</span></label>
@@ -183,8 +182,67 @@ export const formFieldSnippets: Record<string, SnippetSet> = {
   </div>
   <small class="input-hint">Shown on your profile.</small>
 </div>`,
+    react: `${setupFor('input', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsIcon, BapsInputText, BapsLink } from '@org/ui-kit-react';
+
+export function SamparkHorizontal() {
+  const [name, setName] = useState('');
+
+  return (
+    <div className="baps-ds-sampark">
+      <div className="field field--horizontal">
+        <label htmlFor="name">
+          User name <span className="p-error">*</span>
+        </label>
+        <div className="field__control">
+          <BapsIcon className="field__icon" name="user" size="sm" />
+          <BapsInputText id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={200} />
+          <span className="field__actions">
+            <BapsLink href="#">Edit</BapsLink>
+            <span className="field__divider" aria-hidden="true" />
+            <BapsLink href="#">Reset</BapsLink>
+          </span>
+          <span className="input-char-count">{name.length} / 200</span>
+        </div>
+        <small className="input-hint">Shown on your profile.</small>
+      </div>
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${setupFor('input', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsIcon, BapsInputText, BapsLink } from '@org/ui-kit-react';
+
+export default function SamparkHorizontal() {
+  const [name, setName] = useState('');
+
+  return (
+    <div className="baps-ds-sampark">
+      <div className="field field--horizontal">
+        <label htmlFor="name">
+          User name <span className="p-error">*</span>
+        </label>
+        <div className="field__control">
+          <BapsIcon className="field__icon" name="user" size="sm" />
+          <BapsInputText id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={200} />
+          <span className="field__actions">
+            <BapsLink href="#">Edit</BapsLink>
+            <span className="field__divider" aria-hidden="true" />
+            <BapsLink href="#">Reset</BapsLink>
+          </span>
+          <span className="input-char-count">{name.length} / 200</span>
+        </div>
+        <small className="input-hint">Shown on your profile.</small>
+      </div>
+    </div>
+  );
+}`,
   },
-  // Angular only: a layout over existing field markup.
   SamparkInputShell: {
     primeng: `<div class="baps-input-shell">
   <baps-avatar class="baps-input-shell__avatar" label="GP" size="xs" shape="square" />
@@ -192,6 +250,42 @@ export const formFieldSnippets: Record<string, SnippetSet> = {
   <baps-icon class="baps-input-shell__chevron" name="down" [size]="10" />
   <span class="baps-input-shell__segment"><baps-toggleswitch size="xs" inputId="notify" /></span>
 </div>`,
+    react: `${setupFor('input', false, '@org/ui-kit-react/styles')}
+
+import { BapsAvatar, BapsIcon, BapsInputText, BapsToggleSwitch } from '@org/ui-kit-react';
+
+export function SamparkInputShell() {
+  return (
+    <div className="baps-ds-sampark">
+      <div className="baps-input-shell">
+        <BapsAvatar className="baps-input-shell__avatar" label="GP" size="xs" shape="square" brand="sampark" />
+        <BapsInputText aria-label="Owner" />
+        <BapsIcon className="baps-input-shell__chevron" name="down" size={10} />
+        <span className="baps-input-shell__segment">
+          <BapsToggleSwitch id="notify" toggleSize="xs" brand="sampark" aria-label="Notify owner" />
+        </span>
+      </div>
+    </div>
+  );
+}`,
+    next: `${setupFor('input', false, '@org/ui-kit-react/styles')}
+
+import { BapsAvatar, BapsIcon, BapsInputText, BapsToggleSwitch } from '@org/ui-kit-react';
+
+export default function SamparkInputShell() {
+  return (
+    <div className="baps-ds-sampark">
+      <div className="baps-input-shell">
+        <BapsAvatar className="baps-input-shell__avatar" label="GP" size="xs" shape="square" brand="sampark" />
+        <BapsInputText aria-label="Owner" />
+        <BapsIcon className="baps-input-shell__chevron" name="down" size={10} />
+        <span className="baps-input-shell__segment">
+          <BapsToggleSwitch id="notify" toggleSize="xs" brand="sampark" aria-label="Notify owner" />
+        </span>
+      </div>
+    </div>
+  );
+}`,
   },
   TextareaExample: {
     primeng: `<textarea bapsTextarea autoResize aria-label="Notes"></textarea>`,
@@ -212,11 +306,217 @@ export const formFieldSnippets: Record<string, SnippetSet> = {
   },
   Dropdowns: {
     primeng: `<p-select [options]="cities" optionLabel="name" placeholder="Select a city" />`,
+    react: `${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsDatepicker, BapsMultiSelect, BapsSelect } from '@org/ui-kit-react';
+
+const CITIES = [
+  { label: 'New York', value: 'NY' },
+  { label: 'Rome', value: 'RM' },
+  { label: 'London', value: 'LDN' },
+  { label: 'Istanbul', value: 'IST' },
+  { label: 'Paris', value: 'PRS' },
+];
+
+export function Dropdowns() {
+  const [city, setCity] = useState<string | null>(null);
+  const [cities, setCities] = useState<readonly string[]>([]);
+  const [date, setDate] = useState<Date | null>(null);
+
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, maxWidth: 560 }}>
+      <div className="field">
+        <label id="city-label">Default dropdown</label>
+        <BapsSelect ariaLabelledBy="city-label" options={CITIES} value={city} onValueChange={(v) => setCity(v)} placeholder="Select city" />
+      </div>
+      <div className="field">
+        <label id="cities-label">MultiSelect</label>
+        <BapsMultiSelect ariaLabelledBy="cities-label" options={CITIES} value={cities} onValueChange={(v) => setCities(v)} placeholder="Select cities" display="chip" />
+      </div>
+      <div className="field">
+        <label id="date-label">DatePicker</label>
+        <BapsDatepicker ariaLabelledBy="date-label" value={date} onValueChange={(v) => setDate(v)} showIcon placeholder="Select date" />
+      </div>
+      <div className="field">
+        <label id="disabled-label">Disabled dropdown</label>
+        <BapsSelect ariaLabelledBy="disabled-label" options={CITIES} defaultValue="NY" disabled />
+      </div>
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsDatepicker, BapsMultiSelect, BapsSelect } from '@org/ui-kit-react';
+
+const CITIES = [
+  { label: 'New York', value: 'NY' },
+  { label: 'Rome', value: 'RM' },
+  { label: 'London', value: 'LDN' },
+  { label: 'Istanbul', value: 'IST' },
+  { label: 'Paris', value: 'PRS' },
+];
+
+export default function Dropdowns() {
+  const [city, setCity] = useState<string | null>(null);
+  const [cities, setCities] = useState<readonly string[]>([]);
+  const [date, setDate] = useState<Date | null>(null);
+
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, maxWidth: 560 }}>
+      <div className="field">
+        <label id="city-label">Default dropdown</label>
+        <BapsSelect ariaLabelledBy="city-label" options={CITIES} value={city} onValueChange={(v) => setCity(v)} placeholder="Select city" />
+      </div>
+      <div className="field">
+        <label id="cities-label">MultiSelect</label>
+        <BapsMultiSelect ariaLabelledBy="cities-label" options={CITIES} value={cities} onValueChange={(v) => setCities(v)} placeholder="Select cities" display="chip" />
+      </div>
+      <div className="field">
+        <label id="date-label">DatePicker</label>
+        <BapsDatepicker ariaLabelledBy="date-label" value={date} onValueChange={(v) => setDate(v)} showIcon placeholder="Select date" />
+      </div>
+      <div className="field">
+        <label id="disabled-label">Disabled dropdown</label>
+        <BapsSelect ariaLabelledBy="disabled-label" options={CITIES} defaultValue="NY" disabled />
+      </div>
+    </div>
+  );
+}`,
   },
   SamparkDropdowns: {
     primeng: `<div class="baps-ds-sampark"><p-select [options]="cities" optionLabel="name" placeholder="Select a city" /></div>`,
+    react: `${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsDatepicker, BapsMultiSelect, BapsSelect } from '@org/ui-kit-react';
+
+const CITIES = [
+  { label: 'New York', value: 'NY' },
+  { label: 'Rome', value: 'RM' },
+  { label: 'London', value: 'LDN' },
+  { label: 'Istanbul', value: 'IST' },
+  { label: 'Paris', value: 'PRS' },
+];
+
+export function SamparkDropdowns() {
+  const [city, setCity] = useState<string | null>(null);
+  const [cities, setCities] = useState<readonly string[]>([]);
+  const [date, setDate] = useState<Date | null>(null);
+
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, maxWidth: 560 }}>
+      <div className="field">
+        <label id="city-label">Default dropdown</label>
+        <BapsSelect brand="sampark" ariaLabelledBy="city-label" options={CITIES} value={city} onValueChange={(v) => setCity(v)} placeholder="Select city" />
+      </div>
+      <div className="field">
+        <label id="cities-label">MultiSelect</label>
+        <BapsMultiSelect brand="sampark" ariaLabelledBy="cities-label" options={CITIES} value={cities} onValueChange={(v) => setCities(v)} placeholder="Select cities" display="chip" />
+      </div>
+      <div className="field">
+        <label id="date-label">DatePicker</label>
+        <BapsDatepicker brand="sampark" ariaLabelledBy="date-label" value={date} onValueChange={(v) => setDate(v)} showIcon placeholder="Select date" />
+      </div>
+      <div className="field">
+        <label id="disabled-label">Disabled dropdown</label>
+        <BapsSelect brand="sampark" ariaLabelledBy="disabled-label" options={CITIES} defaultValue="NY" disabled />
+      </div>
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsDatepicker, BapsMultiSelect, BapsSelect } from '@org/ui-kit-react';
+
+const CITIES = [
+  { label: 'New York', value: 'NY' },
+  { label: 'Rome', value: 'RM' },
+  { label: 'London', value: 'LDN' },
+  { label: 'Istanbul', value: 'IST' },
+  { label: 'Paris', value: 'PRS' },
+];
+
+export default function SamparkDropdowns() {
+  const [city, setCity] = useState<string | null>(null);
+  const [cities, setCities] = useState<readonly string[]>([]);
+  const [date, setDate] = useState<Date | null>(null);
+
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, maxWidth: 560 }}>
+      <div className="field">
+        <label id="city-label">Default dropdown</label>
+        <BapsSelect brand="sampark" ariaLabelledBy="city-label" options={CITIES} value={city} onValueChange={(v) => setCity(v)} placeholder="Select city" />
+      </div>
+      <div className="field">
+        <label id="cities-label">MultiSelect</label>
+        <BapsMultiSelect brand="sampark" ariaLabelledBy="cities-label" options={CITIES} value={cities} onValueChange={(v) => setCities(v)} placeholder="Select cities" display="chip" />
+      </div>
+      <div className="field">
+        <label id="date-label">DatePicker</label>
+        <BapsDatepicker brand="sampark" ariaLabelledBy="date-label" value={date} onValueChange={(v) => setDate(v)} showIcon placeholder="Select date" />
+      </div>
+      <div className="field">
+        <label id="disabled-label">Disabled dropdown</label>
+        <BapsSelect brand="sampark" ariaLabelledBy="disabled-label" options={CITIES} defaultValue="NY" disabled />
+      </div>
+    </div>
+  );
+}`,
   },
   SamparkDropdownSizes: {
     primeng: `<div class="baps-ds-sampark"><p-select size="small" [options]="cities" placeholder="Small" /></div>`,
+    react: `${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsDatepicker, BapsMultiSelect, BapsSelect } from '@org/ui-kit-react';
+
+const CITIES = [
+  { label: 'New York', value: 'NY' },
+  { label: 'Rome', value: 'RM' },
+  { label: 'London', value: 'LDN' },
+  { label: 'Istanbul', value: 'IST' },
+  { label: 'Paris', value: 'PRS' },
+];
+
+export function SamparkDropdownSizes() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 320 }}>
+      <BapsSelect brand="sampark" size="small" ariaLabel="City, small" options={CITIES} placeholder="Small (28px)" />
+      <BapsSelect brand="sampark" ariaLabel="City, default" options={CITIES} placeholder="Default (32px)" />
+      <BapsSelect brand="sampark" size="large" ariaLabel="City, large" options={CITIES} placeholder="Large (40px)" />
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsDatepicker, BapsMultiSelect, BapsSelect } from '@org/ui-kit-react';
+
+const CITIES = [
+  { label: 'New York', value: 'NY' },
+  { label: 'Rome', value: 'RM' },
+  { label: 'London', value: 'LDN' },
+  { label: 'Istanbul', value: 'IST' },
+  { label: 'Paris', value: 'PRS' },
+];
+
+export default function SamparkDropdownSizes() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 320 }}>
+      <BapsSelect brand="sampark" size="small" ariaLabel="City, small" options={CITIES} placeholder="Small (28px)" />
+      <BapsSelect brand="sampark" ariaLabel="City, default" options={CITIES} placeholder="Default (32px)" />
+      <BapsSelect brand="sampark" size="large" ariaLabel="City, large" options={CITIES} placeholder="Large (40px)" />
+    </div>
+  );
+}`,
   },
 };

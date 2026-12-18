@@ -159,9 +159,9 @@ const COLUMNS = [
 
 export function Example() {
   const [rows, setRows] = useState<Product[]>([]);
-  // fetchProducts() loads the rows the first time the content opens.
   const load = () => {
-    if (rows.length === 0) fetchProducts().then(setRows);
+    // Loads the rows the first time the content opens; swap in your own endpoint.
+    if (rows.length === 0) fetch('/api/products').then((r) => r.json() as Promise<Product[]>).then(setRows);
   };
   return (
     <BapsInplace

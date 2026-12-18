@@ -112,6 +112,12 @@ export default function SortPanel({ open, onOpenChange, onApply }) {
 
 import { BapsTableSortConfig } from '@org/ui-kit-react';
 
+const FIELDS = [
+  { key: 'name', label: 'Name' },
+  { key: 'centre', label: 'Centre' },
+  { key: 'updatedAt', label: 'Last updated' },
+];
+
 export function DefaultOnlyPanel({ open, onOpenChange }) {
   // No defaultRows at all — defaultSort alone seeds the list, and the row it
   // produces is locked, so it has no remove button.
@@ -129,6 +135,12 @@ export function DefaultOnlyPanel({ open, onOpenChange }) {
 ${SETUP}
 
 import { BapsTableSortConfig } from '@org/ui-kit-react';
+
+const FIELDS = [
+  { key: 'name', label: 'Name' },
+  { key: 'centre', label: 'Centre' },
+  { key: 'updatedAt', label: 'Last updated' },
+];
 
 export default function DefaultOnlyPanel({ open, onOpenChange }) {
   return (
@@ -150,6 +162,12 @@ export default function DefaultOnlyPanel({ open, onOpenChange }) {
 
 import { BapsTableSortConfig } from '@org/ui-kit-react';
 
+const FIELDS = [
+  { key: 'name', label: 'Name' },
+  { key: 'centre', label: 'Centre' },
+  { key: 'updatedAt', label: 'Last updated' },
+];
+
 export function EmptySortPanel({ open, onOpenChange }) {
   return (
     <BapsTableSortConfig
@@ -165,6 +183,12 @@ export function EmptySortPanel({ open, onOpenChange }) {
 ${SETUP}
 
 import { BapsTableSortConfig } from '@org/ui-kit-react';
+
+const FIELDS = [
+  { key: 'name', label: 'Name' },
+  { key: 'centre', label: 'Centre' },
+  { key: 'updatedAt', label: 'Last updated' },
+];
 
 export default function EmptySortPanel({ open, onOpenChange }) {
   return (
@@ -186,7 +210,14 @@ export default function EmptySortPanel({ open, onOpenChange }) {
 <baps-table-sort-config [(visible)]="sortOpen" [fields]="fields" [rows]="sortRows" />`,
     react: `${SETUP}
 
+import { useState } from 'react';
 import { BapsButton, BapsTableSortConfig } from '@org/ui-kit-react';
+
+const FIELDS = [
+  { key: 'name', label: 'Name' },
+  { key: 'centre', label: 'Centre' },
+  { key: 'updatedAt', label: 'Last updated' },
+];
 
 export function SortFromToolbar({ onApply }) {
   const [open, setOpen] = useState(false);
@@ -210,7 +241,14 @@ export function SortFromToolbar({ onApply }) {
 
 ${SETUP}
 
+import { useState } from 'react';
 import { BapsButton, BapsTableSortConfig } from '@org/ui-kit-react';
+
+const FIELDS = [
+  { key: 'name', label: 'Name' },
+  { key: 'centre', label: 'Centre' },
+  { key: 'updatedAt', label: 'Last updated' },
+];
 
 export default function SortFromToolbar({ onApply }) {
   const [open, setOpen] = useState(false);

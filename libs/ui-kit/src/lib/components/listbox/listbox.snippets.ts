@@ -35,6 +35,69 @@ export function Example() {
 const next = (source: string) =>
   `'use client';\n\n${source.replace('export function Example()', 'export default function Example()')}`;
 
+
+/* Airport examples, uncontrolled unless the example needs state. */
+const AIRPORT_SETUP = (state: boolean) => `${setupFor('listbox', false, '@org/ui-kit-react/styles')}
+
+${state ? "import { useState } from 'react';\n" : ''}import { BapsListbox${state ? ', type BapsListboxOption' : ''} } from '@org/ui-kit-react';
+
+const airports = [
+  { label: 'John F. Kennedy', value: 'JFK' },
+  { label: 'Heathrow', value: 'LHR' },
+  { label: 'Charles de Gaulle', value: 'CDG' },
+  { label: 'Frankfurt', value: 'FRA' },
+  { label: 'Schiphol', value: 'AMS' },
+];`;
+
+const airport = (name: string, body: string, state = false) => {
+  const src = `${AIRPORT_SETUP(state)}
+
+export function ${name}() {
+${body}
+}`;
+  return { react: src, next: next(src.replace(`export function ${name}()`, 'export function Example()')) };
+};
+
+const RX = {
+  Checkmark: airport('Checkmark', `  return <BapsListbox ariaLabel="Airport" options={airports} defaultValue="LHR" checkmark highlightOnSelect={false} />;`),
+  MultipleAndMetaKey: airport('MultipleAndMetaKey', `  return (
+    <>
+      <BapsListbox ariaLabel="Airports" options={airports} multiple metaKeySelection={false} />
+      <BapsListbox ariaLabel="Airports" options={airports} multiple metaKeySelection />
+    </>
+  );`),
+  VirtualScroll: airport('VirtualScroll', `  const items = Array.from({ length: 10000 }, (_, i) => ({ label: 'Item #' + i, value: i }));
+  return (
+    <BapsListbox
+      ariaLabel="Items"
+      options={items}
+      multiple
+      checkbox
+      filter
+      metaKeySelection={false}
+      virtualScroll
+      virtualScrollItemSize={40}
+      maxHeight="250px"
+      striped
+    />
+  );`),
+  DragDrop: airport('DragDrop', `  const [options, setOptions] = useState<BapsListboxOption[]>(airports);
+  return <BapsListbox ariaLabel="Airports" options={options} dragdrop onReorder={setOptions} />;`, true),
+  FocusBehavior: airport('FocusBehavior', `  return <BapsListbox ariaLabel="Airport" options={airports} autoOptionFocus selectOnFocus focusOnHover={false} />;`),
+  EmptyMessages: airport('EmptyMessages', `  return (
+    <>
+      <BapsListbox ariaLabel="Nothing" options={[]} emptyMessage="No airports yet" />
+      <BapsListbox ariaLabel="Airport" options={airports} filter emptyFilterMessage="No airport matches" />
+    </>
+  );`),
+  InvalidAndFluid: airport('InvalidAndFluid', `  return (
+    <>
+      <BapsListbox ariaLabel="Airport" options={airports} invalid />
+      <BapsListbox ariaLabel="Airport" options={airports} fluid />
+    </>
+  );`),
+};
+
 export const listboxSnippets: Record<string, SnippetSet> = {
   ListboxPlayground: {
     react: component('defaultValue="NY"'),
@@ -154,28 +217,35 @@ export function Example() {
 <baps-listbox ariaLabel="Disabled cities" [disabled]="true" [options]="cities" />`,
   },
   Checkmark: {
+    ...RX.Checkmark,
     primeng: `<baps-listbox ariaLabel="Airport" [options]="airports" optionLabel="label" optionValue="value" [checkmark]="true" [highlightOnSelect]="false" [(ngModel)]="selected" />`,
   },
   MultipleAndMetaKey: {
+    ...RX.MultipleAndMetaKey,
     primeng: `<baps-listbox ariaLabel="Airports" [options]="airports" optionLabel="label" optionValue="value" [multiple]="true" [metaKeySelection]="false" [(ngModel)]="selected" />
 <baps-listbox ariaLabel="Airports" [options]="airports" optionLabel="label" optionValue="value" [multiple]="true" [metaKeySelection]="true" [(ngModel)]="selectedWithMetaKey" />`,
   },
   VirtualScroll: {
+    ...RX.VirtualScroll,
     primeng: `<!-- items is a field on your component, e.g.
      items = Array.from({ length: 10000 }, (_, i) => ({ label: 'Item #' + i, value: i })) -->
 <baps-listbox ariaLabel="Items" [options]="items" optionLabel="label" optionValue="value" [multiple]="true" [checkbox]="true" [filter]="true" [metaKeySelection]="false" [virtualScroll]="true" [virtualScrollItemSize]="40" scrollHeight="250px" [striped]="true" [(ngModel)]="selected" />`,
   },
   DragDrop: {
+    ...RX.DragDrop,
     primeng: `<baps-listbox ariaLabel="Airports" [options]="airports" optionLabel="label" optionValue="value" [dragdrop]="true" [(ngModel)]="selected" />`,
   },
   FocusBehavior: {
+    ...RX.FocusBehavior,
     primeng: `<baps-listbox ariaLabel="Airport" [options]="airports" optionLabel="label" optionValue="value" [autoOptionFocus]="true" [selectOnFocus]="true" [focusOnHover]="false" [(ngModel)]="selected" />`,
   },
   EmptyMessages: {
+    ...RX.EmptyMessages,
     primeng: `<baps-listbox ariaLabel="Airport" [options]="[]" emptyMessage="No airports yet" [(ngModel)]="selected" />
 <baps-listbox ariaLabel="Airport" [options]="airports" optionLabel="label" optionValue="value" [filter]="true" emptyFilterMessage="No airport matches" [(ngModel)]="selected" />`,
   },
   InvalidAndFluid: {
+    ...RX.InvalidAndFluid,
     primeng: `<baps-listbox ariaLabel="Airport" [options]="airports" optionLabel="label" optionValue="value" [invalid]="true" [(ngModel)]="selected" />
 <baps-listbox ariaLabel="Airport" [options]="airports" optionLabel="label" optionValue="value" [fluid]="true" [(ngModel)]="selected" />`,
   },

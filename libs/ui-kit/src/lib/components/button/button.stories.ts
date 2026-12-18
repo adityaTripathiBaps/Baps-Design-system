@@ -312,7 +312,7 @@ export const SamparkSizes: Story = {
         <baps-button brand="sampark" label="SM (28px)" size="small" />
         <baps-button brand="sampark" label="Default (32px)" />
         <baps-button brand="sampark" label="LG (36px)" size="large" />
-        <baps-button brand="sampark" label="XL (40px)" size="xlarge" />
+        <baps-button brand="sampark" label="XL (42px)" size="xlarge" />
       </div>
     `,
   }),

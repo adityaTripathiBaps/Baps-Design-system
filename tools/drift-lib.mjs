@@ -48,7 +48,7 @@ async function loadSnippets(file, exportName) {
 }
 
 /** The kit bundle as build-styles.mjs assembles it, minus the font file. */
-function kitCss() {
+export function kitCss() {
   const dirs = readdirSync(join(STYLES, 'components'), { withFileTypes: true })
     .filter((e) => e.isDirectory())
     .map((e) => e.name)
@@ -69,7 +69,7 @@ function kitCss() {
   ].join('\n');
 }
 
-function measure([parts, defaults]) {
+export function measure([parts, defaults]) {
   const out = {};
   for (const [name, sel, props] of parts) {
     out[name] = [...document.querySelectorAll(sel)].map((el) => {

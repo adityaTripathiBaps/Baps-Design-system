@@ -27,7 +27,7 @@ export type { SnippetSet };
 const SETUP = setupFor('popover', false, '@org/ui-kit-react/styles');
 
 export const popoverSnippets: Record<string, SnippetSet> = {
-  // Trigger plus panel. The trigger owns the open state in both frameworks.
+  // Trigger plus panel, opened through the ref as in Angular (#op).
   Default: {
     primeng: `<baps-button label="Details" (click)="op.toggle($event)" />
 <baps-popover #op>
@@ -35,55 +35,51 @@ export const popoverSnippets: Record<string, SnippetSet> = {
 </baps-popover>`,
     react: `${SETUP}
 
-import { BapsButton, BapsPopover } from '@org/ui-kit-react';
+import { useRef } from 'react';
+import { BapsButton, BapsPopover, type BapsPopoverRef } from '@org/ui-kit-react';
 
 export function SyncDetails() {
-  const [open, setOpen] = useState(false);
+  const op = useRef<BapsPopoverRef>(null);
 
+  // Like PrimeNG's #op.toggle($event): the click event anchors the panel.
   return (
-    <BapsPopover
-      visible={open}
-      onVisibleChange={setOpen}
-      trigger={
-        // aria-expanded and aria-haspopup belong on the trigger, not the
-        // panel: they describe what the button does.
-        <BapsButton severity="secondary" size="small" onClick={() => setOpen((v) => !v)}>
-          Details
-        </BapsButton>
-      }
-    >
-      <p>Last synced 4 minutes ago.</p>
-    </BapsPopover>
+    <>
+      <BapsButton severity="secondary" size="small" onClick={(e) => op.current?.toggle(e)}>
+        Details
+      </BapsButton>
+      <BapsPopover ref={op} ariaLabel="Sync details">
+        <p>Last synced 4 minutes ago.</p>
+      </BapsPopover>
+    </>
   );
 }`,
     next: `'use client';
 
 ${SETUP}
 
-import { BapsButton, BapsPopover } from '@org/ui-kit-react';
+import { useRef } from 'react';
+import { BapsButton, BapsPopover, type BapsPopoverRef } from '@org/ui-kit-react';
 
 /* 'use client': the panel is positioned at open time and portals. */
 export default function SyncDetails() {
-  const [open, setOpen] = useState(false);
+  const op = useRef<BapsPopoverRef>(null);
 
+  // Like PrimeNG's #op.toggle($event): the click event anchors the panel.
   return (
-    <BapsPopover
-      visible={open}
-      onVisibleChange={setOpen}
-      trigger={
-        <BapsButton severity="secondary" size="small" onClick={() => setOpen((v) => !v)}>
-          Details
-        </BapsButton>
-      }
-    >
-      <p>Last synced 4 minutes ago.</p>
-    </BapsPopover>
+    <>
+      <BapsButton severity="secondary" size="small" onClick={(e) => op.current?.toggle(e)}>
+        Details
+      </BapsButton>
+      <BapsPopover ref={op} ariaLabel="Sync details">
+        <p>Last synced 4 minutes ago.</p>
+      </BapsPopover>
+    </>
   );
 }`,
   },
 
-  // With actions. The buttons close the panel themselves — a popover that
-  // stays open after its own action looks broken.
+  // The buttons close the panel themselves: a popover that stays open after its
+  // own action looks broken.
   WithActions: {
     primeng: `<baps-popover #op>
   <p>Remove this karyakar from the assignment?</p>
@@ -92,95 +88,123 @@ export default function SyncDetails() {
 </baps-popover>`,
     react: `${SETUP}
 
-import { BapsButton, BapsPopover } from '@org/ui-kit-react';
+import { useRef } from 'react';
+import { BapsButton, BapsPopover, type BapsPopoverRef } from '@org/ui-kit-react';
 
-export function RemoveConfirm({ onRemove }) {
-  const [open, setOpen] = useState(false);
+export function RemoveConfirm() {
+  const op = useRef<BapsPopoverRef>(null);
 
-  // A confirmation that can be dismissed by clicking away is fine here
-  // BECAUSE walking away is the safe outcome. If the destructive path were
-  // the default, this would have to be a dialog.
+  // Dismissing by clicking away is fine here BECAUSE walking away is the safe
+  // outcome. If the destructive path were the default, this would be a dialog.
   return (
-    <BapsPopover
-      visible={open}
-      onVisibleChange={setOpen}
-      trigger={<BapsButton severity="secondary" size="small" onClick={() => setOpen(true)}>Remove</BapsButton>}
-    >
-      <p>Remove this karyakar from the assignment?</p>
-      <BapsButton severity="secondary" size="small" onClick={() => setOpen(false)}>
-        Cancel
-      </BapsButton>
-      <BapsButton severity="danger" size="small" onClick={() => { onRemove(); setOpen(false); }}>
+    <>
+      <BapsButton severity="secondary" size="small" onClick={(e) => op.current?.toggle(e)}>
         Remove
       </BapsButton>
-    </BapsPopover>
+      <BapsPopover ref={op} ariaLabel="Remove karyakar">
+        <p>Remove this karyakar from the assignment?</p>
+        <BapsButton severity="secondary" size="small" onClick={() => op.current?.hide()}>
+          Cancel
+        </BapsButton>
+        <BapsButton
+          severity="danger"
+          size="small"
+          onClick={() => {
+            console.log('removed');
+            op.current?.hide();
+          }}
+        >
+          Remove
+        </BapsButton>
+      </BapsPopover>
+    </>
   );
 }`,
     next: `'use client';
 
 ${SETUP}
 
-import { BapsButton, BapsPopover } from '@org/ui-kit-react';
+import { useRef } from 'react';
+import { BapsButton, BapsPopover, type BapsPopoverRef } from '@org/ui-kit-react';
 
-export default function RemoveConfirm({ onRemove }) {
-  const [open, setOpen] = useState(false);
+/* 'use client': the panel is positioned at open time and portals. */
+export default function RemoveConfirm() {
+  const op = useRef<BapsPopoverRef>(null);
 
+  // Dismissing by clicking away is fine here BECAUSE walking away is the safe
+  // outcome. If the destructive path were the default, this would be a dialog.
   return (
-    <BapsPopover
-      visible={open}
-      onVisibleChange={setOpen}
-      trigger={<BapsButton severity="secondary" size="small" onClick={() => setOpen(true)}>Remove</BapsButton>}
-    >
-      <p>Remove this karyakar from the assignment?</p>
-      <BapsButton severity="secondary" size="small" onClick={() => setOpen(false)}>Cancel</BapsButton>
-      <BapsButton severity="danger" size="small" onClick={() => { onRemove(); setOpen(false); }}>
+    <>
+      <BapsButton severity="secondary" size="small" onClick={(e) => op.current?.toggle(e)}>
         Remove
       </BapsButton>
-    </BapsPopover>
+      <BapsPopover ref={op} ariaLabel="Remove karyakar">
+        <p>Remove this karyakar from the assignment?</p>
+        <BapsButton severity="secondary" size="small" onClick={() => op.current?.hide()}>
+          Cancel
+        </BapsButton>
+        <BapsButton
+          severity="danger"
+          size="small"
+          onClick={() => {
+            console.log('removed');
+            op.current?.hide();
+          }}
+        >
+          Remove
+        </BapsButton>
+      </BapsPopover>
+    </>
   );
 }`,
   },
 
-  // Placement. The component flips the panel when the chosen side has no
-  // room, so a preference is a preference and not a promise.
+  // appendTo="body" keeps a clipped parent from cutting the panel off.
   Anchoring: {
     primeng: `<baps-popover #op appendTo="body" />`,
     react: `${SETUP}
 
-import { BapsButton, BapsPopover } from '@org/ui-kit-react';
+import { useRef } from 'react';
+import { BapsButton, BapsPopover, type BapsPopoverRef } from '@org/ui-kit-react';
 
-export function AnchoredPopover({ placement = 'bottom' }) {
-  const [open, setOpen] = useState(false);
+export function AnchoredPopover() {
+  const op = useRef<BapsPopoverRef>(null);
 
+  // appendTo="body" moves the panel out of a parent that clips (overflow
+  // hidden, a scrolling table) while it stays positioned under its trigger.
   return (
-    <BapsPopover
-      visible={open}
-      onVisibleChange={setOpen}
-      placement={placement}
-      trigger={<BapsButton severity="secondary" size="small" onClick={() => setOpen((v) => !v)}>Open</BapsButton>}
-    >
-      <p>Anchored to its trigger, flipped if the side runs out of room.</p>
-    </BapsPopover>
+    <>
+      <BapsButton severity="secondary" size="small" onClick={(e) => op.current?.toggle(e)}>
+        Open
+      </BapsButton>
+      <BapsPopover ref={op} appendTo="body" ariaLabel="Anchored panel">
+        <p>Anchored to its trigger, outside any clipping parent.</p>
+      </BapsPopover>
+    </>
   );
 }`,
     next: `'use client';
 
 ${SETUP}
 
-import { BapsButton, BapsPopover } from '@org/ui-kit-react';
+import { useRef } from 'react';
+import { BapsButton, BapsPopover, type BapsPopoverRef } from '@org/ui-kit-react';
 
-export default function AnchoredPopover({ placement = 'bottom' }) {
-  const [open, setOpen] = useState(false);
+/* 'use client': the panel is positioned at open time and portals. */
+export default function AnchoredPopover() {
+  const op = useRef<BapsPopoverRef>(null);
 
+  // appendTo="body" moves the panel out of a parent that clips (overflow
+  // hidden, a scrolling table) while it stays positioned under its trigger.
   return (
-    <BapsPopover
-      visible={open}
-      onVisibleChange={setOpen}
-      placement={placement}
-      trigger={<BapsButton severity="secondary" size="small" onClick={() => setOpen((v) => !v)}>Open</BapsButton>}
-    >
-      <p>Anchored to its trigger, flipped if the side runs out of room.</p>
-    </BapsPopover>
+    <>
+      <BapsButton severity="secondary" size="small" onClick={(e) => op.current?.toggle(e)}>
+        Open
+      </BapsButton>
+      <BapsPopover ref={op} appendTo="body" ariaLabel="Anchored panel">
+        <p>Anchored to its trigger, outside any clipping parent.</p>
+      </BapsPopover>
+    </>
   );
 }`,
   },

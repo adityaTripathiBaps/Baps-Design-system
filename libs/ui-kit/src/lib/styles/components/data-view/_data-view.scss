@@ -1,0 +1,97 @@
+/* =====================================================================
+   Canonical data-view skin shared by Angular (baps-dataview > p-dataview)
+   and React / Next (baps-data-view > .p-dataview, no PrimeNG CSS loaded).
+
+   Structure and geometry are PrimeNG v21's dataview CSS and tokens: no
+   frame on the root, a 0.75rem 1rem header with a bottom rule, a footer
+   with a top rule, paginator rules, and a centred loading mask. PrimeNG
+   painted it slate (#0f172a text, #cbd5e1 rules); the colours are the
+   kit's surface, text and border tokens instead, in both frameworks. The
+   mask is the shared rgba(0, 0, 0, 0.32) scrim with the kit's light mono
+   ink, as BlockUI's.
+   ===================================================================== */
+
+:is(baps-dataview, baps-data-view) .p-dataview {
+  --p-dataview-surface: var(--color-mybky-surface-card);
+  --p-dataview-text: var(--color-mybky-text-primary);
+  --p-dataview-rule: var(--color-mybky-border-default);
+
+  position: relative;
+  display: block;
+  border: 0 solid transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
+:is(baps-dataview, baps-data-view) .p-dataview:is(.baps-sampark, .baps-ds-sampark *) {
+  --p-dataview-surface: var(--color-sampark-surface-card);
+  --p-dataview-text: var(--color-sampark-text-primary);
+  --p-dataview-rule: var(--color-sampark-border-default);
+}
+
+:is(baps-dataview, baps-data-view) .p-dataview {
+  .p-dataview-header,
+  .p-dataview-footer {
+    background: var(--p-dataview-surface);
+    color: var(--p-dataview-text);
+    border-style: solid;
+    border-color: var(--p-dataview-rule);
+    padding: 0.75rem 1rem;
+    border-radius: 0;
+  }
+
+  .p-dataview-header {
+    border-width: 0 0 1px 0;
+  }
+
+  .p-dataview-footer {
+    border-width: 1px 0 0 0;
+  }
+
+  .p-dataview-content {
+    background: var(--p-dataview-surface);
+    color: var(--p-dataview-text);
+    border: 0 solid transparent;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .p-dataview-paginator-top {
+    border-style: solid;
+    border-color: var(--p-dataview-rule);
+    border-width: 0 0 1px 0;
+  }
+
+  .p-dataview-paginator-bottom {
+    border-style: solid;
+    border-color: var(--p-dataview-rule);
+    border-width: 1px 0 0 0;
+  }
+
+  .p-dataview-loading-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    background: var(--p-mask-background, rgba(0, 0, 0, 0.32));
+    color: var(--color-mybky-mono-100);
+  }
+
+  .p-dataview-loading-icon.p-icon-spin {
+    animation: baps-data-view-spin 2s linear infinite;
+  }
+}
+
+@keyframes baps-data-view-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(baps-dataview, baps-data-view) .p-dataview .p-dataview-loading-icon.p-icon-spin {
+    animation: none;
+  }
+}

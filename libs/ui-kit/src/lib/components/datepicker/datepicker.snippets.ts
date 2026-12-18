@@ -30,6 +30,22 @@ export function Example() {
   return <BapsDatepicker ariaLabel="Visit date" ${props} />;
 }`;
 
+const CUSTOM_INPUT_ICON = `${SETUP}
+
+import { BapsIcon } from '@org/ui-kit-react';
+
+export function Example() {
+  return (
+    <BapsDatepicker
+      brand="sampark"
+      ariaLabel="From"
+      showIcon
+      iconDisplay="input"
+      inputIcon={<BapsIcon name="calendar-add" size="inherit" />}
+    />
+  );
+}`;
+
 export const datepickerSnippets: Record<string, SnippetSet> = {
   Default: {
     react: example('inline'),
@@ -61,6 +77,9 @@ export const datepickerSnippets: Record<string, SnippetSet> = {
     <i class="pi pi-calendar-plus" (click)="clickCallBack($event)"></i>
   </ng-template>
 </baps-datepicker>`,
+    // inputIcon replaces the glyph; the field still opens on click and keyboard.
+    react: CUSTOM_INPUT_ICON,
+    next: next(CUSTOM_INPUT_ICON),
   },
   Constrained: {
     react: `${SETUP}
@@ -93,5 +112,7 @@ export function Example() {
   },
   SamparkToday: {
     primeng: `<baps-datepicker brand="sampark" ariaLabel="Today marker" [inline]="true" [(ngModel)]="value" />`,
+    react: example('brand="sampark" inline'),
+    next: next(example('brand="sampark" inline')),
   },
 };

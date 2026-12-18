@@ -97,7 +97,7 @@ The Playground carries the full input surface; each card after it isolates one a
 
 <DemoCard
   title="Sampark sizes"
-  description="28 / 32 / 36 / 40px. The XL step is a host-class rule — PrimeNG's token surface stops at lg."
+  description="28 / 32 / 36 / 42px. The XL step is a host-class rule — PrimeNG's token surface stops at lg."
   of={ButtonStories.SamparkSizes}
   snippets={buttonSnippets.SamparkSizes}
 />
@@ -189,7 +189,9 @@ Unlike most components here, Button has a real component-token tier: the Sampark
   ]}
 />
 
-**Why primary does not change in dark.** A filled button supplies its own ground, so the white-on-maroon pair is unaffected by what is behind it — unlike a text colour that sits directly on the page. The secondary treatment _is_ affected, because its background is close to the page, and it switches accordingly. This is the opposite of the gap documented on [Alert](?path=/docs/components-alert--docs), where a foreground colour was left unchanged over a ground that moved.
+### Why primary does not change in dark mode
+
+A filled button supplies its own ground, so the white-on-maroon pair is unaffected by what is behind it — unlike a text colour that sits directly on the page. The secondary treatment _is_ affected, because its background is close to the page, and it switches accordingly. This is the opposite of the gap documented on [Alert](?path=/docs/components-alert--docs), where a foreground colour was left unchanged over a ground that moved.
 
 ## Accessibility
 

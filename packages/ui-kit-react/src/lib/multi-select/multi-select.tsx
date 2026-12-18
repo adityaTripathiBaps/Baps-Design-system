@@ -78,6 +78,21 @@ export type BapsMultiSelectProps<Value = string> = BapsMultiSelectNativeProps &
     showToggleAll?: boolean;
     selectionLimit?: number;
     maxSelectedLabels?: number;
+    /**
+     * Values that stay selected: their options are disabled, Select All keeps
+     * them and every change re-adds them. Default none.
+     */
+    lockedValues?: readonly Value[];
+    /** Never let the selection go empty: the last selected option is disabled. */
+    keepOneSelected?: boolean;
+    /**
+     * `display="chip"` only: past `maxSelectedLabels`, keep that many chips and
+     * add a "+N" chip whose title lists the rest. A locked chip has no remove
+     * icon.
+     */
+    chipOverflow?: boolean;
+    /** Content below the options inside the panel, e.g. an action button. */
+    footer?: ReactNode;
     selectedItemsLabel?: string;
     display?: 'comma' | 'chip';
     resetFilterOnHide?: boolean;
@@ -134,6 +149,10 @@ export function BapsMultiSelect<Value = string>({
   showToggleAll = true,
   selectionLimit,
   maxSelectedLabels = 3,
+  lockedValues,
+  keepOneSelected = false,
+  chipOverflow = false,
+  footer,
   selectedItemsLabel = '{0} items selected',
   display = 'comma',
   resetFilterOnHide = false,
@@ -166,7 +185,23 @@ export function BapsMultiSelect<Value = string>({
   const [open, setOpen] = useState(false);
   const [focused, setFocused] = useState(false);
   const [query, setQuery] = useState('');
-  const optionEntries = useMemo(() => flattenCollection(options), [options]);
+  // Values the user may not deselect right now: lockedValues, plus the last
+  // selected value under keepOneSelected. Their options read as disabled.
+  const lockedNow = useMemo(() => {
+    const locked = [...(lockedValues ?? [])];
+    if (keepOneSelected && selectedValues.length === 1) locked.push(selectedValues[0] as Value);
+    return locked;
+  }, [lockedValues, keepOneSelected, selectedValues]);
+  const isLocked = (value: Value) => lockedNow.some((locked) => Object.is(locked, value));
+  const optionEntries = useMemo(
+    () =>
+      flattenCollection(options).map((entry) =>
+        lockedNow.some((locked) => Object.is(locked, entry.option.value))
+          ? { ...entry, option: { ...entry.option, disabled: true } }
+          : entry,
+      ),
+    [options, lockedNow],
+  );
   const allOptions = useMemo(
     () => optionEntries.map((entry) => entry.option),
     [optionEntries],
@@ -220,9 +255,17 @@ export function BapsMultiSelect<Value = string>({
   };
 
   const commitValue = (
-    next: readonly Value[],
+    requested: readonly Value[],
     event: SyntheticEvent<HTMLElement>,
   ) => {
+    let next = requested;
+    if (lockedValues?.length) {
+      const missing = lockedValues.filter((locked) => !next.some((value) => Object.is(value, locked)));
+      next = [...next, ...missing];
+    }
+    if (keepOneSelected && selectedValues.length && !next.length) {
+      next = [selectedValues[selectedValues.length - 1] as Value];
+    }
     if (controlledValue === undefined) setInternalValue(next);
     onValueChange?.(next, event);
   };
@@ -456,6 +499,7 @@ export function BapsMultiSelect<Value = string>({
                 )}
               </ul>
             </div>
+            {footer !== undefined ? <div className="p-multiselect-footer">{footer}</div> : null}
           </div>,
           overlay.portalTarget,
         )
@@ -519,14 +563,14 @@ export function BapsMultiSelect<Value = string>({
             {selectedOptions.length === 0
               ? placeholder
               : display === 'chip'
-                ? selectedOptions.map((option, index) => (
+                ? (chipOverflow ? selectedOptions.slice(0, maxSelectedLabels) : selectedOptions).map((option, index) => (
                     <span
                       className="p-multiselect-chip-item"
                       key={`${getOptionText(option)}-${index}`}
                     >
                       <span className="p-chip p-component">
                         <span className="p-chip-label">{option.label}</span>
-                        {!disabled && !readOnly && (
+                        {!disabled && !readOnly && !isLocked(option.value) && (
                           <button
                             type="button"
                             className="p-chip-remove-icon baps-selection-clear"
@@ -545,7 +589,21 @@ export function BapsMultiSelect<Value = string>({
                         )}
                       </span>
                     </span>
-                  ))
+                  )).concat(
+                    chipOverflow && selectedOptions.length > maxSelectedLabels
+                      ? [
+                          <span
+                            className="p-multiselect-chip-item baps-multi-select__overflow"
+                            key="overflow"
+                            title={selectedOptions.slice(maxSelectedLabels).map(getOptionText).join(', ')}
+                          >
+                            <span className="p-chip p-component">
+                              <span className="p-chip-label">+{selectedOptions.length - maxSelectedLabels}</span>
+                            </span>
+                          </span>,
+                        ]
+                      : [],
+                  )
                 : summary}
           </span>
         </span>

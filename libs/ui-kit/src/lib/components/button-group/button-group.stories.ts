@@ -24,6 +24,8 @@ export const Playground: Story = {
   args: { severity: 'primary', outlined: false, size: undefined },
   argTypes: {
     severity: {
+      description: 'Passed to every baps-button in the bar.',
+      table: { category: 'Applied to each baps-button (the group has no inputs)', type: { summary: 'BapsButton severity' } },
       control: 'select',
       options: [
         'primary',
@@ -36,7 +38,18 @@ export const Playground: Story = {
         'contrast',
       ],
     },
-    size: { control: 'select', options: [undefined, 'small', 'large'] },
+    size: {
+      description: 'Passed to every baps-button in the bar.',
+      table: { category: 'Applied to each baps-button (the group has no inputs)', type: { summary: "'small' | 'large'" }, defaultValue: { summary: 'default' } },
+      control: 'select',
+      options: ['default', 'small', 'large'],
+      mapping: { default: undefined },
+    },
+    outlined: {
+      description: 'Passed to every baps-button in the bar.',
+      table: { category: 'Applied to each baps-button (the group has no inputs)', type: { summary: 'boolean' } },
+      control: 'boolean',
+    },
   },
   render: (args) => ({
     props: args,
@@ -67,5 +80,45 @@ export const Outlined: Story = {
         <baps-button label="Week" outlined />
         <baps-button label="Month" outlined />
       </baps-button-group>`,
+  }),
+};
+
+/** MyBKY skin: the group with primary buttons, then secondary outlined. */
+export const MyBKYSkin: Story = {
+  name: 'MyBKY skin',
+  tags: ['!ds:sampark'],
+  render: () => ({
+    template: `<div style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start">
+        <baps-button-group>
+          <baps-button brand="mybky" label="Save" icon="check" />
+          <baps-button brand="mybky" label="Delete" icon="trash" />
+          <baps-button brand="mybky" label="Cancel" icon="x" />
+        </baps-button-group>
+        <baps-button-group>
+          <baps-button brand="mybky" label="Save" severity="secondary" outlined />
+          <baps-button brand="mybky" label="Delete" severity="secondary" outlined />
+          <baps-button brand="mybky" label="Cancel" severity="secondary" outlined />
+        </baps-button-group>
+      </div>`,
+  }),
+};
+
+/** Sampark skin: the same bars with brand="sampark" on each button. */
+export const SamparkSkin: Story = {
+  name: 'Sampark skin',
+  tags: ['!ds:mybky'],
+  render: () => ({
+    template: `<div style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start">
+        <baps-button-group>
+          <baps-button brand="sampark" label="Save" icon="check" />
+          <baps-button brand="sampark" label="Delete" icon="trash" />
+          <baps-button brand="sampark" label="Cancel" icon="x" />
+        </baps-button-group>
+        <baps-button-group>
+          <baps-button brand="sampark" label="Save" severity="secondary" outlined />
+          <baps-button brand="sampark" label="Delete" severity="secondary" outlined />
+          <baps-button brand="sampark" label="Cancel" severity="secondary" outlined />
+        </baps-button-group>
+      </div>`,
   }),
 };

@@ -153,7 +153,7 @@ const templates = [
   },
 ];
 
-const statusSeverity: Record<string, string | undefined> = {
+const statusSeverity: Record<string, BapsTagSeverity | undefined> = {
   Draft: undefined,
   Published: 'success',
   Archived: 'warn',
@@ -165,7 +165,7 @@ const statusSeverity: Record<string, string | undefined> = {
 // React BapsTable (a public-API decision, see the header), so the Angular
 // example's pinned name column and frozen-right actions are not reproduced.
 const COLUMNS = `
-const initialColumns = [
+const initialColumns: BapsTableColumnConfigColumn[] = [
   { key: 'name', label: 'Template name', locked: true, visible: true },
   { key: 'project', label: 'Project / Sampark type', visible: true },
   { key: 'scope', label: 'Location scope / level', visible: true },
@@ -193,6 +193,22 @@ const CELLS = {
   status: (row) => <BapsTag brand="sampark" value={row.status} severity={statusSeverity[row.status]} />,
 };
 `;
+
+/* ── Member data for the short examples (the same rows Default shows) ── */
+const MEMBER_COLUMNS = `
+const COLUMNS = [
+  { field: 'name', header: 'Name', sortable: true },
+  { field: 'centre', header: 'Centre', sortable: true },
+  { field: 'role', header: 'Role' },
+  { field: 'status', header: 'Status' },
+];`;
+
+const MEMBER_ROWS = `
+const ROWS = [
+  { name: 'Hiren Patel', centre: 'Edison', role: 'Coordinator', status: 'Active' },
+  { name: 'Anjali Shah', centre: 'Toronto', role: 'Volunteer', status: 'Active' },
+  { name: 'Rakesh Desai', centre: 'Houston', role: 'Lead', status: 'Inactive' },
+];`;
 
 export const tableSnippets: Record<string, SnippetSet> = {
   // Angular uses PrimeNG row-group templates plus BapsTable's controlled
@@ -225,15 +241,18 @@ export const tableSnippets: Record<string, SnippetSet> = {
     react: `${SETUP}
 
 import { BapsTable } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
+${MEMBER_ROWS}
 
 /* No grouping prop — see the note on this entry. Grouping in the caller keeps
    the table dumb and the collapsed state wherever it already lives. */
-export function GroupedProjects({ rows }) {
-  const groups = Object.groupBy(rows, (r) => r.centre);
+export function GroupedProjects({ rows = ROWS }) {
+  const groups = new Map();
+  for (const row of rows) groups.set(row.centre, [...(groups.get(row.centre) ?? []), row]);
 
   return (
     <>
-      {Object.entries(groups).map(([centre, groupRows]) => (
+      {[...groups].map(([centre, groupRows]) => (
         <section key={centre}>
           {/* A real heading, so the groups are navigable by landmark rather
               than only visible. */}
@@ -247,14 +266,17 @@ export function GroupedProjects({ rows }) {
     next: `${SETUP}
 
 import { BapsTable } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
+${MEMBER_ROWS}
 
 /* No 'use client': grouping is a pure transform and can run on the server. */
-export default function GroupedProjects({ rows }) {
-  const groups = Object.groupBy(rows, (r) => r.centre);
+export default function GroupedProjects({ rows = ROWS }) {
+  const groups = new Map();
+  for (const row of rows) groups.set(row.centre, [...(groups.get(row.centre) ?? []), row]);
 
   return (
     <>
-      {Object.entries(groups).map(([centre, groupRows]) => (
+      {[...groups].map(([centre, groupRows]) => (
         <section key={centre}>
           <h3>{centre}</h3>
           <BapsTable columns={COLUMNS} value={groupRows} />
@@ -282,17 +304,28 @@ export default function GroupedProjects({ rows }) {
 />`,
     react: `${SETUP}
 
-import { BapsButton, BapsPagination, BapsTable, BapsTableColumnConfig, BapsToolbar } from '@org/ui-kit-react';
+import { useState } from 'react';
+import { BapsButton, BapsPagination, BapsTable, BapsTableColumnConfig, BapsToolbar, type BapsTableColumnConfigColumn } from '@org/ui-kit-react';
+${MEMBER_ROWS}
 
-export function ListingPage({ rows, total }) {
-  const [columns, setColumns] = useState(ALL_COLUMNS);
+const ALL_COLUMNS = [
+  { key: 'name', label: 'Name', locked: true, visible: true },
+  { key: 'centre', label: 'Centre', visible: true },
+  { key: 'role', label: 'Role', visible: true },
+  { key: 'status', label: 'Status', visible: true },
+];
+
+export function ListingPage({ rows = ROWS, total = rows.length }) {
+  const [columns, setColumns] = useState<BapsTableColumnConfigColumn[]>(ALL_COLUMNS);
   const [configOpen, setConfigOpen] = useState(false);
   const [first, setFirst] = useState(0);
 
   // The table renders the columns the panel left visible. The panel stages
   // its own edits and only emits on Apply, so this state changes once per
   // Apply rather than once per toggle.
-  const visibleColumns = columns.filter((c) => c.visible !== false);
+  const visibleColumns = columns
+    .filter((c) => c.visible !== false)
+    .map((c) => ({ field: c.key, header: c.label }));
 
   return (
     <>
@@ -327,12 +360,21 @@ export function ListingPage({ rows, total }) {
 
 ${SETUP}
 
-import { BapsButton, BapsPagination, BapsTable, BapsTableColumnConfig, BapsToolbar } from '@org/ui-kit-react';
+import { useState } from 'react';
+import { BapsButton, BapsPagination, BapsTable, BapsTableColumnConfig, BapsToolbar, type BapsTableColumnConfigColumn } from '@org/ui-kit-react';
+${MEMBER_ROWS}
+
+const ALL_COLUMNS = [
+  { key: 'name', label: 'Name', locked: true, visible: true },
+  { key: 'centre', label: 'Centre', visible: true },
+  { key: 'role', label: 'Role', visible: true },
+  { key: 'status', label: 'Status', visible: true },
+];
 
 /* 'use client' for the panel and the page offset. The rows themselves can
    still be fetched on the server and passed in. */
-export default function ListingPage({ rows, total }) {
-  const [columns, setColumns] = useState(ALL_COLUMNS);
+export default function ListingPage({ rows = ROWS, total = rows.length }) {
+  const [columns, setColumns] = useState<BapsTableColumnConfigColumn[]>(ALL_COLUMNS);
   const [configOpen, setConfigOpen] = useState(false);
   const [first, setFirst] = useState(0);
 
@@ -345,7 +387,7 @@ export default function ListingPage({ rows, total }) {
       </BapsToolbar>
 
       <BapsTable
-        columns={columns.filter((c) => c.visible !== false)}
+        columns={columns.filter((c) => c.visible !== false).map((c) => ({ field: c.key, header: c.label }))}
         value={rows.slice(first, first + 10)}
       />
 
@@ -397,7 +439,12 @@ const LEVEL_COLUMNS = [
   { field: 'provider', header: 'Provider' },
 ];
 
-export function LevelsTable({ rows }) {
+const LEVEL_ROWS = [
+  { name: 'Edison', count: 12, provider: 'Mandir' },
+  { name: 'Robbinsville', count: 8, provider: 'Mandir' },
+];
+
+export function LevelsTable({ rows = LEVEL_ROWS }) {
   return <BapsTable columns={LEVEL_COLUMNS} value={rows} />;
 }`,
     next: `${SETUP}
@@ -406,7 +453,30 @@ import { BapsTable } from '@org/ui-kit-react';
 
 /* No 'use client': render functions run wherever the table does, and nothing
    here holds state. */
-export default function LevelsTable({ rows }) {
+const LEVEL_COLUMNS = [
+  {
+    field: 'name',
+    header: 'Location',
+    sortable: true,
+    // The BEM classes here are the shared stylesheet's, not this component's
+    // — .baps-table-cell and .baps-table-badge ship in table.css and work
+    // inside any cell.
+    body: (row) => (
+      <span className="baps-table-cell">
+        <span>{row.name}</span>
+        <span className="baps-table-badge">{row.count}</span>
+      </span>
+    ),
+  },
+  { field: 'provider', header: 'Provider' },
+];
+
+const LEVEL_ROWS = [
+  { name: 'Edison', count: 12, provider: 'Mandir' },
+  { name: 'Robbinsville', count: 8, provider: 'Mandir' },
+];
+
+export default function LevelsTable({ rows = LEVEL_ROWS }) {
   return <BapsTable columns={LEVEL_COLUMNS} value={rows} />;
 }`,
   },
@@ -443,18 +513,46 @@ const ASSIGNMENT_COLUMNS = [
   {
     field: 'status',
     header: 'Status',
-    body: (row) => <BapsTag label={row.status} severity={row.severity} />,
+    body: (row) => <BapsTag value={row.status} severity={row.severity} />,
   },
 ];
 
-export function AssignmentsTable({ rows }) {
+const ASSIGNMENTS = [
+  { name: 'Hiren Patel', initials: 'HP', status: 'Confirmed', severity: 'success' },
+  { name: 'Anjali Shah', initials: 'AS', status: 'Pending', severity: 'warn' },
+] as const;
+
+export function AssignmentsTable({ rows = ASSIGNMENTS }) {
   return <BapsTable columns={ASSIGNMENT_COLUMNS} value={rows} />;
 }`,
     next: `${SETUP}
 
-import { BapsTable } from '@org/ui-kit-react';
+import { BapsAvatar, BapsTable, BapsTag } from '@org/ui-kit-react';
 
-export default function AssignmentsTable({ rows }) {
+const ASSIGNMENT_COLUMNS = [
+  {
+    field: 'name',
+    header: 'Karyakar',
+    body: (row) => (
+      <span className="baps-table-cell">
+        <BapsAvatar label={row.initials} size="s" />
+        <span>{row.name}</span>
+      </span>
+    ),
+  },
+  {
+    field: 'status',
+    header: 'Status',
+    body: (row) => <BapsTag value={row.status} severity={row.severity} />,
+  },
+];
+
+const ASSIGNMENTS = [
+  { name: 'Hiren Patel', initials: 'HP', status: 'Confirmed', severity: 'success' },
+  { name: 'Anjali Shah', initials: 'AS', status: 'Pending', severity: 'warn' },
+] as const;
+
+export default function AssignmentsTable({ rows = ASSIGNMENTS }) {
   return <BapsTable columns={ASSIGNMENT_COLUMNS} value={rows} />;
 }`,
   },
@@ -466,9 +564,12 @@ export default function AssignmentsTable({ rows }) {
     primeng: `<baps-table [value]="rows" [paginator]="true" [rows]="10" [totalRecords]="total" />`,
     react: `${SETUP}
 
-import { BapsPagination, BapsTable } from '@org/ui-kit-react';
+import { useState } from 'react';
+import { BapsPagination, BapsTable, type BapsSortOrder } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
+${MEMBER_ROWS}
 
-export function PagedTable({ rows }) {
+export function PagedTable({ rows = ROWS }) {
   const [first, setFirst] = useState(0);
   const perPage = 10;
 
@@ -488,11 +589,14 @@ export function PagedTable({ rows }) {
 
 ${SETUP}
 
-import { BapsPagination, BapsTable } from '@org/ui-kit-react';
+import { useState } from 'react';
+import { BapsPagination, BapsTable, type BapsSortOrder } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
+${MEMBER_ROWS}
 
 /* 'use client' for the page offset. Lift it to a search param if the page
    should survive a refresh or be shareable. */
-export default function PagedTable({ rows }) {
+export default function PagedTable({ rows = ROWS }) {
   const [first, setFirst] = useState(0);
   const perPage = 10;
 
@@ -527,10 +631,13 @@ export default function PagedTable({ rows }) {
 />`,
     react: `${SETUP}
 
-import { BapsPagination, BapsTable } from '@org/ui-kit-react';
+import { useState } from 'react';
+import { BapsPagination, BapsTable, type BapsSortOrder } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
+${MEMBER_ROWS}
 
-export function ServerSortedTable({ rows, total, onQuery }) {
-  const [sort, setSort] = useState({ field: 'name', order: 1 });
+export function ServerSortedTable({ rows = ROWS, total = rows.length, onQuery }) {
+  const [sort, setSort] = useState<{ field: string; order: BapsSortOrder }>({ field: 'name', order: 1 });
   const [first, setFirst] = useState(0);
 
   // scrollHeight makes the header sticky: the container scrolls, the thead
@@ -545,7 +652,7 @@ export function ServerSortedTable({ rows, total, onQuery }) {
         onSort={(e) => {
           setSort(e);
           setFirst(0);
-          onQuery({ ...e, first: 0 });
+          onQuery?.({ ...e, first: 0 });
         }}
         scrollable
         scrollHeight="25rem"
@@ -556,7 +663,7 @@ export function ServerSortedTable({ rows, total, onQuery }) {
         totalRecords={total}
         onPageChange={(e) => {
           setFirst(e.first);
-          onQuery({ ...sort, first: e.first });
+          onQuery?.({ ...sort, first: e.first });
         }}
       />
     </>
@@ -566,12 +673,15 @@ export function ServerSortedTable({ rows, total, onQuery }) {
 
 ${SETUP}
 
-import { BapsPagination, BapsTable } from '@org/ui-kit-react';
+import { useState } from 'react';
+import { BapsPagination, BapsTable, type BapsSortOrder } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
+${MEMBER_ROWS}
 
 /* Sorting and paging both belong in the URL for a server-backed listing, so
    this is the component that should read searchParams in a real app. */
-export default function ServerSortedTable({ rows, total, onQuery }) {
-  const [sort, setSort] = useState({ field: 'name', order: 1 });
+export default function ServerSortedTable({ rows = ROWS, total = rows.length, onQuery }) {
+  const [sort, setSort] = useState<{ field: string; order: BapsSortOrder }>({ field: 'name', order: 1 });
   const [first, setFirst] = useState(0);
 
   return (
@@ -584,7 +694,7 @@ export default function ServerSortedTable({ rows, total, onQuery }) {
         onSort={(e) => {
           setSort(e);
           setFirst(0);
-          onQuery({ ...e, first: 0 });
+          onQuery?.({ ...e, first: 0 });
         }}
         scrollable
         scrollHeight="25rem"
@@ -670,6 +780,8 @@ export default function MemberTable() {
     react: `${SETUP}
 
 import { BapsTable } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
+${MEMBER_ROWS}
 
 export function CompactTable() {
   return <BapsTable columns={COLUMNS} value={ROWS} size="small" />;
@@ -677,6 +789,8 @@ export function CompactTable() {
     next: `${SETUP}
 
 import { BapsTable } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
+${MEMBER_ROWS}
 
 export default function CompactTable() {
   return <BapsTable columns={COLUMNS} value={ROWS} size="small" />;
@@ -690,6 +804,8 @@ export default function CompactTable() {
     react: `${SETUP}
 
 import { BapsTable } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
+${MEMBER_ROWS}
 
 export function LoadingTable({ loading }) {
   // aria-busy goes on the scroll container; the mask over it is decoration
@@ -699,6 +815,8 @@ export function LoadingTable({ loading }) {
     next: `${SETUP}
 
 import { BapsTable } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
+${MEMBER_ROWS}
 
 export default function LoadingTable({ loading }) {
   return <BapsTable columns={COLUMNS} value={ROWS} loading={loading} />;
@@ -716,6 +834,7 @@ export default function LoadingTable({ loading }) {
     react: `${SETUP}
 
 import { BapsTable } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
 
 export function EmptyTable() {
   // emptyMessage takes a node, so it can carry an illustration or a "clear
@@ -725,6 +844,7 @@ export function EmptyTable() {
     next: `${SETUP}
 
 import { BapsTable } from '@org/ui-kit-react';
+${MEMBER_COLUMNS}
 
 export default function EmptyTable() {
   return <BapsTable columns={COLUMNS} value={[]} emptyMessage="No results found" />;
@@ -788,6 +908,7 @@ export default function EmptyTable() {
 
 import { useState } from 'react';
 import { BapsButton, BapsTable, BapsTableColumnConfig, BapsTag } from '@org/ui-kit-react';
+import type { BapsTableColumnConfigColumn, BapsTagSeverity } from '@org/ui-kit-react';
 ${DATA}
 ${COLUMNS}
 export function WithColumnConfig() {
@@ -834,6 +955,7 @@ ${SETUP}
 
 import { useState } from 'react';
 import { BapsButton, BapsTable, BapsTableColumnConfig, BapsTag } from '@org/ui-kit-react';
+import type { BapsTableColumnConfigColumn, BapsTagSeverity } from '@org/ui-kit-react';
 ${DATA}
 ${COLUMNS}
 export default function WithColumnConfig() {

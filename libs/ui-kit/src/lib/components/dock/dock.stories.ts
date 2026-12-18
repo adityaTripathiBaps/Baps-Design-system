@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { moduleMetadata } from '@storybook/angular';
 import type { MenuItem } from 'primeng/api';
 import { SharedModule } from 'primeng/api';
@@ -71,4 +72,31 @@ export const Icons: Story = {
     },
     template: `<div style="${stage}"><baps-dock [model]="items" ariaLabel="Shortcuts" /></div>`,
   }),
+};
+
+/* ── Interactions ────────────────────────────────────────────────────────── */
+
+/** A click on an item reaches its `command`. */
+export const CommandInteraction: Story = {
+  name: 'Interaction — click runs the item command',
+  render: () => {
+    const state = { last: 'None' };
+    return {
+      props: {
+        state,
+        items: ['Home', 'Search', 'Settings'].map((label, i) => ({
+          label,
+          icon: ['pi pi-home', 'pi pi-search', 'pi pi-cog'][i],
+          command: () => (state.last = label),
+        })),
+      },
+      template: `<div style="${stage}"><baps-dock [model]="items" ariaLabel="Shortcuts" /></div>
+        <p>Last opened: {{ state.last }}</p>`,
+    };
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('menuitem', { name: 'Search' }));
+    await waitFor(() => expect(canvas.getByText('Last opened: Search')).toBeVisible());
+  },
 };

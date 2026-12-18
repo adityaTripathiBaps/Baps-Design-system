@@ -106,10 +106,25 @@ export default function ColumnPanel({ open, onOpenChange, onApply }) {
 <baps-table-column-config [(visible)]="configOpen" [columns]="columns" />`,
     react: `${SETUP}
 
-import { BapsButton, BapsTable, BapsTableColumnConfig } from '@org/ui-kit-react';
+import { useState } from 'react';
+import { BapsButton, BapsTable, BapsTableColumnConfig, type BapsTableColumnConfigColumn } from '@org/ui-kit-react';
 
-export function ColumnsFromToolbar({ rows }) {
-  const [columns, setColumns] = useState(COLUMNS);
+const COLUMNS = [
+  { key: 'name', label: 'Name', locked: true },
+  { key: 'centre', label: 'Centre' },
+  { key: 'role', label: 'Role' },
+  { key: 'email', label: 'Email', visible: false },
+  { key: 'region', label: 'Region', frozen: true },
+  { key: 'actions', label: 'Actions', locked: true, end: true },
+];
+
+const ROWS = [
+  { name: 'Hiren Patel', centre: 'Edison', role: 'Coordinator', email: 'hiren@example.org', region: 'NE' },
+  { name: 'Anjali Shah', centre: 'Toronto', role: 'Volunteer', email: 'anjali@example.org', region: 'CA' },
+];
+
+export function ColumnsFromToolbar({ rows = ROWS }) {
+  const [columns, setColumns] = useState<BapsTableColumnConfigColumn[]>(COLUMNS);
   const [open, setOpen] = useState(true);
 
   return (
@@ -121,7 +136,7 @@ export function ColumnsFromToolbar({ rows }) {
       {/* visible !== false, not visible === true: a column with no visible
           flag is shown, which is what makes the flag optional. */}
       <BapsTable
-        columns={columns.filter((c) => c.visible !== false)}
+        columns={columns.filter((c) => c.visible !== false).map((c) => ({ field: c.key, header: c.label }))}
         value={rows}
       />
 
@@ -138,10 +153,25 @@ export function ColumnsFromToolbar({ rows }) {
 
 ${SETUP}
 
-import { BapsButton, BapsTable, BapsTableColumnConfig } from '@org/ui-kit-react';
+import { useState } from 'react';
+import { BapsButton, BapsTable, BapsTableColumnConfig, type BapsTableColumnConfigColumn } from '@org/ui-kit-react';
 
-export default function ColumnsFromToolbar({ rows }) {
-  const [columns, setColumns] = useState(COLUMNS);
+const COLUMNS = [
+  { key: 'name', label: 'Name', locked: true },
+  { key: 'centre', label: 'Centre' },
+  { key: 'role', label: 'Role' },
+  { key: 'email', label: 'Email', visible: false },
+  { key: 'region', label: 'Region', frozen: true },
+  { key: 'actions', label: 'Actions', locked: true, end: true },
+];
+
+const ROWS = [
+  { name: 'Hiren Patel', centre: 'Edison', role: 'Coordinator', email: 'hiren@example.org', region: 'NE' },
+  { name: 'Anjali Shah', centre: 'Toronto', role: 'Volunteer', email: 'anjali@example.org', region: 'CA' },
+];
+
+export default function ColumnsFromToolbar({ rows = ROWS }) {
+  const [columns, setColumns] = useState<BapsTableColumnConfigColumn[]>(COLUMNS);
   const [open, setOpen] = useState(true);
 
   return (
@@ -149,7 +179,7 @@ export default function ColumnsFromToolbar({ rows }) {
       <BapsButton severity="secondary" size="small" onClick={() => setOpen(true)}>
         Fields
       </BapsButton>
-      <BapsTable columns={columns.filter((c) => c.visible !== false)} value={rows} />
+      <BapsTable columns={columns.filter((c) => c.visible !== false).map((c) => ({ field: c.key, header: c.label }))} value={rows} />
       <BapsTableColumnConfig
         visible={open}
         onVisibleChange={setOpen}
@@ -174,6 +204,15 @@ export default function ColumnsFromToolbar({ rows }) {
 
 import { BapsTableColumnConfig } from '@org/ui-kit-react';
 
+const COLUMNS = [
+  { key: 'name', label: 'Name', locked: true },
+  { key: 'centre', label: 'Centre' },
+  { key: 'role', label: 'Role' },
+  { key: 'email', label: 'Email', visible: false },
+  { key: 'region', label: 'Region', frozen: true },
+  { key: 'actions', label: 'Actions', locked: true, end: true },
+];
+
 export function NoPinPanel({ open, onOpenChange }) {
   return (
     <BapsTableColumnConfig
@@ -189,6 +228,15 @@ export function NoPinPanel({ open, onOpenChange }) {
 ${SETUP}
 
 import { BapsTableColumnConfig } from '@org/ui-kit-react';
+
+const COLUMNS = [
+  { key: 'name', label: 'Name', locked: true },
+  { key: 'centre', label: 'Centre' },
+  { key: 'role', label: 'Role' },
+  { key: 'email', label: 'Email', visible: false },
+  { key: 'region', label: 'Region', frozen: true },
+  { key: 'actions', label: 'Actions', locked: true, end: true },
+];
 
 export default function NoPinPanel({ open, onOpenChange }) {
   return (

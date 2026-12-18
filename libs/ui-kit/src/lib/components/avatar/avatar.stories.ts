@@ -33,10 +33,20 @@ const meta: Meta<BapsAvatar> = {
   // without it the id would follow the title to components-media-avatar.
   id: 'components-avatar',
   parameters: {
-    design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/yY5bmcEifXbcCwhauoiy6Y/?node-id=22465-97983',
-    },
+    // Both brands' frames, as tabs in the Design panel: a single MyBKY link
+    // showed the MyBKY frame with the Sampark toolbar brand selected.
+    design: [
+      {
+        name: 'MyBKY',
+        type: 'figma',
+        url: 'https://www.figma.com/design/yY5bmcEifXbcCwhauoiy6Y/?node-id=22465-97983',
+      },
+      {
+        name: 'Sampark',
+        type: 'figma',
+        url: 'https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/?node-id=13197-90187',
+      },
+    ],
   },
   // Design-system availability — drives the sidebar filter in .storybook/manager.ts
   tags: ['ds:mybky', 'ds:sampark'],

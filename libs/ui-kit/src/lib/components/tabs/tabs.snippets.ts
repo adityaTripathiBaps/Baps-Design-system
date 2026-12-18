@@ -230,7 +230,7 @@ import { BapsTabs, BapsTabList, BapsTab } from '@org/ui-kit-react';
 // S 28px / 12px text, M 32px / 14px, L 42px / 16px for mobile. Omitting
 // size keeps the historic 14px box, which is deliberately none of the three.
 export function Sizes() {
-  return ['small', 'medium', 'large'].map((size) => (
+  return (['small', 'medium', 'large'] as const).map((size) => (
     <BapsTabs key={size} brand="sampark" size={size} defaultValue="0">
       <BapsTabList>
         <BapsTab value="0">Header I</BapsTab>
@@ -247,7 +247,7 @@ ${SETUP}
 import { BapsTabs, BapsTabList, BapsTab } from '@org/ui-kit-react';
 
 export default function Sizes() {
-  return ['small', 'medium', 'large'].map((size) => (
+  return (['small', 'medium', 'large'] as const).map((size) => (
     <BapsTabs key={size} brand="sampark" size={size} defaultValue="0">
       <BapsTabList>
         <BapsTab value="0">Header I</BapsTab>

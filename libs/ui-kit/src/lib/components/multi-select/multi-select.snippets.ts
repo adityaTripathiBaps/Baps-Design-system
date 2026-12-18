@@ -34,6 +34,92 @@ export function Example() {
 const next = (source: string) =>
   `'use client';\n\n${source.replace('export function Example()', 'export default function Example()')}`;
 
+
+/* Sampark examples with state, as [(ngModel)]. */
+const STATE_SETUP = (extra = '') => `${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsMultiSelect${extra} } from '@org/ui-kit-react';
+
+const cities = [
+  { label: 'Ahmedabad', value: 'AMD' },
+  { label: 'London', value: 'LDN' },
+  { label: 'Nairobi', value: 'NBO' },
+  { label: 'New Jersey', value: 'NJ' },
+  { label: 'Toronto', value: 'TOR' },
+];`;
+
+const stateful = (name: string, body: string, extra = '') => {
+  const src = `${STATE_SETUP(extra)}
+
+export function ${name}() {
+${body}
+}`;
+  return { react: src, next: next(src.replace(`export function ${name}()`, 'export function Example()')) };
+};
+
+const RM = {
+  ItemTemplate: stateful('ItemTemplate', `  const [selected, setSelected] = useState<readonly string[]>([]);
+  return (
+    <BapsMultiSelect
+      brand="sampark"
+      ariaLabel="Select cities"
+      options={cities}
+      value={selected}
+      onValueChange={setSelected}
+      renderOption={(option) => (
+        <span>
+          <strong>{option.value}</strong> · {option.label}
+        </span>
+      )}
+    />
+  );`),
+  LockedValues: stateful('LockedValues', `  const [locked, setLocked] = useState<readonly string[]>(['AMD', 'LDN']);
+  const [atLeastOne, setAtLeastOne] = useState<readonly string[]>(['LDN']);
+  return (
+    <>
+      <BapsMultiSelect brand="sampark" ariaLabel="Locked cities" display="chip" options={cities} lockedValues={['AMD']} value={locked} onValueChange={setLocked} />
+      <BapsMultiSelect brand="sampark" ariaLabel="At least one city" options={cities} keepOneSelected value={atLeastOne} onValueChange={setAtLeastOne} />
+    </>
+  );`),
+  ChipOverflow: stateful('ChipOverflow', `  const [selected, setSelected] = useState<readonly string[]>(['AMD', 'LDN', 'NBO', 'NJ']);
+  return (
+    <BapsMultiSelect
+      brand="sampark"
+      ariaLabel="Cities"
+      display="chip"
+      chipOverflow
+      maxSelectedLabels={2}
+      options={cities}
+      lockedValues={['AMD']}
+      value={selected}
+      onValueChange={setSelected}
+    />
+  );`),
+  SamparkScrimCatchesOutsideClick: stateful('SamparkScrimCatchesOutsideClick', `  // On a Sampark page (<html class="baps-ds-sampark">) the kit CSS puts a
+  // scrim behind the open panel, so a click outside closes only the panel.
+  const [selected, setSelected] = useState<readonly string[]>(['AMD']);
+  return <BapsMultiSelect brand="sampark" ariaLabel="Cities on a Sampark page" options={cities} value={selected} onValueChange={setSelected} />;`),
+  SamparkFilterSelectAllFooter: stateful('SamparkFilterSelectAllFooter', `  const [fields, setFields] = useState<readonly string[]>([]);
+  return (
+    <>
+      <BapsMultiSelect
+        brand="sampark"
+        ariaLabel="Then by"
+        placeholder="Select field(s)"
+        filter
+        filterPlaceholder="Search"
+        showToggleAll
+        options={cities}
+        value={fields}
+        onValueChange={setFields}
+        footer={<BapsButton brand="sampark" label="Add field(s)" disabled={!fields.length} />}
+      />
+      <BapsMultiSelect brand="sampark" ariaLabel="Locked field" placeholder="Select field(s)" options={cities} disabled />
+    </>
+  );`, ', BapsButton'),
+};
+
 export const multiSelectSnippets: Record<string, SnippetSet> = {
   Default: {
     react: component('placeholder="Select cities"'),
@@ -124,6 +210,7 @@ export function Example() {
     primeng: `<baps-multi-select ariaLabel="Select cities" [disabled]="true" [options]="cities" optionLabel="name" [(ngModel)]="selected" />`,
   },
   ItemTemplate: {
+    ...RM.ItemTemplate,
     primeng: `<baps-multi-select brand="sampark" ariaLabel="Select cities" appendTo="body" optionLabel="name" optionValue="code" [options]="cities" [(ngModel)]="selected">
   <ng-template pTemplate="item" let-option>
     <span><strong>{{ option.code }}</strong> · {{ option.name }}</span>
@@ -131,17 +218,21 @@ export function Example() {
 </baps-multi-select>`,
   },
   LockedValues: {
+    ...RM.LockedValues,
     primeng: `<baps-multi-select brand="sampark" ariaLabel="Locked cities" appendTo="body" display="chip" optionLabel="name" optionValue="code" [options]="cities" [lockedValues]="['AMD']" [(ngModel)]="selected" />
 <baps-multi-select brand="sampark" ariaLabel="At least one city" appendTo="body" optionLabel="name" optionValue="code" [options]="cities" [keepOneSelected]="true" [(ngModel)]="selected" />`,
   },
   ChipOverflow: {
+    ...RM.ChipOverflow,
     primeng: `<baps-multi-select brand="sampark" ariaLabel="Cities" appendTo="body" display="chip" [chipOverflow]="true" [maxSelectedLabels]="2" optionLabel="name" optionValue="code" [options]="cities" [lockedValues]="['AMD']" [(ngModel)]="selected" />`,
   },
   SamparkScrimCatchesOutsideClick: {
+    ...RM.SamparkScrimCatchesOutsideClick,
     primeng: `<baps-multi-select brand="sampark" ariaLabel="Cities on a Sampark page" appendTo="body" optionLabel="name" optionValue="code" [options]="options" [(ngModel)]="model" />`,
   },
   // pTemplate needs SharedModule from primeng/api in the host's imports.
   SamparkFilterSelectAllFooter: {
+    ...RM.SamparkFilterSelectAllFooter,
     primeng: `<baps-multi-select brand="sampark" ariaLabel="Then by" appendTo="body" optionLabel="name" placeholder="Select field(s)" [filter]="true" filterPlaceholder="Search" [showToggleAll]="true" [options]="options" [(ngModel)]="model">
   <ng-template pTemplate="footer">
     <baps-button brand="sampark" label="Add field(s)" [disabled]="!model?.length" />

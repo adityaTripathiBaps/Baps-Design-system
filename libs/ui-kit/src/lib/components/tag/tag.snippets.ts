@@ -134,9 +134,9 @@ export default function TrailingActionAxis({ onAction }) {
     ...frameworkExamples(
       'FullMatrix',
       `<div style={{ display: 'grid', gap: 16 }}>
-      {(['secondary', 'success', 'info', 'warn', 'danger', 'contrast']).map((severity) => (
+      {(['secondary', 'success', 'info', 'warn', 'danger', 'contrast'] as const).map((severity) => (
         <div key={severity} style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          {(['xs', 's', 'm', 'l']).map((size) => (
+          {(['xs', 's', 'm', 'l'] as const).map((size) => (
             <BapsTag key={size} value={severity} severity={severity} size={size} chevron />
           ))}
         </div>

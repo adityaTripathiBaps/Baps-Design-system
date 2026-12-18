@@ -418,6 +418,14 @@
     width: 2rem !important;
   }
 
+  /* The autocomplete root is auto-height, so 100% resolved to the glyph's
+     20px and the button sat half-height beside the 32px input (measured
+     2026-12-18). Stretch to the row instead. */
+  .p-autocomplete .p-autocomplete-dropdown {
+    height: auto !important;
+    align-self: stretch !important;
+  }
+
   p-datepicker.p-datepicker:has(.p-datepicker-dropdown) .p-datepicker-input {
     border-top-right-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
@@ -623,6 +631,9 @@
 .baps-ds-sampark .p-multiselect-option.p-multiselect-option-selected,
 .baps-ds-sampark .p-autocomplete-option.p-autocomplete-option-selected,
 .baps-ds-sampark
+  .p-cascadeselect-option:is(.p-cascadeselect-option-selected, .p-cascadeselect-option-active)
+  > .p-cascadeselect-option-content,
+.baps-ds-sampark
   .p-treeselect-overlay
   .p-tree-node-content.p-tree-node-selected,
 .baps-ds-sampark .p-select-option.p-select-option-selected:hover,
@@ -639,12 +650,16 @@
    decide it; TreeSelect's padding already comes from the panel block above. */
 .baps-ds-sampark .p-select-option,
 .baps-ds-sampark .p-multiselect-option,
+.baps-ds-sampark .p-autocomplete-option,
 .baps-ds-sampark .p-treeselect-overlay .p-tree-node-content {
   min-height: auto !important;
   line-height: normal !important;
 }
 
-.baps-ds-sampark .p-select-option {
+/* AutoComplete has no SPM dev screen of its own; it takes the Select row
+   (10px/16px, content-sized) like CascadeSelect below. */
+.baps-ds-sampark .p-select-option,
+.baps-ds-sampark .p-autocomplete-option {
   padding: var(--space-2-5) var(--space-4) !important;
 }
 

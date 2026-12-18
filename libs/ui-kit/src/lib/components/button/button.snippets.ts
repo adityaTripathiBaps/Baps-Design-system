@@ -164,9 +164,7 @@ export default function WithIcons() {
     </div>
   );
 }`,
-    primeng: `<!-- Angular resolves the glyph by name; iconPos moves it. The two severities
-     the story also shows, success and info, are PrimeNG's own and carry no
-     BAPS button token — they render through the generic preset. -->
+    primeng: `<!-- Angular resolves the glyph by name; iconPos moves it. -->
 <div style="display:flex; gap: 12px; flex-wrap: wrap; align-items: center;">
   <baps-button label="Add filter" icon="add-to-filter" severity="primary" />
   <baps-button label="Add to Filter" icon="add-to-filter" iconPos="right" severity="success" />
@@ -313,9 +311,8 @@ export default function IconOnly() {
   },
 
   AllSizes: {
-    custom: `<!-- MyBKY sets no height: it falls out of padding plus the font's line box,
-     so the measured steps are 33 / 35 / 37px. XL is the one step with an
-     explicit height, because PrimeNG's size scale stops at large. -->
+    custom: `<!-- MyBKY heights come from padding and line height (33 / 35 / 37px);
+     only XL sets an explicit 42px height. -->
 <div style="display:flex; gap:12px; align-items:center">
   <button type="button" class="baps-button baps-button--primary baps-button--s"><span class="baps-button__label">S (32px)</span></button>
   <button type="button" class="baps-button baps-button--primary"><span class="baps-button__label">M (36px, default)</span></button>
@@ -357,9 +354,8 @@ export default function AllSizes() {
   },
 
   States: {
-    custom: `<!-- Disabled and loading are the same visual under MyBKY: PrimeNG's generic
-     0.38 dim, with the fill unchanged. Loading also needs the native disabled
-     attribute, or the button stays clickable while its action is in flight. -->
+    custom: `<!-- Disabled and loading look the same in MyBKY. Loading also needs the
+     native disabled attribute so the action cannot fire twice. -->
 <div style="display:flex; gap:12px; align-items:center">
   <button type="button" class="baps-button baps-button--primary"><span class="baps-button__label">Default</span></button>
   <button type="button" class="baps-button baps-button--primary" disabled><span class="baps-button__label">Disabled</span></button>
@@ -399,10 +395,8 @@ export default function States() {
   },
 
   SamparkVariants: {
-    custom: `<!-- Sampark: flat 4px radius, explicit 32px height, no gradient. The
-     .baps-sampark class is what the Angular host adds for brand="sampark";
-     a whole page can switch instead by putting .baps-ds-sampark on an
-     ancestor, which is what the Design system toolbar does. -->
+    custom: `<!-- Sampark: .baps-sampark on one button (what brand="sampark" adds), or
+     .baps-ds-sampark on an ancestor to switch a whole page. -->
 <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
   <button type="button" class="baps-button baps-sampark baps-button--primary"><span class="baps-button__label">Primary</span></button>
   <button type="button" class="baps-button baps-sampark baps-button--secondary baps-button--outlined"><span class="baps-button__label">Secondary</span></button>
@@ -444,14 +438,12 @@ export default function SamparkVariants() {
   },
 
   SamparkSizes: {
-    custom: `<!-- Sampark sizes are explicit heights: 28 / 32 / 36 / 42. The XL step is 42
-     in both brands; the label below reading "40px" predates the Figma frame
-     (13197:91897), whose XL symbols measure 42. -->
+    custom: `<!-- Sampark sizes are fixed heights: 28 / 32 / 36 / 42px. -->
 <div style="display:flex; gap:12px; align-items:center">
   <button type="button" class="baps-button baps-sampark baps-button--primary baps-button--s"><span class="baps-button__label">SM (28px)</span></button>
   <button type="button" class="baps-button baps-sampark baps-button--primary"><span class="baps-button__label">Default (32px)</span></button>
   <button type="button" class="baps-button baps-sampark baps-button--primary baps-button--l"><span class="baps-button__label">LG (36px)</span></button>
-  <button type="button" class="baps-button baps-sampark baps-button--primary baps-button--xl"><span class="baps-button__label">XL (40px)</span></button>
+  <button type="button" class="baps-button baps-sampark baps-button--primary baps-button--xl"><span class="baps-button__label">XL (42px)</span></button>
 </div>`,
     react: `${SETUP}
 
@@ -483,15 +475,13 @@ export default function SamparkSizes() {
   <baps-button brand="sampark" label="SM (28px)" size="small" />
   <baps-button brand="sampark" label="Default (32px)" />
   <baps-button brand="sampark" label="LG (36px)" size="large" />
-  <baps-button brand="sampark" label="XL (40px)" size="xlarge" />
+  <baps-button brand="sampark" label="XL (42px)" size="xlarge" />
 </div>`,
   },
 
   SamparkIconOnly: {
-    custom: `<!-- aria-label is REQUIRED here: with no visible label there is nothing for a
-     screen reader to announce. The sm and lg steps keep 16px of horizontal
-     padding rather than being square — that is what the component renders,
-     reproduced rather than tidied. See guidelines/known-gaps. -->
+    custom: `<!-- aria-label is required: an icon-only button has no visible text for
+     screen readers to announce. -->
 <div style="display:flex; gap:12px; align-items:center">
   <button type="button" class="baps-button baps-sampark baps-button--primary baps-button--icon-only baps-button--s" aria-label="Confirm"><i class="pi pi-check" aria-hidden="true"></i></button>
   <button type="button" class="baps-button baps-sampark baps-button--primary baps-button--icon-only" aria-label="Confirm"><i class="pi pi-check" aria-hidden="true"></i></button>
@@ -541,8 +531,8 @@ export default function SamparkIconOnly() {
   },
 
   SamparkStates: {
-    custom: `<!-- Sampark's disabled is a distinct fill (#f3eaea on #e1e0e0, ink #bcb9b9),
-     not an opacity dim — see button.mapping.mdx. Loading renders the same. -->
+    custom: `<!-- Sampark disabled is its own fill, not an opacity dim. Loading looks the
+     same and also needs the native disabled attribute. -->
 <div style="display:flex; gap:12px; align-items:center">
   <button type="button" class="baps-button baps-sampark baps-button--primary"><span class="baps-button__label">Default</span></button>
   <button type="button" class="baps-button baps-sampark baps-button--primary" disabled><span class="baps-button__label">Disabled</span></button>

@@ -60,6 +60,9 @@ baps-chips-input .p-autocomplete-input-multiple {
   margin: 0;
   padding: 0;
   border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
   background: transparent;
   list-style: none;
 }
@@ -69,16 +72,21 @@ baps-chips-input .p-autocomplete-chip-item {
   display: none;
 }
 
+/* PrimeNG pads this row and rings the list on focus. Both belong to
+   PrimeNG's own multiple-mode field; here the control above is the field, so
+   they drew a second focused box inside it and grew the Sampark control from
+   32px to 50px (measured 2026-12-18). */
 baps-chips-input .p-autocomplete-input-chip {
   display: flex;
   flex: 1 1 var(--space-16, 4rem);
   min-width: var(--space-16, 4rem);
+  padding: 0;
 }
 
 baps-chips-input .p-autocomplete-input-chip .p-autocomplete-input {
   width: 100%;
   min-width: 0;
-  padding: var(--space-1);
+  padding: 0 var(--space-1);
   border: 0;
   outline: 0;
   background: transparent;
@@ -104,6 +112,8 @@ baps-chips-input.baps-chips-input-lg .baps-chips-input__control {
 :is(baps-chips-input.baps-sampark, .baps-ds-sampark baps-chips-input)
   .baps-chips-input__control {
   min-height: var(--form-field-sampark-height-default);
+  /* 2px + 24px chip + 2px + borders = the 32px Sampark field. */
+  padding-block: var(--space-0-5);
   border-radius: var(--form-field-sampark-border-radius);
 }
 

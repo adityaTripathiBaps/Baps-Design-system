@@ -717,7 +717,7 @@ Object.assign(
     `<BapsCard
       title="Registrations this week"
       subtitle="Yuva Sabha"
-      actions={<BapsButton label="Export" variant="link" />}
+      actions={<BapsButton label="Export" variant="ghost" severity="secondary" />}
       footer="Updated today"
     >
       24 registrations
