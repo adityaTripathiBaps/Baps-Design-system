@@ -22,6 +22,19 @@ const TOOLS = 'tools';
 /** The only framework keys the docs blocks know how to render. */
 const ALLOWED_KEYS = ['react', 'next', 'primeng', 'custom'];
 
+/* Rule 7 debt. These wrappers authored a Custom tab through a set helper,
+   which rule 7 could not see until 2026-12-18, so none has a drift guard
+   yet. Listed by name so the gate still catches every NEW one. Delete an
+   entry when its tools/check-<name>-drift.mjs lands; never add one. */
+const DRIFT_GUARD_PENDING = new Set([
+  'autocomplete',
+  'block-ui',
+  'button-group',
+  'inplace',
+  'meter-group',
+  'scroll-top',
+]);
+
 /** Partials every component's markup may lean on, not just its own. */
 const SHARED_PARTIALS = [
   `${STYLES}/layout/_common.scss`,
@@ -176,6 +189,39 @@ for (const dir of list(COMPONENTS).sort()) {
     ts.ScriptTarget.Latest,
     true,
   );
+  // Helpers that build a set (`const set = (react, primeng, custom) =>
+  // ({ react, next: …, primeng, custom })`): name → the framework keys the
+  // object they return carries. Without this an example written as
+  // `Basic: set(…)` reads as having no tabs at all, and rule 7 never saw
+  // the Custom tab order-list, color-picker and cascade-select authored
+  // that way.
+  const helperKeys = new Map();
+  const keysOf = (obj) =>
+    obj.properties
+      .filter((q) => (ts.isPropertyAssignment(q) || ts.isShorthandPropertyAssignment(q)) && q.name)
+      .map((q) => q.name.getText(sfSnippet));
+  ts.forEachChild(sfSnippet, (node) => {
+    if (!ts.isVariableStatement(node)) return;
+    for (const decl of node.declarationList.declarations) {
+      const fn = decl.initializer;
+      if (!fn || !(ts.isArrowFunction(fn) || ts.isFunctionExpression(fn))) continue;
+      let body = fn.body;
+      while (body && ts.isParenthesizedExpression(body)) body = body.expression;
+      if (body && ts.isBlock(body)) {
+        const ret = body.statements.find(ts.isReturnStatement)?.expression;
+        body = ret && ts.isParenthesizedExpression(ret) ? ret.expression : ret;
+      }
+      if (!body || !ts.isObjectLiteralExpression(body)) continue;
+      const keys = keysOf(body).filter((k) => ALLOWED_KEYS.includes(k));
+      if (keys.length) helperKeys.set(decl.name.getText(sfSnippet), keys);
+    }
+  });
+  /** The framework keys a call to a set helper produces, or none. */
+  const callKeys = (expr) =>
+    ts.isCallExpression(expr) && ts.isIdentifier(expr.expression)
+      ? helperKeys.get(expr.expression.text) ?? []
+      : [];
+
   ts.forEachChild(sfSnippet, (node) => {
     if (ts.isVariableStatement(node)) {
       const exported = node.modifiers?.some(
@@ -194,10 +240,18 @@ for (const dir of list(COMPONENTS).sort()) {
             if (ts.isPropertyAssignment(exProp) && exProp.name) {
               const exName = exProp.name.getText(sfSnippet);
               examplesList.push(exName);
+              const viaHelper = callKeys(exProp.initializer);
+              for (const k of viaHelper) keysUsed.add(k);
+              if (viaHelper.includes('custom')) customCountAST++;
               if (ts.isObjectLiteralExpression(exProp.initializer)) {
                 let hasCustom = false;
                 for (const fwProp of exProp.initializer.properties) {
-                  if (ts.isPropertyAssignment(fwProp) && fwProp.name) {
+                  if (ts.isSpreadAssignment(fwProp) && callKeys(fwProp.expression).length) {
+                    for (const k of callKeys(fwProp.expression)) {
+                      keysUsed.add(k);
+                      if (k === 'custom') hasCustom = true;
+                    }
+                  } else if ((ts.isPropertyAssignment(fwProp) || ts.isShorthandPropertyAssignment(fwProp)) && fwProp.name) {
                     const fwKey = fwProp.name.getText(sfSnippet);
                     if (fwKey !== 'interactive') keysUsed.add(fwKey);
                     if (fwKey === 'custom') hasCustom = true;
@@ -437,7 +491,7 @@ for (const dir of list(COMPONENTS).sort()) {
     const standaloneFile = `${TOOLS}/check-standalone.mjs`;
     const standalone = existsSync(standaloneFile) ? read(standaloneFile) : '';
     const proven = new RegExp(`name: '${dir}'`).test(standalone);
-    if (!existsSync(drift) && !proven) {
+    if (!existsSync(drift) && !proven && !DRIFT_GUARD_PENDING.has(dir)) {
       fail(
         dir,
         'drift',

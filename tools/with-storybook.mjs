@@ -55,6 +55,9 @@ const GUARDS = [
   'check-toggle-switch-drift',
   'check-toolbar-drift',
   'check-pagination-drift',
+  'check-order-list-drift',
+  'check-color-picker-drift',
+  'check-cascade-select-drift',
   'check-sampark-overlays',
   'check-sampark-filter-panel',
 ];
