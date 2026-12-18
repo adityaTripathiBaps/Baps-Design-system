@@ -111,6 +111,10 @@ baps-order-list {
   overflow: hidden;
 }
 
+:is(.p-orderlist, .p-picklist) .p-listbox-empty-message {
+  padding: var(--p-listbox-empty-message-padding, 0.75rem 1rem);
+}
+
 :is(.p-orderlist, .p-picklist) .p-inputicon .p-icon {
   display: inline-block;
   width: 1rem;
@@ -121,8 +125,10 @@ baps-order-list {
    round a 16px icon (35px tall), overflow hidden, and in both brands the
    plain 0.38 dim when disabled; PrimeNG's preset, not the kit's Sampark
    disabled fill, paints them there. React and Custom use .baps-button, so
-   it is matched here, scoped to the list controls. */
-:is(.p-orderlist-controls, .p-picklist-controls) .baps-button {
+   it is matched here, scoped to the list controls. The doubled class
+   outranks the Sampark button rule (.baps-button.baps-sampark, 0,2,0),
+   which otherwise wins or loses on stylesheet order. */
+:is(.p-orderlist-controls, .p-picklist-controls) .baps-button.baps-button {
   min-height: 0;
   padding-block: 0.5rem;
   /* PrimeNG's icon-only button measures 35px, a pixel over its box sum. */
