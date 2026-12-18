@@ -25,7 +25,7 @@ test('BapsOrganizationChart renders PrimeNG organizationchart tables and connect
   assert.match(html, /^<div class="p-organizationchart p-component p-organizationchart-preservespace baps-sampark"><table class="p-organizationchart-table"><tbody><tr><td colSpan="4"><div class="p-organizationchart-node"><div>Founder<\/div><\/div><\/td><\/tr>/);
   assert.match(html, /<tr style="visibility:inherit" class="p-organizationchart-connectors"><td colSpan="4"><div class="p-organizationchart-connector-down"><\/div><\/td><\/tr>/);
   // Two children: left / right connector pairs, the outer edges without a top line.
-  assert.match(html, /<td class="p-organizationchart-connector-left"> <\/td><td class="p-organizationchart-connector-right p-organizationchart-connector-top"> <\/td><td class="p-organizationchart-connector-left p-organizationchart-connector-top"> <\/td><td class="p-organizationchart-connector-right"> <\/td>/);
+  assert.match(html, /<td class="p-organizationchart-connector-left">\u00a0<\/td><td class="p-organizationchart-connector-right p-organizationchart-connector-top">\u00a0<\/td><td class="p-organizationchart-connector-left p-organizationchart-connector-top">\u00a0<\/td><td class="p-organizationchart-connector-right">\u00a0<\/td>/);
   // A leaf hides its (empty) connector rows.
   assert.match(html, /<div>Research<\/div><\/div><\/td><\/tr><tr style="visibility:hidden" class="p-organizationchart-connectors">/);
   assert.doesNotMatch(html, /toggle-button/);
