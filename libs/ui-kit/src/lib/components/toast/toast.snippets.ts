@@ -40,7 +40,7 @@ export const toastSnippets: Record<string, SnippetSet> = {
      }); -->`,
     react: `${SETUP}
 
-import { BapsButton, BapsToastProvider } from '@org/ui-kit-react';
+import { BapsButton, BapsToastProvider, useToast } from '@org/ui-kit-react';
 
 export function App({ children }) {
   // The provider IS the container — it portals one to document.body itself,
@@ -109,7 +109,7 @@ export default function ToastRoot({ children }) {
     primeng: `<baps-toast [preventDuplicates]="true" />`,
     react: `${SETUP}
 
-import { BapsButton, BapsToastProvider } from '@org/ui-kit-react';
+import { BapsButton, BapsToastProvider, useToast } from '@org/ui-kit-react';
 
 /* preventDuplicates on the provider, not a guard at every call site. The
    container is a live region, so a duplicate is the same sentence read out

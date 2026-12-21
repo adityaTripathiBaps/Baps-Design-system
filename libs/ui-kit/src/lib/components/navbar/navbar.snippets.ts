@@ -100,7 +100,7 @@ export const navbarSnippets: Record<string, SnippetSet> = {
     react: `${SETUP}
 
 import { useState } from 'react';
-import { BapsNavbar } from '@org/ui-kit-react';
+import { BapsIcon, BapsNavbar } from '@org/ui-kit-react';
 
 export function MobileBar() {
   const [mobileOpen, setMobileOpen] = useState(true);
@@ -116,10 +116,10 @@ export function MobileBar() {
       end={
         <>
           <button type="button" aria-label="Notifications">
-            <Glyph name="notification" />
+            <BapsIcon name="notification" />
           </button>
           <button type="button" aria-label="Settings">
-            <Glyph name="settings" />
+            <BapsIcon name="settings" />
           </button>
         </>
       }
@@ -130,7 +130,33 @@ export function MobileBar() {
 
 ${SETUP}
 
-export { MobileBar as default } from './MobileBar';`,
+import { useState } from 'react';
+import { BapsIcon, BapsNavbar } from '@org/ui-kit-react';
+
+export default function MobileBar() {
+  const [mobileOpen, setMobileOpen] = useState(true);
+
+  return (
+    <BapsNavbar
+      brand="sampark"
+      title="Sampark"
+      version="DEV"
+      menuButton
+      mobileMenuOpen={mobileOpen}
+      onMobileMenuToggle={setMobileOpen}
+      end={
+        <>
+          <button type="button" aria-label="Notifications">
+            <BapsIcon name="notification" />
+          </button>
+          <button type="button" aria-label="Settings">
+            <BapsIcon name="settings" />
+          </button>
+        </>
+      }
+    />
+  );
+}`,
   },
 
   // Chevron rotation. menuOpen drives the ICON and nothing else — the sidebar
@@ -360,7 +386,7 @@ export default function TopbarThemes() {
 </baps-navbar>`,
     react: `${SETUP}
 
-import { BapsNavbar } from '@org/ui-kit-react';
+import { BapsIcon, BapsNavbar } from '@org/ui-kit-react';
 
 export function MyBkyTopbar() {
   return (
@@ -368,7 +394,7 @@ export function MyBkyTopbar() {
       title="Member Database"
       end={
         <button type="button" aria-label="Notifications">
-          <Glyph name="notification" />
+          <BapsIcon name="notification" />
         </button>
       }
     />
@@ -376,7 +402,7 @@ export function MyBkyTopbar() {
 }`,
     next: `${SETUP}
 
-import { BapsNavbar } from '@org/ui-kit-react';
+import { BapsIcon, BapsNavbar } from '@org/ui-kit-react';
 
 export default function MyBkyTopbar() {
   return (
@@ -384,7 +410,7 @@ export default function MyBkyTopbar() {
       title="Member Database"
       end={
         <button type="button" aria-label="Notifications">
-          <Glyph name="notification" />
+          <BapsIcon name="notification" />
         </button>
       }
     />
@@ -556,5 +582,41 @@ export default function Topbar() {
   },
   SamparkFixedShell: {
     primeng: `<baps-navbar brand="sampark" title="Sampark" version="v1.1.0" [fixed]="true" menuButton="mobile">…</baps-navbar>`,
+    react: `${SETUP}
+
+import { BapsAvatar, BapsNavbar } from '@org/ui-kit-react';
+
+/* fixed pins the bar to the top of the viewport; menuButton="mobile" shows
+   the sidebar chevron below 768px only. Leave room for the bar in your layout. */
+export function AppTopbar() {
+  return (
+    <BapsNavbar
+      brand="sampark"
+      title="Sampark"
+      version="v1.1.0"
+      fixed
+      menuButton="mobile"
+      end={<BapsAvatar brand="sampark" size="m" label="HP" />}
+    />
+  );
+}`,
+    next: `${SETUP}
+
+import { BapsAvatar, BapsNavbar } from '@org/ui-kit-react';
+
+/* fixed pins the bar to the top of the viewport; menuButton="mobile" shows
+   the sidebar chevron below 768px only. Leave room for the bar in your layout. */
+export default function AppTopbar() {
+  return (
+    <BapsNavbar
+      brand="sampark"
+      title="Sampark"
+      version="v1.1.0"
+      fixed
+      menuButton="mobile"
+      end={<BapsAvatar brand="sampark" size="m" label="HP" />}
+    />
+  );
+}`,
   },
 };

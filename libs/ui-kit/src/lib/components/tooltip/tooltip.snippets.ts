@@ -86,14 +86,13 @@ export default function ArchiveButton({ onArchive }) {
 
 import { BapsTooltip } from '@org/ui-kit-react';
 
-export function LockedFieldHint({ onLearnMore }) {
+export function LockedFieldHint() {
   return (
     <BapsTooltip
       brand="sampark"
-      title="Locked field"
+      tooltipTitle="Locked field"
       content="Only a regional admin can change this."
-      linkLabel="Learn more"
-      onLinkClick={onLearnMore}
+      tooltipLinkLabel="Learn more"
     >
       {/* aria-describedby is what carries the explanation to a screen reader.
           The visible bubble is the sighted equivalent, not the accessible
@@ -110,17 +109,16 @@ ${SETUP}
 
 import { BapsTooltip } from '@org/ui-kit-react';
 
-/* A link inside the bubble only works if it stays open while the pointer
-   travels to it. That is the component's job, not the caller's — but it is
-   why a hand-rolled tooltip usually cannot carry a link at all. */
-export default function LockedFieldHint({ onLearnMore }) {
+/* tooltipLinkLabel is a visual cue only, in both frameworks: a tooltip
+   closes when the pointer leaves the trigger, so nothing inside it can be
+   clicked. Put the real "Learn more" link on the page itself. */
+export default function LockedFieldHint() {
   return (
     <BapsTooltip
       brand="sampark"
-      title="Locked field"
+      tooltipTitle="Locked field"
       content="Only a regional admin can change this."
-      linkLabel="Learn more"
-      onLinkClick={onLearnMore}
+      tooltipLinkLabel="Learn more"
     >
       <button type="button" aria-label="Centre, locked">
         Centre
@@ -129,9 +127,36 @@ export default function LockedFieldHint({ onLearnMore }) {
   );
 }`,
   },
-  // Angular only: tooltipAlign is an input of the bapsTooltip directive.
   ArrowAlignments: {
     primeng: `<!-- Figma "Bottom left": card above, arrow 12px from its left edge -->
 <baps-button label="Share" bapsTooltip="Copy the link" tooltipPosition="top" tooltipAlign="start" />`,
+    react: `${SETUP}
+
+import { BapsButton, BapsTooltip } from '@org/ui-kit-react';
+
+/* Figma "Bottom left": card above, arrow 12px from its left edge.
+   tooltipPosition picks the side, tooltipAlign (start | center | end) where
+   along that edge the arrow sits. */
+export function ShareHint() {
+  return (
+    <BapsTooltip content="Copy the link" tooltipPosition="top" tooltipAlign="start">
+      <BapsButton>Share</BapsButton>
+    </BapsTooltip>
+  );
+}`,
+    next: `${SETUP}
+
+import { BapsButton, BapsTooltip } from '@org/ui-kit-react';
+
+/* Figma "Bottom left": card above, arrow 12px from its left edge.
+   tooltipPosition picks the side, tooltipAlign (start | center | end) where
+   along that edge the arrow sits. */
+export default function ShareHint() {
+  return (
+    <BapsTooltip content="Copy the link" tooltipPosition="top" tooltipAlign="start">
+      <BapsButton>Share</BapsButton>
+    </BapsTooltip>
+  );
+}`,
   },
 };

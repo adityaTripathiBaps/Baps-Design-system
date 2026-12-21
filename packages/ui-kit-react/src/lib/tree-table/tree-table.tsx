@@ -59,7 +59,9 @@ export interface BapsTreeTableRow<T = Record<string, unknown>> {
   expanded: boolean;
 }
 
-type NativeProps = Omit<HTMLAttributes<HTMLElement>, 'children' | 'onSelect'>;
+// onToggle is omitted because the prop below reuses the name with a different
+// signature; intersecting the two left no handler that satisfied both.
+type NativeProps = Omit<HTMLAttributes<HTMLElement>, 'children' | 'onSelect' | 'onToggle'>;
 
 export type BapsTreeTableProps<T = Record<string, unknown>> = NativeProps & {
   value: ReadonlyArray<BapsTreeTableNode<T>>;

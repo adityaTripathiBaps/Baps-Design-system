@@ -43,6 +43,7 @@ export const dialogSnippets: Record<string, SnippetSet> = {
 </baps-dialog>`,
     react: `${SETUP}
 
+import { useState } from 'react';
 import { BapsButton, BapsDialog, BapsInputText } from '@org/ui-kit-react';
 
 export function RenameDialog({ open, onOpenChange, onSave }) {
@@ -86,6 +87,7 @@ export function RenameDialog({ open, onOpenChange, onSave }) {
 
 ${SETUP}
 
+import { useState } from 'react';
 import { BapsButton, BapsDialog, BapsInputText } from '@org/ui-kit-react';
 
 export default function RenameDialog({ open, onOpenChange, onSave }) {
@@ -180,6 +182,7 @@ export default function DeleteDialog({ open, onOpenChange, onDelete }) {
 </baps-dialog>`,
     react: `${SETUP}
 
+import { useState } from 'react';
 import { BapsButton, BapsDialog } from '@org/ui-kit-react';
 
 export function ProjectDialog() {
@@ -200,6 +203,7 @@ export function ProjectDialog() {
 
 ${SETUP}
 
+import { useState } from 'react';
 import { BapsButton, BapsDialog } from '@org/ui-kit-react';
 
 /* 'use client': the dialog portals and owns focus while open. */
@@ -279,6 +283,82 @@ export default function MyBkyDialog({ open, onOpenChange }) {
   },
   ActionsCenterAuto: {
     primeng: `<baps-dialog brand="sampark" actionsAlign="center-auto" header="You have unsaved changes">…</baps-dialog>`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* center-auto keeps the pair centred at their own widths, 16px apart,
+   instead of the default two equal full-width halves. */
+export function UnsavedChanges() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Leave page
+      </BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        brand="sampark"
+        actionsAlign="center-auto"
+        header="You have unsaved changes"
+        footer={
+          <>
+            <BapsButton brand="sampark" severity="secondary" outlined onClick={() => setOpen(false)}>
+              Stay
+            </BapsButton>
+            <BapsButton brand="sampark" onClick={() => setOpen(false)}>
+              Leave
+            </BapsButton>
+          </>
+        }
+      >
+        <p>Leave without saving?</p>
+      </BapsDialog>
+    </>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* center-auto keeps the pair centred at their own widths, 16px apart,
+   instead of the default two equal full-width halves. */
+export default function UnsavedChanges() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Leave page
+      </BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        brand="sampark"
+        actionsAlign="center-auto"
+        header="You have unsaved changes"
+        footer={
+          <>
+            <BapsButton brand="sampark" severity="secondary" outlined onClick={() => setOpen(false)}>
+              Stay
+            </BapsButton>
+            <BapsButton brand="sampark" onClick={() => setOpen(false)}>
+              Leave
+            </BapsButton>
+          </>
+        }
+      >
+        <p>Leave without saving?</p>
+      </BapsDialog>
+    </>
+  );
+}`,
   },
   Draggable: {
     primeng: `<!-- visible = false; is a field on your component -->
@@ -287,6 +367,76 @@ export default function MyBkyDialog({ open, onOpenChange }) {
   <p>Notes you jot here stay with this record.</p>
   <div dialog-footer><baps-button size="small" label="Close" (click)="visible = false" /></div>
 </baps-dialog>`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* Drag it by the header. modal={false} because a panel you move around is
+   one you want to see the page behind; it stays inside the viewport. */
+export function DraggableNote() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Open draggable note
+      </BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Quick note"
+        draggable
+        modal={false}
+        closable
+        width="24rem"
+        footer={
+          <BapsButton size="small" onClick={() => setOpen(false)}>
+            Close
+          </BapsButton>
+        }
+      >
+        <p>Notes you jot here stay with this record.</p>
+      </BapsDialog>
+    </>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* Drag it by the header. modal={false} because a panel you move around is
+   one you want to see the page behind; it stays inside the viewport. */
+export default function DraggableNote() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Open draggable note
+      </BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Quick note"
+        draggable
+        modal={false}
+        closable
+        width="24rem"
+        footer={
+          <BapsButton size="small" onClick={() => setOpen(false)}>
+            Close
+          </BapsButton>
+        }
+      >
+        <p>Notes you jot here stay with this record.</p>
+      </BapsDialog>
+    </>
+  );
+}`,
   },
   MaximizableResponsive: {
     primeng: `<!-- visible = false; is a field on your component -->
@@ -295,6 +445,76 @@ export default function MyBkyDialog({ open, onOpenChange }) {
   <p>Notes you jot here stay with this record.</p>
   <div dialog-footer><baps-button size="small" label="Close" (click)="visible = false" /></div>
 </baps-dialog>`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* breakpoints are max-width media queries: 75vw below 1200px, 90vw below
+   576px. The header button maximizes to the whole viewport and back. */
+export function ReportDialog() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Open maximizable
+      </BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Report"
+        maximizable
+        closable
+        width="50rem"
+        breakpoints={{ '1199px': '75vw', '575px': '90vw' }}
+        footer={
+          <BapsButton size="small" onClick={() => setOpen(false)}>
+            Close
+          </BapsButton>
+        }
+      >
+        <p>Notes you jot here stay with this record.</p>
+      </BapsDialog>
+    </>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* breakpoints are max-width media queries: 75vw below 1200px, 90vw below
+   576px. The header button maximizes to the whole viewport and back. */
+export default function ReportDialog() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Open maximizable
+      </BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Report"
+        maximizable
+        closable
+        width="50rem"
+        breakpoints={{ '1199px': '75vw', '575px': '90vw' }}
+        footer={
+          <BapsButton size="small" onClick={() => setOpen(false)}>
+            Close
+          </BapsButton>
+        }
+      >
+        <p>Notes you jot here stay with this record.</p>
+      </BapsDialog>
+    </>
+  );
+}`,
   },
   Position: {
     primeng: `<!-- visible = false; is a field on your component.
@@ -304,6 +524,74 @@ export default function MyBkyDialog({ open, onOpenChange }) {
   <p>Notes you jot here stay with this record.</p>
   <div dialog-footer><baps-button size="small" label="Close" (click)="visible = false" /></div>
 </baps-dialog>`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* position: left | right | top | bottom | topleft | topright | bottomleft |
+   bottomright | center (default). The docked edges keep a 0.75rem gutter. */
+export function TopRightDialog() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Open top right
+      </BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Edit profile"
+        position="topright"
+        closable
+        width="25rem"
+        footer={
+          <BapsButton size="small" onClick={() => setOpen(false)}>
+            Close
+          </BapsButton>
+        }
+      >
+        <p>Notes you jot here stay with this record.</p>
+      </BapsDialog>
+    </>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* position: left | right | top | bottom | topleft | topright | bottomleft |
+   bottomright | center (default). The docked edges keep a 0.75rem gutter. */
+export default function TopRightDialog() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Open top right
+      </BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Edit profile"
+        position="topright"
+        closable
+        width="25rem"
+        footer={
+          <BapsButton size="small" onClick={() => setOpen(false)}>
+            Close
+          </BapsButton>
+        }
+      >
+        <p>Notes you jot here stay with this record.</p>
+      </BapsDialog>
+    </>
+  );
+}`,
   },
   WithoutModal: {
     primeng: `<!-- visible = false; is a field on your component -->
@@ -312,6 +600,76 @@ export default function MyBkyDialog({ open, onOpenChange }) {
   <p>Notes you jot here stay with this record.</p>
   <div dialog-footer><baps-button size="small" label="Close" (click)="visible = false" /></div>
 </baps-dialog>`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* No backdrop and the page stays usable, so the dialog is not aria-modal.
+   Escape still closes it. */
+export function ModelessDialog() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Open without modal
+      </BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Edit profile"
+        modal={false}
+        blockScroll={false}
+        closable
+        width="25rem"
+        footer={
+          <BapsButton size="small" onClick={() => setOpen(false)}>
+            Close
+          </BapsButton>
+        }
+      >
+        <p>Notes you jot here stay with this record.</p>
+      </BapsDialog>
+    </>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* No backdrop and the page stays usable, so the dialog is not aria-modal.
+   Escape still closes it. */
+export default function ModelessDialog() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Open without modal
+      </BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Edit profile"
+        modal={false}
+        blockScroll={false}
+        closable
+        width="25rem"
+        footer={
+          <BapsButton size="small" onClick={() => setOpen(false)}>
+            Close
+          </BapsButton>
+        }
+      >
+        <p>Notes you jot here stay with this record.</p>
+      </BapsDialog>
+    </>
+  );
+}`,
   },
   HeadlessAndFullScreen: {
     primeng: `<!-- visible = false; and fullScreen = false; are fields on your component -->
@@ -324,5 +682,103 @@ export default function MyBkyDialog({ open, onOpenChange }) {
 <baps-dialog [(visible)]="fullScreen" header="Photo gallery" [closable]="true" width="100vw" [style]="{ height: '100vh', maxHeight: '100vh', borderRadius: '0' }">
   <p>Full-screen content.</p>
 </baps-dialog>`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* showHeader={false} drops the title bar, so aria-label names the dialog.
+   Full screen is a 100vw panel with the height and radius overridden. */
+export function HeadlessAndFullScreen() {
+  const [open, setOpen] = useState(false);
+  const [fullScreen, setFullScreen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Open headless
+      </BapsButton>
+      <BapsButton severity="secondary" outlined onClick={() => setFullScreen(true)}>
+        Open full screen
+      </BapsButton>
+
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        showHeader={false}
+        aria-label="Sign in"
+        width="22rem"
+        footer={
+          <BapsButton size="small" onClick={() => setOpen(false)}>
+            Close
+          </BapsButton>
+        }
+      >
+        <p>A panel with its own heading and no title bar.</p>
+      </BapsDialog>
+
+      <BapsDialog
+        visible={fullScreen}
+        onVisibleChange={setFullScreen}
+        header="Photo gallery"
+        closable
+        width="100vw"
+        style={{ boxSizing: 'border-box', height: '100vh', maxHeight: '100vh', maxWidth: '100vw', borderRadius: 0 }}
+      >
+        <p>Full-screen content.</p>
+      </BapsDialog>
+    </>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDialog } from '@org/ui-kit-react';
+
+/* showHeader={false} drops the title bar, so aria-label names the dialog.
+   Full screen is a 100vw panel with the height and radius overridden. */
+export default function HeadlessAndFullScreen() {
+  const [open, setOpen] = useState(false);
+  const [fullScreen, setFullScreen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        Open headless
+      </BapsButton>
+      <BapsButton severity="secondary" outlined onClick={() => setFullScreen(true)}>
+        Open full screen
+      </BapsButton>
+
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        showHeader={false}
+        aria-label="Sign in"
+        width="22rem"
+        footer={
+          <BapsButton size="small" onClick={() => setOpen(false)}>
+            Close
+          </BapsButton>
+        }
+      >
+        <p>A panel with its own heading and no title bar.</p>
+      </BapsDialog>
+
+      <BapsDialog
+        visible={fullScreen}
+        onVisibleChange={setFullScreen}
+        header="Photo gallery"
+        closable
+        width="100vw"
+        style={{ boxSizing: 'border-box', height: '100vh', maxHeight: '100vh', maxWidth: '100vw', borderRadius: 0 }}
+      >
+        <p>Full-screen content.</p>
+      </BapsDialog>
+    </>
+  );
+}`,
   },
 };

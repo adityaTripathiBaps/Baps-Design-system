@@ -374,5 +374,127 @@ export function NonDismissible() {
     <baps-button label="Apply" size="xlarge" />
   </div>
 </baps-drawer>`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDrawer, BapsInputText, BapsToggleSwitch } from '@org/ui-kit-react';
+
+const TAGS = [
+  { label: 'Satsang', count: 8 },
+  { label: 'Seva', count: 3 },
+  { label: 'Shibir', count: 12 },
+  { label: 'Sabha', count: 5 },
+  { label: 'Utsav', count: 1 },
+];
+
+/* className="baps-drawer-sheet" on a bottom Sampark drawer: rounded top,
+   drag handle, actions sharing the width. The handle is decoration; the sheet
+   closes by scrim, Escape or the close button. */
+export function TagSheet() {
+  const [open, setOpen] = useState(false);
+  const [on, setOn] = useState(['Seva']);
+
+  return (
+    <>
+      <BapsButton brand="sampark" onClick={() => setOpen(true)}>Open sheet</BapsButton>
+      <BapsDrawer
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Tags"
+        position="bottom"
+        className="baps-drawer-sheet"
+        brand="sampark"
+        footer={
+          <>
+            <BapsButton brand="sampark" severity="secondary" outlined size="xlarge" onClick={() => setOn([])}>
+              Clear all
+            </BapsButton>
+            <BapsButton brand="sampark" size="xlarge" onClick={() => setOpen(false)}>
+              Apply
+            </BapsButton>
+          </>
+        }
+      >
+        <BapsInputText placeholder="Search" aria-label="Search tags" style={{ width: '100%' }} />
+        {TAGS.map((tag) => (
+          <label key={tag.label} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '3.25rem' }}>
+            <span style={{ flex: 1 }}>{tag.label}</span>
+            <BapsToggleSwitch
+              brand="sampark"
+              toggleSize="sm"
+              checked={on.includes(tag.label)}
+              onChange={(e) =>
+                setOn((prev) => (e.target.checked ? [...prev, tag.label] : prev.filter((t) => t !== tag.label)))
+              }
+            />
+            <span>{tag.count}</span>
+          </label>
+        ))}
+      </BapsDrawer>
+    </>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsDrawer, BapsInputText, BapsToggleSwitch } from '@org/ui-kit-react';
+
+const TAGS = [
+  { label: 'Satsang', count: 8 },
+  { label: 'Seva', count: 3 },
+  { label: 'Shibir', count: 12 },
+  { label: 'Sabha', count: 5 },
+  { label: 'Utsav', count: 1 },
+];
+
+/* className="baps-drawer-sheet" on a bottom Sampark drawer: rounded top,
+   drag handle, actions sharing the width. The handle is decoration; the sheet
+   closes by scrim, Escape or the close button. */
+export default function TagSheet() {
+  const [open, setOpen] = useState(false);
+  const [on, setOn] = useState(['Seva']);
+
+  return (
+    <>
+      <BapsButton brand="sampark" onClick={() => setOpen(true)}>Open sheet</BapsButton>
+      <BapsDrawer
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Tags"
+        position="bottom"
+        className="baps-drawer-sheet"
+        brand="sampark"
+        footer={
+          <>
+            <BapsButton brand="sampark" severity="secondary" outlined size="xlarge" onClick={() => setOn([])}>
+              Clear all
+            </BapsButton>
+            <BapsButton brand="sampark" size="xlarge" onClick={() => setOpen(false)}>
+              Apply
+            </BapsButton>
+          </>
+        }
+      >
+        <BapsInputText placeholder="Search" aria-label="Search tags" style={{ width: '100%' }} />
+        {TAGS.map((tag) => (
+          <label key={tag.label} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '3.25rem' }}>
+            <span style={{ flex: 1 }}>{tag.label}</span>
+            <BapsToggleSwitch
+              brand="sampark"
+              toggleSize="sm"
+              checked={on.includes(tag.label)}
+              onChange={(e) =>
+                setOn((prev) => (e.target.checked ? [...prev, tag.label] : prev.filter((t) => t !== tag.label)))
+              }
+            />
+            <span>{tag.count}</span>
+          </label>
+        ))}
+      </BapsDrawer>
+    </>
+  );
+}`,
   },
 };

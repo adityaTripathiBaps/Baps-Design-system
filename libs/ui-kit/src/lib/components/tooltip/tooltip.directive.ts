@@ -134,6 +134,10 @@ export class BapsTooltip implements OnChanges {
     const classes = [
       this.tooltipStyleClass,
       this.isRich && this.brand === 'sampark' ? 'baps-tooltip-sampark' : '',
+      // The overlay is appended to <body>, outside any .baps-ds-sampark page
+      // scope, so a per-instance Sampark tooltip carries its own brand class
+      // for _tooltip.scss to key the bubble colours on.
+      this.brand === 'sampark' ? 'baps-sampark' : '',
       this.tooltipAlign !== 'center' ? `baps-tooltip-align-${this.tooltipAlign}` : '',
     ];
     return classes.filter(Boolean).join(' ');

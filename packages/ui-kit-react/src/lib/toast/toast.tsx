@@ -5,8 +5,12 @@ import {
   useCallback,
   type ReactNode,
   useEffect,
+  useRef,
+  type CSSProperties,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { BapsIcon } from '../icon/icon.js';
+import type { BapsIconName } from '../generated/icon-set.js';
 
 export type BapsToastSeverity = 'success' | 'info' | 'warn' | 'error';
 export type BapsToastPosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'top-center' | 'bottom-center' | 'center';
@@ -105,6 +109,18 @@ export function BapsToastProvider({
 
   const contextValue = { show, clear };
 
+  // PrimeNG writes the container's placement inline (fixed, 20px from the
+  // named edges); React has no PrimeNG, so it does the same here.
+  const edge = '20px';
+  const placement: CSSProperties = {
+    position: 'fixed',
+    top: position.startsWith('top') ? edge : position === 'center' ? '50%' : undefined,
+    bottom: position.startsWith('bottom') ? edge : undefined,
+    left: position.endsWith('left') ? edge : position.endsWith('center') ? '50%' : undefined,
+    right: position.endsWith('right') ? edge : undefined,
+    zIndex: autoZIndex ? baseZIndex + 1000 : baseZIndex,
+  };
+
   const toastContainer = (
     <div
       className={joinClassNames(
@@ -116,13 +132,14 @@ export function BapsToastProvider({
         `p-toast-${position}`,
         brand === 'sampark' && 'baps-toast-sampark baps-ds-sampark'
       )}
-      style={{ zIndex: autoZIndex ? baseZIndex + 1000 : baseZIndex }}
+      style={placement}
+      data-baps-framework="react"
     >
       {messages.map((msg) => (
         <ToastItem
           key={msg.id}
           message={msg}
-          onRemove={() => removeMessage(msg.id)}
+          onRemove={removeMessage}
         />
       ))}
     </div>
@@ -139,27 +156,40 @@ export function BapsToastProvider({
 // Global reference for standalone <BapsToast /> usage without provider
 export const Toast = BapsToastProvider;
 
+/* PrimeNG's severity icons, drawn from the kit's own glyph set (the old
+   `pi pi-*` classes needed PrimeIcons, which ui-kit-react does not load). */
+const SEVERITY_ICON: Record<BapsToastSeverity, { name: BapsIconName; primeng: string }> = {
+  success: { name: 'check', primeng: 'check' },
+  info: { name: 'info-circle', primeng: 'info-circle' },
+  warn: { name: 'alert-triangle', primeng: 'exclamation-triangle' },
+  error: { name: 'close-circle', primeng: 'times-circle' },
+};
+
 function ToastItem({
   message,
   onRemove,
 }: {
   message: BapsToastMessage & { id: string };
-  onRemove: () => void;
+  onRemove: (id: string) => void;
 }) {
-  const { severity = 'info', summary, detail, life = 3000, sticky = false, closable = true } = message;
+  const { id, severity = 'info', summary, detail, life = 3000, sticky = false, closable = true } = message;
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  // The timer pauses while the pointer is over the message, as PrimeNG's
+  // does, so a reader is not cut off mid-sentence (WCAG 2.2.1).
+  const start = useCallback(() => {
+    if (sticky) return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => onRemove(id), life);
+  }, [sticky, life, onRemove, id]);
+  const pause = () => clearTimeout(timer.current);
 
   useEffect(() => {
-    if (sticky) return;
-    const timer = setTimeout(() => {
-      onRemove();
-    }, life);
-    return () => clearTimeout(timer);
-  }, [sticky, life, onRemove]);
+    start();
+    return () => clearTimeout(timer.current);
+  }, [start]);
 
-  let icon = 'pi pi-info-circle';
-  if (severity === 'success') icon = 'pi pi-check';
-  if (severity === 'warn') icon = 'pi pi-exclamation-triangle';
-  if (severity === 'error') icon = 'pi pi-times-circle';
+  const icon = SEVERITY_ICON[severity];
 
   return (
     <div
@@ -170,22 +200,31 @@ function ToastItem({
       role="alert"
       aria-live="assertive"
       aria-atomic="true"
+      onMouseEnter={pause}
+      onMouseLeave={start}
     >
       <div className="p-toast-message-content">
-        <span className={joinClassNames('p-toast-message-icon', icon)} aria-hidden="true"></span>
+        <BapsIcon
+          name={icon.name}
+          size={20}
+          className="p-toast-message-icon"
+          data-p-icon={icon.primeng}
+        />
         <div className="p-toast-message-text">
           {summary && <div className="p-toast-summary">{summary}</div>}
           {detail && <div className="p-toast-detail">{detail}</div>}
         </div>
         {closable && (
-          <button
-            type="button"
-            className="p-toast-icon-close p-link"
-            onClick={onRemove}
-            aria-label="Close"
-          >
-            <span className="p-toast-icon-close-icon pi pi-times" aria-hidden="true"></span>
-          </button>
+          <div>
+            <button
+              type="button"
+              className="p-toast-close-button"
+              onClick={() => onRemove(id)}
+              aria-label="Close"
+            >
+              <BapsIcon name="x" size={16} className="p-toast-close-icon" />
+            </button>
+          </div>
         )}
       </div>
     </div>

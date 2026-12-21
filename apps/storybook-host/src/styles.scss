@@ -63,6 +63,8 @@
    directly (no .baps-ds-sampark scope: bapsTooltip opts in per-instance via
    the .baps-tooltip-sampark class it adds itself). */
 @use '../../../libs/ui-kit/src/lib/styles/components/tooltip/tooltip-sampark';
+/* Tooltip base — kit-token bubble colours, React frame. */
+@use '../../../libs/ui-kit/src/lib/styles/components/tooltip/tooltip';
 /* Stepper — MyBKY base + Sampark accent. Global rather than component-scoped
    because bapsStepper is a DIRECTIVE on p-stepper (a wrapper threw NG0201, see
    stepper.directive.ts) and a directive cannot carry styles. */

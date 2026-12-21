@@ -1,0 +1,170 @@
+/* =====================================================================
+   libs/ui-kit/src/lib/styles/components/breadcrumb/_breadcrumb.scss
+   Breadcrumb skin shared by Angular (baps-breadcrumb > p-breadcrumb) and
+   React (BapsBreadcrumb renders the same nav.p-breadcrumb markup, with no
+   PrimeNG CSS loaded).
+
+   The Sampark rules used to live in the Angular component's inline
+   `styles:`, which never reach React, so React breadcrumbs rendered as a
+   bare numbered list. Moved here unchanged, except that the home-icon
+   rules now target `.p-breadcrumb-item-icon` inside the home item: PrimeNG
+   v21 renamed the old `.p-breadcrumb-home-icon`, so that rule matched
+   nothing in either framework.
+
+   1. MyBKY colours. The Material preset painted links, icons and separators
+      in its slate ramp; swapped for kit tokens through PrimeNG's own
+      --p-breadcrumb-* variables so both frameworks read them. The preset's
+      slate focus glow goes too: the kit's 2px ring is the focus state.
+   2. React frame. PrimeNG's base breadcrumb style with the Material token
+      values (padding 1rem, gaps 0.5rem, 4px link radius). :where() keeps it
+      at zero specificity.
+   3. Sampark skin.
+   ===================================================================== */
+
+/* ── 1. MyBKY colours ─────────────────────────────────────────────────── */
+baps-breadcrumb:not(.baps-dark *) {
+  --p-breadcrumb-background: var(--color-mybky-surface-card);
+  --p-breadcrumb-item-color: var(--color-mybky-text-muted);
+  --p-breadcrumb-item-hover-color: var(--color-mybky-text-primary);
+  --p-breadcrumb-item-icon-color: var(--color-mybky-text-muted);
+  --p-breadcrumb-item-icon-hover-color: var(--color-mybky-text-primary);
+  --p-breadcrumb-separator-color: var(--color-mybky-text-muted);
+  --p-breadcrumb-item-focus-ring-shadow: none;
+}
+
+/* ── 2. React frame ──────────────────────────────────────────────────── */
+:where(baps-breadcrumb[data-baps-framework='react']) {
+  display: block;
+}
+
+:where(baps-breadcrumb[data-baps-framework='react']) :where(.p-breadcrumb) {
+  background: var(--p-breadcrumb-background);
+  padding: var(--p-breadcrumb-padding, 1rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+:where(baps-breadcrumb[data-baps-framework='react']) :where(.p-breadcrumb-list) {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--p-breadcrumb-gap, 0.5rem);
+}
+
+:where(baps-breadcrumb[data-baps-framework='react']) :where(.p-breadcrumb-separator) {
+  display: flex;
+  align-items: center;
+  color: var(--p-breadcrumb-separator-color);
+}
+
+:where(baps-breadcrumb[data-baps-framework='react']) :where(.p-breadcrumb-item-link) {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--p-breadcrumb-item-gap, 0.5rem);
+  border-radius: var(--p-breadcrumb-item-border-radius, 0.25rem);
+  outline-color: transparent;
+  color: var(--p-breadcrumb-item-color);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    outline-color 0.2s,
+    box-shadow 0.2s;
+}
+
+:where(baps-breadcrumb[data-baps-framework='react']) :where(.p-breadcrumb-item-link:focus-visible) {
+  outline: 2px solid color-mix(in srgb, var(--color-mybky-primary-default) 30%, transparent);
+  outline-offset: 2px;
+}
+
+:where(baps-breadcrumb[data-baps-framework='react'])
+  :where(.p-breadcrumb-item-link:hover .p-breadcrumb-item-label) {
+  color: var(--p-breadcrumb-item-hover-color);
+}
+
+:where(baps-breadcrumb[data-baps-framework='react']) :where(.p-breadcrumb-item-icon) {
+  color: var(--p-breadcrumb-item-icon-color);
+}
+
+:where(baps-breadcrumb[data-baps-framework='react'])
+  :where(.p-breadcrumb-item-link:hover .p-breadcrumb-item-icon) {
+  color: var(--p-breadcrumb-item-icon-hover-color);
+}
+
+/* ── 3. Sampark skin ─────────────────────────────────────────────────── */
+:is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.75rem;
+  border-radius: 0;
+}
+
+:is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-list {
+  gap: 0.25rem;
+}
+
+:is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item-link {
+  color: var(--color-sampark-text-muted, #9f9c9c);
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+:is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item-link:hover {
+  color: var(--color-sampark-primary-default, #c96868);
+  text-decoration: underline;
+}
+
+/* Active / last item — bold and dark */
+:is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb)
+  .p-breadcrumb-item:last-child
+  .p-breadcrumb-item-link {
+  color: var(--color-sampark-text-primary, #151414);
+  font-weight: 500;
+  pointer-events: none;
+}
+
+/* Separator */
+:is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-separator {
+  color: var(--color-sampark-text-muted, #9f9c9c);
+  margin: 0 0.125rem;
+}
+
+/* Home icon */
+:is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb)
+  .p-breadcrumb-home-item
+  .p-breadcrumb-item-icon {
+  color: var(--color-sampark-text-muted, #9f9c9c);
+  font-size: 0.875rem;
+}
+
+:is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb)
+  .p-breadcrumb-home-item
+  .p-breadcrumb-item-link:hover
+  .p-breadcrumb-item-icon {
+  color: var(--color-sampark-primary-default, #c96868);
+}
+
+:is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item-link:focus-visible {
+  outline: 2px solid var(--color-sampark-primary-default, #c96868);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── Dark mode ── */
+.baps-dark :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item-link {
+  color: var(--color-mybky-mono-400, #b6b6af);
+}
+.baps-dark
+  :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb)
+  .p-breadcrumb-item:last-child
+  .p-breadcrumb-item-link {
+  color: var(--color-mybky-mono-50, #f8fafb);
+}
+.baps-dark :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-separator {
+  color: var(--color-mybky-mono-500, #6f777d);
+}

@@ -167,27 +167,27 @@ export const internalNavbarSnippets: Record<string, SnippetSet> = {
 import { useState } from 'react';
 import { BapsInternalNavbar } from '@org/ui-kit-react';
 
-const ITEMS = [
-  { label: 'Dashboard', iconName: 'widget' },
-  { label: 'Events', iconName: 'calendar', children: [
-    { label: 'Seminars', children: [
-      { label: 'Regional', children: [{ label: 'North Zone' }, { label: 'South Zone' }] },
-      { label: 'National' },
-    ] },
-    { label: 'Workshops', badge: 4 },
-  ] },
-  { label: 'Members', iconName: 'users-2', children: [{ label: 'Karyakars' }, { label: 'Volunteers' }] },
-  { separator: true, label: 'sep-1' },
-  { label: 'Settings', iconName: 'settings' },
-];
-
 export function NestedNav() {
   const [active, setActive] = useState('Dashboard');
 
   return (
     <BapsInternalNavbar
       title="Navigation"
-      items={ITEMS}
+      // Inline, so each iconName is checked against the icon set. Hoisted to a
+      // plain const, a TypeScript file widens it to string and rejects it.
+      items={[
+        { label: 'Dashboard', iconName: 'widget' },
+        { label: 'Events', iconName: 'calendar', children: [
+          { label: 'Seminars', children: [
+            { label: 'Regional', children: [{ label: 'North Zone' }, { label: 'South Zone' }] },
+            { label: 'National' },
+          ] },
+          { label: 'Workshops', badge: 4 },
+        ] },
+        { label: 'Members', iconName: 'users-2', children: [{ label: 'Karyakars' }, { label: 'Volunteers' }] },
+        { separator: true, label: 'sep-1' },
+        { label: 'Settings', iconName: 'settings' },
+      ]}
       activeItem={active}
       onItemClick={(item) => !item.children && setActive(item.label)}
     />
@@ -200,27 +200,27 @@ ${SETUP}
 import { useState } from 'react';
 import { BapsInternalNavbar } from '@org/ui-kit-react';
 
-const ITEMS = [
-  { label: 'Dashboard', iconName: 'widget' },
-  { label: 'Events', iconName: 'calendar', children: [
-    { label: 'Seminars', children: [
-      { label: 'Regional', children: [{ label: 'North Zone' }, { label: 'South Zone' }] },
-      { label: 'National' },
-    ] },
-    { label: 'Workshops', badge: 4 },
-  ] },
-  { label: 'Members', iconName: 'users-2', children: [{ label: 'Karyakars' }, { label: 'Volunteers' }] },
-  { separator: true, label: 'sep-1' },
-  { label: 'Settings', iconName: 'settings' },
-];
-
 export default function NestedNav() {
   const [active, setActive] = useState('Dashboard');
 
   return (
     <BapsInternalNavbar
       title="Navigation"
-      items={ITEMS}
+      // Inline, so each iconName is checked against the icon set. Hoisted to a
+      // plain const, a TypeScript file widens it to string and rejects it.
+      items={[
+        { label: 'Dashboard', iconName: 'widget' },
+        { label: 'Events', iconName: 'calendar', children: [
+          { label: 'Seminars', children: [
+            { label: 'Regional', children: [{ label: 'North Zone' }, { label: 'South Zone' }] },
+            { label: 'National' },
+          ] },
+          { label: 'Workshops', badge: 4 },
+        ] },
+        { label: 'Members', iconName: 'users-2', children: [{ label: 'Karyakars' }, { label: 'Volunteers' }] },
+        { separator: true, label: 'sep-1' },
+        { label: 'Settings', iconName: 'settings' },
+      ]}
       activeItem={active}
       onItemClick={(item) => !item.children && setActive(item.label)}
     />
@@ -282,18 +282,16 @@ export default function NestedNav() {
 
 import { BapsInternalNavbar } from '@org/ui-kit-react';
 
-const NAV = [
-  { label: 'Dashboard', iconName: 'widget' },
-  { label: 'Reports', iconName: 'bar-chart', notification: true },
-  { label: 'Settings', iconName: 'settings' },
-];
-
 export function SamparkRail({ active = 'Settings', onSelect }) {
   return (
     <BapsInternalNavbar
       brand="sampark"
       collapsed
-      items={NAV}
+      items={[
+        { label: 'Dashboard', iconName: 'widget' },
+        { label: 'Reports', iconName: 'bar-chart', notification: true },
+        { label: 'Settings', iconName: 'settings' },
+      ]}
       activeItem={active}
       onItemClick={(item) => onSelect(item.label)}
     />
@@ -306,28 +304,29 @@ ${SETUP}
 import { usePathname, useRouter } from 'next/navigation';
 import { BapsInternalNavbar } from '@org/ui-kit-react';
 
-const NAV = [
-  { label: 'Dashboard', href: '/dashboard', iconName: 'widget' },
-  { label: 'Reports', href: '/reports', iconName: 'bar-chart', notification: true },
-  { label: 'Settings', href: '/settings', iconName: 'settings' },
-];
+const ROUTES = {
+  Dashboard: '/dashboard',
+  Reports: '/reports',
+  Settings: '/settings',
+};
 
 export default function SamparkRail() {
   const pathname = usePathname();
   const router = useRouter();
 
-  const currentItem = NAV.find(item => item.href === pathname);
+  const current = Object.keys(ROUTES).find((label) => ROUTES[label] === pathname);
 
   return (
     <BapsInternalNavbar
       brand="sampark"
       collapsed
-      items={NAV}
-      activeItem={currentItem?.label}
-      onItemClick={(item) => {
-        const route = NAV.find(n => n.label === item.label)?.href;
-        if (route) router.push(route);
-      }}
+      items={[
+        { label: 'Dashboard', iconName: 'widget' },
+        { label: 'Reports', iconName: 'bar-chart', notification: true },
+        { label: 'Settings', iconName: 'settings' },
+      ]}
+      activeItem={current}
+      onItemClick={(item) => router.push(ROUTES[item.label])}
     />
   );
 }`,
@@ -364,15 +363,15 @@ export default function SamparkRail() {
 import { BapsInternalNavbar } from '@org/ui-kit-react';
 
 const LINKS = [
-  ['Overview', true],
-  ['Settings', false],
-  ['Members', false],
+  { label: 'Overview', active: true },
+  { label: 'Settings', active: false },
+  { label: 'Members', active: false },
 ];
 
 export function Example() {
   return (
     <BapsInternalNavbar>
-      {LINKS.map(([label, active]) => (
+      {LINKS.map(({ label, active }) => (
         <a
           key={label}
           href="#"
@@ -415,8 +414,136 @@ export default function Example({ pathname = '/overview' }) {
   },
   SamparkRailCompact: {
     primeng: `<baps-internal-navbar brand="sampark" [collapsed]="true" [compact]="true" [items]="items" [activeItem]="active" />`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsInternalNavbar } from '@org/ui-kit-react';
+
+/* compact: the live SPM Portal rail, 80px wide (72px tiles) and filling its
+   column's height, instead of Figma's 104px frame. */
+export function CompactRail() {
+  const [active, setActive] = useState('Settings');
+
+  return (
+    <div style={{ height: 360 }}>
+      <BapsInternalNavbar
+        brand="sampark"
+        collapsed
+        compact
+        // Inline, so each iconName is checked against the icon set.
+        items={[
+          { label: 'Dashboard', iconName: 'widget' },
+          { label: 'Reports', iconName: 'bar-chart', notification: true },
+          { label: 'Settings', iconName: 'settings' },
+        ]}
+        activeItem={active}
+        onItemClick={(item) => setActive(item.label)}
+      />
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsInternalNavbar } from '@org/ui-kit-react';
+
+/* compact: the live SPM Portal rail, 80px wide (72px tiles) and filling its
+   column's height, instead of Figma's 104px frame. */
+export default function CompactRail() {
+  const [active, setActive] = useState('Settings');
+
+  return (
+    <div style={{ height: 360 }}>
+      <BapsInternalNavbar
+        brand="sampark"
+        collapsed
+        compact
+        // Inline, so each iconName is checked against the icon set.
+        items={[
+          { label: 'Dashboard', iconName: 'widget' },
+          { label: 'Reports', iconName: 'bar-chart', notification: true },
+          { label: 'Settings', iconName: 'settings' },
+        ]}
+        activeItem={active}
+        onItemClick={(item) => setActive(item.label)}
+      />
+    </div>
+  );
+}`,
   },
   SamparkRailFlyout: {
     primeng: `<baps-internal-navbar brand="sampark" [collapsed]="true" [compact]="true" [items]="[{ label: 'Sampark', iconName: 'users-2', children: [...] }]" [activeItem]="active" />`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsInternalNavbar } from '@org/ui-kit-react';
+
+/* On the collapsed Sampark rail a parent opens its children as a flyout
+   menu beside the tile; a click outside or Escape closes it. onItemClick
+   fires for the child that was picked. */
+export function FlyoutRail() {
+  const [active, setActive] = useState('Templates');
+
+  return (
+    <div style={{ height: 320 }}>
+      <BapsInternalNavbar
+        brand="sampark"
+        collapsed
+        compact
+        items={[
+          {
+            label: 'Sampark',
+            iconName: 'users-2',
+            children: [
+              { label: 'Dashboard', iconName: 'widget' },
+              { label: 'Templates', iconName: 'window-frame' },
+              { label: 'Projects', iconName: 'briefcase' },
+            ],
+          },
+        ]}
+        activeItem={active}
+        onItemClick={(item) => setActive(item.label)}
+      />
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsInternalNavbar } from '@org/ui-kit-react';
+
+/* On the collapsed Sampark rail a parent opens its children as a flyout
+   menu beside the tile; a click outside or Escape closes it. onItemClick
+   fires for the child that was picked. */
+export default function FlyoutRail() {
+  const [active, setActive] = useState('Templates');
+
+  return (
+    <div style={{ height: 320 }}>
+      <BapsInternalNavbar
+        brand="sampark"
+        collapsed
+        compact
+        items={[
+          {
+            label: 'Sampark',
+            iconName: 'users-2',
+            children: [
+              { label: 'Dashboard', iconName: 'widget' },
+              { label: 'Templates', iconName: 'window-frame' },
+              { label: 'Projects', iconName: 'briefcase' },
+            ],
+          },
+        ]}
+        activeItem={active}
+        onItemClick={(item) => setActive(item.label)}
+      />
+    </div>
+  );
+}`,
   },
 };

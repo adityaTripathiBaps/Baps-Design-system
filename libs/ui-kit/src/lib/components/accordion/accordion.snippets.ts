@@ -151,7 +151,7 @@ export function FilterPanel() {
             placeholder="Select categories"
             options={CATEGORIES.map(name => ({ label: name, value: name }))}
             value={category}
-            onValueChange={setCategory}
+            onValueChange={v => setCategory([...v])}
           />
         </BapsAccordionPanel>
 
@@ -163,6 +163,7 @@ export function FilterPanel() {
           <div className="baps-accordion-row">
             <div className="baps-accordion-cell">
               <BapsCheckbox
+                id="visit-yes"
                 label="Yes"
                 checked={visit.yes}
                 onChange={e => setVisit(v => ({ ...v, yes: e.target.checked }))}
@@ -170,6 +171,7 @@ export function FilterPanel() {
             </div>
             <div className="baps-accordion-cell">
               <BapsCheckbox
+                id="visit-no"
                 label="No"
                 checked={visit.no}
                 onChange={e => setVisit(v => ({ ...v, no: e.target.checked }))}
@@ -191,7 +193,7 @@ export function FilterPanel() {
             placeholder="Select response"
             options={RESPONSES.map(name => ({ label: name, value: name }))}
             value={response}
-            onValueChange={setResponse}
+            onValueChange={v => setResponse([...v])}
           />
         </BapsAccordionPanel>
 
@@ -201,6 +203,7 @@ export function FilterPanel() {
           <div className="baps-accordion-row">
             <div className="baps-accordion-cell">
               <BapsRadio
+                id="period-week"
                 name="period"
                 label="Last week"
                 value="week"
@@ -210,6 +213,7 @@ export function FilterPanel() {
             </div>
             <div className="baps-accordion-cell">
               <BapsRadio
+                id="period-month"
                 name="period"
                 label="Last month"
                 value="month"
@@ -221,6 +225,7 @@ export function FilterPanel() {
           <div className="baps-accordion-row">
             <div className="baps-accordion-cell">
               <BapsRadio
+                id="period-custom"
                 name="period"
                 label="Custom date range"
                 value="custom"
@@ -254,6 +259,7 @@ export function FilterPanel() {
           <div className="baps-accordion-row">
             <div className="baps-accordion-cell">
               <BapsCheckbox
+                id="status-complete"
                 label="Complete"
                 checked={status.complete}
                 onChange={e => setStatus(s => ({ ...s, complete: e.target.checked }))}
@@ -261,6 +267,7 @@ export function FilterPanel() {
             </div>
             <div className="baps-accordion-cell">
               <BapsCheckbox
+                id="status-pending"
                 label="Pending"
                 checked={status.pending}
                 onChange={e => setStatus(s => ({ ...s, pending: e.target.checked }))}
@@ -321,7 +328,7 @@ export default function FilterPanel() {
             placeholder="Select categories"
             options={CATEGORIES.map(name => ({ label: name, value: name }))}
             value={category}
-            onValueChange={setCategory}
+            onValueChange={v => setCategory([...v])}
           />
         </BapsAccordionPanel>
 
@@ -333,6 +340,7 @@ export default function FilterPanel() {
           <div className="baps-accordion-row">
             <div className="baps-accordion-cell">
               <BapsCheckbox
+                id="visit-yes"
                 label="Yes"
                 checked={visit.yes}
                 onChange={e => setVisit(v => ({ ...v, yes: e.target.checked }))}
@@ -340,6 +348,7 @@ export default function FilterPanel() {
             </div>
             <div className="baps-accordion-cell">
               <BapsCheckbox
+                id="visit-no"
                 label="No"
                 checked={visit.no}
                 onChange={e => setVisit(v => ({ ...v, no: e.target.checked }))}
@@ -361,7 +370,7 @@ export default function FilterPanel() {
             placeholder="Select response"
             options={RESPONSES.map(name => ({ label: name, value: name }))}
             value={response}
-            onValueChange={setResponse}
+            onValueChange={v => setResponse([...v])}
           />
         </BapsAccordionPanel>
 
@@ -371,6 +380,7 @@ export default function FilterPanel() {
           <div className="baps-accordion-row">
             <div className="baps-accordion-cell">
               <BapsRadio
+                id="period-week"
                 name="period"
                 label="Last week"
                 value="week"
@@ -380,6 +390,7 @@ export default function FilterPanel() {
             </div>
             <div className="baps-accordion-cell">
               <BapsRadio
+                id="period-month"
                 name="period"
                 label="Last month"
                 value="month"
@@ -391,6 +402,7 @@ export default function FilterPanel() {
           <div className="baps-accordion-row">
             <div className="baps-accordion-cell">
               <BapsRadio
+                id="period-custom"
                 name="period"
                 label="Custom date range"
                 value="custom"
@@ -424,6 +436,7 @@ export default function FilterPanel() {
           <div className="baps-accordion-row">
             <div className="baps-accordion-cell">
               <BapsCheckbox
+                id="status-complete"
                 label="Complete"
                 checked={status.complete}
                 onChange={e => setStatus(s => ({ ...s, complete: e.target.checked }))}
@@ -431,6 +444,7 @@ export default function FilterPanel() {
             </div>
             <div className="baps-accordion-cell">
               <BapsCheckbox
+                id="status-pending"
                 label="Pending"
                 checked={status.pending}
                 onChange={e => setStatus(s => ({ ...s, pending: e.target.checked }))}
@@ -841,6 +855,64 @@ export default function AccordionBrands() {
     <div>Body</div>
   </baps-accordion-panel>
 </baps-accordion>`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsAccordion, BapsAccordionPanel, BapsCheckbox } from '@org/ui-kit-react';
+
+export function FilterSections() {
+  const [regular, setRegular] = useState(true);
+
+  return (
+    <BapsAccordion brand="sampark" multiple defaultValue={['type']}>
+      <BapsAccordionPanel value="type" label="Project type" count={regular ? 1 : 0} divider>
+        <BapsCheckbox
+          brand="sampark"
+          id="type-regular"
+          label="Regular"
+          checked={regular}
+          onChange={(e) => setRegular(e.target.checked)}
+        />
+      </BapsAccordionPanel>
+      <BapsAccordionPanel value="sampark" label="Sampark type" count={0} divider>
+        <div>Body</div>
+      </BapsAccordionPanel>
+      <BapsAccordionPanel value="scope" label="Location scope" count={0}>
+        <div>Body</div>
+      </BapsAccordionPanel>
+    </BapsAccordion>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsAccordion, BapsAccordionPanel, BapsCheckbox } from '@org/ui-kit-react';
+
+export default function FilterSections() {
+  const [regular, setRegular] = useState(true);
+
+  return (
+    <BapsAccordion brand="sampark" multiple defaultValue={['type']}>
+      <BapsAccordionPanel value="type" label="Project type" count={regular ? 1 : 0} divider>
+        <BapsCheckbox
+          brand="sampark"
+          id="type-regular"
+          label="Regular"
+          checked={regular}
+          onChange={(e) => setRegular(e.target.checked)}
+        />
+      </BapsAccordionPanel>
+      <BapsAccordionPanel value="sampark" label="Sampark type" count={0} divider>
+        <div>Body</div>
+      </BapsAccordionPanel>
+      <BapsAccordionPanel value="scope" label="Location scope" count={0}>
+        <div>Body</div>
+      </BapsAccordionPanel>
+    </BapsAccordion>
+  );
+}`,
   },
 
   // The scroller is the host's own container; a collapsed panel adds no
@@ -856,5 +928,47 @@ export default function AccordionBrands() {
     </baps-accordion-panel>
   </baps-accordion>
 </div>`,
+    react: `${SETUP}
+
+import { BapsAccordion, BapsAccordionPanel } from '@org/ui-kit-react';
+
+/* A collapsed panel adds nothing to the scroller's height, so the
+   container only scrolls for what is open. */
+export function CollapsedInScroller() {
+  return (
+    <div style={{ maxHeight: 300, overflowY: 'auto' }}>
+      <BapsAccordion brand="sampark" multiple defaultValue={['location']}>
+        <BapsAccordionPanel value="location" label="Location" count={0}>
+          <div>Robbinsville</div>
+        </BapsAccordionPanel>
+        <BapsAccordionPanel value="duration" label="Duration" count={0} divider>
+          <div>Tall collapsed body</div>
+        </BapsAccordionPanel>
+      </BapsAccordion>
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { BapsAccordion, BapsAccordionPanel } from '@org/ui-kit-react';
+
+/* A collapsed panel adds nothing to the scroller's height, so the
+   container only scrolls for what is open. */
+export default function CollapsedInScroller() {
+  return (
+    <div style={{ maxHeight: 300, overflowY: 'auto' }}>
+      <BapsAccordion brand="sampark" multiple defaultValue={['location']}>
+        <BapsAccordionPanel value="location" label="Location" count={0}>
+          <div>Robbinsville</div>
+        </BapsAccordionPanel>
+        <BapsAccordionPanel value="duration" label="Duration" count={0} divider>
+          <div>Tall collapsed body</div>
+        </BapsAccordionPanel>
+      </BapsAccordion>
+    </div>
+  );
+}`,
   },
 };

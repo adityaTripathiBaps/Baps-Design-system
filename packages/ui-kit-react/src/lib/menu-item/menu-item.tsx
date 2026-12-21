@@ -24,6 +24,14 @@ export interface BapsMenuItemProps extends Omit<
   selected?: boolean;
   disabled?: boolean;
   brand?: 'mybky' | 'sampark';
+  /** Keyboard shortcut shown at the end of the row, e.g. "⌘C". */
+  shortcut?: string;
+  /** Before the control, e.g. a status-dot BapsIndicator (Angular's
+   *  menu-item-leading slot). */
+  leading?: ReactNode;
+  /** After the text and shortcut, e.g. a count or a chevron (Angular's
+   *  menu-item-trailing slot). */
+  trailing?: ReactNode;
   onActivated?: (
     event: MouseEvent<HTMLDivElement> | KeyboardEvent<HTMLDivElement>,
   ) => void;
@@ -49,7 +57,15 @@ export const BapsMenuItem = forwardRef<HTMLDivElement, BapsMenuItemProps>(
       selected = false,
       disabled = false,
       brand = 'mybky',
+      shortcut,
+      leading,
+      trailing,
       onActivated,
+      // Taken out of nativeProps: spread after the handlers below, a caller's
+      // onClick or onKeyDown replaced them, losing the disabled guard and
+      // Enter / Space activation.
+      onClick,
+      onKeyDown,
       className,
       children,
       ...nativeProps
@@ -81,9 +97,7 @@ export const BapsMenuItem = forwardRef<HTMLDivElement, BapsMenuItemProps>(
         handleActivate(e);
       }
 
-      if (nativeProps.onKeyDown) {
-        nativeProps.onKeyDown(e);
-      }
+      onKeyDown?.(e);
     };
 
     const content = (
@@ -102,12 +116,13 @@ export const BapsMenuItem = forwardRef<HTMLDivElement, BapsMenuItemProps>(
         tabIndex={disabled ? undefined : 0}
         onClick={(e) => {
           handleActivate(e);
-          if (nativeProps.onClick) nativeProps.onClick(e);
+          onClick?.(e);
         }}
         onKeyDown={handleKeyDown}
         {...nativeProps}
       >
         <span className="menu-item__bar" aria-hidden="true"></span>
+        {leading}
 
         {control === 'checkbox' && (
           <span
@@ -213,6 +228,8 @@ export const BapsMenuItem = forwardRef<HTMLDivElement, BapsMenuItemProps>(
           </span>
           {subtitle && <span className="menu-item__subtitle">{subtitle}</span>}
         </span>
+        {shortcut && <kbd className="menu-item__shortcut">{shortcut}</kbd>}
+        {trailing}
       </div>
     );
 

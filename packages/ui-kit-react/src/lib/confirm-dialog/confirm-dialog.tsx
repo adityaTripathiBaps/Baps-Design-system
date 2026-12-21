@@ -55,6 +55,9 @@ export interface BapsConfirmDialogProps extends BapsConfirmOptions {
   className?: string;
   style?: CSSProperties;
   baseZIndex?: number;
+  /** False drops the title bar, for a message that draws its own heading.
+   *  The header text still names the dialog for a screen reader. */
+  showHeader?: boolean;
   onAccept?: () => void;
   onReject?: () => void;
   onHide?: () => void;
@@ -97,6 +100,7 @@ export const BapsConfirmDialog: FC<BapsConfirmDialogProps> = ({
   appendTo = 'body',
   brand = 'mybky',
   ariaLabel,
+  showHeader = true,
   className,
   styleClass,
   style,
@@ -166,6 +170,7 @@ export const BapsConfirmDialog: FC<BapsConfirmDialogProps> = ({
       visible={visible}
       onVisibleChange={handleVisibleChange}
       header={header}
+      showHeader={showHeader}
       brand={brand}
       closable={closable}
       closeOnEscape={closeOnEscape}
@@ -244,6 +249,8 @@ export interface BapsConfirmProviderProps {
   children?: ReactNode;
   brand?: 'mybky' | 'sampark';
   appendTo?: HTMLElement | 'body' | null;
+  /** Passed to every dialog this provider opens; see BapsConfirmDialog. */
+  showHeader?: boolean;
 }
 
 let confirmSeq = 0;
@@ -252,6 +259,7 @@ export function BapsConfirmProvider({
   children,
   brand = 'mybky',
   appendTo = 'body',
+  showHeader = true,
 }: BapsConfirmProviderProps) {
   const [active, setActive] = useState<ActiveConfirmation | null>(null);
   const activeRef = useRef<ActiveConfirmation | null>(null);
@@ -346,6 +354,7 @@ export function BapsConfirmProvider({
           visible={true}
           brand={brand}
           appendTo={appendTo}
+          showHeader={showHeader}
           {...active}
           onAccept={handleAccept}
           onReject={handleReject}

@@ -100,7 +100,15 @@ function ConfirmExample() {
 });`,
     react: `${SETUP}
 
-function DeleteButton() {
+export function App({ onDelete }) {
+  return (
+    <BapsConfirmProvider>
+      <DeleteButton onDelete={onDelete} />
+    </BapsConfirmProvider>
+  );
+}
+
+function DeleteButton({ onDelete }) {
   const confirm = useConfirm();
 
   const handleDelete = async () => {
@@ -112,7 +120,36 @@ function DeleteButton() {
       rejectLabel: 'Cancel',
       acceptSeverity: 'danger',
     });
-    if (accepted) deleteMember();
+    if (accepted) onDelete();
+  };
+
+  return <button onClick={handleDelete}>Delete member</button>;
+}`,
+    next: `'use client';
+
+${SETUP}
+
+export default function App({ onDelete }) {
+  return (
+    <BapsConfirmProvider>
+      <DeleteButton onDelete={onDelete} />
+    </BapsConfirmProvider>
+  );
+}
+
+function DeleteButton({ onDelete }) {
+  const confirm = useConfirm();
+
+  const handleDelete = async () => {
+    const accepted = await confirm.confirm({
+      header: 'Confirm deletion',
+      message: 'This will permanently remove the member. This action cannot be undone.',
+      icon: 'pi pi-exclamation-triangle',
+      acceptLabel: 'Delete',
+      rejectLabel: 'Cancel',
+      acceptSeverity: 'danger',
+    });
+    if (accepted) onDelete();
   };
 
   return <button onClick={handleDelete}>Delete member</button>;
@@ -127,6 +164,58 @@ function DeleteButton() {
 <!-- Trigger them separately -->
 <baps-button label="Open A" (click)="confirmSvc.confirm({ key: 'dialog-a', header: 'Dialog A', message: '...' })" />
 <baps-button label="Open B" (click)="confirmSvc.confirm({ key: 'dialog-b', header: 'Dialog B', message: '...' })" />`,
+    react: `${SETUP}
+
+/* React has no key: useConfirm() opens the dialog of the NEAREST provider.
+   Two differently configured dialogs are two providers, each around the part
+   of the tree that uses it. */
+export function App() {
+  return (
+    <BapsConfirmProvider>
+      <OpenButton label="Open A" header="Dialog A" />
+      <BapsConfirmProvider brand="sampark">
+        <OpenButton label="Open B" header="Dialog B" />
+      </BapsConfirmProvider>
+    </BapsConfirmProvider>
+  );
+}
+
+function OpenButton({ label, header }) {
+  const confirm = useConfirm();
+
+  return (
+    <button onClick={() => confirm.confirm({ header, message: 'Are you sure you want to proceed?' })}>
+      {label}
+    </button>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+/* React has no key: useConfirm() opens the dialog of the NEAREST provider.
+   Two differently configured dialogs are two providers, each around the part
+   of the tree that uses it. */
+export default function App() {
+  return (
+    <BapsConfirmProvider>
+      <OpenButton label="Open A" header="Dialog A" />
+      <BapsConfirmProvider brand="sampark">
+        <OpenButton label="Open B" header="Dialog B" />
+      </BapsConfirmProvider>
+    </BapsConfirmProvider>
+  );
+}
+
+function OpenButton({ label, header }) {
+  const confirm = useConfirm();
+
+  return (
+    <button onClick={() => confirm.confirm({ header, message: 'Are you sure you want to proceed?' })}>
+      {label}
+    </button>
+  );
+}`,
   },
 
   Sampark: {
@@ -139,9 +228,102 @@ export function SamparkApp() {
       <ConfirmExample />
     </BapsConfirmProvider>
   );
+}
+
+function ConfirmExample() {
+  const confirm = useConfirm();
+
+  const handleClick = async () => {
+    const accepted = await confirm.confirm({
+      header: 'Confirm action',
+      message: 'Are you sure you want to proceed?',
+      icon: 'pi pi-question-circle',
+    });
+    console.log(accepted ? 'Accepted' : 'Rejected');
+  };
+
+  return <button onClick={handleClick}>Confirm</button>;
+}`,
+    next: `'use client';
+
+${SETUP}
+
+export default function SamparkApp() {
+  return (
+    <BapsConfirmProvider brand="sampark">
+      <ConfirmExample />
+    </BapsConfirmProvider>
+  );
+}
+
+function ConfirmExample() {
+  const confirm = useConfirm();
+
+  const handleClick = async () => {
+    const accepted = await confirm.confirm({
+      header: 'Confirm action',
+      message: 'Are you sure you want to proceed?',
+      icon: 'pi pi-question-circle',
+    });
+    console.log(accepted ? 'Accepted' : 'Rejected');
+  };
+
+  return <button onClick={handleClick}>Confirm</button>;
 }`,
   },
   WithoutHeader: {
     primeng: `<baps-confirm-dialog brand="sampark" [showHeader]="false" />`,
+    react: `${SETUP}
+
+/* showHeader={false} on the provider drops the title bar of every dialog it
+   opens. The header text still names the dialog for a screen reader. */
+export function App() {
+  return (
+    <BapsConfirmProvider brand="sampark" showHeader={false}>
+      <LeaveButton />
+    </BapsConfirmProvider>
+  );
+}
+
+function LeaveButton() {
+  const confirm = useConfirm();
+
+  return (
+    <button
+      onClick={() =>
+        confirm.confirm({ header: 'You have unsaved changes', message: 'Leave without saving?' })
+      }
+    >
+      Open without header
+    </button>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+/* showHeader={false} on the provider drops the title bar of every dialog it
+   opens. The header text still names the dialog for a screen reader. */
+export default function App() {
+  return (
+    <BapsConfirmProvider brand="sampark" showHeader={false}>
+      <LeaveButton />
+    </BapsConfirmProvider>
+  );
+}
+
+function LeaveButton() {
+  const confirm = useConfirm();
+
+  return (
+    <button
+      onClick={() =>
+        confirm.confirm({ header: 'You have unsaved changes', message: 'Leave without saving?' })
+      }
+    >
+      Open without header
+    </button>
+  );
+}`,
   },
 };

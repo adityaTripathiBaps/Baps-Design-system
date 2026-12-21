@@ -1,0 +1,96 @@
+/* =====================================================================
+   libs/ui-kit/src/lib/styles/components/tooltip/_tooltip.scss
+   Plain tooltip bubble, shared by Angular (bapsTooltip > PrimeNG Tooltip)
+   and React (BapsTooltip renders the same .p-tooltip / .p-tooltip-arrow /
+   .p-tooltip-text overlay, with no PrimeNG CSS loaded).
+
+   1. Colours. The Material preset painted the bubble slate surface.600
+      (#475569). Swapped for the nearest kit neutral through PrimeNG's own
+      --p-tooltip-* variables, so both frameworks read one value: MyBKY
+      mono-600, Sampark mono-80; shadow is the kit's tooltip shadow. Outside
+      .baps-dark so the preset's dark values survive.
+   2. React frame. What PrimeNG's base tooltip style gives Angular (values
+      from @primeuix/styles tooltip + the Material tooltip tokens: gutter
+      0.25rem, padding 0.5rem 0.75rem, max-width 12.5rem, radius 4px).
+      PrimeNG writes the arrow's position inline; React places it here.
+      :where() keeps it at zero specificity, so the Sampark rich card
+      (_tooltip-sampark.scss) and the align-start/end rules still win.
+   ===================================================================== */
+
+/* ── 1. Colours ──────────────────────────────────────────────────────── */
+.p-tooltip:not(.baps-dark *) {
+  --p-tooltip-background: var(--color-mybky-mono-600);
+  --p-tooltip-color: var(--color-mybky-mono-0);
+  --p-tooltip-shadow: var(--shadow-mybky-tooltip);
+}
+
+:is(.baps-ds-sampark .p-tooltip, .p-tooltip.baps-sampark):not(.baps-dark *) {
+  --p-tooltip-background: var(--color-sampark-mono-80);
+  --p-tooltip-color: var(--color-sampark-mono-0);
+  --p-tooltip-border-radius: var(--radius-sampark-default);
+}
+
+/* ── 2. React frame ──────────────────────────────────────────────────── */
+:where(.p-tooltip[data-baps-framework='react']) {
+  --baps-tooltip-gutter: var(--p-tooltip-gutter, 0.25rem);
+  position: absolute;
+  max-width: var(--p-tooltip-max-width, 12.5rem);
+}
+
+:where(.p-tooltip[data-baps-framework='react']):where(.p-tooltip-top, .p-tooltip-bottom) {
+  padding: var(--baps-tooltip-gutter) 0;
+}
+
+:where(.p-tooltip[data-baps-framework='react']):where(.p-tooltip-left, .p-tooltip-right) {
+  padding: 0 var(--baps-tooltip-gutter);
+}
+
+:where(.p-tooltip[data-baps-framework='react']) :where(.p-tooltip-text) {
+  white-space: pre-line;
+  word-break: break-word;
+  padding: var(--p-tooltip-padding, 0.5rem 0.75rem);
+  border-radius: var(--p-tooltip-border-radius, 0.25rem);
+  background: var(--p-tooltip-background);
+  color: var(--p-tooltip-color);
+  box-shadow: var(--p-tooltip-shadow);
+}
+
+:where(.p-tooltip[data-baps-framework='react']) :where(.p-tooltip-arrow) {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+}
+
+:where(.p-tooltip[data-baps-framework='react'].p-tooltip-top) :where(.p-tooltip-arrow) {
+  bottom: 0;
+  left: 50%;
+  margin-left: calc(-1 * var(--baps-tooltip-gutter));
+  border-width: var(--baps-tooltip-gutter) var(--baps-tooltip-gutter) 0;
+  border-top-color: var(--p-tooltip-background);
+}
+
+:where(.p-tooltip[data-baps-framework='react'].p-tooltip-bottom) :where(.p-tooltip-arrow) {
+  top: 0;
+  left: 50%;
+  margin-left: calc(-1 * var(--baps-tooltip-gutter));
+  border-width: 0 var(--baps-tooltip-gutter) var(--baps-tooltip-gutter);
+  border-bottom-color: var(--p-tooltip-background);
+}
+
+:where(.p-tooltip[data-baps-framework='react'].p-tooltip-right) :where(.p-tooltip-arrow) {
+  top: 50%;
+  left: 0;
+  margin-top: calc(-1 * var(--baps-tooltip-gutter));
+  border-width: var(--baps-tooltip-gutter) var(--baps-tooltip-gutter) var(--baps-tooltip-gutter) 0;
+  border-right-color: var(--p-tooltip-background);
+}
+
+:where(.p-tooltip[data-baps-framework='react'].p-tooltip-left) :where(.p-tooltip-arrow) {
+  top: 50%;
+  right: 0;
+  margin-top: calc(-1 * var(--baps-tooltip-gutter));
+  border-width: var(--baps-tooltip-gutter) 0 var(--baps-tooltip-gutter) var(--baps-tooltip-gutter);
+  border-left-color: var(--p-tooltip-background);
+}

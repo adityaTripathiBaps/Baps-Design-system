@@ -39,6 +39,15 @@ p-tabs:not(.baps-dark *) {
   --baps-tabs-accent: var(--color-sampark-primary-default);
 }
 
+/* Sampark neutrals. sampark.theme.ts sets the tab-list border for Angular
+   only; React needs it here, and the panel text was still preset slate. */
+:is(p-tabs.baps-sampark, .baps-ds-sampark p-tabs):not(.baps-dark *) {
+  --p-tabs-tablist-border-color: var(--color-sampark-border-default);
+  --p-tabs-tab-border-color: var(--color-sampark-border-default);
+  --p-tabs-tab-hover-border-color: var(--color-sampark-border-default);
+  --p-tabs-tabpanel-color: var(--color-sampark-text-primary);
+}
+
 /* ── 2. Focus ────────────────────────────────────────────────────────── */
 p-tabs .p-tab:not(.p-disabled):focus-visible {
   outline: 2px solid var(--baps-tabs-accent, currentColor);

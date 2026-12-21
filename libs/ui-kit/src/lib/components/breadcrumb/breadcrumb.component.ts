@@ -16,7 +16,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 /**
  * baps-breadcrumb — navigation breadcrumb trail.
  *
- * Wraps PrimeNG Breadcrumb. Sampark skin: '/' separator, 12px muted
+ * Wraps PrimeNG Breadcrumb. Sampark skin: chevron separator, 12px muted
  * text, maroon active link, no background.
  */
 @Component({
@@ -28,75 +28,15 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [home]="home"
       [style]="style"
       [styleClass]="styleClass"
+      [homeAriaLabel]="homeAriaLabel"
+      [pt]="{ root: { 'aria-label': ariaLabel } }"
     ></p-breadcrumb>
   `,
   encapsulation: ViewEncapsulation.None,
-  styles: `
-    /* ── Sampark breadcrumb ── */
-    :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb {
-      background: transparent;
-      border: none;
-      padding: 0;
-      font-size: 0.75rem;
-      border-radius: 0;
-    }
-
-    :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-list {
-      gap: 0.25rem;
-    }
-
-    :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item-link {
-      color: var(--color-sampark-text-muted, #9f9c9c);
-      font-weight: 400;
-      text-decoration: none;
-      transition: color 120ms ease;
-    }
-
-    :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item-link:hover {
-      color: var(--color-sampark-primary-default, #c96868);
-      text-decoration: underline;
-    }
-
-    /* Active / last item — bold and dark */
-    :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item:last-child .p-breadcrumb-item-link {
-      color: var(--color-sampark-text-primary, #151414);
-      font-weight: 500;
-      pointer-events: none;
-    }
-
-    /* Separator: slash */
-    :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-separator {
-      color: var(--color-sampark-text-muted, #9f9c9c);
-      margin: 0 0.125rem;
-    }
-
-    /* Home icon */
-    :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-home-icon {
-      color: var(--color-sampark-text-muted, #9f9c9c);
-      font-size: 0.875rem;
-    }
-
-    :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-home-icon:hover {
-      color: var(--color-sampark-primary-default, #c96868);
-    }
-
-    :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item-link:focus-visible {
-      outline: 2px solid var(--color-sampark-primary-default, #c96868);
-      outline-offset: 2px;
-      border-radius: 2px;
-    }
-
-    /* ── Dark mode ── */
-    .baps-dark :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item-link {
-      color: var(--color-mybky-mono-400, #b6b6af);
-    }
-    .baps-dark :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item:last-child .p-breadcrumb-item-link {
-      color: var(--color-mybky-mono-50, #f8fafb);
-    }
-    .baps-dark :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-separator {
-      color: var(--color-mybky-mono-500, #6f777d);
-    }
-  `,
+  // CSS lives in ../../styles/components/breadcrumb/_breadcrumb.scss so the
+  // same rules ship to React through @org/ui-kit/styles; inline styles here
+  // never reached a React consumer.
+  styleUrls: ['../../styles/components/breadcrumb/_breadcrumb.scss'],
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
   },
@@ -109,6 +49,14 @@ export class BapsBreadcrumb implements AfterViewChecked {
   @Input() style?: Record<string, string | number>;
   @Input() styleClass?: string;
   @Input() brand: BapsBrand = injectBapsBrand();
+  /**
+   * Accessible name for the home link. PrimeNG's default home item is an
+   * icon with no text, so without this the first link was announced as an
+   * unnamed link.
+   */
+  @Input() homeAriaLabel = 'Home';
+  /** Accessible name for the nav landmark, so it is told apart from other navs. */
+  @Input() ariaLabel = 'Breadcrumb';
 
   private readonly host = inject(ElementRef<HTMLElement>);
 

@@ -34,18 +34,22 @@ export type { SnippetSet };
 
 const SETUP = setupFor('split-button', false, '@org/ui-kit-react/styles');
 
+/* Every block uses the same menu, so a copied block carries its own copy. */
+const IMPORTS = `import { BapsSplitButton } from '@org/ui-kit-react';
+
+/* Replace the empty commands with your own handlers. */
+const ITEMS = [
+  { label: 'Save and close', command: () => {} },
+  { label: 'Save as draft', command: () => {} },
+];`;
+
 export const splitButtonSnippets: Record<string, SnippetSet> = {
   // The controls story.
   Playground: {
     primeng: `<baps-split-button label="Save" [model]="items" />`,
     react: `${SETUP}
 
-import { BapsSplitButton } from '@org/ui-kit-react';
-
-const ITEMS = [
-  { label: 'Save and close', command: () => {} },
-  { label: 'Save as draft', command: () => {} },
-];
+${IMPORTS}
 
 export function SaveSplit({ onSave }) {
   return <BapsSplitButton label="Save" model={ITEMS} onClick={onSave} />;
@@ -54,7 +58,7 @@ export function SaveSplit({ onSave }) {
 
 ${SETUP}
 
-import { BapsSplitButton } from '@org/ui-kit-react';
+${IMPORTS}
 
 /* 'use client': the menu opens on click and positions itself. */
 export default function SaveSplit({ onSave }) {
@@ -67,7 +71,7 @@ export default function SaveSplit({ onSave }) {
     primeng: `<baps-split-button label="Approve" [count]="3" countLabel="3 pending" [model]="items" />`,
     react: `${SETUP}
 
-import { BapsSplitButton } from '@org/ui-kit-react';
+${IMPORTS}
 
 export function ApproveSplit({ pending, onApprove }) {
   // countLabel is the accessible version. Without it the badge is a number
@@ -86,7 +90,7 @@ export function ApproveSplit({ pending, onApprove }) {
 
 ${SETUP}
 
-import { BapsSplitButton } from '@org/ui-kit-react';
+${IMPORTS}
 
 export default function ApproveSplit({ pending, onApprove }) {
   return (
@@ -106,7 +110,7 @@ export default function ApproveSplit({ pending, onApprove }) {
     primeng: `<baps-split-button brand="mybky" label="Save" [model]="items" />`,
     react: `${SETUP}
 
-import { BapsSplitButton } from '@org/ui-kit-react';
+${IMPORTS}
 
 export function MyBkySplit({ onSave }) {
   return <BapsSplitButton label="Save" model={ITEMS} onClick={onSave} />;
@@ -115,7 +119,7 @@ export function MyBkySplit({ onSave }) {
 
 ${SETUP}
 
-import { BapsSplitButton } from '@org/ui-kit-react';
+${IMPORTS}
 
 export default function MyBkySplit({ onSave }) {
   return <BapsSplitButton label="Save" model={ITEMS} onClick={onSave} />;
@@ -129,20 +133,14 @@ export default function MyBkySplit({ onSave }) {
 <baps-split-button label="Publish" size="xlarge" [model]="items" />`,
     react: `${SETUP}
 
-import { BapsSplitButton } from '@org/ui-kit-react';
-
-const VARIANTS = [
-  { label: 'Save', severity: 'secondary', size: 'small' },
-  { label: 'Delete', severity: 'danger' },
-  { label: 'Publish', size: 'xlarge' },
-];
+${IMPORTS}
 
 export function SplitMatrix() {
   return (
     <>
-      {VARIANTS.map((v) => (
-        <BapsSplitButton key={v.label} {...v} model={ITEMS} />
-      ))}
+      <BapsSplitButton label="Save" severity="secondary" size="small" model={ITEMS} />
+      <BapsSplitButton label="Delete" severity="danger" model={ITEMS} />
+      <BapsSplitButton label="Publish" size="xlarge" model={ITEMS} />
     </>
   );
 }`,
@@ -150,14 +148,14 @@ export function SplitMatrix() {
 
 ${SETUP}
 
-import { BapsSplitButton } from '@org/ui-kit-react';
+${IMPORTS}
 
 export default function SplitMatrix() {
   return (
     <>
-      {VARIANTS.map((v) => (
-        <BapsSplitButton key={v.label} {...v} model={ITEMS} />
-      ))}
+      <BapsSplitButton label="Save" severity="secondary" size="small" model={ITEMS} />
+      <BapsSplitButton label="Delete" severity="danger" model={ITEMS} />
+      <BapsSplitButton label="Publish" size="xlarge" model={ITEMS} />
     </>
   );
 }`,

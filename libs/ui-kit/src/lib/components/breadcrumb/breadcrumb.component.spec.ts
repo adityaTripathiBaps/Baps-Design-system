@@ -151,7 +151,7 @@ describe('BapsBreadcrumb', () => {
 
       fixture.componentInstance.brand.set('sampark');
       await apply(fixture);
-      // The entire Sampark breadcrumb — transparent background, slash
+      // The entire Sampark breadcrumb — transparent background, muted
       // separator, bold last item — is scoped to this class.
       expect(hostEl(fixture).classList).toContain('baps-sampark');
     });
@@ -166,6 +166,22 @@ describe('BapsBreadcrumb', () => {
 
       expect(prime(fixture).style).toEqual({ margin: '0' });
       expect(prime(fixture).styleClass).toBe('dense');
+    });
+  });
+
+  describe('accessible names', () => {
+    it('names the nav landmark and the icon-only home link', async () => {
+      const fixture = await setup();
+      fixture.componentInstance.home.set({ routerLink: '/' });
+      await apply(fixture);
+
+      const root: HTMLElement = fixture.nativeElement;
+      expect(root.querySelector('nav')?.getAttribute('aria-label')).toBe('Breadcrumb');
+      // PrimeNG's default home item is an icon; without a name the first link
+      // is announced as nothing.
+      expect(
+        root.querySelector('.p-breadcrumb-home-item a')?.getAttribute('aria-label'),
+      ).toBe('Home');
     });
   });
 });

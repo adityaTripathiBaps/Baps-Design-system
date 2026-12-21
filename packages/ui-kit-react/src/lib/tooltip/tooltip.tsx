@@ -2,10 +2,16 @@ import {
   createElement,
   type HTMLAttributes,
   type ReactNode,
+  type Ref,
+  type RefObject,
+  type MouseEvent as ReactMouseEvent,
+  type FocusEvent as ReactFocusEvent,
   forwardRef,
-  useState,
-  useRef,
   useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
   cloneElement,
   isValidElement,
 } from 'react';
@@ -16,6 +22,8 @@ export interface BapsTooltipProps extends HTMLAttributes<HTMLDivElement> {
   tooltipTitle?: string;
   tooltipLinkLabel?: string;
   tooltipPosition?: 'top' | 'bottom' | 'left' | 'right';
+  /** Where the arrow sits on its edge, as bapsTooltip's tooltipAlign. */
+  tooltipAlign?: 'start' | 'center' | 'end';
   brand?: 'mybky' | 'sampark';
   children: ReactNode;
 }
@@ -24,6 +32,29 @@ const joinClassNames = (
   ...names: Array<string | false | null | undefined>
 ): string => names.filter(Boolean).join(' ');
 
+/** Props the tooltip adds to a single-element trigger. */
+interface TriggerProps {
+  ref?: Ref<HTMLElement>;
+  onMouseEnter?: (event: ReactMouseEvent<HTMLElement>) => void;
+  onMouseLeave?: (event: ReactMouseEvent<HTMLElement>) => void;
+  onFocus?: (event: ReactFocusEvent<HTMLElement>) => void;
+  onBlur?: (event: ReactFocusEvent<HTMLElement>) => void;
+  'aria-describedby'?: string;
+}
+
+const assignRef = <T,>(ref: Ref<T> | undefined, value: T | null) => {
+  if (typeof ref === 'function') ref(value);
+  else if (ref) (ref as RefObject<T | null>).current = value;
+};
+
+/*
+ * Placement follows PrimeNG's Tooltip: the overlay sits flush against the
+ * host and its own gutter padding makes the gap (_tooltip.scss); the arrow
+ * is placed by CSS. Classes match what bapsTooltip passes PrimeNG, so the
+ * same partials dress both frameworks: .baps-tooltip-sampark for the rich
+ * Sampark card, .baps-sampark for the Sampark bubble, and
+ * .baps-tooltip-align-* for the arrow.
+ */
 export const BapsTooltip = forwardRef<HTMLDivElement, BapsTooltipProps>(
   (
     {
@@ -31,129 +62,135 @@ export const BapsTooltip = forwardRef<HTMLDivElement, BapsTooltipProps>(
       tooltipTitle,
       tooltipLinkLabel,
       tooltipPosition = 'top',
+      tooltipAlign = 'center',
       brand = 'mybky',
       className,
+      id,
       children,
       ...nativeProps
     },
     ref
   ) => {
     const [visible, setVisible] = useState(false);
-    const [style, setStyle] = useState<{ left: number; top: number }>({ left: 0, top: 0 });
+    const [coords, setCoords] = useState({ left: -999, top: -999 });
     const targetRef = useRef<HTMLElement | null>(null);
-    const tooltipRef = useRef<HTMLDivElement>(null);
+    const tooltipRef = useRef<HTMLDivElement | null>(null);
+    const generatedId = useId();
+    const tooltipId = id ?? `${generatedId}-tooltip`;
 
     const isRich = !!tooltipTitle;
 
-    const calculatePosition = (target: HTMLElement, tooltipEl: HTMLElement) => {
-      const targetRect = target.getBoundingClientRect();
-      const tooltipRect = tooltipEl.getBoundingClientRect();
-      const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      
-      let left = 0;
-      let top = 0;
-
+    useLayoutEffect(() => {
+      const target = targetRef.current;
+      const tip = tooltipRef.current;
+      if (!visible || !target || !tip) return;
+      const host = target.getBoundingClientRect();
+      const width = tip.offsetWidth;
+      const height = tip.offsetHeight;
+      const left = host.left + window.scrollX;
+      const top = host.top + window.scrollY;
       switch (tooltipPosition) {
         case 'top':
-          left = targetRect.left + (targetRect.width / 2) - (tooltipRect.width / 2);
-          top = targetRect.top - tooltipRect.height - 4;
+          setCoords({ left: left + (host.width - width) / 2, top: top - height });
           break;
         case 'bottom':
-          left = targetRect.left + (targetRect.width / 2) - (tooltipRect.width / 2);
-          top = targetRect.bottom + 4;
+          setCoords({ left: left + (host.width - width) / 2, top: top + host.height });
           break;
         case 'left':
-          left = targetRect.left - tooltipRect.width - 4;
-          top = targetRect.top + (targetRect.height / 2) - (tooltipRect.height / 2);
+          setCoords({ left: left - width, top: top + (host.height - height) / 2 });
           break;
         case 'right':
-          left = targetRect.right + 4;
-          top = targetRect.top + (targetRect.height / 2) - (tooltipRect.height / 2);
+          setCoords({ left: left + host.width, top: top + (host.height - height) / 2 });
           break;
       }
+    }, [visible, tooltipPosition, content, tooltipTitle, tooltipLinkLabel]);
 
-      return {
-        left: left + scrollLeft,
-        top: top + scrollTop
-      };
-    };
-
-    const show = () => {
-      setVisible(true);
-    };
-
-    const hide = () => {
-      setVisible(false);
-    };
-
+    // WCAG 1.4.13: dismissable without moving the pointer, as PrimeNG's
+    // hideOnEscape does.
     useEffect(() => {
-      if (visible && targetRef.current && tooltipRef.current) {
-        setStyle(calculatePosition(targetRef.current, tooltipRef.current));
-      }
-    }, [visible, tooltipPosition]);
+      if (!visible) return;
+      const onKey = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') setVisible(false);
+      };
+      document.addEventListener('keydown', onKey);
+      return () => document.removeEventListener('keydown', onKey);
+    }, [visible]);
 
-    const handleMouseEnter = () => show();
-    const handleMouseLeave = () => hide();
-    const handleFocus = () => show();
-    const handleBlur = () => hide();
+    const show = () => setVisible(true);
+    const hide = () => setVisible(false);
 
-    const triggerProps = {
-      onMouseEnter: handleMouseEnter,
-      onMouseLeave: handleMouseLeave,
-      onFocus: handleFocus,
-      onBlur: handleBlur,
-    };
-
-    const triggerElement = isValidElement(children)
-      ? cloneElement(children as any, {
-          ...triggerProps,
-          ref: (node: HTMLElement) => {
+    let triggerElement: ReactNode;
+    if (isValidElement<TriggerProps>(children)) {
+      const own = children.props;
+      // React 19 passes ref as a prop.
+      const ownRef = own.ref;
+      triggerElement = cloneElement(children, {
+        ref: (node: HTMLElement | null) => {
+          targetRef.current = node;
+          assignRef(ownRef, node);
+        },
+        onMouseEnter: (event) => {
+          own.onMouseEnter?.(event);
+          show();
+        },
+        onMouseLeave: (event) => {
+          own.onMouseLeave?.(event);
+          hide();
+        },
+        onFocus: (event) => {
+          own.onFocus?.(event);
+          show();
+        },
+        onBlur: (event) => {
+          own.onBlur?.(event);
+          hide();
+        },
+        'aria-describedby': joinClassNames(own['aria-describedby'], visible && tooltipId) || undefined,
+      });
+    } else {
+      triggerElement = (
+        <span
+          ref={(node) => {
             targetRef.current = node;
-            const originalRef = (children as any).ref;
-            if (typeof originalRef === 'function') {
-              originalRef(node);
-            } else if (originalRef) {
-              originalRef.current = node;
-            }
-          }
-        })
-      : (
-          <span
-            ref={targetRef as any}
-            {...triggerProps}
-            style={{ display: 'inline-block' }}
-          >
-            {children}
-          </span>
-        );
+          }}
+          onMouseEnter={show}
+          onMouseLeave={hide}
+          onFocus={show}
+          onBlur={hide}
+          aria-describedby={visible ? tooltipId : undefined}
+          style={{ display: 'inline-block' }}
+        >
+          {children}
+        </span>
+      );
+    }
 
     const tooltipContent = (
       <div
+        {...nativeProps}
         ref={(node) => {
           tooltipRef.current = node;
-          if (typeof ref === 'function') ref(node);
-          else if (ref) ref.current = node;
+          assignRef(ref, node);
         }}
+        id={tooltipId}
         className={joinClassNames(
-          'p-tooltip p-component p-tooltip-active',
+          'p-tooltip p-component',
           `p-tooltip-${tooltipPosition}`,
-          isRich && brand === 'sampark' && 'baps-tooltip-rich',
+          isRich && brand === 'sampark' && 'baps-tooltip-sampark',
+          brand === 'sampark' && 'baps-sampark',
+          tooltipAlign !== 'center' && `baps-tooltip-align-${tooltipAlign}`,
           className
         )}
-        style={{
-          ...style,
-          position: 'absolute',
-          zIndex: 1000,
-        }}
+        style={{ ...nativeProps.style, left: coords.left, top: coords.top, zIndex: 1100 }}
         role="tooltip"
-        {...nativeProps}
+        data-pc-section="root"
+        data-baps-framework="react"
       >
-        <div className="p-tooltip-arrow"></div>
-        <div className="p-tooltip-text">
+        <div className="p-tooltip-arrow" data-pc-section="arrow" />
+        <div className="p-tooltip-text" data-pc-section="text">
           {isRich ? (
             <>
-              {tooltipTitle && <span className="baps-tooltip-title">{tooltipTitle}</span>}
+              <span className="baps-tooltip-title">{tooltipTitle}</span>
               {content && <span className="baps-tooltip-text">{content}</span>}
               {tooltipLinkLabel && (
                 <span className="baps-tooltip-link">
@@ -171,14 +208,15 @@ export const BapsTooltip = forwardRef<HTMLDivElement, BapsTooltipProps>(
     return (
       <>
         {triggerElement}
-        {visible && createPortal(
-          createElement(
-            'baps-tooltip',
-            { className: joinClassNames(brand === 'sampark' && 'baps-ds-sampark') },
-            tooltipContent
-          ),
-          document.body
-        )}
+        {visible &&
+          createPortal(
+            createElement(
+              'baps-tooltip',
+              { className: joinClassNames(brand === 'sampark' && 'baps-ds-sampark') || undefined },
+              tooltipContent
+            ),
+            document.body
+          )}
       </>
     );
   }

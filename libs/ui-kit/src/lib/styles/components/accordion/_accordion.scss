@@ -348,17 +348,41 @@ p-accordion .baps-accordion-slider {
 }
 
 /* Header clear control (baps-accordion-panel [clearable]).
-   The label already takes `flex: 1 1 auto`, so this lands hard against the
-   chevron without any margin of its own. Sized to the count badge rather than
-   to the chevron: it belongs to the badge as its undo, not to the toggle. */
+   Sized to the count badge rather than to the chevron: it belongs to the
+   badge as its undo, not to the toggle.
+
+   It is NOT inside the header. The header is PrimeNG's role="button", and a
+   button inside a button is a nested interactive control: assistive tech
+   flattens it into the header's name and it cannot be reached on its own.
+   So the clear button is the header's sibling, laid over the spot a
+   same-sized `.baps-accordion-clear-slot` spacer keeps free in the header
+   row, between the label and the 28px chevron box. */
+p-accordion {
+  --baps-accordion-clear-size: 1.25rem;
+  --baps-accordion-clear-gap: 0.5rem;
+}
+
+p-accordion .p-accordionpanel:has(> .baps-accordion-clear) {
+  position: relative;
+}
+
+p-accordion .baps-accordion-clear-slot {
+  flex: none;
+  width: var(--baps-accordion-clear-size);
+  margin-inline-end: var(--baps-accordion-clear-gap);
+}
+
 p-accordion .baps-accordion-clear {
+  position: absolute;
+  top: calc((var(--baps-accordion-header-height) - var(--baps-accordion-clear-size)) / 2);
+  /* Chevron box (0.625rem glyph + 2 × 0.5625rem padding = 1.75rem), plus the
+     header's 0.5rem flex gap before it, plus the slot's own end margin. */
+  inset-inline-end: calc(1.75rem + 0.5rem + var(--baps-accordion-clear-gap));
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-inline-end: 0.5rem;
+  width: var(--baps-accordion-clear-size);
+  height: var(--baps-accordion-clear-size);
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -447,11 +471,19 @@ p-accordion .baps-accordion-clear__sampark {
   margin-block-start: var(--space-3);
 }
 
+/* The date range and the numeric range follow their option row with the same
+   12px a row keeps from the row above. Without it the date inputs sat 2px under
+   the "Custom date range" radio and read as jammed into the next section's
+   header (user report, Drawer filters). */
 :is(p-accordion.baps-sampark, .baps-ds-sampark p-accordion)
-  .baps-accordion-clear {
-  width: var(--space-7);
-  height: var(--space-7);
-  margin-inline-end: 0;
+  .baps-accordion-row
+  + :is(.baps-accordion-daterange, .baps-accordion-range) {
+  margin-block-start: var(--space-3);
+}
+
+:is(p-accordion.baps-sampark, .baps-ds-sampark p-accordion) {
+  --baps-accordion-clear-size: var(--space-7);
+  --baps-accordion-clear-gap: 0rem;
 }
 
 :is(p-accordion.baps-sampark, .baps-ds-sampark p-accordion)

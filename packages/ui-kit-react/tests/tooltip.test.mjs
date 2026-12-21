@@ -73,3 +73,29 @@ test('BapsTooltip portals the bubble out of the trigger', async (t) => {
   assert.ok(!host.contains(tip));
   assert.ok(document.body.contains(tip));
 });
+
+test('BapsTooltip carries the kit classes, describes its trigger, and closes on Escape', async (t) => {
+  t.after(teardown);
+  const host = await render({
+    content: 'Supporting text',
+    tooltipTitle: 'Title',
+    brand: 'sampark',
+    tooltipAlign: 'start',
+  });
+  const button = host.querySelector('button');
+  button.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+  await flush();
+
+  const tip = document.querySelector('[role="tooltip"]');
+  // _tooltip-sampark.scss keys the rich card on .baps-tooltip-sampark (it
+  // used to get .baps-tooltip-rich, which nothing styles).
+  for (const cls of ['p-tooltip-top', 'baps-tooltip-sampark', 'baps-sampark', 'baps-tooltip-align-start']) {
+    assert.ok(tip.classList.contains(cls), `missing ${cls}`);
+  }
+  assert.equal(tip.getAttribute('data-baps-framework'), 'react');
+  assert.equal(button.getAttribute('aria-describedby'), tip.id);
+
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  await flush();
+  assert.equal(document.querySelector('[role="tooltip"]'), null);
+});

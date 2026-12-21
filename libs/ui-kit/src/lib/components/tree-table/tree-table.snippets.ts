@@ -31,6 +31,33 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 /** Re-exported so the .mdx and the docs blocks keep importing it from here. */
 export type { SnippetSet };
 
+/* The rows and columns every block below renders, so a copied block carries them. */
+const DATA = `const NODES = [
+  {
+    key: 'na',
+    data: { location: 'North America', provider: 'Stripe', currency: 'USD', updatedBy: 'J. Patel', status: 'Active' },
+    children: [
+      { key: 'na-ne', data: { location: 'Northeast', provider: 'Stripe', currency: 'USD', updatedBy: 'J. Patel', status: 'Active' } },
+      { key: 'na-mw', data: { location: 'Midwest', provider: 'Stripe', currency: 'USD', updatedBy: 'R. Shah', status: 'Active' } },
+    ],
+  },
+  {
+    key: 'ca',
+    data: { location: 'Canada', provider: 'Square', currency: 'CAD', updatedBy: 'A. Desai', status: 'Active' },
+    children: [
+      { key: 'ca-on', data: { location: 'Ontario', provider: 'Square', currency: 'CAD', updatedBy: 'A. Desai', status: 'Active' } },
+    ],
+  },
+];
+
+const COLUMNS = [
+  { field: 'location', header: 'Location' },
+  { field: 'provider', header: 'Provider' },
+  { field: 'currency', header: 'Currency' },
+  { field: 'updatedBy', header: 'Updated by' },
+  { field: 'status', header: 'Status' },
+];`;
+
 const SETUP = setupFor('tree-table', false, '@org/ui-kit-react/styles');
 
 export const treeTableSnippets: Record<string, SnippetSet> = {
@@ -62,31 +89,7 @@ export const treeTableSnippets: Record<string, SnippetSet> = {
 
 import { BapsTreeTable } from '@org/ui-kit-react';
 
-const NODES = [
-  {
-    key: 'na',
-    data: { location: 'North America', provider: 'Stripe', currency: 'USD', updatedBy: 'J. Patel', status: 'Active' },
-    children: [
-      { key: 'na-ne', data: { location: 'Northeast', provider: 'Stripe', currency: 'USD', updatedBy: 'J. Patel', status: 'Active' } },
-      { key: 'na-mw', data: { location: 'Midwest', provider: 'Stripe', currency: 'USD', updatedBy: 'R. Shah', status: 'Active' } },
-    ],
-  },
-  {
-    key: 'ca',
-    data: { location: 'Canada', provider: 'Square', currency: 'CAD', updatedBy: 'A. Desai', status: 'Active' },
-    children: [
-      { key: 'ca-on', data: { location: 'Ontario', provider: 'Square', currency: 'CAD', updatedBy: 'A. Desai', status: 'Active' } },
-    ],
-  },
-];
-
-const COLUMNS = [
-  { field: 'location', header: 'Location' },
-  { field: 'provider', header: 'Provider' },
-  { field: 'currency', header: 'Currency' },
-  { field: 'updatedBy', header: 'Updated by' },
-  { field: 'status', header: 'Status' },
-];
+${DATA}
 
 export function LocationTree({ onBranchToggle }) {
   // No templates: rows come from value + columns. defaultExpandedKeys opens
@@ -110,40 +113,17 @@ ${SETUP}
 
 import { BapsTreeTable } from '@org/ui-kit-react';
 
+${DATA}
+
 /* 'use client' because the component owns the expanded keys. Lift them with
    expandedKeys + onToggle if the open branches belong in the URL. */
-const NODES = [
-  {
-    key: 'na',
-    data: { location: 'North America', provider: 'Stripe', currency: 'USD', updatedBy: 'J. Patel', status: 'Active' },
-    children: [
-      { key: 'na-ne', data: { location: 'Northeast', provider: 'Stripe', currency: 'USD', updatedBy: 'J. Patel', status: 'Active' } },
-      { key: 'na-mw', data: { location: 'Midwest', provider: 'Stripe', currency: 'USD', updatedBy: 'R. Shah', status: 'Active' } },
-    ],
-  },
-  {
-    key: 'ca',
-    data: { location: 'Canada', provider: 'Square', currency: 'CAD', updatedBy: 'A. Desai', status: 'Active' },
-    children: [
-      { key: 'ca-on', data: { location: 'Ontario', provider: 'Square', currency: 'CAD', updatedBy: 'A. Desai', status: 'Active' } },
-    ],
-  },
-];
-
-const COLUMNS = [
-  { field: 'location', header: 'Location' },
-  { field: 'provider', header: 'Provider' },
-  { field: 'currency', header: 'Currency' },
-  { field: 'updatedBy', header: 'Updated by' },
-  { field: 'status', header: 'Status' },
-];
-
 export default function LocationTree({ onBranchToggle }) {
   return (
     <BapsTreeTable
       value={NODES}
       columns={COLUMNS}
       defaultExpandedKeys={['na']}
+      onToggle={(key, expanded) => onBranchToggle?.(key, expanded)}
     />
   );
 }`,
@@ -161,6 +141,8 @@ export default function LocationTree({ onBranchToggle }) {
 
 import { BapsTreeTable } from '@org/ui-kit-react';
 
+${DATA}
+
 export function EmptyTree() {
   // emptyMessage takes a node, so it can be an illustration or an action
   // rather than a sentence.
@@ -169,6 +151,8 @@ export function EmptyTree() {
     next: `${SETUP}
 
 import { BapsTreeTable } from '@org/ui-kit-react';
+
+${DATA}
 
 /* No 'use client': an empty tree holds no state. */
 export default function EmptyTree() {
@@ -185,6 +169,8 @@ export default function EmptyTree() {
 
 import { BapsTreeTable } from '@org/ui-kit-react';
 
+${DATA}
+
 export function LoadingTree({ loading }) {
   return <BapsTreeTable value={NODES} columns={COLUMNS} loading={loading} />;
 }`,
@@ -193,6 +179,8 @@ export function LoadingTree({ loading }) {
 ${SETUP}
 
 import { BapsTreeTable } from '@org/ui-kit-react';
+
+${DATA}
 
 export default function LoadingTree({ loading }) {
   return <BapsTreeTable value={NODES} columns={COLUMNS} loading={loading} />;

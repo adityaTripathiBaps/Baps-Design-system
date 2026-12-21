@@ -576,10 +576,64 @@ export default function SamparkStates() {
   SamparkToolbarIconSize: {
     primeng: `<baps-button brand="sampark" icon="filter" ariaLabel="Filter" severity="secondary" [text]="true" [iconSize]="20" />
 <baps-button brand="sampark" icon="sort-list" ariaLabel="Sort" severity="secondary" [text]="true" [iconSize]="20" />`,
+    react: `${SETUP}
+
+import { BapsIcon } from '@org/ui-kit-react';
+
+/* React has no iconSize prop: icon also takes an element, so the 20px
+   toolbar glyph is a BapsIcon with its own size. */
+export function ToolbarIcons() {
+  return (
+    <>
+      <BapsButton brand="sampark" variant="ghost" severity="secondary" aria-label="Filter" icon={<BapsIcon name="filter" size={20} />} />
+      <BapsButton brand="sampark" variant="ghost" severity="secondary" aria-label="Sort" icon={<BapsIcon name="sort-list" size={20} />} />
+    </>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { BapsIcon } from '@org/ui-kit-react';
+
+/* React has no iconSize prop: icon also takes an element, so the 20px
+   toolbar glyph is a BapsIcon with its own size. */
+export default function ToolbarIcons() {
+  return (
+    <>
+      <BapsButton brand="sampark" variant="ghost" severity="secondary" aria-label="Filter" icon={<BapsIcon name="filter" size={20} />} />
+      <BapsButton brand="sampark" variant="ghost" severity="secondary" aria-label="Sort" icon={<BapsIcon name="sort-list" size={20} />} />
+    </>
+  );
+}`,
   },
 
   SamparkRowActions: {
     primeng: `<baps-button brand="sampark" icon="edit" ariaLabel="Edit" severity="secondary" size="small" [text]="true" />
 <baps-button brand="sampark" icon="trash" ariaLabel="Delete" severity="secondary" size="small" [text]="true" [disabled]="true" />`,
+    react: `${SETUP}
+
+/* Text buttons are variant="ghost" in React, [text]="true" in Angular. */
+export function RowActions() {
+  return (
+    <>
+      <BapsButton brand="sampark" variant="ghost" severity="secondary" size="small" icon="edit" aria-label="Edit" />
+      <BapsButton brand="sampark" variant="ghost" severity="secondary" size="small" icon="trash" aria-label="Delete" disabled />
+    </>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+/* Text buttons are variant="ghost" in React, [text]="true" in Angular. */
+export default function RowActions() {
+  return (
+    <>
+      <BapsButton brand="sampark" variant="ghost" severity="secondary" size="small" icon="edit" aria-label="Edit" />
+      <BapsButton brand="sampark" variant="ghost" severity="secondary" size="small" icon="trash" aria-label="Delete" disabled />
+    </>
+  );
+}`,
   },
 };

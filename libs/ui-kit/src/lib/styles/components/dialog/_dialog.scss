@@ -52,6 +52,14 @@
    this file that differs between the two ramps — everything else brand
    specific goes through [dt]. */
 .baps-dialog-panel .baps-dialog__title {
+  /* The shell replaces PrimeNG's .p-dialog-title span with this element, so
+     PrimeNG's own title rule, the only thing that read the title.fontSize /
+     fontWeight tokens baps-dialog passes, never matched: every dialog title
+     (confirm dialog included, both frameworks) rendered at body 16px / 400.
+     Read the same tokens here; the fallbacks are those token values, for
+     React, which has no PrimeNG variables. */
+  font-size: var(--p-dialog-title-font-size, 1.25rem);
+  font-weight: var(--p-dialog-title-font-weight, 600);
   line-height: 1.3;
   color: var(--color-mybky-text-primary, #181b1d);
 }
@@ -253,4 +261,62 @@
   width: 2rem;
   height: 2rem;
   color: var(--color-sampark-text-primary, #151414);
+}
+
+/* Maximize sits beside close and looks like it. */
+:where(dialog.baps-dialog-panel) .p-dialog-maximize-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-mybky-text-primary, #181b1d);
+  cursor: pointer;
+}
+:where(dialog.baps-dialog-panel.baps-ds-sampark) .p-dialog-maximize-button {
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-sampark-text-primary, #151414);
+}
+
+/* modal={false}: show() leaves a dialog in the flow, positioned absolutely
+   where it is declared. Fixed + inset 0 + the auto margins above centre it
+   on the viewport the way PrimeNG's non-modal mask does, and z-index keeps it
+   above the page it no longer blocks. */
+:where(dialog.baps-dialog-panel.baps-dialog-modeless) {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+}
+
+/* position: each docked edge drops its auto margin for PrimeNG's 0.75rem
+   gutter; the other edges stay auto, so "top" stays centred horizontally. */
+:where(dialog.baps-dialog-panel.baps-dialog-dock-top) {
+  margin-top: 0.75rem;
+}
+:where(dialog.baps-dialog-panel.baps-dialog-dock-bottom) {
+  margin-bottom: 0.75rem;
+}
+:where(dialog.baps-dialog-panel.baps-dialog-dock-left) {
+  margin-inline-start: 0.75rem;
+}
+:where(dialog.baps-dialog-panel.baps-dialog-dock-right) {
+  margin-inline-end: 0.75rem;
+}
+
+/* Maximized, as PrimeNG's .p-dialog-maximized: the whole viewport, square.
+   Not :where(): it has to beat .baps-dialog-panel's max-width above. Native
+   <dialog> only, so Angular's div panel is untouched. */
+dialog.baps-dialog-panel.p-dialog-maximized {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  border-radius: 0;
 }

@@ -5,7 +5,9 @@ import {
   type ReactNode,
   type Ref,
   useCallback,
+  useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import { BapsIcon, type BapsIconName } from '../icon/icon.js';
@@ -35,6 +37,9 @@ export type BapsInternalNavbarProps = Omit<HTMLAttributes<HTMLElement>, 'title'>
   activeItem?: string;
   title?: ReactNode;
   collapsed?: boolean;
+  /** Sampark rail only: the live SPM Portal geometry, an 80px rail (72px
+   *  tile, 4px padding) that fills its column, instead of Figma's 104px frame. */
+  compact?: boolean;
   ariaLabel?: string;
   brand?: BapsInternalNavbarBrand;
   onItemClick?: (item: InternalNavItem) => void;
@@ -51,6 +56,7 @@ export function BapsInternalNavbar({
   activeItem,
   title,
   collapsed = false,
+  compact = false,
   ariaLabel,
   brand = 'mybky',
   onItemClick,
@@ -62,6 +68,41 @@ export function BapsInternalNavbar({
   const [expandedItems, setExpandedItems] = useState<Set<InternalNavItem>>(
     new Set(),
   );
+
+  // Sampark collapsed rail: a parent's children open as a flyout panel beside
+  // the tile, as on the live SPM Portal. Collapsed rails never nest inline.
+  const usesFlyout = collapsed && brand === 'sampark';
+  const [flyoutItem, setFlyoutItem] = useState<InternalNavItem | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!flyoutItem) return;
+    const onDocClick = (e: MouseEvent) => {
+      // composedPath, not contains(e.target): the click that opened the
+      // flyout reaches this listener too, and by then its target (the icon
+      // svg) has been re-rendered out of the DOM, so contains() said
+      // "outside" and closed the flyout as it opened. The path is fixed at
+      // dispatch time.
+      const nav = navRef.current;
+      if (nav && !e.composedPath().includes(nav)) setFlyoutItem(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFlyoutItem(null);
+    };
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [flyoutItem]);
+
+  const handleFlyoutClick = (child: InternalNavItem) => {
+    if (child.disabled) return;
+    setFlyoutItem(null);
+    if (child.command) child.command();
+    if (onItemClick) onItemClick(child);
+  };
 
   const hasChildren = useCallback((item: InternalNavItem): boolean => {
     return !!item.children?.length;
@@ -93,6 +134,11 @@ export function BapsInternalNavbar({
   const handleItemClick = (item: InternalNavItem) => {
     if (item.disabled) return;
 
+    if (usesFlyout && hasChildren(item)) {
+      setFlyoutItem((open) => (open === item ? null : item));
+      return;
+    }
+
     if (hasChildren(item)) {
       setExpandedItems((prev) => {
         const next = new Set(prev);
@@ -115,6 +161,7 @@ export function BapsInternalNavbar({
       )}
       aria-label={ariaLabel || 'Section navigation'}
       title={undefined}
+      ref={navRef}
     >
       {title && (
         <div className="baps-internal-nav__header">
@@ -137,6 +184,7 @@ export function BapsInternalNavbar({
                 'baps-internal-nav__item',
                 activeItem === item.label && 'baps-internal-nav__item--active',
                 item.disabled && 'baps-internal-nav__item--disabled',
+                flyoutItem === item && 'baps-internal-nav__item--flyout-open',
               )}
               data-level={row.level || undefined}
               aria-level={hasNesting ? row.level + 1 : undefined}
@@ -149,7 +197,14 @@ export function BapsInternalNavbar({
                 aria-label={
                   !collapsed || brand === 'sampark' ? undefined : item.label
                 }
-                aria-expanded={hasChildren(item) ? isExpanded(item) : undefined}
+                aria-expanded={
+                  hasChildren(item)
+                    ? usesFlyout
+                      ? flyoutItem === item
+                      : isExpanded(item)
+                    : undefined
+                }
+                aria-haspopup={usesFlyout && hasChildren(item) ? 'menu' : undefined}
                 type="button"
               >
                 <span className="baps-internal-nav__bar" aria-hidden="true" />
@@ -194,6 +249,35 @@ export function BapsInternalNavbar({
                   <span className="baps-internal-nav__status-dot" aria-hidden="true" />
                 )}
               </button>
+              {flyoutItem === item && (
+                <ul className="baps-internal-nav__flyout" role="menu" aria-label={item.label}>
+                  {item.children?.map((child, ci) => (
+                    <li key={`${child.label}-${ci}`} role="none">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className={joinClassNames(
+                          'baps-internal-nav__flyout-link',
+                          activeItem === child.label && 'baps-internal-nav__flyout-link--active',
+                        )}
+                        aria-current={activeItem === child.label ? 'page' : undefined}
+                        disabled={child.disabled}
+                        onClick={() => handleFlyoutClick(child)}
+                      >
+                        {child.iconName ? (
+                          <BapsIcon className="baps-internal-nav__flyout-icon" name={child.iconName} />
+                        ) : child.icon ? (
+                          <i
+                            className={joinClassNames('baps-internal-nav__flyout-icon pi', child.icon)}
+                            aria-hidden="true"
+                          />
+                        ) : null}
+                        <span className="baps-internal-nav__flyout-label">{child.label}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           );
         })}
@@ -207,7 +291,10 @@ export function BapsInternalNavbar({
     {
       ref,
       ...nativeProps,
-      className: joinClassNames(brand === 'sampark' && 'baps-sampark'),
+      className: joinClassNames(
+        brand === 'sampark' && 'baps-sampark',
+        compact && 'baps-internal-navbar-compact',
+      ),
     },
     content
   );

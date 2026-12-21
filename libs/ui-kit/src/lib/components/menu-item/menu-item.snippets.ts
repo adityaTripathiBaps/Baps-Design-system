@@ -37,7 +37,7 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 /** Re-exported so the .mdx and the docs blocks keep importing it from here. */
 export type { SnippetSet };
 
-const SETUP = setupFor('menu-item', true);
+const REACT_SETUP = setupFor('menu-item', true, '@org/ui-kit-react/styles');
 
 export const menuItemSnippets: Record<string, SnippetSet> = {
   // Every variant together. Worth reading for what is independent of what:
@@ -79,67 +79,67 @@ export const menuItemSnippets: Record<string, SnippetSet> = {
     </span>
   </div>
 </baps-menu-item>`,
-    react: `${SETUP}
+    react: `${REACT_SETUP}
 
-import { useCallback } from 'react';
-
-const ITEMS = [
-  { id: 'notify', title: 'Notifications', subtitle: '3 unread', checked: true },
-  { id: 'delete', title: 'Delete account', icon: 'pi-trash', danger: true },
-  { id: 'archived', title: 'Archived', disabled: true },
-];
+import { BapsMenuItem } from '@org/ui-kit-react';
 
 export function MenuItems({ onSelect }) {
-  /* className does not reach a custom element's class attribute in React 18 —
-     measured: the class came back null while an inline style landed fine. The
-     Sampark scope is on the host, so it goes on through a ref. */
-  const brandRef = useCallback((el) => {
-    if (el) el.setAttribute('class', 'baps-sampark');
-  }, []);
-
+  // brand puts the Sampark class on the host, the same as the Angular input.
   return (
     <>
-      {ITEMS.map((item) => (
-        <baps-menu-item key={item.id} ref={brandRef}>
-          <button
-            type="button"
-            className={[
-              'menu-item',
-              item.subtitle && 'menu-item--two-line',
-              item.danger && 'menu-item--danger',
-              item.disabled && 'menu-item--disabled',
-            ]
-              .filter(Boolean)
-              .join(' ')}
-            // The native attribute, not just the class: a class alone leaves
-            // the row in the tab order and still clickable.
-            disabled={item.disabled}
-            onClick={() => onSelect(item.id)}
-          >
-            <span className="menu-item__bar" />
-            {item.checked && (
-              <span className="menu-item__control menu-item__control--check is-checked" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-              </span>
-            )}
-            {item.icon && <i className={'menu-item__icon pi ' + item.icon} aria-hidden="true" />}
-            <span className="menu-item__text">
-              <span className="menu-item__title">{item.title}</span>
-              {item.subtitle && <span className="menu-item__subtitle">{item.subtitle}</span>}
-            </span>
-          </button>
-        </baps-menu-item>
-      ))}
+      <BapsMenuItem
+        brand="sampark"
+        title="Notifications"
+        subtitle="3 unread"
+        control="checkbox"
+        checked
+        onActivated={() => onSelect('notify')}
+      />
+      <BapsMenuItem
+        brand="sampark"
+        title="Delete account"
+        severity="danger"
+        media="icon"
+        icon="pi-trash"
+        onActivated={() => onSelect('delete')}
+      />
+      {/* disabled drops the row from the tab order and ignores activation. */}
+      <BapsMenuItem brand="sampark" title="Archived" disabled />
     </>
   );
 }`,
     next: `'use client';
 
-${SETUP}
+${REACT_SETUP}
 
-/* Byte for byte the React component above — the brand ref is the only reason
-   it needs 'use client'. Import it rather than keeping a copy that drifts. */
-export { MenuItems as default } from './MenuItems';`,
+/* 'use client' only for the activation handlers. */
+import { BapsMenuItem } from '@org/ui-kit-react';
+
+export default function MenuItems({ onSelect }) {
+  // brand puts the Sampark class on the host, the same as the Angular input.
+  return (
+    <>
+      <BapsMenuItem
+        brand="sampark"
+        title="Notifications"
+        subtitle="3 unread"
+        control="checkbox"
+        checked
+        onActivated={() => onSelect('notify')}
+      />
+      <BapsMenuItem
+        brand="sampark"
+        title="Delete account"
+        severity="danger"
+        media="icon"
+        icon="pi-trash"
+        onActivated={() => onSelect('delete')}
+      />
+      {/* disabled drops the row from the tab order and ignores activation. */}
+      <BapsMenuItem brand="sampark" title="Archived" disabled />
+    </>
+  );
+}`,
   },
 
   // The controls story: one row, every knob reachable.
@@ -157,40 +157,28 @@ export { MenuItems as default } from './MenuItems';`,
     </span>
   </div>
 </baps-menu-item>`,
-    react: `${SETUP}
+    react: `${REACT_SETUP}
+
+import { BapsMenuItem } from '@org/ui-kit-react';
 
 export function ExportItem({ onSelect }) {
-  // A row that does something is a button. role="menuitem" belongs here only
-  // when the row actually sits inside a role="menu" container.
+  // The row is role="menuitem". Put it inside a role="menu" container, as
+  // BapsMenu does; on its own a plain button is the better element.
   return (
-    <baps-menu-item>
-      <button type="button" className="menu-item" onClick={onSelect}>
-        <span className="menu-item__bar" />
-        <i className="menu-item__icon pi pi-download" aria-hidden="true" />
-        <span className="menu-item__text">
-          <span className="menu-item__title">Export as CSV</span>
-        </span>
-      </button>
-    </baps-menu-item>
+    <BapsMenuItem title="Export as CSV" media="icon" icon="pi-download" onActivated={onSelect} />
   );
 }`,
     next: `'use client';
 
-${SETUP}
+${REACT_SETUP}
 
-/* 'use client' only for the click handler. A row that navigates should be a
-   next/link instead, carrying the same classes. */
+import { BapsMenuItem } from '@org/ui-kit-react';
+
 export default function ExportItem({ onSelect }) {
+  // The row is role="menuitem". Put it inside a role="menu" container, as
+  // BapsMenu does; on its own a plain button is the better element.
   return (
-    <baps-menu-item>
-      <button type="button" className="menu-item" onClick={onSelect}>
-        <span className="menu-item__bar" />
-        <i className="menu-item__icon pi pi-download" aria-hidden="true" />
-        <span className="menu-item__text">
-          <span className="menu-item__title">Export as CSV</span>
-        </span>
-      </button>
-    </baps-menu-item>
+    <BapsMenuItem title="Export as CSV" media="icon" icon="pi-download" onActivated={onSelect} />
   );
 }`,
   },
@@ -216,44 +204,44 @@ export default function ExportItem({ onSelect }) {
     </span>
   </div>
 </baps-menu-item>`,
-    react: `${SETUP}
+    react: `${REACT_SETUP}
 
-/* No ref here: MyBKY adds no host class, so className on the inner elements
-   is all this needs. */
+import { BapsMenuItem } from '@org/ui-kit-react';
+
+/* MyBKY is the default brand, so no brand prop. */
 export function MyBkyMenuItem({ onSelect }) {
   return (
-    <baps-menu-item>
-      <button type="button" className="menu-item menu-item--two-line" onClick={onSelect}>
-        <span className="menu-item__bar" />
-        <span className="menu-item__control menu-item__control--check is-checked" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-        </span>
-        <span className="menu-item__text">
-          <span className="menu-item__title">Notifications</span>
-          <span className="menu-item__subtitle">3 unread</span>
-        </span>
-      </button>
-    </baps-menu-item>
+    <>
+      <BapsMenuItem
+        title="Notifications"
+        subtitle="3 unread"
+        control="checkbox"
+        checked
+        onActivated={onSelect}
+      />
+      <BapsMenuItem title="Delete account" severity="danger" media="icon" icon="pi-trash" />
+    </>
   );
 }`,
     next: `'use client';
 
-${SETUP}
+${REACT_SETUP}
 
+import { BapsMenuItem } from '@org/ui-kit-react';
+
+/* MyBKY is the default brand, so no brand prop. */
 export default function MyBkyMenuItem({ onSelect }) {
   return (
-    <baps-menu-item>
-      <button type="button" className="menu-item menu-item--two-line" onClick={onSelect}>
-        <span className="menu-item__bar" />
-        <span className="menu-item__control menu-item__control--check is-checked" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-        </span>
-        <span className="menu-item__text">
-          <span className="menu-item__title">Notifications</span>
-          <span className="menu-item__subtitle">3 unread</span>
-        </span>
-      </button>
-    </baps-menu-item>
+    <>
+      <BapsMenuItem
+        title="Notifications"
+        subtitle="3 unread"
+        control="checkbox"
+        checked
+        onActivated={onSelect}
+      />
+      <BapsMenuItem title="Delete account" severity="danger" media="icon" icon="pi-trash" />
+    </>
   );
 }`,
   },
@@ -265,5 +253,51 @@ export default function MyBkyMenuItem({ onSelect }) {
   <baps-indicator menu-item-leading severity="success" size="s" ariaLabel="On" />
   <baps-indicator menu-item-trailing severity="error" size="l" ariaLabel="8 unread">8</baps-indicator>
 </baps-menu-item>`,
+    react: `${REACT_SETUP}
+
+import { BapsIndicator, BapsMenuItem } from '@org/ui-kit-react';
+
+/* leading and trailing are Angular's menu-item-leading / menu-item-trailing
+   slots; shortcut renders as a <kbd> at the row's end. */
+export function SlotItems() {
+  return (
+    <>
+      <BapsMenuItem brand="sampark" title="Copy" shortcut="⌘C" />
+      <BapsMenuItem
+        brand="sampark"
+        title="Notifications"
+        leading={<BapsIndicator severity="success" size="s" aria-label="On" />}
+        trailing={
+          <BapsIndicator severity="error" size="l" aria-label="8 unread">
+            8
+          </BapsIndicator>
+        }
+      />
+    </>
+  );
+}`,
+    next: `${REACT_SETUP}
+
+import { BapsIndicator, BapsMenuItem } from '@org/ui-kit-react';
+
+/* leading and trailing are Angular's menu-item-leading / menu-item-trailing
+   slots; shortcut renders as a <kbd> at the row's end. */
+export default function SlotItems() {
+  return (
+    <>
+      <BapsMenuItem brand="sampark" title="Copy" shortcut="⌘C" />
+      <BapsMenuItem
+        brand="sampark"
+        title="Notifications"
+        leading={<BapsIndicator severity="success" size="s" aria-label="On" />}
+        trailing={
+          <BapsIndicator severity="error" size="l" aria-label="8 unread">
+            8
+          </BapsIndicator>
+        }
+      />
+    </>
+  );
+}`,
   },
 };

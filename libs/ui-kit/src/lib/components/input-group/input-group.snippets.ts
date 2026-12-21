@@ -96,8 +96,6 @@ export const inputGroupSnippets: Record<string, SnippetSet> = {
     </>`,
     ),
   },
-  /* Angular only: the stretch / chromeless / joined-button rules key off the
-     Angular baps-input-number host, which the React component does not render. */
   WithInputNumber: {
     primeng: `<baps-input-group brand="sampark" prefix="min" suffix="days">
   <baps-input-number brand="sampark" [(ngModel)]="count" [showButtons]="true" buttonLayout="stacked" [min]="1" [max]="100" />
@@ -105,17 +103,83 @@ export const inputGroupSnippets: Record<string, SnippetSet> = {
 <baps-input-group brand="sampark" prefix="max" suffix="days">
   <baps-input-number brand="sampark" [(ngModel)]="locked" [showButtons]="false" [disabled]="true" />
 </baps-input-group>`,
+    react: `${setupFor('input-group', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsInputGroup, BapsInputNumber } from '@org/ui-kit-react';
+
+/* The group drops the number field's own frame and joins its spinner to
+   the addons, the same as the Angular host. */
+export function DayLimits() {
+  const [count, setCount] = useState(10);
+
+  return (
+    <>
+      <BapsInputGroup brand="sampark" prefix="min" suffix="days">
+        <BapsInputNumber
+          brand="sampark"
+          ariaLabel="Minimum days"
+          value={count}
+          onInput={({ value }) => setCount(value)}
+          showButtons
+          buttonLayout="stacked"
+          min={1}
+          max={100}
+        />
+      </BapsInputGroup>
+      <BapsInputGroup brand="sampark" prefix="max" suffix="days">
+        <BapsInputNumber brand="sampark" ariaLabel="Maximum days" value={60} showButtons={false} disabled />
+      </BapsInputGroup>
+    </>
+  );
+}`,
+    next: `'use client';
+
+${setupFor('input-group', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsInputGroup, BapsInputNumber } from '@org/ui-kit-react';
+
+/* The group drops the number field's own frame and joins its spinner to
+   the addons, the same as the Angular host. */
+export default function DayLimits() {
+  const [count, setCount] = useState(10);
+
+  return (
+    <>
+      <BapsInputGroup brand="sampark" prefix="min" suffix="days">
+        <BapsInputNumber
+          brand="sampark"
+          ariaLabel="Minimum days"
+          value={count}
+          onInput={({ value }) => setCount(value)}
+          showButtons
+          buttonLayout="stacked"
+          min={1}
+          max={100}
+        />
+      </BapsInputGroup>
+      <BapsInputGroup brand="sampark" prefix="max" suffix="days">
+        <BapsInputNumber brand="sampark" ariaLabel="Maximum days" value={60} showButtons={false} disabled />
+      </BapsInputGroup>
+    </>
+  );
+}`,
   },
+  /* Angular only, on purpose: this is PrimeNG's own p-inputgroup with no kit
+     wrapper, showing what a bare PrimeNG group looks like on a Sampark page.
+     React has no PrimeNG component to leave bare; use BapsInputGroup. */
   SamparkBarePInputGroup: {
     primeng: `<p-inputgroup>
   <input pInputText type="number" aria-label="Days" [(ngModel)]="days" />
   <p-inputgroup-addon>Day/s</p-inputgroup-addon>
 </p-inputgroup>`,
   },
-  /* Angular only: the input-group-control slot. The host provides every,
-     unit, units ({ id, name }[]), time and period ('AM' | 'PM'). `w-auto` on
-     the time group is a kit class: the Sampark skin sizes the group to its
-     content instead of the column. */
+  /* The input-group-control slot. The host provides every, unit, units
+     ({ id, name }[]), time and period ('AM' | 'PM'). `w-auto` on the time
+     group is a kit class: the Sampark skin sizes the group to its content
+     instead of the column. React shows the select addon only: its
+     BapsDatepicker has no timeOnly mode, so the time group is Angular only. */
   SamparkControlAddons: {
     primeng: `<baps-input-group brand="sampark">
   <baps-input-number brand="sampark" [(ngModel)]="every" [showButtons]="false" [min]="0" />
@@ -126,5 +190,73 @@ export const inputGroupSnippets: Record<string, SnippetSet> = {
   <baps-datepicker brand="sampark" [(ngModel)]="time" [timeOnly]="true" hourFormat="12" placeholder="Select time" appendTo="body" />
   <button input-group-control type="button" (click)="period = period === 'AM' ? 'PM' : 'AM'">{{ period }}</button>
 </baps-input-group>`,
+    react: `${setupFor('input-group', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsInputGroup, BapsInputNumber, BapsSelect } from '@org/ui-kit-react';
+
+const UNITS = [
+  { label: 'Days', value: 'day' },
+  { label: 'Weeks', value: 'week' },
+  { label: 'Months', value: 'month' },
+];
+
+export function RepeatEvery() {
+  const [every, setEvery] = useState(1);
+  const [unit, setUnit] = useState('week');
+
+  return (
+    <BapsInputGroup brand="sampark">
+      <BapsInputNumber brand="sampark" ariaLabel="Repeat every" value={every} onInput={({ value }) => setEvery(value)} showButtons={false} min={0} />
+      {/* input-group-control: the select becomes the trailing addon instead
+          of a second field. The attribute is the whole contract. */}
+      <div input-group-control="">
+        <BapsSelect
+          brand="sampark"
+          ariaLabel="Unit"
+          options={UNITS}
+          value={unit}
+          onValueChange={setUnit}
+          appendTo="body"
+        />
+      </div>
+    </BapsInputGroup>
+  );
+}`,
+    next: `'use client';
+
+${setupFor('input-group', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsInputGroup, BapsInputNumber, BapsSelect } from '@org/ui-kit-react';
+
+const UNITS = [
+  { label: 'Days', value: 'day' },
+  { label: 'Weeks', value: 'week' },
+  { label: 'Months', value: 'month' },
+];
+
+export default function RepeatEvery() {
+  const [every, setEvery] = useState(1);
+  const [unit, setUnit] = useState('week');
+
+  return (
+    <BapsInputGroup brand="sampark">
+      <BapsInputNumber brand="sampark" ariaLabel="Repeat every" value={every} onInput={({ value }) => setEvery(value)} showButtons={false} min={0} />
+      {/* input-group-control: the select becomes the trailing addon instead
+          of a second field. The attribute is the whole contract. */}
+      <div input-group-control="">
+        <BapsSelect
+          brand="sampark"
+          ariaLabel="Unit"
+          options={UNITS}
+          value={unit}
+          onValueChange={setUnit}
+          appendTo="body"
+        />
+      </div>
+    </BapsInputGroup>
+  );
+}`,
   },
 };

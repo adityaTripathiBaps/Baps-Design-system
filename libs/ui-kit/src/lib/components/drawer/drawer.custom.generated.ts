@@ -69,4 +69,115 @@ export const drawerCustomSnippets: Record<string, string> = {
   <div class="p-drawer-header"><span class="p-drawer-title">Required action</span></div>
   <div class="p-drawer-content">You must click accept or decline.</div>
 </div>`,
+  SamparkBottomSheet: `<button type="button" class="baps-button baps-sampark baps-button--primary">
+  <span class="baps-button__label">Open sheet</span>
+</button>
+<baps-drawer class="baps-ds-sampark" style="display: contents">
+  <dialog
+    class="p-drawer p-component p-drawer-bottom baps-drawer-sampark baps-drawer-sheet"
+    aria-modal="true"
+    open=""
+  >
+    <div class="p-drawer-header">
+      <div class="baps-drawer__actions"></div>
+      <button
+        aria-label="Close"
+        type="button"
+        class="baps-button baps-sampark baps-button--ghost-secondary baps-button--icon-only baps-drawer__close"
+      >
+        <i class="pi pi-times" aria-hidden="true"></i>
+      </button>
+      <div class="p-drawer-title">Tags</div>
+    </div>
+    <div class="p-drawer-content">
+      <input
+        placeholder="Search"
+        aria-label="Search tags"
+        style="width: 100%"
+        class="p-inputtext p-component"
+      />
+      <label style="display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem">
+        <span style="flex: 1 1 0%">Satsang</span>
+        <baps-toggleswitch>
+          <span class="baps-switch-wrapper">
+            <span class="baps-toggle-switch baps-sampark baps-toggle-switch--sm">
+              <input role="switch" class="baps-toggle-switch__input" type="checkbox" />
+              <span class="baps-toggle-switch__track" aria-hidden="true">
+                <span class="baps-toggle-switch__thumb"></span>
+              </span>
+            </span>
+          </span>
+        </baps-toggleswitch>
+        <span>8</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem">
+        <span style="flex: 1 1 0%">Seva</span>
+        <baps-toggleswitch>
+          <span class="baps-switch-wrapper">
+            <span class="baps-toggle-switch baps-sampark baps-toggle-switch--sm">
+              <input role="switch" class="baps-toggle-switch__input" type="checkbox" checked="" />
+              <span class="baps-toggle-switch__track" aria-hidden="true">
+                <span class="baps-toggle-switch__thumb"></span>
+              </span>
+            </span>
+          </span>
+        </baps-toggleswitch>
+        <span>3</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem">
+        <span style="flex: 1 1 0%">Shibir</span>
+        <baps-toggleswitch>
+          <span class="baps-switch-wrapper">
+            <span class="baps-toggle-switch baps-sampark baps-toggle-switch--sm">
+              <input role="switch" class="baps-toggle-switch__input" type="checkbox" />
+              <span class="baps-toggle-switch__track" aria-hidden="true">
+                <span class="baps-toggle-switch__thumb"></span>
+              </span>
+            </span>
+          </span>
+        </baps-toggleswitch>
+        <span>12</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem">
+        <span style="flex: 1 1 0%">Sabha</span>
+        <baps-toggleswitch>
+          <span class="baps-switch-wrapper">
+            <span class="baps-toggle-switch baps-sampark baps-toggle-switch--sm">
+              <input role="switch" class="baps-toggle-switch__input" type="checkbox" />
+              <span class="baps-toggle-switch__track" aria-hidden="true">
+                <span class="baps-toggle-switch__thumb"></span>
+              </span>
+            </span>
+          </span>
+        </baps-toggleswitch>
+        <span>5</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem">
+        <span style="flex: 1 1 0%">Utsav</span>
+        <baps-toggleswitch>
+          <span class="baps-switch-wrapper">
+            <span class="baps-toggle-switch baps-sampark baps-toggle-switch--sm">
+              <input role="switch" class="baps-toggle-switch__input" type="checkbox" />
+              <span class="baps-toggle-switch__track" aria-hidden="true">
+                <span class="baps-toggle-switch__thumb"></span>
+              </span>
+            </span>
+          </span>
+        </baps-toggleswitch>
+        <span>1</span>
+      </label>
+    </div>
+    <div class="p-drawer-footer">
+      <button
+        type="button"
+        class="baps-button baps-sampark baps-button--secondary baps-button--outlined baps-button--xl"
+      >
+        <span class="baps-button__label">Clear all</span>
+      </button>
+      <button type="button" class="baps-button baps-sampark baps-button--primary baps-button--xl">
+        <span class="baps-button__label">Apply</span>
+      </button>
+    </div>
+  </dialog>
+</baps-drawer>`,
 };

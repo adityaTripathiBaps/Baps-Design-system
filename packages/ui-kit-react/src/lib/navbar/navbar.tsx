@@ -16,7 +16,11 @@ export type BapsNavbarProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   ariaLabel?: string;
   brand?: BapsNavbarBrand;
   topbarTheme?: BapsNavbarTopbarTheme;
-  menuButton?: boolean;
+  /** true shows the sidebar chevron; 'mobile' shows it below 768px only, as
+   *  the Angular input. */
+  menuButton?: boolean | 'mobile';
+  /** Pin the bar to the top of the viewport (opt-in, as in Angular). */
+  fixed?: boolean;
   menuOpen?: boolean;
   onMenuToggle?: (open: boolean) => void;
   mobileMenuOpen?: boolean;
@@ -40,6 +44,7 @@ export function BapsNavbar({
   brand = 'mybky',
   topbarTheme = 'indigo',
   menuButton = false,
+  fixed = false,
   menuOpen = false,
   onMenuToggle,
   mobileMenuOpen = false,
@@ -139,6 +144,8 @@ export function BapsNavbar({
         topbarTheme === 'light' && 'baps-navbar-topbar-light',
         menuOpen && 'baps-navbar-menu-open',
         mobileMenuOpen && 'baps-navbar-mobile-open',
+        fixed && 'baps-navbar-fixed',
+        menuButton === 'mobile' && 'baps-navbar-menu-mobile-only',
       ),
     },
     content

@@ -67,12 +67,93 @@
   opacity: 0.85;
 }
 
-/* Sampark detail ink: unset, it fell back to PrimeNG's message token (slate
-   #334155), a non-Sampark colour on every Sampark toast (spm, 2026-11-23,
-   reported by session 39). It reads the toast's own text token. */
-.baps-ds-sampark .p-toast .p-toast-detail,
-.p-toast.baps-toast-sampark .p-toast-detail {
+/* Detail ink reads the toast's own text token in both brands. Unset, it fell
+   back to PrimeNG's message token (slate #334155): first reported on every
+   Sampark toast (spm, 2026-11-23, session 39); MyBKY had the same slate. */
+.p-toast .p-toast-detail {
   color: var(--baps-toast-text);
+}
+
+/* Close button: neutral hover and a severity-coloured focus ring on kit
+   tokens. The preset painted the hover in its own blue/green/yellow/red 100
+   ramp, which matches nothing in either brand. */
+.p-toast {
+  --baps-toast-close-hover: var(--color-mybky-mono-100, #eff1f3);
+}
+.baps-ds-sampark .p-toast,
+.p-toast.baps-toast-sampark {
+  --baps-toast-close-hover: var(--color-sampark-mono-10, #f8f7f7);
+}
+.p-toast .p-toast-close-button:hover {
+  background: var(--baps-toast-close-hover);
+}
+.p-toast .p-toast-close-button:focus-visible {
+  outline-color: var(--baps-toast-accent, currentColor);
+}
+
+/* ── React frame ──
+   What PrimeNG's base toast style and Material tokens give Angular (width
+   25rem, content padding 1rem, gap 0.5rem, 2rem round close button, 1rem
+   between messages); React loads no PrimeNG CSS. Placement is inline, as
+   PrimeNG writes it. :where() keeps every rule at zero specificity. */
+:where(.p-toast[data-baps-framework='react']) {
+  width: 25rem;
+  white-space: pre-line;
+  word-break: break-word;
+}
+:where(.p-toast[data-baps-framework='react']):where(.p-toast-top-center, .p-toast-bottom-center) {
+  transform: translateX(-50%);
+}
+:where(.p-toast[data-baps-framework='react'].p-toast-center) {
+  min-width: 20vw;
+  transform: translate(-50%, -50%);
+}
+:where(.p-toast[data-baps-framework='react']) :where(.p-toast-message) {
+  margin: 0 0 1rem 0;
+  display: grid;
+  grid-template-rows: 1fr;
+}
+:where(.p-toast[data-baps-framework='react']) :where(.p-toast-message-content) {
+  display: flex;
+  align-items: flex-start;
+  padding: 1rem;
+  gap: 0.5rem;
+  min-height: 0;
+  overflow: hidden;
+}
+:where(.p-toast[data-baps-framework='react']) :where(.p-toast-message-icon) {
+  flex-shrink: 0;
+}
+:where(.p-toast[data-baps-framework='react']) :where(.p-toast-message-text) {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+:where(.p-toast[data-baps-framework='react']) :where(.p-toast-close-button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  right: -25%;
+  width: 2rem;
+  height: 2rem;
+  margin: -25% 0 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  outline-color: transparent;
+  transition: background 0.2s, color 0.2s, outline-color 0.2s;
+}
+:where(.p-toast[data-baps-framework='react']) :where(.p-toast-close-button:focus-visible) {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-offset: 2px;
 }
 
 /* ── Dark ── */
@@ -80,10 +161,12 @@
   --baps-toast-bg: var(--color-mybky-dark-surface-card, #2b2f32);
   --baps-toast-text: var(--color-mybky-dark-text-primary, #f8fafb);
   --baps-toast-border: var(--color-mybky-dark-border-divider, #3d4144);
+  --baps-toast-close-hover: var(--color-mybky-dark-surface-hover);
 }
 .baps-dark .baps-ds-sampark .p-toast,
 .baps-dark .p-toast.baps-toast-sampark {
   --baps-toast-bg: var(--color-sampark-dark-surface-card, #2c2c2a);
   --baps-toast-text: var(--color-sampark-dark-text-primary, #f8f7f7);
   --baps-toast-border: var(--color-sampark-dark-border-divider, #4a4947);
+  --baps-toast-close-hover: var(--color-sampark-dark-surface-hover);
 }

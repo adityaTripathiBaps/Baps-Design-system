@@ -111,10 +111,10 @@ test('severity picks the icon and the severity class', async (t) => {
   );
   const message = container().querySelector('.p-toast-message');
   assert.match(message.className, /p-toast-message-error/);
-  assert.match(
-    message.querySelector('.p-toast-message-icon').className,
-    /pi-times-circle/,
-  );
+  // The kit glyph, tagged with PrimeNG's icon name (no PrimeIcons font in React).
+  const icon = message.querySelector('.p-toast-message-icon');
+  assert.equal(icon.getAttribute('data-p-icon'), 'times-circle');
+  assert.ok(icon.querySelector('svg'), 'icon should draw a glyph');
 });
 
 test('a non-sticky toast removes itself when its life runs out', async (t) => {
@@ -145,7 +145,7 @@ test('the close button is named and removes its own message', async (t) => {
       { summary: 'Two', sticky: true },
     ]),
   );
-  const close = container().querySelector('.p-toast-icon-close');
+  const close = container().querySelector('.p-toast-close-button');
   // An icon-only button with no accessible name is announced as nothing.
   assert.equal(close.getAttribute('aria-label'), 'Close');
 
@@ -162,7 +162,7 @@ test('closable: false withholds the close button', async (t) => {
   await render({}, (toast) =>
     toast.show({ summary: 'Saved', sticky: true, closable: false }),
   );
-  assert.equal(container().querySelector('.p-toast-icon-close'), null);
+  assert.equal(container().querySelector('.p-toast-close-button'), null);
 });
 
 test('clear() empties the queue', async (t) => {
@@ -246,4 +246,30 @@ test('duplicates are allowed by default, so nothing existing changes', async (t)
     toast.show({ summary: 'Saved', sticky: true });
   });
   assert.equal(messages().length, 2);
+});
+
+test('a new message does not restart the timers of the ones already shown', async (t) => {
+  t.after(teardown);
+  let toast;
+  await render({}, (handle) => {
+    toast = handle;
+    handle.show({ summary: 'First', life: 200 });
+  });
+  await new Promise((r) => setTimeout(r, 120));
+  // onRemove used to be a fresh closure per render, so this re-render reset
+  // First's countdown and it outlived its life.
+  toast.show({ summary: 'Second', sticky: true });
+  await new Promise((r) => setTimeout(r, 160));
+  const left = [...container().querySelectorAll('.p-toast-summary')].map((n) => n.textContent);
+  assert.deepEqual(left, ['Second']);
+});
+
+test('the container is placed the way PrimeNG places it', async (t) => {
+  t.after(teardown);
+  await render({ position: 'bottom-center' }, (toast) => toast.show({ summary: 'Saved', sticky: true }));
+  const style = container().style;
+  assert.equal(style.position, 'fixed');
+  assert.equal(style.bottom, '20px');
+  assert.equal(style.left, '50%');
+  assert.equal(container().getAttribute('data-baps-framework'), 'react');
 });

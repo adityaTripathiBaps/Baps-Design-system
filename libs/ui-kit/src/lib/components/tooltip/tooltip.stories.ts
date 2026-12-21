@@ -241,16 +241,23 @@ export const ArrowAlignments: StoryObj<TooltipArgs> = {
       ],
     },
     template: `
-      <div style="display:grid; grid-template-columns:repeat(3, 10rem); gap:5rem 9rem; padding:6rem 12rem; justify-content:start">
+      <!-- Fixed-width cells that wrap, each button centred in its cell: a left
+           or right bubble then lands in the empty half of its own cell and the
+           next cell's, never on a neighbouring button. The old fixed grid
+           (3 x 10rem + 9rem gaps + 12rem padding) was wider than the docs
+           preview, so the third column was clipped and bubbles covered it. -->
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; row-gap:4.5rem; padding:4rem 0">
         @for (t of types; track t.name) {
-          <baps-button
-            severity="secondary"
-            [outlined]="true"
-            [label]="t.name"
-            [bapsTooltip]="'Beak: ' + t.name"
-            [tooltipPosition]="t.position"
-            [tooltipAlign]="t.align"
-          />
+          <div style="width:15rem; display:flex; justify-content:center">
+            <baps-button
+              severity="secondary"
+              [outlined]="true"
+              [label]="t.name"
+              [bapsTooltip]="t.name"
+              [tooltipPosition]="t.position"
+              [tooltipAlign]="t.align"
+            />
+          </div>
         }
       </div>
     `,

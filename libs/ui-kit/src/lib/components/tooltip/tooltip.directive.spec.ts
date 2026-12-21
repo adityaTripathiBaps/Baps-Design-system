@@ -199,7 +199,7 @@ describe('BapsTooltip rich-card path (unescaped HTML)', () => {
 describe('BapsTooltip style class', () => {
   it('adds baps-tooltip-sampark only when the card is rich AND the brand is sampark', async () => {
     await render({ tooltipTitle: 'Title', brand: 'sampark' });
-    expect(options().tooltipStyleClass).toBe('baps-tooltip-sampark');
+    expect(options().tooltipStyleClass).toBe('baps-tooltip-sampark baps-sampark');
   });
 
   it('adds nothing for a rich card under mybky (no MyBKY card design exists)', async () => {
@@ -207,14 +207,14 @@ describe('BapsTooltip style class', () => {
     expect(options().tooltipStyleClass).toBe('');
   });
 
-  it('adds nothing for plain text under sampark', async () => {
+  it('adds only the brand class for plain text under sampark', async () => {
     await render({ bapsTooltip: 'Plain', brand: 'sampark' });
-    expect(options().tooltipStyleClass).toBe('');
+    expect(options().tooltipStyleClass).toBe('baps-sampark');
   });
 
   it('keeps a consumer class alongside the sampark card class', async () => {
     await render({ tooltipTitle: 'T', brand: 'sampark', tooltipStyleClass: 'wide' });
-    expect(options().tooltipStyleClass).toBe('wide baps-tooltip-sampark');
+    expect(options().tooltipStyleClass).toBe('wide baps-tooltip-sampark baps-sampark');
   });
 
   it('passes a consumer class through alone under mybky', async () => {
