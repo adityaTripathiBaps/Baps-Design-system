@@ -320,6 +320,21 @@ Storybook build OOM (minimizer parallelism), `check-inventory` failure
 
 Blocked on design, not on implementation. Never invent these.
 
+- **The canonical React sheets and the Angular render disagree** (measured
+  2026-12-18, Custom-tab batch 1). Batch 2 (18db1ed) wrote
+  framework-free partials for badge, chip, divider, progress-bar, radio and
+  checkbox, but Angular still takes its look from the PrimeNG preset and
+  Storybook never loads those partials (`styles.scss` loads
+  `badge-sampark` only). Replaying the live DOM on a page with only tokens and
+  the kit bundle differs in design values, not just layout: badge radius 99px
+  vs 50%, success rgb(64,191,132) vs rgb(76,175,80), Sampark badge blue vs
+  red; chip icon colour and remove-icon size; radio/checkbox radius and
+  border; progress-bar track 0px tall. **Decided 2026-12-21 (user): the
+  Angular render is the design**; the React/Custom partials are to follow it
+  and the six pages then drop `hideCustom`. Until that lands, those six pages set `hideCustom` with the measured
+  reason in their snippet headers. skeleton and toggle-switch replay exactly
+  and have Custom tabs with drift guards.
+
 - **An indeterminate progress bar still advertises a position.** PrimeNG puts
   `role="progressbar"` on the `<p-progressbar>` host and binds
   `attr.aria-valuenow` unconditionally, so axe reports `aria-allowed-attr`

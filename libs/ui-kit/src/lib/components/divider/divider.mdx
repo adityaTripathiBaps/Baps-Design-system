@@ -33,7 +33,11 @@ A visual separator between content sections. `baps-divider` wraps PrimeNG's `p-d
 <Canvas of={DividerStories.Default} sourceState="none" />
 <Controls of={DividerStories.Default} />
 
-<FrameworkTabs of={DividerStories.Default} snippets={dividerSnippets.Default} />
+<FrameworkTabs
+  of={DividerStories.Default}
+  snippets={dividerSnippets.Default}
+  hideCustom
+/>
 
 <BrandOnly brand="sampark">
 
@@ -49,6 +53,7 @@ a toolbar this stories file cannot import.
 <FrameworkTabs
   of={DividerStories.ToolbarSeparator}
   snippets={dividerSnippets.ToolbarSeparator}
+  hideCustom
 />
 
 ### Header Separator
@@ -62,6 +67,7 @@ only by the row's 8px gap.
 <FrameworkTabs
   of={DividerStories.SamparkHeaderSeparator}
   snippets={dividerSnippets.SamparkHeaderSeparator}
+  hideCustom
 />
 
 ### Horizontal in a Column
@@ -75,6 +81,7 @@ centred and content-sized.
 <FrameworkTabs
   of={DividerStories.SamparkHorizontalInColumn}
   snippets={dividerSnippets.SamparkHorizontalInColumn}
+  hideCustom
 />
 
 </BrandOnly>

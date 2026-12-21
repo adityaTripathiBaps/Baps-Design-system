@@ -1,11 +1,15 @@
 /*
- * Route B: no Custom tab.
+ * Route B: the docs page sets hideCustom, so the Custom tab shows a
+ * parity-review note.
  *
- * This component's stylesheet is a DELTA over the rules PrimeNG generates at
- * runtime from the preset — it restyles PrimeNG's own class names rather than
- * defining the whole look. Raw markup would pick up the delta and none of the
- * base, so it would render wrong while looking plausible. That is worse than
- * having no Custom tab, so there is none.
+ * This component's look is delivered by the PrimeNG preset at runtime; the
+ * kit's stylesheet is a delta over it, so raw markup renders wrong while
+ * looking plausible. Measured 2026-12-18: the live story DOM, with Angular removed, replayed on a
+ * bare page carrying only tokens.css and the whole kit bundle, both brands. What differed:
+ *
+ * - the radio box radius is 50% live and 0 from the kit bundle;
+ * - the input's 1px border is 0 from the kit bundle.
+ * Both come from the PrimeNG preset at runtime.
  *
  * The React component emits the same class names, so a consuming app that
  * loads the kit's CSS gets both layers.
