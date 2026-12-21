@@ -26,11 +26,17 @@
   "peerDependencies": {
     "@org/tokens": "workspace:*",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "quill": "^2.0.3"
   },
   "devDependencies": {
     "@org/tokens": "workspace:*",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
+  },
+  "peerDependenciesMeta": {
+    "quill": {
+      "optional": true
+    }
   }
 }

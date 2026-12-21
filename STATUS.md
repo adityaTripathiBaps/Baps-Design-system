@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 implemented. Documentation snippets do not count.
 
-**Tracked total: 100 components — DONE: 97 — PARTIAL: 1 — NOT STARTED: 2 — BLOCKED: 0.**
+**Tracked total: 100 components — DONE: 99 — PARTIAL: 1 — NOT STARTED: 0 — BLOCKED: 0.**
 
 Re-counted from source 2026-12-10: every Angular component folder in
 `libs/ui-kit/src/lib/components` checked for a `packages/ui-kit-react/src/lib`
@@ -69,17 +69,15 @@ directory. The 2026-12-07 count (84) predates the 16 wrappers added since
 
 ## PrimeNG coverage (feat/sampark-spm-parity)
 
-**14 components — DONE: 14.**
+**41 components — DONE: 41.**
 
 - DONE: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob, ScrollPanel,
-  Splitter, IftaLabel, KeyFilter, InputMask, Password, InputOtp, Priority, ButtonGroup, MeterGroup, BlockUI, ScrollTop, Inplace, Image, Steps, ImageCompare, Terminal, TieredMenu, ContextMenu, Menubar, AutoComplete, MegaMenu, PanelMenu, Dock, Carousel, CascadeSelect, OrgChart, SpeedDial, OrderList, ColorPicker, Tree, ConfirmPopup, PickList.
+  Splitter, IftaLabel, KeyFilter, InputMask, Password, InputOtp, Priority, ButtonGroup, MeterGroup, BlockUI, ScrollTop, Inplace, Image, Steps, ImageCompare, Terminal, TieredMenu, ContextMenu, Menubar, AutoComplete, MegaMenu, PanelMenu, Dock, Carousel, CascadeSelect, OrgChart, SpeedDial, OrderList, ColorPicker, Tree, ConfirmPopup, PickList, DataView, Editor.
 
 ## Angular only — no React port
 
-**2 components — NOT STARTED: 2.** Each has an Angular wrapper, spec,
-story, docs page and snippets, but no React directory, export or test.
-
-- NOT STARTED: DataView, Editor.
+**None.** Every Angular component has a React port (DataView and Editor
+were the last, 2026-12-21).
 
 ### Current verified checkpoint
 

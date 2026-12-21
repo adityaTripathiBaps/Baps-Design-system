@@ -69,6 +69,9 @@ const SKIP = new Map([
   ['checkbox', 'owned elsewhere'],
   ['skeleton', 'owned elsewhere'],
   ['toggle-switch', 'owned elsewhere'],
+  // Quill builds the toolbar and text area at runtime and cannot run under
+  // jsdom; the pre-Quill markup is not an editor, so Editor has no Custom tab.
+  ['editor', 'Quill renders at runtime'],
 ]);
 
 const args = process.argv.slice(2);

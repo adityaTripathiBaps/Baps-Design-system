@@ -1,3 +1,7 @@
+@use '../input/input';
+@use '../input/input-sampark';
+@use 'editor-quill';
+
 /* =====================================================================
    libs/ui-kit/src/lib/styles/components/editor/_editor.scss
    baps-editor: PrimeNG Editor (Quill 2) as Figma's rich-text text area.
@@ -16,6 +20,48 @@
    States reuse the brand input variables (border, hover, focus ring,
    error, disabled), so the field matches a text input in every state.
    ===================================================================== */
+
+/* PrimeNG's editor tokens, read by _editor-quill.scss (React, Custom) and by
+   PrimeNG's own style (Angular). Its preset leaves them slate (#475569 icons,
+   #0f172a hover and options, #f1f5f9 option focus, #cbd5e1 rules); here they
+   are kit tokens per brand, in both frameworks. */
+baps-editor {
+  --p-form-field-placeholder-color: var(--input-text-placeholder);
+  --p-editor-toolbar-background: transparent;
+  --p-editor-toolbar-border-radius: 0;
+  --p-editor-toolbar-border-color: var(--input-border-default);
+  --p-editor-toolbar-item-color: var(--color-mybky-text-secondary);
+  --p-editor-toolbar-item-hover-color: var(--color-mybky-text-primary);
+  --p-editor-toolbar-item-active-color: var(--color-mybky-blue-600);
+  --p-editor-overlay-background: var(--color-mybky-mono-0);
+  --p-editor-overlay-border-color: var(--input-border-default);
+  --p-editor-overlay-shadow: var(--shadow-mybky-dropdown);
+  --p-editor-overlay-border-radius: var(--form-field-sampark-border-radius, 0.25rem);
+  --p-editor-overlay-padding: var(--space-1) 0;
+  --p-editor-overlay-option-color: var(--color-mybky-text-primary);
+  --p-editor-overlay-option-border-radius: 0;
+  --p-editor-overlay-option-focus-background: var(--color-mybky-mono-100);
+  --p-editor-overlay-option-focus-color: var(--color-mybky-text-primary);
+  --p-editor-overlay-option-padding: var(--space-2) var(--space-3);
+  --p-editor-content-border-radius: 0;
+  --p-editor-content-border-color: var(--input-border-default);
+  --p-editor-content-background: transparent;
+  --p-editor-content-color: var(--input-text-filled);
+  /* Toolbar button hover. Was PrimeNG's --p-content-hover-background, slate #f1f5f9. */
+  --baps-editor-item-hover-background: var(--color-mybky-mono-100);
+}
+
+:is(baps-editor.baps-sampark, .baps-ds-sampark baps-editor) {
+  --p-editor-toolbar-item-color: var(--color-sampark-text-secondary);
+  --p-editor-toolbar-item-hover-color: var(--color-sampark-text-primary);
+  --p-editor-toolbar-item-active-color: var(--color-sampark-primary-60);
+  --p-editor-overlay-background: var(--color-sampark-mono-0);
+  --p-editor-overlay-shadow: var(--shadow-sampark-dropdown);
+  --p-editor-overlay-option-color: var(--color-sampark-text-primary);
+  --p-editor-overlay-option-focus-background: var(--color-sampark-mono-20);
+  --p-editor-overlay-option-focus-color: var(--color-sampark-text-primary);
+  --baps-editor-item-hover-background: var(--color-sampark-mono-20);
+}
 
 baps-editor {
   display: flex;
@@ -57,7 +103,8 @@ baps-editor.baps-editor--disabled .p-editor-toolbar {
   display: none;
 }
 
-baps-editor > p-editor.p-editor {
+/* <p-editor> in Angular, a div in React. */
+baps-editor > .p-editor {
   display: contents;
 }
 
@@ -150,7 +197,7 @@ baps-editor .p-editor-toolbar .ql-picker.ql-size .ql-picker-label {
 
 baps-editor .p-editor-toolbar button:hover:not(:disabled),
 baps-editor .p-editor-toolbar .ql-picker-label:hover {
-  background: var(--p-content-hover-background, rgba(0, 0, 0, 0.04));
+  background: var(--baps-editor-item-hover-background);
 }
 
 baps-editor .p-editor-toolbar button:focus-visible {
