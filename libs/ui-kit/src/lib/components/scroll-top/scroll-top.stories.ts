@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { moduleMetadata } from '@storybook/angular';
 import { BapsScrollTop } from './scroll-top.component';
 
@@ -56,4 +57,28 @@ export const Element: Story = {
         <baps-scroll-top target="parent" [threshold]="100" icon="pi pi-arrow-up" />
       </div>`,
   }),
+};
+
+/* ── Interactions ────────────────────────────────────────────────────────── */
+
+export const ScrollBackInteraction: Story = {
+  name: 'Interaction — scroll back to top',
+  render: () => ({
+    props: { paras: Array(6).fill(PARA) },
+    template: `<div tabindex="0" role="region" aria-label="Article" style="position:relative;height:250px;overflow:auto;border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);padding:var(--space-4)">
+        @for (p of paras; track $index) { <p>{{ p }}</p> }
+        <baps-scroll-top target="parent" [threshold]="100" behavior="auto" buttonAriaLabel="Scroll to top" />
+      </div>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const region = canvas.getByRole('region', { name: 'Article' });
+    // Below the threshold the button is not rendered at all.
+    await expect(canvas.queryByRole('button', { name: 'Scroll to top' })).not.toBeInTheDocument();
+    region.scrollTop = region.scrollHeight;
+    region.dispatchEvent(new Event('scroll'));
+    const button = await waitFor(() => canvas.getByRole('button', { name: 'Scroll to top' }), { timeout: 8000 });
+    await userEvent.click(button);
+    await waitFor(() => expect(region.scrollTop).toBe(0), { timeout: 8000 });
+  },
 };

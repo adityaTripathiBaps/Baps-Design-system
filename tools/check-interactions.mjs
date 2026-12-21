@@ -164,7 +164,12 @@ for (const id of ids) {
   // FAIL already carries the more precise message.
   const assertionNoise =
     /TestingLibraryElementError|JestExtendError|Unable to find|toHave|toBe\b/;
-  const realErrors = runtimeErrors.filter((e) => !assertionNoise.test(e));
+  // Storybook's own manager <-> server socket (storybook-server-channel)
+  // drops and reconnects on its own; that is the dev server, not the story.
+  const serverNoise = /WebSocket connection to '[^']*storybook-server-channel/;
+  const realErrors = runtimeErrors.filter(
+    (e) => !assertionNoise.test(e) && !serverNoise.test(e),
+  );
   if (realErrors.length && verdict === 'PASS') {
     verdict = `FAIL: ${realErrors[0].slice(0, 134)}`;
   }

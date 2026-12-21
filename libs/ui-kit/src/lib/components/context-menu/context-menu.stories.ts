@@ -1,4 +1,5 @@
 import { signal } from '@angular/core';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import type { MenuItem } from 'primeng/api';
@@ -98,5 +99,26 @@ export const Rows: Story = {
         </ul>
         <baps-context-menu #menu [model]="items" ariaLabel="Row actions" />`,
     };
+  },
+};
+
+/* ── Interactions ────────────────────────────────────────────────────────── */
+
+export const RightClickInteraction: Story = {
+  name: 'Interaction — right-click opens, Escape closes',
+  render: () => ({
+    props: { items, IMG },
+    template: `<img #img [src]="IMG" alt="Canal and townhouses at night" width="250" />
+      <baps-context-menu [target]="img" [model]="items" ariaLabel="Image actions" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const img = within(canvasElement).getByRole('img', { name: 'Canal and townhouses at night' });
+    await userEvent.pointer({ keys: '[MouseRight]', target: img });
+    await waitFor(() => expect(page.getByRole('menuitem', { name: 'Copy' })).toBeVisible(), { timeout: 8000 });
+    // PrimeNG focuses the menu list after its enter animation; Escape is handled there.
+    await waitFor(() => expect(page.getByRole('menu')).toHaveFocus(), { timeout: 8000 });
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(page.queryByRole('menuitem', { name: 'Copy' })).not.toBeInTheDocument(), { timeout: 8000 });
   },
 };

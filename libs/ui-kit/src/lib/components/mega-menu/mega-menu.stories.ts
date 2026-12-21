@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { componentWrapperDecorator, moduleMetadata } from '@storybook/angular';
 import type { MegaMenuItem } from 'primeng/api';
 import { SharedModule } from 'primeng/api';
@@ -128,4 +129,26 @@ export const Template: Story = {
         <ng-template pTemplate="end"><baps-avatar label="A" shape="circle" size="s" /></ng-template>
       </baps-mega-menu>`,
   }),
+};
+
+/* ── Interactions ────────────────────────────────────────────────────────── */
+
+export const OpenPanelInteraction: Story = {
+  name: 'Interaction — open a panel and dismiss',
+  render: () => ({
+    props: { items },
+    template: `<baps-mega-menu [model]="items" ariaLabel="Shop" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // Click the label, not the <li role="menuitem">: PrimeNG's click handler is
+    // on the item's inner content div, and userEvent dispatches on the element
+    // it is given, so a click on the <li> never reaches it.
+    const furniture = canvas.getByRole('menuitem', { name: 'Furniture' });
+    await userEvent.click(within(furniture).getByText('Furniture'));
+    await waitFor(() => expect(canvas.getByText('Coffee table')).toBeVisible(), { timeout: 8000 });
+    await userEvent.keyboard('{Escape}');
+    // Closed panels stay in the DOM with display:none, so check visibility.
+    await waitFor(() => expect(canvas.getByText('Coffee table')).not.toBeVisible(), { timeout: 8000 });
+  },
 };

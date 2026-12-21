@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { expect, fireEvent, userEvent, within } from '@storybook/test';
 import { moduleMetadata } from '@storybook/angular';
 import { SharedModule } from 'primeng/api';
 import { BapsImageCompare } from './image-compare.component';
@@ -47,4 +48,35 @@ export const Responsive: Story = {
       </baps-image-compare>
     </div>`,
   }),
+};
+
+/* ── Interactions ────────────────────────────────────────────────────────── */
+
+export const KeyboardInteraction: Story = {
+  name: 'Interaction — move the divider by keyboard',
+  render: () => ({
+    template: `<baps-image-compare ariaLabel="Compare the island at dusk and at night" style="max-width:40rem">
+      <ng-template pTemplate="left"><img src="${CDN}/island1.jpg" alt="Island at dusk" /></ng-template>
+      <ng-template pTemplate="right"><img src="${CDN}/island2.jpg" alt="Island at night" /></ng-template>
+    </baps-image-compare>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const slider = within(canvasElement).getByRole<HTMLInputElement>('slider', {
+      name: 'Compare the island at dusk and at night',
+    });
+    // The slider is the component's only tab stop, so Tab must land on it.
+    await userEvent.tab();
+    await expect(slider).toHaveFocus();
+    // ArrowRight on a native range is a browser default action. The keydown
+    // userEvent dispatches is untrusted, so the browser never moves the thumb
+    // (measured: value stays 50; a real key press gives 51). Do what the
+    // browser does for two ArrowRight presses (step up twice, fire `input`)
+    // and check the kit's part: the reveal follows the value.
+    const reveal = canvasElement.querySelectorAll<HTMLImageElement>('p-imagecompare img')[1];
+    slider.stepUp(2);
+    await fireEvent.input(slider);
+    await expect(slider.value).toBe('52');
+    await expect(reveal.style.clipPath).toContain('52%');
+    await expect(slider).toHaveFocus();
+  },
 };

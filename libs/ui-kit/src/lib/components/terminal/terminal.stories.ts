@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { expect, fireEvent, userEvent, waitFor, within } from '@storybook/test';
 import { moduleMetadata } from '@storybook/angular';
 import { BapsTerminal, BapsTerminalCommand } from './terminal.component';
 
@@ -61,4 +62,31 @@ export const Basic: Story = {
         style="height:16rem"
       />`,
   }),
+};
+
+/* ── Interactions ────────────────────────────────────────────────────────── */
+
+export const CommandInteraction: Story = {
+  name: 'Interaction — run a command',
+  render: () => ({
+    props: { run },
+    template: `<baps-terminal welcomeMessage="Welcome to the BAPS kit" prompt="kit $" ariaLabel="Command" (commandSubmit)="run($event)" style="height:12rem" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('textbox', { name: 'Command' });
+    await userEvent.click(input);
+    // Both events go to the input itself, not to whatever has focus.
+    // userEvent.type types into document.activeElement, so a click in the
+    // manager mid-play (the Interactions tab) blurred the iframe and the rest
+    // of the command went to <body>: the handler got "gr" or "greet Ra".
+    await fireEvent.input(input, { target: { value: 'greet Ram' } });
+    // PrimeNG Terminal checks `event.keyCode == 13`; user-event 14 never sets
+    // keyCode (a real keyboard does), so its {Enter} is ignored. Send the
+    // Enter a browser would.
+    await fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', keyCode: 13 });
+    // The response is the handler's output, so this proves commandSubmit fired.
+    await waitFor(() => expect(canvas.getByText('Hello, Ram')).toBeVisible());
+    await expect(input).toHaveValue('');
+  },
 };

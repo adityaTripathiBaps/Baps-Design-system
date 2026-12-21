@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { action } from '@storybook/addon-actions';
 import {
   BapsInternalNavbar,
@@ -172,4 +173,24 @@ export const Nested: StoryObj<BapsInternalNavbar> = {
       </baps-internal-navbar>
     `,
   }),
+};
+
+/* ── Interactions ────────────────────────────────────────────────────────── */
+
+export const ExpandInteraction: StoryObj<BapsInternalNavbar> = {
+  name: 'Interaction — expand and collapse a parent',
+  render: () => ({
+    props: { items: NESTED_ITEMS },
+    template: `<baps-internal-navbar [items]="items" activeItem="Dashboard" title="Navigation" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const events = canvas.getByRole('button', { name: /Events/ });
+    await expect(events).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(events);
+    await expect(events).toHaveAttribute('aria-expanded', 'true');
+    await waitFor(() => expect(canvas.getByRole('button', { name: /Seminars/ })).toBeVisible());
+    await userEvent.click(events);
+    await expect(events).toHaveAttribute('aria-expanded', 'false');
+  },
 };
