@@ -312,3 +312,57 @@ button.p-cascadeselect-clear-icon {
     animation: none;
   }
 }
+
+/* ── Sampark option rows: the Select standard, at every level ──────────
+   Sampark Select draws the hover/focus cue on the <li>: fill
+   --baps-list-hover-bg (#f6f5f5) plus the 4px ::before bar (_overlay-list.scss),
+   selected = same fill, 500, no bar; selected + hover = #f8e5e5 + bar.
+   Cascade rows put an opaque fill on .p-cascadeselect-option-content (base
+   _select.scss's primary-50), and that div is position: relative, so it
+   painted over the <li>'s bar: hover read as a faint tint only. In Sampark
+   the content stays transparent and the <li> carries the state. The open
+   group path (option-active) and keyboard focus take the hover treatment,
+   as they do in MyBKY. Five classes so it outranks the base content rules
+   without leaning on load order. MyBKY is untouched. */
+.baps-ds-sampark
+  .p-cascadeselect-option:not(.p-disabled):is(
+    :hover,
+    .p-focus,
+    .p-cascadeselect-option-active,
+    .p-cascadeselect-option-selected
+  )
+  > .p-cascadeselect-option-content {
+  background: transparent !important;
+}
+
+.baps-ds-sampark
+  .p-cascadeselect-option:not(.p-disabled):is(
+    .p-focus,
+    .p-cascadeselect-option-active,
+    .p-cascadeselect-option-selected
+  ) {
+  background: var(--baps-list-hover-bg) !important;
+}
+
+.baps-ds-sampark
+  .p-cascadeselect-option:not(.p-disabled):is(.p-focus, .p-cascadeselect-option-active)::before {
+  opacity: 1;
+}
+
+/* Selected leaf: fill, no bar unless hovered, like Select (_select-sampark.scss).
+   On reopen PrimeNG also gives it p-focus + option-active, which the rule
+   above would otherwise light up. */
+.baps-ds-sampark
+  .p-cascadeselect-option.p-cascadeselect-option-selected:not(.p-disabled):not(:hover)::before {
+  opacity: 0;
+}
+
+.baps-ds-sampark
+  .p-cascadeselect-option.p-cascadeselect-option-selected
+  > .p-cascadeselect-option-content {
+  color: var(--color-sampark-text-primary) !important;
+}
+
+.baps-ds-sampark .p-cascadeselect-option.p-cascadeselect-option-selected:not(.p-disabled):hover {
+  background: var(--overlay-list-sampark-selected-hover-background, #f8e5e5) !important;
+}

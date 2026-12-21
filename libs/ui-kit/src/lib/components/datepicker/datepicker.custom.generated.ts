@@ -35,7 +35,7 @@ export const datepickerCustomSnippets: Record<string, string> = {
               </baps-icon>
             </button>
             <div class="p-datepicker-title" aria-live="polite">
-              <button type="button" class="p-datepicker-select-month">December</button>
+              <button type="button" class="p-datepicker-select-month">June</button>
               <button type="button" class="p-datepicker-select-year">2026</button>
             </div>
             <button type="button" class="p-datepicker-next-button" aria-label="Next month">
@@ -59,7 +59,7 @@ export const datepickerCustomSnippets: Record<string, string> = {
               </baps-icon>
             </button>
           </div>
-          <table class="p-datepicker-calendar" role="grid" aria-label="December 2026">
+          <table class="p-datepicker-calendar" role="grid" aria-label="June 2026">
             <thead>
               <tr>
                 <th scope="col"><span class="p-datepicker-weekday">Su</span></th>
@@ -81,37 +81,21 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2026-11-29"
+                    data-date="2026-05-31"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Sunday, 29 November 2026"
+                    aria-label="Sunday, 31 May 2026"
                   >
-                    29
-                  </button>
-                </td>
-                <td
-                  class="p-datepicker-day-cell p-datepicker-other-month"
-                  role="gridcell"
-                  aria-selected="false"
-                >
-                  <button
-                    type="button"
-                    class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2026-11-30"
-                    disabled=""
-                    tabindex="-1"
-                    aria-label="Monday, 30 November 2026"
-                  >
-                    30
+                    31
                   </button>
                 </td>
                 <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-01"
+                    data-date="2026-06-01"
                     tabindex="-1"
-                    aria-label="Tuesday, 1 December 2026"
+                    aria-label="Monday, 1 June 2026"
                   >
                     1
                   </button>
@@ -120,9 +104,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-02"
+                    data-date="2026-06-02"
                     tabindex="-1"
-                    aria-label="Wednesday, 2 December 2026"
+                    aria-label="Tuesday, 2 June 2026"
                   >
                     2
                   </button>
@@ -131,9 +115,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-03"
+                    data-date="2026-06-03"
                     tabindex="-1"
-                    aria-label="Thursday, 3 December 2026"
+                    aria-label="Wednesday, 3 June 2026"
                   >
                     3
                   </button>
@@ -142,9 +126,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-04"
+                    data-date="2026-06-04"
                     tabindex="-1"
-                    aria-label="Friday, 4 December 2026"
+                    aria-label="Thursday, 4 June 2026"
                   >
                     4
                   </button>
@@ -153,11 +137,22 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-05"
+                    data-date="2026-06-05"
                     tabindex="-1"
-                    aria-label="Saturday, 5 December 2026"
+                    aria-label="Friday, 5 June 2026"
                   >
                     5
+                  </button>
+                </td>
+                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                  <button
+                    type="button"
+                    class="p-datepicker-day"
+                    data-date="2026-06-06"
+                    tabindex="-1"
+                    aria-label="Saturday, 6 June 2026"
+                  >
+                    6
                   </button>
                 </td>
               </tr>
@@ -166,20 +161,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-06"
+                    data-date="2026-06-07"
                     tabindex="-1"
-                    aria-label="Sunday, 6 December 2026"
-                  >
-                    6
-                  </button>
-                </td>
-                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
-                  <button
-                    type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-07"
-                    tabindex="-1"
-                    aria-label="Monday, 7 December 2026"
+                    aria-label="Sunday, 7 June 2026"
                   >
                     7
                   </button>
@@ -188,9 +172,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-08"
+                    data-date="2026-06-08"
                     tabindex="-1"
-                    aria-label="Tuesday, 8 December 2026"
+                    aria-label="Monday, 8 June 2026"
                   >
                     8
                   </button>
@@ -199,9 +183,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-09"
+                    data-date="2026-06-09"
                     tabindex="-1"
-                    aria-label="Wednesday, 9 December 2026"
+                    aria-label="Tuesday, 9 June 2026"
                   >
                     9
                   </button>
@@ -210,9 +194,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-10"
+                    data-date="2026-06-10"
                     tabindex="-1"
-                    aria-label="Thursday, 10 December 2026"
+                    aria-label="Wednesday, 10 June 2026"
                   >
                     10
                   </button>
@@ -221,9 +205,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-11"
+                    data-date="2026-06-11"
                     tabindex="-1"
-                    aria-label="Friday, 11 December 2026"
+                    aria-label="Thursday, 11 June 2026"
                   >
                     11
                   </button>
@@ -232,11 +216,22 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-12"
+                    data-date="2026-06-12"
                     tabindex="-1"
-                    aria-label="Saturday, 12 December 2026"
+                    aria-label="Friday, 12 June 2026"
                   >
                     12
+                  </button>
+                </td>
+                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                  <button
+                    type="button"
+                    class="p-datepicker-day"
+                    data-date="2026-06-13"
+                    tabindex="-1"
+                    aria-label="Saturday, 13 June 2026"
+                  >
+                    13
                   </button>
                 </td>
               </tr>
@@ -245,20 +240,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-13"
+                    data-date="2026-06-14"
                     tabindex="-1"
-                    aria-label="Sunday, 13 December 2026"
-                  >
-                    13
-                  </button>
-                </td>
-                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
-                  <button
-                    type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-14"
-                    tabindex="-1"
-                    aria-label="Monday, 14 December 2026"
+                    aria-label="Sunday, 14 June 2026"
                   >
                     14
                   </button>
@@ -266,10 +250,11 @@ export const datepickerCustomSnippets: Record<string, string> = {
                 <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
                   <button
                     type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-15"
-                    tabindex="-1"
-                    aria-label="Tuesday, 15 December 2026"
+                    class="p-datepicker-day p-datepicker-today"
+                    data-date="2026-06-15"
+                    tabindex="0"
+                    aria-label="Monday, 15 June 2026"
+                    aria-current="date"
                   >
                     15
                   </button>
@@ -278,9 +263,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-16"
+                    data-date="2026-06-16"
                     tabindex="-1"
-                    aria-label="Wednesday, 16 December 2026"
+                    aria-label="Tuesday, 16 June 2026"
                   >
                     16
                   </button>
@@ -289,9 +274,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-17"
+                    data-date="2026-06-17"
                     tabindex="-1"
-                    aria-label="Thursday, 17 December 2026"
+                    aria-label="Wednesday, 17 June 2026"
                   >
                     17
                   </button>
@@ -299,11 +284,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                 <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
                   <button
                     type="button"
-                    class="p-datepicker-day p-datepicker-today"
-                    data-date="2026-12-18"
-                    tabindex="0"
-                    aria-label="Friday, 18 December 2026"
-                    aria-current="date"
+                    class="p-datepicker-day"
+                    data-date="2026-06-18"
+                    tabindex="-1"
+                    aria-label="Thursday, 18 June 2026"
                   >
                     18
                   </button>
@@ -312,11 +296,22 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-19"
+                    data-date="2026-06-19"
                     tabindex="-1"
-                    aria-label="Saturday, 19 December 2026"
+                    aria-label="Friday, 19 June 2026"
                   >
                     19
+                  </button>
+                </td>
+                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                  <button
+                    type="button"
+                    class="p-datepicker-day"
+                    data-date="2026-06-20"
+                    tabindex="-1"
+                    aria-label="Saturday, 20 June 2026"
+                  >
+                    20
                   </button>
                 </td>
               </tr>
@@ -325,20 +320,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-20"
+                    data-date="2026-06-21"
                     tabindex="-1"
-                    aria-label="Sunday, 20 December 2026"
-                  >
-                    20
-                  </button>
-                </td>
-                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
-                  <button
-                    type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-21"
-                    tabindex="-1"
-                    aria-label="Monday, 21 December 2026"
+                    aria-label="Sunday, 21 June 2026"
                   >
                     21
                   </button>
@@ -347,9 +331,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-22"
+                    data-date="2026-06-22"
                     tabindex="-1"
-                    aria-label="Tuesday, 22 December 2026"
+                    aria-label="Monday, 22 June 2026"
                   >
                     22
                   </button>
@@ -358,9 +342,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-23"
+                    data-date="2026-06-23"
                     tabindex="-1"
-                    aria-label="Wednesday, 23 December 2026"
+                    aria-label="Tuesday, 23 June 2026"
                   >
                     23
                   </button>
@@ -369,9 +353,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-24"
+                    data-date="2026-06-24"
                     tabindex="-1"
-                    aria-label="Thursday, 24 December 2026"
+                    aria-label="Wednesday, 24 June 2026"
                   >
                     24
                   </button>
@@ -380,9 +364,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-25"
+                    data-date="2026-06-25"
                     tabindex="-1"
-                    aria-label="Friday, 25 December 2026"
+                    aria-label="Thursday, 25 June 2026"
                   >
                     25
                   </button>
@@ -391,11 +375,22 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-26"
+                    data-date="2026-06-26"
                     tabindex="-1"
-                    aria-label="Saturday, 26 December 2026"
+                    aria-label="Friday, 26 June 2026"
                   >
                     26
+                  </button>
+                </td>
+                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                  <button
+                    type="button"
+                    class="p-datepicker-day"
+                    data-date="2026-06-27"
+                    tabindex="-1"
+                    aria-label="Saturday, 27 June 2026"
+                  >
+                    27
                   </button>
                 </td>
               </tr>
@@ -404,20 +399,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-27"
+                    data-date="2026-06-28"
                     tabindex="-1"
-                    aria-label="Sunday, 27 December 2026"
-                  >
-                    27
-                  </button>
-                </td>
-                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
-                  <button
-                    type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-28"
-                    tabindex="-1"
-                    aria-label="Monday, 28 December 2026"
+                    aria-label="Sunday, 28 June 2026"
                   >
                     28
                   </button>
@@ -426,9 +410,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-29"
+                    data-date="2026-06-29"
                     tabindex="-1"
-                    aria-label="Tuesday, 29 December 2026"
+                    aria-label="Monday, 29 June 2026"
                   >
                     29
                   </button>
@@ -437,22 +421,11 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-30"
+                    data-date="2026-06-30"
                     tabindex="-1"
-                    aria-label="Wednesday, 30 December 2026"
+                    aria-label="Tuesday, 30 June 2026"
                   >
                     30
-                  </button>
-                </td>
-                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
-                  <button
-                    type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-31"
-                    tabindex="-1"
-                    aria-label="Thursday, 31 December 2026"
-                  >
-                    31
                   </button>
                 </td>
                 <td
@@ -463,10 +436,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-01"
+                    data-date="2026-07-01"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Friday, 1 January 2027"
+                    aria-label="Wednesday, 1 July 2026"
                   >
                     1
                   </button>
@@ -479,16 +452,14 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-02"
+                    data-date="2026-07-02"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Saturday, 2 January 2027"
+                    aria-label="Thursday, 2 July 2026"
                   >
                     2
                   </button>
                 </td>
-              </tr>
-              <tr>
                 <td
                   class="p-datepicker-day-cell p-datepicker-other-month"
                   role="gridcell"
@@ -497,10 +468,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-03"
+                    data-date="2026-07-03"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Sunday, 3 January 2027"
+                    aria-label="Friday, 3 July 2026"
                   >
                     3
                   </button>
@@ -513,14 +484,16 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-04"
+                    data-date="2026-07-04"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Monday, 4 January 2027"
+                    aria-label="Saturday, 4 July 2026"
                   >
                     4
                   </button>
                 </td>
+              </tr>
+              <tr>
                 <td
                   class="p-datepicker-day-cell p-datepicker-other-month"
                   role="gridcell"
@@ -529,10 +502,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-05"
+                    data-date="2026-07-05"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Tuesday, 5 January 2027"
+                    aria-label="Sunday, 5 July 2026"
                   >
                     5
                   </button>
@@ -545,10 +518,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-06"
+                    data-date="2026-07-06"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Wednesday, 6 January 2027"
+                    aria-label="Monday, 6 July 2026"
                   >
                     6
                   </button>
@@ -561,10 +534,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-07"
+                    data-date="2026-07-07"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Thursday, 7 January 2027"
+                    aria-label="Tuesday, 7 July 2026"
                   >
                     7
                   </button>
@@ -577,10 +550,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-08"
+                    data-date="2026-07-08"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Friday, 8 January 2027"
+                    aria-label="Wednesday, 8 July 2026"
                   >
                     8
                   </button>
@@ -593,12 +566,44 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-09"
+                    data-date="2026-07-09"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Saturday, 9 January 2027"
+                    aria-label="Thursday, 9 July 2026"
                   >
                     9
+                  </button>
+                </td>
+                <td
+                  class="p-datepicker-day-cell p-datepicker-other-month"
+                  role="gridcell"
+                  aria-selected="false"
+                >
+                  <button
+                    type="button"
+                    class="p-datepicker-day p-datepicker-other-month p-disabled"
+                    data-date="2026-07-10"
+                    disabled=""
+                    tabindex="-1"
+                    aria-label="Friday, 10 July 2026"
+                  >
+                    10
+                  </button>
+                </td>
+                <td
+                  class="p-datepicker-day-cell p-datepicker-other-month"
+                  role="gridcell"
+                  aria-selected="false"
+                >
+                  <button
+                    type="button"
+                    class="p-datepicker-day p-datepicker-other-month p-disabled"
+                    data-date="2026-07-11"
+                    disabled=""
+                    tabindex="-1"
+                    aria-label="Saturday, 11 July 2026"
+                  >
+                    11
                   </button>
                 </td>
               </tr>
@@ -798,7 +803,7 @@ export const datepickerCustomSnippets: Record<string, string> = {
               </baps-icon>
             </button>
             <div class="p-datepicker-title" aria-live="polite">
-              <button type="button" class="p-datepicker-select-month">December</button>
+              <button type="button" class="p-datepicker-select-month">June</button>
               <button type="button" class="p-datepicker-select-year">2026</button>
             </div>
             <button type="button" class="p-datepicker-next-button" aria-label="Next month">
@@ -822,7 +827,7 @@ export const datepickerCustomSnippets: Record<string, string> = {
               </baps-icon>
             </button>
           </div>
-          <table class="p-datepicker-calendar" role="grid" aria-label="December 2026">
+          <table class="p-datepicker-calendar" role="grid" aria-label="June 2026">
             <thead>
               <tr>
                 <th scope="col"><span class="p-datepicker-weekday">Su</span></th>
@@ -844,37 +849,21 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2026-11-29"
+                    data-date="2026-05-31"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Sunday, 29 November 2026"
+                    aria-label="Sunday, 31 May 2026"
                   >
-                    29
-                  </button>
-                </td>
-                <td
-                  class="p-datepicker-day-cell p-datepicker-other-month"
-                  role="gridcell"
-                  aria-selected="false"
-                >
-                  <button
-                    type="button"
-                    class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2026-11-30"
-                    disabled=""
-                    tabindex="-1"
-                    aria-label="Monday, 30 November 2026"
-                  >
-                    30
+                    31
                   </button>
                 </td>
                 <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-01"
+                    data-date="2026-06-01"
                     tabindex="-1"
-                    aria-label="Tuesday, 1 December 2026"
+                    aria-label="Monday, 1 June 2026"
                   >
                     1
                   </button>
@@ -883,9 +872,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-02"
+                    data-date="2026-06-02"
                     tabindex="-1"
-                    aria-label="Wednesday, 2 December 2026"
+                    aria-label="Tuesday, 2 June 2026"
                   >
                     2
                   </button>
@@ -894,9 +883,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-03"
+                    data-date="2026-06-03"
                     tabindex="-1"
-                    aria-label="Thursday, 3 December 2026"
+                    aria-label="Wednesday, 3 June 2026"
                   >
                     3
                   </button>
@@ -905,9 +894,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-04"
+                    data-date="2026-06-04"
                     tabindex="-1"
-                    aria-label="Friday, 4 December 2026"
+                    aria-label="Thursday, 4 June 2026"
                   >
                     4
                   </button>
@@ -916,11 +905,22 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-05"
+                    data-date="2026-06-05"
                     tabindex="-1"
-                    aria-label="Saturday, 5 December 2026"
+                    aria-label="Friday, 5 June 2026"
                   >
                     5
+                  </button>
+                </td>
+                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                  <button
+                    type="button"
+                    class="p-datepicker-day"
+                    data-date="2026-06-06"
+                    tabindex="-1"
+                    aria-label="Saturday, 6 June 2026"
+                  >
+                    6
                   </button>
                 </td>
               </tr>
@@ -929,20 +929,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-06"
+                    data-date="2026-06-07"
                     tabindex="-1"
-                    aria-label="Sunday, 6 December 2026"
-                  >
-                    6
-                  </button>
-                </td>
-                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
-                  <button
-                    type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-07"
-                    tabindex="-1"
-                    aria-label="Monday, 7 December 2026"
+                    aria-label="Sunday, 7 June 2026"
                   >
                     7
                   </button>
@@ -951,9 +940,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-08"
+                    data-date="2026-06-08"
                     tabindex="-1"
-                    aria-label="Tuesday, 8 December 2026"
+                    aria-label="Monday, 8 June 2026"
                   >
                     8
                   </button>
@@ -962,9 +951,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-09"
+                    data-date="2026-06-09"
                     tabindex="-1"
-                    aria-label="Wednesday, 9 December 2026"
+                    aria-label="Tuesday, 9 June 2026"
                   >
                     9
                   </button>
@@ -973,9 +962,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-10"
+                    data-date="2026-06-10"
                     tabindex="-1"
-                    aria-label="Thursday, 10 December 2026"
+                    aria-label="Wednesday, 10 June 2026"
                   >
                     10
                   </button>
@@ -984,9 +973,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-11"
+                    data-date="2026-06-11"
                     tabindex="-1"
-                    aria-label="Friday, 11 December 2026"
+                    aria-label="Thursday, 11 June 2026"
                   >
                     11
                   </button>
@@ -995,11 +984,22 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-12"
+                    data-date="2026-06-12"
                     tabindex="-1"
-                    aria-label="Saturday, 12 December 2026"
+                    aria-label="Friday, 12 June 2026"
                   >
                     12
+                  </button>
+                </td>
+                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                  <button
+                    type="button"
+                    class="p-datepicker-day"
+                    data-date="2026-06-13"
+                    tabindex="-1"
+                    aria-label="Saturday, 13 June 2026"
+                  >
+                    13
                   </button>
                 </td>
               </tr>
@@ -1008,20 +1008,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-13"
+                    data-date="2026-06-14"
                     tabindex="-1"
-                    aria-label="Sunday, 13 December 2026"
-                  >
-                    13
-                  </button>
-                </td>
-                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
-                  <button
-                    type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-14"
-                    tabindex="-1"
-                    aria-label="Monday, 14 December 2026"
+                    aria-label="Sunday, 14 June 2026"
                   >
                     14
                   </button>
@@ -1029,10 +1018,11 @@ export const datepickerCustomSnippets: Record<string, string> = {
                 <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
                   <button
                     type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-15"
-                    tabindex="-1"
-                    aria-label="Tuesday, 15 December 2026"
+                    class="p-datepicker-day p-datepicker-today"
+                    data-date="2026-06-15"
+                    tabindex="0"
+                    aria-label="Monday, 15 June 2026"
+                    aria-current="date"
                   >
                     15
                   </button>
@@ -1041,9 +1031,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-16"
+                    data-date="2026-06-16"
                     tabindex="-1"
-                    aria-label="Wednesday, 16 December 2026"
+                    aria-label="Tuesday, 16 June 2026"
                   >
                     16
                   </button>
@@ -1052,9 +1042,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-17"
+                    data-date="2026-06-17"
                     tabindex="-1"
-                    aria-label="Thursday, 17 December 2026"
+                    aria-label="Wednesday, 17 June 2026"
                   >
                     17
                   </button>
@@ -1062,11 +1052,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                 <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
                   <button
                     type="button"
-                    class="p-datepicker-day p-datepicker-today"
-                    data-date="2026-12-18"
-                    tabindex="0"
-                    aria-label="Friday, 18 December 2026"
-                    aria-current="date"
+                    class="p-datepicker-day"
+                    data-date="2026-06-18"
+                    tabindex="-1"
+                    aria-label="Thursday, 18 June 2026"
                   >
                     18
                   </button>
@@ -1075,11 +1064,22 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-19"
+                    data-date="2026-06-19"
                     tabindex="-1"
-                    aria-label="Saturday, 19 December 2026"
+                    aria-label="Friday, 19 June 2026"
                   >
                     19
+                  </button>
+                </td>
+                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                  <button
+                    type="button"
+                    class="p-datepicker-day"
+                    data-date="2026-06-20"
+                    tabindex="-1"
+                    aria-label="Saturday, 20 June 2026"
+                  >
+                    20
                   </button>
                 </td>
               </tr>
@@ -1088,20 +1088,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-20"
+                    data-date="2026-06-21"
                     tabindex="-1"
-                    aria-label="Sunday, 20 December 2026"
-                  >
-                    20
-                  </button>
-                </td>
-                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
-                  <button
-                    type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-21"
-                    tabindex="-1"
-                    aria-label="Monday, 21 December 2026"
+                    aria-label="Sunday, 21 June 2026"
                   >
                     21
                   </button>
@@ -1110,9 +1099,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-22"
+                    data-date="2026-06-22"
                     tabindex="-1"
-                    aria-label="Tuesday, 22 December 2026"
+                    aria-label="Monday, 22 June 2026"
                   >
                     22
                   </button>
@@ -1121,9 +1110,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-23"
+                    data-date="2026-06-23"
                     tabindex="-1"
-                    aria-label="Wednesday, 23 December 2026"
+                    aria-label="Tuesday, 23 June 2026"
                   >
                     23
                   </button>
@@ -1132,9 +1121,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-24"
+                    data-date="2026-06-24"
                     tabindex="-1"
-                    aria-label="Thursday, 24 December 2026"
+                    aria-label="Wednesday, 24 June 2026"
                   >
                     24
                   </button>
@@ -1143,9 +1132,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-25"
+                    data-date="2026-06-25"
                     tabindex="-1"
-                    aria-label="Friday, 25 December 2026"
+                    aria-label="Thursday, 25 June 2026"
                   >
                     25
                   </button>
@@ -1154,11 +1143,22 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-26"
+                    data-date="2026-06-26"
                     tabindex="-1"
-                    aria-label="Saturday, 26 December 2026"
+                    aria-label="Friday, 26 June 2026"
                   >
                     26
+                  </button>
+                </td>
+                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                  <button
+                    type="button"
+                    class="p-datepicker-day"
+                    data-date="2026-06-27"
+                    tabindex="-1"
+                    aria-label="Saturday, 27 June 2026"
+                  >
+                    27
                   </button>
                 </td>
               </tr>
@@ -1167,20 +1167,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-27"
+                    data-date="2026-06-28"
                     tabindex="-1"
-                    aria-label="Sunday, 27 December 2026"
-                  >
-                    27
-                  </button>
-                </td>
-                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
-                  <button
-                    type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-28"
-                    tabindex="-1"
-                    aria-label="Monday, 28 December 2026"
+                    aria-label="Sunday, 28 June 2026"
                   >
                     28
                   </button>
@@ -1189,9 +1178,9 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-29"
+                    data-date="2026-06-29"
                     tabindex="-1"
-                    aria-label="Tuesday, 29 December 2026"
+                    aria-label="Monday, 29 June 2026"
                   >
                     29
                   </button>
@@ -1200,22 +1189,11 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day"
-                    data-date="2026-12-30"
+                    data-date="2026-06-30"
                     tabindex="-1"
-                    aria-label="Wednesday, 30 December 2026"
+                    aria-label="Tuesday, 30 June 2026"
                   >
                     30
-                  </button>
-                </td>
-                <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
-                  <button
-                    type="button"
-                    class="p-datepicker-day"
-                    data-date="2026-12-31"
-                    tabindex="-1"
-                    aria-label="Thursday, 31 December 2026"
-                  >
-                    31
                   </button>
                 </td>
                 <td
@@ -1226,10 +1204,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-01"
+                    data-date="2026-07-01"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Friday, 1 January 2027"
+                    aria-label="Wednesday, 1 July 2026"
                   >
                     1
                   </button>
@@ -1242,16 +1220,14 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-02"
+                    data-date="2026-07-02"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Saturday, 2 January 2027"
+                    aria-label="Thursday, 2 July 2026"
                   >
                     2
                   </button>
                 </td>
-              </tr>
-              <tr>
                 <td
                   class="p-datepicker-day-cell p-datepicker-other-month"
                   role="gridcell"
@@ -1260,10 +1236,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-03"
+                    data-date="2026-07-03"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Sunday, 3 January 2027"
+                    aria-label="Friday, 3 July 2026"
                   >
                     3
                   </button>
@@ -1276,14 +1252,16 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-04"
+                    data-date="2026-07-04"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Monday, 4 January 2027"
+                    aria-label="Saturday, 4 July 2026"
                   >
                     4
                   </button>
                 </td>
+              </tr>
+              <tr>
                 <td
                   class="p-datepicker-day-cell p-datepicker-other-month"
                   role="gridcell"
@@ -1292,10 +1270,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-05"
+                    data-date="2026-07-05"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Tuesday, 5 January 2027"
+                    aria-label="Sunday, 5 July 2026"
                   >
                     5
                   </button>
@@ -1308,10 +1286,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-06"
+                    data-date="2026-07-06"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Wednesday, 6 January 2027"
+                    aria-label="Monday, 6 July 2026"
                   >
                     6
                   </button>
@@ -1324,10 +1302,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-07"
+                    data-date="2026-07-07"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Thursday, 7 January 2027"
+                    aria-label="Tuesday, 7 July 2026"
                   >
                     7
                   </button>
@@ -1340,10 +1318,10 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-08"
+                    data-date="2026-07-08"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Friday, 8 January 2027"
+                    aria-label="Wednesday, 8 July 2026"
                   >
                     8
                   </button>
@@ -1356,12 +1334,44 @@ export const datepickerCustomSnippets: Record<string, string> = {
                   <button
                     type="button"
                     class="p-datepicker-day p-datepicker-other-month p-disabled"
-                    data-date="2027-01-09"
+                    data-date="2026-07-09"
                     disabled=""
                     tabindex="-1"
-                    aria-label="Saturday, 9 January 2027"
+                    aria-label="Thursday, 9 July 2026"
                   >
                     9
+                  </button>
+                </td>
+                <td
+                  class="p-datepicker-day-cell p-datepicker-other-month"
+                  role="gridcell"
+                  aria-selected="false"
+                >
+                  <button
+                    type="button"
+                    class="p-datepicker-day p-datepicker-other-month p-disabled"
+                    data-date="2026-07-10"
+                    disabled=""
+                    tabindex="-1"
+                    aria-label="Friday, 10 July 2026"
+                  >
+                    10
+                  </button>
+                </td>
+                <td
+                  class="p-datepicker-day-cell p-datepicker-other-month"
+                  role="gridcell"
+                  aria-selected="false"
+                >
+                  <button
+                    type="button"
+                    class="p-datepicker-day p-datepicker-other-month p-disabled"
+                    data-date="2026-07-11"
+                    disabled=""
+                    tabindex="-1"
+                    aria-label="Saturday, 11 July 2026"
+                  >
+                    11
                   </button>
                 </td>
               </tr>

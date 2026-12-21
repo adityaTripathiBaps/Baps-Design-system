@@ -36,6 +36,18 @@ const prettier = (await import(pathToFileURL(req.resolve('prettier')).href)).def
 // document.body, and an open panel is only markup once it has been opened.
 await import(pathToFileURL(join(REACT_PKG, 'tests/dom.mjs')).href);
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+// A fixed "today": the date picker marks today's cell, so a live clock would
+// make its generated markup stale every day.
+const FIXED_NOW = new Date(2026, 5, 15, 12).getTime();
+const RealDate = Date;
+globalThis.Date = class extends RealDate {
+  constructor(...a) {
+    super(...(a.length ? a : [FIXED_NOW]));
+  }
+  static now() {
+    return FIXED_NOW;
+  }
+};
 // jsdom has no layout, so it has no observers either; markup does not need them.
 class NoObserver {
   observe() {}
@@ -153,9 +165,10 @@ async function render(tsx, open) {
     .replace(/\b(top|left|inset-inline-start|inset-block-start): [^;"]+;? ?/g, '')
     .replace(/ class=""/g, '')
     .replace(/ style=""/g, '');
-  // useId output is per-render noise; give it stable, readable ids.
+  // useId output is per-render noise; give it stable, readable ids. Some
+  // components strip its punctuation first (pn_id_r4h, baps_r2o).
   const ids = new Map();
-  html = html.replace(/_[Rr]_[0-9a-zA-Z]+_|[«:]r[0-9a-z]+[»:]/g, (id) => {
+  html = html.replace(/_[Rr]_[0-9a-zA-Z]+_|[«:]r[0-9a-z]+[»:]|\b(?:pn_id_|baps_)r[0-9a-z]+(?=[_"\s])/g, (id) => {
     if (!ids.has(id)) ids.set(id, `baps-id-${ids.size + 1}`);
     return ids.get(id);
   });

@@ -76,9 +76,9 @@ export const Basic: Story = {
 export const Outlined: Story = {
   render: () => ({
     template: `<baps-button-group>
-        <baps-button label="Day" outlined />
-        <baps-button label="Week" outlined />
-        <baps-button label="Month" outlined />
+        <baps-button label="Save" icon="check" outlined />
+        <baps-button label="Delete" icon="trash" outlined />
+        <baps-button label="Cancel" icon="x" outlined />
       </baps-button-group>`,
   }),
 };

@@ -3,7 +3,7 @@
    then run the script again. */
 
 export const carouselCustomSnippets: Record<string, string> = {
-  Playground: `<div id="baps_rb" role="region" class="p-carousel p-component p-carousel-horizontal">
+  Playground: `<div id="baps-id-1" role="region" class="p-carousel p-component p-carousel-horizontal">
   <div class="p-carousel-content-container">
     <div class="p-carousel-content" aria-live="off">
       <button
@@ -124,7 +124,7 @@ export const carouselCustomSnippets: Record<string, string> = {
     </ul>
   </div>
 </div>`,
-  Basic: `<div id="baps_rc" role="region" class="p-carousel p-component p-carousel-horizontal">
+  Basic: `<div id="baps-id-1" role="region" class="p-carousel p-component p-carousel-horizontal">
   <div class="p-carousel-content-container">
     <div class="p-carousel-content" aria-live="off">
       <button
@@ -245,7 +245,7 @@ export const carouselCustomSnippets: Record<string, string> = {
     </ul>
   </div>
 </div>`,
-  Circular: `<div id="baps_rd" role="region" class="p-carousel p-component p-carousel-horizontal">
+  Circular: `<div id="baps-id-1" role="region" class="p-carousel p-component p-carousel-horizontal">
   <div class="p-carousel-header"><h3>New arrivals</h3></div>
   <div class="p-carousel-content-container">
     <div class="p-carousel-content" aria-live="off">
@@ -427,7 +427,7 @@ export const carouselCustomSnippets: Record<string, string> = {
     </ul>
   </div>
 </div>`,
-  Vertical: `<div id="baps_re" role="region" class="p-carousel p-component p-carousel-vertical">
+  Vertical: `<div id="baps-id-1" role="region" class="p-carousel p-component p-carousel-vertical">
   <div class="p-carousel-content-container">
     <div class="p-carousel-content" aria-live="off">
       <button

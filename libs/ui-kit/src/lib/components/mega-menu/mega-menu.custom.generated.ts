@@ -3,14 +3,14 @@
    then run the script again. */
 
 export const megaMenuCustomSnippets: Record<string, string> = {
-  Playground: `<div id="baps_r28" class="p-megamenu p-component p-megamenu-horizontal">
+  Playground: `<div id="baps-id-1" class="p-megamenu p-component p-megamenu-horizontal">
   <a
     role="button"
     tabindex="0"
     class="p-megamenu-button"
     aria-haspopup="true"
     aria-expanded="false"
-    aria-controls="baps_r28"
+    aria-controls="baps-id-1"
     aria-label="Navigation"
   >
     <svg
@@ -31,7 +31,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     </svg>
   </a>
   <ul
-    id="baps_r28_list"
+    id="baps-id-1_list"
     class="p-megamenu-root-list"
     role="menubar"
     aria-orientation="horizontal"
@@ -40,7 +40,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     style="max-height: 20rem; overflow: auto"
   >
     <li
-      id="baps_r28_0"
+      id="baps-id-1_0"
       role="menuitem"
       data-p-active="false"
       data-p-focused="false"
@@ -75,10 +75,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       <div class="p-megamenu-overlay">
         <div class="p-megamenu-grid">
           <div class="p-megamenu-col-6">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r28_0_0_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_0_0_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Living room</li>
               <li
-                id="baps_r28_0_0_0_0"
+                id="baps-id-1_0_0_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -95,7 +95,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
                 </div>
               </li>
               <li
-                id="baps_r28_0_0_0_1"
+                id="baps-id-1_0_0_0_1"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -114,10 +114,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
             </ul>
           </div>
           <div class="p-megamenu-col-6">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r28_0_1_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_0_1_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Bedroom</li>
               <li
-                id="baps_r28_0_1_0_0"
+                id="baps-id-1_0_1_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -134,7 +134,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
                 </div>
               </li>
               <li
-                id="baps_r28_0_1_0_1"
+                id="baps-id-1_0_1_0_1"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -156,7 +156,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       </div>
     </li>
     <li
-      id="baps_r28_1"
+      id="baps-id-1_1"
       role="menuitem"
       data-p-active="false"
       data-p-focused="false"
@@ -191,10 +191,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       <div class="p-megamenu-overlay">
         <div class="p-megamenu-grid">
           <div class="p-megamenu-col-12">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r28_1_0_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_1_0_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Football</li>
               <li
-                id="baps_r28_1_0_0_0"
+                id="baps-id-1_1_0_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -217,14 +217,14 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     </li>
   </ul>
 </div>`,
-  Basic: `<div id="baps_r29" class="p-megamenu p-component p-megamenu-horizontal">
+  Basic: `<div id="baps-id-1" class="p-megamenu p-component p-megamenu-horizontal">
   <a
     role="button"
     tabindex="0"
     class="p-megamenu-button"
     aria-haspopup="true"
     aria-expanded="false"
-    aria-controls="baps_r29"
+    aria-controls="baps-id-1"
     aria-label="Navigation"
   >
     <svg
@@ -245,7 +245,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     </svg>
   </a>
   <ul
-    id="baps_r29_list"
+    id="baps-id-1_list"
     class="p-megamenu-root-list"
     role="menubar"
     aria-orientation="horizontal"
@@ -254,7 +254,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     style="max-height: 20rem; overflow: auto"
   >
     <li
-      id="baps_r29_0"
+      id="baps-id-1_0"
       role="menuitem"
       data-p-active="false"
       data-p-focused="false"
@@ -289,10 +289,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       <div class="p-megamenu-overlay">
         <div class="p-megamenu-grid">
           <div class="p-megamenu-col-6">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r29_0_0_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_0_0_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Living room</li>
               <li
-                id="baps_r29_0_0_0_0"
+                id="baps-id-1_0_0_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -309,7 +309,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
                 </div>
               </li>
               <li
-                id="baps_r29_0_0_0_1"
+                id="baps-id-1_0_0_0_1"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -328,10 +328,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
             </ul>
           </div>
           <div class="p-megamenu-col-6">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r29_0_1_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_0_1_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Bedroom</li>
               <li
-                id="baps_r29_0_1_0_0"
+                id="baps-id-1_0_1_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -348,7 +348,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
                 </div>
               </li>
               <li
-                id="baps_r29_0_1_0_1"
+                id="baps-id-1_0_1_0_1"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -370,7 +370,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       </div>
     </li>
     <li
-      id="baps_r29_1"
+      id="baps-id-1_1"
       role="menuitem"
       data-p-active="false"
       data-p-focused="false"
@@ -405,10 +405,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       <div class="p-megamenu-overlay">
         <div class="p-megamenu-grid">
           <div class="p-megamenu-col-12">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r29_1_0_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_1_0_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Football</li>
               <li
-                id="baps_r29_1_0_0_0"
+                id="baps-id-1_1_0_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -431,14 +431,14 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     </li>
   </ul>
 </div>`,
-  Vertical: `<div id="baps_r2a" class="p-megamenu p-component p-megamenu-vertical">
+  Vertical: `<div id="baps-id-1" class="p-megamenu p-component p-megamenu-vertical">
   <a
     role="button"
     tabindex="0"
     class="p-megamenu-button"
     aria-haspopup="true"
     aria-expanded="false"
-    aria-controls="baps_r2a"
+    aria-controls="baps-id-1"
     aria-label="Navigation"
   >
     <svg
@@ -459,7 +459,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     </svg>
   </a>
   <ul
-    id="baps_r2a_list"
+    id="baps-id-1_list"
     class="p-megamenu-root-list"
     role="menubar"
     aria-orientation="vertical"
@@ -468,7 +468,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     style="max-height: 20rem; overflow: auto"
   >
     <li
-      id="baps_r2a_0"
+      id="baps-id-1_0"
       role="menuitem"
       data-p-active="false"
       data-p-focused="false"
@@ -503,10 +503,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       <div class="p-megamenu-overlay">
         <div class="p-megamenu-grid">
           <div class="p-megamenu-col-6">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r2a_0_0_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_0_0_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Living room</li>
               <li
-                id="baps_r2a_0_0_0_0"
+                id="baps-id-1_0_0_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -523,7 +523,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
                 </div>
               </li>
               <li
-                id="baps_r2a_0_0_0_1"
+                id="baps-id-1_0_0_0_1"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -542,10 +542,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
             </ul>
           </div>
           <div class="p-megamenu-col-6">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r2a_0_1_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_0_1_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Bedroom</li>
               <li
-                id="baps_r2a_0_1_0_0"
+                id="baps-id-1_0_1_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -562,7 +562,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
                 </div>
               </li>
               <li
-                id="baps_r2a_0_1_0_1"
+                id="baps-id-1_0_1_0_1"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -584,7 +584,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       </div>
     </li>
     <li
-      id="baps_r2a_1"
+      id="baps-id-1_1"
       role="menuitem"
       data-p-active="false"
       data-p-focused="false"
@@ -619,10 +619,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       <div class="p-megamenu-overlay">
         <div class="p-megamenu-grid">
           <div class="p-megamenu-col-12">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r2a_1_0_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_1_0_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Football</li>
               <li
-                id="baps_r2a_1_0_0_0"
+                id="baps-id-1_1_0_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -645,7 +645,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     </li>
   </ul>
 </div>`,
-  Template: `<div id="baps_r2b" class="p-megamenu p-component p-megamenu-horizontal">
+  Template: `<div id="baps-id-1" class="p-megamenu p-component p-megamenu-horizontal">
   <div class="p-megamenu-start"><strong>BAPS</strong></div>
   <a
     role="button"
@@ -653,7 +653,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     class="p-megamenu-button"
     aria-haspopup="true"
     aria-expanded="false"
-    aria-controls="baps_r2b"
+    aria-controls="baps-id-1"
     aria-label="Navigation"
   >
     <svg
@@ -674,7 +674,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     </svg>
   </a>
   <ul
-    id="baps_r2b_list"
+    id="baps-id-1_list"
     class="p-megamenu-root-list"
     role="menubar"
     aria-orientation="horizontal"
@@ -683,7 +683,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
     style="max-height: 20rem; overflow: auto"
   >
     <li
-      id="baps_r2b_0"
+      id="baps-id-1_0"
       role="menuitem"
       data-p-active="false"
       data-p-focused="false"
@@ -718,10 +718,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       <div class="p-megamenu-overlay">
         <div class="p-megamenu-grid">
           <div class="p-megamenu-col-6">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r2b_0_0_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_0_0_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Living room</li>
               <li
-                id="baps_r2b_0_0_0_0"
+                id="baps-id-1_0_0_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -738,7 +738,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
                 </div>
               </li>
               <li
-                id="baps_r2b_0_0_0_1"
+                id="baps-id-1_0_0_0_1"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -757,10 +757,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
             </ul>
           </div>
           <div class="p-megamenu-col-6">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r2b_0_1_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_0_1_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Bedroom</li>
               <li
-                id="baps_r2b_0_1_0_0"
+                id="baps-id-1_0_1_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -777,7 +777,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
                 </div>
               </li>
               <li
-                id="baps_r2b_0_1_0_1"
+                id="baps-id-1_0_1_0_1"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"
@@ -799,7 +799,7 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       </div>
     </li>
     <li
-      id="baps_r2b_1"
+      id="baps-id-1_1"
       role="menuitem"
       data-p-active="false"
       data-p-focused="false"
@@ -834,10 +834,10 @@ export const megaMenuCustomSnippets: Record<string, string> = {
       <div class="p-megamenu-overlay">
         <div class="p-megamenu-grid">
           <div class="p-megamenu-col-12">
-            <ul class="p-megamenu-submenu" role="menu" id="baps_r2b_1_0_0_list">
+            <ul class="p-megamenu-submenu" role="menu" id="baps-id-1_1_0_0_list">
               <li class="p-megamenu-submenu-label" role="presentation">Football</li>
               <li
-                id="baps_r2b_1_0_0_0"
+                id="baps-id-1_1_0_0_0"
                 role="menuitem"
                 data-p-active="false"
                 data-p-focused="false"

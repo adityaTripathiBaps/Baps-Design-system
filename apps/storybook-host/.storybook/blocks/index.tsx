@@ -438,6 +438,13 @@ const LANGUAGE: Record<string, SourceLanguage> = {
   custom: 'html',
 };
 
+/* What the Custom tab says where hideCustom is set: the framework-free
+   stylesheet and the Angular render are not proven equal for this example. */
+const CUSTOM_IN_REVIEW = `<!-- Custom HTML/CSS for this example is in parity review.
+     The framework-free markup and stylesheet do not yet match the Angular
+     render exactly, so none is published here. Use the PrimeNG (Angular) or
+     React tab until it is. -->`;
+
 export const FrameworkTabs = ({
   of,
   snippets: authored,
@@ -445,8 +452,8 @@ export const FrameworkTabs = ({
 }: {
   of: unknown;
   snippets?: SnippetSet;
-  /* Omit the Custom tab entirely, for a component that cannot have an honest
-     one. Needed because the tab is otherwise unconditional, and its unset
+  /* The live Angular source is not copyable here. The tab shows the generated
+     (or authored) Custom markup when there is one, else a parity-review note. Needed because the tab is otherwise unconditional, and its unset
      behaviour — render the live Angular source — is the WRONG fallback for a
      PrimeNG wrapper: `<baps-tag value="Grey" />` outside Angular is an empty
      custom element.
@@ -500,21 +507,21 @@ export const FrameworkTabs = ({
   const wrap = React.useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
 
+  // The Custom tab stays in the strip even with hideCustom: a missing tab
+  // reads as a broken page, so it says why there is no markup instead.
   const available = TAB_LABELS.filter(([key]) =>
-    key === 'custom' ? !hideCustom : snippets?.[key as keyof SnippetSet],
+    key === 'custom' ? true : snippets?.[key as keyof SnippetSet],
   );
   // A use-case with no authored snippets is not a broken tab strip — it is a
   // use-case that has only its live Angular source, so show that alone rather
   // than a strip with one tab.
-  // Falls back to the first tab that exists, not to 'custom' — with hideCustom
-  // set, 'custom' is not in `available` and pinning to it would select a tab
-  // the strip does not render.
+  // Falls back to the first tab that exists.
   const current = available.some(([k]) => k === active) ? active : (available[0]?.[0] ?? 'custom');
   // `null` means "render the live Angular source". An authored `custom` string
   // replaces it — for a PrimeNG wrapper the live source is not copyable.
   const code =
     current === 'custom'
-      ? (snippets?.custom ?? null)
+      ? (snippets?.custom ?? (hideCustom ? CUSTOM_IN_REVIEW : null))
       : // `interactive` is a flag on the same object, never a tab’s code
         ((snippets?.[current as 'react' | 'next' | 'primeng' | 'custom'] as string | undefined) ?? '');
 

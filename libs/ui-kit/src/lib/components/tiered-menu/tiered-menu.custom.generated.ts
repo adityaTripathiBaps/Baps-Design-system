@@ -8,13 +8,13 @@ export const tieredMenuCustomSnippets: Record<string, string> = {
     <ul
       role="menu"
       class="p-tieredmenu-root-list"
-      id="baps_r5b_list"
+      id="baps-id-1_list"
       tabindex="0"
       aria-label="Actions"
       aria-orientation="vertical"
     >
       <li
-        id="baps_r5b_0"
+        id="baps-id-1_0"
         role="menuitem"
         data-p-highlight="false"
         data-p-focused="false"
@@ -48,7 +48,7 @@ export const tieredMenuCustomSnippets: Record<string, string> = {
         </div>
       </li>
       <li
-        id="baps_r5b_1"
+        id="baps-id-1_1"
         role="menuitem"
         data-p-highlight="false"
         data-p-focused="false"
@@ -65,9 +65,9 @@ export const tieredMenuCustomSnippets: Record<string, string> = {
           </a>
         </div>
       </li>
-      <li id="baps_r5b_2" role="separator" class="p-tieredmenu-separator"></li>
+      <li id="baps-id-1_2" role="separator" class="p-tieredmenu-separator"></li>
       <li
-        id="baps_r5b_3"
+        id="baps-id-1_3"
         role="menuitem"
         data-p-highlight="false"
         data-p-focused="false"
@@ -108,13 +108,13 @@ export const tieredMenuCustomSnippets: Record<string, string> = {
     <ul
       role="menu"
       class="p-tieredmenu-root-list"
-      id="baps_r5c_list"
+      id="baps-id-1_list"
       tabindex="0"
       aria-label="Actions"
       aria-orientation="vertical"
     >
       <li
-        id="baps_r5c_0"
+        id="baps-id-1_0"
         role="menuitem"
         data-p-highlight="false"
         data-p-focused="false"
@@ -148,7 +148,7 @@ export const tieredMenuCustomSnippets: Record<string, string> = {
         </div>
       </li>
       <li
-        id="baps_r5c_1"
+        id="baps-id-1_1"
         role="menuitem"
         data-p-highlight="false"
         data-p-focused="false"
@@ -165,9 +165,9 @@ export const tieredMenuCustomSnippets: Record<string, string> = {
           </a>
         </div>
       </li>
-      <li id="baps_r5c_2" role="separator" class="p-tieredmenu-separator"></li>
+      <li id="baps-id-1_2" role="separator" class="p-tieredmenu-separator"></li>
       <li
-        id="baps_r5c_3"
+        id="baps-id-1_3"
         role="menuitem"
         data-p-highlight="false"
         data-p-focused="false"
@@ -212,13 +212,13 @@ export const tieredMenuCustomSnippets: Record<string, string> = {
     <ul
       role="menu"
       class="p-tieredmenu-root-list"
-      id="baps_r5e_list"
+      id="baps-id-1_list"
       tabindex="0"
       aria-label="Actions"
       aria-orientation="vertical"
     >
       <li
-        id="baps_r5e_0"
+        id="baps-id-1_0"
         role="menuitem"
         data-p-highlight="false"
         data-p-focused="false"
@@ -239,7 +239,7 @@ export const tieredMenuCustomSnippets: Record<string, string> = {
         </div>
       </li>
       <li
-        id="baps_r5e_1"
+        id="baps-id-1_1"
         role="menuitem"
         data-p-highlight="false"
         data-p-focused="false"
@@ -256,9 +256,9 @@ export const tieredMenuCustomSnippets: Record<string, string> = {
           </a>
         </div>
       </li>
-      <li id="baps_r5e_2" role="separator" class="p-tieredmenu-separator"></li>
+      <li id="baps-id-1_2" role="separator" class="p-tieredmenu-separator"></li>
       <li
-        id="baps_r5e_3"
+        id="baps-id-1_3"
         role="menuitem"
         data-p-highlight="false"
         data-p-focused="false"

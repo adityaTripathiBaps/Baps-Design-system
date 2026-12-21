@@ -95,20 +95,10 @@ export const setupFor = (
      import '@org/tokens/css';
      import '${stylesPackage}';${icons ? `\n     import 'primeicons/primeicons.css';   // the pi-* glyphs below` : ''}
 
-   '${stylesPackage}' is the whole kit. To load this component alone:
+   Or this component alone: import '${stylesPackage}/${component}';
+   (it does not include the Inter font face; the whole kit does).
 
-     import '${stylesPackage}/${component}';
-
-   — that path carries ${component} and whatever ${component} composes, so it
-   renders on its own. What it does NOT carry is the Inter @font-face or
-   --font-family, so your app supplies the typeface. Measured, not assumed.
-
-   Importing several of these can ship a shared component's rules more than
-   once. Prefer '${stylesPackage}' unless you are deliberately loading one
-   component.
-
-   Then the base rules, which are the app's own — no ui-kit partial applies
-   them, and none should:
+   Base rules, in the app's global stylesheet:
 
      html {
        font-size: 16px;
@@ -117,13 +107,4 @@ export const setupFor = (
      }
      *, ::before, ::after { box-sizing: border-box; }
      button, input, textarea, select { font-family: inherit; font-feature-settings: inherit; }
-
-   Both feature-settings lines are load-bearing and not obviously so: Inter's
-   OpenType set changes glyph advance widths, so dropping them leaves every
-   colour, border, radius and padding exact while the text measures narrower.
-   The font-family inherit is the same story for form controls: browsers give
-   them their own font, and only PrimeNG's Angular theme resets it. The
-   box-sizing reset is the same again: that theme ships it, and without it
-   every component with a height and padding grows by its padding (the
-   Sampark navbar measured 67px instead of 50px).
 */`;

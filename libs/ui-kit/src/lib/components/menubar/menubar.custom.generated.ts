@@ -11,7 +11,7 @@ export const menubarCustomSnippets: Record<string, string> = {
       class="p-menubar-button"
       aria-haspopup="true"
       aria-expanded="false"
-      aria-controls="baps_r2c_list"
+      aria-controls="baps-id-1_list"
       aria-label="Navigation"
     >
       <svg
@@ -35,13 +35,13 @@ export const menubarCustomSnippets: Record<string, string> = {
       <ul
         role="menubar"
         class="p-menubar-root-list"
-        id="baps_r2c_list"
+        id="baps-id-1_list"
         tabindex="0"
         aria-label="Main"
         aria-orientation="horizontal"
       >
         <li
-          id="baps_r2c_0"
+          id="baps-id-1_0"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -54,12 +54,12 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-home" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2c_0_label">Home</span>
+              <span class="p-menubar-item-label" id="baps-id-1_0_label">Home</span>
             </a>
           </div>
         </li>
         <li
-          id="baps_r2c_1"
+          id="baps-id-1_1"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -72,12 +72,12 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-star" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2c_1_label">Features</span>
+              <span class="p-menubar-item-label" id="baps-id-1_1_label">Features</span>
             </a>
           </div>
         </li>
         <li
-          id="baps_r2c_2"
+          id="baps-id-1_2"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -92,7 +92,7 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-search" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2c_2_label">Projects</span>
+              <span class="p-menubar-item-label" id="baps-id-1_2_label">Projects</span>
               <svg
                 width="14"
                 height="14"
@@ -111,7 +111,7 @@ export const menubarCustomSnippets: Record<string, string> = {
           </div>
         </li>
         <li
-          id="baps_r2c_3"
+          id="baps-id-1_3"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -124,7 +124,7 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-envelope" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2c_3_label">Contact</span>
+              <span class="p-menubar-item-label" id="baps-id-1_3_label">Contact</span>
             </a>
           </div>
         </li>
@@ -140,7 +140,7 @@ export const menubarCustomSnippets: Record<string, string> = {
       class="p-menubar-button"
       aria-haspopup="true"
       aria-expanded="false"
-      aria-controls="baps_r2d_list"
+      aria-controls="baps-id-1_list"
       aria-label="Navigation"
     >
       <svg
@@ -164,13 +164,13 @@ export const menubarCustomSnippets: Record<string, string> = {
       <ul
         role="menubar"
         class="p-menubar-root-list"
-        id="baps_r2d_list"
+        id="baps-id-1_list"
         tabindex="0"
         aria-label="Main"
         aria-orientation="horizontal"
       >
         <li
-          id="baps_r2d_0"
+          id="baps-id-1_0"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -183,12 +183,12 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-home" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2d_0_label">Home</span>
+              <span class="p-menubar-item-label" id="baps-id-1_0_label">Home</span>
             </a>
           </div>
         </li>
         <li
-          id="baps_r2d_1"
+          id="baps-id-1_1"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -201,12 +201,12 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-star" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2d_1_label">Features</span>
+              <span class="p-menubar-item-label" id="baps-id-1_1_label">Features</span>
             </a>
           </div>
         </li>
         <li
-          id="baps_r2d_2"
+          id="baps-id-1_2"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -221,7 +221,7 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-search" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2d_2_label">Projects</span>
+              <span class="p-menubar-item-label" id="baps-id-1_2_label">Projects</span>
               <svg
                 width="14"
                 height="14"
@@ -240,7 +240,7 @@ export const menubarCustomSnippets: Record<string, string> = {
           </div>
         </li>
         <li
-          id="baps_r2d_3"
+          id="baps-id-1_3"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -253,7 +253,7 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-envelope" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2d_3_label">Contact</span>
+              <span class="p-menubar-item-label" id="baps-id-1_3_label">Contact</span>
             </a>
           </div>
         </li>
@@ -270,7 +270,7 @@ export const menubarCustomSnippets: Record<string, string> = {
       class="p-menubar-button"
       aria-haspopup="true"
       aria-expanded="false"
-      aria-controls="baps_r2e_list"
+      aria-controls="baps-id-1_list"
       aria-label="Navigation"
     >
       <svg
@@ -294,13 +294,13 @@ export const menubarCustomSnippets: Record<string, string> = {
       <ul
         role="menubar"
         class="p-menubar-root-list"
-        id="baps_r2e_list"
+        id="baps-id-1_list"
         tabindex="0"
         aria-label="Main"
         aria-orientation="horizontal"
       >
         <li
-          id="baps_r2e_0"
+          id="baps-id-1_0"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -313,12 +313,12 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-home" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2e_0_label">Home</span>
+              <span class="p-menubar-item-label" id="baps-id-1_0_label">Home</span>
             </a>
           </div>
         </li>
         <li
-          id="baps_r2e_1"
+          id="baps-id-1_1"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -331,12 +331,12 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-star" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2e_1_label">Features</span>
+              <span class="p-menubar-item-label" id="baps-id-1_1_label">Features</span>
             </a>
           </div>
         </li>
         <li
-          id="baps_r2e_2"
+          id="baps-id-1_2"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -351,7 +351,7 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-search" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2e_2_label">Projects</span>
+              <span class="p-menubar-item-label" id="baps-id-1_2_label">Projects</span>
               <svg
                 width="14"
                 height="14"
@@ -370,7 +370,7 @@ export const menubarCustomSnippets: Record<string, string> = {
           </div>
         </li>
         <li
-          id="baps_r2e_3"
+          id="baps-id-1_3"
           role="menuitem"
           data-p-highlight="false"
           data-p-focused="false"
@@ -383,7 +383,7 @@ export const menubarCustomSnippets: Record<string, string> = {
           <div class="p-menubar-item-content">
             <a class="p-menubar-item-link" tabindex="-1">
               <span class="p-menubar-item-icon pi pi-envelope" aria-hidden="true"></span>
-              <span class="p-menubar-item-label" id="baps_r2e_3_label">Contact</span>
+              <span class="p-menubar-item-label" id="baps-id-1_3_label">Contact</span>
             </a>
           </div>
         </li>

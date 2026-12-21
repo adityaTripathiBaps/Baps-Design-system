@@ -42,6 +42,12 @@ export interface BapsTableColumn<T> {
   align?: 'left' | 'center' | 'right';
   /** Render the cell yourself. Without it the raw field value is printed. */
   body?: (row: T, rowIndex: number) => ReactNode;
+  /**
+   * Class on every body cell of the column: the kit's cell types
+   * (`baps-table-cell-num`, `-center`, `-input`, `-end`), as Angular writes
+   * them on the `<td>` in a body template.
+   */
+  className?: string;
 }
 
 export interface BapsTableSortEvent {
@@ -69,6 +75,11 @@ export type BapsTableProps<T> = NativeProps & {
   /** Stable row identity. Falls back to the index, which is fine for static data. */
   rowKey?: (row: T, index: number) => string | number;
   brand?: BapsTableBrand;
+  /**
+   * Extra classes on the `.p-datatable` element, as PrimeNG's `styleClass`:
+   * opt-in skins such as `baps-table-form` key off that element.
+   */
+  styleClass?: string;
   ref?: Ref<HTMLElement>;
 };
 
@@ -108,6 +119,7 @@ export function BapsTable<T>({
   footer,
   rowKey,
   brand = 'mybky',
+  styleClass,
   className,
   ref,
   ...nativeProps
@@ -198,7 +210,7 @@ export function BapsTable<T>({
         rows.map((row, i) => (
           <tr key={rowKey ? rowKey(row, i) : i}>
             {columns.map((col) => (
-              <td key={col.field} style={{ textAlign: col.align }}>
+              <td key={col.field} className={col.className} style={{ textAlign: col.align }}>
                 {col.body
                   ? col.body(row, i)
                   : ((row as Record<string, unknown>)[col.field] as ReactNode)}
@@ -221,6 +233,7 @@ export function BapsTable<T>({
           striped && 'p-datatable-striped',
           size === 'small' && 'p-datatable-sm',
           scrollable && 'p-datatable-scrollable',
+          styleClass,
         ]
           .filter(Boolean)
           .join(' ')}

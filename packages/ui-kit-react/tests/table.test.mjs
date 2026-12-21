@@ -128,3 +128,15 @@ test('BapsTable marks the container busy while loading', () => {
   assert.ok(html.includes('aria-busy="true"'));
   assert.ok(html.includes('p-datatable-mask'));
 });
+
+test('BapsTable puts column className on its cells and styleClass on .p-datatable', () => {
+  const html = renderToStaticMarkup(
+    createElement(BapsTable, {
+      columns: [{ field: 'n', header: 'N', className: 'baps-table-cell-num' }],
+      value: [{ n: 3 }],
+      styleClass: 'baps-table-form',
+    }),
+  );
+  assert.match(html, /<td class="baps-table-cell-num"[^>]*>3<\/td>/);
+  assert.match(html, /class="p-datatable p-component baps-table-form"/);
+});

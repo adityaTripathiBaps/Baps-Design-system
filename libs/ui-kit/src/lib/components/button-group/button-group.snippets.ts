@@ -52,7 +52,8 @@ const ICONS_PRIMENG = (severity: string) => `<baps-button-group>
   <baps-button label="Cancel" icon="x"${severity} />
 </baps-button-group>`;
 
-const outlined = (label: string) => `  <button type="button" class="baps-button baps-button--primary baps-button--outlined">
+const outlined = (icon: string, label: string) => `  <button type="button" class="baps-button baps-button--primary baps-button--outlined">
+    <baps-icon style="--baps-icon-size: 18px"><span class="baps-icon__glyph" aria-hidden="true"><!-- BAPS_ICONS['${icon}'] --></span></baps-icon>
     <span class="baps-button__label">${label}</span>
   </button>`;
 
@@ -61,19 +62,19 @@ export const buttonGroupSnippets: Record<string, SnippetSet> = {
   Basic: set(ICONS_REACT, ICONS_PRIMENG(''), ICONS_CUSTOM),
   Outlined: set(
     `    <BapsButtonGroup>
-      <BapsButton label="Day" outlined />
-      <BapsButton label="Week" outlined />
-      <BapsButton label="Month" outlined />
+      <BapsButton label="Save" icon="check" outlined />
+      <BapsButton label="Delete" icon="trash" outlined />
+      <BapsButton label="Cancel" icon="x" outlined />
     </BapsButtonGroup>`,
     `<baps-button-group>
-  <baps-button label="Day" outlined />
-  <baps-button label="Week" outlined />
-  <baps-button label="Month" outlined />
+  <baps-button label="Save" icon="check" outlined />
+  <baps-button label="Delete" icon="trash" outlined />
+  <baps-button label="Cancel" icon="x" outlined />
 </baps-button-group>`,
     `<div role="group" class="baps-button-group">
-${outlined('Day')}
-${outlined('Week')}
-${outlined('Month')}
+${outlined('check', 'Save')}
+${outlined('trash', 'Delete')}
+${outlined('x', 'Cancel')}
 </div>`,
   ),
   MyBKYSkin: set(

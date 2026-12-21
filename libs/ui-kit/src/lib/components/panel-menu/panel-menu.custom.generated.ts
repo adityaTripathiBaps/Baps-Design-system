@@ -8,10 +8,10 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     <div
       role="button"
       tabindex="0"
-      id="baps_r33_0_header"
+      id="baps-id-1_0_header"
       aria-expanded="false"
       aria-label="Files"
-      aria-controls="baps_r33_0_content"
+      aria-controls="baps-id-1_0_content"
       class="p-panelmenu-header"
     >
       <div class="p-panelmenu-header-content">
@@ -37,8 +37,8 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     </div>
     <div
       role="region"
-      id="baps_r33_0_content"
-      aria-labelledby="baps_r33_0_header"
+      id="baps-id-1_0_content"
+      aria-labelledby="baps-id-1_0_header"
       class="p-panelmenu-content-container"
       style="display: none"
     >
@@ -46,14 +46,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
         <div class="p-panelmenu-content">
           <ul
             role="tree"
-            id="baps_r33_0_list"
+            id="baps-id-1_0_list"
             tabindex="-1"
             aria-hidden="true"
             class="p-panelmenu-root-list p-panelmenu-submenu"
           >
             <li
               role="treeitem"
-              id="baps_r33_0_0"
+              id="baps-id-1_0_0"
               aria-label="Documents"
               aria-expanded="false"
               aria-level="1"
@@ -85,14 +85,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
                 <div class="p-panelmenu-content-wrapper">
                   <ul
                     role="tree"
-                    id="baps_r33_0_0_list"
+                    id="baps-id-1_0_0_list"
                     tabindex="-1"
                     aria-hidden="true"
                     class="p-panelmenu-submenu"
                   >
                     <li
                       role="treeitem"
-                      id="baps_r33_0_0_0"
+                      id="baps-id-1_0_0_0"
                       aria-label="Invoices"
                       aria-level="2"
                       aria-setsize="1"
@@ -112,7 +112,7 @@ export const panelMenuCustomSnippets: Record<string, string> = {
             </li>
             <li
               role="treeitem"
-              id="baps_r33_0_1"
+              id="baps-id-1_0_1"
               aria-label="Images"
               aria-level="1"
               aria-setsize="2"
@@ -135,10 +135,10 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     <div
       role="button"
       tabindex="0"
-      id="baps_r33_1_header"
+      id="baps-id-1_1_header"
       aria-expanded="false"
       aria-label="Cloud"
-      aria-controls="baps_r33_1_content"
+      aria-controls="baps-id-1_1_content"
       class="p-panelmenu-header"
     >
       <div class="p-panelmenu-header-content">
@@ -164,8 +164,8 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     </div>
     <div
       role="region"
-      id="baps_r33_1_content"
-      aria-labelledby="baps_r33_1_header"
+      id="baps-id-1_1_content"
+      aria-labelledby="baps-id-1_1_header"
       class="p-panelmenu-content-container"
       style="display: none"
     >
@@ -173,14 +173,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
         <div class="p-panelmenu-content">
           <ul
             role="tree"
-            id="baps_r33_1_list"
+            id="baps-id-1_1_list"
             tabindex="-1"
             aria-hidden="true"
             class="p-panelmenu-root-list p-panelmenu-submenu"
           >
             <li
               role="treeitem"
-              id="baps_r33_1_0"
+              id="baps-id-1_1_0"
               aria-label="Upload"
               aria-level="1"
               aria-setsize="1"
@@ -205,10 +205,10 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     <div
       role="button"
       tabindex="0"
-      id="baps_r34_0_header"
+      id="baps-id-1_0_header"
       aria-expanded="false"
       aria-label="Files"
-      aria-controls="baps_r34_0_content"
+      aria-controls="baps-id-1_0_content"
       class="p-panelmenu-header"
     >
       <div class="p-panelmenu-header-content">
@@ -234,8 +234,8 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     </div>
     <div
       role="region"
-      id="baps_r34_0_content"
-      aria-labelledby="baps_r34_0_header"
+      id="baps-id-1_0_content"
+      aria-labelledby="baps-id-1_0_header"
       class="p-panelmenu-content-container"
       style="display: none"
     >
@@ -243,14 +243,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
         <div class="p-panelmenu-content">
           <ul
             role="tree"
-            id="baps_r34_0_list"
+            id="baps-id-1_0_list"
             tabindex="-1"
             aria-hidden="true"
             class="p-panelmenu-root-list p-panelmenu-submenu"
           >
             <li
               role="treeitem"
-              id="baps_r34_0_0"
+              id="baps-id-1_0_0"
               aria-label="Documents"
               aria-expanded="false"
               aria-level="1"
@@ -282,14 +282,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
                 <div class="p-panelmenu-content-wrapper">
                   <ul
                     role="tree"
-                    id="baps_r34_0_0_list"
+                    id="baps-id-1_0_0_list"
                     tabindex="-1"
                     aria-hidden="true"
                     class="p-panelmenu-submenu"
                   >
                     <li
                       role="treeitem"
-                      id="baps_r34_0_0_0"
+                      id="baps-id-1_0_0_0"
                       aria-label="Invoices"
                       aria-level="2"
                       aria-setsize="1"
@@ -309,7 +309,7 @@ export const panelMenuCustomSnippets: Record<string, string> = {
             </li>
             <li
               role="treeitem"
-              id="baps_r34_0_1"
+              id="baps-id-1_0_1"
               aria-label="Images"
               aria-level="1"
               aria-setsize="2"
@@ -332,10 +332,10 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     <div
       role="button"
       tabindex="0"
-      id="baps_r34_1_header"
+      id="baps-id-1_1_header"
       aria-expanded="false"
       aria-label="Cloud"
-      aria-controls="baps_r34_1_content"
+      aria-controls="baps-id-1_1_content"
       class="p-panelmenu-header"
     >
       <div class="p-panelmenu-header-content">
@@ -361,8 +361,8 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     </div>
     <div
       role="region"
-      id="baps_r34_1_content"
-      aria-labelledby="baps_r34_1_header"
+      id="baps-id-1_1_content"
+      aria-labelledby="baps-id-1_1_header"
       class="p-panelmenu-content-container"
       style="display: none"
     >
@@ -370,14 +370,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
         <div class="p-panelmenu-content">
           <ul
             role="tree"
-            id="baps_r34_1_list"
+            id="baps-id-1_1_list"
             tabindex="-1"
             aria-hidden="true"
             class="p-panelmenu-root-list p-panelmenu-submenu"
           >
             <li
               role="treeitem"
-              id="baps_r34_1_0"
+              id="baps-id-1_1_0"
               aria-label="Upload"
               aria-level="1"
               aria-setsize="1"
@@ -402,10 +402,10 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     <div
       role="button"
       tabindex="0"
-      id="baps_r35_0_header"
+      id="baps-id-1_0_header"
       aria-expanded="false"
       aria-label="Files"
-      aria-controls="baps_r35_0_content"
+      aria-controls="baps-id-1_0_content"
       class="p-panelmenu-header"
     >
       <div class="p-panelmenu-header-content">
@@ -431,8 +431,8 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     </div>
     <div
       role="region"
-      id="baps_r35_0_content"
-      aria-labelledby="baps_r35_0_header"
+      id="baps-id-1_0_content"
+      aria-labelledby="baps-id-1_0_header"
       class="p-panelmenu-content-container"
       style="display: none"
     >
@@ -440,14 +440,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
         <div class="p-panelmenu-content">
           <ul
             role="tree"
-            id="baps_r35_0_list"
+            id="baps-id-1_0_list"
             tabindex="-1"
             aria-hidden="true"
             class="p-panelmenu-root-list p-panelmenu-submenu"
           >
             <li
               role="treeitem"
-              id="baps_r35_0_0"
+              id="baps-id-1_0_0"
               aria-label="Documents"
               aria-expanded="false"
               aria-level="1"
@@ -479,14 +479,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
                 <div class="p-panelmenu-content-wrapper">
                   <ul
                     role="tree"
-                    id="baps_r35_0_0_list"
+                    id="baps-id-1_0_0_list"
                     tabindex="-1"
                     aria-hidden="true"
                     class="p-panelmenu-submenu"
                   >
                     <li
                       role="treeitem"
-                      id="baps_r35_0_0_0"
+                      id="baps-id-1_0_0_0"
                       aria-label="Invoices"
                       aria-level="2"
                       aria-setsize="1"
@@ -506,7 +506,7 @@ export const panelMenuCustomSnippets: Record<string, string> = {
             </li>
             <li
               role="treeitem"
-              id="baps_r35_0_1"
+              id="baps-id-1_0_1"
               aria-label="Images"
               aria-level="1"
               aria-setsize="2"
@@ -529,10 +529,10 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     <div
       role="button"
       tabindex="0"
-      id="baps_r35_1_header"
+      id="baps-id-1_1_header"
       aria-expanded="false"
       aria-label="Cloud"
-      aria-controls="baps_r35_1_content"
+      aria-controls="baps-id-1_1_content"
       class="p-panelmenu-header"
     >
       <div class="p-panelmenu-header-content">
@@ -558,8 +558,8 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     </div>
     <div
       role="region"
-      id="baps_r35_1_content"
-      aria-labelledby="baps_r35_1_header"
+      id="baps-id-1_1_content"
+      aria-labelledby="baps-id-1_1_header"
       class="p-panelmenu-content-container"
       style="display: none"
     >
@@ -567,14 +567,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
         <div class="p-panelmenu-content">
           <ul
             role="tree"
-            id="baps_r35_1_list"
+            id="baps-id-1_1_list"
             tabindex="-1"
             aria-hidden="true"
             class="p-panelmenu-root-list p-panelmenu-submenu"
           >
             <li
               role="treeitem"
-              id="baps_r35_1_0"
+              id="baps-id-1_1_0"
               aria-label="Upload"
               aria-level="1"
               aria-setsize="1"
@@ -599,10 +599,10 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     <div
       role="button"
       tabindex="0"
-      id="baps_r36_0_header"
+      id="baps-id-1_0_header"
       aria-expanded="false"
       aria-label="Files"
-      aria-controls="baps_r36_0_content"
+      aria-controls="baps-id-1_0_content"
       class="p-panelmenu-header"
     >
       <div class="p-panelmenu-header-content">
@@ -621,8 +621,8 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     </div>
     <div
       role="region"
-      id="baps_r36_0_content"
-      aria-labelledby="baps_r36_0_header"
+      id="baps-id-1_0_content"
+      aria-labelledby="baps-id-1_0_header"
       class="p-panelmenu-content-container"
       style="display: none"
     >
@@ -630,14 +630,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
         <div class="p-panelmenu-content">
           <ul
             role="tree"
-            id="baps_r36_0_list"
+            id="baps-id-1_0_list"
             tabindex="-1"
             aria-hidden="true"
             class="p-panelmenu-root-list p-panelmenu-submenu"
           >
             <li
               role="treeitem"
-              id="baps_r36_0_0"
+              id="baps-id-1_0_0"
               aria-label="Documents"
               aria-expanded="false"
               aria-level="1"
@@ -662,14 +662,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
                 <div class="p-panelmenu-content-wrapper">
                   <ul
                     role="tree"
-                    id="baps_r36_0_0_list"
+                    id="baps-id-1_0_0_list"
                     tabindex="-1"
                     aria-hidden="true"
                     class="p-panelmenu-submenu"
                   >
                     <li
                       role="treeitem"
-                      id="baps_r36_0_0_0"
+                      id="baps-id-1_0_0_0"
                       aria-label="Invoices"
                       aria-level="2"
                       aria-setsize="1"
@@ -696,7 +696,7 @@ export const panelMenuCustomSnippets: Record<string, string> = {
             </li>
             <li
               role="treeitem"
-              id="baps_r36_0_1"
+              id="baps-id-1_0_1"
               aria-label="Images"
               aria-level="1"
               aria-setsize="2"
@@ -726,10 +726,10 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     <div
       role="button"
       tabindex="0"
-      id="baps_r36_1_header"
+      id="baps-id-1_1_header"
       aria-expanded="false"
       aria-label="Cloud"
-      aria-controls="baps_r36_1_content"
+      aria-controls="baps-id-1_1_content"
       class="p-panelmenu-header"
     >
       <div class="p-panelmenu-header-content">
@@ -748,8 +748,8 @@ export const panelMenuCustomSnippets: Record<string, string> = {
     </div>
     <div
       role="region"
-      id="baps_r36_1_content"
-      aria-labelledby="baps_r36_1_header"
+      id="baps-id-1_1_content"
+      aria-labelledby="baps-id-1_1_header"
       class="p-panelmenu-content-container"
       style="display: none"
     >
@@ -757,14 +757,14 @@ export const panelMenuCustomSnippets: Record<string, string> = {
         <div class="p-panelmenu-content">
           <ul
             role="tree"
-            id="baps_r36_1_list"
+            id="baps-id-1_1_list"
             tabindex="-1"
             aria-hidden="true"
             class="p-panelmenu-root-list p-panelmenu-submenu"
           >
             <li
               role="treeitem"
-              id="baps_r36_1_0"
+              id="baps-id-1_1_0"
               aria-label="Upload"
               aria-level="1"
               aria-setsize="1"

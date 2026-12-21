@@ -15,9 +15,9 @@ import { BapsAvatar } from '../avatar/avatar.component';
 import { BapsTag } from '../tag/tag.component';
 import { BapsToggleSwitch } from '../toggle-switch/toggle-switch.component';
 
-import { SelectModule } from 'primeng/select';
-import { MultiSelectModule } from 'primeng/multiselect';
-import { DatePickerModule } from 'primeng/datepicker';
+import { BapsSelect } from '../select/select.component';
+import { BapsMultiSelect } from '../multi-select/multi-select.component';
+import { BapsDatepicker } from '../datepicker/datepicker.component';
 
 /**
  * Form Field — the text-input field pattern (label + control + helper/error)
@@ -53,9 +53,9 @@ const meta: Meta = {
         BapsTag,
         BapsToggleSwitch,
         FormsModule,
-        SelectModule,
-        MultiSelectModule,
-        DatePickerModule,
+        BapsSelect,
+        BapsMultiSelect,
+        BapsDatepicker,
       ],
     }),
   ],
@@ -747,19 +747,19 @@ export const Dropdowns: Story = {
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:560px;">
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
           <label style="font-weight:500;">Default dropdown</label>
-          <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select city"></p-select>
+          <baps-select appendTo="body" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select city"></baps-select>
         </div>
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
           <label style="font-weight:500;">MultiSelect</label>
-          <p-multiselect appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip"></p-multiselect>
+          <baps-multi-select appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip"></baps-multi-select>
         </div>
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
           <label style="font-weight:500;">DatePicker</label>
-          <p-datepicker appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select date"></p-datepicker>
+          <baps-datepicker appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select date"></baps-datepicker>
         </div>
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
           <label style="font-weight:500;">Disabled dropdown</label>
-          <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="disabledCity" optionLabel="label" optionValue="value" [disabled]="true"></p-select>
+          <baps-select appendTo="body" [options]="cities" [(ngModel)]="disabledCity" optionLabel="label" optionValue="value" [disabled]="true"></baps-select>
         </div>
       </div>
     `,
@@ -794,27 +794,27 @@ export const SamparkDropdowns: Story = {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:560px;">
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
             <label style="font-weight:500;">Default dropdown</label>
-            <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select city"></p-select>
+            <baps-select appendTo="body" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select city"></baps-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
             <label style="font-weight:500;">MultiSelect</label>
-            <p-multiselect appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip"></p-multiselect>
+            <baps-multi-select appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip"></baps-multi-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
             <label style="font-weight:500;">DatePicker</label>
-            <p-datepicker appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select date"></p-datepicker>
+            <baps-datepicker appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select date"></baps-datepicker>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
             <label style="font-weight:500;">Disabled dropdown</label>
-            <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="disabledCity" optionLabel="label" optionValue="value" [disabled]="true"></p-select>
+            <baps-select appendTo="body" [options]="cities" [(ngModel)]="disabledCity" optionLabel="label" optionValue="value" [disabled]="true"></baps-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
             <label style="font-weight:500;">Warning dropdown</label>
-            <p-select appendTo="body" class="p-inputtext-warning" [checkmark]="true" [options]="cities" [(ngModel)]="warningCity" optionLabel="label" optionValue="value"></p-select>
+            <baps-select appendTo="body" styleClass="p-inputtext-warning" [options]="cities" [(ngModel)]="warningCity" optionLabel="label" optionValue="value"></baps-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
             <label style="font-weight:500;">Invalid dropdown</label>
-            <p-select appendTo="body" [invalid]="true" [options]="cities" [(ngModel)]="invalidCity" optionLabel="label" optionValue="value" placeholder="Required"></p-select>
+            <baps-select appendTo="body" [invalid]="true" [options]="cities" [(ngModel)]="invalidCity" optionLabel="label" optionValue="value" placeholder="Required"></baps-select>
           </div>
         </div>
       </div>
@@ -842,9 +842,9 @@ export const SamparkDropdownSizes: Story = {
     },
     template: `
       <div class="baps-ds-sampark" style="display:flex; flex-direction:column; gap:12px; max-width:320px;">
-        <p-select appendTo="body" class="p-select-sm" [checkmark]="true" [options]="cities" [(ngModel)]="small" optionLabel="label" optionValue="value" placeholder="Small (28px)"></p-select>
-        <p-select appendTo="body" [checkmark]="true" [options]="cities" [(ngModel)]="medium" optionLabel="label" optionValue="value" placeholder="Default (32px)"></p-select>
-        <p-select appendTo="body" class="p-select-lg" [checkmark]="true" [options]="cities" [(ngModel)]="large" optionLabel="label" optionValue="value" placeholder="Large (40px)"></p-select>
+        <baps-select appendTo="body" size="small" [options]="cities" [(ngModel)]="small" optionLabel="label" optionValue="value" placeholder="Small (28px)"></baps-select>
+        <baps-select appendTo="body" [options]="cities" [(ngModel)]="medium" optionLabel="label" optionValue="value" placeholder="Default (32px)"></baps-select>
+        <baps-select appendTo="body" size="large" [options]="cities" [(ngModel)]="large" optionLabel="label" optionValue="value" placeholder="Large (40px)"></baps-select>
       </div>
     `,
   }),

@@ -305,7 +305,10 @@ export default function SamparkInputShell() {
     ),
   },
   Dropdowns: {
-    primeng: `<p-select [options]="cities" optionLabel="name" placeholder="Select a city" />`,
+    primeng: `<baps-select [options]="cities" optionLabel="label" optionValue="value" placeholder="Select city" [(ngModel)]="city" />
+<baps-multi-select [options]="cities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip" [(ngModel)]="selectedCities" />
+<baps-datepicker [showIcon]="true" placeholder="Select date" [(ngModel)]="date" />
+<baps-select [options]="cities" optionLabel="label" optionValue="value" [disabled]="true" />`,
     react: `${setupFor('select', false, '@org/ui-kit-react/styles')}
 
 import { useState } from 'react';
@@ -388,7 +391,14 @@ export default function Dropdowns() {
 }`,
   },
   SamparkDropdowns: {
-    primeng: `<div class="baps-ds-sampark"><p-select [options]="cities" optionLabel="name" placeholder="Select a city" /></div>`,
+    primeng: `<div class="baps-ds-sampark">
+  <baps-select brand="sampark" [options]="cities" optionLabel="label" optionValue="value" placeholder="Select city" [(ngModel)]="city" />
+  <baps-multi-select brand="sampark" [options]="cities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip" [(ngModel)]="selectedCities" />
+  <baps-datepicker brand="sampark" [showIcon]="true" placeholder="Select date" [(ngModel)]="date" />
+  <baps-select brand="sampark" [options]="cities" optionLabel="label" optionValue="value" [disabled]="true" />
+  <baps-select brand="sampark" styleClass="p-inputtext-warning" [options]="cities" optionLabel="label" optionValue="value" [(ngModel)]="warningCity" />
+  <baps-select brand="sampark" [invalid]="true" [options]="cities" optionLabel="label" optionValue="value" placeholder="Required" [(ngModel)]="invalidCity" />
+</div>`,
     react: `${setupFor('select', false, '@org/ui-kit-react/styles')}
 
 import { useState } from 'react';
@@ -471,7 +481,11 @@ export default function SamparkDropdowns() {
 }`,
   },
   SamparkDropdownSizes: {
-    primeng: `<div class="baps-ds-sampark"><p-select size="small" [options]="cities" placeholder="Small" /></div>`,
+    primeng: `<div class="baps-ds-sampark">
+  <baps-select brand="sampark" size="small" [options]="cities" optionLabel="label" optionValue="value" placeholder="Small (28px)" />
+  <baps-select brand="sampark" [options]="cities" optionLabel="label" optionValue="value" placeholder="Default (32px)" />
+  <baps-select brand="sampark" size="large" [options]="cities" optionLabel="label" optionValue="value" placeholder="Large (40px)" />
+</div>`,
     react: `${setupFor('select', false, '@org/ui-kit-react/styles')}
 
 import { useState } from 'react';

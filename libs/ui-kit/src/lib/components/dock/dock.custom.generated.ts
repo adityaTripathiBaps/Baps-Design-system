@@ -7,7 +7,7 @@ export const dockCustomSnippets: Record<string, string> = {
   <div class="p-dock p-component p-dock-bottom">
     <div class="p-dock-list-container">
       <ul
-        id="baps_r13"
+        id="baps-id-1"
         class="p-dock-list"
         role="menu"
         aria-orientation="horizontal"
@@ -15,7 +15,7 @@ export const dockCustomSnippets: Record<string, string> = {
         aria-label="Apps"
       >
         <li
-          id="baps_r13_0"
+          id="baps-id-1_0"
           role="menuitem"
           aria-label="Finder"
           aria-disabled="false"
@@ -30,7 +30,7 @@ export const dockCustomSnippets: Record<string, string> = {
           </div>
         </li>
         <li
-          id="baps_r13_1"
+          id="baps-id-1_1"
           role="menuitem"
           aria-label="Photos"
           aria-disabled="false"
@@ -52,7 +52,7 @@ export const dockCustomSnippets: Record<string, string> = {
   <div class="p-dock p-component p-dock-bottom">
     <div class="p-dock-list-container">
       <ul
-        id="baps_r14"
+        id="baps-id-1"
         class="p-dock-list"
         role="menu"
         aria-orientation="horizontal"
@@ -60,7 +60,7 @@ export const dockCustomSnippets: Record<string, string> = {
         aria-label="Apps"
       >
         <li
-          id="baps_r14_0"
+          id="baps-id-1_0"
           role="menuitem"
           aria-label="Finder"
           aria-disabled="false"
@@ -75,7 +75,7 @@ export const dockCustomSnippets: Record<string, string> = {
           </div>
         </li>
         <li
-          id="baps_r14_1"
+          id="baps-id-1_1"
           role="menuitem"
           aria-label="Photos"
           aria-disabled="false"
@@ -97,7 +97,7 @@ export const dockCustomSnippets: Record<string, string> = {
   <div class="p-dock p-component p-dock-bottom">
     <div class="p-dock-list-container">
       <ul
-        id="baps_r15"
+        id="baps-id-1"
         class="p-dock-list"
         role="menu"
         aria-orientation="horizontal"
@@ -105,7 +105,7 @@ export const dockCustomSnippets: Record<string, string> = {
         aria-label="Shortcuts"
       >
         <li
-          id="baps_r15_0"
+          id="baps-id-1_0"
           role="menuitem"
           aria-label="Home"
           aria-disabled="false"
@@ -120,7 +120,7 @@ export const dockCustomSnippets: Record<string, string> = {
           </div>
         </li>
         <li
-          id="baps_r15_1"
+          id="baps-id-1_1"
           role="menuitem"
           aria-label="Search"
           aria-disabled="false"
