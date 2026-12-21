@@ -98,8 +98,20 @@ const KNOWN = {
     why: 'the same progress-bar host binding as aria-allowed-attr',
   },
   'scrollable-region-focusable': {
+    max: 4,
+    why: 'listbox, and orderlist + picklist which reuse its .p-listbox-list-container: proven a false positive and pinned by a test, see listbox.mdx. scrollpanel: PrimeNG leaves .p-scrollpanel-content unfocusable; its role=scrollbar bars take focus and arrow keys instead',
+  },
+  'aria-required-parent': {
+    max: 5,
+    why: 'speed-dial: PrimeNG puts role=menuitem on both the <li> and the pButton inside it, so each button sits under a menuitem, not the menu. PrimeNG markup; the React port copies it so the shared CSS matches',
+  },
+  'aria-required-attr': {
     max: 1,
-    why: 'listbox — proven a false positive and pinned by a test; see listbox.mdx',
+    why: 'splitter: PrimeNG puts role=separator on .p-splitter-gutter but aria-valuenow on the focusable handle inside it. PrimeNG markup, mirrored by the React port',
+  },
+  'button-name': {
+    max: 2,
+    why: 'tree: PrimeNG node toggle is an unnamed <button tabindex=-1>. Keyboard and screen reader users get aria-expanded on the treeitem instead; the button is mouse-only. PrimeNG markup',
   },
   'aria-required-children': {
     max: 1,

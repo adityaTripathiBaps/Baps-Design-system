@@ -156,6 +156,16 @@ export class BapsEditor implements ControlValueAccessor {
     if (this.ariaLabelledBy) root.setAttribute('aria-labelledby', this.ariaLabelledBy);
     if (this.ariaLabel) root.setAttribute('aria-label', this.ariaLabel);
     if (this.invalid) root.setAttribute('aria-invalid', 'true');
+    // Quill swaps each <select> for a span picker and copies the select's
+    // aria-label onto the role-less span, leaving the role="button" label
+    // that a user actually focuses nameless. Move the name to that button.
+    const toolbar: HTMLElement | undefined = event.editor.getModule('toolbar')?.container;
+    toolbar?.querySelectorAll<HTMLElement>('.ql-picker[aria-label]').forEach((picker) => {
+      const label = picker.querySelector('.ql-picker-label');
+      if (!label) return;
+      label.setAttribute('aria-label', picker.getAttribute('aria-label') ?? '');
+      picker.removeAttribute('aria-label');
+    });
     this.length = Math.max(0, event.editor.getLength() - 1);
   }
 

@@ -288,6 +288,10 @@ importers:
         version: 2.0.3
 
   packages/ui-kit-react:
+    dependencies:
+      quill:
+        specifier: ^2.0.3
+        version: 2.0.3
     devDependencies:
       '@org/tokens':
         specifier: workspace:*
