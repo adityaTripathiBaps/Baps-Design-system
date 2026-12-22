@@ -135,6 +135,84 @@ export const DemoCard = ({
   </section>
 );
 
+/* The header row CodeBlock and PackageManagerTabs share. _docs-shell.scss's
+   [data-baps-codeblock] rules join it to the <Source> below and lift that
+   source's Copy button into it. */
+const codeHeader: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  /* Fixed rather than derived from the padding, because the Copy button
+     is absolutely positioned against this same height. */
+  minHeight: '2rem',
+  fontFamily: mono,
+  fontSize: '0.75rem',
+  color: 'var(--baps-docs-muted)',
+  background: 'var(--baps-docs-code-ground)',
+  border: '1px solid var(--baps-docs-divider)',
+  borderBottom: 'none',
+  borderRadius: '0.5rem 0.5rem 0 0',
+  padding: '0 0.75rem',
+};
+
+/* ── Steps ─────────────────────────────────────────────────────────────────
+   Numbered setup steps, as on the Untitled UI installation page. An <ol>, so
+   the numbering is real list semantics; _docs-shell.scss draws the number
+   badge and the connecting rail. Each title is an h3 with an id, so the
+   "On this page" list picks the steps up. */
+export const Steps = ({ children }: { children: React.ReactNode }) => (
+  <ol className="baps-docs-steps">{children}</ol>
+);
+
+export const Step = ({ title, children }: { title: string; children?: React.ReactNode }) => (
+  <li>
+    <h3 id={title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>{title}</h3>
+    {children}
+  </li>
+);
+
+/* ── PackageManagerTabs ────────────────────────────────────────────────────
+   One install command in pnpm, npm and yarn spellings. The repository itself
+   uses pnpm, so it is first and the default. Copy comes from <Source>'s own
+   button, which CodeBlock's styles lift into the tab row. */
+const PACKAGE_MANAGERS = [
+  ['pnpm', 'pnpm add'],
+  ['npm', 'npm install'],
+  ['yarn', 'yarn add'],
+] as const;
+
+export const PackageManagerTabs = ({ packages }: { packages: string }) => {
+  const [current, setCurrent] = useState(0);
+  return (
+    <div data-baps-codeblock style={{ margin: '0 0 1.25rem' }}>
+      <div role="group" aria-label="Package manager" style={{ ...codeHeader, gap: 2, padding: '0 0.25rem' }}>
+        {PACKAGE_MANAGERS.map(([name], i) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={current === i}
+            onClick={() => setCurrent(i)}
+            style={{
+              appearance: 'none',
+              alignSelf: 'stretch',
+              background: 'transparent',
+              border: 'none',
+              borderBottom: `2px solid ${current === i ? 'var(--baps-docs-heading)' : 'transparent'}`,
+              color: current === i ? 'var(--baps-docs-heading)' : 'var(--baps-docs-muted)',
+              font: 'inherit',
+              fontWeight: current === i ? 'var(--font-weight-semibold, 600)' : 'var(--font-weight-medium, 500)',
+              padding: '0 0.5rem',
+              cursor: 'pointer',
+            }}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <Source code={`${PACKAGE_MANAGERS[current][1]} ${packages}`} language="bash" />
+    </div>
+  );
+};
+
 /* ── CodeBlock ─────────────────────────────────────────────────────────────
    Storybook's <Source> with a filename strip above it. The strip is what makes
    a snippet actionable — it says which file the code belongs in. */
@@ -156,27 +234,7 @@ export const CodeBlock = ({
      A data attribute rather than a class because the inline styles here and the
      stylesheet there are already split that way. */
   <div data-baps-codeblock style={{ margin: '0 0 1.25rem' }}>
-    {filename ? (
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          /* Fixed rather than derived from the padding, because the Copy button
-             is absolutely positioned against this same height. */
-          minHeight: '2rem',
-          fontFamily: mono,
-          fontSize: '0.75rem',
-          color: 'var(--baps-docs-muted)',
-          background: 'var(--baps-docs-code-ground)',
-          border: '1px solid var(--baps-docs-divider)',
-          borderBottom: 'none',
-          borderRadius: '0.5rem 0.5rem 0 0',
-          padding: '0 0.75rem',
-        }}
-      >
-        {filename}
-      </div>
-    ) : null}
+    {filename ? <div style={codeHeader}>{filename}</div> : null}
     <Source code={code} language={language} />
   </div>
 );
@@ -534,9 +592,11 @@ export const FrameworkTabs = ({
   if (available.length < 2) return <Source of={of as never} />;
 
   return (
-    <div ref={wrap} style={{ margin: '0 0 1.5rem' }}>
+    /* data-baps-framework-tabs: _docs-shell.scss pulls this block up under its
+       preview frame and hides <Source>'s own Copy, since the strip has one. */
+    <div ref={wrap} data-baps-framework-tabs style={{ margin: '0 0 1.5rem' }}>
       <div
-        role="tablist"
+        role="group"
         aria-label="Framework"
         style={{
           display: 'flex',
@@ -548,16 +608,21 @@ export const FrameworkTabs = ({
         {available.map(([key, label]) => (
           <button
             key={key}
-            role="tab"
-            aria-selected={current === key}
+            type="button"
+            aria-pressed={current === key}
             onClick={() => setActive(key)}
             style={{
               appearance: 'none',
               background: 'transparent',
               border: 'none',
-              borderBottom: `2px solid ${current === key ? 'var(--baps-docs-accent)' : 'transparent'}`,
-              color: current === key ? 'var(--baps-docs-link)' : 'var(--baps-docs-muted)',
-              font: `${current === key ? 600 : 400} 0.8125rem/1.2 ${mono}`,
+              // Neutral selected state: brand colour is kept for links and the
+              // active nav item, as on the Untitled UI docs.
+              borderBottom: `2px solid ${current === key ? 'var(--baps-docs-heading)' : 'transparent'}`,
+              color: current === key ? 'var(--baps-docs-heading)' : 'var(--baps-docs-muted)',
+              fontFamily: 'inherit',
+              fontSize: 'var(--font-size-sm, 0.875rem)',
+              fontWeight: current === key ? 'var(--font-weight-semibold, 600)' : 'var(--font-weight-medium, 500)',
+              lineHeight: 1.2,
               padding: '0.5rem 0.75rem',
               cursor: 'pointer',
             }}

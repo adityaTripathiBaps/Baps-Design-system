@@ -724,6 +724,10 @@ const preview: Preview = {
       // the reader picked: PrimeNG-Angular, Custom, React or Next.js.
       canvas: {
         additionalActions: [canvasPromptAction],
+        // Code under every preview by default, as on the Untitled UI component
+        // pages. "Hide code" still collapses it. Canvases that pair with
+        // FrameworkTabs pass sourceState="none" themselves and are unaffected.
+        sourceState: 'shown',
       },
       // ── Make "Show code" paste-ready ──────────────────────────────────────
       //

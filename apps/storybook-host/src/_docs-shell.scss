@@ -186,17 +186,17 @@ body.baps-dark {
 }
 
 /* ── Example card ───────────────────────────────────────────────────────────
-   One card per example, in the shape the PrimeNG docs use: a hairline plate
-   whose LAST row is a strip carrying a "Preview" label and the code toggle,
-   and whose code opens INSIDE the same plate rather than as a second card
-   floating below it.
+   Untitled UI docs anatomy: a tab row ABOVE the example (Preview · Show code,
+   with the Copy prompt beside it), then the preview as its own frame — an
+   inset 1px ring on the raised surface with generous padding — and the code,
+   when opened, as a second rounded block under it.
 
    Storybook renders this as:
 
      .sbdocs-preview
        .docs-story
-         div                              <- the story itself
-         div:has(> .docblock-code-toggle) <- the toggle's row
+         div                              <- the story itself (the frame)
+         div:has(> .docblock-code-toggle) <- the toggle's row (moved to the top)
        div                                <- code region, only when expanded
 
    Every selector below is STRUCTURAL. This build emits emotion hashes
@@ -205,75 +205,89 @@ body.baps-dark {
    is also why the `.docblock-source` rules above match nothing here and are
    left only for older builds. Hashes change between Storybook releases, so
    `:has()` and child position are the only stable handles.
+
+   Two reference values have no token and are NOT applied: the 20px frame
+   radius (the largest radius token is --radius-mybky-md, 8px) and the 320px
+   frame min-height (there are no sizing tokens). Both are in BRAIN.md → Open
+   design decisions.
    ───────────────────────────────────────────────────────────────────────── */
 
+/* !important: addon-docs' emotion styles are injected after this file and
+   tie on specificity. */
 .sbdocs-wrapper .sbdocs-preview {
-  border: 1px solid var(--baps-docs-divider);
-  border-radius: var(--radius-mybky-md, 0.5rem);
-  /* Clips the strip and the code region to the card's corners, so neither
-     needs a radius of its own. */
-  overflow: hidden;
-  background: var(--baps-docs-ground);
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
   box-shadow: none !important;
 }
 
-/* The preview region is now INSIDE the card, so it drops its own plate. */
 .sbdocs-wrapper .sbdocs-preview .docs-story {
+  display: flex !important;
+  flex-direction: column !important;
   border: 0 !important;
   border-radius: 0 !important;
   padding: 0;
-  background: var(--baps-docs-ground) !important;
+  background: transparent !important;
 }
 
-/* Padding moves onto the story itself rather than staying on .docs-story.
-   Left where it was, the toggle strip below would inherit that inset and could
-   only be pulled full-bleed with negative margins matching it — two values to
-   keep in sync for no gain. */
+/* The preview frame. An inset ring rather than a border, so the ring adds
+   nothing to the box and the padding stays on the scale. The surface is the
+   dot-grid plate further down; overflow stays the story's own scroller. */
 .sbdocs-wrapper .sbdocs-preview .docs-story > div:first-child {
-  padding: var(--space-8, 2rem) var(--space-6, 1.5rem);
+  padding: var(--space-10, 2.5rem) var(--space-8, 2rem);
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  box-shadow: inset 0 0 0 1px var(--baps-docs-divider);
 }
 
-/* ── The strip ── */
+/* ── The tab row ── */
 /* Matched on the Copy prompt action too: a DemoCard with framework snippets
-   has no Show code toggle, and its strip must still be a strip. */
+   has no Show code toggle, and its row must still be a row. */
 .sbdocs-wrapper .sbdocs-preview .docs-story > div:has(> :is(.docblock-code-toggle, .baps-docs-canvas-prompt)) {
+  /* Storybook pins its action bar absolutely over the canvas's bottom edge. */
+  position: static !important;
+  order: -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3, 0.75rem);
   min-height: 2.25rem;
-  padding: 0 var(--space-3, 0.75rem);
-  border-top: 1px solid var(--baps-docs-divider);
-  background: var(--baps-docs-code-ground);
+  margin-bottom: var(--space-3, 0.75rem);
+  padding: 0;
+  border-bottom: 1px solid var(--baps-docs-divider);
+  background: transparent;
 }
 
+/* "Preview" reads as the selected tab, in the neutral heading colour. Brand
+   colour is kept for links and the active nav item. */
 .sbdocs-wrapper .sbdocs-preview .docs-story > div:has(> :is(.docblock-code-toggle, .baps-docs-canvas-prompt))::before {
   content: 'Preview';
-  font-family: var(--font-family-mono, ui-monospace, monospace);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--baps-docs-muted);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin-bottom: -1px;
+  padding: 0 var(--space-1, 0.25rem);
+  border-bottom: 2px solid var(--baps-docs-heading);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--baps-docs-heading);
 }
 
-/* The toggle sits in the strip as a quiet control, not a floating pill.
+/* The toggle sits in the row as a quiet tab, not a floating pill.
    position is reset because Storybook absolutely-positions it to the card's
    bottom-right corner. */
 .sbdocs-wrapper .docblock-code-toggle {
   position: static !important;
   margin: 0 !important;
-  padding: 0.125rem var(--space-2, 0.5rem) !important;
+  padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem) !important;
   border: 0 !important;
   border-radius: var(--radius-mybky-sm, 0.375rem) !important;
   background: transparent !important;
   box-shadow: none !important;
   color: var(--baps-docs-muted) !important;
-  font-family: var(--font-family-mono, ui-monospace, monospace) !important;
-  font-size: 0.6875rem !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: inherit !important;
+  font-size: var(--font-size-sm, 0.875rem) !important;
+  font-weight: var(--font-weight-medium, 500) !important;
 }
 
 .sbdocs-wrapper .docblock-code-toggle:hover {
@@ -287,10 +301,12 @@ body.baps-dark {
 }
 
 /* ── Code region, when expanded ──
-   The only direct child of the card that is not .docs-story. It becomes part
-   of the plate: a top hairline, no border or radius of its own. */
+   Its own rounded block under the frame. */
 .sbdocs-wrapper .sbdocs-preview > div:not(.docs-story) {
-  border-top: 1px solid var(--baps-docs-divider);
+  margin-top: var(--space-3, 0.75rem);
+  border: 1px solid var(--baps-docs-divider);
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  overflow: hidden;
 }
 
 .sbdocs-wrapper .sbdocs-preview > div:not(.docs-story) pre {
@@ -353,6 +369,67 @@ body.baps-dark {
 
 .sbdocs-wrapper [data-baps-codeblock] .docblock-source pre {
   padding-right: 5rem;
+}
+
+/* ── FrameworkTabs under a preview ──
+   On Untitled UI the code sits directly under its example. addon-docs puts
+   its own bottom margin on the preview, which left a gap that read as two
+   unrelated blocks; this closes it to one step. The strip already has a Copy
+   button, so the one <Source> draws inside the code is hidden rather than
+   shown twice. */
+.sbdocs-wrapper .sbdocs-preview:has(+ [data-baps-framework-tabs]) {
+  margin-bottom: var(--space-3, 0.75rem) !important;
+}
+
+.sbdocs-wrapper [data-baps-framework-tabs] .docblock-source div:has(> button:only-child) {
+  display: none;
+}
+
+/* ── Steps (blocks/index.tsx) ──
+   Untitled UI's numbered install steps: a neutral number badge per step and a
+   hairline rail joining them. The number is a CSS counter on a real <ol>. */
+.sbdocs-wrapper ol.baps-docs-steps {
+  counter-reset: baps-step;
+  list-style: none;
+  margin: 0 0 var(--space-6, 1.5rem);
+  padding: 0;
+}
+
+.sbdocs-wrapper ol.baps-docs-steps > li {
+  counter-increment: baps-step;
+  position: relative;
+  margin: 0;
+  padding: 0 0 var(--space-4, 1rem) var(--space-10, 2.5rem);
+  border-left: 1px solid var(--baps-docs-divider);
+  margin-left: var(--space-3-5, 0.875rem);
+}
+
+.sbdocs-wrapper ol.baps-docs-steps > li:last-child {
+  border-left-color: transparent;
+}
+
+.sbdocs-wrapper ol.baps-docs-steps > li::before {
+  content: counter(baps-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: var(--space-7, 1.75rem);
+  height: var(--space-7, 1.75rem);
+  border: 1px solid var(--baps-docs-divider);
+  border-radius: var(--radius-mybky-circle, 100px);
+  background: var(--baps-docs-raised);
+  color: var(--baps-docs-heading);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+/* The step title lines up with its badge rather than taking the h3 rhythm. */
+.sbdocs-wrapper ol.baps-docs-steps > li > h3:first-child {
+  margin-top: 0 !important;
+  line-height: var(--space-7, 1.75rem);
 }
 
 .sbdocs-wrapper table.docblock-argstable {
@@ -495,18 +572,49 @@ body.baps-dark .sbdocs-wrapper {
    Both the label and its container carry only emotion hashes, so the label is
    reached structurally, as the element immediately before .toc-wrapper. */
 :has(> .toc-wrapper) > p:first-child {
-  font-size: var(--font-size-sm, 0.8125rem) !important;
-  font-weight: var(--font-weight-bold, 700) !important;
-  letter-spacing: 0.06em;
+  font-size: var(--font-size-sm, 0.875rem) !important;
+  font-weight: var(--font-weight-semibold, 600) !important;
+  letter-spacing: 0;
+  text-transform: none !important;
   color: var(--baps-docs-heading) !important;
 }
 
-.toc-wrapper .toc-link {
+/* Untitled UI's outline: neutral links, no underline, and the brand colour
+   on the current section only. `.sbdocs a` and the in-prose underline rule
+   above both reach these links, so this needs the extra class to win. */
+.sbdocs .toc-wrapper .toc-link {
   font-weight: var(--font-weight-medium, 500);
+  color: var(--baps-docs-muted) !important;
+  text-decoration: none !important;
 }
 
-.toc-wrapper .toc-link.is-active-link {
+.sbdocs .toc-wrapper .toc-link:hover {
+  color: var(--baps-docs-heading) !important;
+}
+
+.sbdocs .toc-wrapper .toc-link.is-active-link {
   font-weight: var(--font-weight-semibold, 600);
+  color: var(--baps-docs-link) !important;
+}
+
+/* ── Page header ──
+   Title, then the one-line description as a lead paragraph in the muted
+   tone, as on the Untitled UI component pages. */
+.sbdocs-wrapper h1 + p {
+  font-size: var(--font-size-md, 1rem);
+  color: var(--baps-docs-muted) !important;
+}
+
+/* ResourceTabs (blocks/index.tsx): in-page section links styled as a neutral
+   strip. Brand colour is kept for prose links and the active outline item. */
+.sbdocs nav[aria-label='Sections on this page'] a {
+  color: var(--baps-docs-muted) !important;
+  text-decoration: none !important;
+}
+
+.sbdocs nav[aria-label='Sections on this page'] a:hover {
+  color: var(--baps-docs-heading) !important;
+  background: var(--baps-docs-raised);
 }
 
 /* Markdown-table zebra striping.
@@ -1816,8 +1924,8 @@ body.baps-dark.baps-ds-sampark {
 /* ── Copy prompt on every Canvas ──
    Storybook's additionalActions button (blocks/prompt.tsx, canvasPromptAction),
    sitting in each example's strip beside "Show code". Styled as the same quiet
-   strip control as the code toggle, so the strip reads
-   PREVIEW · COPY PROMPT | REACT ▾ · SHOW CODE. */
+   tab-row control as the code toggle, so the row reads
+   Preview · Copy prompt | React ▾ · Show code. */
 .sbdocs-wrapper .baps-docs-canvas-prompt {
   position: static !important;
   margin: 0 !important;
@@ -1827,11 +1935,9 @@ body.baps-dark.baps-ds-sampark {
   background: transparent !important;
   box-shadow: none !important;
   color: var(--baps-docs-muted) !important;
-  font-family: var(--font-family-mono, ui-monospace, monospace) !important;
-  font-size: 0.6875rem !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: inherit !important;
+  font-size: var(--font-size-sm, 0.875rem) !important;
+  font-weight: var(--font-weight-medium, 500) !important;
 }
 
 .sbdocs-wrapper .baps-docs-canvas-prompt:hover {

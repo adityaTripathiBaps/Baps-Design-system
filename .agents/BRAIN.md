@@ -334,6 +334,19 @@ Blocked on design, not on implementation. Never invent these.
   and the six pages then drop `hideCustom`. Until that lands, those six pages set `hideCustom` with the measured
   reason in their snippet headers. skeleton and toggle-switch replay exactly
   and have Custom tabs with drift guards.
+- **Storybook docs example frame: two Untitled UI values have no token**
+  (*2026-12-21*). The docs restyle takes Untitled UI's example anatomy (tab
+  row above, inset-ring preview frame, code block below) from
+  `apps/storybook-host/src/_docs-shell.scss`, but two of its values have no
+  token and are not applied:
+
+  | reference value | closest token today | gap |
+  | --- | --- | --- |
+  | frame radius 20px | `--radius-mybky-md` 8px (largest non-pill) | no `lg`/`xl` radius step |
+  | frame min-height 320px | none | no sizing/dimension tokens at all |
+
+  The frame uses `--radius-mybky-md` and no min-height until design decides
+  whether these become tokens (and whether Sampark gets its own docs radius).
 
 - **An indeterminate progress bar still advertises a position.** PrimeNG puts
   `role="progressbar"` on the `<p-progressbar>` host and binds
