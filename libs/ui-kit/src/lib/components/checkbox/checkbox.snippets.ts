@@ -67,9 +67,31 @@ export const checkboxSnippets: Record<string, SnippetSet> = {
       '<BapsCheckbox id="terms" label="I accept the terms" />',
     ),
   },
+  Base: {
+    primeng: `<baps-checkbox ariaLabel="Select row" [(ngModel)]="rowSelected" />`,
+    ...examples(
+      'RowSelectCheckbox',
+      '<BapsCheckbox aria-label="Select row" />',
+    ),
+  },
+  WithHint: {
+    primeng: `<baps-checkbox
+  label="Remember me"
+  hint="Save my login details for next time."
+  [(ngModel)]="remember"
+/>`,
+    ...examples(
+      'RememberMeCheckbox',
+      `<BapsCheckbox
+      id="remember"
+      label="Remember me"
+      hint="Save my login details for next time."
+    />`,
+    ),
+  },
   Sizes: {
-    primeng: `<baps-checkbox label="Small" checkboxSize="small" />
-<baps-checkbox label="Large" checkboxSize="large" />`,
+    primeng: `<baps-checkbox label="Small" size="small" [(ngModel)]="small" />
+<baps-checkbox label="Large" size="large" [(ngModel)]="large" />`,
     ...examples(
       'CheckboxSizes',
       `<>
@@ -79,7 +101,11 @@ export const checkboxSnippets: Record<string, SnippetSet> = {
     ),
   },
   States: {
-    primeng: `<baps-checkbox label="Selected" [binary]="true" [ngModel]="true" />`,
+    primeng: `<baps-checkbox label="Available" [(ngModel)]="available" />
+<baps-checkbox label="Selected" [(ngModel)]="selected" />
+<baps-checkbox label="Partially selected" [indeterminate]="true" [(ngModel)]="mixed" />
+<baps-checkbox label="Read only" [readonly]="true" [(ngModel)]="locked" />
+<baps-checkbox label="Disabled" [disabled]="true" [(ngModel)]="off" />`,
     ...examples(
       'CheckboxStates',
       `<>

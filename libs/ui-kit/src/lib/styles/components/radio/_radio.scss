@@ -1,6 +1,7 @@
 baps-radio {
   display: inline-block;
-  --sel-border: var(--color-mybky-border-default);
+  /* Mono/60, as the MyBKY preset sets borderColor (see _checkbox.scss). */
+  --sel-border: var(--color-mybky-mono-500);
   --sel-border-hover: var(--color-mybky-primary-active);
   --sel-border-checked: var(--color-mybky-primary-default);
   --sel-ring: 0 0 0 2px var(--color-mybky-mono-100);

@@ -4,7 +4,10 @@ import {
   forwardRef,
   ViewEncapsulation,
   ChangeDetectorRef,
+  ElementRef,
   inject,
+  AfterViewInit,
+  OnChanges,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { Checkbox } from 'primeng/checkbox';
@@ -41,7 +44,7 @@ let nextCheckboxId = 0;
   selector: 'baps-checkbox',
   imports: [Checkbox, FormsModule],
   template: `
-    <div class="baps-checkbox-wrapper">
+    <div class="baps-checkbox-wrapper" [class.baps-checkbox-has-hint]="label && hint">
       <p-checkbox
         [(ngModel)]="value"
         [binary]="binary"
@@ -52,11 +55,15 @@ let nextCheckboxId = 0;
         [value]="checkboxValue"
         [variant]="variant"
         [indeterminate]="indeterminate"
+        [ariaLabel]="label ? undefined : ariaLabel"
         [dt]="dt"
         (onChange)="onCheckboxChange($event)"
       ></p-checkbox>
       @if (label) {
         <label [for]="inputId" class="p-checkbox-label" [class.p-disabled]="disabled">{{ label }}</label>
+        @if (hint) {
+          <span class="baps-checkbox-hint" [id]="inputId + '-hint'">{{ hint }}</span>
+        }
       }
     </div>
   `,
@@ -319,11 +326,23 @@ let nextCheckboxId = 0;
     '[class.baps-checkbox-label-muted]': "labelTone === 'muted'",
   },
 })
-export class BapsCheckbox implements ControlValueAccessor {
+export class BapsCheckbox implements ControlValueAccessor, AfterViewInit, OnChanges {
   /** A value written from code has no template event behind it to schedule a render. */
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   /** Label displayed next to the checkbox. */
   @Input() label?: string;
+  /**
+   * Supporting text under the label ("Save my login details for next time").
+   * Needs a label; it is wired to the input as its aria-describedby, so a
+   * screen reader reads it after the name instead of inside it.
+   */
+  @Input() hint?: string;
+  /**
+   * Accessible name for a checkbox with no visible label (a table row select,
+   * a bare box). Ignored when label is set, since the label already names it.
+   */
+  @Input() ariaLabel?: string;
   /**
    * Label ink. 'muted' is the Sampark form tone (Mono/80, 500) SPM dev uses for
    * checkboxes inside a form section; 'default' (primary, 400) is the filter
@@ -369,6 +388,29 @@ export class BapsCheckbox implements ControlValueAccessor {
    */
   get dt(): object | undefined {
     return this.brand === 'sampark' ? SAMPARK_CHECKBOX_TOKENS : undefined;
+  }
+
+  ngAfterViewInit(): void {
+    this.syncInputA11y();
+  }
+
+  ngOnChanges(): void {
+    this.syncInputA11y();
+  }
+
+  /**
+   * Two things PrimeNG's Checkbox leaves off its input: it has no
+   * aria-describedby input, so the hint is wired here; and it draws the
+   * indeterminate minus without setting the native `indeterminate` property,
+   * so a screen reader announced a partial box as "not checked". The native
+   * property is what browsers expose as aria "mixed".
+   */
+  private syncInputA11y(): void {
+    const input = this.host.nativeElement.querySelector('input');
+    if (!input) return;
+    if (this.label && this.hint) input.setAttribute('aria-describedby', `${this.inputId}-hint`);
+    else input.removeAttribute('aria-describedby');
+    input.indeterminate = this.indeterminate;
   }
 
   private onChange: any = () => { /* empty */ };

@@ -18,7 +18,8 @@ type BapsCheckboxNativeProps = Omit<
 >;
 
 type BapsCheckboxLabelProps =
-  { label: string; id: string } | { label?: undefined; id?: string };
+  | { label: string; id: string; hint?: string }
+  | { label?: undefined; id?: string; hint?: undefined };
 
 export type BapsCheckboxProps = BapsCheckboxNativeProps &
   BapsCheckboxLabelProps & {
@@ -34,6 +35,7 @@ export type BapsCheckboxProps = BapsCheckboxNativeProps &
 /** Native checkbox input with BAPS visual states and mixed-state semantics. */
 export function BapsCheckbox({
   label,
+  hint,
   checkboxSize = 'small',
   brand = 'mybky',
   variant,
@@ -48,8 +50,10 @@ export function BapsCheckbox({
   onChange,
   onClick,
   ref,
+  'aria-describedby': describedBy,
   ...nativeProps
 }: BapsCheckboxProps): ReactElement {
+  const hintId = label && hint ? `${id}-hint` : undefined;
   const initiallyChecked = checked ?? defaultChecked ?? false;
   const handleClick = (event: MouseEvent<HTMLInputElement>) => {
     if (readOnly) {
@@ -63,7 +67,13 @@ export function BapsCheckbox({
   };
 
   const content = (
-    <span className="baps-checkbox-wrapper">
+    <span
+      className={
+        hintId
+          ? 'baps-checkbox-wrapper baps-checkbox-has-hint'
+          : 'baps-checkbox-wrapper'
+      }
+    >
       <span
         className={[
           'p-checkbox',
@@ -87,6 +97,9 @@ export function BapsCheckbox({
           readOnly={readOnly}
           aria-checked={indeterminate ? 'mixed' : checked}
           aria-readonly={readOnly || undefined}
+          aria-describedby={
+            [describedBy, hintId].filter(Boolean).join(' ') || undefined
+          }
           onClick={handleClick}
           onChange={handleChange}
           className={['p-checkbox-input', className].filter(Boolean).join(' ')}
@@ -113,6 +126,11 @@ export function BapsCheckbox({
         >
           {label}
         </label>
+      )}
+      {hintId && (
+        <span className="baps-checkbox-hint" id={hintId}>
+          {hint}
+        </span>
       )}
     </span>
   );

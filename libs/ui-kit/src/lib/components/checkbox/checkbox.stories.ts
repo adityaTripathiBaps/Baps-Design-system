@@ -48,6 +48,7 @@ const meta: Meta<BapsCheckbox> = {
     readonly: { control: 'boolean' },
     indeterminate: { control: 'boolean' },
     label: { control: 'text' },
+    hint: { control: 'text' },
   },
   parameters: {
     // Design tab — the Figma frame this component implements, node 13197:89044.
@@ -61,6 +62,7 @@ const meta: Meta<BapsCheckbox> = {
     template: `
       <baps-checkbox
         [label]="label"
+        [hint]="hint"
         [binary]="binary"
         [brand]="brand"
         [disabled]="disabled"
@@ -97,6 +99,36 @@ export const Example: StoryObj<BapsCheckbox> = {
         <baps-checkbox label="Saturday, all day" [(ngModel)]="sat"></baps-checkbox>
         <baps-checkbox label="Sunday, all day" [(ngModel)]="sun"></baps-checkbox>
       </fieldset>
+    `,
+  }),
+};
+
+/**
+ * A bare box with no visible label, as in a table's row-select column. It
+ * still needs a name: `ariaLabel` gives it one, and is ignored once a
+ * `label` is set.
+ */
+export const Base: StoryObj<BapsCheckbox> = {
+  render: () => ({
+    props: { on: false },
+    template: `<baps-checkbox ariaLabel="Select row" [(ngModel)]="on"></baps-checkbox>`,
+  }),
+};
+
+/**
+ * Label with a hint underneath. The hint is the input's aria-describedby,
+ * so a screen reader reads "Remember me, checkbox" and then the hint.
+ */
+export const WithHint: StoryObj<BapsCheckbox> = {
+  name: 'With label and hint',
+  render: () => ({
+    props: { a: true, b: false },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start">
+        <baps-checkbox label="Remember me" hint="Save my login details for next time." [(ngModel)]="a"></baps-checkbox>
+        <baps-checkbox size="large" label="Email me event updates" hint="One email a week, unsubscribe any time." [(ngModel)]="b"></baps-checkbox>
+        <baps-checkbox label="Share my seva hours" hint="Only your mandal coordinator can see them." [disabled]="true" [(ngModel)]="b"></baps-checkbox>
+      </div>
     `,
   }),
 };

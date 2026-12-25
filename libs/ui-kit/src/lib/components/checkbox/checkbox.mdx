@@ -41,6 +41,10 @@ A form checkbox control.
 
 <DemoCard controls title="Default" of={CheckboxStories.Default} snippets={checkboxSnippets.Default} hideCustom />
 
+<DemoCard centre title="Base" of={CheckboxStories.Base} snippets={checkboxSnippets.Base} hideCustom />
+
+<DemoCard centre title="With label and hint" of={CheckboxStories.WithHint} snippets={checkboxSnippets.WithHint} hideCustom />
+
 <DemoCard centre title="Sizes" of={CheckboxStories.Sizes} snippets={checkboxSnippets.Sizes} hideCustom />
 
 <DemoCard centre title="States" of={CheckboxStories.States} snippets={checkboxSnippets.States} hideCustom />
@@ -106,10 +110,9 @@ Inputs, outputs and their types, read from the component's own source.
 | Need                                                    | Use                                                 | Not this                                                                                                                                    |
 | ------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | A setting that takes effect immediately, with no submit | `baps-toggleswitch`                                 | Checkbox                                                                                                                                    |
-| Exactly one choice from several options                 | `baps-select`, or `baps-listbox` for an inline list | A column of checkboxes                                                                                                                      |
+| Exactly one choice from several options                 | `baps-radio`, or `baps-select` for a long list      | A column of checkboxes                                                                                                                      |
 | Multi-select from a long or searchable list             | `baps-listbox` / `baps-users-dropdown`              | Dozens of individual checkboxes                                                                                                             |
 | Row selection inside a data grid                        | `baps-table`'s own selection support                | A `baps-checkbox` per row wired by hand                                                                                                     |
-| A tri-state "some children selected" parent             | _(nothing here yet)_                                | `baps-checkbox` — it exposes no `indeterminate` input; PrimeNG's underlying checkbox supports the state but the wrapper does not forward it |
 
 ## Accessibility
 
@@ -117,6 +120,9 @@ Inputs, outputs and their types, read from the component's own source.
 
 - The label is a real `<label for="...">` bound to the checkbox's generated `inputId` — clicking the label toggles the control.
 - `inputId` defaults to a module-level counter (`baps-chk-{n}`) rather than `Math.random()`, specifically to keep server- and client-rendered ids identical and avoid SSR hydration mismatches (see the source comment in `checkbox.component.ts`).
+- A checkbox with no visible label (a row select) takes `ariaLabel` as its name. It is ignored once `label` is set.
+- `hint` is wired to the input as `aria-describedby`, so it is read after the name, not as part of it.
+- `indeterminate` sets the input's native `indeterminate` property, which screen readers announce as "mixed". It does not change the value: the consumer recomputes it from the children.
 - `disabled` propagates to the label via `[class.p-disabled]`, so the dimmed visual state and the actual non-interactive state stay in sync.
 - Space toggles the control natively through PrimeNG's underlying checkbox markup; no custom keyboard handling is added by this wrapper.
 

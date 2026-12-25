@@ -57,3 +57,25 @@ test('BapsCheckbox mixed and readonly states expose native keyboard semantics', 
   assert.equal(changes, 0);
   assert.match(control.props.className, /\bp-checkbox-indeterminate\b/);
 });
+
+test('BapsCheckbox renders a hint as aria-describedby, keeping a caller describedby', () => {
+  const element = BapsCheckbox({
+    id: 'remember',
+    label: 'Remember me',
+    hint: 'Save my login details for next time.',
+    'aria-describedby': 'policy',
+  });
+  const wrapper = element.props.children;
+  const input = wrapper.props.children[0].props.children[0];
+  const hint = wrapper.props.children[2];
+  assert.match(wrapper.props.className, /\bbaps-checkbox-has-hint\b/);
+  assert.equal(hint.props.id, 'remember-hint');
+  assert.equal(hint.props.className, 'baps-checkbox-hint');
+  assert.equal(input.props['aria-describedby'], 'policy remember-hint');
+
+  const bare = BapsCheckbox({ 'aria-label': 'Select row' });
+  const bareInput = bare.props.children.props.children[0].props.children[0];
+  assert.equal(bareInput.props['aria-label'], 'Select row');
+  assert.equal(bareInput.props['aria-describedby'], undefined);
+  assert.equal(bare.props.children.props.children[2], undefined);
+});

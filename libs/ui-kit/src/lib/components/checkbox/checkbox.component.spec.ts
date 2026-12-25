@@ -26,6 +26,50 @@ describe('BapsCheckbox', () => {
     expect(fixture.componentInstance.inputId).toBe('my-custom-id');
   });
 
+  it('renders the hint under the label and wires it as aria-describedby', async () => {
+    const fixture = TestBed.createComponent(BapsCheckbox);
+    fixture.componentRef.setInput('inputId', 'remember');
+    fixture.componentRef.setInput('label', 'Remember me');
+    fixture.componentRef.setInput('hint', 'Save my login details for next time.');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const host = fixture.nativeElement as HTMLElement;
+    const hint = host.querySelector('.baps-checkbox-hint')!;
+    expect(hint.textContent?.trim()).toBe('Save my login details for next time.');
+    expect(hint.id).toBe('remember-hint');
+    expect(host.querySelector('.baps-checkbox-has-hint')).not.toBeNull();
+    expect(host.querySelector('input')!.getAttribute('aria-describedby')).toBe('remember-hint');
+
+    fixture.componentRef.setInput('hint', undefined);
+    fixture.detectChanges();
+    expect(host.querySelector('.baps-checkbox-hint')).toBeNull();
+    expect(host.querySelector('input')!.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('exposes indeterminate as the native mixed state', async () => {
+    const fixture = TestBed.createComponent(BapsCheckbox);
+    fixture.componentRef.setInput('indeterminate', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const input = (fixture.nativeElement as HTMLElement).querySelector('input')!;
+    expect(input.indeterminate).toBe(true);
+    fixture.componentRef.setInput('indeterminate', false);
+    fixture.detectChanges();
+    expect(input.indeterminate).toBe(false);
+  });
+
+  it('names a label-less checkbox with ariaLabel, and drops it once a label exists', async () => {
+    const fixture = TestBed.createComponent(BapsCheckbox);
+    fixture.componentRef.setInput('ariaLabel', 'Select row');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const input = (fixture.nativeElement as HTMLElement).querySelector('input')!;
+    expect(input.getAttribute('aria-label')).toBe('Select row');
+    fixture.componentRef.setInput('label', 'Row 1');
+    fixture.detectChanges();
+    expect(input.hasAttribute('aria-label')).toBe(false);
+  });
+
   describe('labelTone', () => {
     it('adds baps-checkbox-label-muted only for labelTone="muted"', () => {
       const fixture = TestBed.createComponent(BapsCheckbox);

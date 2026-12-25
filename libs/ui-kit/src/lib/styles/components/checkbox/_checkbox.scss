@@ -51,7 +51,10 @@
 
 baps-checkbox {
   display: inline-block;
-  --sel-border: var(--color-mybky-border-default);
+  /* Mono/60 (#6f777d), as the MyBKY preset sets borderColor: border-default
+     (#e4ecf1) left a resting box at 1.2:1 on white, under the 3:1 WCAG 1.4.11
+     asks of a control boundary. */
+  --sel-border: var(--color-mybky-mono-500);
   --sel-border-hover: var(--color-mybky-primary-active);
   --sel-border-checked: var(--color-mybky-primary-default);
   --sel-ring: 0 0 0 2px var(--color-mybky-mono-100);
@@ -62,6 +65,7 @@ baps-checkbox {
   --sel-disabled-checked-icon: var(--color-mybky-mono-450);
   --sel-label: var(--color-mybky-text-primary);
   --sel-label-disabled: var(--color-mybky-mono-450);
+  --sel-hint: var(--color-mybky-text-secondary);
 }
 
 :is(baps-checkbox.baps-sampark, .baps-ds-sampark baps-checkbox) {
@@ -82,6 +86,7 @@ baps-checkbox {
      2026-11-19). The #595656 AT-102 read on a published template is the form's
      label tone, now baps-checkbox labelTone="muted", not a disabled state. */
   --sel-label-disabled: var(--color-sampark-text-primary);
+  --sel-hint: var(--color-sampark-text-secondary);
 }
 
 baps-checkbox .baps-checkbox-wrapper {
@@ -243,6 +248,33 @@ baps-checkbox .p-checkbox.p-disabled + .p-checkbox-label {
   cursor: not-allowed;
 }
 
+/* Label + hint (Untitled UI "With label and hint"): the box and the label
+   share the first row, centred on each other as without a hint; the hint
+   sits under the label in the same column. A grid keeps the label adjacent
+   to .p-checkbox, so the disabled-label rule above still matches. */
+baps-checkbox .baps-checkbox-wrapper.baps-checkbox-has-hint {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+baps-checkbox .baps-checkbox-hint {
+  grid-column: 2;
+  margin-inline-start: var(--space-2);
+  color: var(--sel-hint);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-snug);
+}
+
+baps-checkbox .p-checkbox.p-disabled ~ .baps-checkbox-hint {
+  color: var(--sel-label-disabled);
+}
+
+baps-checkbox.baps-checkbox-lg .baps-checkbox-hint {
+  margin-inline-start: var(--space-2-5);
+  font-size: var(--font-size-md);
+}
+
 baps-checkbox.baps-checkbox-lg .p-checkbox {
   width: var(--space-5-5);
   height: var(--space-5-5);
@@ -260,6 +292,7 @@ baps-checkbox.baps-checkbox-lg .p-checkbox-label {
   --sel-ring: 0 0 0 2px var(--color-mybky-mono-700);
   --sel-label: var(--color-mybky-dark-text-primary);
   --sel-label-disabled: var(--color-mybky-dark-text-disabled);
+  --sel-hint: var(--color-mybky-dark-text-secondary);
   --sel-disabled-background: var(--color-mybky-dark-surface-hover);
   --sel-disabled-checked-bg: var(--color-mybky-dark-surface-hover);
   --sel-disabled-checked-icon: var(--color-mybky-dark-text-disabled);
@@ -272,6 +305,7 @@ baps-checkbox.baps-checkbox-lg .p-checkbox-label {
   --sel-border-checked: var(--color-sampark-dark-primary-default);
   --sel-label: var(--color-sampark-dark-text-primary);
   --sel-label-disabled: var(--color-sampark-dark-text-disabled);
+  --sel-hint: var(--color-sampark-dark-text-secondary);
 }
 
 /* Sampark: no Material hover/focus halo on PrimeNG's own checkboxes and
