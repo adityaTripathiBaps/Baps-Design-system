@@ -3,7 +3,7 @@
 Only real, reusable, typed components exported by `@org/ui-kit-react` count as
 DONE. Documentation snippets do not count.
 
-**Tracked total: 101 components — DONE: 100 — PARTIAL: 1 — NOT STARTED: 0 — BLOCKED: 0.**
+**Tracked total: 102 components — DONE: 101 — PARTIAL: 1 — NOT STARTED: 0 — BLOCKED: 0.**
 
 ## DONE
 
@@ -23,7 +23,7 @@ DONE. Documentation snippets do not count.
   docs tabs: Rating, ToggleButton, Fieldset, Panel, Timeline, Knob,
   ScrollPanel, Splitter, IftaLabel, KeyFilter (`keyFilter()` handlers, no element),
   InputMask, Password, InputOtp, Priority, ButtonGroup, MeterGroup, BlockUI, ScrollTop, Inplace, Image, Steps, ImageCompare, Terminal, TieredMenu, ContextMenu, Menubar, AutoComplete, MegaMenu, PanelMenu, Dock, Carousel, CascadeSelect, OrgChart, SpeedDial, OrderList, ColorPicker, Tree, ConfirmPopup, PickList, DataView, Editor.
-- Untitled UI parity (feat/untitled-ui-parity) (1): FeaturedIcon.
+- Untitled UI parity (feat/untitled-ui-parity) (2): FeaturedIcon, CheckboxCard.
 
 ## PARTIAL
 

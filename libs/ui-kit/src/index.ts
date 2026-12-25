@@ -37,6 +37,7 @@ export * from './lib/components/listbox/listbox.component';
 
 // Phase 1 — Simple Primitives
 export * from './lib/components/divider/divider.component';
+export * from './lib/components/checkbox-card/checkbox-card.component';
 export * from './lib/components/featured-icon/featured-icon.component';
 export * from './lib/components/checkbox/checkbox.component';
 export * from './lib/components/radio/radio.component';

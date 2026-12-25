@@ -9,6 +9,7 @@ export * from './lib/button-group/index.js';
 export * from './lib/card/card.js';
 export * from './lib/checkbox/checkbox.js';
 export * from './lib/divider/divider.js';
+export * from './lib/checkbox-card/checkbox-card.js';
 export * from './lib/featured-icon/featured-icon.js';
 export * from './lib/form-field/float-label.js';
 export * from './lib/form-field/icon-field.js';

@@ -33,6 +33,7 @@ for (const name of [
   'alert.css',
   'card.css',
   'checkbox.css',
+  'checkbox-card.css',
   'divider.css',
   'featured-icon.css',
   'form-field.css',

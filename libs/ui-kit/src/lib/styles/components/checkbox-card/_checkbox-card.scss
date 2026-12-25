@@ -1,0 +1,271 @@
+/* baps-checkbox-card — a whole card that selects like a checkbox or a radio.
+ *
+ * Anatomy after Untitled UI "Checkbox group item" (zXcpCj6tGToI8RVYKsSZll,
+ * page 122:3484): 16px padding, 8px radius, control 2px down from the title,
+ * selected = accent border + tint fill, trailing type = filled check circle.
+ * Every value is a BAPS token; none of Untitled UI's colours are used.
+ *
+ * Deliberate differences, recorded in BRAIN.md:
+ *   - control sizes are the BAPS checkbox's 16 / 22px, not Untitled's 16 / 20;
+ *   - a leading checked box stays white with a coloured tick (BAPS checkbox);
+ *   - title and hint keep the text colours when selected — Untitled tints
+ *     them brand, which drops the hint under 4.5:1 on the tint;
+ *   - focus is the kit's 2px accent outline, not Untitled's 4px ring;
+ *   - the "Icon card" type (tinted header + price body) is a layout, built
+ *     from the default slot, not a variant.
+ *
+ * The card border (border-default) is decorative; the control's own border
+ * (Mono/60) is the boundary WCAG 1.4.11 measures, as on baps-checkbox.
+ *
+ * Selectors are anchored to the element, so raw markup (the docs Custom tab,
+ * a React app) is styled by the same rules.
+ */
+baps-checkbox-card {
+  --cc-border: var(--color-mybky-border-default);
+  --cc-accent: var(--color-mybky-primary-default);
+  --cc-on-accent: var(--color-mybky-mono-0);
+  --cc-tint: var(--color-mybky-blue-50);
+  --cc-background: var(--color-mybky-surface-card);
+  --cc-radius: var(--radius-mybky-md);
+  --cc-control-radius: var(--radius-mybky-sm);
+  --cc-control-border: var(--color-mybky-mono-500);
+  --cc-title: var(--color-mybky-text-primary);
+  --cc-hint: var(--color-mybky-text-secondary);
+  --cc-disabled-background: var(--color-mybky-mono-50);
+  --cc-disabled-text: var(--color-mybky-text-disabled);
+  --cc-disabled-control: var(--color-mybky-mono-450);
+  --cc-control-size: var(--space-4);
+  --cc-line: var(--space-5);
+  --cc-font-size: var(--font-size-sm);
+
+  display: block;
+}
+
+:is(baps-checkbox-card.baps-sampark, .baps-ds-sampark baps-checkbox-card) {
+  --cc-border: var(--color-sampark-border-default);
+  --cc-accent: var(--color-sampark-primary-default);
+  --cc-on-accent: var(--color-sampark-mono-0);
+  --cc-tint: var(--color-sampark-primary-10);
+  --cc-background: var(--color-sampark-surface-card);
+  --cc-radius: var(--radius-sampark-md);
+  --cc-control-radius: var(--radius-sampark-sm);
+  --cc-control-border: var(--color-sampark-mono-60);
+  --cc-title: var(--color-sampark-text-primary);
+  --cc-hint: var(--color-sampark-text-secondary);
+  --cc-disabled-background: var(--color-sampark-surface-disabled);
+  --cc-disabled-text: var(--color-sampark-text-disabled);
+  --cc-disabled-control: var(--color-sampark-mono-40);
+}
+
+/* sm is the base above, restated so the class names a rule. */
+baps-checkbox-card.baps-checkbox-card--sm {
+  --cc-control-size: var(--space-4);
+  --cc-line: var(--space-5);
+  --cc-font-size: var(--font-size-sm);
+}
+
+/* md: 16/24 text and the BAPS large control (22px). */
+baps-checkbox-card.baps-checkbox-card--md {
+  --cc-control-size: var(--space-5-5);
+  --cc-line: var(--space-6);
+  --cc-font-size: var(--font-size-md);
+}
+
+baps-checkbox-card .baps-checkbox-card__body {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  background: var(--cc-background);
+  font-size: var(--cc-font-size);
+  line-height: var(--cc-line);
+  cursor: pointer;
+  transition:
+    border-color var(--motion-duration-base) var(--motion-easing-standard),
+    background-color var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+/* Visually hidden, still focusable and announced. */
+baps-checkbox-card .baps-checkbox-card__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Control: box (checkbox), ring (radio) or circle (trailing) ── */
+baps-checkbox-card .baps-checkbox-card__control {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--cc-control-size);
+  height: var(--cc-control-size);
+  /* Centre the control on the title's first line. */
+  margin-block-start: calc((var(--cc-line) - var(--cc-control-size)) / 2);
+  border: 1px solid var(--cc-control-border);
+  border-radius: var(--cc-control-radius);
+  background: var(--cc-background);
+  color: var(--cc-accent);
+}
+baps-checkbox-card .baps-checkbox-card__control svg {
+  display: none;
+  width: 75%;
+  height: 75%;
+}
+:is(baps-checkbox-card.baps-checkbox-card--radio, baps-checkbox-card.baps-checkbox-card--trailing)
+  .baps-checkbox-card__control {
+  border-radius: 50%;
+}
+
+/* Leading keeps source order; trailing moves the control after the text. */
+baps-checkbox-card.baps-checkbox-card--leading .baps-checkbox-card__control {
+  order: 0;
+}
+baps-checkbox-card.baps-checkbox-card--trailing .baps-checkbox-card__control {
+  order: 1;
+}
+
+/* .baps-checkbox-card__media: the icon input, React's media prop.
+   [bapsCardMedia]: what an Angular consumer projects (an avatar, a logo). */
+baps-checkbox-card :is(.baps-checkbox-card__media, [bapsCardMedia]) {
+  flex: none;
+  margin-inline-end: var(--space-2);
+}
+
+baps-checkbox-card .baps-checkbox-card__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+baps-checkbox-card .baps-checkbox-card__label {
+  color: var(--cc-title);
+  font-weight: var(--font-weight-medium);
+}
+baps-checkbox-card .baps-checkbox-card__meta {
+  margin-inline-start: var(--space-1);
+  color: var(--cc-hint);
+  font-weight: var(--font-weight-regular);
+}
+baps-checkbox-card .baps-checkbox-card__hint {
+  color: var(--cc-hint);
+}
+baps-checkbox-card.baps-checkbox-card--md .baps-checkbox-card__hint {
+  margin-block-start: var(--space-0-5);
+}
+/* Default-slot content (a tag, a price) sits under the text block. */
+baps-checkbox-card .baps-checkbox-card__text > :not(.baps-checkbox-card__label, .baps-checkbox-card__hint) {
+  margin-block-start: var(--space-2);
+}
+
+/* ── Hover and keyboard focus ── */
+baps-checkbox-card .baps-checkbox-card__body:hover:not(:has(.baps-checkbox-card__input:disabled)) {
+  border-color: var(--cc-accent);
+}
+baps-checkbox-card .baps-checkbox-card__body:has(.baps-checkbox-card__input:focus-visible) {
+  outline: 2px solid var(--cc-accent);
+  outline-offset: 2px;
+}
+
+/* ── Selected ── read off the input, so a radio the browser unchecked
+   un-styles itself without any framework write. */
+baps-checkbox-card .baps-checkbox-card__body:has(.baps-checkbox-card__input:checked) {
+  border-color: var(--cc-accent);
+  background: var(--cc-tint);
+}
+/* The featured icon's light fill is the same tint as a selected card, so it
+   would vanish; on the tint it takes the card's resting surface instead. */
+baps-checkbox-card .baps-checkbox-card__input:checked ~ baps-featured-icon {
+  --baps-featured-icon-tint: var(--cc-background);
+}
+baps-checkbox-card .baps-checkbox-card__input:checked ~ .baps-checkbox-card__control {
+  border-width: 1.5px;
+  border-color: var(--cc-accent);
+}
+baps-checkbox-card.baps-checkbox-card--checkbox .baps-checkbox-card__input:checked ~ .baps-checkbox-card__control svg {
+  display: block;
+}
+/* Radio, leading: a dot on white. */
+baps-checkbox-card.baps-checkbox-card--radio:not(.baps-checkbox-card--trailing)
+  .baps-checkbox-card__input:checked
+  ~ .baps-checkbox-card__control::after {
+  content: '';
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* Trailing, either type: a filled check circle. */
+baps-checkbox-card.baps-checkbox-card--trailing .baps-checkbox-card__input:checked ~ .baps-checkbox-card__control {
+  background: var(--cc-accent);
+  color: var(--cc-on-accent);
+}
+baps-checkbox-card.baps-checkbox-card--trailing .baps-checkbox-card__input:checked ~ .baps-checkbox-card__control svg {
+  display: block;
+}
+
+/* ── Disabled: distinct inks at full opacity, as baps-checkbox ── */
+baps-checkbox-card .baps-checkbox-card__body:has(.baps-checkbox-card__input:disabled) {
+  border-color: var(--cc-border);
+  background: var(--cc-disabled-background);
+  cursor: not-allowed;
+}
+baps-checkbox-card .baps-checkbox-card__input:disabled ~ * {
+  --cc-title: var(--cc-disabled-text);
+  --cc-hint: var(--cc-disabled-text);
+}
+baps-checkbox-card .baps-checkbox-card__input:disabled ~ .baps-checkbox-card__control {
+  border-width: 1px;
+  border-color: var(--cc-disabled-control);
+  color: var(--cc-disabled-control);
+}
+baps-checkbox-card.baps-checkbox-card--trailing .baps-checkbox-card__input:disabled:checked ~ .baps-checkbox-card__control {
+  background: var(--cc-disabled-control);
+  color: var(--cc-on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  baps-checkbox-card .baps-checkbox-card__body {
+    transition: none;
+  }
+}
+
+/* ── Dark ── */
+.baps-dark baps-checkbox-card {
+  --cc-border: var(--color-mybky-dark-border-divider);
+  --cc-accent: var(--color-mybky-dark-primary-default);
+  --cc-on-accent: var(--color-mybky-dark-text-inverse);
+  --cc-tint: var(--color-mybky-dark-surface-hover);
+  --cc-background: var(--color-mybky-dark-surface-card);
+  --cc-control-border: var(--color-mybky-dark-border-control);
+  --cc-title: var(--color-mybky-dark-text-primary);
+  --cc-hint: var(--color-mybky-dark-text-secondary);
+  --cc-disabled-background: var(--color-mybky-dark-surface-ground);
+  --cc-disabled-text: var(--color-mybky-dark-text-disabled);
+  --cc-disabled-control: var(--color-mybky-dark-text-disabled);
+}
+.baps-dark :is(baps-checkbox-card.baps-sampark, .baps-ds-sampark baps-checkbox-card) {
+  --cc-border: var(--color-sampark-dark-border-divider);
+  --cc-accent: var(--color-sampark-dark-primary-default);
+  --cc-on-accent: var(--color-sampark-dark-text-inverse);
+  --cc-tint: var(--color-sampark-dark-surface-hover);
+  --cc-background: var(--color-sampark-dark-surface-card);
+  --cc-control-border: var(--color-sampark-dark-border-control);
+  --cc-title: var(--color-sampark-dark-text-primary);
+  --cc-hint: var(--color-sampark-dark-text-secondary);
+  --cc-disabled-background: var(--color-sampark-dark-surface-ground);
+  --cc-disabled-text: var(--color-sampark-dark-text-disabled);
+  --cc-disabled-control: var(--color-sampark-dark-text-disabled);
+}

@@ -1,0 +1,92 @@
+import { Meta } from '@storybook/blocks';
+import {
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
+import * as CheckboxCardStories from './checkbox-card.stories';
+import { checkboxCardSnippets } from './checkbox-card.snippets';
+
+<Meta of={CheckboxCardStories} />
+
+<PageHeader title="Checkbox card" copyOf={CheckboxCardStories.Playground}>
+A whole card that selects like a checkbox or a radio.
+</PageHeader>
+
+<DemoCard title="Checkbox card example" of={CheckboxCardStories.Example} snippets={checkboxCardSnippets.Example} hideCustom />
+
+## Overview
+
+Use cards when each option needs more than a label to choose between: a time, a price, a line of detail or a face. The whole card is the target, so it suits touch screens too.
+
+## Usage
+
+```html
+<baps-checkbox-card label="Parking seva" hint="Guide cars into the north lot." [(ngModel)]="parking" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={CheckboxCardStories.Playground} snippets={checkboxCardSnippets.Playground} />
+
+<DemoCard title="Checkboxes" of={CheckboxCardStories.Checkboxes} snippets={checkboxCardSnippets.Checkboxes}>
+
+The default `type="checkbox"`: any number of cards can be on. Each card binds its own boolean.
+
+</DemoCard>
+
+<DemoCard title="Radios" of={CheckboxCardStories.Radios} snippets={checkboxCardSnippets.Radios}>
+
+`type="radio"`: give every card the same `name` and bind them all to one model. Each card's `value` is what the model takes when it is chosen.
+
+</DemoCard>
+
+<DemoCard title="With avatar" of={CheckboxCardStories.WithAvatar} snippets={checkboxCardSnippets.WithAvatar} hideCustom>
+
+`indicator="trailing"` moves the control after the text as a filled check circle. Put any leading visual in the `bapsCardMedia` slot (React: `media`), or set `icon` for a small featured icon.
+
+</DemoCard>
+
+<DemoCard title="With content" of={CheckboxCardStories.WithContent} snippets={checkboxCardSnippets.WithContent} hideCustom>
+
+Anything in the default slot sits under the hint: a tag, a price, a short list.
+
+</DemoCard>
+
+<DemoCard title="Sizes" of={CheckboxCardStories.Sizes} snippets={checkboxCardSnippets.Sizes}>
+
+`sm` has 14px text and a 16px control; `md` has 16px text and a 22px control, the same sizes as `baps-checkbox`.
+
+</DemoCard>
+
+<DemoCard title="States" of={CheckboxCardStories.States} snippets={checkboxCardSnippets.States}>
+
+Selected cards take the brand accent border and a tint. Disabled cards go grey at full opacity and keep their selection.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={CheckboxCardStories} />
+
+## When not to use
+
+| Need                                   | Use                        | Not this                 |
+| -------------------------------------- | -------------------------- | ------------------------ |
+| A short yes or no, or a plain list     | `baps-checkbox`            | A card per option        |
+| One choice from a few short labels     | `baps-radio`, `baps-segmented` | Cards with only a title |
+| One choice from a long list            | `baps-select`              | A page of cards          |
+| A card that opens or navigates         | `baps-card` with a link    | A checkbox card          |
+
+## Accessibility
+
+- The control is a real `<input type="checkbox">` or `<input type="radio">`, visually hidden; the whole card is its label, so a click anywhere toggles it.
+- Its name is the title (`aria-labelledby`); the hint is read after it (`aria-describedby`). The default slot and media are not part of the name.
+- Wrap a set of cards in a `<fieldset>` with a `<legend>`, so the question is read with each option.
+- Keyboard: Tab reaches a checkbox card, Space toggles it. Radio cards are one Tab stop; the arrow keys move and select within the group.
+- Focus draws a 2px accent outline around the whole card.
+- The card's own border is decorative. The control's border carries the 3:1 boundary contrast, as on `baps-checkbox`.
+- Give a projected avatar `aria-hidden="true"` when the title already names the person.
+
+<PageNav />
