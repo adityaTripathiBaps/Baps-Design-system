@@ -1,0 +1,77 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import {
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
+import * as FeaturedIconStories from './featured-icon.stories';
+import { featuredIconSnippets } from './featured-icon.snippets';
+
+<Meta of={FeaturedIconStories} />
+
+<PageHeader title="Featured icon" copyOf={FeaturedIconStories.Playground}>
+An icon set inside a tinted, solid, ringed or framed shape.
+</PageHeader>
+
+<DemoCard title="Featured icon example" of={FeaturedIconStories.Example} snippets={featuredIconSnippets.Example} hideCustom />
+
+## Overview
+
+Use it to lead an empty state, a dialog or a metric card, where a bare glyph would be too small to anchor the block.
+
+## Usage
+
+```html
+<baps-featured-icon icon="check-circle" severity="success" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={FeaturedIconStories.Playground} snippets={featuredIconSnippets.Playground} />
+
+<DemoCard title="Themes" of={FeaturedIconStories.Themes} snippets={featuredIconSnippets.Themes}>
+
+`light` tints the circle, `dark` fills it, `outline` draws two rings and `modern` frames the icon in a bordered square. The outline's outer ring paints outside the box, so leave room around it.
+
+</DemoCard>
+
+<DemoCard centre title="Severities" of={FeaturedIconStories.Severities} snippets={featuredIconSnippets.Severities}>
+
+`primary` follows the brand; `grey` is the neutral.
+
+</DemoCard>
+
+<DemoCard title="Sizes" of={FeaturedIconStories.Sizes} snippets={featuredIconSnippets.Sizes}>
+
+32, 40, 48 and 56px. The glyph is always half the box.
+
+</DemoCard>
+
+<DemoCard title="Custom glyph" of={FeaturedIconStories.CustomGlyph} snippets={featuredIconSnippets.CustomGlyph}>
+
+Leave out `icon` and project any SVG instead.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={FeaturedIconStories} />
+
+## When not to use
+
+| Need                                  | Use                  | Not this                |
+| ------------------------------------- | -------------------- | ----------------------- |
+| An icon inline with text or a button  | `baps-icon`          | A featured icon         |
+| A status dot or a count               | `baps-indicator`     | A small featured icon   |
+| A person or a team                    | `baps-avatar`        | An icon in a circle     |
+
+## Accessibility
+
+- Decorative by default: the glyph is hidden from screen readers, because the heading or text beside it already says what it means.
+- Set `ariaLabel` only when the icon carries meaning that no nearby text states. The host then becomes `role="img"` with that name.
+- It takes no focus and has no interaction. Put a click on the button or link around it, not on the icon.
+- Known gap: Sampark `warning` measures 2.53:1 in the light theme and 2.75:1 in the dark theme, under the 3:1 that a meaningful graphic needs. Sampark has no darker warning step yet. If the warning icon is the only cue, give it a label and say it in text too.
+
+<PageNav />

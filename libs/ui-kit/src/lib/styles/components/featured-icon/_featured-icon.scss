@@ -1,0 +1,188 @@
+/* baps-featured-icon — an icon set in a tinted, solid, ringed or framed shape.
+ *
+ * Anatomy and variants follow Untitled UI "Featured icons" (light / dark /
+ * outline / modern, four sizes). Every value here is a BAPS token; none of
+ * Untitled UI's own colours are used.
+ *
+ * Selectors are anchored to the element, so raw <baps-featured-icon> markup
+ * that Angular never rendered (the docs Custom tab, a React app) is styled by
+ * the same rules. The component owns this file through `styleUrls`.
+ *
+ * One accent drives every theme:
+ *   --baps-featured-icon-accent     icon colour; the fill in theme dark
+ *   --baps-featured-icon-tint       the fill in theme light
+ *   --baps-featured-icon-fill       dark scheme only: replaces the tint
+ *   --baps-featured-icon-on-accent  icon colour on the dark fill
+ * Severity sets accent + tint per brand; the theme decides where they go.
+ *
+ * Contrast, icon against its own fill, measured 2026-12-21 (non-text, 3:1):
+ * every pair passes in both brands and both colour schemes except Sampark
+ * warning in light mode — warning-80 #e08705 is 2.53:1 on warning-10 and
+ * 2.75:1 under white. Sampark has no darker warning step. Recorded in
+ * BRAIN.md → Open design decisions; not invented here.
+ */
+baps-featured-icon {
+  --baps-featured-icon-size: var(--space-10, 2.5rem);
+  --baps-featured-icon-accent: var(--color-mybky-blue-600, #5f78b8);
+  --baps-featured-icon-tint: var(--color-mybky-blue-50, #eef0f8);
+  --baps-featured-icon-on-accent: var(--color-mybky-mono-0, #ffffff);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--baps-featured-icon-size);
+  height: var(--baps-featured-icon-size);
+  border-radius: 50%;
+  /* --baps-featured-icon-fill is set only by the dark scheme, so no severity
+     rule can outrank it. */
+  background: var(--baps-featured-icon-fill, var(--baps-featured-icon-tint));
+  color: var(--baps-featured-icon-accent);
+}
+
+/* Projected SVG (no baps-icon) fills the glyph box; baps-icon sizes itself. */
+baps-featured-icon .baps-featured-icon__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  height: 50%;
+  line-height: 0;
+}
+baps-featured-icon .baps-featured-icon__glyph > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Sizes: 32 / 40 / 48 / 56, glyph at half (16 / 20 / 24 / 28).
+   xl is a literal: the space ramp has --space-12 (3rem) and --space-16 but
+   no 3.5rem step. Open in BRAIN.md → Open design decisions. ── */
+baps-featured-icon.baps-featured-icon--sm { --baps-featured-icon-size: var(--space-8, 2rem); }
+baps-featured-icon.baps-featured-icon--md { --baps-featured-icon-size: var(--space-10, 2.5rem); }
+baps-featured-icon.baps-featured-icon--lg { --baps-featured-icon-size: var(--space-12, 3rem); }
+baps-featured-icon.baps-featured-icon--xl { --baps-featured-icon-size: 3.5rem; }
+
+/* ── Themes ── light is the base above, restated so the class names a rule. */
+baps-featured-icon.baps-featured-icon--light {
+  background: var(--baps-featured-icon-fill, var(--baps-featured-icon-tint));
+}
+
+baps-featured-icon.baps-featured-icon--dark {
+  background: var(--baps-featured-icon-accent);
+  color: var(--baps-featured-icon-on-accent);
+}
+
+/* Two rings, 30% then 10% of the accent. The outer ring is an outline, so it
+   paints outside the box without taking layout space: give the icon room. */
+baps-featured-icon.baps-featured-icon--outline {
+  background: transparent;
+  border: var(--border-width-2, 2px) solid color-mix(in srgb, var(--baps-featured-icon-accent) 30%, transparent);
+  outline: var(--border-width-2, 2px) solid color-mix(in srgb, var(--baps-featured-icon-accent) 10%, transparent);
+  outline-offset: var(--space-1, 0.25rem);
+}
+
+baps-featured-icon.baps-featured-icon--modern {
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  background: var(--color-mybky-surface-card, #ffffff);
+  border: 1px solid var(--color-mybky-border-default, #e4ecf1);
+  box-shadow: var(--shadow-mybky-xs, 0 2px 4px rgba(16, 24, 40, 0.12));
+}
+
+/* ── MyBKY severities (default brand). primary restates the base. ── */
+baps-featured-icon.baps-featured-icon--primary {
+  --baps-featured-icon-accent: var(--color-mybky-blue-600, #5f78b8);
+  --baps-featured-icon-tint: var(--color-mybky-blue-50, #eef0f8);
+}
+baps-featured-icon.baps-featured-icon--grey {
+  --baps-featured-icon-accent: var(--color-mybky-mono-600, #565652);
+  --baps-featured-icon-tint: var(--color-mybky-mono-100, #eff1f3);
+}
+baps-featured-icon.baps-featured-icon--info {
+  --baps-featured-icon-accent: var(--color-mybky-info-80, #2265c3);
+  --baps-featured-icon-tint: var(--color-mybky-info-surface, #ebf3ff);
+}
+baps-featured-icon.baps-featured-icon--success {
+  --baps-featured-icon-accent: var(--color-mybky-success-600, #2a9c68);
+  --baps-featured-icon-tint: var(--color-mybky-success-surface, #ebfff5);
+}
+baps-featured-icon.baps-featured-icon--warning {
+  --baps-featured-icon-accent: var(--color-mybky-warning-80, #c38222);
+  --baps-featured-icon-tint: var(--color-mybky-warning-surface, #fff6eb);
+}
+baps-featured-icon.baps-featured-icon--error {
+  --baps-featured-icon-accent: var(--color-mybky-error-100, #c32226);
+  --baps-featured-icon-tint: var(--color-mybky-error-surface, #ffebeb);
+}
+
+/* ── Sampark — per-instance brand="sampark" or page-wide .baps-ds-sampark ── */
+:is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon) {
+  --baps-featured-icon-accent: var(--color-sampark-primary-80, #b44141);
+  --baps-featured-icon-tint: var(--color-sampark-primary-10, #f8ecec);
+  --baps-featured-icon-on-accent: var(--color-sampark-mono-0, #ffffff);
+}
+:is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--grey {
+  --baps-featured-icon-accent: var(--color-sampark-mono-80, #595656);
+  --baps-featured-icon-tint: var(--color-sampark-mono-20, #f3f2f2);
+}
+:is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--info {
+  --baps-featured-icon-accent: var(--color-sampark-info-80, #0661e0);
+  --baps-featured-icon-tint: var(--color-sampark-info-10, #e6f0fe);
+}
+:is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--success {
+  --baps-featured-icon-accent: var(--color-sampark-success-80, #089152);
+  --baps-featured-icon-tint: var(--color-sampark-success-10, #e8fcf0);
+}
+:is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--warning {
+  --baps-featured-icon-accent: var(--color-sampark-warning-80, #e08705);
+  --baps-featured-icon-tint: var(--color-sampark-warning-10, #fef4e6);
+}
+:is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--error {
+  --baps-featured-icon-accent: var(--color-sampark-error-80, #ea151a);
+  --baps-featured-icon-tint: var(--color-sampark-error-10, #ffefef);
+}
+:is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--modern {
+  border-radius: var(--radius-sampark-md, 0.5rem);
+  background: var(--color-sampark-surface-card, #ffffff);
+  border-color: var(--color-sampark-border-default, #e1e0e0);
+  box-shadow: var(--shadow-sampark-xs, 0 1px 2px rgba(16, 24, 40, 0.15));
+}
+
+/* ── Dark scheme ──
+   The accents above are light primitives and cannot flip, so each severity
+   takes a lighter step here, and the tint becomes 20% of that accent over
+   whatever surface the icon sits on. The solid fill's icon takes the dark
+   scheme's inverse text. Each pair measured >= 3:1 on the dark card. */
+.baps-dark baps-featured-icon {
+  --baps-featured-icon-accent: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-featured-icon-on-accent: var(--color-mybky-dark-text-inverse, #181b1d);
+}
+.baps-dark baps-featured-icon.baps-featured-icon--grey { --baps-featured-icon-accent: var(--color-mybky-mono-400, #b6b6af); }
+.baps-dark baps-featured-icon.baps-featured-icon--info { --baps-featured-icon-accent: var(--color-mybky-info-tint, #93b7ec); }
+.baps-dark baps-featured-icon.baps-featured-icon--success { --baps-featured-icon-accent: var(--color-mybky-success-tint, #93ecbb); }
+.baps-dark baps-featured-icon.baps-featured-icon--warning { --baps-featured-icon-accent: var(--color-mybky-warning-tint, #ecc893); }
+.baps-dark baps-featured-icon.baps-featured-icon--error { --baps-featured-icon-accent: var(--color-mybky-error-tint, #ec9394); }
+
+.baps-dark :is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon) {
+  --baps-featured-icon-accent: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-featured-icon-on-accent: var(--color-sampark-dark-text-inverse, #1d1c1b);
+}
+.baps-dark :is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--grey { --baps-featured-icon-accent: var(--color-sampark-mono-40, #bcb9b9); }
+.baps-dark :is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--info { --baps-featured-icon-accent: var(--color-sampark-info-40, #83b5fc); }
+.baps-dark :is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--success { --baps-featured-icon-accent: var(--color-sampark-success-40, #82e3af); }
+.baps-dark :is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--warning { --baps-featured-icon-accent: var(--color-sampark-warning-40, #fcca83); }
+.baps-dark :is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--error { --baps-featured-icon-accent: var(--color-sampark-error-60, #f27376); }
+
+/* Fill follows the dark accent; declared once for both brands. */
+.baps-dark baps-featured-icon {
+  --baps-featured-icon-fill: color-mix(in srgb, var(--baps-featured-icon-accent) 20%, transparent);
+}
+.baps-dark baps-featured-icon.baps-featured-icon--modern {
+  background: var(--color-mybky-dark-surface-card, #2b2f32);
+  border-color: var(--color-mybky-dark-border-divider, #3d4144);
+}
+.baps-dark :is(baps-featured-icon.baps-sampark, .baps-ds-sampark baps-featured-icon).baps-featured-icon--modern {
+  background: var(--color-sampark-dark-surface-card, #2c2c2a);
+  border-color: var(--color-sampark-dark-border-divider, #4a4947);
+}

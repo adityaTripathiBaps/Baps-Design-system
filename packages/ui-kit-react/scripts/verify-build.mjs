@@ -34,6 +34,7 @@ for (const name of [
   'card.css',
   'checkbox.css',
   'divider.css',
+  'featured-icon.css',
   'form-field.css',
   'input.css',
   'input-group.css',
