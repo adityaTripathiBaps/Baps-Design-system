@@ -84,6 +84,27 @@ type Story = StoryObj<FileUploadArgs>;
 
 export const Playground: Story = {};
 
+/**
+ * The poster step of a new-event form: one image, which the event page shows
+ * as its banner.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { onFilesSelected: action('filesSelected') },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:8px; max-width:518px;">
+        <strong>Event poster</strong>
+        <baps-file-upload
+          accept="image/png, image/jpeg"
+          buttonLabel="Upload poster"
+          description="PNG or JPG, up to 5 MB. Shown at the top of the event page."
+          (filesSelected)="onFilesSelected($event)"
+        ></baps-file-upload>
+      </div>
+    `,
+  }),
+};
+
 /** All states from the Figma sheet: default, error and disabled. Hover any zone for the darkened border. */
 export const States: Story = {
   render: () => ({

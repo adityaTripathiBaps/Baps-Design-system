@@ -27,6 +27,21 @@ export const Basic: Story = {
   }),
 };
 
+/**
+ * One section of a volunteer's profile. The emergency contact folds away,
+ * because a coordinator needs it rarely but must find it fast.
+ */
+export const Example: Story = {
+  render: () => ({
+    template: `<baps-fieldset legend="Emergency contact" [toggleable]="true">
+      <div style="display:flex;flex-direction:column;gap:var(--space-1)">
+        <strong>Priya Patel</strong>
+        <span>Spouse · +91 98765 43210</span>
+      </div>
+    </baps-fieldset>`,
+  }),
+};
+
 /** PrimeNG "Toggleable": the legend folds the content. */
 export const Toggleable: Story = {
   render: () => ({

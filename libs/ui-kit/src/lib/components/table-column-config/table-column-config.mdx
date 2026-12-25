@@ -1,12 +1,24 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { PropsTable } from '@baps/docs-blocks';
+import {
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as TableColumnConfigStories from './table-column-config.stories';
+import { tableColumnConfigSnippets } from './table-column-config.snippets';
 
 <Meta of={TableColumnConfigStories} />
 
-# Table Column Config
+<PageHeader title="Table Column Config" copyOf={TableColumnConfigStories.Playground}>
+The "Fields" panel for `baps-table`: search, an active-column count, and a reorderable/pinnable column list, built on top of `baps-drawer`.
+</PageHeader>
 
-The "Fields" panel for `baps-table`: search, an active-column count, and a reorderable/pinnable column list, built on top of `baps-drawer`. Mirrors Sampark's `app-common-table-column` (Figma node 17512:83441). Edits are staged locally and only reach the consumer when **Apply** is pressed — dismissing the drawer (mask click, Esc, the close button) discards them.
+<DemoCard centre title="Table column config example" of={TableColumnConfigStories.Example} snippets={tableColumnConfigSnippets.Example} />
+
+## Overview
+
+Mirrors Sampark's `app-common-table-column` (Figma node 17512:83441). Edits are staged locally and only reach the consumer when **Apply** is pressed — dismissing the drawer (mask click, Esc, the close button) discards them.
 
 ## Usage
 
@@ -21,18 +33,11 @@ The "Fields" panel for `baps-table`: search, an active-column count, and a reord
 
 ## Examples
 
-### Playground
+<DemoCard centre title="Playground" of={TableColumnConfigStories.Playground} controls />
 
-<Canvas of={TableColumnConfigStories.Playground} />
-<Controls of={TableColumnConfigStories.Playground} />
+<DemoCard centre title="Open" of={TableColumnConfigStories.Open} />
 
-### Open
-
-<Canvas of={TableColumnConfigStories.Open} />
-
-### Without Pinning
-
-<Canvas of={TableColumnConfigStories.WithoutPinning} />
+<DemoCard centre title="Without Pinning" of={TableColumnConfigStories.WithoutPinning} />
 
 ## API
 
@@ -56,3 +61,5 @@ Inputs, outputs and their types, read from the component's own source.
 - Visibility is toggled with `baps-toggleswitch`, which carries its own accessible semantics; locked/pinned toggles are rendered `[disabled]="true"` rather than hidden, so their state is still announced.
 - The drag handle in the regular (reorderable) bucket is a real `<button>` with `aria-label="Reorder {label}. Use arrow up or down to move."` and `ArrowUp`/`ArrowDown` keydown handlers (`moveRegular()`) — `pDraggable`/`pDroppable` stays pointer-only, but keyboard users can reorder within the same `group` via the handle. Locked/pinned rows are non-reorderable `<span>`s, unchanged.
 - The active-columns toggle carries `aria-expanded` synced to `showActiveOnly`, since it behaves as a disclosure control (the chevron rotates with the same state).
+
+<PageNav />

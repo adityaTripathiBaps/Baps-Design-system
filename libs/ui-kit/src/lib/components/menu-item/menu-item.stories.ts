@@ -69,6 +69,19 @@ export const MenuItemPlayground: Story = {
   }),
 };
 
+/** Use case: choosing who leads an event, with the current lead already selected. */
+export const Example: Story = {
+  render: () => ({
+    template: `
+      <div role="menu" aria-label="Event lead" style="width:300px; display:flex; flex-direction:column;">
+        <baps-menu-item title="Nilesh Patel" subtitle="Kitchen coordinator" media="avatar" avatarLabel="NP" [selected]="true"></baps-menu-item>
+        <baps-menu-item title="Priya Shah" subtitle="Registration lead" media="avatar" avatarLabel="PS"></baps-menu-item>
+        <baps-menu-item title="Ketan Desai" subtitle="Parking lead" media="avatar" avatarLabel="KD"></baps-menu-item>
+      </div>
+    `,
+  }),
+};
+
 /**
  * Queried by role, not by class: `menuitem` is the semantic the wrapper has to
  * expose for a menu to be navigable at all, and the focus it takes is a state

@@ -96,6 +96,27 @@ export type { SnippetSet };
 const SETUP = setupFor('card');
 
 export const cardSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: one event on an events list. React and Next
+  // are assigned at the foot of the file with the other reactCardExample
+  // blocks. No `custom`.
+  Example: {
+    primeng: `<div style="max-width: 420px">
+  <baps-card [divided]="true">
+    <span card-title>Yuva shibir 2026</span>
+    <span card-subtitle>3 May, 9:00 AM · Sarangpur</span>
+    <div card-actions>
+      <baps-button label="Edit" severity="secondary" [text]="true" />
+    </div>
+
+    <p style="margin: 0">96 of 120 seats are filled. Registration closes on 1 May.</p>
+
+    <div card-footer>
+      <baps-button label="View registrations" size="small" />
+    </div>
+  </baps-card>
+</div>`,
+  },
+
   // PrimeNG-Angular only, and the omission is the finding.
   //
   // The card itself is standalone — every other example on this page proves
@@ -706,6 +727,24 @@ Object.assign(
       <BapsCard title="Registrations">248</BapsCard>
       <BapsCard title="Events">12</BapsCard>
       <BapsCard title="Donations">84</BapsCard>
+    </div>`,
+  ),
+);
+
+Object.assign(
+  cardSnippets['Example'],
+  reactCardExample(
+    'Example',
+    `<div style={{ maxWidth: 420 }}>
+      <BapsCard
+        title="Yuva shibir 2026"
+        subtitle="3 May, 9:00 AM · Sarangpur"
+        actions={<BapsButton label="Edit" variant="ghost" severity="secondary" />}
+        footer={<BapsButton label="View registrations" size="small" />}
+        divided
+      >
+        <p style={{ margin: 0 }}>96 of 120 seats are filled. Registration closes on 1 May.</p>
+      </BapsCard>
     </div>`,
   ),
 );

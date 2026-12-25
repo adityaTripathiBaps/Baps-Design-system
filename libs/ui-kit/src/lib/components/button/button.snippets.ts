@@ -100,6 +100,40 @@ export default function Example() {
     primeng: `<baps-button label="Button" severity="primary" />`,
   },
 
+  // The page's opening example. No `custom`: the trash glyph comes from the
+  // icon registry, which the standalone CSS does not ship (see WithIcons).
+  Example: {
+    react: `${SETUP}
+
+export function Example() {
+  return (
+    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+      <BapsButton label="Delete event" icon="trash" severity="danger" />
+      <BapsButton label="Save draft" severity="secondary" outlined />
+      <BapsButton label="Publish" icon="check" />
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+export default function Example() {
+  return (
+    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+      <BapsButton label="Delete event" icon="trash" severity="danger" />
+      <BapsButton label="Save draft" severity="secondary" outlined />
+      <BapsButton label="Publish" icon="check" />
+    </div>
+  );
+}`,
+    primeng: `<div style="display:flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+  <baps-button label="Delete event" icon="trash" severity="danger" />
+  <baps-button label="Save draft" severity="secondary" [outlined]="true" />
+  <baps-button label="Publish" icon="pi pi-check" severity="primary" />
+</div>`,
+  },
+
   // Four of the story's eight. The other four are not representable and the
   // reason is the same one the header gives for success and info: no
   // `--button-*` token exists for them. Measured on the component, the info

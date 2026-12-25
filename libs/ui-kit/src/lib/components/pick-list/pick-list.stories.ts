@@ -60,6 +60,19 @@ export const Basic: Story = {
   },
 };
 
+/**
+ * A seva coordinator fills the parking team for Sunday sabha: two people are
+ * already on it, the rest are searched by name and moved or dragged across.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { source: KARYAKARS().slice(2), target: KARYAKARS().slice(0, 2) },
+    template: `<baps-picklist [(source)]="source" [(target)]="target" dataKey="id" filterBy="name" [dragdrop]="true"
+      sourceHeader="Available volunteers" targetHeader="Parking seva" sourceFilterPlaceholder="Search by name"
+      targetFilterPlaceholder="Search by name" [showSourceControls]="false" [showTargetControls]="false">${item}</baps-picklist>`,
+  }),
+};
+
 /** PrimeNG "Filter": search each list by name. */
 export const Filter: Story = {
   render: () => ({

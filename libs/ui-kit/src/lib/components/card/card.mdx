@@ -1,13 +1,30 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as CardStories from './card.stories';
 import { cardSnippets } from './card.snippets';
 
 <Meta of={CardStories} />
 
-# Card
+<PageHeader title="Card" copyOf={CardStories.Playground}>
+A bordered content container — the generic block dashboard tiles, form sections, list panels and empty states are built from.
+</PageHeader>
 
-A bordered content container — the generic block dashboard tiles, form sections, list panels and empty states are built from. **Not** a PrimeNG wrap, and the reasons are structural, checked against primeng 21.1.3. The v21 card token set is `background`, `borderRadius`, `color`, `shadow` plus `body.padding`/`body.gap` and the title/subtitle text tokens — so the 1px hairline border that defines this card has no token to come from and is CSS either way. `.p-card-caption` also has no actions slot, and `divided` draws its rules full-bleed from negative margins keyed to the card's own padding, which therefore has to stay a CSS custom property. Wrapping would add two elements between the host and the content and split the focusable element from the one painting the border. `baps-card` is a from-scratch component built directly on design tokens.
+<DemoCard
+  title="Card example"
+  of={CardStories.Example}
+  snippets={cardSnippets.Example}
+  hideCustom
+/>
+
+## Overview
+
+**Not** a PrimeNG wrap, and the reasons are structural, checked against primeng 21.1.3. The v21 card token set is `background`, `borderRadius`, `color`, `shadow` plus `body.padding`/`body.gap` and the title/subtitle text tokens — so the 1px hairline border that defines this card has no token to come from and is CSS either way. `.p-card-caption` also has no actions slot, and `divided` draws its rules full-bleed from negative margins keyed to the card's own padding, which therefore has to stay a CSS custom property. Wrapping would add two elements between the host and the content and split the focusable element from the one painting the border. `baps-card` is a from-scratch component built directly on design tokens.
 
 (An earlier version of this page said `p-card` "hard-codes a resting box-shadow" — that was wrong: `shadow` is a settable token in v21, reachable through the same `dt` passthrough the rest of this library uses.)
 
@@ -34,62 +51,19 @@ A bordered content container — the generic block dashboard tiles, form section
 
 ## Examples
 
-### Playground
+<DemoCard title="Playground" of={CardStories.Playground} controls snippets={cardSnippets.Playground} />
 
-<Canvas of={CardStories.Playground} sourceState="none" />
+<DemoCard title="Body only" of={CardStories.BodyOnly} snippets={cardSnippets.BodyOnly} />
 
-<Controls of={CardStories.Playground} />
+<DemoCard title="Divided" of={CardStories.Divided} snippets={cardSnippets.Divided} />
 
-<FrameworkTabs of={CardStories.Playground} snippets={cardSnippets.Playground} />
+<DemoCard title="Padding Steps" of={CardStories.PaddingSteps} snippets={cardSnippets.PaddingSteps} />
 
-### Body Only
+<DemoCard title="Rest Vs Raised" of={CardStories.RestVsRaised} snippets={cardSnippets.RestVsRaised} />
 
-<Canvas of={CardStories.BodyOnly} sourceState="none" />
+<DemoCard title="Interactive" of={CardStories.Interactive} snippets={cardSnippets.Interactive} />
 
-<FrameworkTabs of={CardStories.BodyOnly} snippets={cardSnippets.BodyOnly} />
-
-### Divided
-
-<Canvas of={CardStories.Divided} sourceState="none" />
-
-<FrameworkTabs of={CardStories.Divided} snippets={cardSnippets.Divided} />
-
-### Padding Steps
-
-<Canvas of={CardStories.PaddingSteps} sourceState="none" />
-
-<FrameworkTabs
-  of={CardStories.PaddingSteps}
-  snippets={cardSnippets.PaddingSteps}
-/>
-
-### Rest Vs Raised
-
-<Canvas of={CardStories.RestVsRaised} sourceState="none" />
-
-<FrameworkTabs
-  of={CardStories.RestVsRaised}
-  snippets={cardSnippets.RestVsRaised}
-/>
-
-### Interactive
-
-<Canvas of={CardStories.Interactive} sourceState="none" />
-
-<FrameworkTabs
-  of={CardStories.Interactive}
-  snippets={cardSnippets.Interactive}
-/>
-
-### Dashboard Tiles
-
-<Canvas of={CardStories.DashboardTiles} sourceState="none" />
-
-<FrameworkTabs
-  of={CardStories.DashboardTiles}
-  snippets={cardSnippets.DashboardTiles}
-  hideCustom
-/>
+<DemoCard title="Dashboard Tiles" of={CardStories.DashboardTiles} snippets={cardSnippets.DashboardTiles} hideCustom />
 
 ## API
 
@@ -114,3 +88,5 @@ For internal hairlines use `[divided]="true"` rather than dropping a `baps-divid
 - `interactive` adds `role="button"` and `tabindex="0"` to the host, plus a `focus-visible` outline ring — but does **not** add a click handler; bind your own `(click)` on the host.
 - With `interactive`, the whole card becomes one target for both mouse and keyboard (Enter/Space activate a native `role="button"` element per the browser's own handling) — don't also nest an unrelated interactive element (a button, a link) inside an interactive card, since that creates overlapping targets.
 - Projected slot elements (`<h2 card-title>`, `<span card-title>`) keep whatever semantic tag you give them — the slot only adds styling, so use a real heading level if the card title is structurally a heading.
+
+<PageNav />

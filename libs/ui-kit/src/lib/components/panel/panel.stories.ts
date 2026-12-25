@@ -32,6 +32,23 @@ export const Basic: Story = {
   }),
 };
 
+/**
+ * A volunteer's shift page: arrival instructions fold away once read, and
+ * the footer holds the one action the volunteer needs.
+ */
+export const Example: Story = {
+  render: () => ({
+    template: `<baps-panel header="Arrival instructions" [toggleable]="true" toggler="header">
+      <p style="margin:0">Report to the north gate by 5:30 PM on 3 May. Bring your seva badge; parking passes are at the welcome desk.</p>
+      <ng-template pTemplate="footer">
+        <div style="display:flex;justify-content:flex-end">
+          <baps-button label="Confirm attendance" size="small" />
+        </div>
+      </ng-template>
+    </baps-panel>`,
+  }),
+};
+
 /** PrimeNG "Toggleable": the icon folds the body. */
 export const Toggleable: Story = {
   render: () => ({

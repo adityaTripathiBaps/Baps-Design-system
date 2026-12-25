@@ -86,7 +86,44 @@ const R = {
       loading`, 'null'),
 };
 
+const CENTRE_EXAMPLE = `${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { BapsSelect } from '@org/ui-kit-react';
+
+const centres = ['Robbinsville', 'Edison', 'Atlanta', 'Chicago', 'Houston', 'Toronto'].map((c) => ({ label: c, value: c }));
+
+export function Example() {
+  return (
+    <>
+      <span id="centre-label">Centre</span>
+      <BapsSelect
+        ariaLabelledBy="centre-label"
+        options={centres}
+        placeholder="Choose a centre"
+        filter
+        filterPlaceholder="Search centres"
+      />
+    </>
+  );
+}`;
+
 export const selectSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: CENTRE_EXAMPLE,
+    next: `'use client';
+
+${CENTRE_EXAMPLE.replace('export function Example()', 'export default function Example()')}`,
+    primeng: `<span id="centre-label">Centre</span>
+<baps-select
+  ariaLabelledBy="centre-label"
+  appendTo="body"
+  [options]="centres"
+  placeholder="Choose a centre"
+  [filter]="true"
+  filterPlaceholder="Search centres"
+  [(ngModel)]="centre"
+/>`,
+  },
   Default: {
     react: EXAMPLE,
     next: `'use client';

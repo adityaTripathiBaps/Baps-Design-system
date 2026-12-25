@@ -115,7 +115,35 @@ export function Example() {
   return <BapsOrganizationChart value={regions} />;
 }`;
 
+const COMMITTEE = `[
+  {
+    label: 'Diwali festival committee',
+    expanded: true,
+    children: [
+      { label: 'Food and kitchen', expanded: true, children: [{ label: 'Cooking' }, { label: 'Serving' }] },
+      { label: 'Guest services', expanded: true, children: [{ label: 'Registration desk' }, { label: 'Parking' }] },
+      { label: 'Programme', expanded: true, children: [{ label: 'Stage' }, { label: 'Sound and lighting' }] },
+    ],
+  },
+];`;
+
+const EXAMPLE_REACT = `${SETUP}
+
+const committee: BapsOrganizationChartNode[] = ${COMMITTEE}
+
+export function Example() {
+  return <BapsOrganizationChart value={committee} collapsible />;
+}`;
+
 export const orgChartSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<baps-organization-chart [value]="committee" [collapsible]="true" />
+
+<!-- In the component: -->
+committee: TreeNode[] = ${COMMITTEE}`,
+  },
   Basic: {
     react: BASIC_REACT,
     next: next(BASIC_REACT),

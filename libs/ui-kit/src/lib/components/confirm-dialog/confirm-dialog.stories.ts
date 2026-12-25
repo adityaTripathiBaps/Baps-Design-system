@@ -120,6 +120,35 @@ export const Default: Story = {
   }),
 };
 
+/**
+ * Deleting an event from the events list: the dialog names the event and
+ * what goes with it, and the buttons say what each choice does.
+ */
+export const Example: Story = {
+  render: (args) => ({
+    props: {
+      ...args,
+      onHide: action('hide'),
+      open(svc: BapsConfirmationService) {
+        svc.confirm({
+          header: 'Delete this event?',
+          message: 'Yuva shibir on 3 May and its 96 registrations will be removed. This cannot be undone.',
+          icon: 'pi pi-exclamation-triangle',
+          acceptLabel: 'Delete event',
+          rejectLabel: 'Keep event',
+          acceptSeverity: 'danger',
+          rejectSeverity: 'secondary',
+        });
+      },
+    },
+    template: `
+      <baps-confirm-dialog-demo #demo [brand]="brand" (hide)="onHide()">
+        <baps-button label="Delete event" icon="trash" severity="danger" [brand]="brand" (click)="open(demo.svc)" />
+      </baps-confirm-dialog-demo>
+    `,
+  }),
+};
+
 export const DeleteConfirmation: Story = {
   name: 'Delete confirmation',
   render: (args) => ({

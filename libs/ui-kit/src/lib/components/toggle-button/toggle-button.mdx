@@ -1,14 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 
 import * as ToggleButtonStories from './toggle-button.stories';
 import { toggleButtonSnippets } from './toggle-button.snippets';
 
 <Meta of={ToggleButtonStories} />
 
-# ToggleButton
+<PageHeader title="ToggleButton" copyOf={ToggleButtonStories.Playground}>
+`baps-toggle-button` is a button that stays pressed: on or off, with a label and icon for each state.
+</PageHeader>
 
-`baps-toggle-button` is a button that stays pressed: on or off, with a label and icon for each state. It wraps PrimeNG's `p-togglebutton` ([primeng.dev/togglebutton](https://primeng.dev/togglebutton)) as a boolean form control. It has the kit button's size in each brand (MyBKY 36px pill, Sampark 32px with a 4px radius; small and large follow the button too). Pressed, it fills grey from kit tokens: MyBKY `#e4ecf1` (hover `#eff1f3`), Sampark `#e1e0e0` (hover `#f3f2f2`, the secondary button's hover). React and Next use `BapsToggleButton` from `@org/ui-kit-react`, which renders the same markup and shares the kit's toggle-button stylesheet.
+<DemoCard title="ToggleButton example" of={ToggleButtonStories.Example} snippets={toggleButtonSnippets.Example} />
+
+## Overview
+
+It wraps PrimeNG's `p-togglebutton` ([primeng.dev/togglebutton](https://primeng.dev/togglebutton)) as a boolean form control. It has the kit button's size in each brand (MyBKY 36px pill, Sampark 32px with a 4px radius; small and large follow the button too). Pressed, it fills grey from kit tokens: MyBKY `#e4ecf1` (hover `#eff1f3`), Sampark `#e1e0e0` (hover `#f3f2f2`, the secondary button's hover). React and Next use `BapsToggleButton` from `@org/ui-kit-react`, which renders the same markup and shares the kit's toggle-button stylesheet.
 
 For a setting that applies at once, prefer `baps-toggle-switch`. For one choice out of several, use `baps-segmented`.
 
@@ -20,51 +31,23 @@ For a setting that applies at once, prefer `baps-toggle-switch`. For one choice 
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={ToggleButtonStories.Playground} snippets={toggleButtonSnippets.Playground} />
 
-<Canvas of={ToggleButtonStories.Playground} sourceState="none" />
+<DemoCard title="Basic" of={ToggleButtonStories.Basic} snippets={toggleButtonSnippets.Basic} />
 
-<FrameworkTabs of={ToggleButtonStories.Playground} snippets={toggleButtonSnippets.Playground} />
-
-<Controls of={ToggleButtonStories.Playground} />
-
-### Basic
-
-<Canvas of={ToggleButtonStories.Basic} sourceState="none" />
-
-<FrameworkTabs of={ToggleButtonStories.Basic} snippets={toggleButtonSnippets.Basic} />
-
-### Customized
+<DemoCard title="Customized" of={ToggleButtonStories.Customized} snippets={toggleButtonSnippets.Customized}>
 
 `onLabel`, `offLabel`, `onIcon` and `offIcon` set each state; `iconPos` puts the icon on the right. `content` and `icon` templates replace them.
 
-<Canvas of={ToggleButtonStories.Customized} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={ToggleButtonStories.Customized} snippets={toggleButtonSnippets.Customized} />
+<DemoCard title="Sizes" of={ToggleButtonStories.Sizes} snippets={toggleButtonSnippets.Sizes} />
 
-### Sizes
+<DemoCard title="Invalid" of={ToggleButtonStories.Invalid} snippets={toggleButtonSnippets.Invalid} />
 
-<Canvas of={ToggleButtonStories.Sizes} sourceState="none" />
+<DemoCard title="Disabled" of={ToggleButtonStories.Disabled} snippets={toggleButtonSnippets.Disabled} />
 
-<FrameworkTabs of={ToggleButtonStories.Sizes} snippets={toggleButtonSnippets.Sizes} />
-
-### Invalid
-
-<Canvas of={ToggleButtonStories.Invalid} sourceState="none" />
-
-<FrameworkTabs of={ToggleButtonStories.Invalid} snippets={toggleButtonSnippets.Invalid} />
-
-### Disabled
-
-<Canvas of={ToggleButtonStories.Disabled} sourceState="none" />
-
-<FrameworkTabs of={ToggleButtonStories.Disabled} snippets={toggleButtonSnippets.Disabled} />
-
-### Reactive form
-
-<Canvas of={ToggleButtonStories.ReactiveForm} sourceState="none" />
-
-<FrameworkTabs of={ToggleButtonStories.ReactiveForm} snippets={toggleButtonSnippets.ReactiveForm} />
+<DemoCard centre title="Reactive form" of={ToggleButtonStories.ReactiveForm} snippets={toggleButtonSnippets.ReactiveForm} />
 
 ## Events
 
@@ -73,3 +56,5 @@ For a setting that applies at once, prefer `baps-toggle-switch`. For one choice 
 ## Accessibility
 
 PrimeNG renders a button with `aria-pressed`. When the label changes with the state, keep it meaningful in both (not just "Yes" / "No"), or set `ariaLabel` to the setting's name.
+
+<PageNav />

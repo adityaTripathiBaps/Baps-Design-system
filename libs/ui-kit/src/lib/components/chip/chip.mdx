@@ -1,14 +1,30 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as ChipStories from './chip.stories';
 import { chipSnippets } from './chip.snippets';
 
 <Meta of={ChipStories} />
 
-# Chip
-
+<PageHeader title="Chip" copyOf={ChipStories.Default}>
 A compact label for a selected value, a filter, or an entity. `baps-chip`
 wraps PrimeNG's `p-chip`.
+</PageHeader>
+
+<DemoCard
+  title="Chip example"
+  of={ChipStories.Example}
+  snippets={chipSnippets.Example}
+  hideCustom
+/>
+
+## Overview
 
 Figma calls this component **Badge** — MyBKY
 [22465:95582](https://www.figma.com/design/yY5bmcEifXbcCwhauoiy6Y/%F0%9F%9F%A2-MyBKY--Phase-1-?node-id=22465-95582),
@@ -62,59 +78,17 @@ one appears.
 
 ## Examples
 
-### Default
+<DemoCard controls title="Default" of={ChipStories.Default} snippets={chipSnippets.Default} hideCustom />
 
-<Canvas of={ChipStories.Default} sourceState="none" />
+<DemoCard title="With Icon" of={ChipStories.WithIcon} snippets={chipSnippets.WithIcon} hideCustom />
 
-<FrameworkTabs
-  of={ChipStories.Default}
-  snippets={chipSnippets.Default}
-  hideCustom
-/>
+<DemoCard title="Removable" of={ChipStories.Removable} snippets={chipSnippets.Removable} hideCustom />
 
-<Controls of={ChipStories.Default} />
-
-### With Icon
-
-<Canvas of={ChipStories.WithIcon} sourceState="none" />
-
-<FrameworkTabs
-  of={ChipStories.WithIcon}
-  snippets={chipSnippets.WithIcon}
-  hideCustom
-/>
-
-### Removable
-
-<Canvas of={ChipStories.Removable} sourceState="none" />
-
-<FrameworkTabs
-  of={ChipStories.Removable}
-  snippets={chipSnippets.Removable}
-  hideCustom
-/>
-
-### Group
-
-<Canvas of={ChipStories.Group} sourceState="none" />
-
-<FrameworkTabs
-  of={ChipStories.Group}
-  snippets={chipSnippets.Group}
-  hideCustom
-/>
+<DemoCard title="Group" of={ChipStories.Group} snippets={chipSnippets.Group} hideCustom />
 
 <BrandOnly brand="comparison">
 
-### Brands
-
-<Canvas of={ChipStories.Brands} sourceState="none" />
-
-<FrameworkTabs
-  of={ChipStories.Brands}
-  snippets={chipSnippets.Brands}
-  hideCustom
-/>
+<DemoCard title="Brands" of={ChipStories.Brands} snippets={chipSnippets.Brands} hideCustom />
 
 </BrandOnly>
 
@@ -185,3 +159,5 @@ the way PrimeNG does:
   `display: none` — so it stays in the tab order.
 - `disabled` suppresses the remove on hover as well as dimming the chip.
 - Colour is never the only channel — every chip keeps its label.
+
+<PageNav />

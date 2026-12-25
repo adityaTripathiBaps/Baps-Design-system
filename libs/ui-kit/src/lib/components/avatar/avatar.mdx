@@ -1,13 +1,31 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as AvatarStories from './avatar.stories';
 import { avatarSnippets } from './avatar.snippets';
 
 <Meta of={AvatarStories} />
 
-# Avatar
+<PageHeader title="Avatar" copyOf={AvatarStories.MyBkyPlayground}>
+Represents a user or entity as initials, an icon, or an image.
+</PageHeader>
 
-Represents a user or entity as initials, an icon, or an image. The BAPS wrapper components (`baps-avatar` and `baps-avatargroup`) wrap PrimeNG's `p-avatar` and `p-avatargroup` and theme them globally — this page documents that usage against the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`). This is a genuine cross-brand shape divergence: **MyBKY renders full circles** (`radius.mybky.pill`), while **Sampark uses `4px` bordered squares** in three type variants (Sampark Portal Figma node 13197:90187) — see `inconsistency-findings.mdx`. The Sampark skin renders live via `brand="sampark"` (per instance) or the Design system toolbar (whole preview).
+<DemoCard
+  title="Avatar example"
+  of={AvatarStories.Example}
+  snippets={avatarSnippets.Example}
+  hideCustom
+/>
+
+## Overview
+
+The BAPS wrapper components (`baps-avatar` and `baps-avatargroup`) wrap PrimeNG's `p-avatar` and `p-avatargroup` and theme them globally — this page documents that usage against the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`). This is a genuine cross-brand shape divergence: **MyBKY renders full circles** (`radius.mybky.pill`), while **Sampark uses `4px` bordered squares** in three type variants (Sampark Portal Figma node 13197:90187) — see `inconsistency-findings.mdx`. The Sampark skin renders live via `brand="sampark"` (per instance) or the Design system toolbar (whole preview).
 
 ## Usage
 
@@ -63,6 +81,8 @@ Represents a user or entity as initials, an icon, or an image. The BAPS wrapper 
 <Controls of={AvatarStories.SamparkPlayground} />
 </BrandOnly>
 
+<DemoCard title="Shapes" of={AvatarStories.Shapes} snippets={avatarSnippets.Shapes} hideCustom />
+
 <BrandOnly brand="mybky">
 
 Avatar wraps PrimeNG. The MyBKY initials example also has a standalone HTML/CSS
@@ -75,148 +95,60 @@ token-driven stylesheet. Sampark and the unshown variants remain Angular-only.
   hideCustom
 />
 
-### HTML/CSS Preview
+<DemoCard title="HTML/CSS Preview" of={AvatarStories.HtmlCss} />
 
-<Canvas of={AvatarStories.HtmlCss} />
+<DemoCard title="Types" of={AvatarStories.Types} snippets={avatarSnippets.Types} hideCustom />
 
-### Types
+<DemoCard title="HTML/CSS Types Preview" of={AvatarStories.HtmlCssTypes} />
 
-<Canvas of={AvatarStories.Types} />
-
-<FrameworkTabs
-  of={AvatarStories.Types}
-  snippets={avatarSnippets.Types}
-  hideCustom
-/>
-
-### HTML/CSS Types Preview
-
-<Canvas of={AvatarStories.HtmlCssTypes} />
-
-### Sizes
-
-<Canvas of={AvatarStories.Sizes} sourceState="none" />
-
-<FrameworkTabs
-  of={AvatarStories.Sizes}
-  snippets={avatarSnippets.Sizes}
-  hideCustom
-/>
+<DemoCard title="Sizes" of={AvatarStories.Sizes} snippets={avatarSnippets.Sizes} hideCustom />
 
 </BrandOnly>
 
 <BrandOnly brand="sampark">
 
-### Sampark Variants
+<DemoCard title="Sampark Variants" of={AvatarStories.SamparkVariants} snippets={avatarSnippets.SamparkVariants} hideCustom />
 
-<Canvas of={AvatarStories.SamparkVariants} sourceState="none" />
+<DemoCard title="Sampark Sizes" of={AvatarStories.SamparkSizes} snippets={avatarSnippets.SamparkSizes} hideCustom />
 
-<FrameworkTabs
-  of={AvatarStories.SamparkVariants}
-  snippets={avatarSnippets.SamparkVariants}
-  hideCustom
-/>
-
-### Sampark Sizes
-
-<Canvas of={AvatarStories.SamparkSizes} sourceState="none" />
-
-<FrameworkTabs
-  of={AvatarStories.SamparkSizes}
-  snippets={avatarSnippets.SamparkSizes}
-  hideCustom
-/>
-
-### Sampark Indicators
-
-<Canvas of={AvatarStories.SamparkIndicators} sourceState="none" />
-
-<FrameworkTabs
-  of={AvatarStories.SamparkIndicators}
-  snippets={avatarSnippets.SamparkIndicators}
-  hideCustom
-/>
+<DemoCard title="Sampark Indicators" of={AvatarStories.SamparkIndicators} snippets={avatarSnippets.SamparkIndicators} hideCustom />
 
 </BrandOnly>
 
-### Shapes
-
-<Canvas of={AvatarStories.Shapes} sourceState="none" />
-
-<FrameworkTabs
-  of={AvatarStories.Shapes}
-  snippets={avatarSnippets.Shapes}
-  hideCustom
-/>
-
 <BrandOnly brand="mybky">
 
-### Group
+<DemoCard title="Group" of={AvatarStories.MyBkyGroup} snippets={avatarSnippets.MyBkyGroup} hideCustom />
 
-<Canvas of={AvatarStories.MyBkyGroup} sourceState="none" />
-
-<FrameworkTabs
-  of={AvatarStories.MyBkyGroup}
-  snippets={avatarSnippets.MyBkyGroup}
-  hideCustom
-/>
-
-### Group Sizes
+<DemoCard centre title="Group Sizes" of={AvatarStories.MyBkyGroupSizes} snippets={avatarSnippets.MyBkyGroupSizes} hideCustom>
 
 A stack takes the size of its members: the overlap and the "+n" counter scale
 with them.
 
-<Canvas of={AvatarStories.MyBkyGroupSizes} sourceState="none" />
-
-<FrameworkTabs
-  of={AvatarStories.MyBkyGroupSizes}
-  snippets={avatarSnippets.MyBkyGroupSizes}
-  hideCustom
-/>
+</DemoCard>
 
 </BrandOnly>
 
 <BrandOnly brand="sampark">
 
-### Group
+<DemoCard title="Group" of={AvatarStories.SamparkGroup} snippets={avatarSnippets.SamparkGroup} hideCustom />
 
-<Canvas of={AvatarStories.SamparkGroup} sourceState="none" />
-
-<FrameworkTabs
-  of={AvatarStories.SamparkGroup}
-  snippets={avatarSnippets.SamparkGroup}
-  hideCustom
-/>
-
-### Group Sizes
+<DemoCard title="Group Sizes" of={AvatarStories.SamparkGroupSizes} snippets={avatarSnippets.SamparkGroupSizes} hideCustom>
 
 A stack takes the size of its members: the overlap and the "+n" counter scale
 with them.
 
-<Canvas of={AvatarStories.SamparkGroupSizes} sourceState="none" />
-
-<FrameworkTabs
-  of={AvatarStories.SamparkGroupSizes}
-  snippets={avatarSnippets.SamparkGroupSizes}
-  hideCustom
-/>
+</DemoCard>
 
 </BrandOnly>
 
 <BrandOnly brand="mybky">
 
-### Statuses
+<DemoCard centre title="Statuses" of={AvatarStories.MyBkyStatuses} snippets={avatarSnippets.MyBkyStatuses} hideCustom>
 
 The MyBKY status ring — online, away, busy, offline — drawn on the avatar
 rather than beside it.
 
-<Canvas of={AvatarStories.MyBkyStatuses} sourceState="none" />
-
-<FrameworkTabs
-  of={AvatarStories.MyBkyStatuses}
-  snippets={avatarSnippets.MyBkyStatuses}
-  hideCustom
-/>
+</DemoCard>
 
 </BrandOnly>
 
@@ -241,3 +173,5 @@ Inputs, outputs and their types, read from the component's own source.
 - An `image` avatar should carry meaningful alt text via the surrounding context or an `ariaLabel`; PrimeNG renders the image without an inherent `alt` describing the person.
 - Initials alone are ambiguous to screen-reader users — ensure the full name is available nearby (a tooltip, adjacent label, or `ariaLabel`).
 - Decorative-only avatars (e.g. a generic icon avatar next to an already-labeled name) should not add redundant announcements.
+
+<PageNav />

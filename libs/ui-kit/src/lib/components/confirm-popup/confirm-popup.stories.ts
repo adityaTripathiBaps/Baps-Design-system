@@ -70,6 +70,39 @@ class ConfirmPopupDemo {
   }
 }
 
+/** The Example story's host: one rota row whose Remove asks first. */
+@Component({
+  selector: 'baps-confirm-popup-example',
+  imports: [BapsConfirmPopup, BapsButton],
+  template: `
+    <baps-confirmpopup />
+    <div style="display:flex;gap:var(--space-3);align-items:center;justify-content:space-between;max-width:28rem;padding:var(--space-12) 0">
+      @if (removed) {
+        <span>Ravi Joshi was removed from the rota.</span>
+      } @else {
+        <span>Ravi Joshi · Parking · Saturday</span>
+        <baps-button label="Remove" severity="danger" [outlined]="true" (click)="remove($event)" />
+      }
+    </div>
+  `,
+})
+class ConfirmPopupExample {
+  private readonly svc = inject(BapsConfirmationService);
+  removed = false;
+
+  remove(event: Event): void {
+    this.svc.confirm({
+      target: event.currentTarget,
+      message: "Remove Ravi Joshi from Saturday's parking rota?",
+      icon: 'pi pi-exclamation-triangle',
+      acceptLabel: 'Remove',
+      rejectLabel: 'Keep',
+      acceptSeverity: 'danger',
+      accept: () => (this.removed = true),
+    });
+  }
+}
+
 const meta: Meta<BapsConfirmPopup> = {
   title: 'Components/Molecules/ConfirmPopup',
   id: 'components-confirmpopup',
@@ -80,7 +113,7 @@ const meta: Meta<BapsConfirmPopup> = {
     // The toolbar's Design-system toggle drives brand through the page scope.
     brand: { control: false },
   },
-  decorators: [moduleMetadata({ imports: [ConfirmPopupDemo] })],
+  decorators: [moduleMetadata({ imports: [ConfirmPopupDemo, ConfirmPopupExample] })],
 };
 export default meta;
 type Story = StoryObj;
@@ -91,6 +124,14 @@ export const Basic: Story = {
   render: (args) => ({ props: args, template: `<baps-confirm-popup-demo [defaultFocus]="defaultFocus" />` }),
   // Only defaultFocus is live here: the popup itself is configured per call, in confirm({ … }).
   parameters: { controls: { include: ['defaultFocus'] } },
+};
+
+/**
+ * Taking a volunteer off a seva rota: a small, reversible-looking click that
+ * is not, so the popup asks right at the button and names who goes.
+ */
+export const Example: Story = {
+  render: () => ({ template: `<baps-confirm-popup-example />` }),
 };
 
 /** PrimeNG "Template": a second popup with its own `key` and a content template (the Assign button). */

@@ -27,7 +27,53 @@ export type { SnippetSet };
 
 const SETUP = setupFor('toast', false, '@org/ui-kit-react/styles');
 
+const EXAMPLE_REACT = `${SETUP}
+
+import { BapsButton, BapsToastProvider, useToast } from '@org/ui-kit-react';
+
+function SaveEventButton() {
+  const toast = useToast();
+
+  return (
+    <BapsButton
+      label="Save event"
+      onClick={() =>
+        toast.show({
+          severity: 'success',
+          summary: 'Event saved',
+          detail: 'Yuva Sabha on 3 May 2026 is now visible to members.',
+        })
+      }
+    />
+  );
+}
+
+export function Example() {
+  return (
+    <BapsToastProvider>
+      <SaveEventButton />
+    </BapsToastProvider>
+  );
+}`;
+
 export const toastSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: a Save button and its confirmation.
+  Example: {
+    primeng: `<baps-button label="Save event" (click)="save()" />
+<baps-toast />
+
+<!-- On the component, with MessageService provided at the root:
+     save() {
+       this.messageService.add({
+         severity: 'success',
+         summary: 'Event saved',
+         detail: 'Yuva Sabha on 3 May 2026 is now visible to members.',
+       });
+     } -->`,
+    react: EXAMPLE_REACT,
+    next: `'use client';\n\n${EXAMPLE_REACT.replace('export function Example(', 'export default function Example(')}`,
+  },
+
   // One container, pushed from anywhere.
   Default: {
     primeng: `<baps-toast />

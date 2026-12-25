@@ -53,10 +53,158 @@
   :root[data-baps-brand] #storybook-explorer-tree .sidebar-item[data-selected='true'] {
     background: var(--baps-chrome-selected-bg) !important;
     color: var(--baps-chrome-selected-text) !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
   }
 
   :root[data-baps-brand] #storybook-explorer-tree .sidebar-item[data-selected='true'] :is(a, span, svg) {
     color: var(--baps-chrome-selected-text) !important;
   }
+</style>
+<!--
+  Untitled UI docs-site pass (2026-12-24), measured against
+  untitledui.com/react/docs at 1440px: sidebar header is one 56px row with a
+  the BAPS logo as before (user decision 2026-12-24); group headings are sentence case 13px/600 with no
+  tracking; items are 14px/500 on a 32px row, radius 6px, with no type icon;
+  groups are split by a dotted hairline; the toolbar is a 56px header.
+  Colours come from --baps-chrome-* (manager.tsx ThemeSync), never literals,
+  and every rule is gated on [data-baps-brand] so Storybook's own styles stand
+  until ThemeSync has run.
+-->
+<style>
+  /* Group headings: "Getting started", not GETTING STARTED. */
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-subheading[data-nodetype='root'],
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-subheading[data-nodetype='root'] button {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--baps-chrome-text);
+  }
+
+  /* A dotted hairline above every group but the first, as Untitled UI splits
+     Documentation / Resources / Base components. */
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-subheading[data-nodetype='root']:not(:first-of-type) {
+    border-top: 1px dashed var(--baps-chrome-border);
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-item {
+    min-height: 2rem;
+    border-radius: var(--baps-chrome-radius-sm);
+    font-weight: 500;
+    color: var(--baps-chrome-text-secondary);
+  }
+
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-item[data-selected='false']:hover {
+    /* Half the selected fill: hover was the same grey as the selected item,
+       so the two could not be told apart. */
+    background: color-mix(in srgb, var(--baps-chrome-selected-bg) 55%, transparent);
+    color: var(--baps-chrome-text);
+  }
+
+  /* No document / component / story glyph in front of each entry. Folder
+     chevrons (the group expanders) are a separate element and stay. */
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-item :is(svg[type='document'], svg[type='component'], svg[type='story'], svg[type='folder'], svg[type='group']) {
+    display: none;
+  }
+
+  /* Toolbar as a 56px page header. */
+  /* One indent and one weight for every page link. A page nested under a
+     group (Atoms › Button) sat 40px in, a top-level page 22px, and groups
+     were 400 against the pages' 500: three indents and two weights in one
+     list. Groups now read as small labels and every page lines up under
+     them at the same x. */
+  /* 16px puts a page's text at the same x as a chevron row's text (8px
+     padding + 14px chevron): Storybook keeps a 6px gap for the type icon
+     hidden above, which left pages 6px right of their group label. */
+  /* The link fills the 32px pill and centres its text in it: left alone it
+     was 26px tall at the top of the row, so the text sat 3px high. */
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-item:is([data-nodetype='document'], [data-nodetype='story']) > a {
+    display: flex !important;
+    align-items: center;
+    min-height: 2rem;
+    padding-block: 0 !important;
+    padding-left: 2px !important;
+  }
+
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-item:is([data-nodetype='component'], [data-nodetype='group']) > button {
+    min-height: 2rem;
+    padding-block: 0 !important;
+  }
+
+  /* Geometry measured on untitledui.com at 1440px: every row is a pill from
+     x=20 to x=227 with its text 8px in, at x=28, headings included. The
+     tree's own 12px inset plus 8px either side gives exactly that. */
+  :root[data-baps-brand] #storybook-explorer-tree :is(.sidebar-item, .sidebar-subheading[data-nodetype='root']) {
+    margin-inline: 8px;
+  }
+
+  /* Section heading: text on the rows' line, collapse chevron at the right
+     end. Storybook's separate expand-all control has no counterpart there. */
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-subheading[data-nodetype='root'] > button[data-action='collapse-root'] {
+    display: flex !important;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 2rem;
+    padding: 0 8px !important;
+  }
+
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-subheading[data-nodetype='root'] > [data-action='expand-all'] {
+    display: none !important;
+  }
+
+  /* A group (Atoms, Molecules) is a section label, as on untitledui.com:
+     small semibold text on the pages' own text line, chevron at the right
+     end of the row instead of hanging in the gutter, and a step of room
+     above so it separates the run of pages before it. */
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-item[data-nodetype='group'] {
+    margin-top: 0.75rem;
+  }
+
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-item[data-nodetype='group'] > button {
+    display: flex !important;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    color: var(--baps-chrome-text-secondary) !important;
+  }
+
+  /* A page with sub-stories (Colour, Typography, Icons) reads as a page:
+     normal weight, text on the same line, chevron at the right like a group's. */
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-item[data-nodetype='component'] {
+    font-weight: 500;
+  }
+
+  :root[data-baps-brand] #storybook-explorer-tree .sidebar-item[data-nodetype='component'] > button {
+    display: flex !important;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  :root[data-baps-brand] .sb-bar {
+    min-height: 3.5rem;
+    border-bottom: 1px solid var(--baps-chrome-border);
+    box-shadow: none;
+  }
+
+  :root[data-baps-brand] .sb-bar > div {
+    min-height: 3.5rem;
+  }
+</style>
+<style>
+  /* Breadcrumb (manager.tsx). order:-1 puts it before Storybook's own tools in
+     the same flex row, so it reads first, as on untitledui.com. */
+  /* Breadcrumb styles live in manager.tsx, beside the component. */
 </style>

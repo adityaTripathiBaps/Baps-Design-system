@@ -58,6 +58,33 @@ export const Playground: Story = {
   }),
 };
 
+const events = [
+  { name: 'Yuva shibir', date: '3 May', place: 'Sarangpur' },
+  { name: 'Bal Sabha annual day', date: '10 May', place: 'Robbinsville' },
+  { name: 'Mahila sammelan', date: '17 May', place: 'Leicester' },
+  { name: 'Annakut darshan', date: '24 May', place: 'Atlanta' },
+  { name: 'Seva day', date: '31 May', place: 'Nairobi' },
+];
+
+/**
+ * The "Upcoming events" strip on a member's home screen: three at a time,
+ * stepping one event per arrow press.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { events, responsiveOptions },
+    template: `<baps-carousel [value]="events" [numVisible]="3" [numScroll]="1" [responsiveOptions]="responsiveOptions">
+        <ng-template pTemplate="header"><h3 style="margin:0 0 0.5rem">Upcoming events</h3></ng-template>
+        <ng-template pTemplate="item" let-event>
+          <div style="margin:0.5rem;padding:1rem;border:1px solid var(--p-content-border-color);border-radius:0.5rem">
+            <div style="font-weight:var(--font-weight-bold)">{{ event.name }}</div>
+            <div>{{ event.date }} · {{ event.place }}</div>
+          </div>
+        </ng-template>
+      </baps-carousel>`,
+  }),
+};
+
 /** PrimeNG "Basic": three products at a time, fewer on narrow screens. */
 export const Basic: Story = {
   render: () => ({

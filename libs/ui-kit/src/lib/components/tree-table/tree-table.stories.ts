@@ -148,6 +148,78 @@ export const Default: Story = {
   }),
 };
 
+const SEVA_TEAMS = [
+  {
+    key: 'kitchen',
+    data: { name: 'Kitchen', volunteers: 24, lead: 'Nilesh Patel', status: 'Staffed' },
+    expanded: true,
+    children: [
+      { key: 'kitchen-prep', data: { name: 'Prep', volunteers: 14, lead: 'Anjali Shah', status: 'Staffed' } },
+      { key: 'kitchen-serving', data: { name: 'Serving', volunteers: 10, lead: 'Hiren Desai', status: 'Staffed' } },
+    ],
+  },
+  {
+    key: 'parking',
+    data: { name: 'Parking', volunteers: 8, lead: 'Rakesh Amin', status: 'Short by 4' },
+    children: [
+      { key: 'parking-a', data: { name: 'Lot A', volunteers: 5, lead: 'Rakesh Amin', status: 'Staffed' } },
+      { key: 'parking-b', data: { name: 'Lot B', volunteers: 3, lead: 'Mehul Joshi', status: 'Short by 4' } },
+    ],
+  },
+];
+
+/** Seva teams for a festival day: departments open into teams, so a coordinator can see where volunteers are short. */
+export const Example: Story = {
+  render: () => ({
+    props: { teams: SEVA_TEAMS },
+    template: `
+      <baps-tree-table #tt [value]="teams" dataKey="key">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Seva team</th>
+            <th>Volunteers</th>
+            <th>Lead</th>
+            <th>Status</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+          <tr [attr.aria-expanded]="tt.isLeaf(rowNode) ? null : tt.isExpanded(rowNode)">
+            <td>
+              <span style="display:inline-flex; align-items:center; gap:0.25rem"
+                    [style.padding-left.rem]="rowNode.level * 1.25">
+                @if (tt.isLeaf(rowNode)) {
+                  <span style="width:1.75rem" aria-hidden="true"></span>
+                } @else {
+                  <button
+                    type="button"
+                    class="p-treetable-node-toggle-button"
+                    [attr.aria-expanded]="tt.isExpanded(rowNode)"
+                    [attr.aria-label]="(tt.isExpanded(rowNode) ? 'Collapse ' : 'Expand ') + rowData.name"
+                    (click)="tt.toggle(rowNode, $event)"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"
+                         [style.transform]="tt.isExpanded(rowNode) ? 'rotate(90deg)' : 'none'"
+                         style="transition:transform 120ms ease">
+                      <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                }
+                {{ rowData.name }}
+              </span>
+            </td>
+            <td>{{ rowData.volunteers }}</td>
+            <td>{{ rowData.lead }}</td>
+            <td>
+              <baps-tag [value]="rowData.status" [severity]="rowData.status === 'Staffed' ? 'success' : 'warn'" />
+            </td>
+          </tr>
+        </ng-template>
+      </baps-tree-table>
+    `,
+  }),
+};
+
 /** The empty state, which a hierarchy hits more often than a flat list does. */
 export const Empty: Story = {
   render: (args) => ({

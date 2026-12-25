@@ -1,14 +1,24 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { menuItemSnippets } from './menu-item.snippets';
 
 <Meta of={MenuItemStories} />
 
 import * as MenuItemStories from './menu-item.stories';
 
-# Menu Item
-
+<PageHeader title="Menu Item" copyOf={MenuItemStories.MenuItemPlayground}>
 `baps-menu-item` is the base selectable row used inside menus, listbox panels and the users dropdown: an optional avatar or icon, a title, an optional subtitle, and the selected / disabled / danger treatments that go with them.
+</PageHeader>
+
+<DemoCard title="Menu item example" of={MenuItemStories.Example} snippets={menuItemSnippets.Example} hideCustom />
+
+## Overview
 
 It is a **molecule**, not an atom — it composes `baps-avatar` with its own two-line text block, and is the shared row every panel in the library renders.
 
@@ -26,24 +36,17 @@ It is a **molecule**, not an atom — it composes `baps-avatar` with its own two
 
 ## Examples
 
-### Playground
-
-<Canvas of={MenuItemStories.MenuItemPlayground} />
-<Controls of={MenuItemStories.MenuItemPlayground} />
+<DemoCard title="Menu item playground" of={MenuItemStories.MenuItemPlayground} controls />
 
 <BrandOnly brand="sampark">
 
-### All Variants
-
-<Canvas of={MenuItemStories.AllVariants} />
+<DemoCard title="All Variants" of={MenuItemStories.AllVariants} />
 
 </BrandOnly>
 
 <BrandOnly brand="mybky">
 
-### All Variants (MyBKY)
-
-<Canvas of={MenuItemStories.AllVariantsMyBKY} />
+<DemoCard title="All Variants (MyBKY)" of={MenuItemStories.AllVariantsMyBKY} />
 
 </BrandOnly>
 
@@ -75,3 +78,5 @@ A click on a projected control also reaches the row. Stop propagation in the app
 - Selection is exposed through `aria-selected` / `aria-checked`, not through the highlight alone.
 - `disabled` removes the row from the tab order as well as dimming it — a dimmed-but-focusable row is the failure mode this avoids.
 - The avatar is decorative and carries `aria-hidden`; the title and subtitle are the announced content.
+
+<PageNav />

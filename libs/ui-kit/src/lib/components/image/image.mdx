@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as ImageStories from './image.stories';
@@ -6,9 +11,15 @@ import { imageSnippets } from './image.snippets';
 
 <Meta of={ImageStories} />
 
-# Image
+<PageHeader title="Image" copyOf={ImageStories.Playground}>
+`baps-image` shows an image that can open a full-screen preview with zoom and rotate.
+</PageHeader>
 
-`baps-image` shows an image that can open a full-screen preview with zoom and rotate. It wraps PrimeNG's `p-image` ([primeng.dev/image](https://primeng.dev/image)). The preview mask and toolbar come from the preset.
+<DemoCard title="Image example" of={ImageStories.Example} snippets={imageSnippets.Example} hideCustom />
+
+## Overview
+
+It wraps PrimeNG's `p-image` ([primeng.dev/image](https://primeng.dev/image)). The preview mask and toolbar come from the preset.
 
 Without `preview` it is an ordinary `<img>`; use it only when people need to look closer, such as an uploaded document or a photo.
 
@@ -25,42 +36,19 @@ Without `preview` it is an ordinary `<img>`; use it only when people need to loo
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={ImageStories.Playground} snippets={imageSnippets.Playground} />
 
-<Canvas of={ImageStories.Playground} sourceState="none" />
+<DemoCard title="Basic" of={ImageStories.Basic} snippets={imageSnippets.Basic} />
 
-<FrameworkTabs of={ImageStories.Playground} snippets={imageSnippets.Playground} />
+<DemoCard title="Preview" of={ImageStories.Preview} snippets={imageSnippets.Preview} />
 
-<Controls of={ImageStories.Playground} />
-
-### Basic
-
-<Canvas of={ImageStories.Basic} />
-
-<FrameworkTabs of={ImageStories.Basic} snippets={imageSnippets.Basic} />
-
-### Preview
-
-<Canvas of={ImageStories.Preview} />
-
-<FrameworkTabs of={ImageStories.Preview} snippets={imageSnippets.Preview} />
-
-### Preview image
+<DemoCard title="Preview image" of={ImageStories.PreviewImage} snippets={imageSnippets.PreviewImage}>
 
 `previewImageSrc` loads a larger file only for the preview.
 
-<Canvas of={ImageStories.PreviewImage} />
+</DemoCard>
 
-<FrameworkTabs
-  of={ImageStories.PreviewImage}
-  snippets={imageSnippets.PreviewImage}
-/>
-
-### Template
-
-<Canvas of={ImageStories.Template} />
-
-<FrameworkTabs of={ImageStories.Template} snippets={imageSnippets.Template} />
+<DemoCard title="Template" of={ImageStories.Template} snippets={imageSnippets.Template} />
 
 ## Inputs, events and templates
 
@@ -69,3 +57,5 @@ Without `preview` it is an ordinary `<img>`; use it only when people need to loo
 ## Accessibility
 
 Always set `alt`; leave it empty only for decoration. With `preview`, PrimeNG puts a real `<button>` over the image, and the preview is a `role="dialog"` with a focus trap that Escape closes. The toolbar buttons take their names from PrimeNG's translation (`aria.zoomImage`, `aria.rotateRight`…); set those through `providePrimeNG({ translation })` if the app is not in English.
+
+<PageNav />

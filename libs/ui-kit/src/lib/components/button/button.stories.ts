@@ -170,6 +170,23 @@ type SpyStory = StoryObj<
 export const Playground: Story = {};
 
 /**
+ * The docs page's opening example: one real decision, three weights. A
+ * destructive action, a safe secondary and the primary step, the way a form
+ * footer or a review screen actually lays them out.
+ */
+export const Example: Story = {
+  render: () => ({
+    template: `
+      <div style="display:flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+        <baps-button label="Delete event" icon="trash" severity="danger" />
+        <baps-button label="Save draft" severity="secondary" [outlined]="true" />
+        <baps-button label="Publish" icon="pi pi-check" severity="primary" />
+      </div>
+    `,
+  }),
+};
+
+/**
  * The 6 variants defined in Figma node 22465:93605 (MyBKY Component
  * Library, Button component set): Primary, Secondary, Danger, Warning,
  * Primary Ghost, Secondary Ghost. PrimeNG has no "warning" severity name —

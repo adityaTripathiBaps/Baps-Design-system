@@ -65,6 +65,27 @@ type Story = StoryObj<ChipsInputArgs>;
 /** Enter commits free text; the configured separator does the same. */
 export const Default: Story = {};
 
+/**
+ * Tagging a new event so members can find it later: type a tag, press Enter
+ * or a comma, and it joins the list.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { tags: ['Yuva', 'Outdoor'] },
+    template: `
+      <div style="display:grid; gap:var(--space-1); max-width:24rem">
+        <span id="chips-input-example-label">Event tags</span>
+        <baps-chips-input
+          aria-labelledby="chips-input-example-label"
+          [(ngModel)]="tags"
+          placeholder="Add a tag"
+          separator=","
+        />
+      </div>
+    `,
+  }),
+};
+
 /** A semicolon can commit values when commas are meaningful to the content. */
 export const CustomSeparator: Story = {
   args: { separator: ';' },

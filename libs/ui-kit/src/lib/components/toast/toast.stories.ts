@@ -74,6 +74,33 @@ class ToastDemo {
 }
 
 /**
+ * The page's opening example: one Save button on an event form, and the
+ * confirmation it pushes. Same host pattern as ToastDemo, because something
+ * has to inject MessageService. Nothing shows until the button is clicked.
+ */
+@Component({
+  selector: 'baps-toast-save-demo',
+  imports: [BapsToast, BapsButton],
+  template: `
+    <div style="padding:1.5rem">
+      <baps-button label="Save event" (click)="save()" />
+    </div>
+    <baps-toast />
+  `,
+})
+class ToastSaveDemo {
+  private readonly messages = inject(MessageService);
+
+  save(): void {
+    this.messages.add({
+      severity: 'success',
+      summary: 'Event saved',
+      detail: 'Yuva Sabha on 3 May 2026 is now visible to members.',
+    });
+  }
+}
+
+/**
  * Toast — transient notifications, rendered once near the app root.
  *
  * This wrapper takes no content. Messages arrive through PrimeNG's
@@ -153,6 +180,12 @@ type Story = StoryObj<BapsToast>;
 
 /** Click a button to push a message of that severity. */
 export const Default: Story = {};
+
+/** An organiser saves an event and gets a short confirmation. Click Save event. */
+export const Example: Story = {
+  decorators: [moduleMetadata({ imports: [ToastSaveDemo] })],
+  render: () => ({ template: `<baps-toast-save-demo />` }),
+};
 
 /**
  * The toast is portalled: PrimeNG renders it at the document root, outside

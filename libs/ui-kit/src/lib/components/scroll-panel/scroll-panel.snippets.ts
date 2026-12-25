@@ -19,7 +19,50 @@ const set = (react: string, primeng: string): SnippetSet => ({ react, next: next
 
 const LINES = `const lines = Array.from({ length: 14 }, (_, i) => \`Visit \${i + 1}: the family was at home.\`);`;
 
+const AGENDA = `const agenda = [
+  { time: '6:00 AM', what: 'Mangla aarti' },
+  { time: '7:00 AM', what: 'Breakfast' },
+  { time: '8:00 AM', what: 'Morning sabha' },
+  { time: '10:00 AM', what: 'Group discussions' },
+  { time: '12:30 PM', what: 'Lunch' },
+  { time: '2:00 PM', what: 'Seva in teams' },
+  { time: '4:00 PM', what: 'Sports' },
+  { time: '6:00 PM', what: 'Evening aarti' },
+  { time: '7:00 PM', what: 'Dinner' },
+  { time: '8:00 PM', what: 'Closing sabha' },
+];`;
+
 export const scrollPanelSnippets: Record<string, SnippetSet> = {
+  Example: set(
+    `${SETUP}
+
+${AGENDA}
+
+export function Example() {
+  return (
+    <div style={{ display: 'grid', gap: 'var(--space-2)', maxWidth: '28rem' }}>
+      <strong>Schedule for 3 May</strong>
+      <BapsScrollPanel style={{ height: '12rem' }}>
+        {agenda.map((a) => (
+          <div key={a.time} style={{ display: 'flex', gap: 'var(--space-3)' }}>
+            <span style={{ minWidth: '5rem' }}>{a.time}</span>
+            <span>{a.what}</span>
+          </div>
+        ))}
+      </BapsScrollPanel>
+    </div>
+  );
+}`,
+    `<strong>Schedule for 3 May</strong>
+<baps-scrollpanel style="height: 12rem">
+  @for (a of agenda; track a.time) {
+    <div style="display:flex; gap:var(--space-3)">
+      <span style="min-width:5rem">{{ a.time }}</span>
+      <span>{{ a.what }}</span>
+    </div>
+  }
+</baps-scrollpanel>`,
+  ),
   Playground: set(
     `${SETUP}
 

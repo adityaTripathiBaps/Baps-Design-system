@@ -1,13 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as ToolbarStories from './toolbar.stories';
 import { toolbarSnippets } from './toolbar.snippets';
 
 <Meta of={ToolbarStories} />
 
-# Toolbar
+<PageHeader title="Toolbar" copyOf={ToolbarStories.Playground}>
+Sampark page-level toolbar: title on the left, search/actions on the right — one row, two zones.
+</PageHeader>
 
-Sampark page-level toolbar: title on the left, search/actions on the right — one row, two zones. `baps-toolbar` wraps PrimeNG v21's `p-toolbar` using its real `start`/`end` template contract (`<p-toolbar><ng-template #start>…<ng-template #end>…`).
+<DemoCard centre="host" title="Toolbar example" of={ToolbarStories.Example} snippets={toolbarSnippets.Example} hideCustom />
+
+## Overview
+
+`baps-toolbar` wraps PrimeNG v21's `p-toolbar` using its real `start`/`end` template contract (`<p-toolbar><ng-template #start>…<ng-template #end>…`).
 
 ## Usage
 
@@ -24,27 +36,16 @@ Sampark page-level toolbar: title on the left, search/actions on the right — o
 
 ## Examples
 
-### Playground
-
-<Canvas of={ToolbarStories.Playground} />
-
-<Controls of={ToolbarStories.Playground} />
-
-### List Page
+<DemoCard title="List Page" of={ToolbarStories.SamparkListPage} snippets={toolbarSnippets.SamparkListPage}>
 
 The SPM Templates list toolbar: title on the left; search, vertical dividers,
 Add, a badged Filter and Sort on the right.
 
-<Canvas of={ToolbarStories.SamparkListPage} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs
-  of={ToolbarStories.SamparkListPage}
-  snippets={toolbarSnippets.SamparkListPage}
-/>
+<DemoCard title="Playground" of={ToolbarStories.Playground} controls />
 
-### Search Only
-
-<Canvas of={ToolbarStories.SearchOnly} />
+<DemoCard centre="host" title="Search only" of={ToolbarStories.SearchOnly} />
 
 ## API
 
@@ -70,3 +71,5 @@ Inputs, outputs and their types, read from the component's own source.
 - The title renders as a literal `<h1>` — if the hosting page already has its own top-level `<h1>`, using `baps-toolbar` a second time on that page produces two `h1`s; check the surrounding page structure before assuming this is always correct.
 - Icon-only buttons in the left/right slots (region switcher, filter, sort in `Playground`) all carry `ariaLabel` in the stories — follow that pattern for any new icon-only toolbar action.
 - The search input (see stories and the code example below) always pairs `placeholder` with an `aria-label` — placeholder text alone is not a reliable accessible name for screen readers. Do the same for any projected search input.
+
+<PageNav />

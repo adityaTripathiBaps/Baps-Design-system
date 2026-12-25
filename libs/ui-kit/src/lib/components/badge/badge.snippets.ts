@@ -26,6 +26,64 @@ const SETUP = `${setupFor('badge', false, '@org/ui-kit-react/styles')}
 import { BapsBadge, BapsButton, BapsOverlayBadge } from '@org/ui-kit-react';`;
 
 export const badgeSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: queue counts in a coordinator's sidebar.
+  Example: {
+    primeng: `<div style="display: flex; flex-direction: column; gap: 12px; width: 16rem;">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <span>Pending approvals</span>
+    <baps-badge value="12" severity="danger" />
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <span>Assigned to me</span>
+    <baps-badge value="3" severity="info" />
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <span>Completed this week</span>
+    <baps-badge value="28" severity="success" />
+  </div>
+</div>`,
+    react: `${SETUP}
+
+const QUEUES = [
+  { label: 'Pending approvals', count: 12, severity: 'danger' },
+  { label: 'Assigned to me', count: 3, severity: 'info' },
+  { label: 'Completed this week', count: 28, severity: 'success' },
+] as const;
+
+export function Example() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '16rem' }}>
+      {QUEUES.map((q) => (
+        <div key={q.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>{q.label}</span>
+          <BapsBadge value={q.count} severity={q.severity} />
+        </div>
+      ))}
+    </div>
+  );
+}`,
+    next: `${SETUP}
+
+const QUEUES = [
+  { label: 'Pending approvals', count: 12, severity: 'danger' },
+  { label: 'Assigned to me', count: 3, severity: 'info' },
+  { label: 'Completed this week', count: 28, severity: 'success' },
+] as const;
+
+export default function Example() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '16rem' }}>
+      {QUEUES.map((q) => (
+        <div key={q.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>{q.label}</span>
+          <BapsBadge value={q.count} severity={q.severity} />
+        </div>
+      ))}
+    </div>
+  );
+}`,
+  },
+
   Playground: {
     primeng: `<baps-badge value="8" />`,
     react: `${SETUP}

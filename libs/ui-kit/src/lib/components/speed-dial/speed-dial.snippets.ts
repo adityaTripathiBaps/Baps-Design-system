@@ -173,7 +173,35 @@ export function Example() {
   );
 }`;
 
+const EXAMPLE_REACT = `${SETUP}
+
+const items: BapsSpeedDialItem[] = [
+  { label: 'Mark attendance', icon: 'pi pi-check-square', tooltipOptions: { tooltipLabel: 'Mark attendance', tooltipPosition: 'left' } },
+  { label: 'Scan badge', icon: 'pi pi-qrcode', tooltipOptions: { tooltipLabel: 'Scan badge', tooltipPosition: 'left' } },
+  { label: 'Report an issue', icon: 'pi pi-flag', tooltipOptions: { tooltipLabel: 'Report an issue', tooltipPosition: 'left' } },
+];
+
+// The dial is absolutely placed: give its container position: relative and a height.
+export function Example() {
+  return (
+    <div style={{ position: 'relative', height: '22rem' }}>
+      <BapsSpeedDial model={items} direction="up" ariaLabel="Gate actions" style={{ position: 'absolute', right: 0, bottom: 0 }} />
+    </div>
+  );
+}`;
+
 export const speedDialSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<!-- items: MenuItem[] = [ { label: 'Mark attendance', icon: 'pi pi-check-square', tooltipOptions: { tooltipLabel: 'Mark attendance', tooltipPosition: 'left' } }, { label: 'Scan badge', icon: 'pi pi-qrcode', tooltipOptions: { tooltipLabel: 'Scan badge', tooltipPosition: 'left' } }, { label: 'Report an issue', icon: 'pi pi-flag', tooltipOptions: { tooltipLabel: 'Report an issue', tooltipPosition: 'left' } }, ] -->
+<baps-speed-dial
+  [model]="items"
+  direction="up"
+  ariaLabel="Gate actions"
+  [style]="{ position: 'absolute', right: 0, bottom: 0 }"
+/>`,
+  },
   Playground: {
     react: PLAYGROUND_REACT,
     next: next(PLAYGROUND_REACT),

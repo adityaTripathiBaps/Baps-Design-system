@@ -1,13 +1,22 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as DatePickerStories from './datepicker.stories';
 import { datepickerSnippets } from './datepicker.snippets';
 
 <Meta of={DatePickerStories} />
 
-# DatePicker
-
+<PageHeader title="DatePicker" copyOf={DatePickerStories.Default}>
 A date or date-range picker. `baps-datepicker` wraps PrimeNG’s `p-datepicker` and implements `ControlValueAccessor`.
+</PageHeader>
+
+<DemoCard centre title="DatePicker example" of={DatePickerStories.Example} snippets={datepickerSnippets.Example} />
 
 ## Usage
 
@@ -22,79 +31,35 @@ needs no per-instance attribute at all.
 
 ## Examples
 
-### Default
-
-<Canvas of={DatePickerStories.Default} sourceState="none" />
-
-<FrameworkTabs
-  of={DatePickerStories.Default}
-  snippets={datepickerSnippets.Default}
-/>
-
-<Controls of={DatePickerStories.Default} />
+<DemoCard centre controls title="Default" of={DatePickerStories.Default} snippets={datepickerSnippets.Default} />
 
 <BrandOnly brand="sampark">
 
-### Sampark Today
+<DemoCard title="Sampark Today" of={DatePickerStories.SamparkToday} snippets={datepickerSnippets.SamparkToday}>
 
 Sampark marks today with a solid primary fill and white text. No value is bound, so the calendar opens on the current month with today in view.
 
-<Canvas of={DatePickerStories.SamparkToday} sourceState="none" />
-
-<FrameworkTabs of={DatePickerStories.SamparkToday} snippets={datepickerSnippets.SamparkToday} />
+</DemoCard>
 
 </BrandOnly>
 
-### Range
-
-<Canvas of={DatePickerStories.Range} sourceState="none" />
-
-<FrameworkTabs
-  of={DatePickerStories.Range}
-  snippets={datepickerSnippets.Range}
-/>
+<DemoCard centre title="Range" of={DatePickerStories.Range} snippets={datepickerSnippets.Range} />
 
 <BrandOnly brand="mybky">
 
-### Range My BKY
-
-<Canvas of={DatePickerStories.RangeMyBKY} sourceState="none" />
-
-<FrameworkTabs
-  of={DatePickerStories.RangeMyBKY}
-  snippets={datepickerSnippets.RangeMyBKY}
-/>
+<DemoCard centre title="Range My BKY" of={DatePickerStories.RangeMyBKY} snippets={datepickerSnippets.RangeMyBKY} />
 
 </BrandOnly>
 
-### Overlay
+<DemoCard title="Overlay" of={DatePickerStories.Overlay} snippets={datepickerSnippets.Overlay} />
 
-<Canvas of={DatePickerStories.Overlay} sourceState="none" />
+<DemoCard title="Constrained" of={DatePickerStories.Constrained} snippets={datepickerSnippets.Constrained} />
 
-<FrameworkTabs
-  of={DatePickerStories.Overlay}
-  snippets={datepickerSnippets.Overlay}
-/>
-
-### Constrained
-
-<Canvas of={DatePickerStories.Constrained} sourceState="none" />
-
-<FrameworkTabs
-  of={DatePickerStories.Constrained}
-  snippets={datepickerSnippets.Constrained}
-/>
-
-### Custom input icon
+<DemoCard title="Custom input icon" of={DatePickerStories.CustomInputIcon} snippets={datepickerSnippets.CustomInputIcon}>
 
 A `pTemplate="inputicon"` (and `date`, `header`, `footer`, `decade`, `disabledDate`, `triggericon`, `clearicon`) inside `baps-datepicker` reaches PrimeNG.
 
-<Canvas of={DatePickerStories.CustomInputIcon} sourceState="none" />
-
-<FrameworkTabs
-  of={DatePickerStories.CustomInputIcon}
-  snippets={datepickerSnippets.CustomInputIcon}
-/>
+</DemoCard>
 
 ## Forms
 
@@ -147,3 +112,5 @@ Inputs, outputs and their types, read from the component's own source.
 | <kbd>Space / Enter</kbd> | Opens the calendar; picks the focused day when open. |
 | <kbd>Arrow keys</kbd>    | Moves a day or a week at a time.                     |
 | <kbd>Esc</kbd>           | Closes the calendar.                                 |
+
+<PageNav />

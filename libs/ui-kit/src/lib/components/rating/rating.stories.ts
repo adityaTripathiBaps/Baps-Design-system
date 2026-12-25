@@ -33,6 +33,21 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * The feedback card a member sees after an event: one question, five stars,
+ * and a line saying why it is asked.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { value: null },
+    template: `<div style="display:grid;gap:var(--space-2);justify-items:start">
+      <strong>How was Diwali shibir?</strong>
+      <baps-rating [(ngModel)]="value" />
+      <small>Your answer helps the team plan next year.</small>
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": click a star; click it again to clear. */
 export const Basic: Story = { render: () => one('') };
 

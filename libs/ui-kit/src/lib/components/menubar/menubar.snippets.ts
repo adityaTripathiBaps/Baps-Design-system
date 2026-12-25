@@ -66,7 +66,46 @@ export function Example() {
   );
 }`;
 
+const TASK_MODEL = `[
+  {
+    label: 'Task',
+    icon: 'pi pi-check-square',
+    items: [
+      { label: 'New task', icon: 'pi pi-plus' },
+      { label: 'Duplicate', icon: 'pi pi-copy' },
+      { label: 'Archive', icon: 'pi pi-inbox' },
+    ],
+  },
+  {
+    label: 'View',
+    icon: 'pi pi-eye',
+    items: [
+      { label: 'Board', icon: 'pi pi-th-large' },
+      { label: 'List', icon: 'pi pi-list' },
+      { label: 'Calendar', icon: 'pi pi-calendar' },
+    ],
+  },
+  { label: 'Export', icon: 'pi pi-download' },
+];`;
+
+const EXAMPLE_REACT = `${setupFor('menubar', false, '@org/ui-kit-react/styles')}
+
+import { BapsMenubar, type BapsMenuTreeItem } from '@org/ui-kit-react';
+
+const items: BapsMenuTreeItem[] = ${TASK_MODEL}
+
+export function Example() {
+  return <BapsMenubar model={items} ariaLabel="Project tasks" />;
+}`;
+
 export const menubarSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<baps-menubar [model]="items" ariaLabel="Project tasks" />
+
+// items: MenuItem[] = ${TASK_MODEL}`,
+  },
   Playground: {
     react: BASIC_REACT,
     next: next(BASIC_REACT),

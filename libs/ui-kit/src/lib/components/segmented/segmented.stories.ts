@@ -86,6 +86,22 @@ export const Default: StoryObj<BapsSegmented> = {
 };
 
 /**
+ * The shift question on a volunteer sign-up form: three answers, all visible,
+ * one required, so `allowEmpty` is off and a second click cannot clear it.
+ */
+export const Example: StoryObj<BapsSegmented> = {
+  render: () => ({
+    props: { options: ['Morning', 'Afternoon', 'Evening'], shift: 'Morning' },
+    template: `
+      <div style="width:344px; display:flex; flex-direction:column; gap:0.5rem">
+        <span id="shift-label">Preferred shift</span>
+        <baps-segmented ariaLabelledBy="shift-label" [allowEmpty]="false" [options]="options" [(ngModel)]="shift"></baps-segmented>
+      </div>
+    `,
+  }),
+};
+
+/**
  * Two pills in the same 344px box — the pills flex, so the Figma 112px at
  * three across and 169px at two both fall out of the same rule.
  */

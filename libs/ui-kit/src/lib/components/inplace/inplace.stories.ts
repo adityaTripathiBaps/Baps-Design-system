@@ -50,6 +50,25 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * A task title on a project board. The coordinator clicks it to rename the
+ * task where it sits, then saves, without opening a separate form.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { title: 'Book the hall for Yuva Sabha' },
+    template: `<baps-inplace>
+      <ng-template pTemplate="display"><strong>{{ title }}</strong></ng-template>
+      <ng-template pTemplate="content" let-closeCallback="closeCallback">
+        <span style="display:inline-flex;align-items:center;gap:var(--space-2)">
+          <input bapsInputText type="text" aria-label="Task title" [(ngModel)]="title" autofocus />
+          <baps-button label="Save" size="small" (click)="closeCallback($event)" />
+        </span>
+      </ng-template>
+    </baps-inplace>`,
+  }),
+};
+
 /** PrimeNG "Basic": text that opens into more text. */
 export const Basic: Story = {
   render: () => ({

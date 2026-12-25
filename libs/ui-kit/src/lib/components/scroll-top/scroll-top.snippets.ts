@@ -59,6 +59,21 @@ export const scrollTopSnippets: Record<string, SnippetSet> = {
 </div>`,
     PARENT_CUSTOM,
   ),
+  Example: {
+    react: react(`    <div tabIndex={0} role="region" aria-label="Centre announcements" style={{ position: 'relative', height: 250, overflow: 'auto' }}>
+      <p>…</p>
+      <BapsScrollTop target="parent" threshold={100} icon="pi pi-arrow-up" buttonAriaLabel="Back to latest announcements" />
+    </div>`),
+    next: next(react(`    <div tabIndex={0} role="region" aria-label="Centre announcements" style={{ position: 'relative', height: 250, overflow: 'auto' }}>
+      <p>…</p>
+      <BapsScrollTop target="parent" threshold={100} icon="pi pi-arrow-up" buttonAriaLabel="Back to latest announcements" />
+    </div>`)),
+    primeng: `<div tabindex="0" role="region" aria-label="Centre announcements" style="position: relative; height: 250px; overflow: auto">
+  @for (n of notices; track n) { <p>{{ n }}</p> }
+  <baps-scroll-top target="parent" [threshold]="100" icon="pi pi-arrow-up" buttonAriaLabel="Back to latest announcements" />
+</div>`,
+    interactive: true,
+  },
   Basic: set(
     react(`    <>
       {/* anywhere on a long page; shows after 400px of scroll */}

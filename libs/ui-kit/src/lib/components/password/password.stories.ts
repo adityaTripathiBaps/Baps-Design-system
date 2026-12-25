@@ -24,7 +24,7 @@ const field = (label: string, id: string, attrs: string, model = 'value', body =
     <label for="${id}">${label}</label>
     <baps-password inputId="${id}" ${attrs} [(ngModel)]="${model}">${body}</baps-password>
   </div>`;
-const stack = (body: string) => `<div style="display:grid;gap:var(--space-4)">${body}</div>`;
+const stack = (body: string) => `<div style="display:grid;gap:var(--space-4);justify-content:center;grid-template-columns:repeat(auto-fill,minmax(14rem,20rem))">${body}</div>`;
 
 /** Its args drive the Controls panel; the other stories are fixed examples. */
 export const Playground: Story = {
@@ -56,6 +56,24 @@ export const Playground: Story = {
         [showClear]="showClear" [disabled]="disabled" [invalid]="invalid" [fluid]="fluid" [size]="size" [variant]="variant"
         [promptLabel]="promptLabel" [weakLabel]="weakLabel" [mediumLabel]="mediumLabel" [strongLabel]="strongLabel"
         [(ngModel)]="value" />
+    </div>`,
+  }),
+};
+
+/**
+ * The password step of "Create account": the meter rates the password as the
+ * member types, the eye icon lets them check it, and the browser is told it
+ * is a new password so it can offer to save it.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { value: '' },
+    template: `<div style="display:grid;gap:var(--space-1);max-width:18rem">
+      <label for="pw-example">Create a password</label>
+      <baps-password inputId="pw-example" autocomplete="new-password" [toggleMask]="true" [fluid]="true"
+        promptLabel="Use 8 or more characters" weakLabel="Too simple" mediumLabel="Almost there" strongLabel="Strong password"
+        [(ngModel)]="value" />
+      <small>Mix upper and lower case letters with a number.</small>
     </div>`,
   }),
 };

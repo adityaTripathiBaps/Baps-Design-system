@@ -123,6 +123,27 @@ export const Default: StoryObj<BapsDatepicker> = {
 };
 
 /**
+ * The date field of a new-event form: a visible label names the field, and
+ * the calendar opens from the icon.
+ */
+export const Example: StoryObj<BapsDatepicker> = {
+  render: () => ({
+    props: { date: new Date(2026, 10, 8) },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:0.5rem; width:18rem">
+        <label id="event-date-label">Event date</label>
+        <baps-datepicker
+          ariaLabelledBy="event-date-label"
+          [showIcon]="true"
+          placeholder="Pick a date"
+          [(ngModel)]="date">
+        </baps-datepicker>
+      </div>
+    `,
+  }),
+};
+
+/**
  * Sampark today marker: a solid primary fill with white text, as SPM dev draws
  * it (T-28). No value is bound, so the calendar opens on the current month and
  * today is always on screen; the selected fill shares the colour, as on dev.

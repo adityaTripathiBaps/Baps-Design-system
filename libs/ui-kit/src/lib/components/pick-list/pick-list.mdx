@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as PickListStories from './pick-list.stories';
@@ -6,9 +11,15 @@ import { pickListSnippets } from './pick-list.snippets';
 
 <Meta of={PickListStories} />
 
-# PickList
+<PageHeader title="PickList" copyOf={PickListStories.Basic}>
+PickList moves items between two lists (available and chosen) and lets the user order either.
+</PageHeader>
 
-PickList moves items between two lists (available and chosen) and lets the user order either. `baps-picklist` (also `baps-pick-list`) wraps PrimeNG's `p-picklist` ([primeng.dev/picklist](https://primeng.dev/picklist)). Both lists are the kit Listbox (MyBKY 16px radius, Sampark 4px; 14px rows; the header text inset like a row) and every control is a kit button.
+<DemoCard title="PickList example" of={PickListStories.Example} snippets={pickListSnippets.Example} hideCustom />
+
+## Overview
+
+`baps-picklist` (also `baps-pick-list`) wraps PrimeNG's `p-picklist` ([primeng.dev/picklist](https://primeng.dev/picklist)). Both lists are the kit Listbox (MyBKY 16px radius, Sampark 4px; 14px rows; the header text inset like a row) and every control is a kit button.
 
 For choosing a few items from a long list, `baps-multi-select` takes less room; reach for PickList when the chosen set is worked on as a list of its own.
 
@@ -25,22 +36,17 @@ Templates are `pTemplate` types (`item`, `sourceHeader`, `targetHeader`, `emptym
 
 ## Examples
 
-### Basic
+<DemoCard controls title="Basic" of={PickListStories.Basic} snippets={pickListSnippets.Basic}>
 
 Select rows and move them with the middle buttons, or drag them across. The side buttons reorder each list.
 
-<Canvas of={PickListStories.Basic} />
+</DemoCard>
 
-<FrameworkTabs of={PickListStories.Basic} snippets={pickListSnippets.Basic} />
-<Controls of={PickListStories.Basic} />
-
-### Filter
+<DemoCard title="Filter" of={PickListStories.Filter} snippets={pickListSnippets.Filter}>
 
 `filterBy` adds a search box to each list. `showSourceControls` / `showTargetControls` hide the reorder buttons.
 
-<Canvas of={PickListStories.Filter} />
-
-<FrameworkTabs of={PickListStories.Filter} snippets={pickListSnippets.Filter} />
+</DemoCard>
 
 ## Events
 
@@ -49,3 +55,5 @@ Select rows and move them with the middle buttons, or drag them across. The side
 ## Accessibility
 
 Each list has listbox semantics and the buttons carry labels from the locale. Give each list a header; `responsive` with a `breakpoint` stacks the lists on narrow screens.
+
+<PageNav />

@@ -1,13 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as ToggleSwitchStories from './toggle-switch.stories';
 import { toggleSwitchSnippets } from './toggle-switch.snippets';
 
 <Meta of={ToggleSwitchStories} />
 
-# ToggleSwitch
+<PageHeader title="ToggleSwitch" copyOf={ToggleSwitchStories.Playground}>
+An instant on/off control — the change takes effect immediately, with no separate Save step.
+</PageHeader>
 
-An instant on/off control — the change takes effect immediately, with no separate Save step. The BAPS wrapper component (`baps-toggleswitch`) wraps PrimeNG's `p-toggleswitch` and themes it globally against the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`).
+<DemoCard centre title="ToggleSwitch example" of={ToggleSwitchStories.Example} snippets={toggleSwitchSnippets.Example} hideCustom />
+
+## Overview
+
+The BAPS wrapper component (`baps-toggleswitch`) wraps PrimeNG's `p-toggleswitch` and themes it globally against the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`).
 
 > **Naming:** this wraps PrimeNG **v21's** `ToggleSwitch`. In **v17** (spm-ui) the same control is still called `InputSwitch` (`p-inputSwitch`) — a straight rename in the v18 → v21 line, see the mapping table below.
 
@@ -30,65 +43,21 @@ An instant on/off control — the change takes effect immediately, with no separ
 
 ## Examples
 
-### Playground
+<DemoCard title="Playground" of={ToggleSwitchStories.Playground} controls snippets={toggleSwitchSnippets.Playground} />
 
-<Canvas of={ToggleSwitchStories.Playground} sourceState="none" />
+<DemoCard title="States" of={ToggleSwitchStories.States} snippets={toggleSwitchSnippets.States} />
 
-<Controls of={ToggleSwitchStories.Playground} />
-
-<FrameworkTabs
-  of={ToggleSwitchStories.Playground}
-  snippets={toggleSwitchSnippets.Playground}
-/>
-
-### States
-
-<Canvas of={ToggleSwitchStories.States} sourceState="none" />
-
-<FrameworkTabs
-  of={ToggleSwitchStories.States}
-  snippets={toggleSwitchSnippets.States}
-/>
-
-### Sizes
-
-<Canvas of={ToggleSwitchStories.Sizes} sourceState="none" />
-
-<FrameworkTabs
-  of={ToggleSwitchStories.Sizes}
-  snippets={toggleSwitchSnippets.Sizes}
-/>
+<DemoCard title="Sizes" of={ToggleSwitchStories.Sizes} snippets={toggleSwitchSnippets.Sizes} />
 
 <BrandOnly brand="sampark">
 
-### Sampark States
+<DemoCard title="Sampark States" of={ToggleSwitchStories.SamparkStates} snippets={toggleSwitchSnippets.SamparkStates} />
 
-<Canvas of={ToggleSwitchStories.SamparkStates} sourceState="none" />
-
-<FrameworkTabs
-  of={ToggleSwitchStories.SamparkStates}
-  snippets={toggleSwitchSnippets.SamparkStates}
-/>
-
-### Sampark Sizes
-
-<Canvas of={ToggleSwitchStories.SamparkSizes} sourceState="none" />
-
-<FrameworkTabs
-  of={ToggleSwitchStories.SamparkSizes}
-  snippets={toggleSwitchSnippets.SamparkSizes}
-/>
+<DemoCard title="Sampark Sizes" of={ToggleSwitchStories.SamparkSizes} snippets={toggleSwitchSnippets.SamparkSizes} />
 
 </BrandOnly>
 
-### With Label
-
-<Canvas of={ToggleSwitchStories.WithLabel} sourceState="none" />
-
-<FrameworkTabs
-  of={ToggleSwitchStories.WithLabel}
-  snippets={toggleSwitchSnippets.WithLabel}
-/>
+<DemoCard centre title="With Label" of={ToggleSwitchStories.WithLabel} snippets={toggleSwitchSnippets.WithLabel} />
 
 ## Forms
 
@@ -150,3 +119,5 @@ Inputs, outputs and their types, read from the component's own source.
 | ------------------------ | -------------------------- |
 | <kbd>Tab</kbd>           | Moves focus to the switch. |
 | <kbd>Space / Enter</kbd> | Toggles it.                |
+
+<PageNav />

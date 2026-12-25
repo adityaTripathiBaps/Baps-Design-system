@@ -90,6 +90,25 @@ export const Default: StoryObj<BapsSlider> = {
 };
 
 /**
+ * A volunteer profile asks how many hours a week they can give. The exact
+ * number shows beside the label, so the handle never has to be read by eye.
+ */
+export const Example: StoryObj<BapsSlider> = {
+  render: () => ({
+    props: { hours: 6 },
+    template: `
+      <div style="max-width: 20rem; display: flex; flex-direction: column; gap: 1rem">
+        <div style="display: flex; justify-content: space-between">
+          <span id="hours-label">Hours per week</span>
+          <span>{{ hours }} hours</span>
+        </div>
+        <baps-slider ariaLabelledBy="hours-label" [min]="1" [max]="20" [(ngModel)]="hours"></baps-slider>
+      </div>
+    `,
+  }),
+};
+
+/**
  * Two-handle range. Every variant in the Figma frame is a range slider, so
  * this is closer to the design's intent than the single-handle default.
  *

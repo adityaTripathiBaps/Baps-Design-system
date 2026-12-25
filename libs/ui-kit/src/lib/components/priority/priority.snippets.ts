@@ -32,7 +32,37 @@ export function Example({ onPick }: { onPick: () => void }) {
   );
 }`;
 
+const EXAMPLE_REACT = `${SETUP}
+
+const TASKS = [
+  { level: 'high', title: 'Book the main hall' },
+  { level: 'medium', title: 'Print volunteer badges' },
+  { level: 'low', title: 'Order flowers for the stage' },
+] as const;
+
+export function Example() {
+  return (
+    <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      {TASKS.map((t) => (
+        <li key={t.title} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <BapsPriority level={t.level} /> {t.title}
+        </li>
+      ))}
+    </ul>
+  );
+}`;
+
 export const prioritySnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    // Server-renderable: no 'use client' needed in Next.
+    next: EXAMPLE_REACT.replace('export function Example(', 'export default function Example('),
+    primeng: `<ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.75rem;">
+  @for (t of tasks; track t.title) {
+    <li style="display:flex; align-items:center; gap:0.5rem;"><baps-priority [level]="t.level" /> {{ t.title }}</li>
+  }
+</ul>`,
+  },
   Playground: {
     react: `${SETUP}
 

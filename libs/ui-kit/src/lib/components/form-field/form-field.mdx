@@ -1,13 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as FormControlsStories from './form-field.stories';
 import { formFieldSnippets } from './form-field.snippets';
 
 <Meta of={FormControlsStories} />
 
-# Input
+<PageHeader title="Input" copyOf={FormControlsStories.Playground}>
+The text-input field pattern: a **label**, the **control**, and optional **helper** or **error** text.
+</PageHeader>
 
-The text-input field pattern: a **label**, the **control**, and optional **helper** or **error** text. BAPS provides wrapper components and directives (such as `bapsInputText`, `baps-floatlabel`, `baps-iconfield`, `baps-inputicon`, and `baps-message`) wrapping their respective PrimeNG equivalents and themes them globally against the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`).
+<DemoCard title="Input example" of={FormControlsStories.Example} snippets={formFieldSnippets.Example} />
+
+## Overview
+
+BAPS provides wrapper components and directives (such as `bapsInputText`, `baps-floatlabel`, `baps-iconfield`, `baps-inputicon`, and `baps-message`) wrapping their respective PrimeNG equivalents and themes them globally against the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`).
 
 MyBKY fields use the **pill radius** (`99px`) with 36px height and 1.5px hover/focus borders; Sampark uses `4px` radius, a 32/28/40px height scale, and keeps a 1px border in every state. Switch the **Design system** toolbar to Sampark to render it live — the skin lives in `libs/ui-kit/src/lib/styles/components/input/_input-sampark.scss`, which re-points the `--input-*` variables that `_input.scss` drives every state through.
 
@@ -38,101 +50,31 @@ The two other controls that share this stories file have their own pages: [Listb
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={FormControlsStories.Playground} snippets={formFieldSnippets.Playground} />
 
-<Canvas of={FormControlsStories.Playground} sourceState="none" />
+<DemoCard title="States" of={FormControlsStories.States} snippets={formFieldSnippets.States} />
 
-<FrameworkTabs
-  of={FormControlsStories.Playground}
-  snippets={formFieldSnippets.Playground}
-/>
+<DemoCard title="Sizes" of={FormControlsStories.Sizes} snippets={formFieldSnippets.Sizes} />
 
-<Controls of={FormControlsStories.Playground} />
+<DemoCard title="Float Label Example" of={FormControlsStories.FloatLabelExample} snippets={formFieldSnippets.FloatLabelExample} />
 
-### States
-
-<Canvas of={FormControlsStories.States} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.States}
-  snippets={formFieldSnippets.States}
-/>
-
-### Sizes
-
-<Canvas of={FormControlsStories.Sizes} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.Sizes}
-  snippets={formFieldSnippets.Sizes}
-/>
-
-### Float Label Example
-
-<Canvas of={FormControlsStories.FloatLabelExample} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.FloatLabelExample}
-  snippets={formFieldSnippets.FloatLabelExample}
-/>
-
-### With Icon
-
-<Canvas of={FormControlsStories.WithIcon} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.WithIcon}
-  snippets={formFieldSnippets.WithIcon}
-/>
+<DemoCard title="With Icon" of={FormControlsStories.WithIcon} snippets={formFieldSnippets.WithIcon} />
 
 <BrandOnly brand="sampark">
 
-### Sampark States
+<DemoCard title="Sampark States" of={FormControlsStories.SamparkStates} snippets={formFieldSnippets.SamparkStates} />
 
-<Canvas of={FormControlsStories.SamparkStates} sourceState="none" />
+<DemoCard title="Sampark Sizes" of={FormControlsStories.SamparkSizes} snippets={formFieldSnippets.SamparkSizes} />
 
-<FrameworkTabs
-  of={FormControlsStories.SamparkStates}
-  snippets={formFieldSnippets.SamparkStates}
-/>
+<DemoCard title="Sampark Float Label" of={FormControlsStories.SamparkFloatLabel} snippets={formFieldSnippets.SamparkFloatLabel} />
 
-### Sampark Sizes
+<DemoCard title="Sampark With Icon" of={FormControlsStories.SamparkWithIcon} snippets={formFieldSnippets.SamparkWithIcon} />
 
-<Canvas of={FormControlsStories.SamparkSizes} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.SamparkSizes}
-  snippets={formFieldSnippets.SamparkSizes}
-/>
-
-### Sampark Float Label
-
-<Canvas of={FormControlsStories.SamparkFloatLabel} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.SamparkFloatLabel}
-  snippets={formFieldSnippets.SamparkFloatLabel}
-/>
-
-### Sampark With Icon
-
-<Canvas of={FormControlsStories.SamparkWithIcon} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.SamparkWithIcon}
-  snippets={formFieldSnippets.SamparkWithIcon}
-/>
-
-### Sampark Horizontal
+<DemoCard title="Sampark Horizontal" of={FormControlsStories.SamparkHorizontal} snippets={formFieldSnippets.SamparkHorizontal}>
 
 The label sits beside the field, and the field is a single underlined row (Figma 6304:53807). Add `field--horizontal` to a `.field`, then put the input inside a `.field__control` row. The row can also hold a leading `.field__icon`, trailing `.field__actions` separated by a `.field__divider`, and an `.input-char-count`. The hint goes under the row. The label column is 150px; set `--field-label-width` on the field to change it.
 
-<Canvas of={FormControlsStories.SamparkHorizontal} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.SamparkHorizontal}
-  snippets={formFieldSnippets.SamparkHorizontal}
-/>
+</DemoCard>
 
 ### Sampark Input Shell
 
@@ -156,56 +98,21 @@ The shell draws the border, so hover, focus, error and disabled show on the whol
 
 </BrandOnly>
 
-### Textarea Example
-
-<Canvas of={FormControlsStories.TextareaExample} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.TextareaExample}
-  snippets={formFieldSnippets.TextareaExample}
-/>
+<DemoCard title="Textarea Example" of={FormControlsStories.TextareaExample} snippets={formFieldSnippets.TextareaExample} />
 
 <BrandOnly brand="sampark">
 
-### Sampark Textarea
-
-<Canvas of={FormControlsStories.SamparkTextarea} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.SamparkTextarea}
-  snippets={formFieldSnippets.SamparkTextarea}
-/>
+<DemoCard title="Sampark Textarea" of={FormControlsStories.SamparkTextarea} snippets={formFieldSnippets.SamparkTextarea} />
 
 </BrandOnly>
 
-### Dropdowns
-
-<Canvas of={FormControlsStories.Dropdowns} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.Dropdowns}
-  snippets={formFieldSnippets.Dropdowns}
-/>
+<DemoCard title="Dropdowns" of={FormControlsStories.Dropdowns} snippets={formFieldSnippets.Dropdowns} />
 
 <BrandOnly brand="sampark">
 
-### Sampark Dropdowns
+<DemoCard title="Sampark Dropdowns" of={FormControlsStories.SamparkDropdowns} snippets={formFieldSnippets.SamparkDropdowns} />
 
-<Canvas of={FormControlsStories.SamparkDropdowns} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.SamparkDropdowns}
-  snippets={formFieldSnippets.SamparkDropdowns}
-/>
-
-### Sampark Dropdown Sizes
-
-<Canvas of={FormControlsStories.SamparkDropdownSizes} sourceState="none" />
-
-<FrameworkTabs
-  of={FormControlsStories.SamparkDropdownSizes}
-  snippets={formFieldSnippets.SamparkDropdownSizes}
-/>
+<DemoCard title="Sampark Dropdown Sizes" of={FormControlsStories.SamparkDropdownSizes} snippets={formFieldSnippets.SamparkDropdownSizes} />
 
 </BrandOnly>
 
@@ -227,3 +134,5 @@ The shell draws the border, so hover, focus, error and disabled show on the whol
 - Associate error text with the field via `aria-describedby` pointing at the message element, so screen readers announce the error when the field gains focus.
 - Indicate required fields in the label text (or `aria-required`), not by color alone.
 - Don't disable a field to communicate "not yet" — disabled controls are skipped by screen readers; use read-only or contextual messaging instead.
+
+<PageNav />

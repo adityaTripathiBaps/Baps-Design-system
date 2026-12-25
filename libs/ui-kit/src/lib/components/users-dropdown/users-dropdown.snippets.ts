@@ -35,7 +35,36 @@ export function Example() {
   return <BapsUsersDropdown ariaLabel="Member" users={users} ${props} />;
 }`;
 
+const EXAMPLE_REACT = `${SETUP}
+
+export function Example() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: '20rem' }}>
+      <span id="project-lead-label">Project lead</span>
+      <BapsUsersDropdown
+        ariaLabelledBy="project-lead-label"
+        users={users}
+        placeholder="Assign a lead"
+        searchPlaceholder="Search karyakars"
+      />
+    </div>
+  );
+}`;
+
 export const usersDropdownSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: the lead field on a project form.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<span>Project lead</span>
+<baps-users-dropdown
+  aria-label="Project lead"
+  [users]="users"
+  [(value)]="lead"
+  placeholder="Assign a lead"
+  searchPlaceholder="Search karyakars"
+/>`,
+  },
   Playground: {
     react: example('placeholder="Select member"'),
     next: next(example('placeholder="Select member"')),

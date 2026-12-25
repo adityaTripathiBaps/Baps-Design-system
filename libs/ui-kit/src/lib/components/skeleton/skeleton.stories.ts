@@ -52,6 +52,30 @@ type Story = StoryObj<BapsSkeleton>;
 
 export const Default: Story = {};
 
+/**
+ * A volunteer roster while it loads: three placeholder rows in the shape of
+ * the real ones, inside a region marked `aria-busy` so a screen reader waits
+ * for the names instead of reading empty boxes.
+ */
+export const Example: Story = {
+  render: (args) => ({
+    props: { ...args, rows: [1, 2, 3] },
+    template: `
+      <section aria-busy="true" aria-label="Loading volunteers" style="display:flex; flex-direction:column; gap:1rem; width:22rem">
+        @for (r of rows; track r) {
+          <div style="display:flex; gap:0.75rem; align-items:center">
+            <baps-skeleton shape="circle" size="2.5rem" [brand]="brand" />
+            <div style="flex:1; display:flex; flex-direction:column; gap:0.5rem">
+              <baps-skeleton width="50%" height="0.875rem" [brand]="brand" />
+              <baps-skeleton width="30%" height="0.75rem" [brand]="brand" />
+            </div>
+          </div>
+        }
+      </section>
+    `,
+  }),
+};
+
 /** `size` sets width and height together — the usual way to get a circle. */
 export const Circle: Story = {
   args: { shape: 'circle', size: '3rem', width: '', height: '' },

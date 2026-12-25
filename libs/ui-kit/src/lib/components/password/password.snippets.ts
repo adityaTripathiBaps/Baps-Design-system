@@ -48,6 +48,37 @@ const withNext = (x: SnippetSet): SnippetSet => (x.react ? { ...x, next: next(x.
 
 const raw: Record<string, SnippetSet> = {
   Playground: set(reactField(' placeholder="Enter a password" toggleMask promptLabel="Choose a password"'), field(' placeholder="Enter a password" [toggleMask]="true" promptLabel="Choose a password"')),
+  Example: {
+    react: reactBody(`    <>
+      <label htmlFor="password">Create a password</label>
+      <BapsPassword
+        inputId="password"
+        autoComplete="new-password"
+        toggleMask
+        fluid
+        promptLabel="Use 8 or more characters"
+        weakLabel="Too simple"
+        mediumLabel="Almost there"
+        strongLabel="Strong password"
+        value={password}
+        onValueChange={setPassword}
+      />
+      <small>Mix upper and lower case letters with a number.</small>
+    </>`),
+    primeng: `<label for="password">Create a password</label>
+<baps-password
+  inputId="password"
+  autocomplete="new-password"
+  [toggleMask]="true"
+  [fluid]="true"
+  promptLabel="Use 8 or more characters"
+  weakLabel="Too simple"
+  mediumLabel="Almost there"
+  strongLabel="Strong password"
+  [(ngModel)]="password"
+/>
+<small>Mix upper and lower case letters with a number.</small>`,
+  },
   Basic: set(reactField(' feedback={false}'), field(' [feedback]="false"')),
   Meter: set(reactField(''), field('')),
   Locale: {

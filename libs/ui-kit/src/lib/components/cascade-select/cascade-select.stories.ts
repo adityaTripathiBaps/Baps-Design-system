@@ -88,6 +88,35 @@ export const Playground: Story = {
   }),
 };
 
+const SEVA = [
+  { name: 'Kitchen', teams: [{ label: 'Prasad prep' }, { label: 'Serving' }, { label: 'Cleanup' }] },
+  { name: 'Parking', teams: [{ label: 'North lot' }, { label: 'Shuttle' }] },
+  { name: 'Registration', teams: [{ label: 'Check-in desk' }, { label: 'Badge printing' }] },
+];
+
+/**
+ * Placing a volunteer on a festival rota: pick the department, then the
+ * team inside it, in one field.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { seva: SEVA, value: null },
+    template: `
+      <label style="display:grid;gap:var(--space-1);max-width:18rem">
+        <span>Seva team</span>
+        <baps-cascade-select
+          ariaLabel="Seva team"
+          [options]="seva"
+          optionLabel="label"
+          optionGroupLabel="name"
+          [optionGroupChildren]="['teams']"
+          placeholder="Choose a team"
+          [(ngModel)]="value"
+        />
+      </label>`,
+  }),
+};
+
 /** PrimeNG "Basic": country, then state, then city. */
 export const Basic: Story = {
   render: () => ({ props: { countries: COUNTRIES, value: null }, template: field('City', 'placeholder="Select a city"') }),
@@ -126,7 +155,7 @@ export const LoadingAndClear: Story = {
 export const Sizes: Story = {
   render: () => ({
     props: { countries: COUNTRIES, a: null, b: null, c: null },
-    template: `<div style="display:grid;gap:var(--space-3)">
+    template: `<div style="display:grid;gap:var(--space-3);justify-content:center;grid-template-columns:repeat(auto-fill,minmax(14rem,20rem))">
       ${field('Small', 'size="small" placeholder="Small"', 'a')}
       ${field('Normal', 'placeholder="Normal"', 'b')}
       ${field('Large', 'size="large" placeholder="Large"', 'c')}
@@ -138,7 +167,7 @@ export const Sizes: Story = {
 export const States: Story = {
   render: () => ({
     props: { countries: COUNTRIES, a: null, b: null, c: null },
-    template: `<div style="display:grid;gap:var(--space-3)">
+    template: `<div style="display:grid;gap:var(--space-3);justify-content:center;grid-template-columns:repeat(auto-fill,minmax(14rem,20rem))">
       ${field('Filled', 'variant="filled" placeholder="Select a city"', 'a')}
       ${field('Invalid', '[invalid]="true" placeholder="Select a city"', 'b')}
       ${field('Disabled', '[disabled]="true" placeholder="Disabled"', 'c')}

@@ -71,6 +71,29 @@ export const Playground: Story = {
   }),
 };
 
+const eventActions: MenuItem[] = [
+  { label: 'Edit event', icon: 'pi pi-pencil' },
+  {
+    label: 'Registrations',
+    icon: 'pi pi-users',
+    items: [
+      { label: 'Export list', icon: 'pi pi-download' },
+      { label: 'Send reminder', icon: 'pi pi-envelope' },
+    ],
+  },
+  { label: 'Duplicate', icon: 'pi pi-copy' },
+  { separator: true },
+  { label: 'Cancel event', icon: 'pi pi-times' },
+];
+
+/** The actions on one event in an events list, with registration tasks grouped one level down. */
+export const Example: Story = {
+  render: () => ({
+    props: { eventActions },
+    template: `<baps-tiered-menu [model]="eventActions" ariaLabel="Event actions" />`,
+  }),
+};
+
 /** PrimeNG "Basic": inline; hover or click an item with an arrow to open its submenu. */
 export const Basic: Story = {
   render: () => ({

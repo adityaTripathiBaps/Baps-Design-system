@@ -1,13 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as TooltipStories from './tooltip.stories';
 import { tooltipSnippets } from './tooltip.snippets';
 
 <Meta of={TooltipStories} />
 
-# Tooltip
+<PageHeader title="Tooltip" copyOf={TooltipStories.Default}>
+Informational tooltip on hover/focus.
+</PageHeader>
 
-Informational tooltip on hover/focus. `bapsTooltip` is a host directive wrapping PrimeNG's `Tooltip` (`primeng/tooltip`) — there is no wrapper component. It renders in one of two content modes: plain text (identical to bare `pTooltip`), or a rich card (Sampark Portal "Tooltips", Figma node 13197:90046) with a title, supporting text, and an optional "Learn more →" link, entered by also setting `tooltipTitle`.
+<DemoCard title="Tooltip example" of={TooltipStories.Example} snippets={tooltipSnippets.Example} />
+
+## Overview
+
+`bapsTooltip` is a host directive wrapping PrimeNG's `Tooltip` (`primeng/tooltip`) — there is no wrapper component. It renders in one of two content modes: plain text (identical to bare `pTooltip`), or a rich card (Sampark Portal "Tooltips", Figma node 13197:90046) with a title, supporting text, and an optional "Learn more →" link, entered by also setting `tooltipTitle`.
 
 ## Usage
 
@@ -35,27 +48,19 @@ Informational tooltip on hover/focus. `bapsTooltip` is a host directive wrapping
 
 ## Examples
 
-### Default
-
-<Canvas of={TooltipStories.Default} />
-
-<Controls of={TooltipStories.Default} />
+<DemoCard title="Default" of={TooltipStories.Default} controls />
 
 <BrandOnly brand="sampark">
 
-### Sampark Rich Card
-
-<Canvas of={TooltipStories.SamparkRichCard} />
+<DemoCard title="Sampark Rich Card" of={TooltipStories.SamparkRichCard} />
 
 </BrandOnly>
 
-### Arrow alignments
+<DemoCard title="Arrow alignments" of={TooltipStories.ArrowAlignments} snippets={tooltipSnippets.ArrowAlignments}>
 
 Figma names twelve beak types by where the arrow sits on the card. `tooltipPosition` picks the side and `tooltipAlign` (`start` | `center` | `end`) picks where along that edge the arrow sits. With `start` or `end`, the arrow is 12px from that edge and the card extends past the host on the other side. The arrow always points at the host's centre. For example, "Bottom Left" is `tooltipPosition="top" tooltipAlign="start"`.
 
-<Canvas of={TooltipStories.ArrowAlignments} sourceState="none" />
-
-<FrameworkTabs of={TooltipStories.ArrowAlignments} snippets={tooltipSnippets.ArrowAlignments} />
+</DemoCard>
 
 ## API
 
@@ -81,3 +86,5 @@ Inputs, outputs and their types, read from the component's own source.
 - Relies entirely on PrimeNG's `Tooltip` for show/hide triggers. Its default is hover; set `tooltipEvent="both"` when a keyboard user must receive the same information on focus. The wrapped element must itself be focusable/keyboard-reachable (for example, `baps-button` already is).
 - `tooltipLinkLabel` renders as plain text with a Unicode arrow (`&#8594;`) — it is **not** a real `<a>`/`<button>`, so it is not keyboard-actionable or announced as a link. Treat it as decorative label text, not a functioning navigation affordance, when deciding whether a tooltip's "Learn more" needs to actually go anywhere.
 - Rich-card content is escaped before insertion (`escapeHtml()`), so title/body text is safe from markup injection even though the tooltip is built from an HTML string.
+
+<PageNav />

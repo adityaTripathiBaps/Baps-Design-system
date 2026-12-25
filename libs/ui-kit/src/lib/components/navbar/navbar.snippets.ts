@@ -51,6 +51,55 @@ export type { SnippetSet };
 const SETUP = setupFor('navbar');
 
 export const navbarSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: an app title, a notifications button and the
+  // signed-in user's avatar, in whichever brand the app runs.
+  Example: {
+    primeng: `<baps-navbar title="Event planner">
+  <button navbar-end type="button" aria-label="Notifications">
+    <baps-icon name="notification" />
+  </button>
+  <baps-avatar navbar-end size="m" label="PS" />
+</baps-navbar>`,
+    react: `${SETUP}
+
+import { BapsAvatar, BapsIcon, BapsNavbar } from '@org/ui-kit-react';
+
+export function EventPlannerTopbar() {
+  return (
+    <BapsNavbar
+      title="Event planner"
+      end={
+        <>
+          <button type="button" aria-label="Notifications">
+            <BapsIcon name="notification" />
+          </button>
+          <BapsAvatar size="m" label="PS" />
+        </>
+      }
+    />
+  );
+}`,
+    next: `${SETUP}
+
+import { BapsAvatar, BapsIcon, BapsNavbar } from '@org/ui-kit-react';
+
+export default function EventPlannerTopbar() {
+  return (
+    <BapsNavbar
+      title="Event planner"
+      end={
+        <>
+          <button type="button" aria-label="Notifications">
+            <BapsIcon name="notification" />
+          </button>
+          <BapsAvatar size="m" label="PS" />
+        </>
+      }
+    />
+  );
+}`,
+  },
+
   // Narrow the browser below 768px to see this do anything.
   //
   // The mobile rules are a @media (max-width: 767px) query, so they key off

@@ -88,6 +88,36 @@ export default function Example() {
 </baps-link>`,
   },
 
+  Example: {
+    react: `${SETUP}
+
+export function Example() {
+  return (
+    <p style={{ margin: 0, maxWidth: 420 }}>
+      Seva sign-ups close on 3 May 2026. Read the{' '}
+      <BapsLink href="/volunteer-guidelines">volunteer guidelines</BapsLink>{' '}
+      before you choose a shift.
+    </p>
+  );
+}`,
+    next: `${SETUP}
+
+export default function Example() {
+  return (
+    <p style={{ margin: 0, maxWidth: 420 }}>
+      Seva sign-ups close on 3 May 2026. Read the{' '}
+      <BapsLink href="/volunteer-guidelines">volunteer guidelines</BapsLink>{' '}
+      before you choose a shift.
+    </p>
+  );
+}`,
+    primeng: `<p style="margin:0; max-width:420px;">
+  Seva sign-ups close on 3 May 2026. Read the
+  <baps-link href="/volunteer-guidelines">volunteer guidelines</baps-link>
+  before you choose a shift.
+</p>`,
+  },
+
   Variants: {
     primeng: `<div style="display:flex; gap:32px;">
   <baps-link href="#" variant="primary">Primary link</baps-link>

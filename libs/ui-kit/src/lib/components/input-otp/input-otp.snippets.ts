@@ -37,6 +37,23 @@ export function Example() {
     `<label for="otp">Verification code</label>
 <baps-input-otp inputId="otp" [(ngModel)]="code" [length]="6" />`,
   ),
+  Example: set(
+    `${SETUP}
+
+export function Example() {
+  const [code, setCode] = useState('');
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <label htmlFor="otp-example">Enter the code sent to +91 98765 43210</label>
+      <BapsInputOtp inputId="otp-example" length={4} value={code} onValueChange={setCode} />
+    </div>
+  );
+}`,
+    `<div style="display:flex; flex-direction:column; gap:8px;">
+  <label for="otp-example">Enter the code sent to +91 98765 43210</label>
+  <baps-input-otp inputId="otp-example" [length]="4" [(ngModel)]="code" />
+</div>`,
+  ),
   SamparkStates: set(
     `${SETUP}
 

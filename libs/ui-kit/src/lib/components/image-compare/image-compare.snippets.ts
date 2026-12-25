@@ -55,7 +55,39 @@ const set = (react: string, primeng: string, custom: string): SnippetSet => ({
   interactive: true,
 });
 
+const EXAMPLE_REACT = `${setupFor('image-compare', false, '@org/ui-kit-react/styles')}
+
+import { BapsImageCompare } from '@org/ui-kit-react';
+
+export function Example() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', maxWidth: '40rem' }}>
+      <strong>Banner photo</strong>
+      <BapsImageCompare
+        ariaLabel="Compare the dusk and night shots"
+        left={<img src="${DUSK[0]}" alt="Dusk shot" style={{ width: '100%' }} />}
+        right={<img src="${NIGHT[0]}" alt="Night shot" style={{ width: '100%' }} />}
+      />
+      <span>Drag to compare. The shot you pick appears at the top of the event page.</span>
+    </div>
+  );
+}`;
+
 export const imageCompareSnippets: Record<string, SnippetSet> = {
+  // The page's opening example. No custom: the Custom tab lives on the other entries.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: `'use client';\n\n${EXAMPLE_REACT.replace('export function Example()', 'export default function Example()')}`,
+    primeng: `<div style="display:flex; flex-direction:column; gap:var(--space-2); max-width:40rem">
+  <strong>Banner photo</strong>
+  <baps-image-compare ariaLabel="Compare the dusk and night shots">
+    <ng-template pTemplate="left"><img src="${DUSK[0]}" alt="Dusk shot" style="width: 100%" /></ng-template>
+    <ng-template pTemplate="right"><img src="${NIGHT[0]}" alt="Night shot" style="width: 100%" /></ng-template>
+  </baps-image-compare>
+  <span>Drag to compare. The shot you pick appears at the top of the event page.</span>
+</div>`,
+    interactive: true,
+  },
   Playground: set(
     react('\n      tabIndex={0}', ''),
     `<baps-image-compare ariaLabel="${LABEL}" [tabindex]="0">

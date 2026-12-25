@@ -86,7 +86,51 @@ export function Example() {
   );
 }`;
 
+const EXAMPLE_REACT = `${setupFor('tiered-menu', false, '@org/ui-kit-react/styles')}
+
+import { BapsTieredMenu, type BapsMenuTreeItem } from '@org/ui-kit-react';
+
+const eventActions: BapsMenuTreeItem[] = [
+  { label: 'Edit event', icon: 'pi pi-pencil' },
+  {
+    label: 'Registrations',
+    icon: 'pi pi-users',
+    items: [
+      { label: 'Export list', icon: 'pi pi-download' },
+      { label: 'Send reminder', icon: 'pi pi-envelope' },
+    ],
+  },
+  { label: 'Duplicate', icon: 'pi pi-copy' },
+  { separator: true },
+  { label: 'Cancel event', icon: 'pi pi-times' },
+];
+
+export function Example() {
+  return <BapsTieredMenu model={eventActions} ariaLabel="Event actions" />;
+}`;
+
 export const tieredMenuSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: one event's actions.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<baps-tiered-menu [model]="eventActions" ariaLabel="Event actions" />
+
+// eventActions: MenuItem[] = [
+//   { label: 'Edit event', icon: 'pi pi-pencil' },
+//   {
+//     label: 'Registrations',
+//     icon: 'pi pi-users',
+//     items: [
+//       { label: 'Export list', icon: 'pi pi-download' },
+//       { label: 'Send reminder', icon: 'pi pi-envelope' },
+//     ],
+//   },
+//   { label: 'Duplicate', icon: 'pi pi-copy' },
+//   { separator: true },
+//   { label: 'Cancel event', icon: 'pi pi-times' },
+// ];`,
+  },
   Playground: {
     react: BASIC_REACT,
     next: next(BASIC_REACT),

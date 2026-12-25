@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as ColorPickerStories from './color-picker.stories';
@@ -6,9 +11,20 @@ import { colorPickerSnippets } from './color-picker.snippets';
 
 <Meta of={ColorPickerStories} />
 
-# ColorPicker
+<PageHeader title="ColorPicker" copyOf={ColorPickerStories.Playground}>
+`baps-color-picker` picks a colour from a saturation square and a hue strip.
+</PageHeader>
 
-`baps-color-picker` picks a colour from a saturation square and a hue strip. It wraps PrimeNG's `p-colorpicker` ([primeng.dev/colorpicker](https://primeng.dev/colorpicker)), which PrimeNG v21 lists as InputColor. The swatch is a 32px square with the field radius of the brand (MyBKY pill, Sampark 4px); the picker itself is PrimeNG's dark panel in both brands.
+<DemoCard centre
+  title="ColorPicker example"
+  of={ColorPickerStories.Example}
+  snippets={colorPickerSnippets.Example}
+  hideCustom
+/>
+
+## Overview
+
+It wraps PrimeNG's `p-colorpicker` ([primeng.dev/colorpicker](https://primeng.dev/colorpicker)), which PrimeNG v21 lists as InputColor. The swatch is a 32px square with the field radius of the brand (MyBKY pill, Sampark 4px); the picker itself is PrimeNG's dark panel in both brands.
 
 ## Usage
 
@@ -19,49 +35,29 @@ import { colorPickerSnippets } from './color-picker.snippets';
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={ColorPickerStories.Playground} snippets={colorPickerSnippets.Playground} />
 
-<Canvas of={ColorPickerStories.Playground} sourceState="none" />
+<DemoCard title="Basic" of={ColorPickerStories.Basic} snippets={colorPickerSnippets.Basic} />
 
-<FrameworkTabs of={ColorPickerStories.Playground} snippets={colorPickerSnippets.Playground} />
-
-<Controls of={ColorPickerStories.Playground} />
-
-### Basic
-
-<Canvas of={ColorPickerStories.Basic} />
-
-<FrameworkTabs of={ColorPickerStories.Basic} snippets={colorPickerSnippets.Basic} />
-
-### Inline
+<DemoCard title="Inline" of={ColorPickerStories.Inline} snippets={colorPickerSnippets.Inline}>
 
 `[inline]="true"` puts the picker in the page instead of a popup.
 
-<Canvas of={ColorPickerStories.Inline} />
+</DemoCard>
 
-<FrameworkTabs of={ColorPickerStories.Inline} snippets={colorPickerSnippets.Inline} />
-
-### Format
+<DemoCard title="Format" of={ColorPickerStories.Format} snippets={colorPickerSnippets.Format}>
 
 `format` sets the value type: `hex` (a string such as `#5f78b8`), `rgb` (`{ r, g, b }`) or `hsb` (`{ h, s, b }`).
 
-<Canvas of={ColorPickerStories.Format} />
+</DemoCard>
 
-<FrameworkTabs of={ColorPickerStories.Format} snippets={colorPickerSnippets.Format} />
+<DemoCard centre title="Disabled" of={ColorPickerStories.Disabled} snippets={colorPickerSnippets.Disabled} />
 
-### Disabled
-
-<Canvas of={ColorPickerStories.Disabled} />
-
-<FrameworkTabs of={ColorPickerStories.Disabled} snippets={colorPickerSnippets.Disabled} />
-
-### Reactive form
+<DemoCard title="Reactive form" of={ColorPickerStories.ReactiveForm} snippets={colorPickerSnippets.ReactiveForm}>
 
 `defaultColor` is where the picker opens while the value is empty. Closing the popup marks the control touched.
 
-<Canvas of={ColorPickerStories.ReactiveForm} />
-
-<FrameworkTabs of={ColorPickerStories.ReactiveForm} snippets={colorPickerSnippets.ReactiveForm} />
+</DemoCard>
 
 ## Events
 
@@ -70,3 +66,5 @@ import { colorPickerSnippets } from './color-picker.snippets';
 ## Accessibility
 
 Name the swatch with a `<label for>` and `inputId`; without one PrimeNG reads it as "Select a color". On the swatch, Space opens the picker and Escape or Tab closes it, but choosing the colour itself needs a pointer: give keyboard users a text field for the hex value next to it where they must be able to set a colour.
+
+<PageNav />

@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as OrgChartStories from './org-chart.stories';
@@ -6,9 +11,15 @@ import { orgChartSnippets } from './org-chart.snippets';
 
 <Meta of={OrgChartStories} />
 
-# OrgChart
+<PageHeader title="OrgChart" copyOf={OrgChartStories.Basic}>
+OrgChart draws a tree top-down with connector lines: regions and centres, or people and who they lead.
+</PageHeader>
 
-OrgChart draws a tree top-down with connector lines: regions and centres, or people and who they lead. `baps-organizationchart` (also `baps-organization-chart`) wraps PrimeNG's `p-organizationchart` ([primeng.dev/organizationchart](https://primeng.dev/organizationchart)). Nodes, connectors and toggles take the brand's border and text colours (MyBKY `#e4ecf1` / `#181b1d`, Sampark `#e1e0e0` / `#151414`); a selected node takes the brand primary tint.
+<DemoCard title="OrgChart example" of={OrgChartStories.Example} snippets={orgChartSnippets.Example} />
+
+## Overview
+
+`baps-organizationchart` (also `baps-organization-chart`) wraps PrimeNG's `p-organizationchart` ([primeng.dev/organizationchart](https://primeng.dev/organizationchart)). Nodes, connectors and toggles take the brand's border and text colours (MyBKY `#e4ecf1` / `#181b1d`, Sampark `#e1e0e0` / `#151414`); a selected node takes the brand primary tint.
 
 ## Usage
 
@@ -23,34 +34,21 @@ OrgChart draws a tree top-down with connector lines: regions and centres, or peo
 
 ## Examples
 
-### Basic
+<DemoCard controls title="Basic" of={OrgChartStories.Basic} snippets={orgChartSnippets.Basic} />
 
-<Canvas of={OrgChartStories.Basic} />
+<DemoCard title="Template" of={OrgChartStories.Template} snippets={orgChartSnippets.Template} />
 
-<FrameworkTabs of={OrgChartStories.Basic} snippets={orgChartSnippets.Basic} />
-<Controls of={OrgChartStories.Basic} />
-
-### Template
-
-<Canvas of={OrgChartStories.Template} />
-
-<FrameworkTabs of={OrgChartStories.Template} snippets={orgChartSnippets.Template} />
-
-### Selection
+<DemoCard title="Selection" of={OrgChartStories.Selection} snippets={orgChartSnippets.Selection}>
 
 `selectionMode` is `single` or `multiple`; bind `[(selection)]`.
 
-<Canvas of={OrgChartStories.Selection} />
+</DemoCard>
 
-<FrameworkTabs of={OrgChartStories.Selection} snippets={orgChartSnippets.Selection} />
-
-### Colored
+<DemoCard title="Colored" of={OrgChartStories.Colored} snippets={orgChartSnippets.Colored}>
 
 A node's `styleClass` sets its own class; `baps-org-chart-node-primary` fills it with the brand primary.
 
-<Canvas of={OrgChartStories.Colored} />
-
-<FrameworkTabs of={OrgChartStories.Colored} snippets={orgChartSnippets.Colored} />
+</DemoCard>
 
 ## Events
 
@@ -59,3 +57,5 @@ A node's `styleClass` sets its own class; `baps-org-chart-node-primary` fills it
 ## Accessibility
 
 The chart is a layout of tables, not a tree widget: screen readers read the nodes in order, without levels. Where the hierarchy itself matters to the reader, give the same data as a nested list or a `baps-tree-table` too.
+
+<PageNav />

@@ -1,22 +1,28 @@
 import { Meta } from '@storybook/blocks';
 import {
-  ResourceTabs,
   DemoCard,
   CodeBlock,
   PropsTable,
   TokensTable,
   KeyboardTable,
+  PageHeader,
+  PageNav,
 } from '@baps/docs-blocks';
 import * as IconStories from './icon.stories';
 import { iconSnippets } from './icon.snippets';
 
 <Meta of={IconStories} />
 
-# Icon
-
+<PageHeader title="Icon" copyOf={IconStories.Playground}>
 A 24px stroked glyph from the BAPS Pixel Icons set.
+</PageHeader>
 
-<ResourceTabs />
+<DemoCard
+  title="Icon example"
+  of={IconStories.Example}
+  snippets={iconSnippets.Example}
+  hideCustom
+/>
 
 All **541 icons** from Figma [node 13193:56731](https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/%F0%9F%9F%A2-Sampark-Portal?node-id=13193-56731), across 35 categories.
 
@@ -142,3 +148,5 @@ An unknown `name` renders nothing rather than throwing, so a typo degrades to a 
 | A brand mark or logo                   | An inline SVG asset                      | These glyphs are a UI icon set, drawn on a 24px grid                                     |
 | An illustration or empty-state graphic | A dedicated asset                        | A 24px stroked outline does not scale up to illustration weight                          |
 | Status conveyed by colour alone        | `baps-tag` / `baps-alert` with text      | An icon on its own carries no accessible meaning unless labelled                         |
+
+<PageNav />

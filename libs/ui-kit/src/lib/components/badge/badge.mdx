@@ -1,13 +1,31 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as BadgeStories from './badge.stories';
 import { badgeSnippets } from './badge.snippets';
 
 <Meta of={BadgeStories} />
 
-# Badge
+<PageHeader title="Badge" copyOf={BadgeStories.Playground}>
+A small count or status chip, typically overlaid on an icon/avatar or inline next to a label.
+</PageHeader>
 
-A small count or status chip, typically overlaid on an icon/avatar or inline next to a label. The BAPS wrapper components (`baps-badge` and `baps-overlaybadge`) wrap PrimeNG's `p-badge` and `p-overlaybadge` and theme them globally — this page documents that usage against the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`). MyBKY applies the pill radius (`99px`) to every badge; Sampark uses a `4px` radius and its own 20/22/28px size scale, live per-instance via `brand="sampark"` (scoped `dt`, same pattern as `baps-button`/`baps-avatar`) or page-wide via the Storybook "Design system" toolbar. `baps-overlaybadge` does not yet expose the same per-instance `brand` input — PrimeNG's `OverlayBadge` has no `dt` passthrough to forward it to the inner badge, so it currently only follows the page-wide toggle.
+<DemoCard
+  title="Badge example"
+  of={BadgeStories.Example}
+  snippets={badgeSnippets.Example}
+  hideCustom
+/>
+
+## Overview
+
+The BAPS wrapper components (`baps-badge` and `baps-overlaybadge`) wrap PrimeNG's `p-badge` and `p-overlaybadge` and theme them globally — this page documents that usage against the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`). MyBKY applies the pill radius (`99px`) to every badge; Sampark uses a `4px` radius and its own 20/22/28px size scale, live per-instance via `brand="sampark"` (scoped `dt`, same pattern as `baps-button`/`baps-avatar`) or page-wide via the Storybook "Design system" toolbar. `baps-overlaybadge` does not yet expose the same per-instance `brand` input — PrimeNG's `OverlayBadge` has no `dt` passthrough to forward it to the inner badge, so it currently only follows the page-wide toggle.
 
 ## Usage
 
@@ -31,71 +49,21 @@ A small count or status chip, typically overlaid on an icon/avatar or inline nex
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={BadgeStories.Playground} snippets={badgeSnippets.Playground} hideCustom />
 
-<Canvas of={BadgeStories.Playground} sourceState="none" />
+<DemoCard title="Severities" of={BadgeStories.Severities} snippets={badgeSnippets.Severities} hideCustom />
 
-<FrameworkTabs
-  of={BadgeStories.Playground}
-  snippets={badgeSnippets.Playground}
-  hideCustom
-/>
-
-<Controls of={BadgeStories.Playground} />
-
-### Severities
-
-<Canvas of={BadgeStories.Severities} sourceState="none" />
-
-<FrameworkTabs
-  of={BadgeStories.Severities}
-  snippets={badgeSnippets.Severities}
-  hideCustom
-/>
-
-### Sizes
-
-<Canvas of={BadgeStories.Sizes} sourceState="none" />
-
-<FrameworkTabs
-  of={BadgeStories.Sizes}
-  snippets={badgeSnippets.Sizes}
-  hideCustom
-/>
+<DemoCard title="Sizes" of={BadgeStories.Sizes} snippets={badgeSnippets.Sizes} hideCustom />
 
 <BrandOnly brand="sampark">
 
-### Sampark
+<DemoCard title="Sampark" of={BadgeStories.Sampark} snippets={badgeSnippets.Sampark} hideCustom />
 
-<Canvas of={BadgeStories.Sampark} sourceState="none" />
-
-<FrameworkTabs
-  of={BadgeStories.Sampark}
-  snippets={badgeSnippets.Sampark}
-  hideCustom
-/>
-
-### Sampark Types
-
-<Canvas of={BadgeStories.SamparkTypes} sourceState="none" />
-
-<FrameworkTabs
-  of={BadgeStories.SamparkTypes}
-  snippets={badgeSnippets.SamparkTypes}
-  hideCustom
-/>
+<DemoCard title="Sampark Types" of={BadgeStories.SamparkTypes} snippets={badgeSnippets.SamparkTypes} hideCustom />
 
 </BrandOnly>
 
-### Dot And Overlay
-
-<Canvas of={BadgeStories.DotAndOverlay} sourceState="none" />
-
-<FrameworkTabs
-  of={BadgeStories.DotAndOverlay}
-  snippets={badgeSnippets.DotAndOverlay}
-  hideCustom
-/>
+<DemoCard title="Dot And Overlay" of={BadgeStories.DotAndOverlay} snippets={badgeSnippets.DotAndOverlay} hideCustom />
 
 ## API
 
@@ -117,3 +85,5 @@ Inputs, outputs and their types, read from the component's own source.
 
 - A badge value is decorative markup — screen readers do not reliably announce it in context. For counts that carry meaning (unread messages, errors), pair the anchor element with an `ariaLabel` that includes the count (e.g. `ariaLabel="Notifications, 4 unread"`).
 - Do not rely on a dot badge's color alone to convey status — colorblind users can't distinguish success-green from danger-red. Back it with text or an icon.
+
+<PageNav />

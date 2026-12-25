@@ -25,7 +25,38 @@ export function Example() {
   );
 }`;
 
+const EXAMPLE = `${SETUP}
+
+export function Example() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 518 }}>
+      <strong>Event poster</strong>
+      <BapsFileUpload
+        ariaLabel="Upload event poster"
+        accept="image/png, image/jpeg"
+        buttonLabel="Upload poster"
+        description="PNG or JPG, up to 5 MB. Shown at the top of the event page."
+        onFilesSelected={(files) => console.log(files)}
+      />
+    </div>
+  );
+}`;
+
 export const fileUploadSnippets: Record<string, SnippetSet> = {
+  // The page's opening example. No custom: the Custom tab lives on Playground and States.
+  Example: {
+    react: EXAMPLE,
+    next: next(EXAMPLE),
+    primeng: `<div style="display:flex; flex-direction:column; gap:8px; max-width:518px;">
+  <strong>Event poster</strong>
+  <baps-file-upload
+    accept="image/png, image/jpeg"
+    buttonLabel="Upload poster"
+    description="PNG or JPG, up to 5 MB. Shown at the top of the event page."
+    (filesSelected)="onFilesSelected($event)"
+  />
+</div>`,
+  },
   Playground: {
     custom: `<baps-file-upload>
   <div

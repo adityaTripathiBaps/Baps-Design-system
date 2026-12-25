@@ -82,6 +82,19 @@ export default meta;
 
 export const Default: StoryObj<TooltipArgs> = {};
 
+/** Icon-only actions on an event row. The tooltip names each icon for sighted users; ariaLabel does it for screen readers. */
+export const Example: StoryObj<TooltipArgs> = {
+  render: () => ({
+    template: `
+      <div style="padding: 48px; display: flex; gap: 8px; justify-content: center;">
+        <baps-button icon="edit" ariaLabel="Edit event" [text]="true" severity="secondary" bapsTooltip="Edit event"></baps-button>
+        <baps-button icon="copy" ariaLabel="Duplicate event" [text]="true" severity="secondary" bapsTooltip="Duplicate event"></baps-button>
+        <baps-button icon="trash" ariaLabel="Delete event" [text]="true" severity="secondary" bapsTooltip="Delete event"></baps-button>
+      </div>
+    `,
+  }),
+};
+
 /**
  * Sampark Portal rich tooltip card — title, supporting text and a "Learn
  * more →" link on a white card with a soft shadow. Set `tooltipTitle` (and
@@ -143,7 +156,7 @@ export const SamparkRichCard: StoryObj = {
  *
  * The unhover half is the one that regresses: a tooltip that appears is
  * obvious in review, a tooltip that never leaves is only obvious in use.
- * Portaled to <body>, so queried on the document rather than the canvas.
+ * Portaled to `<body>`, so queried on the document rather than the canvas.
  */
 export const HoverInteraction: StoryObj<BapsTooltip & { tooltipText: string; tooltipPosition: string }> = {
   name: 'Interaction — hover',

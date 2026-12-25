@@ -59,6 +59,27 @@ export default meta;
 
 export const Default: StoryObj<BapsInternalNavbar> = {};
 
+const EVENT_ITEMS: InternalNavItem[] = [
+  { label: 'Overview', iconName: 'widget' },
+  { label: 'Registrations', iconName: 'clipboard-list', badge: 12 },
+  { label: 'Volunteers', iconName: 'users-2' },
+  { label: 'Schedule', iconName: 'calendar' },
+  { separator: true, label: 'sep-1' },
+  { label: 'Settings', iconName: 'settings' },
+];
+
+/** Use case: the sidebar of one event's admin workspace, with new registrations waiting. */
+export const Example: StoryObj<BapsInternalNavbar> = {
+  render: () => ({
+    props: { items: EVENT_ITEMS, onItemClick: action('itemClick') },
+    template: `
+      <baps-internal-navbar [items]="items" activeItem="Registrations" title="Diwali 2026"
+        (itemClick)="onItemClick($event)">
+      </baps-internal-navbar>
+    `,
+  }),
+};
+
 const RAIL_ITEMS: InternalNavItem[] = [
   { label: 'Dashboard', iconName: 'widget' },
   { label: 'Reports', iconName: 'bar-chart', notification: true },

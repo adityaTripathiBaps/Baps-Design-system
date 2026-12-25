@@ -52,6 +52,31 @@ type Story = StoryObj<BapsEditor>;
 export const Playground: Story = {};
 
 /**
+ * The description field of an event page: the organiser writes what
+ * attendees need to know, with a 500-character limit.
+ */
+export const Example: Story = {
+  render: (args) => ({
+    props: {
+      brand: args.brand,
+      html: '<p>Annakut darshan opens at <strong>5:30 PM</strong>. Parking is at Gate 2.</p>',
+    },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:0.5rem; max-width:40rem">
+        <label id="event-description-label">Event description</label>
+        <baps-editor
+          ariaLabelledBy="event-description-label"
+          [(ngModel)]="html"
+          placeholder="Tell attendees what to expect"
+          [maxLength]="500"
+          [brand]="brand"
+        />
+      </div>
+    `,
+  }),
+};
+
+/**
  * Figma 585:4268 states with the label and hint composed around the field:
  * placeholder, filled, error, disabled, and the compact bar (585:5287
  * "Compect") with alignment and list as dropdowns.

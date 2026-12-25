@@ -28,6 +28,7 @@ export const ColorMybkyMono700 = "#3d4144"; // interpolated
 export const ColorMybkyMono800 = "#2b2f32"; // Figma Mono/80 — secondary text
 export const ColorMybkyMono900 = "#181b1d"; // Figma Mono/100 — primary text / dark-mode surface
 export const ColorMybkyMono950 = "#0f0f0e"; // interpolated — near black
+export const ColorMybkyMonoAlpha4 = "rgba(43, 47, 50, 0.04)"; // Figma "Mono/20% Black" #2B2F320A (MyBKY) — a tint that sits on any surface. The count cell on the MyBKY filter accordion header (node 25317:119689) overlays the mono.50 header fill.
 export const ColorMybkyError80 = "#e05255"; // invalid / destructive states, gradient light stop
 export const ColorMybkyError100 = "#c32226"; // danger button gradient dark stop, Figma node 22465:93605
 export const ColorMybkyErrorSurface = "#ffebeb"; // Avatar status fill — Figma "error/10" on node 22465:97983
@@ -348,7 +349,7 @@ export const DrawerMybkyShadow =
   "0 4px 6px rgba(16,24,40,.06), 0 12px 16px rgba(16,24,40,.12)";
 export const DrawerMybkyPadding = "2rem"; // 32px, and it wraps header + body + footer together
 export const DrawerMybkyGap = "1.5rem"; // 24px between header, content and footer
-export const DrawerMybkyHeaderGap = "0.5rem"; // 8px between title, actions and close — the same step the sampark half uses; the header row is identical geometry in both brands
+export const DrawerMybkyHeaderGap = "0.75rem"; // 12px between the header actions and the close button, per MyBKY node 25317:119681 (Clear All · Apply · close). Sampark keeps 8px.
 export const DrawerMybkyBackdropBlur = "25px"; // backdrop-filter on the mask
 export const DrawerMybkyHeaderBackground = "transparent"; // FLAT panel — header and footer have no bar of their own, they inherit the panel white. Recorded so nobody re-adds one.
 export const BadgeMybkyRadius = "99px";

@@ -38,6 +38,29 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * A task card on a project board: right-click (or long-press) the card for
+ * the actions a coordinator takes on one task.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      taskItems: [
+        { label: 'Mark complete', icon: 'pi pi-check' },
+        { label: 'Assign', icon: 'pi pi-user' },
+        { label: 'Move to next week', icon: 'pi pi-calendar' },
+        { separator: true },
+        { label: 'Delete task', icon: 'pi pi-trash' },
+      ],
+    },
+    template: `<div #task style="width:18rem;padding:0.75rem 1rem;border:1px solid var(--p-content-border-color);border-radius:0.5rem">
+        <div style="font-weight:var(--font-weight-bold)">Book the shibir hall</div>
+        <div>Due 20 April · Logistics</div>
+      </div>
+      <baps-context-menu [target]="task" [model]="taskItems" ariaLabel="Task actions" />`,
+  }),
+};
+
 /** PrimeNG "Basic": right-click the image for Copy and Delete. */
 export const Basic: Story = {
   render: () => ({

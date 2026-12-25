@@ -36,6 +36,34 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * Saving a sabha attendance sheet: only the sheet is masked while the save
+ * runs, with a spinner that says what is happening. Opens mid-save.
+ */
+export const Example: Story = {
+  render: () => {
+    // A signal for the same reason as Document: the timer writes it later.
+    const saving = signal(false);
+    const save = () => {
+      saving.set(true);
+      setTimeout(() => saving.set(false), 3000);
+    };
+    save();
+    return {
+      props: { saving, save },
+      template: `<div #sheet style="max-width:28rem">
+          <baps-panel header="Yuva Sabha attendance · 3 May">
+            <p style="margin:0">42 of 50 members marked present. 8 marked absent.</p>
+          </baps-panel>
+        </div>
+        <baps-block-ui [target]="sheet" [blocked]="saving()">
+          <baps-spinner ariaLabel="Saving attendance" />
+        </baps-block-ui>
+        <baps-button style="margin-top:var(--space-3);display:inline-block" label="Save attendance" [disabled]="saving()" (click)="save()" />`,
+    };
+  },
+};
+
 /** PrimeNG "Basic": block one panel. Starts blocked so the mask shows. */
 export const Basic: Story = {
   render: () => ({

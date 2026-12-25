@@ -77,6 +77,22 @@ type Story = StoryObj<Args>;
 
 export const Default: Story = {};
 
+/**
+ * The top of a shibir registration page in its last week: a warning with a
+ * headline, a date and the seats left, so a visitor knows to act today.
+ */
+export const Example: Story = {
+  render: () => ({
+    template: `
+      <div style="max-width: 32rem;">
+        <baps-alert severity="warning" title="Registration closes on 3 May">
+          18 of 120 seats are left for the Yuva shibir. Register before 6:00 PM.
+        </baps-alert>
+      </div>
+    `,
+  }),
+};
+
 /** All four severities, MyBKY (default brand). */
 export const Severities: Story = {
   render: () => ({

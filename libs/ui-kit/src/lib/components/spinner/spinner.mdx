@@ -1,13 +1,22 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as SpinnerStories from './spinner.stories';
 import { spinnerSnippets } from './spinner.snippets';
 
 <Meta of={SpinnerStories} />
 
-# Spinner
-
+<PageHeader title="Spinner" copyOf={SpinnerStories.Indeterminate}>
 A loading indicator, indeterminate or determinate. `baps-spinner` wraps PrimeNG’s `p-progressspinner`.
+</PageHeader>
+
+<DemoCard title="Spinner example" of={SpinnerStories.Example} snippets={spinnerSnippets.Example} hideCustom />
 
 ## Usage
 
@@ -17,32 +26,15 @@ A loading indicator, indeterminate or determinate. `baps-spinner` wraps PrimeNG�
 
 ## Examples
 
-### Indeterminate
+<DemoCard title="Indeterminate" of={SpinnerStories.Indeterminate} controls snippets={spinnerSnippets.Indeterminate} />
 
-<Canvas of={SpinnerStories.Indeterminate} sourceState="none" />
-<Controls of={SpinnerStories.Indeterminate} />
+<DemoCard title="Determinate" of={SpinnerStories.Determinate} snippets={spinnerSnippets.Determinate} />
 
-<FrameworkTabs of={SpinnerStories.Indeterminate} snippets={spinnerSnippets.Indeterminate} />
-
-### Determinate
-
-<Canvas of={SpinnerStories.Determinate} sourceState="none" />
-
-<FrameworkTabs of={SpinnerStories.Determinate} snippets={spinnerSnippets.Determinate} />
-
-### Determinate Steps
-
-<Canvas of={SpinnerStories.DeterminateSteps} sourceState="none" />
-
-<FrameworkTabs of={SpinnerStories.DeterminateSteps} snippets={spinnerSnippets.DeterminateSteps} />
+<DemoCard title="Determinate Steps" of={SpinnerStories.DeterminateSteps} snippets={spinnerSnippets.DeterminateSteps} />
 
 <BrandOnly brand="comparison">
 
-### Sizes
-
-<Canvas of={SpinnerStories.Sizes} sourceState="none" />
-
-<FrameworkTabs of={SpinnerStories.Sizes} snippets={spinnerSnippets.Sizes} />
+<DemoCard title="Sizes" of={SpinnerStories.Sizes} snippets={spinnerSnippets.Sizes} />
 
 </BrandOnly>
 
@@ -67,3 +59,5 @@ Inputs, outputs and their types, read from the component's own source.
 - A spinner takes no focus. It must be announced by the region it is loading, not by itself — put `aria-busy` on that region.
 - `ariaLabel` should say what is loading, not that something is: "Loading projects", not "Loading".
 - A determinate spinner announces its `value`; an indeterminate one cannot say how long is left, so do not imply it can.
+
+<PageNav />

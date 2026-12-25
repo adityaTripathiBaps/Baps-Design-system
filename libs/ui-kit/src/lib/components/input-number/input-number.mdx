@@ -1,191 +1,114 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as InputNumberStories from './input-number.stories';
 import { inputNumberSnippets } from './input-number.snippets';
 
 <Meta of={InputNumberStories} />
 
-# Input Number
+<PageHeader title="Input Number" copyOf={InputNumberStories.Default}>
+A numeric form control with min/max clamping, locale grouping, decimal precision, and keyboard-accessible spinner buttons.
+</PageHeader>
 
-A numeric form control with min/max clamping, locale grouping, decimal precision, and keyboard-accessible spinner buttons. `baps-input-number` wraps PrimeNG's `p-inputnumber` and implements `ControlValueAccessor`.
+<DemoCard centre="host" title="Input number example" of={InputNumberStories.Example} snippets={inputNumberSnippets.Example} />
+
+## Overview
+
+`baps-input-number` wraps PrimeNG's `p-inputnumber` and implements `ControlValueAccessor`.
 
 Spinner buttons are enabled by default because every measured Sampark use has them. Set `[showButtons]="false"` only when the surrounding form does not use the spinner shape.
 
 ## Examples
 
-### Default
+<DemoCard centre="host" controls title="Default" of={InputNumberStories.Default} snippets={inputNumberSnippets.Default} />
 
-<Canvas of={InputNumberStories.Default} sourceState="none" />
+<DemoCard centre="host" title="Constrained" of={InputNumberStories.Constrained} snippets={inputNumberSnippets.Constrained} />
 
-<FrameworkTabs
-  of={InputNumberStories.Default}
-  snippets={inputNumberSnippets.Default}
-/>
-
-<Controls of={InputNumberStories.Default} />
-
-### Constrained
-
-<Canvas of={InputNumberStories.Constrained} sourceState="none" />
-
-<FrameworkTabs
-  of={InputNumberStories.Constrained}
-  snippets={inputNumberSnippets.Constrained}
-/>
-
-### Disabled
-
-<Canvas of={InputNumberStories.Disabled} sourceState="none" />
-
-<FrameworkTabs
-  of={InputNumberStories.Disabled}
-  snippets={inputNumberSnippets.Disabled}
-/>
+<DemoCard centre="host" title="Disabled" of={InputNumberStories.Disabled} snippets={inputNumberSnippets.Disabled} />
 
 <BrandOnly brand="comparison">
 
-### Brands
-
-<Canvas of={InputNumberStories.Brands} sourceState="none" />
-
-<FrameworkTabs
-  of={InputNumberStories.Brands}
-  snippets={inputNumberSnippets.Brands}
-/>
+<DemoCard title="Brands" of={InputNumberStories.Brands} snippets={inputNumberSnippets.Brands} />
 
 </BrandOnly>
 
-### Buttons
+<DemoCard title="Buttons" of={InputNumberStories.Buttons} snippets={inputNumberSnippets.Buttons}>
 
 `buttonLayout` sets where the spin buttons sit: `stacked` (default, the measured Sampark spinner), or `horizontal` with minus before and plus after the field. `step` is the amount one press adds; fractional steps are rounded to the step's precision. This is PrimeNG's "Horizontal with Step".
 
-<Canvas of={InputNumberStories.Buttons} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.Buttons}
-  snippets={inputNumberSnippets.Buttons}
-/>
-
-### Vertical
+<DemoCard centre="host" title="Vertical" of={InputNumberStories.Vertical} snippets={inputNumberSnippets.Vertical}>
 
 `buttonLayout="vertical"` puts plus above and minus below. The column is as wide as `inputStyle.width`.
 
-<Canvas of={InputNumberStories.Vertical} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.Vertical}
-  snippets={inputNumberSnippets.Vertical}
-/>
-
-### Numerals
+<DemoCard title="Numerals" of={InputNumberStories.Numerals} snippets={inputNumberSnippets.Numerals}>
 
 Integer only, without grouping, fraction digits (`minFractionDigits` / `maxFractionDigits`) and min/max boundaries.
 
-<Canvas of={InputNumberStories.Numerals} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.Numerals}
-  snippets={inputNumberSnippets.Numerals}
-/>
-
-### Locale
+<DemoCard title="Locale" of={InputNumberStories.Locale} snippets={inputNumberSnippets.Locale}>
 
 `locale` sets the grouping and decimal marks.
 
-<Canvas of={InputNumberStories.Locale} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.Locale}
-  snippets={inputNumberSnippets.Locale}
-/>
-
-### Currency
+<DemoCard title="Currency" of={InputNumberStories.Currency} snippets={inputNumberSnippets.Currency}>
 
 `mode="currency"` with an ISO 4217 `currency`, a `locale`, and `currencyDisplay` (symbol, code or name).
 
-<Canvas of={InputNumberStories.Currency} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.Currency}
-  snippets={inputNumberSnippets.Currency}
-/>
-
-### Prefix and suffix
+<DemoCard title="Prefix and suffix" of={InputNumberStories.PrefixSuffix} snippets={inputNumberSnippets.PrefixSuffix}>
 
 `prefix` and `suffix` add text around the number that is not part of the value.
 
-<Canvas of={InputNumberStories.PrefixSuffix} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.PrefixSuffix}
-  snippets={inputNumberSnippets.PrefixSuffix}
-/>
-
-### Clear icon
+<DemoCard centre="host" title="Clear icon" of={InputNumberStories.ClearIcon} snippets={inputNumberSnippets.ClearIcon}>
 
 `showClear` adds a clear control; clearing reports `null` to the form.
 
-<Canvas of={InputNumberStories.ClearIcon} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.ClearIcon}
-  snippets={inputNumberSnippets.ClearIcon}
-/>
-
-### Sizes
+<DemoCard title="Sizes" of={InputNumberStories.Sizes} snippets={inputNumberSnippets.Sizes}>
 
 `size` small, default or large.
 
-<Canvas of={InputNumberStories.Sizes} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.Sizes}
-  snippets={inputNumberSnippets.Sizes}
-/>
-
-### Fluid
+<DemoCard centre="host" title="Fluid" of={InputNumberStories.Fluid} snippets={inputNumberSnippets.Fluid}>
 
 `fluid` fills the container.
 
-<Canvas of={InputNumberStories.Fluid} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.Fluid}
-  snippets={inputNumberSnippets.Fluid}
-/>
-
-### Filled
+<DemoCard centre="host" title="Filled" of={InputNumberStories.Filled} snippets={inputNumberSnippets.Filled}>
 
 `variant="filled"`.
 
-<Canvas of={InputNumberStories.Filled} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.Filled}
-  snippets={inputNumberSnippets.Filled}
-/>
-
-### Invalid
+<DemoCard title="Invalid" of={InputNumberStories.Invalid} snippets={inputNumberSnippets.Invalid}>
 
 `invalid` shows the error state without a form.
 
-<Canvas of={InputNumberStories.Invalid} />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputNumberStories.Invalid}
-  snippets={inputNumberSnippets.Invalid}
-/>
-
-### Readonly
+<DemoCard centre="host" title="Readonly" of={InputNumberStories.Readonly} snippets={inputNumberSnippets.Readonly}>
 
 `readonly` shows the value; typing and the buttons do nothing.
 
-<Canvas of={InputNumberStories.Readonly} />
-
-<FrameworkTabs
-  of={InputNumberStories.Readonly}
-  snippets={inputNumberSnippets.Readonly}
-/>
+</DemoCard>
 
 ## Forms
 
@@ -211,3 +134,5 @@ Inputs, outputs and their types, read from the component's source.
 - The input exposes native spinbutton semantics and supports <kbd>Arrow Up</kbd> / <kbd>Arrow Down</kbd>.
 - The increment and decrement actions use the kit's 12px plus/minus icons inside native buttons. Their `aria-label` values provide the accessible names, and both buttons remain keyboard reachable.
 - Disabled state is native on the field and both buttons; no class-only disabling is used.
+
+<PageNav />

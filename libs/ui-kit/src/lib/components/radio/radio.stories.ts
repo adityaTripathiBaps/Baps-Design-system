@@ -67,6 +67,24 @@ export const Default: StoryObj<BapsRadio> = {
 };
 
 /**
+ * The meal question on a shibir registration form: three answers, exactly
+ * one allowed, so a radio group under a visible legend.
+ */
+export const Example: StoryObj<BapsRadio> = {
+  render: () => ({
+    props: { meal: 'full' },
+    template: `
+      <fieldset style="border:0; margin:0; padding:0; display:flex; flex-direction:column; gap:0.75rem; align-items:flex-start">
+        <legend style="padding:0; margin-bottom:0.75rem">Meal preference</legend>
+        <baps-radio name="meal" radioValue="full" label="Lunch and dinner" [(ngModel)]="meal"></baps-radio>
+        <baps-radio name="meal" radioValue="lunch" label="Lunch only" [(ngModel)]="meal"></baps-radio>
+        <baps-radio name="meal" radioValue="none" label="No meals" [(ngModel)]="meal"></baps-radio>
+      </fieldset>
+    `,
+  }),
+};
+
+/**
  * The two Figma size steps. S (16px control / 14px label) is the default;
  * L ("L (24) (Mob)" in Figma) is the mobile step. Note the box it draws is 22px, not 24 — the 24 is the nominal step name.
  */

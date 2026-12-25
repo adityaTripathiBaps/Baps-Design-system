@@ -56,6 +56,10 @@
         }
       },
       "mono": {
+        "alpha4": {
+          "value": "rgba(43, 47, 50, 0.04)",
+          "comment": "Figma \"Mono/20% Black\" #2B2F320A (MyBKY) — a tint that sits on any surface. The count cell on the MyBKY filter accordion header (node 25317:119689) overlays the mono.50 header fill."
+        },
         "0": {
           "value": "#ffffff",
           "comment": "Figma Mono/0 — card background"

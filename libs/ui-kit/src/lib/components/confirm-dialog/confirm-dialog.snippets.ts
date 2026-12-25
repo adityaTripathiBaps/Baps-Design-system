@@ -13,7 +13,76 @@ const SETUP = `${setupFor('confirm-dialog', true, '@org/ui-kit-react/styles')}
 
 import { BapsConfirmProvider, BapsConfirmDialog, useConfirm } from '@org/ui-kit-react';`;
 
+const EXAMPLE_REACT_BODY = `function DeleteEventButton({ onDelete }) {
+  const confirm = useConfirm();
+
+  const handleDelete = async () => {
+    const accepted = await confirm.confirm({
+      header: 'Delete this event?',
+      message: 'Yuva shibir on 3 May and its 96 registrations will be removed. This cannot be undone.',
+      icon: 'pi pi-exclamation-triangle',
+      acceptLabel: 'Delete event',
+      rejectLabel: 'Keep event',
+      acceptSeverity: 'danger',
+    });
+    if (accepted) onDelete();
+  };
+
+  return <button onClick={handleDelete}>Delete event</button>;
+}`;
+
 export const confirmDialogSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: deleting an event.
+  Example: {
+    primeng: `<!-- Once, at your app root: -->
+<baps-confirm-dialog />
+
+<!-- In the events list: -->
+@Component({
+  template: \`<baps-button label="Delete event" icon="trash" severity="danger" (click)="confirmDelete()" />\`,
+})
+export class EventActions {
+  private readonly confirm = inject(BapsConfirmationService);
+
+  confirmDelete(): void {
+    this.confirm.confirm({
+      header: 'Delete this event?',
+      message: 'Yuva shibir on 3 May and its 96 registrations will be removed. This cannot be undone.',
+      icon: 'pi pi-exclamation-triangle',
+      acceptLabel: 'Delete event',
+      rejectLabel: 'Keep event',
+      acceptSeverity: 'danger',
+      rejectSeverity: 'secondary',
+      accept: () => this.deleteEvent(),
+    });
+  }
+}`,
+    react: `${SETUP}
+
+export function App({ onDelete }) {
+  return (
+    <BapsConfirmProvider>
+      <DeleteEventButton onDelete={onDelete} />
+    </BapsConfirmProvider>
+  );
+}
+
+${EXAMPLE_REACT_BODY}`,
+    next: `'use client';
+
+${SETUP}
+
+export default function App({ onDelete }) {
+  return (
+    <BapsConfirmProvider>
+      <DeleteEventButton onDelete={onDelete} />
+    </BapsConfirmProvider>
+  );
+}
+
+${EXAMPLE_REACT_BODY}`,
+  },
+
   Default: {
     primeng: `<!-- Once, at your app root: -->
 <baps-confirm-dialog />

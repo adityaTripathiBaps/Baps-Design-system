@@ -40,6 +40,28 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * A site option in a shibir planning task: a small thumbnail beside the
+ * details, which opens the full-size photo when the team wants a closer look.
+ */
+export const Example: Story = {
+  render: () => ({
+    template: `<div style="display:flex;align-items:flex-start;gap:var(--space-4);max-width:32rem">
+      <baps-image
+        src="${CDN}/galleria11s.jpg"
+        previewImageSrc="${CDN}/galleria11.jpg"
+        alt="Rocky coast at sunset beside the campsite"
+        width="160"
+        [preview]="true"
+      />
+      <div style="display:flex;flex-direction:column;gap:var(--space-1)">
+        <strong>Site option 2: coastal campsite</strong>
+        <span>Room for 120 campers. Two hours from the mandir.</span>
+      </div>
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic". */
 export const Basic: Story = {
   render: () => ({

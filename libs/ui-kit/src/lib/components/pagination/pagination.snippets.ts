@@ -107,6 +107,25 @@ const custom = (
 </baps-paginator>`;
 
 export const paginationSnippets: Record<string, SnippetSet> = {
+  Example: {
+    ...examples(
+      `defaultRows={10}
+      rowsPerPageOptions={[10, 25, 50]}
+      showCurrentPageReport
+      currentPageReportTemplate="Showing {first}-{last} of {totalRecords} volunteers"
+      showFirstLastIcon={false}`,
+      86,
+    ),
+    primeng: `<baps-paginator
+  [totalRecords]="86"
+  [rows]="10"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  [showCurrentPageReport]="true"
+  currentPageReportTemplate="Showing {first}-{last} of {totalRecords} volunteers"
+  [showFirstLastIcon]="false"
+  (pageChange)="onPage($event)"
+/>`,
+  },
   Default: {
     ...examples(`defaultRows={20}
       rowsPerPageOptions={[10, 20, 50, 100]}

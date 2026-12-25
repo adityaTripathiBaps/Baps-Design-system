@@ -1,13 +1,21 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as SliderStories from './slider.stories';
 import { sliderSnippets } from './slider.snippets';
 
 <Meta of={SliderStories} />
 
-# Slider
-
+<PageHeader title="Slider" copyOf={SliderStories.Default}>
 A range slider input. `baps-slider` (`BapsSlider`) wraps PrimeNG's `p-slider`, implements `ControlValueAccessor`, and adds per-instance brand scoping.
+</PageHeader>
+
+<DemoCard title="Slider example" of={SliderStories.Example} snippets={sliderSnippets.Example} />
 
 ## Usage
 
@@ -31,34 +39,13 @@ A range slider input. `baps-slider` (`BapsSlider`) wraps PrimeNG's `p-slider`, i
 
 ## Examples
 
-### Default
+<DemoCard controls title="Default" of={SliderStories.Default} snippets={sliderSnippets.Default} />
 
-<Canvas of={SliderStories.Default} sourceState="none" />
+<DemoCard title="Range" of={SliderStories.Range} snippets={sliderSnippets.Range} />
 
-<FrameworkTabs of={SliderStories.Default} snippets={sliderSnippets.Default} />
+<DemoCard title="Value Tooltip" of={SliderStories.ValueTooltip} snippets={sliderSnippets.ValueTooltip} />
 
-<Controls of={SliderStories.Default} />
-
-### Range
-
-<Canvas of={SliderStories.Range} sourceState="none" />
-
-<FrameworkTabs of={SliderStories.Range} snippets={sliderSnippets.Range} />
-
-### Value Tooltip
-
-<Canvas of={SliderStories.ValueTooltip} sourceState="none" />
-
-<FrameworkTabs
-  of={SliderStories.ValueTooltip}
-  snippets={sliderSnippets.ValueTooltip}
-/>
-
-### Disabled
-
-<Canvas of={SliderStories.Disabled} sourceState="none" />
-
-<FrameworkTabs of={SliderStories.Disabled} snippets={sliderSnippets.Disabled} />
+<DemoCard title="Disabled" of={SliderStories.Disabled} snippets={sliderSnippets.Disabled} />
 
 ## Forms
 
@@ -114,3 +101,5 @@ Inputs, outputs and their types, read from the component's own source.
 | <kbd>Arrow Up / Right</kbd>  | Increases the value by one step. |
 | <kbd>Arrow Down / Left</kbd> | Decreases it by one step.        |
 | <kbd>Home / End</kbd>        | Jumps to the minimum or maximum. |
+
+<PageNav />

@@ -61,7 +61,49 @@ const set = (react: string, primeng: string): SnippetSet => ({
   interactive: true,
 });
 
+const EXAMPLE_REACT = `${setupFor('terminal', false, '@org/ui-kit-react/styles')}
+
+import { BapsTerminal, type BapsTerminalCommand } from '@org/ui-kit-react';
+
+function checkIn(e: BapsTerminalCommand) {
+  const [cmd, badge] = e.command.trim().split(' ');
+  if (cmd === 'count') e.respond('212 checked in of 340 registered');
+  else if (cmd === 'checkin' && badge) e.respond('Badge ' + badge + ' checked in');
+  else e.respond('Unknown command: ' + cmd);
+}
+
+export function Example() {
+  return (
+    <BapsTerminal
+      welcomeMessage="Yuva Sabha check-in. Type count or checkin followed by a badge number."
+      prompt="check-in $"
+      ariaLabel="Check-in command"
+      onCommandSubmit={checkIn}
+    />
+  );
+}`;
+
 export const terminalSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: a check-in desk console. No `custom`.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: `'use client';\n\n${EXAMPLE_REACT.replace('export function Example()', 'export default function Example()')}`,
+    primeng: `<baps-terminal
+  welcomeMessage="Yuva Sabha check-in. Type count or checkin followed by a badge number."
+  prompt="check-in $"
+  ariaLabel="Check-in command"
+  (commandSubmit)="checkIn($event)"
+/>
+
+// component
+checkIn(e: BapsTerminalCommand) {
+  const [cmd, badge] = e.command.trim().split(' ');
+  if (cmd === 'count') e.respond('212 checked in of 340 registered');
+  else if (cmd === 'checkin' && badge) e.respond('Badge ' + badge + ' checked in');
+  else e.respond('Unknown command: ' + cmd);
+}`,
+    interactive: true,
+  },
   Playground: set(
     react('\n      ariaLabel="Command"'),
     `<baps-terminal welcomeMessage="Welcome to the BAPS kit" prompt="kit $" ariaLabel="Command" (commandSubmit)="run($event)" />`,

@@ -83,6 +83,69 @@ export const internalNavbarSnippets: Record<string, SnippetSet> = {
   // data-level is omitted at level 0 (the component writes `row.level || null`)
   // and carries 1, 2, 3 below that; the 18px-per-level indent is keyed off it.
   // aria-level is the same number plus one, because ARIA counts from 1.
+  Example: {
+    primeng: `<baps-internal-navbar [items]="items" activeItem="Registrations" title="Diwali 2026" (itemClick)="onNav($event)" />
+
+<!-- On the component:
+     items: InternalNavItem[] = [
+       { label: 'Overview', iconName: 'widget' },
+       { label: 'Registrations', iconName: 'clipboard-list', badge: 12 },
+       { label: 'Volunteers', iconName: 'users-2' },
+       { label: 'Schedule', iconName: 'calendar' },
+       { separator: true, label: 'sep-1' },
+       { label: 'Settings', iconName: 'settings' },
+     ] -->`,
+    react: `${SETUP}
+
+import { useState } from 'react';
+import { BapsInternalNavbar } from '@org/ui-kit-react';
+
+export function EventNav() {
+  const [active, setActive] = useState('Registrations');
+
+  return (
+    <BapsInternalNavbar
+      title="Diwali 2026"
+      items={[
+        { label: 'Overview', iconName: 'widget' },
+        { label: 'Registrations', iconName: 'clipboard-list', badge: 12 },
+        { label: 'Volunteers', iconName: 'users-2' },
+        { label: 'Schedule', iconName: 'calendar' },
+        { separator: true, label: 'sep-1' },
+        { label: 'Settings', iconName: 'settings' },
+      ]}
+      activeItem={active}
+      onItemClick={(item) => setActive(item.label)}
+    />
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useState } from 'react';
+import { BapsInternalNavbar } from '@org/ui-kit-react';
+
+export default function EventNav() {
+  const [active, setActive] = useState('Registrations');
+
+  return (
+    <BapsInternalNavbar
+      title="Diwali 2026"
+      items={[
+        { label: 'Overview', iconName: 'widget' },
+        { label: 'Registrations', iconName: 'clipboard-list', badge: 12 },
+        { label: 'Volunteers', iconName: 'users-2' },
+        { label: 'Schedule', iconName: 'calendar' },
+        { separator: true, label: 'sep-1' },
+        { label: 'Settings', iconName: 'settings' },
+      ]}
+      activeItem={active}
+      onItemClick={(item) => setActive(item.label)}
+    />
+  );
+}`,
+  },
   Nested: {
     primeng: `<baps-internal-navbar [items]="items" activeItem="Dashboard" title="Navigation" />
 

@@ -174,7 +174,56 @@ const statesReact = react('', {
     </div>`,
 });
 
+const VOLUNTEERS = `const VOLUNTEERS = [
+  { name: 'Nilesh Patel' },
+  { name: 'Priya Shah' },
+  { name: 'Ketan Desai' },
+  { name: 'Anjali Mehta' },
+  { name: 'Ravi Joshi' },
+];
+type Volunteer = (typeof VOLUNTEERS)[number];
+
+const search = (query: string) =>
+  VOLUNTEERS.filter((v) => v.name.toLowerCase().includes(query.toLowerCase()));`;
+
+const exampleReact = react('', {
+  data: VOLUNTEERS,
+  type: 'Volunteer',
+  body: `    <label style={{ display: 'grid', gap: 'var(--space-1)', maxWidth: '20rem' }}>
+      <span>Shift lead</span>
+      <BapsAutocomplete
+        ariaLabel="Shift lead"
+        optionLabel="name"
+        placeholder="Search by name"
+        forceSelection
+        suggestions={items}
+        onComplete={({ query }) => setItems(search(query))}
+        value={value}
+        onValueChange={setValue}
+      />
+    </label>`,
+});
+
 export const autocompleteSnippets: Record<string, SnippetSet> = {
+  // The page's opening example. No `custom`: it is a use case, not an axis,
+  // and the Playground's Custom tab already shows the open panel.
+  Example: {
+    react: exampleReact,
+    next: `'use client';\n\n${exampleReact.replace('export function Example()', 'export default function Example()')}`,
+    primeng: `<label style="display:grid; gap:var(--space-1); max-width:20rem">
+  <span>Shift lead</span>
+  <baps-autocomplete
+    ariaLabel="Shift lead"
+    optionLabel="name"
+    placeholder="Search by name"
+    [forceSelection]="true"
+    [suggestions]="items"
+    (completeMethod)="items = search($event.query)"
+    [(ngModel)]="value"
+  />
+</label>`,
+    interactive: true,
+  },
   Playground: set(
     reactCity('\n      placeholder="Search a city"'),
     field('  optionLabel="name"\n  placeholder="Search a city"'),

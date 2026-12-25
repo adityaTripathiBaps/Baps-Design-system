@@ -49,6 +49,33 @@ export const Playground: StoryObj<BapsIndicator> = {
 };
 
 /**
+ * A shift lead's check-in list on event day. Each dot sits beside the status
+ * it colours, so the dots are decorative and the words carry the meaning.
+ */
+export const Example: StoryObj<BapsIndicator> = {
+  render: () => ({
+    props: {
+      people: [
+        { name: 'Nilesh Patel', status: 'Checked in', sev: 'success' },
+        { name: 'Priya Shah', status: 'On the way', sev: 'warning' },
+        { name: 'Rohan Mehta', status: 'Not checked in', sev: 'grey' },
+      ],
+    },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:0.75rem; width:18rem">
+        @for (p of people; track p.name) {
+          <div style="display:flex; align-items:center; gap:0.75rem">
+            <span style="flex:1">{{ p.name }}</span>
+            <baps-indicator [severity]="p.sev" size="s"></baps-indicator>
+            <span>{{ p.status }}</span>
+          </div>
+        }
+      </div>
+    `,
+  }),
+};
+
+/**
  * Status Dot (13197:91718) — 5 colours x 4 sizes, no content.
  *
  * Grey is this frame's neutral; it does not appear in the Icon Badge frame.

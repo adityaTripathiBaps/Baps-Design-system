@@ -68,6 +68,33 @@ type Story = StoryObj<BapsCard>;
 export const Playground: Story = {};
 
 /**
+ * One event on a coordinator's events list: what it is, when and where, how
+ * full it is, and the one action that matters from here.
+ */
+export const Example: Story = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="max-width: 420px">
+        <baps-card [brand]="brand" [divided]="true">
+          <span card-title>Yuva shibir 2026</span>
+          <span card-subtitle>3 May, 9:00 AM · Sarangpur</span>
+          <div card-actions>
+            <baps-button label="Edit" severity="secondary" [text]="true" [brand]="brand" />
+          </div>
+
+          <p style="margin: 0">96 of 120 seats are filled. Registration closes on 1 May.</p>
+
+          <div card-footer>
+            <baps-button label="View registrations" size="small" [brand]="brand" />
+          </div>
+        </baps-card>
+      </div>
+    `,
+  }),
+};
+
+/**
  * The common dashboard case — a bare card with only body content. No header
  * row is rendered at all, so there is no leading gap above the content.
  */

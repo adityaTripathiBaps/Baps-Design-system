@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as MenubarStories from './menubar.stories';
@@ -6,9 +11,15 @@ import { menubarSnippets } from './menubar.snippets';
 
 <Meta of={MenubarStories} />
 
-# Menubar
+<PageHeader title="Menubar" copyOf={MenubarStories.Playground}>
+`baps-menubar` is a horizontal bar of menu items whose submenus drop down.
+</PageHeader>
 
-`baps-menubar` is a horizontal bar of menu items whose submenus drop down. It wraps PrimeNG's `p-menubar` ([primeng.dev/menubar](https://primeng.dev/menubar)). Below `breakpoint` (default `960px`) the bar collapses into a menu button.
+<DemoCard centre="host" title="Menubar example" of={MenubarStories.Example} snippets={menubarSnippets.Example} />
+
+## Overview
+
+It wraps PrimeNG's `p-menubar` ([primeng.dev/menubar](https://primeng.dev/menubar)). Below `breakpoint` (default `960px`) the bar collapses into a menu button.
 
 For an app's own top bar, with brand, app switcher and user menu, use `baps-navbar`. Menubar suits a bar of commands inside a page, such as an editor's File / Edit / View.
 
@@ -27,25 +38,11 @@ Templates: `start`, `end`, `item` (context: the item, `root`), `menuicon` (the c
 
 ## Examples
 
-### Playground
+<DemoCard centre="host" controls title="Playground" of={MenubarStories.Playground} snippets={menubarSnippets.Playground} />
 
-<Canvas of={MenubarStories.Playground} sourceState="none" />
+<DemoCard centre="host" title="Basic" of={MenubarStories.Basic} snippets={menubarSnippets.Basic} />
 
-<FrameworkTabs of={MenubarStories.Playground} snippets={menubarSnippets.Playground} />
-
-<Controls of={MenubarStories.Playground} />
-
-### Basic
-
-<Canvas of={MenubarStories.Basic} />
-
-<FrameworkTabs of={MenubarStories.Basic} snippets={menubarSnippets.Basic} />
-
-### Template
-
-<Canvas of={MenubarStories.Template} />
-
-<FrameworkTabs of={MenubarStories.Template} snippets={menubarSnippets.Template} />
+<DemoCard title="Template" of={MenubarStories.Template} snippets={menubarSnippets.Template} />
 
 ## Inputs and outputs
 
@@ -54,3 +51,5 @@ Templates: `start`, `end`, `item` (context: the item, `root`), `menuicon` (the c
 ## Accessibility
 
 PrimeNG renders `role="menubar"` with `role="menuitem"` items and `aria-haspopup` / `aria-expanded` on items with submenus. Name the bar with `ariaLabel`. Left and Right move along the bar, Down opens a submenu, Escape closes it.
+
+<PageNav />

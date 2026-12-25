@@ -54,6 +54,23 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * A volunteer's event-day screen: one button in the corner opens the three
+ * things they do most at the gate, each named by its tooltip.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      items: [
+        { label: 'Mark attendance', icon: 'pi pi-check-square', tooltipOptions: { tooltipLabel: 'Mark attendance', tooltipPosition: 'left' } },
+        { label: 'Scan badge', icon: 'pi pi-qrcode', tooltipOptions: { tooltipLabel: 'Scan badge', tooltipPosition: 'left' } },
+        { label: 'Report an issue', icon: 'pi pi-flag', tooltipOptions: { tooltipLabel: 'Report an issue', tooltipPosition: 'left' } },
+      ] as MenuItem[],
+    },
+    template: box(at('right: 0, bottom: 0', 'direction="up" ariaLabel="Gate actions"'), '22rem'),
+  }),
+};
+
 /** PrimeNG "Linear": one direction per corner. */
 export const Linear: Story = {
   render: () => ({

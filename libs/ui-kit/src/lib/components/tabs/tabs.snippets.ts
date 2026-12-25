@@ -14,7 +14,51 @@ export type { SnippetSet };
 
 const SETUP = setupFor('tabs', true);
 
+const EXAMPLE_REACT = `${SETUP}
+
+import {
+  BapsTabs,
+  BapsTabList,
+  BapsTab,
+  BapsTabPanels,
+  BapsTabPanel
+} from '@org/ui-kit-react';
+
+export function Example() {
+  return (
+    <BapsTabs defaultValue="0">
+      <BapsTabList>
+        <BapsTab value="0">Overview</BapsTab>
+        <BapsTab value="1">Registrations</BapsTab>
+        <BapsTab value="2">Volunteers</BapsTab>
+      </BapsTabList>
+      <BapsTabPanels>
+        <BapsTabPanel value="0">Yuva Sabha, 3 May 2026 at 4:00 PM, Edison.</BapsTabPanel>
+        <BapsTabPanel value="1">128 people registered. 12 on the waitlist.</BapsTabPanel>
+        <BapsTabPanel value="2">18 volunteers across parking, kitchen and welcome desk.</BapsTabPanel>
+      </BapsTabPanels>
+    </BapsTabs>
+  );
+}`;
+
 export const tabsSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: an event's detail page.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: `'use client';\n\n${EXAMPLE_REACT.replace('export function Example(', 'export default function Example(')}`,
+    primeng: `<p-tabs bapsTabs [(value)]="activeTab">
+  <p-tablist>
+    <p-tab value="0">Overview</p-tab>
+    <p-tab value="1">Registrations</p-tab>
+    <p-tab value="2">Volunteers</p-tab>
+  </p-tablist>
+  <p-tabpanels>
+    <p-tabpanel value="0">Yuva Sabha, 3 May 2026 at 4:00 PM, Edison.</p-tabpanel>
+    <p-tabpanel value="1">128 people registered. 12 on the waitlist.</p-tabpanel>
+    <p-tabpanel value="2">18 volunteers across parking, kitchen and welcome desk.</p-tabpanel>
+  </p-tabpanels>
+</p-tabs>`,
+  },
   Default: {
     react: `${SETUP}
 

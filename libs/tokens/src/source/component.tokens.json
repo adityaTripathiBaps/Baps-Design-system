@@ -448,8 +448,8 @@
         "comment": "24px between header, content and footer"
       },
       "headerGap": {
-        "value": "{space.2}",
-        "comment": "8px between title, actions and close — the same step the sampark half uses; the header row is identical geometry in both brands"
+        "value": "{space.3}",
+        "comment": "12px between the header actions and the close button, per MyBKY node 25317:119681 (Clear All · Apply · close). Sampark keeps 8px."
       },
       "backdropBlur": {
         "value": "25px",

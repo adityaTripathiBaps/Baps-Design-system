@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as PanelMenuStories from './panel-menu.stories';
@@ -6,9 +11,15 @@ import { panelMenuSnippets } from './panel-menu.snippets';
 
 <Meta of={PanelMenuStories} />
 
-# PanelMenu
+<PageHeader title="PanelMenu" copyOf={PanelMenuStories.Playground}>
+`baps-panel-menu` is a vertical menu of collapsible panels: each top-level item is a header that opens to show its items, which can nest further.
+</PageHeader>
 
-`baps-panel-menu` is a vertical menu of collapsible panels: each top-level item is a header that opens to show its items, which can nest further. It wraps PrimeNG's `p-panelmenu` ([primeng.dev/panelmenu](https://primeng.dev/panelmenu)).
+<DemoCard centre title="PanelMenu example" of={PanelMenuStories.Example} snippets={panelMenuSnippets.Example} />
+
+## Overview
+
+It wraps PrimeNG's `p-panelmenu` ([primeng.dev/panelmenu](https://primeng.dev/panelmenu)).
 
 It suits a side navigation with a few sections. It takes the width of its container, so give the container a width.
 
@@ -24,31 +35,13 @@ Templates: `item` (headers and rows; context: the item), `headericon` and `subme
 
 ## Examples
 
-### Playground
+<DemoCard centre controls title="Playground" of={PanelMenuStories.Playground} snippets={panelMenuSnippets.Playground} />
 
-<Canvas of={PanelMenuStories.Playground} sourceState="none" />
+<DemoCard centre title="Basic" of={PanelMenuStories.Basic} snippets={panelMenuSnippets.Basic} />
 
-<FrameworkTabs of={PanelMenuStories.Playground} snippets={panelMenuSnippets.Playground} />
+<DemoCard centre title="Multiple" of={PanelMenuStories.Multiple} snippets={panelMenuSnippets.Multiple} />
 
-<Controls of={PanelMenuStories.Playground} />
-
-### Basic
-
-<Canvas of={PanelMenuStories.Basic} />
-
-<FrameworkTabs of={PanelMenuStories.Basic} snippets={panelMenuSnippets.Basic} />
-
-### Multiple
-
-<Canvas of={PanelMenuStories.Multiple} />
-
-<FrameworkTabs of={PanelMenuStories.Multiple} snippets={panelMenuSnippets.Multiple} />
-
-### Template
-
-<Canvas of={PanelMenuStories.Template} />
-
-<FrameworkTabs of={PanelMenuStories.Template} snippets={panelMenuSnippets.Template} />
+<DemoCard title="Template" of={PanelMenuStories.Template} snippets={panelMenuSnippets.Template} />
 
 ## Inputs
 
@@ -57,3 +50,5 @@ Templates: `item` (headers and rows; context: the item), `headericon` and `subme
 ## Accessibility
 
 Each header is a `role="button"` that controls a `role="region"`. PrimeNG leaves `aria-expanded` off a header until it has been opened once; the kit writes `"false"` on closed headers, so a screen reader always hears whether a panel is open. Enter or Space toggles a header; Up, Down, Home and End move between headers, and the arrow keys move through the rows of an open panel.
+
+<PageNav />

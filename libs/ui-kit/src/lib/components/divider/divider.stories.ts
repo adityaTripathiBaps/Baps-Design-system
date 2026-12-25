@@ -50,6 +50,25 @@ export const Default: StoryObj<BapsDivider> = {
 };
 
 /**
+ * An event summary card: the divider splits the event's schedule from its
+ * volunteer count, two blocks a reader scans separately.
+ */
+export const Example: StoryObj<BapsDivider> = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display:flex; flex-direction:column; gap:0.25rem; width:20rem">
+        <strong>Diwali Annakut</strong>
+        <span>8 November 2026 · 5:30 PM</span>
+        <baps-divider [brand]="brand" />
+        <strong>Volunteers</strong>
+        <span>36 confirmed, 4 pending</span>
+      </div>
+    `,
+  }),
+};
+
+/**
  * `size="compact"` — the toolbar separator: a 1x16px rule with 8px either
  * side, between the clusters of a toolbar.
  *

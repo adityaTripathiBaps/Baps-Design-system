@@ -1,14 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 
 import * as RatingStories from './rating.stories';
 import { ratingSnippets } from './rating.snippets';
 
 <Meta of={RatingStories} />
 
-# Rating
+<PageHeader title="Rating" copyOf={RatingStories.Playground}>
+`baps-rating` picks a score out of a row of stars.
+</PageHeader>
 
-`baps-rating` picks a score out of a row of stars. It wraps PrimeNG's `p-rating` ([primeng.dev/rating](https://primeng.dev/rating)). Filled stars take the brand's primary colour (MyBKY `#5f78b8`, Sampark `#c96868`) from the theme; empty stars take the brand muted text colour (MyBKY `#6f777d`, Sampark `#9f9c9c`). React and Next use `BapsRating` from `@org/ui-kit-react`, which renders the same markup and shares the kit's rating stylesheet.
+<DemoCard centre title="Rating example" of={RatingStories.Example} snippets={ratingSnippets.Example} />
+
+## Overview
+
+It wraps PrimeNG's `p-rating` ([primeng.dev/rating](https://primeng.dev/rating)). Filled stars take the brand's primary colour (MyBKY `#5f78b8`, Sampark `#c96868`) from the theme; empty stars take the brand muted text colour (MyBKY `#6f777d`, Sampark `#9f9c9c`). React and Next use `BapsRating` from `@org/ui-kit-react`, which renders the same markup and shares the kit's rating stylesheet.
 
 ## Usage
 
@@ -20,50 +31,23 @@ Clicking the selected star again clears the value to `null`.
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={RatingStories.Playground} snippets={ratingSnippets.Playground} />
 
-<Canvas of={RatingStories.Playground} sourceState="none" />
+<DemoCard title="Basic" of={RatingStories.Basic} snippets={ratingSnippets.Basic} />
 
-<FrameworkTabs of={RatingStories.Playground} snippets={ratingSnippets.Playground} />
-<Controls of={RatingStories.Playground} />
+<DemoCard title="Number of stars" of={RatingStories.NumberOfStars} snippets={ratingSnippets.NumberOfStars} />
 
-### Basic
-
-<Canvas of={RatingStories.Basic} sourceState="none" />
-
-<FrameworkTabs of={RatingStories.Basic} snippets={ratingSnippets.Basic} />
-
-### Number of stars
-
-<Canvas of={RatingStories.NumberOfStars} sourceState="none" />
-
-<FrameworkTabs of={RatingStories.NumberOfStars} snippets={ratingSnippets.NumberOfStars} />
-
-### Template
+<DemoCard title="Template" of={RatingStories.Template} snippets={ratingSnippets.Template}>
 
 `onicon` and `officon` templates replace the stars; both get the star number as `$implicit`.
 
-<Canvas of={RatingStories.Template} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={RatingStories.Template} snippets={ratingSnippets.Template} />
+<DemoCard title="Read only" of={RatingStories.ReadOnly} snippets={ratingSnippets.ReadOnly} />
 
-### Read only
+<DemoCard title="Disabled" of={RatingStories.Disabled} snippets={ratingSnippets.Disabled} />
 
-<Canvas of={RatingStories.ReadOnly} sourceState="none" />
-
-<FrameworkTabs of={RatingStories.ReadOnly} snippets={ratingSnippets.ReadOnly} />
-
-### Disabled
-
-<Canvas of={RatingStories.Disabled} sourceState="none" />
-
-<FrameworkTabs of={RatingStories.Disabled} snippets={ratingSnippets.Disabled} />
-
-### Reactive form
-
-<Canvas of={RatingStories.ReactiveForm} sourceState="none" />
-
-<FrameworkTabs of={RatingStories.ReactiveForm} snippets={ratingSnippets.ReactiveForm} />
+<DemoCard centre title="Reactive form" of={RatingStories.ReactiveForm} snippets={ratingSnippets.ReactiveForm} />
 
 ## Events
 
@@ -72,3 +56,5 @@ Clicking the selected star again clears the value to `null`.
 ## Accessibility
 
 Each star is a radio input named by its number, so the row works with Tab and the arrow keys. Put a visible label next to it that says what is being rated.
+
+<PageNav />

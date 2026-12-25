@@ -89,12 +89,29 @@ export const Default: StoryObj<BapsSelect> = {
   },
 };
 
+/**
+ * The centre question on a member registration form. The list is long
+ * enough that typing beats scrolling, so the filter is on.
+ */
+export const Example: StoryObj<BapsSelect> = {
+  render: () => ({
+    props: { centres: ['Robbinsville', 'Edison', 'Atlanta', 'Chicago', 'Houston', 'Toronto'] },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:0.5rem; max-width:18rem">
+        <span id="centre-label">Centre</span>
+        <baps-select ariaLabelledBy="centre-label" appendTo="body" [options]="centres" placeholder="Choose a centre"
+          [filter]="true" filterPlaceholder="Search centres" />
+      </div>
+    `,
+  }),
+};
+
 /* ── Interactions ──────────────────────────────────────────────────────── */
 
 /**
  * Open the panel, pick an option, see it land in the trigger.
  *
- * The panel is portaled to <body>, so it is queried on the document. The last
+ * The panel is portaled to `<body>`, so it is queried on the document. The last
  * assertion is the one that matters: an option that highlights but never
  * reaches the closed trigger is a select that looks like it works.
  */

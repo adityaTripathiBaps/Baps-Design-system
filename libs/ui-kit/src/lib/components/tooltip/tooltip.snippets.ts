@@ -33,6 +33,55 @@ export type { SnippetSet };
 const SETUP = setupFor('tooltip', false, '@org/ui-kit-react/styles');
 
 export const tooltipSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: icon-only actions on an event row.
+  Example: {
+    primeng: `<div style="display: flex; gap: 8px;">
+  <baps-button icon="edit" ariaLabel="Edit event" [text]="true" severity="secondary" bapsTooltip="Edit event" />
+  <baps-button icon="copy" ariaLabel="Duplicate event" [text]="true" severity="secondary" bapsTooltip="Duplicate event" />
+  <baps-button icon="trash" ariaLabel="Delete event" [text]="true" severity="secondary" bapsTooltip="Delete event" />
+</div>`,
+    react: `${SETUP}
+
+import { BapsButton, BapsTooltip } from '@org/ui-kit-react';
+
+export function Example() {
+  return (
+    <div style={{ display: 'flex', gap: 8 }}>
+      <BapsTooltip content="Edit event">
+        <BapsButton icon="edit" aria-label="Edit event" severity="secondary" variant="ghost" />
+      </BapsTooltip>
+      <BapsTooltip content="Duplicate event">
+        <BapsButton icon="copy" aria-label="Duplicate event" severity="secondary" variant="ghost" />
+      </BapsTooltip>
+      <BapsTooltip content="Delete event">
+        <BapsButton icon="trash" aria-label="Delete event" severity="secondary" variant="ghost" />
+      </BapsTooltip>
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { BapsButton, BapsTooltip } from '@org/ui-kit-react';
+
+export default function Example() {
+  return (
+    <div style={{ display: 'flex', gap: 8 }}>
+      <BapsTooltip content="Edit event">
+        <BapsButton icon="edit" aria-label="Edit event" severity="secondary" variant="ghost" />
+      </BapsTooltip>
+      <BapsTooltip content="Duplicate event">
+        <BapsButton icon="copy" aria-label="Duplicate event" severity="secondary" variant="ghost" />
+      </BapsTooltip>
+      <BapsTooltip content="Delete event">
+        <BapsButton icon="trash" aria-label="Delete event" severity="secondary" variant="ghost" />
+      </BapsTooltip>
+    </div>
+  );
+}`,
+  },
+
   // The plain bubble: one string on an existing element.
   Default: {
     primeng: `<button bapsTooltip="Archive this project" type="button">

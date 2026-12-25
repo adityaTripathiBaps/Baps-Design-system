@@ -25,6 +25,18 @@ ${body}
 const set = (react: string, primeng: string): SnippetSet => ({ react, next: next(react), primeng });
 
 export const fieldsetSnippets: Record<string, SnippetSet> = {
+  Example: set(
+    example(`  return (
+    <BapsFieldset legend="Emergency contact" toggleable>
+      <strong>Priya Patel</strong>
+      <p>Spouse · +91 98765 43210</p>
+    </BapsFieldset>
+  );`),
+    `<baps-fieldset legend="Emergency contact" [toggleable]="true">
+  <strong>Priya Patel</strong>
+  <p>Spouse · +91 98765 43210</p>
+</baps-fieldset>`,
+  ),
   Basic: set(
     example(`  return (
     <BapsFieldset legend="Family">

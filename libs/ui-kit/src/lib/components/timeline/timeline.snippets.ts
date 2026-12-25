@@ -33,7 +33,28 @@ const set = (react: string, primeng: string): SnippetSet => ({ react, next: next
 
 const CONTENT = `<ng-template pTemplate="content" let-e>{{ e.status }}</ng-template>`;
 
+const EXAMPLE_REACT = `${SETUP}
+
+const history = [
+  { status: 'Registered as a volunteer', date: '2 April 2026' },
+  { status: 'Seva assigned: parking', date: '5 April 2026' },
+  { status: 'Training attended', date: '20 April 2026' },
+  { status: 'Shift confirmed', date: '28 April 2026' },
+];
+
+export function Example() {
+  return <BapsTimeline value={history} opposite={(e) => e.date} content={(e) => e.status} />;
+}`;
+
 export const timelineSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: one volunteer's history.
+  Example: set(
+    EXAMPLE_REACT,
+    `<baps-timeline [value]="history">
+  <ng-template pTemplate="opposite" let-e>{{ e.date }}</ng-template>
+  ${CONTENT}
+</baps-timeline>`,
+  ),
   Playground: set(
     example(`  return <BapsTimeline value={events} align="left" layout="vertical" content={(e) => e.status} />;`),
     `<baps-timeline [value]="events" align="left" layout="vertical">${CONTENT}</baps-timeline>`,

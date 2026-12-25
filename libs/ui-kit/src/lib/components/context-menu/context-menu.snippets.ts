@@ -81,7 +81,52 @@ export function Example() {
   );
 }`;
 
+const EXAMPLE_REACT = `import { useRef } from 'react';
+${SETUP}
+
+const taskItems: BapsMenuTreeItem[] = [
+  { label: 'Mark complete', icon: 'pi pi-check' },
+  { label: 'Assign', icon: 'pi pi-user' },
+  { label: 'Move to next week', icon: 'pi pi-calendar' },
+  { separator: true },
+  { label: 'Delete task', icon: 'pi pi-trash' },
+];
+
+export function Example() {
+  const task = useRef<HTMLDivElement>(null);
+  return (
+    <>
+      <div
+        ref={task}
+        style={{ width: '18rem', padding: '0.75rem 1rem', border: '1px solid var(--p-content-border-color)', borderRadius: '0.5rem' }}
+      >
+        <div style={{ fontWeight: 'var(--font-weight-bold)' }}>Book the shibir hall</div>
+        <div>Due 20 April · Logistics</div>
+      </div>
+      <BapsContextMenu target={task} model={taskItems} ariaLabel="Task actions" />
+    </>
+  );
+}`;
+
 export const contextMenuSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: actions on a project task card.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<div #task style="width: 18rem; padding: 0.75rem 1rem; border: 1px solid var(--p-content-border-color); border-radius: 0.5rem">
+  <div style="font-weight: var(--font-weight-bold)">Book the shibir hall</div>
+  <div>Due 20 April · Logistics</div>
+</div>
+<baps-context-menu [target]="task" [model]="taskItems" ariaLabel="Task actions" />
+
+// taskItems: MenuItem[] = [
+//   { label: 'Mark complete', icon: 'pi pi-check' },
+//   { label: 'Assign', icon: 'pi pi-user' },
+//   { label: 'Move to next week', icon: 'pi pi-calendar' },
+//   { separator: true },
+//   { label: 'Delete task', icon: 'pi pi-trash' },
+// ];`,
+  },
   Playground: {
     react: BASIC_REACT,
     next: next(BASIC_REACT),

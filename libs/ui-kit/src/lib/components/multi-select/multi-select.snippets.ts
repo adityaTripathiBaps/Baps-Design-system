@@ -120,7 +120,50 @@ const RM = {
   );`, ', BapsButton'),
 };
 
+const EXAMPLE_REACT = `${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { BapsMultiSelect } from '@org/ui-kit-react';
+
+const volunteers = [
+  { label: 'Nilesh Patel', value: 'NP' },
+  { label: 'Priya Shah', value: 'PS' },
+  { label: 'Ketan Desai', value: 'KD' },
+  { label: 'Meera Joshi', value: 'MJ' },
+  { label: 'Rahul Mehta', value: 'RM' },
+];
+
+export function Example() {
+  return (
+    <div style={{ maxWidth: '22rem', display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <span id="shift-volunteers">Morning shift volunteers</span>
+      <BapsMultiSelect
+        ariaLabelledBy="shift-volunteers"
+        options={volunteers}
+        display="chip"
+        placeholder="Add volunteers"
+        defaultValue={['NP', 'PS']}
+      />
+    </div>
+  );
+}`;
+
 export const multiSelectSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<div style="max-width: 22rem; display:flex; flex-direction:column; gap:8px;">
+  <span id="shift-volunteers">Morning shift volunteers</span>
+  <baps-multi-select
+    ariaLabelledBy="shift-volunteers"
+    appendTo="body"
+    display="chip"
+    optionLabel="name"
+    placeholder="Add volunteers"
+    [options]="volunteers"
+    [(ngModel)]="selected"
+  />
+</div>`,
+  },
   Default: {
     react: component('placeholder="Select cities"'),
     next: next(component('placeholder="Select cities"')),

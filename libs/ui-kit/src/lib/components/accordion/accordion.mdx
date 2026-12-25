@@ -1,13 +1,28 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as AccordionStories from './accordion.stories';
 import { accordionSnippets } from './accordion.snippets';
 
 <Meta of={AccordionStories} />
 
-# Accordion
-
+<PageHeader title="Accordion" copyOf={AccordionStories.FilterPanel}>
 Collapsible sections, over PrimeNG v21 Accordion.
+</PageHeader>
+
+<DemoCard
+  title="Accordion example"
+  of={AccordionStories.Example}
+  snippets={accordionSnippets.Example}
+/>
+
+## Overview
 
 Two ways in, and the first is the one to reach for:
 
@@ -56,53 +71,35 @@ export class EventFilters {
 
 ## Examples
 
-### Filter Panel
+<DemoCard title="Filter panel" of={AccordionStories.FilterPanel} controls />
 
-<Canvas of={AccordionStories.FilterPanel} />
+<DemoCard title="Default" of={AccordionStories.Default} />
 
-<Controls of={AccordionStories.FilterPanel} />
+<DemoCard title="Multiple" of={AccordionStories.Multiple} />
 
-### Default
+<DemoCard title="Without Count" of={AccordionStories.WithoutCount} />
 
-<Canvas of={AccordionStories.Default} />
-
-### Multiple
-
-<Canvas of={AccordionStories.Multiple} />
-
-### Without Count
-
-<Canvas of={AccordionStories.WithoutCount} />
-
-### Disabled
-
-<Canvas of={AccordionStories.Disabled} />
+<DemoCard title="Disabled" of={AccordionStories.Disabled} />
 
 <BrandOnly brand="sampark">
 
-### Sampark Filter Sections
+<DemoCard title="Sampark Filter Sections" of={AccordionStories.SamparkFilterSections} snippets={accordionSnippets.SamparkFilterSections}>
 
 `multiple` lets more than one section stay open, as the filter panel wants. The first section holds a real control; `count` and `divider` are set per section.
 
-<Canvas of={AccordionStories.SamparkFilterSections} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={AccordionStories.SamparkFilterSections} snippets={accordionSnippets.SamparkFilterSections} />
-
-### Sampark Collapsed in Scroller
+<DemoCard title="Sampark Collapsed in Scroller" of={AccordionStories.SamparkCollapsedInScroller} snippets={accordionSnippets.SamparkCollapsedInScroller}>
 
 A collapsed panel adds no height to a scrolling parent: with one tall section closed, the 300px scroller has nothing to scroll.
 
-<Canvas of={AccordionStories.SamparkCollapsedInScroller} sourceState="none" />
-
-<FrameworkTabs of={AccordionStories.SamparkCollapsedInScroller} snippets={accordionSnippets.SamparkCollapsedInScroller} />
+</DemoCard>
 
 </BrandOnly>
 
 <BrandOnly brand="comparison">
 
-### Brands
-
-<Canvas of={AccordionStories.Brands} />
+<DemoCard title="Brands" of={AccordionStories.Brands} />
 
 </BrandOnly>
 
@@ -125,3 +122,5 @@ Inputs, outputs and their types, read from the component's own source.
 - The count badge carries `aria-hidden="true"` in every example. The tally duplicates what the section content already says, and the header button's accessible name should be the label alone.
 - The label truncates with an ellipsis rather than wrapping, because the header height is pinned at 32px. Keep labels short enough to read; the full text is not exposed on hover.
 - Touch targets follow the shared `@media (pointer: coarse)` rule in `_touch-targets.scss`.
+
+<PageNav />

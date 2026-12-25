@@ -25,6 +25,31 @@ ${body}
 const set = (react: string, primeng: string): SnippetSet => ({ react, next: next(react), primeng });
 
 export const panelSnippets: Record<string, SnippetSet> = {
+  Example: set(
+    example(
+      `  return (
+    <BapsPanel
+      header="Arrival instructions"
+      toggleable
+      toggler="header"
+      footer={
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <BapsButton label="Confirm attendance" size="small" />
+        </div>
+      }
+    >
+      <p>Report to the north gate by 5:30 PM on 3 May. Bring your seva badge; parking passes are at the welcome desk.</p>
+    </BapsPanel>
+  );`,
+      `\nimport { BapsButton } from '@org/ui-kit-react';`,
+    ),
+    `<baps-panel header="Arrival instructions" [toggleable]="true" toggler="header">
+  <p>Report to the north gate by 5:30 PM on 3 May. Bring your seva badge; parking passes are at the welcome desk.</p>
+  <ng-template pTemplate="footer">
+    <baps-button label="Confirm attendance" size="small" />
+  </ng-template>
+</baps-panel>`,
+  ),
   Basic: set(
     example(`  return (
     <BapsPanel header="Robbinsville">

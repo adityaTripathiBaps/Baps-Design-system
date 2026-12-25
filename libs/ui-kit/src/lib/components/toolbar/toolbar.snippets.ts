@@ -5,6 +5,50 @@ export type { SnippetSet };
 const SETUP = setupFor('toolbar', true);
 
 export const toolbarSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: a volunteer roster's toolbar. No `custom`.
+  Example: {
+    react: `${SETUP}
+
+import { BapsButton, BapsToolbar } from '@org/ui-kit-react';
+
+export function Example() {
+  return (
+    <BapsToolbar
+      title="Diwali volunteers"
+      right={
+        <>
+          <input type="text" className="search-input" placeholder="Search volunteers" aria-label="Search volunteers" />
+          <BapsButton label="Add volunteer" icon="plus" />
+        </>
+      }
+    />
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { BapsButton, BapsToolbar } from '@org/ui-kit-react';
+
+export default function Example() {
+  return (
+    <BapsToolbar
+      title="Diwali volunteers"
+      right={
+        <>
+          <input type="text" className="search-input" placeholder="Search volunteers" aria-label="Search volunteers" />
+          <BapsButton label="Add volunteer" icon="plus" />
+        </>
+      }
+    />
+  );
+}`,
+    primeng: `<baps-toolbar title="Diwali volunteers">
+  <input toolbar-right bapsInputText class="search-input" placeholder="Search volunteers" aria-label="Search volunteers" />
+  <baps-button toolbar-right label="Add volunteer" icon="plus" />
+</baps-toolbar>`,
+  },
+
   Playground: {
     custom: `<header class="baps-toolbar">
   <div class="baps-toolbar__start">

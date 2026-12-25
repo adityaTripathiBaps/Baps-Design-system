@@ -33,8 +33,9 @@
 }
 
 /* A drawer is anchored to an edge. The panel "floats" 12px from all viewport
-   edges, and the two corners touching the anchored edge are flat (0) while the
-   inner pair keeps the 32px radius. PrimeNG's internal CSS sets top:0; right:0;
+   edges, so all four corners keep the 32px radius: MyBKY node 25317:119681
+   rounds every corner (the earlier flat anchored pair read as clipped once
+   the panel sat 12px off the edge). PrimeNG's internal CSS sets top:0; right:0;
    height:100% on .p-drawer-right, so we must override those explicitly.
 
    height: calc(100% - 24px)  — 12px top + 12px bottom margin.
@@ -48,22 +49,22 @@
 .p-drawer-right.baps-drawer-mybky:not(.baps-ds-sampark *) {
   margin: 12px 12px 12px 0 !important;
   height: calc(100% - 24px) !important;
-  border-radius: var(--drawer-mybky-radius, 2rem) 0 0 var(--drawer-mybky-radius, 2rem) !important;
+  border-radius: var(--drawer-mybky-radius, 2rem) !important;
 }
 .p-drawer-left.baps-drawer-mybky:not(.baps-ds-sampark *) {
   margin: 12px 0 12px 12px !important;
   height: calc(100% - 24px) !important;
-  border-radius: 0 var(--drawer-mybky-radius, 2rem) var(--drawer-mybky-radius, 2rem) 0 !important;
+  border-radius: var(--drawer-mybky-radius, 2rem) !important;
 }
 .p-drawer-top.baps-drawer-mybky:not(.baps-ds-sampark *) {
   margin: 12px 12px 0 12px !important;
   width: calc(100% - 24px) !important;
-  border-radius: 0 0 var(--drawer-mybky-radius, 2rem) var(--drawer-mybky-radius, 2rem) !important;
+  border-radius: var(--drawer-mybky-radius, 2rem) !important;
 }
 .p-drawer-bottom.baps-drawer-mybky:not(.baps-ds-sampark *) {
   margin: 0 12px 12px 12px !important;
   width: calc(100% - 24px) !important;
-  border-radius: var(--drawer-mybky-radius, 2rem) var(--drawer-mybky-radius, 2rem) 0 0 !important;
+  border-radius: var(--drawer-mybky-radius, 2rem) !important;
 }
 
 /* The header carries no fill of its own — the panel surface runs behind it, so
@@ -73,15 +74,39 @@
   background: var(--drawer-mybky-header-background, transparent);
   /* Same insets as Sampark (header 24/32/8, content 12/32/32, footer 24/0/32
      with 32px side margins), measured off the Sampark story 2026-12-21. */
-  padding: var(--drawer-mybky-gap, 1.5rem) var(--drawer-mybky-padding, 2rem) var(--space-2);
-  gap: 0.5rem;
+  /* Node 25317:119681: 32px panel padding, 24px from the header row to the
+     content, 12px between actions and close. The header owns the top and
+     side insets; the content's top padding is the 24px gap. */
+  padding: var(--drawer-mybky-padding, 2rem) var(--drawer-mybky-padding, 2rem) 0;
+  gap: var(--drawer-mybky-header-gap, 0.75rem);
   flex: none;
+}
+
+/* The title takes the free width, as in the Sampark half. Without it PrimeNG's
+   `justify-content: space-between` on the header spread three items (title,
+   actions, close) and parked `Clear all / Apply` mid-row, 80px off the close
+   button (measured on FilterPanel 2026-12-25). `order: 0` keeps it first: the
+   actions slot is emitted before it in both the Angular and React markup. */
+.p-drawer.baps-drawer-mybky .p-drawer-title {
+  order: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  /* Inter/H2/(20)/Semi Bold, inset 4px from the header edge (node 25317:119682). */
+  padding-inline-start: var(--space-1);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-snug);
 }
 
 .p-drawer.baps-drawer-mybky .p-drawer-content {
   flex: 1 1 auto;
   min-height: 0;
-  padding: var(--space-3) var(--drawer-mybky-padding, 2rem) var(--drawer-mybky-padding, 2rem);
+  padding: var(--drawer-mybky-gap, 1.5rem) var(--drawer-mybky-padding, 2rem) var(--drawer-mybky-padding, 2rem);
+  /* Body copy at the kit's 14px, as the dialog sets it. The panel is portalled
+     to <body>, so it otherwise inherited the page's 16px (measured 2026-12-25). */
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-normal);
 }
 
 .p-drawer.baps-drawer-mybky .p-drawer-footer {
@@ -168,14 +193,22 @@
    with no inner .p-button; the second selector reaches it. */
 .p-drawer.baps-drawer-mybky
   :is(.baps-drawer__close .p-button, .baps-drawer__close.baps-button) {
-  width: 2rem;
-  height: 2rem;
-  color: var(--color-mybky-text-secondary, #2b2f32);
+  /* "Action Icon" in node 25317:119687: a 36px bordered white pill holding a
+     20px X, not a bare text button. */
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-mybky-border-default);
+  border-radius: var(--radius-mybky-pill);
+  background: var(--color-mybky-surface-card);
+  color: var(--color-mybky-text-primary, #181b1d);
+  font-size: 1.25rem;
 }
 
 .p-drawer.baps-drawer-mybky
   :is(.baps-drawer__close .p-button, .baps-drawer__close.baps-button):hover {
   color: var(--color-mybky-text-primary, #181b1d);
+  /* The secondary surface every MyBKY neutral control hovers to. */
+  background: var(--color-mybky-mono-300);
 }
 
 

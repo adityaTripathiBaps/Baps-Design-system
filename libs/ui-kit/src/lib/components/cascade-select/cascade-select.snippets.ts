@@ -162,7 +162,55 @@ ${extra}
   [(ngModel)]="${model}"
 />`;
 
+const EXAMPLE_REACT = `${setupFor('cascade-select', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsCascadeSelect } from '@org/ui-kit-react';
+
+const SEVA = [
+  { name: 'Kitchen', teams: [{ label: 'Prasad prep' }, { label: 'Serving' }, { label: 'Cleanup' }] },
+  { name: 'Parking', teams: [{ label: 'North lot' }, { label: 'Shuttle' }] },
+  { name: 'Registration', teams: [{ label: 'Check-in desk' }, { label: 'Badge printing' }] },
+];
+
+export function Example() {
+  const [value, setValue] = useState<unknown>(null);
+  return (
+    <label style={{ display: 'grid', gap: 'var(--space-1)', maxWidth: '18rem' }}>
+      <span>Seva team</span>
+      <BapsCascadeSelect
+        ariaLabel="Seva team"
+        options={SEVA}
+        optionLabel="label"
+        optionGroupLabel="name"
+        optionGroupChildren={['teams']}
+        placeholder="Choose a team"
+        value={value}
+        onValueChange={setValue}
+      />
+    </label>
+  );
+}`;
+
 export const cascadeSelectSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: department, then team. No `custom`.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: `'use client';\n\n${EXAMPLE_REACT.replace('export function Example()', 'export default function Example()')}`,
+    primeng: `<label style="display:grid; gap:var(--space-1); max-width:18rem">
+  <span>Seva team</span>
+  <baps-cascade-select
+    ariaLabel="Seva team"
+    [options]="seva"
+    optionLabel="label"
+    optionGroupLabel="name"
+    [optionGroupChildren]="['teams']"
+    placeholder="Choose a team"
+    [(ngModel)]="value"
+  />
+</label>`,
+    interactive: true,
+  },
   Playground: set(
     react([['City', '\n      placeholder="Select a city"\n      variant="outlined"']]),
     field('City', '  placeholder="Select a city"\n  variant="outlined"'),

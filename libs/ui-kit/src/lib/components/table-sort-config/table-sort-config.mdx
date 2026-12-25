@@ -1,12 +1,24 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { PropsTable } from '@baps/docs-blocks';
+import {
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as TableSortConfigStories from './table-sort-config.stories';
+import { tableSortConfigSnippets } from './table-sort-config.snippets';
 
 <Meta of={TableSortConfigStories} />
 
-# Table Sort Config
+<PageHeader title="Table Sort Config" copyOf={TableSortConfigStories.Default}>
+The multi-column sort panel for `baps-table`, built on `baps-drawer`.
+</PageHeader>
 
-The multi-column sort panel for `baps-table`, built on `baps-drawer`. The sibling of `baps-table-column-config`: that panel decides **which** columns a table shows, this one decides **what order** it shows rows in. Like it, edits are staged locally and only reach the consumer on **Apply** — dismissing the drawer (mask, Esc, the close button) discards them.
+<DemoCard centre title="Table sort config example" of={TableSortConfigStories.Example} snippets={tableSortConfigSnippets.Example} />
+
+## Overview
+
+The sibling of `baps-table-column-config`: that panel decides **which** columns a table shows, this one decides **what order** it shows rows in. Like it, edits are staged locally and only reach the consumer on **Apply** — dismissing the drawer (mask, Esc, the close button) discards them.
 
 ## Usage
 
@@ -38,22 +50,13 @@ export class ProjectsComponent {
 
 ## Examples
 
-### Default
+<DemoCard centre title="Default" of={TableSortConfigStories.Default} controls />
 
-<Canvas of={TableSortConfigStories.Default} />
-<Controls of={TableSortConfigStories.Default} />
+<DemoCard centre title="Default Only" of={TableSortConfigStories.DefaultOnly} />
 
-### Default Only
+<DemoCard title="Empty" of={TableSortConfigStories.Empty} />
 
-<Canvas of={TableSortConfigStories.DefaultOnly} />
-
-### Empty
-
-<Canvas of={TableSortConfigStories.Empty} />
-
-### From Trigger
-
-<Canvas of={TableSortConfigStories.FromTrigger} />
+<DemoCard centre title="From Trigger" of={TableSortConfigStories.FromTrigger} />
 
 ## API
 
@@ -97,3 +100,5 @@ All row icons are `aria-hidden`, so the label is the only thing announced. The l
 | `Esc` | Close the drawer and **discard** the staged edits |
 
 Reordering by keyboard moves the row but keeps focus on the handle, so repeated presses walk a row up or down without re-finding it.
+
+<PageNav />

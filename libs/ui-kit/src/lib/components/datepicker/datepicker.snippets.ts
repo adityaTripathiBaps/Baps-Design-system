@@ -46,7 +46,36 @@ export function Example() {
   );
 }`;
 
+const EXAMPLE = `${SETUP}
+
+export function Example() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 288 }}>
+      <label id="event-date-label">Event date</label>
+      <BapsDatepicker
+        ariaLabelledBy="event-date-label"
+        showIcon
+        placeholder="Pick a date"
+        defaultValue={new Date(2026, 10, 8)}
+      />
+    </div>
+  );
+}`;
+
 export const datepickerSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE,
+    next: next(EXAMPLE),
+    primeng: `<div style="display:flex; flex-direction:column; gap:0.5rem; width:18rem">
+  <label id="event-date-label">Event date</label>
+  <baps-datepicker
+    ariaLabelledBy="event-date-label"
+    [showIcon]="true"
+    placeholder="Pick a date"
+    [(ngModel)]="date"
+  />
+</div>`,
+  },
   Default: {
     react: example('inline'),
     next: next(example('inline')),

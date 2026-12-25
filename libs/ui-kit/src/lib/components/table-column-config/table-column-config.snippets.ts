@@ -35,7 +35,55 @@ export type { SnippetSet };
 
 const SETUP = setupFor('table-column-config', false, '@org/ui-kit-react/styles');
 
+const EXAMPLE_REACT = `${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsTableColumnConfig, type BapsTableColumnConfigColumn } from '@org/ui-kit-react';
+
+const VOLUNTEER_COLUMNS: BapsTableColumnConfigColumn[] = [
+  { key: 'name', label: 'Volunteer', locked: true },
+  { key: 'seva', label: 'Seva', visible: true },
+  { key: 'shift', label: 'Shift', visible: true },
+  { key: 'phone', label: 'Mobile', visible: true },
+  { key: 'email', label: 'Email', visible: false },
+  { key: 'actions', label: 'Actions', locked: true, end: true },
+];
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  const [columns, setColumns] = useState(VOLUNTEER_COLUMNS);
+
+  return (
+    <>
+      <BapsButton label="Configure fields" icon="columns" onClick={() => setOpen(true)} />
+      <BapsTableColumnConfig
+        visible={open}
+        onVisibleChange={setOpen}
+        columns={columns}
+        defaultColumns={VOLUNTEER_COLUMNS}
+        header="Roster fields"
+        onColumnsChange={setColumns}
+      />
+    </>
+  );
+}`;
+
 export const tableColumnConfigSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: a volunteer roster's field panel, opened from a button.
+  Example: {
+    primeng: `<baps-button label="Configure fields" icon="columns" (click)="configOpen = true" />
+
+<baps-table-column-config
+  [(visible)]="configOpen"
+  [columns]="columns"
+  [defaultColumns]="defaultColumns"
+  header="Roster fields"
+  (columnsChange)="columns = $event"
+/>`,
+    react: EXAMPLE_REACT,
+    next: `'use client';\n\n${EXAMPLE_REACT.replace('export function Example(', 'export default function Example(')}`,
+  },
+
   // The controls story. Every bucket is represented, which is the point —
   // one locked column, one pinned, two regular, and a locked actions column
   // anchored at the end.

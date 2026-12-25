@@ -81,6 +81,38 @@ export const Basic: Story = {
 };
 
 /**
+ * A seva coordinator's list of open Diwali shifts, each tagged with how many
+ * volunteer spots are left.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      shifts: [
+        { name: 'Parking', time: '4:00 PM', spots: 6 },
+        { name: 'Annakut setup', time: '5:30 PM', spots: 2 },
+        { name: 'Shoe stand', time: '6:00 PM', spots: 0 },
+      ],
+    },
+    template: `<baps-dataview [value]="shifts">
+      <ng-template #header><div style="font-weight:600">Open shifts · Diwali, 8 November</div></ng-template>
+      <ng-template #list let-items>
+        <div>
+          @for (item of items; track item.name; let first = $first) {
+            <div style="display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) 0" [style.border-top]="first ? 'none' : '1px solid var(--p-content-border-color)'">
+              <div style="flex:1;min-width:0">
+                <div style="font-weight:600">{{ item.name }}</div>
+                <div style="color:var(--p-text-muted-color);font-size:0.875rem">Starts {{ item.time }}</div>
+              </div>
+              <baps-tag [value]="item.spots ? item.spots + ' spots left' : 'Full'" [severity]="item.spots ? 'success' : 'secondary'" />
+            </div>
+          }
+        </div>
+      </ng-template>
+    </baps-dataview>`,
+  }),
+};
+
+/**
  * PrimeNG "Pagination", with the kit paginator. DataView's own `[paginator]`
  * draws PrimeNG's p-paginator, not `baps-paginator`, so page the value and put
  * `baps-paginator` under it, as the kit table does.

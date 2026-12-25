@@ -95,6 +95,35 @@ export const Default: Story = {
   }),
 };
 
+const VOLUNTEERS = [
+  { name: 'Nilesh Patel', code: 'NP' },
+  { name: 'Priya Shah', code: 'PS' },
+  { name: 'Ketan Desai', code: 'KD' },
+  { name: 'Meera Joshi', code: 'MJ' },
+  { name: 'Rahul Mehta', code: 'RM' },
+];
+
+/** Use case: assigning volunteers to the morning shift of a festival, two already on it. */
+export const Example: Story = {
+  render: () => ({
+    props: { options: VOLUNTEERS, model: [VOLUNTEERS[0], VOLUNTEERS[1]] },
+    template: `
+      <div style="max-width: 22rem; display:flex; flex-direction:column; gap:8px;">
+        <span id="ms-example-label">Morning shift volunteers</span>
+        <baps-multi-select
+          ariaLabelledBy="ms-example-label"
+          appendTo="body"
+          display="chip"
+          optionLabel="name"
+          placeholder="Add volunteers"
+          [options]="options"
+          [(ngModel)]="model"
+        ></baps-multi-select>
+      </div>
+    `,
+  }),
+};
+
 /**
  * `display="chip"` — each selection becomes a removable chip. The Sampark skin
  * styles these through `.p-multiselect-chip-item`.

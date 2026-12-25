@@ -30,7 +30,30 @@ export function Example() {
   return <BapsSlider ariaLabel="Value" ${props} />;
 }`;
 
+const HOURS = `${SETUP}
+import { useState } from 'react';
+
+export function Example() {
+  const [hours, setHours] = useState(6);
+  return (
+    <div style={{ maxWidth: '20rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <span id="hours-label">Hours per week</span>
+        <span>{hours} hours</span>
+      </div>
+      <BapsSlider ariaLabelledBy="hours-label" min={1} max={20} value={hours} onValueChange={setHours} />
+    </div>
+  );
+}`;
+
 export const sliderSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: HOURS,
+    next: next(HOURS),
+    primeng: `<span id="hours-label">Hours per week</span>
+<span>{{ hours }} hours</span>
+<baps-slider ariaLabelledBy="hours-label" [min]="1" [max]="20" [(ngModel)]="hours" />`,
+  },
   Default: {
     react: example('defaultValue={40}'),
     next: next(example('defaultValue={40}')),

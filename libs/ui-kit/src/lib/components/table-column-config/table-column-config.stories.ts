@@ -124,6 +124,39 @@ type Story = StoryObj<Args>;
 /** Click "Configure fields" to open the panel. */
 export const Playground: Story = {};
 
+const VOLUNTEER_COLUMNS: BapsTableColumnConfigColumn[] = [
+  { key: 'name', label: 'Volunteer', locked: true },
+  { key: 'seva', label: 'Seva', visible: true },
+  { key: 'shift', label: 'Shift', visible: true },
+  { key: 'phone', label: 'Mobile', visible: true },
+  { key: 'email', label: 'Email', visible: false },
+  { key: 'actions', label: 'Actions', locked: true, end: true },
+];
+
+/** A Diwali volunteer roster: the coordinator hides the columns they do not need today. */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      visible: false,
+      columns: VOLUNTEER_COLUMNS.map((c) => ({ ...c })),
+      defaultColumns: VOLUNTEER_COLUMNS.map((c) => ({ ...c })),
+    },
+    template: `
+      <div style="padding:1.5rem">
+        <baps-button label="Configure fields" icon="columns" brand="sampark" (click)="visible = true" />
+      </div>
+      <baps-table-column-config
+        [(visible)]="visible"
+        [columns]="columns"
+        [defaultColumns]="defaultColumns"
+        header="Roster fields"
+        appendTo="body"
+        (columnsChange)="columns = $event"
+      />
+    `,
+  }),
+};
+
 /**
  * Click "Configure fields" to see the three buckets at once: a locked column
  * (Karyakar Name), a pinned one (Centre), the draggable regular group, and a

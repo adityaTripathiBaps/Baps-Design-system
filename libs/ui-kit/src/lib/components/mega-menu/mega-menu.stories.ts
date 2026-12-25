@@ -104,6 +104,34 @@ export const Playground: Story = {
   }),
 };
 
+/** Event-site model for the Example story: two top-level sections, two columns each. */
+const eventItems: MegaMenuItem[] = [
+  {
+    label: 'Events',
+    icon: 'pi pi-calendar',
+    items: [
+      [{ label: 'Upcoming', items: [{ label: 'Diwali celebration' }, { label: 'Annakut' }, { label: 'Youth convention' }] }],
+      [{ label: 'By type', items: [{ label: 'Weekly sabha' }, { label: 'Workshops' }, { label: 'Retreats' }] }],
+    ],
+  },
+  {
+    label: 'Seva',
+    icon: 'pi pi-heart',
+    items: [
+      [{ label: 'Volunteer', items: [{ label: 'Sign up for seva' }, { label: 'My shifts' }] }],
+      [{ label: 'Give', items: [{ label: 'Annadan seva' }, { label: 'Mandir fund' }] }],
+    ],
+  },
+];
+
+/** Use case: the top navigation of a mandir events site. Click Events to open its columns. */
+export const Example: Story = {
+  render: () => ({
+    props: { items: eventItems },
+    template: `<baps-mega-menu [model]="items" ariaLabel="Site" />`,
+  }),
+};
+
 /** PrimeNG "Basic": click Furniture to open its panel of columns. */
 export const Basic: Story = {
   render: () => ({

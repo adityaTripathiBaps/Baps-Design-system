@@ -1,13 +1,23 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as InputOtpStories from './input-otp.stories';
 import { inputOtpSnippets } from './input-otp.snippets';
 
 <Meta of={InputOtpStories} />
 
-# Input OTP
-
+<PageHeader title="Input OTP" copyOf={InputOtpStories.Playground}>
 A one-time-code field with one box per digit. `baps-input-otp` wraps PrimeNG's `p-inputotp`.
+</PageHeader>
+
+<DemoCard centre title="Input OTP example" of={InputOtpStories.Example} snippets={inputOtpSnippets.Example} />
+
+## Overview
 
 - Each box is a `pInputText`, so border, hover, focus ring, error and disabled come from the brand input skin, the same as a text field.
 - Figma ships 4 and 6 digits. Six digits are split 3-3 with a "-", as in Figma. Set `separator` to override that.
@@ -23,22 +33,16 @@ Label and hint are not part of the component. Compose them around it like any ot
 
 ## Examples
 
-### Playground
-
-<Canvas of={InputOtpStories.Playground} sourceState="none" />
-
-<Controls of={InputOtpStories.Playground} />
-
-<FrameworkTabs of={InputOtpStories.Playground} snippets={inputOtpSnippets.Playground} />
+<DemoCard title="Playground" of={InputOtpStories.Playground} controls snippets={inputOtpSnippets.Playground} />
 
 <BrandOnly brand="sampark">
 
-### Sampark states
+<DemoCard title="Sampark states" of={InputOtpStories.SamparkStates} snippets={inputOtpSnippets.SamparkStates}>
 
 Placeholder, filled, error and disabled for 4 and 6 digits (Figma 754:4740). Hover over a box or tab into it to see its hover and focus states.
 
-<Canvas of={InputOtpStories.SamparkStates} sourceState="none" />
-
-<FrameworkTabs of={InputOtpStories.SamparkStates} snippets={inputOtpSnippets.SamparkStates} />
+</DemoCard>
 
 </BrandOnly>
+
+<PageNav />

@@ -27,6 +27,64 @@ export type { SnippetSet };
 const SETUP = setupFor('popover', false, '@org/ui-kit-react/styles');
 
 export const popoverSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: one event's details from a schedule.
+  Example: {
+    primeng: `<baps-button label="Yuva sabha" severity="secondary" [outlined]="true" (click)="op.toggle($event)" />
+<baps-popover #op>
+  <strong>Yuva sabha</strong>
+  <p>3 May, 4:00 PM · Main hall</p>
+  <baps-button label="Add to calendar" size="small" (click)="op.close()" />
+</baps-popover>`,
+    react: `${SETUP}
+
+import { useRef } from 'react';
+import { BapsButton, BapsPopover, type BapsPopoverRef } from '@org/ui-kit-react';
+
+export function EventDetails() {
+  const op = useRef<BapsPopoverRef>(null);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={(e) => op.current?.toggle(e)}>
+        Yuva sabha
+      </BapsButton>
+      <BapsPopover ref={op} ariaLabel="Yuva sabha details">
+        <strong>Yuva sabha</strong>
+        <p>3 May, 4:00 PM · Main hall</p>
+        <BapsButton size="small" onClick={() => op.current?.hide()}>
+          Add to calendar
+        </BapsButton>
+      </BapsPopover>
+    </>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { useRef } from 'react';
+import { BapsButton, BapsPopover, type BapsPopoverRef } from '@org/ui-kit-react';
+
+export default function EventDetails() {
+  const op = useRef<BapsPopoverRef>(null);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={(e) => op.current?.toggle(e)}>
+        Yuva sabha
+      </BapsButton>
+      <BapsPopover ref={op} ariaLabel="Yuva sabha details">
+        <strong>Yuva sabha</strong>
+        <p>3 May, 4:00 PM · Main hall</p>
+        <BapsButton size="small" onClick={() => op.current?.hide()}>
+          Add to calendar
+        </BapsButton>
+      </BapsPopover>
+    </>
+  );
+}`,
+  },
+
   // Trigger plus panel, opened through the ref as in Angular (#op).
   Default: {
     primeng: `<baps-button label="Details" (click)="op.toggle($event)" />
@@ -83,8 +141,8 @@ export default function SyncDetails() {
   WithActions: {
     primeng: `<baps-popover #op>
   <p>Remove this karyakar from the assignment?</p>
-  <baps-button label="Cancel" severity="secondary" (click)="op.hide()" />
-  <baps-button label="Remove" severity="danger" (click)="remove(); op.hide()" />
+  <baps-button label="Cancel" severity="secondary" (click)="op.close()" />
+  <baps-button label="Remove" severity="danger" (click)="remove(); op.close()" />
 </baps-popover>`,
     react: `${SETUP}
 

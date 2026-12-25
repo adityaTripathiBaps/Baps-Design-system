@@ -25,6 +25,23 @@ const one = (props: string) => example(`  return <BapsToggleButton ${props} />;`
 const set = (react: string, primeng: string): SnippetSet => ({ react, next: next(react), primeng });
 
 export const toggleButtonSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: RSVP on an event card.
+  Example: set(
+    example(`  return (
+    <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', flexWrap: 'wrap' }}>
+      <span>Yuva Sabha, 3 May 2026 at 4:00 PM</span>
+      <BapsToggleButton
+        onLabel="Attending"
+        offLabel="Mark attending"
+        onIcon="pi pi-check"
+        offIcon="pi pi-calendar-plus"
+      />
+    </div>
+  );`),
+    `<span>Yuva Sabha, 3 May 2026 at 4:00 PM</span>
+<baps-toggle-button [(ngModel)]="attending" onLabel="Attending" offLabel="Mark attending"
+  onIcon="pi pi-check" offIcon="pi pi-calendar-plus" />`,
+  ),
   Playground: set(
     one(`onLabel="On"
       offLabel="Off"

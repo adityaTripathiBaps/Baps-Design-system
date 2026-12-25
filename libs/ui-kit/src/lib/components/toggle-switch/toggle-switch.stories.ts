@@ -58,6 +58,20 @@ type Story = StoryObj<BapsToggleSwitch>;
 
 export const Playground: Story = {};
 
+/** A volunteer's notification settings. Each switch applies at once; there is no Save. */
+export const Example: Story = {
+  render: () => ({
+    props: { reminders: true, shifts: true, newsletter: false },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
+        <baps-toggleswitch [(ngModel)]="reminders" label="Event reminders" />
+        <baps-toggleswitch [(ngModel)]="shifts" label="Seva shift changes" />
+        <baps-toggleswitch [(ngModel)]="newsletter" label="Weekly newsletter" />
+      </div>
+    `,
+  }),
+};
+
 /**
  * The four resting states (events-ui --switch-*): off-track #8D9BA5, on-track
  * full-strength blue.600 — the thumb stays white in every state, so on/off is

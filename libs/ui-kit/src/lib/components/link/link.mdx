@@ -1,13 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as LinkStories from './link.stories';
 import { linkSnippets } from './link.snippets';
 
 <Meta of={LinkStories} />
 
-# Link
+<PageHeader title="Link" copyOf={LinkStories.Default}>
+Styled anchor / navigation link.
+</PageHeader>
 
-Styled anchor / navigation link. `baps-link` is a pure HTML component — it has **no PrimeNG dependency** — and renders a native `<a>` with brand-appropriate styling: MyBKY uses blue text, Sampark uses maroon with an underline on hover.
+<DemoCard centre title="Link example" of={LinkStories.Example} snippets={linkSnippets.Example} hideCustom />
+
+## Overview
+
+`baps-link` is a pure HTML component — it has **no PrimeNG dependency** — and renders a native `<a>` with brand-appropriate styling: MyBKY uses blue text, Sampark uses maroon with an underline on hover.
 
 ## Usage
 
@@ -19,36 +32,21 @@ Styled anchor / navigation link. `baps-link` is a pure HTML component — it has
 
 ## Examples
 
-### Default
+<DemoCard title="Default" of={LinkStories.Default} controls snippets={linkSnippets.Default} />
 
-<Canvas of={LinkStories.Default} sourceState="none" />
-<Controls of={LinkStories.Default} />
-
-<FrameworkTabs of={LinkStories.Default} snippets={linkSnippets.Default} />
-
-### Variants
+<DemoCard title="Variants" of={LinkStories.Variants} snippets={linkSnippets.Variants}>
 
 There are six variants: Primary and Secondary, plus the four status links from Figma 178:8538 (Info, Success, Warning and Error). Each status link uses its status colour and is underlined on hover. The React tab shows only Primary and Secondary, because the React port does not have the status variants yet.
 
-<Canvas of={LinkStories.Variants} sourceState="none" />
-
-<FrameworkTabs of={LinkStories.Variants} snippets={linkSnippets.Variants} />
+</DemoCard>
 
 <BrandOnly brand="comparison">
 
-### Disabled
-
-<Canvas of={LinkStories.Disabled} sourceState="none" />
-
-<FrameworkTabs of={LinkStories.Disabled} snippets={linkSnippets.Disabled} />
+<DemoCard title="Disabled" of={LinkStories.Disabled} snippets={linkSnippets.Disabled} />
 
 </BrandOnly>
 
-### Sizes
-
-<Canvas of={LinkStories.Sizes} sourceState="none" />
-
-<FrameworkTabs of={LinkStories.Sizes} snippets={linkSnippets.Sizes} />
+<DemoCard centre title="Sizes" of={LinkStories.Sizes} snippets={linkSnippets.Sizes} />
 
 ## API
 
@@ -72,3 +70,5 @@ Inputs, outputs and their types, read from the component's own source.
 - `target="_blank"` automatically gets `rel="noopener noreferrer"` — callers don't need to set it themselves.
 - When `disabled`, `href` is removed (set to `null`) rather than just visually dimmed, so the element stops being a functional link; `tabindex="-1"` also removes it from the tab order — belt-and-braces, since a disabled anchor without an `href` is not focusable by default anyway.
 - The projected content is the accessible name — always project real text (or an `aria-label` on a wrapping element if the content is icon-only); there's no `ariaLabel` input on this component.
+
+<PageNav />

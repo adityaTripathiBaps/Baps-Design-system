@@ -28,6 +28,22 @@ export const Indeterminate: StoryObj<BapsSpinner> = {
   args: { size: 'small' },
 };
 
+/**
+ * A project dashboard fetching this week's seva assignments: the spinner
+ * sits beside a line saying what is loading. The line is hidden from screen
+ * readers because the spinner's own label already says it.
+ */
+export const Example: StoryObj<BapsSpinner> = {
+  render: () => ({
+    template: `
+      <div style="display: flex; gap: 0.75rem; align-items: center">
+        <baps-spinner size="small" ariaLabel="Loading this week's sevas"></baps-spinner>
+        <span aria-hidden="true">Loading this week's sevas…</span>
+      </div>
+    `,
+  }),
+};
+
 /** `value` set — the ring fills clockwise from 12 o'clock. Figma 17512:84516. */
 export const Determinate: StoryObj<BapsSpinner> = {
   args: { value: 75 },

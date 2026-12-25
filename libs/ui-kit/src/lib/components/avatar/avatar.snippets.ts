@@ -585,6 +585,50 @@ export default function Example() {
 }`,
   },
 
+  // The page's opening example: a project team row.
+  Example: {
+    primeng: `<div style="display:flex; gap: 12px; align-items: center;">
+  <baps-avatargroup aria-label="Logistics team">
+    <baps-avatar label="NP" />
+    <baps-avatar label="PS" variant="secondary" />
+    <baps-avatar label="KD" variant="success" />
+    <baps-avatar label="+4" variant="secondary" />
+  </baps-avatargroup>
+  <span>Logistics team · 7 volunteers</span>
+</div>`,
+    react: `${SETUP}
+
+export function Example() {
+  return (
+    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+      <BapsAvatarGroup aria-label="Logistics team">
+        <BapsAvatar label="NP" />
+        <BapsAvatar label="PS" variant="secondary" />
+        <BapsAvatar label="KD" variant="success" />
+        <BapsAvatar label="+4" variant="secondary" />
+      </BapsAvatarGroup>
+      <span>Logistics team · 7 volunteers</span>
+    </div>
+  );
+}`,
+    next: `${SETUP}
+
+/* No 'use client': an avatar is markup. */
+export default function Example() {
+  return (
+    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+      <BapsAvatarGroup aria-label="Logistics team">
+        <BapsAvatar label="NP" />
+        <BapsAvatar label="PS" variant="secondary" />
+        <BapsAvatar label="KD" variant="success" />
+        <BapsAvatar label="+4" variant="secondary" />
+      </BapsAvatarGroup>
+      <span>Logistics team · 7 volunteers</span>
+    </div>
+  );
+}`,
+  },
+
   // Circle against square on the same component. The brand default is circle
   // under MyBKY and square under Sampark; the input overrides either.
   Shapes: {

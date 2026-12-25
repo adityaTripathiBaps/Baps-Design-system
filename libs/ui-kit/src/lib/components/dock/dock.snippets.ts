@@ -61,7 +61,38 @@ export function Example() {
   );
 }`;
 
+const EXAMPLE_REACT = `${SETUP}
+
+const items: BapsDockItem[] = [
+  { label: 'Schedule', icon: 'pi pi-calendar' },
+  { label: 'Check in', icon: 'pi pi-qrcode' },
+  { label: 'My team', icon: 'pi pi-users' },
+  { label: 'Announcements', icon: 'pi pi-megaphone' },
+];
+
+export function Example() {
+  return (
+    <div style={{ position: 'relative', height: '16rem' }}>
+      <BapsDock model={items} position="bottom" ariaLabel="Event day" />
+    </div>
+  );
+}`;
+
 export const dockSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<div style="position: relative; height: 16rem">
+  <baps-dock [model]="items" position="bottom" ariaLabel="Event day" />
+</div>
+
+// items: MenuItem[] = [
+//   { label: 'Schedule', icon: 'pi pi-calendar' },
+//   { label: 'Check in', icon: 'pi pi-qrcode' },
+//   { label: 'My team', icon: 'pi pi-users' },
+//   { label: 'Announcements', icon: 'pi pi-megaphone' },
+// ];`,
+  },
   Playground: { react: APPS_REACT, next: next(APPS_REACT), primeng: template },
   Basic: {
     react: APPS_REACT,

@@ -189,6 +189,47 @@ export const Default: Story = {
 };
 
 /**
+ * A coordinator invites volunteer teams to a seva shift: pick the teams, then
+ * send. The form body is left-aligned; the footer pair stays the Figma pair.
+ */
+export const Example: Story = {
+  args: {
+    header: 'Invite volunteers',
+    align: 'start',
+    visible: false,
+  },
+  render: (args) => ({
+    props: { args, ui: { open: args.visible, youth: true, parking: false } },
+    template: `
+      <div class="story-pad">
+        <baps-button [brand]="args.brand" label="Invite volunteers" (click)="ui.open = true" />
+
+        <baps-dialog
+          [(visible)]="ui.open"
+          [header]="args.header"
+          [brand]="args.brand"
+          [width]="args.width"
+          [align]="args.align"
+          [appendTo]="args.appendTo"
+        >
+          <p class="story-dialog-body">Parking seva, Diwali · 8 November, 4:00 PM</p>
+          <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top:1.5rem">
+            <baps-checkbox [brand]="args.brand" [binary]="true" [(ngModel)]="ui.youth" label="Yuvak mandal (24 people)" />
+            <baps-checkbox [brand]="args.brand" [binary]="true" [(ngModel)]="ui.parking" label="Parking team (12 people)" />
+          </div>
+
+          <div dialog-footer>
+            <baps-button [brand]="args.brand" severity="secondary" [outlined]="true" size="small" label="Cancel" (click)="ui.open = false" />
+            <baps-button [brand]="args.brand" size="small" label="Send invites" (click)="ui.open = false" />
+          </div>
+        </baps-dialog>
+      </div>
+    `,
+    styles: [STORY_STYLES],
+  }),
+};
+
+/**
  * Press "Cancel upload" to open the shell.
  *
  * NOT open on load, though the open shell is what it demonstrates. Autodocs

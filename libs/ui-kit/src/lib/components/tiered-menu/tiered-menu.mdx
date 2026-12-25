@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as TieredMenuStories from './tiered-menu.stories';
@@ -6,9 +11,15 @@ import { tieredMenuSnippets } from './tiered-menu.snippets';
 
 <Meta of={TieredMenuStories} />
 
-# TieredMenu
+<PageHeader title="TieredMenu" copyOf={TieredMenuStories.Playground}>
+`baps-tiered-menu` is a menu whose items open further menus to the side.
+</PageHeader>
 
-`baps-tiered-menu` is a menu whose items open further menus to the side. It wraps PrimeNG's `p-tieredmenu` ([primeng.dev/tieredmenu](https://primeng.dev/tieredmenu)). Rows use the kit's list skin: hover fill and accent bar.
+<DemoCard title="TieredMenu example" of={TieredMenuStories.Example} snippets={tieredMenuSnippets.Example} />
+
+## Overview
+
+It wraps PrimeNG's `p-tieredmenu` ([primeng.dev/tieredmenu](https://primeng.dev/tieredmenu)). Rows use the kit's list skin: hover fill and accent bar.
 
 For a flat list of actions, `baps-menu` is simpler. Use this when the actions group into two or three levels.
 
@@ -25,31 +36,13 @@ Below `breakpoint` (default `960px`) submenus open in place instead of to the si
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={TieredMenuStories.Playground} snippets={tieredMenuSnippets.Playground} />
 
-<Canvas of={TieredMenuStories.Playground} sourceState="none" />
+<DemoCard title="Basic" of={TieredMenuStories.Basic} snippets={tieredMenuSnippets.Basic} />
 
-<FrameworkTabs of={TieredMenuStories.Playground} snippets={tieredMenuSnippets.Playground} />
+<DemoCard title="Popup" of={TieredMenuStories.Popup} snippets={tieredMenuSnippets.Popup} />
 
-<Controls of={TieredMenuStories.Playground} />
-
-### Basic
-
-<Canvas of={TieredMenuStories.Basic} />
-
-<FrameworkTabs of={TieredMenuStories.Basic} snippets={tieredMenuSnippets.Basic} />
-
-### Popup
-
-<Canvas of={TieredMenuStories.Popup} />
-
-<FrameworkTabs of={TieredMenuStories.Popup} snippets={tieredMenuSnippets.Popup} />
-
-### Template
-
-<Canvas of={TieredMenuStories.Template} />
-
-<FrameworkTabs of={TieredMenuStories.Template} snippets={tieredMenuSnippets.Template} />
+<DemoCard title="Template" of={TieredMenuStories.Template} snippets={tieredMenuSnippets.Template} />
 
 ## Inputs and outputs
 
@@ -58,3 +51,5 @@ Below `breakpoint` (default `960px`) submenus open in place instead of to the si
 ## Accessibility
 
 PrimeNG renders `role="menu"` with `role="menuitem"` rows and `aria-expanded` on items that have submenus. Give the menu a name with `ariaLabel` or `ariaLabelledBy`. Arrow keys move through items and open or close submenus; Escape closes; Enter or Space runs an item.
+
+<PageNav />

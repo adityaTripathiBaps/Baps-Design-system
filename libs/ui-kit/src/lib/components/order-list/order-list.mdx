@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as OrderListStories from './order-list.stories';
@@ -6,9 +11,15 @@ import { orderListSnippets } from './order-list.snippets';
 
 <Meta of={OrderListStories} />
 
-# OrderList
+<PageHeader title="OrderList" copyOf={OrderListStories.Basic}>
+OrderList lets the user put a list in order, with the side buttons or by dragging.
+</PageHeader>
 
-OrderList lets the user put a list in order, with the side buttons or by dragging. `baps-orderlist` (also `baps-order-list`) wraps PrimeNG's `p-orderlist` ([primeng.dev/orderlist](https://primeng.dev/orderlist)). Its list is the kit Listbox in both brands (MyBKY 16px radius, Sampark 4px; 14px rows with the brand's selected bar), and the move buttons are kit buttons.
+<DemoCard title="OrderList example" of={OrderListStories.Example} snippets={orderListSnippets.Example} hideCustom />
+
+## Overview
+
+`baps-orderlist` (also `baps-order-list`) wraps PrimeNG's `p-orderlist` ([primeng.dev/orderlist](https://primeng.dev/orderlist)). Its list is the kit Listbox in both brands (MyBKY 16px radius, Sampark 4px; 14px rows with the brand's selected bar), and the move buttons are kit buttons.
 
 ## Usage
 
@@ -23,35 +34,24 @@ OrderList reorders `value` in place and emits `reorder`. Use a `pTemplate="heade
 
 ## Examples
 
-### Basic
+<DemoCard controls title="Basic" of={OrderListStories.Basic} snippets={orderListSnippets.Basic}>
 
 Select a row, then move it up, to the top, down or to the bottom.
 
-<Canvas of={OrderListStories.Basic} />
+</DemoCard>
 
-<FrameworkTabs of={OrderListStories.Basic} snippets={orderListSnippets.Basic} />
-<Controls of={OrderListStories.Basic} />
+<DemoCard title="Drag and drop" of={OrderListStories.DragDrop} snippets={orderListSnippets.DragDrop} />
 
-### Drag and drop
-
-<Canvas of={OrderListStories.DragDrop} />
-
-<FrameworkTabs of={OrderListStories.DragDrop} snippets={orderListSnippets.DragDrop} />
-
-### Filter
+<DemoCard title="Filter" of={OrderListStories.Filter} snippets={orderListSnippets.Filter}>
 
 `filterBy` names the field to search; `filterPlaceholder` labels the box.
 
-<Canvas of={OrderListStories.Filter} />
+</DemoCard>
 
-<FrameworkTabs of={OrderListStories.Filter} snippets={orderListSnippets.Filter} />
-
-### Controls on the right
-
-<Canvas of={OrderListStories.ControlsRight} />
-
-<FrameworkTabs of={OrderListStories.ControlsRight} snippets={orderListSnippets.ControlsRight} />
+<DemoCard title="Controls on the right" of={OrderListStories.ControlsRight} snippets={orderListSnippets.ControlsRight} />
 
 ## Accessibility
 
 Name the list with `ariaLabel` or `ariaLabelledBy`. PrimeNG gives it listbox semantics: the arrow keys move the focus, Space or Enter selects, and the move buttons carry labels from the locale (`moveUp`, `moveTop`, …).
+
+<PageNav />

@@ -36,6 +36,30 @@ ${body}
 };
 
 export const editorSnippets: Record<string, SnippetSet> = {
+  Example: {
+    ...tsx(
+      `  const [html, setHtml] = useState<string | null>(
+    '<p>Annakut darshan opens at <strong>5:30 PM</strong>. Parking is at Gate 2.</p>',
+  );`,
+      `    <>
+      <label id="event-description-label">Event description</label>
+      <BapsEditor
+        ariaLabelledBy="event-description-label"
+        value={html}
+        onChange={setHtml}
+        placeholder="Tell attendees what to expect"
+        maxLength={500}
+      />
+    </>`,
+    ),
+    primeng: `<label id="event-description-label">Event description</label>
+<baps-editor
+  ariaLabelledBy="event-description-label"
+  [(ngModel)]="html"
+  placeholder="Tell attendees what to expect"
+  [maxLength]="500"
+/>`,
+  },
   Playground: {
     ...tsx(
       `  const [html, setHtml] = useState<string | null>(null);

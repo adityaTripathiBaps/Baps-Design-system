@@ -72,6 +72,19 @@ type Story = StoryObj<Args>;
 
 export const Playground: Story = {};
 
+/** A volunteer's record at a glance: registration status, sabha group and seva assignment. */
+export const Example: Story = {
+  render: () => ({
+    template: `
+      <div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <baps-tag value="Registered" severity="success" />
+        <baps-tag value="Yuva Sabha" severity="contrast" />
+        <baps-tag value="Parking seva" severity="info" />
+      </div>
+    `,
+  }),
+};
+
 /**
  * Variant mapping follows events-ui's _badge.scss: the unqualified tag is
  * Figma's GREY chip, and Figma's navy "Primary" chip maps to

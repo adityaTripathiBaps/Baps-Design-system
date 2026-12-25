@@ -72,6 +72,18 @@ export const Playground: Story = {
   }),
 };
 
+/** The top of a volunteer roster page: what the list is, a search, and the one action that adds to it. */
+export const Example: Story = {
+  render: () => ({
+    template: `
+      <baps-toolbar title="Diwali volunteers">
+        <input toolbar-right bapsInputText class="search-input" placeholder="Search volunteers" aria-label="Search volunteers" />
+        <baps-button toolbar-right label="Add volunteer" icon="plus" />
+      </baps-toolbar>
+    `,
+  }),
+};
+
 /**
  * SPM dev Templates list toolbar, as spm-ui renders it: title left; search,
  * vertical dividers, Add, Filter (badged) and Sort right. Measured on dev:

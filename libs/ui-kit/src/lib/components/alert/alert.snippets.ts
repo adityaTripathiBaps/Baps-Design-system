@@ -84,6 +84,16 @@ export type { SnippetSet };
 const SETUP = setupFor('alert', true);
 
 export const alertSnippets: Record<string, SnippetSet> = {
+  // The page's opening example. React and Next are assigned at the foot of
+  // the file with the other reactAlertExample blocks.
+  Example: {
+    primeng: `<div style="max-width: 32rem;">
+  <baps-alert severity="warning" title="Registration closes on 3 May">
+    18 of 120 seats are left for the Yuva shibir. Register before 6:00 PM.
+  </baps-alert>
+</div>`,
+  },
+
   // The same card with pieces removed, which is the point of the example: the
   // parts are independent and the card reflows around whatever is left.
   CardParts: {
@@ -1696,6 +1706,18 @@ Object.assign(
       <BapsAlert severity="success">This is a success alert.</BapsAlert>
       <BapsAlert severity="warning">This is a warning alert.</BapsAlert>
       <BapsAlert severity="error">This is an error alert.</BapsAlert>
+    </div>`,
+  ),
+);
+
+Object.assign(
+  alertSnippets['Example'],
+  reactAlertExample(
+    'Example',
+    `<div style={{ maxWidth: '32rem' }}>
+      <BapsAlert severity="warning" title="Registration closes on 3 May">
+        18 of 120 seats are left for the Yuva shibir. Register before 6:00 PM.
+      </BapsAlert>
     </div>`,
   ),
 );

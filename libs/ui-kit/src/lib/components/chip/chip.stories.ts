@@ -65,6 +65,24 @@ type Story = StoryObj<BapsChip>;
 
 export const Default: Story = {};
 
+/**
+ * The active filters above an events list: each filter is a chip, and
+ * removing the chip removes the filter.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { filters: ['Yuva Sabha', 'May 2026', 'Robbinsville'] },
+    template: `
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center">
+        <span>Filtered by</span>
+        @for (filter of filters; track filter) {
+          <baps-chip [label]="filter" [removable]="true" (remove)="filters.splice(filters.indexOf(filter), 1)"></baps-chip>
+        }
+      </div>
+    `,
+  }),
+};
+
 /** With a leading icon. */
 export const WithIcon: Story = {
   render: () => ({

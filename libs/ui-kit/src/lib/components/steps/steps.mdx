@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as StepsStories from './steps.stories';
@@ -6,9 +11,15 @@ import { stepsSnippets } from './steps.snippets';
 
 <Meta of={StepsStories} />
 
-# Steps
+<PageHeader title="Steps" copyOf={StepsStories.Playground}>
+`baps-steps` shows where someone is in a process of several steps: a numbered row with the current step marked.
+</PageHeader>
 
-`baps-steps` shows where someone is in a process of several steps: a numbered row with the current step marked. It wraps PrimeNG's `p-steps` ([primeng.dev/steps](https://primeng.dev/steps)).
+<DemoCard title="Steps example" of={StepsStories.Example} snippets={stepsSnippets.Example} />
+
+## Overview
+
+It wraps PrimeNG's `p-steps` ([primeng.dev/steps](https://primeng.dev/steps)).
 
 Steps only shows progress. When each step has its own panel of content, use `baps-stepper`.
 
@@ -33,31 +44,13 @@ No router is needed. PrimeNG Steps asks for Angular's `ActivatedRoute`, which on
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={StepsStories.Playground} snippets={stepsSnippets.Playground} />
 
-<Canvas of={StepsStories.Playground} sourceState="none" />
+<DemoCard title="Basic" of={StepsStories.Basic} snippets={stepsSnippets.Basic} />
 
-<FrameworkTabs of={StepsStories.Playground} snippets={stepsSnippets.Playground} />
+<DemoCard title="Interactive" of={StepsStories.Interactive} snippets={stepsSnippets.Interactive} />
 
-<Controls of={StepsStories.Playground} />
-
-### Basic
-
-<Canvas of={StepsStories.Basic} />
-
-<FrameworkTabs of={StepsStories.Basic} snippets={stepsSnippets.Basic} />
-
-### Interactive
-
-<Canvas of={StepsStories.Interactive} />
-
-<FrameworkTabs of={StepsStories.Interactive} snippets={stepsSnippets.Interactive} />
-
-### Controlled
-
-<Canvas of={StepsStories.Controlled} />
-
-<FrameworkTabs of={StepsStories.Controlled} snippets={stepsSnippets.Controlled} />
+<DemoCard title="Controlled" of={StepsStories.Controlled} snippets={stepsSnippets.Controlled} />
 
 ## Inputs
 
@@ -66,3 +59,5 @@ No router is needed. PrimeNG Steps asks for Angular's `ActivatedRoute`, which on
 ## Accessibility
 
 PrimeNG marks the current step with `aria-current="step"`. Tab reaches the current step; the arrow keys, Home and End move focus between steps. With `readonly` off, Enter or Space moves to the focused step.
+
+<PageNav />

@@ -101,6 +101,19 @@ type Story = StoryObj<InputNumberArgs>;
 /** Spinner buttons are on by default because every measured consumer uses them. */
 export const Default: Story = {};
 
+/** Use case: how many guests a member is bringing to a festival, capped at 10. */
+export const Example: Story = {
+  render: () => ({
+    props: { guests: 2 },
+    template: `
+      <label style="display:grid;gap:var(--space-1)">
+        Number of guests
+        <baps-input-number buttonLayout="horizontal" [min]="1" [max]="10" [(ngModel)]="guests" />
+      </label>
+    `,
+  }),
+};
+
 /** Min/max clamping and decimal precision. */
 export const Constrained: Story = {
   args: { min: 1, max: 10, maxFractionDigits: 2, useGrouping: false },
@@ -229,7 +242,7 @@ export const Buttons: Story = {
   render: () => ({
     props: { a: 20, b: 25, c: 10.5 },
     template: `
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--space-4);align-items:end">
+      <div style="display:grid;justify-content:center;grid-template-columns:repeat(auto-fill,minmax(14rem,20rem));gap:var(--space-4);align-items:end">
         <label style="display:grid;gap:var(--space-1)">Stacked<baps-input-number mode="currency" currency="USD" locale="en-US" [(ngModel)]="a" /></label>
         <label style="display:grid;gap:var(--space-1)">Min-max boundaries<baps-input-number [min]="0" [max]="100" [(ngModel)]="b" /></label>
         <label style="display:grid;gap:var(--space-1)">Horizontal with step<baps-input-number buttonLayout="horizontal" [step]="0.25" mode="currency" currency="EUR" locale="de-DE" [(ngModel)]="c" /></label>

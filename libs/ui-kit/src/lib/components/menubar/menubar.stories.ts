@@ -56,6 +56,37 @@ export const Playground: Story = {
   }),
 };
 
+/** Command bar for the Example story: what a project's task board needs. */
+const taskBarItems: MenuItem[] = [
+  {
+    label: 'Task',
+    icon: 'pi pi-check-square',
+    items: [
+      { label: 'New task', icon: 'pi pi-plus' },
+      { label: 'Duplicate', icon: 'pi pi-copy' },
+      { label: 'Archive', icon: 'pi pi-inbox' },
+    ],
+  },
+  {
+    label: 'View',
+    icon: 'pi pi-eye',
+    items: [
+      { label: 'Board', icon: 'pi pi-th-large' },
+      { label: 'List', icon: 'pi pi-list' },
+      { label: 'Calendar', icon: 'pi pi-calendar' },
+    ],
+  },
+  { label: 'Export', icon: 'pi pi-download' },
+];
+
+/** Use case: the command bar above a project's task board. Click Task or View to open it. */
+export const Example: Story = {
+  render: () => ({
+    props: { items: taskBarItems },
+    template: `<baps-menubar [model]="items" ariaLabel="Project tasks" />`,
+  }),
+};
+
 /** PrimeNG "Basic": click Projects to open its submenu; Templates opens a further level. */
 export const Basic: Story = {
   render: () => ({

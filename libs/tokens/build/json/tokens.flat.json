@@ -338,6 +338,19 @@
     "comment": "interpolated — near black"
   },
   {
+    "name": "ColorMybkyMonoAlpha4",
+    "path": [
+      "color",
+      "mybky",
+      "mono",
+      "alpha4"
+    ],
+    "value": "rgba(43, 47, 50, 0.04)",
+    "original": "rgba(43, 47, 50, 0.04)",
+    "legacyMapping": {},
+    "comment": "Figma \"Mono/20% Black\" #2B2F320A (MyBKY) — a tint that sits on any surface. The count cell on the MyBKY filter accordion header (node 25317:119689) overlays the mono.50 header fill."
+  },
+  {
     "name": "ColorMybkyError80",
     "path": [
       "color",
@@ -4223,10 +4236,10 @@
       "mybky",
       "headerGap"
     ],
-    "value": "0.5rem",
-    "original": "{space.2}",
+    "value": "0.75rem",
+    "original": "{space.3}",
     "legacyMapping": {},
-    "comment": "8px between title, actions and close — the same step the sampark half uses; the header row is identical geometry in both brands"
+    "comment": "12px between the header actions and the close button, per MyBKY node 25317:119681 (Clear All · Apply · close). Sampark keeps 8px."
   },
   {
     "name": "DrawerMybkyBackdropBlur",

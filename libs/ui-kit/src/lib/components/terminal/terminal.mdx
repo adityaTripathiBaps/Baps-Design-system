@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as TerminalStories from './terminal.stories';
@@ -6,9 +11,15 @@ import { terminalSnippets } from './terminal.snippets';
 
 <Meta of={TerminalStories} />
 
-# Terminal
+<PageHeader title="Terminal" copyOf={TerminalStories.Playground}>
+`baps-terminal` is a text console: people type a command and the app prints a response.
+</PageHeader>
 
-`baps-terminal` is a text console: people type a command and the app prints a response. It wraps PrimeNG's `p-terminal` ([primeng.dev/terminal](https://primeng.dev/terminal)); the surface and text colours come from the preset.
+<DemoCard title="Terminal example" of={TerminalStories.Example} snippets={terminalSnippets.Example} hideCustom />
+
+## Overview
+
+It wraps PrimeNG's `p-terminal` ([primeng.dev/terminal](https://primeng.dev/terminal)); the surface and text colours come from the preset.
 
 It suits tools for technical users. For anyone else, buttons and forms are easier.
 
@@ -32,22 +43,9 @@ PrimeNG drives the terminal through a `TerminalService` the app provides and sub
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={TerminalStories.Playground} snippets={terminalSnippets.Playground} />
 
-<Canvas of={TerminalStories.Playground} sourceState="none" />
-
-<FrameworkTabs
-  of={TerminalStories.Playground}
-  snippets={terminalSnippets.Playground}
-/>
-
-<Controls of={TerminalStories.Playground} />
-
-### Basic
-
-<Canvas of={TerminalStories.Basic} />
-
-<FrameworkTabs of={TerminalStories.Basic} snippets={terminalSnippets.Basic} />
+<DemoCard title="Basic" of={TerminalStories.Basic} snippets={terminalSnippets.Basic} />
 
 ## Inputs
 
@@ -56,3 +54,5 @@ PrimeNG drives the terminal through a `TerminalService` the app provides and sub
 ## Accessibility
 
 Each response is an `aria-live="polite"` region from PrimeNG, so a screen reader announces it. PrimeNG 21.1.3 gives the prompt input no label; the kit sets `ariaLabel` on it.
+
+<PageNav />

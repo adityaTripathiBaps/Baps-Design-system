@@ -45,18 +45,26 @@
 
 p-accordion {
   /* Defaults are MyBKY. Sampark re-points them in the scope block below. */
-  --baps-accordion-gap: 0.5rem;
-  --baps-accordion-header-height: 2rem;
-  --baps-accordion-radius: 0.25rem;
+  /* MyBKY geometry is Figma node 25317:119689 (MyBKY Phase 1 filter panel):
+     40px pill header, 40px count cell and chevron box, no divider, 36px
+     option rows, 20px between sections. Sampark re-points every one of these
+     to its 17512:84432 values in the scope block below. */
+  --baps-accordion-gap: var(--space-5);
+  --baps-accordion-header-height: 2.5rem;
+  --baps-accordion-count-width: 2.5rem;
+  /* (40 - 10) / 2: the 10px glyph centred in the 40px chevron box. */
+  --baps-accordion-toggle-pad: 0.9375rem;
+  --baps-accordion-row-height: 2.25rem;
+  --baps-accordion-divider-display: none;
+  --baps-accordion-radius: var(--radius-mybky-pill);
   --baps-accordion-header-bg: var(--color-mybky-mono-50, #f8fafb);
   /* Hover, as PrimeNG's header hover: one neutral step darker, the same
      surface the secondary button hovers to. */
   --baps-accordion-header-hover-bg: var(--color-mybky-mono-300, #e4ecf1);
   --baps-accordion-text: var(--color-mybky-text-primary, #181b1d);
   --baps-accordion-border: var(--color-mybky-border-default, #e4ecf1);
-  /* Figma's Sampark badge is Primary/100 at 10% alpha. MyBKY's stand-in is
-     Primary/0, the same tint the avatar and breadcrumb badges already use. */
-  --baps-accordion-count-bg: var(--color-mybky-blue-50, #eef0f8);
+  /* MyBKY: "Mono/20% Black" over the header fill (node 25317:119689). */
+  --baps-accordion-count-bg: var(--color-mybky-mono-alpha4);
 }
 
 /* Sections are separate rounded plates on an 8px rhythm, not one stitched
@@ -127,7 +135,7 @@ p-accordion .baps-accordion-count {
   align-self: stretch;
   align-items: center;
   justify-content: center;
-  width: 2rem;
+  width: var(--baps-accordion-count-width);
   background: var(--baps-accordion-count-bg);
   font-size: 0.875rem;
   font-weight: 500;
@@ -179,7 +187,7 @@ p-accordion .p-accordionheader .p-icon {
   box-sizing: content-box;
   width: 0.625rem;
   height: 0.625rem;
-  padding: 0.5625rem;
+  padding: var(--baps-accordion-toggle-pad);
   color: var(--baps-accordion-text);
 }
 
@@ -241,7 +249,7 @@ p-accordion .baps-accordion-body {
    directly on the first content row. An 8px margin here as well measured 97px
    open against the frame's 89px. */
 p-accordion .baps-accordion-divider {
-  display: block;
+  display: var(--baps-accordion-divider-display);
   height: 1px;
   background: var(--baps-accordion-border);
 }
@@ -253,7 +261,7 @@ p-accordion .baps-accordion-divider {
 p-accordion .baps-accordion-row {
   display: flex;
   align-items: center;
-  min-height: 2rem;
+  min-height: var(--baps-accordion-row-height);
   padding-inline: 0.5rem;
 }
 
@@ -302,6 +310,13 @@ p-accordion .baps-accordion-slider {
    page-wide via the .baps-ds-sampark body class. Only the token family
    changes; every rule above still describes the geometry. ═══ */
 :is(p-accordion.baps-sampark, .baps-ds-sampark p-accordion) {
+  --baps-accordion-radius: var(--radius-sampark-default);
+  --baps-accordion-gap: 0.5rem;
+  --baps-accordion-header-height: 2rem;
+  --baps-accordion-count-width: 2rem;
+  --baps-accordion-toggle-pad: 0.5625rem;
+  --baps-accordion-row-height: 2rem;
+  --baps-accordion-divider-display: block;
   --baps-accordion-header-bg: var(--color-sampark-mono-10, #f8f7f7);
   --baps-accordion-header-hover-bg: var(--color-sampark-mono-20, #f3f2f2);
   --baps-accordion-text: var(--color-sampark-mono-100, #151414);

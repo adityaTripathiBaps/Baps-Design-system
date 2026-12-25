@@ -43,6 +43,32 @@ const presets: [string, string, string][] = [
 ];
 
 export const keyFilterSnippets: Record<string, SnippetSet> = {
+  Example: set(
+    `${SETUP}
+
+export function Example() {
+  const [guests, setGuests] = useState('');
+  return (
+    <div style={{ display: 'grid', gap: 'var(--space-1)', maxWidth: '16rem' }}>
+      <label htmlFor="kf-guests">Number of guests</label>
+      <BapsInputText
+        id="kf-guests"
+        inputMode="numeric"
+        aria-describedby="kf-guests-help"
+        value={guests}
+        onChange={(e) => setGuests(e.target.value)}
+        {...keyFilter('pint')}
+      />
+      <small id="kf-guests-help">Include yourself.</small>
+    </div>
+  );
+}`,
+    `<div style="display:grid;gap:var(--space-1);max-width:16rem">
+  <label for="kf-guests">Number of guests</label>
+  <input bapsInputText id="kf-guests" bapsKeyFilter="pint" inputmode="numeric" aria-describedby="kf-guests-help" [(ngModel)]="guests" />
+  <small id="kf-guests-help">Include yourself.</small>
+</div>`,
+  ),
   Presets: set(
     `${SETUP}
 

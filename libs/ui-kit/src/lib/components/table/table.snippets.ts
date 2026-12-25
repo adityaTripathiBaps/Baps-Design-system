@@ -210,7 +210,70 @@ const ROWS = [
   { name: 'Rakesh Desai', centre: 'Houston', role: 'Lead', status: 'Inactive' },
 ];`;
 
+const EVENT_REACT = `${SETUP}
+
+import { BapsTable, BapsTag } from '@org/ui-kit-react';
+
+const COLUMNS = [
+  { field: 'name', header: 'Event' },
+  {
+    field: 'date',
+    header: 'Date',
+    body: (row) => (
+      <span className="baps-table-cell">
+        {row.date}
+        <small>{row.time}</small>
+      </span>
+    ),
+  },
+  { field: 'centre', header: 'Centre' },
+  {
+    field: 'status',
+    header: 'Registration',
+    body: (row) => <BapsTag value={row.status} severity={row.severity} />,
+  },
+];
+
+const EVENTS = [
+  { name: 'Yuva Sabha', date: '3 May 2026', time: '4:00 PM', centre: 'Edison', status: 'Open', severity: 'success' },
+  { name: 'Bal Sabha', date: '10 May 2026', time: '11:00 AM', centre: 'Toronto', status: 'Full', severity: 'danger' },
+  { name: 'Diwali Annakut', date: '8 November 2026', time: '10:00 AM', centre: 'Robbinsville', status: 'Waitlist', severity: 'warn' },
+] as const;
+
+export function Example() {
+  return <BapsTable columns={COLUMNS} value={EVENTS} />;
+}`;
+
 export const tableSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: upcoming events with a registration tag.
+  Example: {
+    primeng: `<baps-table [value]="events">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Event</th>
+      <th>Date</th>
+      <th>Centre</th>
+      <th>Registration</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.name }}</td>
+      <td><span class="baps-table-cell">{{ row.date }}<small>{{ row.time }}</small></span></td>
+      <td>{{ row.centre }}</td>
+      <td><baps-tag [value]="row.status" [severity]="row.severity" /></td>
+    </tr>
+  </ng-template>
+</baps-table>
+
+// events = [
+//   { name: 'Yuva Sabha', date: '3 May 2026', time: '4:00 PM', centre: 'Edison', status: 'Open', severity: 'success' },
+//   { name: 'Bal Sabha', date: '10 May 2026', time: '11:00 AM', centre: 'Toronto', status: 'Full', severity: 'danger' },
+// ] as const;`,
+    react: EVENT_REACT,
+    next: EVENT_REACT.replace('export function Example(', 'export default function Example('),
+  },
+
   // Angular uses PrimeNG row-group templates plus BapsTable's controlled
   // collapse state. React has no approved grouping contract, so its honest
   // alternative remains caller grouping rather than a look-alike API with

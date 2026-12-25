@@ -20,7 +20,7 @@ const field = (label: string, id: string, attrs: string, model = 'value') => `
     <label for="${id}">${label}</label>
     <baps-input-mask inputId="${id}" ${attrs} [(ngModel)]="${model}" />
   </div>`;
-const stack = (body: string) => `<div style="display:grid;gap:var(--space-4)">${body}</div>`;
+const stack = (body: string) => `<div style="display:grid;gap:var(--space-4);justify-content:center;grid-template-columns:repeat(auto-fill,minmax(14rem,20rem))">${body}</div>`;
 
 /** One field driven by the Controls panel. */
 export const Playground: Story = {
@@ -59,6 +59,14 @@ export const Playground: Story = {
         [(ngModel)]="value"
       />
     </div>`,
+  }),
+};
+
+/** Use case: a volunteer's mobile number on a seva sign-up form. */
+export const Example: Story = {
+  render: () => ({
+    props: { value: null },
+    template: field('Mobile number', 'im-example', 'mask="+91 99999 99999" placeholder="+91 98765 43210"'),
   }),
 };
 

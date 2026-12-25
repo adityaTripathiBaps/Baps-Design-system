@@ -13,7 +13,41 @@ const SETUP = `${setupFor('menu', true, '@org/ui-kit-react/styles')}
 import { useRef } from 'react';
 import { BapsMenu, BapsButton, type BapsMenuRef, type MenuItem } from '@org/ui-kit-react';`;
 
+const EXAMPLE_REACT = `${setupFor('menu', true, '@org/ui-kit-react/styles')}
+
+import { BapsMenu, type MenuItem } from '@org/ui-kit-react';
+
+const eventActions: MenuItem[] = [
+  { label: 'Edit details', icon: 'pi pi-pencil' },
+  { label: 'Invite volunteers', icon: 'pi pi-user-plus' },
+  { label: 'Download attendee list', icon: 'pi pi-download' },
+  { label: 'Cancel event', icon: 'pi pi-times' },
+];`;
+
 export const menuSnippets: Record<string, SnippetSet> = {
+  Example: {
+    primeng: `<baps-menu [model]="eventActions" [popup]="false" />
+
+<!-- eventActions: BapsMenuModelItem[] = [
+  { label: 'Edit details', icon: 'pi pi-pencil' },
+  { label: 'Invite volunteers', icon: 'pi pi-user-plus' },
+  { label: 'Download attendee list', icon: 'pi pi-download' },
+  { label: 'Cancel event', icon: 'pi pi-times' },
+] -->`,
+    react: `${EXAMPLE_REACT}
+
+export function EventActions() {
+  return <BapsMenu model={eventActions} popup={false} />;
+}`,
+    next: `'use client';
+
+${EXAMPLE_REACT}
+
+export default function EventActions() {
+  return <BapsMenu model={eventActions} popup={false} />;
+}`,
+  },
+
   Default: {
     primeng: `<baps-button label="Open menu" (click)="menu.toggle($event)" />
 <baps-menu #menu [model]="items" [popup]="true" />`,

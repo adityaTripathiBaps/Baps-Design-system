@@ -26,7 +26,68 @@ import { setupFor, type SnippetSet } from '../../docs/snippet-setup';
 export type { SnippetSet };
 const SETUP = setupFor('drawer', true);
 
+const EXAMPLE_REACT = `import { useState } from 'react';
+import { BapsButton, BapsDrawer } from '@org/ui-kit-react';
+
+export function VolunteerDetails() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton severity="secondary" outlined onClick={() => setOpen(true)}>
+        View Nilesh Patel
+      </BapsButton>
+      <BapsDrawer
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Volunteer details"
+        position="right"
+        footer={
+          <>
+            <BapsButton severity="secondary" outlined size="small" onClick={() => setOpen(false)}>
+              Remove
+            </BapsButton>
+            <BapsButton size="small" onClick={() => setOpen(false)}>
+              Change shift
+            </BapsButton>
+          </>
+        }
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', fontSize: 'var(--font-size-sm)', lineHeight: 'var(--font-line-height-normal)' }}>
+          <strong>Nilesh Patel</strong>
+          <span>Parking seva · Diwali, 8 November</span>
+          <span>Shift starts 4:00 PM at Gate 2.</span>
+        </div>
+      </BapsDrawer>
+    </>
+  );
+}`;
+
 export const drawerSnippets: Record<string, SnippetSet> = {
+  Example: {
+    primeng: `<baps-button label="View Nilesh Patel" severity="secondary" [outlined]="true" (click)="visible = true" />
+
+<baps-drawer [(visible)]="visible" header="Volunteer details" position="right" appendTo="body">
+  <div style="display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--font-size-sm); line-height: var(--font-line-height-normal)">
+    <strong>Nilesh Patel</strong>
+    <span>Parking seva · Diwali, 8 November</span>
+    <span>Shift starts 4:00 PM at Gate 2.</span>
+  </div>
+
+  <div drawer-footer style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2)">
+    <baps-button label="Remove" severity="secondary" [outlined]="true" size="small" (click)="visible = false" />
+    <baps-button label="Change shift" size="small" (click)="visible = false" />
+  </div>
+</baps-drawer>`,
+    react: `${SETUP}
+
+${EXAMPLE_REACT}`,
+    next: `'use client';
+
+${SETUP}
+
+${EXAMPLE_REACT.replace('export function', 'export default function')}`,
+  },
   Playground: {
     primeng: `<baps-button label="Open drawer" (click)="visible = true" />
 
@@ -239,6 +300,39 @@ export function FilterPanel() {
   );
 }`,
   },
+  // MyBKY filter panel, Figma node 25317:119681.
+  MyBkyFilters: {
+    primeng: `<!-- In the component: visible = false; open = ['scope', 'status'];
+     scope = { global: false, event: false };
+     status = { active: false, inactive: false, deprecated: false };
+     count = (g: Record<string, boolean>) => Object.values(g).filter(Boolean).length; -->
+<baps-drawer [(visible)]="visible" header="Filters" position="right" width="31.25rem" appendTo="body">
+  <div drawer-actions>
+    <baps-button label="Clear all" severity="secondary" [outlined]="true" (click)="clearAll()" />
+    <baps-button label="Apply" [disabled]="count(scope) + count(status) === 0" (click)="apply()" />
+  </div>
+
+  <baps-accordion [multiple]="true" [value]="open">
+    <baps-accordion-panel value="scope" label="Scope" [count]="count(scope)">
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-checkbox label="Global" [(ngModel)]="scope.global" /></div>
+        <div class="baps-accordion-cell"><baps-checkbox label="Event" [(ngModel)]="scope.event" /></div>
+      </div>
+    </baps-accordion-panel>
+
+    <baps-accordion-panel value="status" label="Status" [count]="count(status)">
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-checkbox label="Active" [(ngModel)]="status.active" /></div>
+        <div class="baps-accordion-cell"><baps-checkbox label="Inactive" [(ngModel)]="status.inactive" /></div>
+      </div>
+      <div class="baps-accordion-row">
+        <div class="baps-accordion-cell"><baps-checkbox label="Deprecated" [(ngModel)]="status.deprecated" /></div>
+      </div>
+    </baps-accordion-panel>
+  </baps-accordion>
+</baps-drawer>`,
+  },
+
   Positions: {
     primeng: `<!-- In the component: open: '' | 'left' | 'right' | 'top' | 'bottom' = ''; -->
 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">

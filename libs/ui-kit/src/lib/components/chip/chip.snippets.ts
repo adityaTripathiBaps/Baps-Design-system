@@ -35,7 +35,39 @@ export function Example() {
   return ${body};
 }`;
 
+const EXAMPLE_REACT = `${SETUP}
+
+import { useState } from 'react';
+
+export function Example() {
+  const [filters, setFilters] = useState(['Yuva Sabha', 'May 2026', 'Robbinsville']);
+  return (
+    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+      <span>Filtered by</span>
+      {filters.map((filter) => (
+        <BapsChip
+          key={filter}
+          label={filter}
+          removable
+          onRemove={() => setFilters((current) => current.filter((value) => value !== filter))}
+        />
+      ))}
+    </div>
+  );
+}`;
+
 export const chipSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: active filters above an events list.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center">
+  <span>Filtered by</span>
+  @for (filter of filters; track filter) {
+    <baps-chip [label]="filter" [removable]="true" (remove)="removeFilter(filter)" />
+  }
+</div>`,
+  },
   Default: {
     react: example('<BapsChip label="Value" />'),
     next: next(example('<BapsChip label="Value" />')),

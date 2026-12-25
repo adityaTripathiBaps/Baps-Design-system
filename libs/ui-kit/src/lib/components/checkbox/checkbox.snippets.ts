@@ -40,6 +40,26 @@ export default function ${name}() {
 });
 
 export const checkboxSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: the availability step of a sign-up form.
+  Example: {
+    primeng: `<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start">
+  <legend style="padding: 0; margin-bottom: 0.75rem">Which days can you help?</legend>
+  <baps-checkbox label="Friday, 6:00 PM to 9:00 PM" [(ngModel)]="friday" />
+  <baps-checkbox label="Saturday, all day" [(ngModel)]="saturday" />
+  <baps-checkbox label="Sunday, all day" [(ngModel)]="sunday" />
+</fieldset>`,
+    ...examples(
+      'VolunteerAvailability',
+      `(
+    <fieldset style={{ border: 0, padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem', alignItems: 'flex-start' }}>
+      <legend style={{ padding: 0, marginBottom: '0.75rem' }}>Which days can you help?</legend>
+      <BapsCheckbox id="friday" label="Friday, 6:00 PM to 9:00 PM" />
+      <BapsCheckbox id="saturday" label="Saturday, all day" defaultChecked />
+      <BapsCheckbox id="sunday" label="Sunday, all day" defaultChecked />
+    </fieldset>
+  )`,
+    ),
+  },
   Default: {
     primeng: `<baps-checkbox label="I accept the terms" [(ngModel)]="accepted" />`,
     ...examples(

@@ -58,6 +58,10 @@
   align-items: center;
   padding: var(--p-confirmpopup-content-padding);
   gap: var(--p-confirmpopup-content-gap);
+  /* The panel is portalled to <body>, so without this the message inherited
+     the page's 16px while its buttons sat at 14px (measured 2026-12-25). */
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-normal);
 }
 
 .p-confirmpopup-icon {

@@ -87,6 +87,34 @@ export const ListboxPlayground: Story = {
   }),
 };
 
+const sevaOptions: BapsListboxOption[] = [
+  { label: 'Kitchen', value: 'kitchen' },
+  { label: 'Parking', value: 'parking' },
+  { label: 'Registration desk', value: 'registration' },
+  { label: 'Sound and lighting', value: 'sound' },
+  { label: 'Cleanup', value: 'cleanup' },
+];
+
+/** Use case: a volunteer picking every seva team they can help with at a festival. */
+export const Example: Story = {
+  render: () => ({
+    props: { options: sevaOptions, value: ['kitchen', 'registration'] },
+    template: `
+      <div style="max-width: 320px;">
+        <baps-listbox
+          ariaLabel="Seva teams"
+          [options]="options"
+          optionLabel="label"
+          optionValue="value"
+          [multiple]="true"
+          [checkbox]="true"
+          [(ngModel)]="value"
+        ></baps-listbox>
+      </div>
+    `,
+  }),
+};
+
 export const MultiSelectWithCheckboxes: Story = {
   name: 'Listbox — Multi Select With Checkboxes',
   argTypes: listboxArgTypes,

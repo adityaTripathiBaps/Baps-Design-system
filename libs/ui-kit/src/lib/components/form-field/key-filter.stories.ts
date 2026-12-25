@@ -42,6 +42,21 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * The guest count on a Diwali dinner registration. `pint` stops letters,
+ * signs and decimals at the keyboard, so the count cannot be typed wrong.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { guests: '' },
+    template: `<div style="display:grid;gap:var(--space-1);max-width:16rem">
+      <label for="kf-guests">Number of guests</label>
+      <input bapsInputText id="kf-guests" bapsKeyFilter="pint" inputmode="numeric" aria-describedby="kf-guests-help" [(ngModel)]="guests" />
+      <small id="kf-guests-help">Include yourself.</small>
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Presets". */
 export const Presets: Story = {
   render: () => ({

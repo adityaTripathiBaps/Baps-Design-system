@@ -73,6 +73,21 @@ export const Playground: Story = {
   }),
 };
 
+/** Use case: how much of an event's budget each category has used so far. */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      value: [
+        { label: 'Venue', value: 35, color: 'var(--baps-meter-group-primary)', icon: 'pi pi-building' },
+        { label: 'Food', value: 25, color: 'var(--baps-meter-group-success)', icon: 'pi pi-shopping-cart' },
+        { label: 'Decoration', value: 10, color: 'var(--baps-meter-group-warning)', icon: 'pi pi-star' },
+        { label: 'Transport', value: 8, color: 'var(--baps-meter-group-info)', icon: 'pi pi-car' },
+      ],
+    },
+    template: `<baps-meter-group ariaLabel="Event budget used" [value]="value" />`,
+  }),
+};
+
 /** PrimeNG "Basic": one value. */
 export const Basic: Story = {
   render: () => ({

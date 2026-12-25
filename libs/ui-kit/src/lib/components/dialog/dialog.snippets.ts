@@ -29,7 +29,66 @@ export type { SnippetSet };
 
 const SETUP = setupFor('dialog', false, '@org/ui-kit-react/styles');
 
+const EXAMPLE_BODY = `export function InviteVolunteers() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <BapsButton onClick={() => setOpen(true)}>Invite volunteers</BapsButton>
+      <BapsDialog
+        visible={open}
+        onVisibleChange={setOpen}
+        header="Invite volunteers"
+        align="start"
+        footer={
+          <>
+            <BapsButton severity="secondary" outlined size="small" onClick={() => setOpen(false)}>
+              Cancel
+            </BapsButton>
+            <BapsButton size="small" onClick={() => setOpen(false)}>
+              Send invites
+            </BapsButton>
+          </>
+        }
+      >
+        <p>Parking seva, Diwali · 8 November, 4:00 PM</p>
+        <BapsCheckbox id="invite-youth" label="Yuvak mandal (24 people)" defaultChecked />
+        <BapsCheckbox id="invite-parking" label="Parking team (12 people)" />
+      </BapsDialog>
+    </>
+  );
+}`;
+
+const EXAMPLE_IMPORTS = `import { useState } from 'react';
+import { BapsButton, BapsCheckbox, BapsDialog } from '@org/ui-kit-react';`;
+
 export const dialogSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: a short form in the dialog body.
+  Example: {
+    primeng: `<baps-button label="Invite volunteers" (click)="visible = true" />
+<baps-dialog [(visible)]="visible" header="Invite volunteers" align="start">
+  <p>Parking seva, Diwali · 8 November, 4:00 PM</p>
+  <baps-checkbox [binary]="true" [(ngModel)]="youth" label="Yuvak mandal (24 people)" />
+  <baps-checkbox [binary]="true" [(ngModel)]="parking" label="Parking team (12 people)" />
+  <div dialog-footer>
+    <baps-button severity="secondary" [outlined]="true" size="small" label="Cancel" (click)="visible = false" />
+    <baps-button size="small" label="Send invites" (click)="visible = false" />
+  </div>
+</baps-dialog>`,
+    react: `${SETUP}
+
+${EXAMPLE_IMPORTS}
+
+${EXAMPLE_BODY}`,
+    next: `'use client';
+
+${SETUP}
+
+${EXAMPLE_IMPORTS}
+
+${EXAMPLE_BODY.replace('export function', 'export default function')}`,
+  },
+
   // A form inside. The submit button sits in the footer and the form is in
   // the body, so it carries form="..." — otherwise Enter in a field does
   // nothing and the button submits nothing.

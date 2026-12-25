@@ -1,23 +1,29 @@
 import { Meta } from '@storybook/blocks';
 import {
   BrandOnly,
-  ResourceTabs,
   DemoCard,
   CodeBlock,
   PropsTable,
   TokensTable,
   KeyboardTable,
+  PageHeader,
+  PageNav,
 } from '@baps/docs-blocks';
 import * as AlertStories from './alert.stories';
 import { alertSnippets } from './alert.snippets';
 
 <Meta of={AlertStories} />
 
-# Alert
-
+<PageHeader title="Alert" copyOf={AlertStories.Default}>
 An inline notification banner: a coloured accent bar, a severity icon, text, and an optional close button.
+</PageHeader>
 
-<ResourceTabs />
+<DemoCard
+  title="Alert example"
+  of={AlertStories.Example}
+  snippets={alertSnippets.Example}
+  hideCustom
+/>
 
 `baps-alert` (`BapsAlert`) is a **custom component**, not a PrimeNG wrapper — the Sampark design's left-accent-bar layout differs enough from `p-message` that wrapping it would mean fighting its DOM rather than using it.
 
@@ -79,14 +85,14 @@ An inline notification banner: a coloured accent bar, a severity icon, text, and
   snippets={alertSnippets.FormValidation}
 />
 
-<DemoCard
+<DemoCard centre
   title="Card"
   description="The card layout: avatar or icon, timestamp, and its own actions."
   of={AlertStories.Card}
   snippets={alertSnippets.Card}
 />
 
-<DemoCard
+<DemoCard centre
   title="Card Parts"
   description="Each card part is optional — progress, actions and timestamp can all be dropped."
   of={AlertStories.CardParts}
@@ -200,3 +206,5 @@ An alert with no close button and no actions has nothing focusable, which is cor
 | Site-wide announcement above the app chrome                         | Banner (app shell) | Alert — it's scoped to page content         |
 
 Also don't use it for loading or progress — that's `baps-progressbar`.
+
+<PageNav />

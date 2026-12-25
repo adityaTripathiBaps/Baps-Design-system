@@ -1,13 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as EditorStories from './editor.stories';
 import { editorSnippets } from './editor.snippets';
 
 <Meta of={EditorStories} />
 
-# Editor
+<PageHeader title="Editor" copyOf={EditorStories.Playground}>
+A rich-text field with a formatting bar.
+</PageHeader>
 
-A rich-text field with a formatting bar. `baps-editor` wraps PrimeNG's `p-editor`, which runs on Quill 2. It matches the Figma text area with the Richtext Bar (585:4268 and 585:5287).
+<DemoCard title="Editor example" of={EditorStories.Example} snippets={editorSnippets.Example} />
+
+## Overview
+
+`baps-editor` wraps PrimeNG's `p-editor`, which runs on Quill 2. It matches the Figma text area with the Richtext Bar (585:4268 and 585:5287).
 
 - **Install:** `quill` (`^2.0.3`) is an optional peer. An app that renders a `baps-editor` must install it; other apps don't need it.
 - **Layout:** the field shows the text, then the "n / max" count when `maxLength` is set, then the formatting bar, all inside one bordered field.
@@ -19,20 +31,12 @@ A rich-text field with a formatting bar. `baps-editor` wraps PrimeNG's `p-editor
 
 ## Examples
 
-### Playground
-
-<Canvas of={EditorStories.Playground} sourceState="none" />
-
-<Controls of={EditorStories.Playground} />
-
-<FrameworkTabs of={EditorStories.Playground} snippets={editorSnippets.Playground} />
+<DemoCard title="Playground" of={EditorStories.Playground} controls snippets={editorSnippets.Playground} />
 
 <BrandOnly brand="sampark">
 
-### Sampark states
-
-<Canvas of={EditorStories.SamparkStates} sourceState="none" />
-
-<FrameworkTabs of={EditorStories.SamparkStates} snippets={editorSnippets.SamparkStates} />
+<DemoCard title="Sampark states" of={EditorStories.SamparkStates} snippets={editorSnippets.SamparkStates} />
 
 </BrandOnly>
+
+<PageNav />

@@ -60,7 +60,71 @@ const COLUMNS = [
 
 const SETUP = setupFor('tree-table', false, '@org/ui-kit-react/styles');
 
+const EXAMPLE_REACT = `${SETUP}
+
+import { BapsTag, BapsTreeTable } from '@org/ui-kit-react';
+
+const TEAMS = [
+  {
+    key: 'kitchen',
+    data: { name: 'Kitchen', volunteers: 24, lead: 'Nilesh Patel', status: 'Staffed' },
+    children: [
+      { key: 'kitchen-prep', data: { name: 'Prep', volunteers: 14, lead: 'Anjali Shah', status: 'Staffed' } },
+      { key: 'kitchen-serving', data: { name: 'Serving', volunteers: 10, lead: 'Hiren Desai', status: 'Staffed' } },
+    ],
+  },
+  {
+    key: 'parking',
+    data: { name: 'Parking', volunteers: 8, lead: 'Rakesh Amin', status: 'Short by 4' },
+    children: [
+      { key: 'parking-a', data: { name: 'Lot A', volunteers: 5, lead: 'Rakesh Amin', status: 'Staffed' } },
+      { key: 'parking-b', data: { name: 'Lot B', volunteers: 3, lead: 'Mehul Joshi', status: 'Short by 4' } },
+    ],
+  },
+];
+
+const COLUMNS = [
+  { field: 'name', header: 'Seva team' },
+  { field: 'volunteers', header: 'Volunteers' },
+  { field: 'lead', header: 'Lead' },
+  {
+    field: 'status',
+    header: 'Status',
+    body: (node) => (
+      <BapsTag value={String(node.data.status)} severity={node.data.status === 'Staffed' ? 'success' : 'warn'} />
+    ),
+  },
+];
+
+export function Example() {
+  return <BapsTreeTable value={TEAMS} columns={COLUMNS} defaultExpandedKeys={['kitchen']} />;
+}`;
+
 export const treeTableSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: seva teams for a festival day.
+  Example: {
+    primeng: `<baps-tree-table #tt [value]="teams" dataKey="key">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Seva team</th>
+      <th>Volunteers</th>
+      <th>Lead</th>
+      <th>Status</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+    <tr [attr.aria-expanded]="tt.isLeaf(rowNode) ? null : tt.isExpanded(rowNode)">
+      <td>{{ rowData.name }}</td>
+      <td>{{ rowData.volunteers }}</td>
+      <td>{{ rowData.lead }}</td>
+      <td><baps-tag [value]="rowData.status" [severity]="rowData.status === 'Staffed' ? 'success' : 'warn'" /></td>
+    </tr>
+  </ng-template>
+</baps-tree-table>`,
+    react: EXAMPLE_REACT,
+    next: `'use client';\n\n${EXAMPLE_REACT.replace('export function Example(', 'export default function Example(')}`,
+  },
+
   // Expansion is uncontrolled here: the component tracks its own open keys.
   // Pass expandedKeys and handle onToggle when something else owns that state
   // — a URL, or a server that loads children on demand.

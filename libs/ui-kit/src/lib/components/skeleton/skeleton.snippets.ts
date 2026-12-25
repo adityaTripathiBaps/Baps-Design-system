@@ -29,6 +29,35 @@ export default function ${name}() {
 });
 
 export const skeletonSnippets: Record<string, SnippetSet> = {
+  Example: {
+    primeng: `<section aria-busy="true" aria-label="Loading volunteers" style="display:flex; flex-direction:column; gap:1rem; width:22rem">
+  @for (r of [1, 2, 3]; track r) {
+    <div style="display:flex; gap:0.75rem; align-items:center">
+      <baps-skeleton shape="circle" size="2.5rem" />
+      <div style="flex:1; display:flex; flex-direction:column; gap:0.5rem">
+        <baps-skeleton width="50%" height="0.875rem" />
+        <baps-skeleton width="30%" height="0.75rem" />
+      </div>
+    </div>
+  }
+</section>`,
+    ...examples(
+      'RosterSkeleton',
+      `(
+    <section aria-busy="true" aria-label="Loading volunteers" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '22rem' }}>
+      {[1, 2, 3].map((r) => (
+        <div key={r} style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+          <BapsSkeleton shape="circle" size="2.5rem" />
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <BapsSkeleton width="50%" height="0.875rem" />
+            <BapsSkeleton width="30%" height="0.75rem" />
+          </div>
+        </div>
+      ))}
+    </section>
+  )`,
+    ),
+  },
   Default: {
     custom: `<baps-skeleton aria-hidden="true">
   <p-skeleton

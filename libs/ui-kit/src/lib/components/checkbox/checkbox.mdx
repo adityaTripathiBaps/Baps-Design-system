@@ -1,13 +1,31 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as CheckboxStories from './checkbox.stories';
 import { checkboxSnippets } from './checkbox.snippets';
 
 <Meta of={CheckboxStories} />
 
-# Checkbox
+<PageHeader title="Checkbox" copyOf={CheckboxStories.Default}>
+A form checkbox control.
+</PageHeader>
 
-A form checkbox control. `baps-checkbox` wraps PrimeNG's `p-checkbox` and implements `ControlValueAccessor` directly, so it drops into template-driven (`[(ngModel)]`) or reactive forms like a native control.
+<DemoCard centre
+  title="Checkbox example"
+  of={CheckboxStories.Example}
+  snippets={checkboxSnippets.Example}
+  hideCustom
+/>
+
+## Overview
+
+`baps-checkbox` wraps PrimeNG's `p-checkbox` and implements `ControlValueAccessor` directly, so it drops into template-driven (`[(ngModel)]`) or reactive forms like a native control.
 
 ## Usage
 
@@ -21,37 +39,11 @@ A form checkbox control. `baps-checkbox` wraps PrimeNG's `p-checkbox` and implem
 
 ## Examples
 
-### Default
+<DemoCard controls title="Default" of={CheckboxStories.Default} snippets={checkboxSnippets.Default} hideCustom />
 
-<Canvas of={CheckboxStories.Default} sourceState="none" />
+<DemoCard centre title="Sizes" of={CheckboxStories.Sizes} snippets={checkboxSnippets.Sizes} hideCustom />
 
-<FrameworkTabs
-  of={CheckboxStories.Default}
-  snippets={checkboxSnippets.Default}
-  hideCustom
-/>
-
-<Controls of={CheckboxStories.Default} />
-
-### Sizes
-
-<Canvas of={CheckboxStories.Sizes} sourceState="none" />
-
-<FrameworkTabs
-  of={CheckboxStories.Sizes}
-  snippets={checkboxSnippets.Sizes}
-  hideCustom
-/>
-
-### States
-
-<Canvas of={CheckboxStories.States} sourceState="none" />
-
-<FrameworkTabs
-  of={CheckboxStories.States}
-  snippets={checkboxSnippets.States}
-  hideCustom
-/>
+<DemoCard centre title="States" of={CheckboxStories.States} snippets={checkboxSnippets.States} hideCustom />
 
 ### Brands
 
@@ -73,18 +65,12 @@ difference that is intentional in both Figma frames.
   hideCustom
 />
 
-### Label Tones
+<DemoCard title="Label Tones" of={CheckboxStories.SamparkLabelTones} snippets={checkboxSnippets.SamparkLabelTones} hideCustom>
 
 In a Sampark form section, `labelTone="muted"` gives the label the muted tone,
 checked or not. The disabled option keeps the default label tone.
 
-<Canvas of={CheckboxStories.SamparkLabelTones} sourceState="none" />
-
-<FrameworkTabs
-  of={CheckboxStories.SamparkLabelTones}
-  snippets={checkboxSnippets.SamparkLabelTones}
-  hideCustom
-/>
+</DemoCard>
 
 </BrandOnly>
 
@@ -140,3 +126,5 @@ Inputs, outputs and their types, read from the component's own source.
 | ---------------- | ---------------------------- |
 | <kbd>Tab</kbd>   | Moves focus to the checkbox. |
 | <kbd>Space</kbd> | Toggles the checked state.   |
+
+<PageNav />

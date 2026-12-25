@@ -38,6 +38,31 @@ export const Playground: Story = {
   }),
 };
 
+const NOTICES = [
+  'Sunday sabha starts at 4:00 PM this week. Parking opens at 3:15 PM.',
+  'Volunteer badges for Diwali are ready. Collect yours from the welcome desk.',
+  'The youth library is closed on 12 May for repairs.',
+  'Annakut seva sign-ups close on 20 May. Teams of six are still needed for kitchen and serving.',
+  'Bal sabha moves to the lower hall from June.',
+  'Please bring a water bottle to shibir. Refill stations are by the main entrance.',
+  'Lost and found items are kept at the office for two weeks.',
+  'The next blood drive is on 8 June, 9:00 AM to 1:00 PM.',
+];
+
+/**
+ * A centre's announcement feed inside a card: after scrolling a few notices
+ * down, the button appears and takes the reader back to the newest one.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { notices: NOTICES },
+    template: `<div tabindex="0" role="region" aria-label="Centre announcements" style="position:relative;height:250px;overflow:auto;border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);padding:var(--space-4)">
+        @for (n of notices; track n) { <p>{{ n }}</p> }
+        <baps-scroll-top target="parent" [threshold]="100" icon="pi pi-arrow-up" buttonAriaLabel="Back to latest announcements" />
+      </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": scroll the page down; the button shows bottom-right. */
 export const Basic: Story = {
   render: () => ({

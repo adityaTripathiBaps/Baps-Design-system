@@ -89,51 +89,93 @@ export const ResourceTabs = ({
 };
 
 /* ── DemoCard ──────────────────────────────────────────────────────────────
-   One example: a heading the TOC can pick up, one sentence of context, and the
-   live demo. `of` is passed straight through to Canvas. */
+   One example, as on the Untitled UI docs: a header row (heading, one sentence
+   of context, a Preview | Code segmented toggle) over one
+   frame. Both panes stay mounted and the inactive one is `hidden`, so the
+   Copy prompt registration in FrameworkTabs and the docs-preview guard see
+   every example whichever pane is showing. `of` goes straight to Canvas. */
 export const DemoCard = ({
   title,
   description,
   of,
   controls,
   snippets,
+  hideCustom,
+  centre,
   children,
 }: {
   title: string;
   description?: string;
   of?: unknown;
   controls?: boolean;
-  /* Authored React/Next snippets for this use-case. Supplying them swaps the
-     canvas's own SHOW CODE toggle for the framework tab strip, whose Custom tab
-     renders the same Angular source — one code viewer per example, not two.
-     FrameworkTabs also registers them with the Copy prompt, so the prompt and
-     the visible tab always carry the same code. */
   snippets?: SnippetSet;
+  /** Passed to FrameworkTabs; see there. */
+  hideCustom?: boolean;
+  /** Centre a demo whose own layout fills the frame from the left (a
+      padded wrapper, a grid, a column stack, a full-width component).
+      Set per card, only where the stage measured off-centre and shrinking
+      the story root to its content narrowed nothing. 'host' is for a
+      root that is an inline element (a demo component's own host), where
+      a width does nothing: it becomes a centring column instead. */
+  centre?: boolean | 'host';
+  /** With `of`, the description as MDX (inline markdown renders); without
+      `of`, the card's own content. */
   children?: React.ReactNode;
-}) => (
-  <section style={{ margin: '0 0 2rem' }}>
-    <h3 id={title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>{title}</h3>
-    {description ? (
-      <p style={{ color: 'var(--baps-docs-text)', margin: '0 0 0.75rem' }}>{description}</p>
-    ) : null}
-    {of ? (
-      snippets ? (
+}) => {
+  const [pane, setPane] = useState<'preview' | 'code'>('preview');
+  const id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const hasCode = Boolean(of);
+
+  return (
+    <section
+      className={
+        centre === 'host'
+          ? 'baps-example baps-example--centre-host'
+          : centre
+            ? 'baps-example baps-example--centre'
+            : 'baps-example'
+      }
+      aria-labelledby={id}
+    >
+      <div className="baps-example__head">
+        <div className="baps-example__title">
+          <h3 id={id}>{title}</h3>
+          {description ? <p>{description}</p> : null}
+          {of && children ? <div className="baps-example__desc">{children}</div> : null}
+        </div>
+        {hasCode ? (
+          <div className="baps-example__actions">
+            <div className="baps-segmented" role="group" aria-label={`${title} view`}>
+              {(['preview', 'code'] as const).map((p) => (
+                <button key={p} type="button" aria-pressed={pane === p} onClick={() => setPane(p)}>
+                  {p === 'preview' ? 'Preview' : 'Code'}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </div>
+      {of ? (
         <>
-          <Canvas of={of as never} sourceState="none" />
-          {controls ? <Controls of={of as never} /> : null}
-          <FrameworkTabs of={of} snippets={snippets} />
+          <div className="baps-example__pane" hidden={pane !== 'preview'}>
+            <Canvas of={of as never} sourceState="none" withToolbar={false} />
+            {controls ? (
+              <details className="baps-example__controls">
+                <summary>Controls</summary>
+                <Controls of={of as never} />
+              </details>
+            ) : null}
+          </div>
+          <div className="baps-example__pane" hidden={pane !== 'code'}>
+            {snippets ? <FrameworkTabs of={of} snippets={snippets} hideCustom={hideCustom} /> : <Source of={of as never} />}
+          </div>
         </>
       ) : (
-        <>
-          <Canvas of={of as never} />
-          {controls ? <Controls of={of as never} /> : null}
-        </>
-      )
-    ) : (
-      children
-    )}
-  </section>
-);
+        children
+      )}
+    </section>
+  );
+};
 
 /* The header row CodeBlock and PackageManagerTabs share. _docs-shell.scss's
    [data-baps-codeblock] rules join it to the <Source> below and lift that
@@ -675,3 +717,5 @@ export const FrameworkTabs = ({
 export * from './foundations';
 // CopyPrompt, ComponentGallery, ThemePreview — see the header of showcase.tsx.
 export * from './showcase';
+// PageHeader, PageNav — see the header of page.tsx.
+export * from './page';

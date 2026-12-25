@@ -229,7 +229,7 @@ export type BapsAvatarSize = 'xs' | 's' | 'm' | 'l' | 'xl' | '2xl' | 'normal' | 
     }
     /* A photo has no border in either brand, only a box-shadow: the lift
        shadow at rest (it also separates photos stacked in a group), plus a
-       soft glow in the hover colour on hover. No 1px spread ring, which read
+       neutral grey lift on hover. No 1px spread ring, which read
        as a border. Shadows take no space, so the box never moves. */
     baps-avatar .p-avatar.p-avatar-image {
       box-shadow:
@@ -237,11 +237,10 @@ export type BapsAvatarSize = 'xs' | 's' | 'm' | 'l' | 'xl' | '2xl' | 'normal' | 
         0 2px 4px 0 rgba(16, 24, 40, 0.06) !important;
       transition: box-shadow 150ms ease;
     }
+    /* Hover lifts in neutral grey, never the status colour: a coloured glow
+       round a photo read as a dark primary halo (user ruling 2026-12-25). */
     baps-avatar:hover .p-avatar.p-avatar-image {
-      box-shadow:
-        0 0 6px 0 var(--baps-avatar-border-hover),
-        0 1px 4px 0 rgba(16, 24, 40, 0.12),
-        0 2px 4px 0 rgba(16, 24, 40, 0.06) !important;
+      box-shadow: var(--shadow-mybky-tooltip) !important;
     }
 
     /* ── Dark, for the five variants above ──

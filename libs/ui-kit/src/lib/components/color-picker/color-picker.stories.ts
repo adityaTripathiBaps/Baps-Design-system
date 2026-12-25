@@ -30,6 +30,23 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * Setting the calendar colour for one event category, so every Yuva Sabha
+ * event shows in that colour on the shared calendar.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { color: '#6466f1' },
+    template: `<div style="display:grid;gap:var(--space-1);justify-items:start">
+      <div style="${row}">
+        <label for="cp-example">Calendar colour</label>
+        <baps-color-picker inputId="cp-example" [(ngModel)]="color" />
+      </div>
+      <span>Used for every Yuva Sabha event on the calendar.</span>
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": a swatch that opens the picker in a popup. */
 export const Basic: Story = {
   render: () => ({

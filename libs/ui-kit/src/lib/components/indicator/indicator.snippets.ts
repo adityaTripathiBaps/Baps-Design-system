@@ -46,7 +46,49 @@ const SETUP = `${setupFor('indicator', false, '@org/ui-kit-react/styles')}
 
 import { BapsIndicator } from '@org/ui-kit-react';`;
 
+const EXAMPLE_BODY = `const PEOPLE = [
+  { name: 'Nilesh Patel', status: 'Checked in', severity: 'success' },
+  { name: 'Priya Shah', status: 'On the way', severity: 'warning' },
+  { name: 'Rohan Mehta', status: 'Not checked in', severity: 'grey' },
+] as const;
+
+export function CheckInList() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '18rem' }}>
+      {PEOPLE.map((p) => (
+        <div key={p.name} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <span style={{ flex: 1 }}>{p.name}</span>
+          <BapsIndicator severity={p.severity} size="s" />
+          <span>{p.status}</span>
+        </div>
+      ))}
+    </div>
+  );
+}`;
+
 export const indicatorSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: decorative dots beside the words they colour.
+  Example: {
+    primeng: `<div style="display:flex; flex-direction:column; gap:0.75rem; width:18rem">
+  @for (p of people; track p.name) {
+    <div style="display:flex; align-items:center; gap:0.75rem">
+      <span style="flex:1">{{ p.name }}</span>
+      <baps-indicator [severity]="p.severity" size="s" />
+      <span>{{ p.status }}</span>
+    </div>
+  }
+</div>
+
+<!-- On the component: people = [{ name: 'Nilesh Patel', status: 'Checked in', severity: 'success' }, …] -->`,
+    react: `${SETUP}
+
+${EXAMPLE_BODY}`,
+    next: `${SETUP}
+
+/* No 'use client': an indicator is markup. */
+${EXAMPLE_BODY.replace('export function', 'export default function')}`,
+  },
+
   // Counts rather than a bare dot: [text]="true" switches the fill to the one
   // sized for a number, and the number is projected content.
   //

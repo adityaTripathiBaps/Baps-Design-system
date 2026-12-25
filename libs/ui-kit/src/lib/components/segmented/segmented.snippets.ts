@@ -37,6 +37,29 @@ export default function ${name}() {
 });
 
 export const segmentedSnippets: Record<string, SnippetSet> = {
+  Example: {
+    primeng: `<span id="shift-label">Preferred shift</span>
+<baps-segmented
+  ariaLabelledBy="shift-label"
+  [allowEmpty]="false"
+  [options]="['Morning', 'Afternoon', 'Evening']"
+  [(ngModel)]="shift"
+/>`,
+    ...examples(
+      'PreferredShift',
+      `(
+    <>
+      <span id="shift-label">Preferred shift</span>
+      <BapsSegmented
+        ariaLabelledBy="shift-label"
+        allowEmpty={false}
+        options={['Morning', 'Afternoon', 'Evening']}
+        defaultValue="Morning"
+      />
+    </>
+  )`,
+    ),
+  },
   Default: {
     primeng: `<baps-segmented [options]="views" [(ngModel)]="view" ariaLabel="View" />`,
     ...examples(

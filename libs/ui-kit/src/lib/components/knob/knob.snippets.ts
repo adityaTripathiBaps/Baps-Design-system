@@ -37,6 +37,20 @@ const one = (reactProps: string, ngAttrs: string, label = 'Volume') =>
 
 export const knobSnippets: Record<string, SnippetSet> = {
   Playground: one('min={0} max={100} step={1}', '[min]="0" [max]="100" [step]="1"'),
+  Example: set(
+    example(
+      `  return (
+    <div style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'center', width: 'max-content' }}>
+      <BapsKnob ariaLabel="Volunteer slots filled" max={50} valueTemplate="{value}/50" readOnly value={36} />
+      <span>Volunteer slots filled</span>
+    </div>
+  );`,
+    ),
+    `<div style="display:grid;gap:var(--space-2);justify-items:center;width:max-content">
+  <baps-knob ariaLabel="Volunteer slots filled" [max]="50" valueTemplate="{value}/50" [readonly]="true" [(ngModel)]="slotsFilled" />
+  <span>Volunteer slots filled</span>
+</div>`,
+  ),
   Basic: one('', ''),
   MinMax: one('min={-50} max={50}', '[min]="-50" [max]="50"', 'Offset'),
   Step: one('step={10}', '[step]="10"'),

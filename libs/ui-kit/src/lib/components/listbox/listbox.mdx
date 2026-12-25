@@ -1,14 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 
 import * as ListboxStories from './listbox.stories';
 import { listboxSnippets } from './listbox.snippets';
 
 <Meta of={ListboxStories} />
 
-# Listbox
+<PageHeader title="Listbox" copyOf={ListboxStories.ListboxPlayground}>
+The BAPS Design System **Listbox** (`baps-listbox`) is a standalone Angular wrapper around PrimeNG's `p-listbox` component.
+</PageHeader>
 
-The BAPS Design System **Listbox** (`baps-listbox`) is a standalone Angular wrapper around PrimeNG's `p-listbox` component. It provides single or multiple selection of values from a list of options. It is customized for both the **MyBKY** (pill radius, soft blue selections) and **Sampark** (flat corners, maroon branding, selected left accent bar indicator) styles.
+<DemoCard title="Listbox example" of={ListboxStories.Example} snippets={listboxSnippets.Example} />
+
+## Overview
+
+It provides single or multiple selection of values from a list of options. It is customized for both the **MyBKY** (pill radius, soft blue selections) and **Sampark** (flat corners, maroon branding, selected left accent bar indicator) styles.
 
 Rows are rendered by [`baps-menu-item`](?path=/docs/components-menuitem--docs); the field variants of the same control are documented on [Input](?path=/docs/components-form-controls--docs).
 
@@ -25,122 +36,61 @@ Rows are rendered by [`baps-menu-item`](?path=/docs/components-menuitem--docs); 
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Listbox playground" of={ListboxStories.ListboxPlayground} snippets={listboxSnippets.ListboxPlayground} />
 
-<Canvas of={ListboxStories.ListboxPlayground} sourceState="none" />
+<DemoCard title="Multi Select With Checkboxes" of={ListboxStories.MultiSelectWithCheckboxes} snippets={listboxSnippets.MultiSelectWithCheckboxes} />
 
-<FrameworkTabs
-  of={ListboxStories.ListboxPlayground}
-  snippets={listboxSnippets.ListboxPlayground}
-/>
-<Controls of={ListboxStories.ListboxPlayground} />
+<DemoCard title="With Filtering" of={ListboxStories.WithFiltering} snippets={listboxSnippets.WithFiltering} />
 
-### Multi Select With Checkboxes
+<DemoCard centre title="Grouped" of={ListboxStories.Grouped} snippets={listboxSnippets.Grouped} />
 
-<Canvas of={ListboxStories.MultiSelectWithCheckboxes} sourceState="none" />
+<DemoCard title="Rich Template Panel List" of={ListboxStories.RichTemplatePanelList} snippets={listboxSnippets.RichTemplatePanelList} />
 
-<FrameworkTabs
-  of={ListboxStories.MultiSelectWithCheckboxes}
-  snippets={listboxSnippets.MultiSelectWithCheckboxes}
-/>
+<DemoCard centre title="Custom Templates Using P Template" of={ListboxStories.CustomTemplatesUsingPTemplate} snippets={listboxSnippets.CustomTemplatesUsingPTemplate} />
 
-### With Filtering
+<DemoCard title="Disabled And Invalid" of={ListboxStories.DisabledAndInvalid} snippets={listboxSnippets.DisabledAndInvalid} />
 
-<Canvas of={ListboxStories.WithFiltering} sourceState="none" />
-
-<FrameworkTabs
-  of={ListboxStories.WithFiltering}
-  snippets={listboxSnippets.WithFiltering}
-/>
-
-### Grouped
-
-<Canvas of={ListboxStories.Grouped} sourceState="none" />
-
-<FrameworkTabs of={ListboxStories.Grouped} snippets={listboxSnippets.Grouped} />
-
-### Rich Template Panel List
-
-<Canvas of={ListboxStories.RichTemplatePanelList} sourceState="none" />
-
-<FrameworkTabs
-  of={ListboxStories.RichTemplatePanelList}
-  snippets={listboxSnippets.RichTemplatePanelList}
-/>
-
-### Custom Templates Using P Template
-
-<Canvas of={ListboxStories.CustomTemplatesUsingPTemplate} sourceState="none" />
-
-<FrameworkTabs
-  of={ListboxStories.CustomTemplatesUsingPTemplate}
-  snippets={listboxSnippets.CustomTemplatesUsingPTemplate}
-/>
-
-### Disabled And Invalid
-
-<Canvas of={ListboxStories.DisabledAndInvalid} sourceState="none" />
-
-<FrameworkTabs
-  of={ListboxStories.DisabledAndInvalid}
-  snippets={listboxSnippets.DisabledAndInvalid}
-/>
-
-### Checkmark
+<DemoCard title="Checkmark" of={ListboxStories.Checkmark} snippets={listboxSnippets.Checkmark}>
 
 `[checkmark]="true"` with `[highlightOnSelect]="false"` marks the selected option with a tick instead of a filled row.
 
-<Canvas of={ListboxStories.Checkmark} />
+</DemoCard>
 
-<FrameworkTabs of={ListboxStories.Checkmark} snippets={listboxSnippets.Checkmark} />
-
-### Multiple and meta key selection
+<DemoCard title="Multiple and meta key selection" of={ListboxStories.MultipleAndMetaKey} snippets={listboxSnippets.MultipleAndMetaKey}>
 
 `[multiple]="true"`. With `[metaKeySelection]="true"` a plain click replaces the selection and Ctrl/Cmd + click adds to it.
 
-<Canvas of={ListboxStories.MultipleAndMetaKey} />
+</DemoCard>
 
-<FrameworkTabs of={ListboxStories.MultipleAndMetaKey} snippets={listboxSnippets.MultipleAndMetaKey} />
-
-### Virtual scroll
+<DemoCard title="Virtual scroll" of={ListboxStories.VirtualScroll} snippets={listboxSnippets.VirtualScroll}>
 
 `[virtualScroll]="true"` with `virtualScrollItemSize` renders only the visible rows (10,000 options here). `[striped]="true"` tints even rows with the brand's light surface; `showToggleAll` adds the header select-all with `checkbox` + `multiple`.
 
-<Canvas of={ListboxStories.VirtualScroll} />
+</DemoCard>
 
-<FrameworkTabs of={ListboxStories.VirtualScroll} snippets={listboxSnippets.VirtualScroll} />
-
-### Drag and drop
+<DemoCard title="Drag and drop" of={ListboxStories.DragDrop} snippets={listboxSnippets.DragDrop}>
 
 `[dragdrop]="true"` reorders the options in place; `(dropped)` reports the move.
 
-<Canvas of={ListboxStories.DragDrop} />
+</DemoCard>
 
-<FrameworkTabs of={ListboxStories.DragDrop} snippets={listboxSnippets.DragDrop} />
-
-### Focus behavior
+<DemoCard title="Focus behavior" of={ListboxStories.FocusBehavior} snippets={listboxSnippets.FocusBehavior}>
 
 `autoOptionFocus`, `selectOnFocus` and `focusOnHover` control what keyboard focus and hover do.
 
-<Canvas of={ListboxStories.FocusBehavior} />
+</DemoCard>
 
-<FrameworkTabs of={ListboxStories.FocusBehavior} snippets={listboxSnippets.FocusBehavior} />
-
-### Empty messages
+<DemoCard title="Empty messages" of={ListboxStories.EmptyMessages} snippets={listboxSnippets.EmptyMessages}>
 
 `emptyMessage` for a list with no options, `emptyFilterMessage` when the filter matches nothing.
 
-<Canvas of={ListboxStories.EmptyMessages} />
+</DemoCard>
 
-<FrameworkTabs of={ListboxStories.EmptyMessages} snippets={listboxSnippets.EmptyMessages} />
-
-### Invalid and fluid
+<DemoCard title="Invalid and fluid" of={ListboxStories.InvalidAndFluid} snippets={listboxSnippets.InvalidAndFluid}>
 
 `invalid` shows the error state without a form; `fluid` fills the container.
 
-<Canvas of={ListboxStories.InvalidAndFluid} />
-
-<FrameworkTabs of={ListboxStories.InvalidAndFluid} snippets={listboxSnippets.InvalidAndFluid} />
+</DemoCard>
 
 ## When Not to Use
 
@@ -158,3 +108,5 @@ Rows are rendered by [`baps-menu-item`](?path=/docs/components-menuitem--docs); 
 - Arrow keys move through options, `Space` / `Enter` selects, and `Home` / `End` jump to the ends. Filtering keeps focus in the filter field; arrow keys move into the filtered list.
 - The selected left accent bar in the Sampark skin is decorative — selection is never communicated by that bar alone.
 - **axe reports `scrollable-region-focusable` here, and it is a false positive.** The scrolling element is `.p-listbox-list-container`, and the only thing inside it is the list at `tabindex="-1"`, which is what axe sees. The list is still reachable: PrimeNG renders focus sentinels at `tabindex="0"` either side that catch <kbd>Tab</kbd> and hand focus to it, after which the arrow keys move through the options and scroll the region. Pinned by a test, so the day that stops being true the test fails rather than the rule quietly staying red. Do **not** silence it by putting `tabindex="0"` on the scroller: that adds a second tab stop on an element with no role and no name, announced as nothing, in front of the list the user is trying to reach.
+
+<PageNav />

@@ -36,7 +36,58 @@ export type { SnippetSet };
 
 const SETUP = setupFor('table-sort-config', false, '@org/ui-kit-react/styles');
 
+const EXAMPLE_REACT = `${SETUP}
+
+import { useState } from 'react';
+import { BapsButton, BapsTableSortConfig, type BapsTableSortRow } from '@org/ui-kit-react';
+
+const FIELDS = [
+  { key: 'name', label: 'Attendee' },
+  { key: 'eventDate', label: 'Event date' },
+  { key: 'centre', label: 'Centre' },
+  { key: 'registeredOn', label: 'Registered on' },
+];
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  const [rows, setRows] = useState<BapsTableSortRow[]>([
+    { field: 'eventDate', direction: 1 },
+    { field: 'centre', direction: 1 },
+  ]);
+
+  return (
+    <>
+      <BapsButton label="Sort registrations" icon="sort-list" onClick={() => setOpen(true)} />
+      <BapsTableSortConfig
+        visible={open}
+        onVisibleChange={setOpen}
+        fields={FIELDS}
+        rows={rows}
+        defaultSort={{ field: 'name', direction: 1, locked: true }}
+        header="Sort registrations"
+        onSortChange={setRows}
+      />
+    </>
+  );
+}`;
+
 export const tableSortConfigSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: an event registrations list, opened from a button.
+  Example: {
+    primeng: `<baps-button label="Sort registrations" icon="sort-list" (click)="sortOpen = true" />
+
+<baps-table-sort-config
+  [(visible)]="sortOpen"
+  [fields]="fields"
+  [rows]="sortRows"
+  [defaultSort]="{ field: 'name', direction: 1, locked: true }"
+  header="Sort registrations"
+  (sortChange)="sortRows = $event"
+/>`,
+    react: EXAMPLE_REACT,
+    next: `'use client';\n\n${EXAMPLE_REACT.replace('export function Example(', 'export default function Example(')}`,
+  },
+
   // Rows the caller already has, plus the locked default underneath them.
   Default: {
     primeng: `<baps-table-sort-config

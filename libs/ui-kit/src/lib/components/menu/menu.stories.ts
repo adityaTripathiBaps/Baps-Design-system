@@ -68,6 +68,25 @@ export const Default: Story = {
   }),
 };
 
+const eventActions: BapsMenuModelItem[] = [
+  { label: 'Edit details', icon: 'pi pi-pencil' },
+  { label: 'Invite volunteers', icon: 'pi pi-user-plus' },
+  { label: 'Download attendee list', icon: 'pi pi-download' },
+  { label: 'Cancel event', icon: 'pi pi-times' },
+];
+
+/** Use case: the quick actions beside one event on an organiser's dashboard. */
+export const Example: Story = {
+  render: () => ({
+    props: { items: eventActions },
+    template: `
+      <div style="padding:var(--space-6)">
+        <baps-menu [model]="items" [popup]="false" />
+      </div>
+    `,
+  }),
+};
+
 export const Submenus: Story = {
   args: {
     model: submenuItems,

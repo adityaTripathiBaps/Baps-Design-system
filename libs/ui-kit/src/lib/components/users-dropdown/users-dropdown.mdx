@@ -1,22 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 import {
-  ResourceTabs,
   CodeBlock,
+  DemoCard,
   FrameworkTabs,
   PropsTable,
   TokensTable,
   KeyboardTable,
+  PageHeader,
+  PageNav,
 } from '@baps/docs-blocks';
 import * as UsersDropdownStories from './users-dropdown.stories';
 import { usersDropdownSnippets } from './users-dropdown.snippets';
 
 <Meta of={UsersDropdownStories} />
 
-# Users Dropdown
-
+<PageHeader title="Users Dropdown" copyOf={UsersDropdownStories.Playground}>
 A select-style dropdown built for picking a person.
+</PageHeader>
 
-<ResourceTabs />
+<DemoCard centre title="Users dropdown example" of={UsersDropdownStories.Example} snippets={usersDropdownSnippets.Example} />
+
+## Overview
 
 The Sampark Portal **Users Dropdown** (Figma node [13197:89016](https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/%F0%9F%9F%A2-Sampark-Portal?node-id=13197-89016)). Like the FormField Sampark dropdowns it presents a **trigger field** — 40px, 4px radius, chevron — and clicking it opens a floating **panel**: a search field over a scrollable list of [`baps-menu-item`](?path=/docs/components-menuitem--docs) rows showing an avatar and a name over a role. Data-driven via `users`; the search filters by title and subtitle client-side. Picking a row sets `value`, emits `valueChange`, and closes. Click-outside and `Esc` also close.
 
@@ -50,48 +54,17 @@ selected: unknown = null;
 
 ## Examples
 
-<Canvas of={UsersDropdownStories.Playground} sourceState="none" />
+<DemoCard centre title="Playground" of={UsersDropdownStories.Playground} snippets={usersDropdownSnippets.Playground} controls />
 
-<FrameworkTabs
-  of={UsersDropdownStories.Playground}
-  snippets={usersDropdownSnippets.Playground}
-/>
-<Controls of={UsersDropdownStories.Playground} />
+<DemoCard centre title="Open panel" of={UsersDropdownStories.OpenPanel} snippets={usersDropdownSnippets.OpenPanel} />
 
-<Canvas of={UsersDropdownStories.OpenPanel} sourceState="none" />
+<DemoCard centre title="Groups" of={UsersDropdownStories.Groups} snippets={usersDropdownSnippets.Groups} />
 
-<FrameworkTabs
-  of={UsersDropdownStories.OpenPanel}
-  snippets={usersDropdownSnippets.OpenPanel}
-/>
+<DemoCard centre title="Multi select" of={UsersDropdownStories.MultiSelect} snippets={usersDropdownSnippets.MultiSelect} />
 
-<Canvas of={UsersDropdownStories.Groups} sourceState="none" />
+<DemoCard centre title="Radio select" of={UsersDropdownStories.RadioSelect} snippets={usersDropdownSnippets.RadioSelect} />
 
-<FrameworkTabs
-  of={UsersDropdownStories.Groups}
-  snippets={usersDropdownSnippets.Groups}
-/>
-
-<Canvas of={UsersDropdownStories.MultiSelect} sourceState="none" />
-
-<FrameworkTabs
-  of={UsersDropdownStories.MultiSelect}
-  snippets={usersDropdownSnippets.MultiSelect}
-/>
-
-<Canvas of={UsersDropdownStories.RadioSelect} sourceState="none" />
-
-<FrameworkTabs
-  of={UsersDropdownStories.RadioSelect}
-  snippets={usersDropdownSnippets.RadioSelect}
-/>
-
-<Canvas of={UsersDropdownStories.States} sourceState="none" />
-
-<FrameworkTabs
-  of={UsersDropdownStories.States}
-  snippets={usersDropdownSnippets.States}
-/>
+<DemoCard title="States" of={UsersDropdownStories.States} snippets={usersDropdownSnippets.States} />
 
 ## API
 
@@ -200,3 +173,5 @@ gap. React consumers can use `BapsUsersDropdown` directly.
 | Showing who is already assigned, read-only         | `baps-avatargroup`                                             |                                                                                                                                                                                                                                                                                      |
 | Server-side search over thousands of users         | Not this component                                             | `filtered` is a synchronous `Array.filter` over the whole `users` input on every keystroke — no debounce, no virtualization, no lazy loading. `searchChange` emits the query so a consumer _could_ refetch, but the internal filter still runs over whatever `users` currently holds |
 | Keyboard-driven option navigation                  | Not this component                                             | Arrow-key navigation through the list is explicitly out of scope                                                                                                                                                                                                                     |
+
+<PageNav />

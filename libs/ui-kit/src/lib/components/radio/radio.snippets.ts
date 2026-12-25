@@ -38,6 +38,26 @@ export default function ${name}() {
 });
 
 export const radioSnippets: Record<string, SnippetSet> = {
+  Example: {
+    primeng: `<fieldset>
+  <legend>Meal preference</legend>
+  <baps-radio name="meal" radioValue="full" label="Lunch and dinner" [(ngModel)]="meal" />
+  <baps-radio name="meal" radioValue="lunch" label="Lunch only" [(ngModel)]="meal" />
+  <baps-radio name="meal" radioValue="none" label="No meals" [(ngModel)]="meal" />
+</fieldset>`,
+    ...examples(
+      'MealPreference',
+      `(
+    <fieldset>
+      <legend>Meal preference</legend>
+      <BapsRadio id="meal-full" name="meal" value="full" label="Lunch and dinner" defaultChecked />
+      <BapsRadio id="meal-lunch" name="meal" value="lunch" label="Lunch only" />
+      <BapsRadio id="meal-none" name="meal" value="none" label="No meals" />
+    </fieldset>
+  )`,
+      true,
+    ),
+  },
   Default: {
     primeng: `<baps-radio name="plan" radioValue="monthly" label="Monthly" [(ngModel)]="plan" />`,
     ...examples(

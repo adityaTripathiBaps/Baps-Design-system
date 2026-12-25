@@ -49,6 +49,29 @@ export const Basic: Story = {
   },
 };
 
+/** Use case: setting the running order of an evening programme, by drag or with the side buttons. */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      programme: [
+        { id: 1, name: 'Welcome and prayer', duration: '10 min' },
+        { id: 2, name: 'Bhajan', duration: '20 min' },
+        { id: 3, name: 'Youth drama', duration: '25 min' },
+        { id: 4, name: 'Pravachan', duration: '30 min' },
+        { id: 5, name: 'Aarti', duration: '10 min' },
+      ],
+    },
+    template: `<baps-orderlist [value]="programme" dataKey="id" [dragdrop]="true" ariaLabel="Evening programme">
+      <ng-template pTemplate="header"><span style="font-weight:600">Evening programme</span></ng-template>
+      <ng-template pTemplate="item" let-slot>
+        <div style="display:flex;justify-content:space-between;gap:var(--space-3);width:100%">
+          <span>{{ slot.name }}</span><span style="color:var(--p-text-muted-color)">{{ slot.duration }}</span>
+        </div>
+      </ng-template>
+    </baps-orderlist>`,
+  }),
+};
+
 /** PrimeNG "Drag Drop": reorder by dragging too. */
 export const DragDrop: Story = {
   render: () => ({

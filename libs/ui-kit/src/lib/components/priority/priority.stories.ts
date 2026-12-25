@@ -29,6 +29,30 @@ type Story = StoryObj<BapsPriority>;
 export const Playground: Story = {};
 
 /**
+ * A project task list for an upcoming event: each row leads with its
+ * priority so the urgent work is found at a glance. Read-only, so no
+ * `interactive`.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      tasks: [
+        { level: 'high', title: 'Book the main hall' },
+        { level: 'medium', title: 'Print volunteer badges' },
+        { level: 'low', title: 'Order flowers for the stage' },
+      ],
+    },
+    template: `
+      <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.75rem;">
+        @for (t of tasks; track t.title) {
+          <li style="display:flex; align-items:center; gap:0.5rem;"><baps-priority [level]="t.level" /> {{ t.title }}</li>
+        }
+      </ul>
+    `,
+  }),
+};
+
+/**
  * Figma's two rows: the four levels at rest, and the same four with
  * `interactive` set. Hover the bottom row to see the filled square.
  */

@@ -217,6 +217,29 @@ export const Playground: Story = {
 };
 
 /**
+ * The contact step of a volunteer sign-up: a name, and a mobile number with a
+ * hint that says what the number is for.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { name: '', phone: '' },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:16px; max-width:320px;">
+        <div class="field" style="display:flex; flex-direction:column;">
+          <label for="ex-name">Full name</label>
+          <input id="ex-name" bapsInputText [(ngModel)]="name" autocomplete="name" />
+        </div>
+        <div class="field" style="display:flex; flex-direction:column;">
+          <label for="ex-phone">Mobile number</label>
+          <input id="ex-phone" bapsInputText type="tel" [(ngModel)]="phone" autocomplete="tel" aria-describedby="ex-phone-help" />
+          <baps-message id="ex-phone-help" severity="info" variant="simple" size="small">We text shift reminders to this number.</baps-message>
+        </div>
+      </div>
+    `,
+  }),
+};
+
+/**
  * Two things a screenshot of an empty field cannot show: that the label is
  * really associated with the input (queried by label text, so a missing `for`
  * fails here), and that tabbing reaches it before typing does anything.

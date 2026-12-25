@@ -131,7 +131,57 @@ const list = (attrs: string) => `<baps-order-list
 ${TEMPLATES}
 </baps-order-list>`;
 
+const EXAMPLE_REACT = `${setupFor('order-list', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsOrderList } from '@org/ui-kit-react';
+
+const PROGRAMME = [
+  { id: 1, name: 'Welcome and prayer', duration: '10 min' },
+  { id: 2, name: 'Bhajan', duration: '20 min' },
+  { id: 3, name: 'Youth drama', duration: '25 min' },
+  { id: 4, name: 'Pravachan', duration: '30 min' },
+  { id: 5, name: 'Aarti', duration: '10 min' },
+];
+
+export function Example() {
+  const [programme, setProgramme] = useState(PROGRAMME);
+  return (
+    <BapsOrderList
+      ariaLabel="Evening programme"
+      value={programme}
+      onReorder={setProgramme}
+      dataKey="id"
+      dragdrop
+      header="Evening programme"
+      renderItem={(slot) => (
+        <>
+          <span>{slot.name}</span>
+          <small>{slot.duration}</small>
+        </>
+      )}
+    />
+  );
+}`;
+
 export const orderListSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    next: `'use client';\n\n${EXAMPLE_REACT.replace('export function Example()', 'export default function Example()')}`,
+    primeng: `<baps-order-list
+  ariaLabel="Evening programme"
+  [value]="programme"
+  dataKey="id"
+  [dragdrop]="true"
+>
+  <ng-template pTemplate="header">Evening programme</ng-template>
+  <ng-template pTemplate="item" let-slot>
+    <span>{{ slot.name }}</span>
+    <small>{{ slot.duration }}</small>
+  </ng-template>
+</baps-order-list>`,
+    interactive: true,
+  },
   Basic: set(react(''), list(''), custom()),
   DragDrop: set(react('\n      dragdrop'), list('\n  [dragdrop]="true"'), custom({ draggable: true })),
   Filter: set(

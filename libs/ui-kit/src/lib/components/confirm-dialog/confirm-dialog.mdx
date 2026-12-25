@@ -1,72 +1,59 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as ConfirmDialogStories from './confirm-dialog.stories';
 import { confirmDialogSnippets } from './confirm-dialog.snippets';
 
 <Meta of={ConfirmDialogStories} />
 
-# ConfirmDialog
+<PageHeader title="ConfirmDialog" copyOf={ConfirmDialogStories.Default}>
+A modal confirmation prompt driven imperatively by a service.
+</PageHeader>
 
-A modal confirmation prompt driven imperatively by a service. `baps-confirm-dialog` wraps `baps-dialog` to deliver consistent modal styling, backdrop masking, focus trapping, and brand theming.
+<DemoCard
+  centre="host"
+  title="ConfirmDialog example"
+  of={ConfirmDialogStories.Example}
+  snippets={confirmDialogSnippets.Example}
+/>
+
+## Overview
+
+`baps-confirm-dialog` wraps `baps-dialog` to deliver consistent modal styling, backdrop masking, focus trapping, and brand theming.
 
 In Angular, add `<baps-confirm-dialog />` once in the application layout and trigger confirmations using `BapsConfirmationService.confirm()`. In React, wrap with `<BapsConfirmProvider>` and call `useConfirm()`.
 
 ## Examples
 
-### Default
+<DemoCard centre="host" controls title="Default" of={ConfirmDialogStories.Default} snippets={confirmDialogSnippets.Default} />
 
-<Canvas of={ConfirmDialogStories.Default} sourceState="none" />
-
-<FrameworkTabs
-  of={ConfirmDialogStories.Default}
-  snippets={confirmDialogSnippets.Default}
-/>
-
-<Controls of={ConfirmDialogStories.Default} />
-
-### Delete Confirmation
+<DemoCard centre="host" title="Delete Confirmation" of={ConfirmDialogStories.DeleteConfirmation} snippets={confirmDialogSnippets.DeleteConfirmation}>
 
 A high-severity action with custom button labels, icon, and danger styling.
 
-<Canvas of={ConfirmDialogStories.DeleteConfirmation} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs
-  of={ConfirmDialogStories.DeleteConfirmation}
-  snippets={confirmDialogSnippets.DeleteConfirmation}
-/>
-
-### Key Routing
+<DemoCard title="Key Routing" of={ConfirmDialogStories.KeyRouting} snippets={confirmDialogSnippets.KeyRouting}>
 
 Route confirmations to specific dialog instances when multiple confirmation overlays exist in the same application.
 
-<Canvas of={ConfirmDialogStories.KeyRouting} sourceState="none" />
-
-<FrameworkTabs
-  of={ConfirmDialogStories.KeyRouting}
-  snippets={confirmDialogSnippets.KeyRouting}
-/>
+</DemoCard>
 
 <BrandOnly brand="sampark">
 
-### Sampark
+<DemoCard title="Sampark" of={ConfirmDialogStories.Sampark} snippets={confirmDialogSnippets.Sampark} />
 
-<Canvas of={ConfirmDialogStories.Sampark} sourceState="none" />
-
-<FrameworkTabs
-  of={ConfirmDialogStories.Sampark}
-  snippets={confirmDialogSnippets.Sampark}
-/>
-
-### Without header
+<DemoCard title="Without header" of={ConfirmDialogStories.WithoutHeader} snippets={confirmDialogSnippets.WithoutHeader}>
 
 `[showHeader]="false"` drops the title bar. Use it when the message template draws its own heading, so the title is not shown twice.
 
-<Canvas of={ConfirmDialogStories.WithoutHeader} sourceState="none" />
-
-<FrameworkTabs
-  of={ConfirmDialogStories.WithoutHeader}
-  snippets={confirmDialogSnippets.WithoutHeader}
-/>
+</DemoCard>
 
 </BrandOnly>
 
@@ -86,3 +73,5 @@ Inputs, outputs and their types, read from the component's source.
 - Restores focus to the trigger element when dismissed or accepted.
 - <kbd>Esc</kbd> key dismisses the confirmation by default.
 - Header and body elements are connected via `aria-labelledby` or `aria-label`.
+
+<PageNav />

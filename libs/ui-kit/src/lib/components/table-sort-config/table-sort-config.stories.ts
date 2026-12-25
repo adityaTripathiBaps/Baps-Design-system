@@ -68,7 +68,7 @@ const FIELDS = [
  * None of these stories mount open, even though the open state is what they
  * demonstrate. Autodocs puts every story of a component on ONE page, and this
  * panel is a baps-drawer whose mask is a fixed full-viewport div appended to
- * <body> rather than scoped to a story canvas. Three stories defaulting to
+ * `<body>` rather than scoped to a story canvas. Three stories defaulting to
  * open stacked three masks over the docs page and never cleared them.
  */
 export const Default: Story = {
@@ -94,6 +94,39 @@ export const Default: Story = {
           [fields]="fields"
           [rows]="rows"
           [defaultSort]="defaultSort"
+        />
+      </div>
+    `,
+  }),
+};
+
+/** An event registrations list, sorted by event date and then centre, with the attendee name as the tie-breaker. */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      open: false,
+      fields: [
+        { key: 'name', label: 'Attendee' },
+        { key: 'eventDate', label: 'Event date' },
+        { key: 'centre', label: 'Centre' },
+        { key: 'registeredOn', label: 'Registered on' },
+      ],
+      rows: [
+        { field: 'eventDate', direction: 1 },
+        { field: 'centre', direction: 1 },
+      ],
+      defaultSort: { field: 'name', direction: 1, locked: true },
+    },
+    template: `
+      <div style="padding:1.5rem; min-height:22rem">
+        <baps-button label="Sort registrations" icon="sort-list" (click)="open = true" />
+        <baps-table-sort-config
+          [(visible)]="open"
+          [fields]="fields"
+          [rows]="rows"
+          [defaultSort]="defaultSort"
+          header="Sort registrations"
+          (sortChange)="rows = $event"
         />
       </div>
     `,

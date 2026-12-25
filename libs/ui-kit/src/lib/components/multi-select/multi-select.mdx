@@ -1,13 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as MultiSelectStories from './multi-select.stories';
 import { multiSelectSnippets } from './multi-select.snippets';
 
 <Meta of={MultiSelectStories} />
 
-# MultiSelect
+<PageHeader title="MultiSelect" copyOf={MultiSelectStories.Default}>
+A multi-value dropdown form field.
+</PageHeader>
 
-A multi-value dropdown form field. `baps-multi-select` (`BapsMultiSelect`) wraps PrimeNG's `p-multiselect`, implements `ControlValueAccessor` so it drops straight into template-driven or reactive forms, and adds per-instance brand scoping via a host class. As with `baps-select`, the visual skin lives in `_select.scss` / `_select-sampark.scss`, not in this component's inline styles — the wrapper's own `styles` block only sets `display: block`.
+<DemoCard title="MultiSelect example" of={MultiSelectStories.Example} snippets={multiSelectSnippets.Example} />
+
+## Overview
+
+`baps-multi-select` (`BapsMultiSelect`) wraps PrimeNG's `p-multiselect`, implements `ControlValueAccessor` so it drops straight into template-driven or reactive forms, and adds per-instance brand scoping via a host class. As with `baps-select`, the visual skin lives in `_select.scss` / `_select-sampark.scss`, not in this component's inline styles — the wrapper's own `styles` block only sets `display: block`.
 
 ## Usage
 
@@ -50,116 +63,55 @@ export class RegionFilter {
 
 ## Examples
 
-### Default
+<DemoCard controls title="Default" of={MultiSelectStories.Default} snippets={multiSelectSnippets.Default} />
 
-<Canvas of={MultiSelectStories.Default} sourceState="none" />
+<DemoCard title="Chips" of={MultiSelectStories.Chips} snippets={multiSelectSnippets.Chips} />
 
-<FrameworkTabs
-  of={MultiSelectStories.Default}
-  snippets={multiSelectSnippets.Default}
-/>
+<DemoCard title="Filter And Select All" of={MultiSelectStories.FilterAndSelectAll} snippets={multiSelectSnippets.FilterAndSelectAll} />
 
-<Controls of={MultiSelectStories.Default} />
+<DemoCard title="Grouped" of={MultiSelectStories.Grouped} snippets={multiSelectSnippets.Grouped} />
 
-### Chips
-
-<Canvas of={MultiSelectStories.Chips} sourceState="none" />
-
-<FrameworkTabs
-  of={MultiSelectStories.Chips}
-  snippets={multiSelectSnippets.Chips}
-/>
-
-### Filter And Select All
-
-<Canvas of={MultiSelectStories.FilterAndSelectAll} sourceState="none" />
-
-<FrameworkTabs
-  of={MultiSelectStories.FilterAndSelectAll}
-  snippets={multiSelectSnippets.FilterAndSelectAll}
-/>
-
-### Grouped
-
-<Canvas of={MultiSelectStories.Grouped} sourceState="none" />
-
-<FrameworkTabs
-  of={MultiSelectStories.Grouped}
-  snippets={multiSelectSnippets.Grouped}
-/>
-
-### Sizes
-
-<Canvas of={MultiSelectStories.Sizes} sourceState="none" />
-
-<FrameworkTabs
-  of={MultiSelectStories.Sizes}
-  snippets={multiSelectSnippets.Sizes}
-/>
+<DemoCard title="Sizes" of={MultiSelectStories.Sizes} snippets={multiSelectSnippets.Sizes} />
 
 <BrandOnly brand="comparison">
 
-### Brands
-
-<Canvas of={MultiSelectStories.Brands} sourceState="none" />
-
-<FrameworkTabs
-  of={MultiSelectStories.Brands}
-  snippets={multiSelectSnippets.Brands}
-/>
+<DemoCard title="Brands" of={MultiSelectStories.Brands} snippets={multiSelectSnippets.Brands} />
 
 </BrandOnly>
 
-### Disabled
+<DemoCard title="Disabled" of={MultiSelectStories.Disabled} snippets={multiSelectSnippets.Disabled} />
 
-<Canvas of={MultiSelectStories.Disabled} sourceState="none" />
-
-<FrameworkTabs
-  of={MultiSelectStories.Disabled}
-  snippets={multiSelectSnippets.Disabled}
-/>
-
-### Item template
+<DemoCard title="Item template" of={MultiSelectStories.ItemTemplate} snippets={multiSelectSnippets.ItemTemplate}>
 
 A `pTemplate="item"` inside `baps-multi-select` reaches PrimeNG and renders each option.
 
-<Canvas of={MultiSelectStories.ItemTemplate} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={MultiSelectStories.ItemTemplate} snippets={multiSelectSnippets.ItemTemplate} />
-
-### Locked values
+<DemoCard title="Locked values" of={MultiSelectStories.LockedValues} snippets={multiSelectSnippets.LockedValues}>
 
 `lockedValues` keep values selected; `keepOneSelected` never lets the selection go empty.
 
-<Canvas of={MultiSelectStories.LockedValues} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={MultiSelectStories.LockedValues} snippets={multiSelectSnippets.LockedValues} />
-
-### Chip overflow
+<DemoCard title="Chip overflow" of={MultiSelectStories.ChipOverflow} snippets={multiSelectSnippets.ChipOverflow}>
 
 `chipOverflow` keeps `maxSelectedLabels` chips and adds a "+N" chip whose tooltip lists the rest, instead of switching to `selectedItemsLabel`. A locked chip has no remove icon.
 
-<Canvas of={MultiSelectStories.ChipOverflow} sourceState="none" />
-
-<FrameworkTabs of={MultiSelectStories.ChipOverflow} snippets={multiSelectSnippets.ChipOverflow} />
+</DemoCard>
 
 <BrandOnly brand="sampark">
 
-### Sampark filter, Select All and footer
+<DemoCard title="Sampark filter, Select All and footer" of={MultiSelectStories.SamparkFilterSelectAllFooter} snippets={multiSelectSnippets.SamparkFilterSelectAllFooter}>
 
 The built-in filter and "Select All" with a `pTemplate="footer"` holding one button. A disabled field sits next to it for comparison.
 
-<Canvas of={MultiSelectStories.SamparkFilterSelectAllFooter} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={MultiSelectStories.SamparkFilterSelectAllFooter} snippets={multiSelectSnippets.SamparkFilterSelectAllFooter} />
-
-### Sampark outside click
+<DemoCard title="Sampark outside click" of={MultiSelectStories.SamparkScrimCatchesOutsideClick} snippets={multiSelectSnippets.SamparkScrimCatchesOutsideClick}>
 
 With the panel appended to body on a Sampark page, one click outside closes only the panel. Open it, then click the dimmed page.
 
-<Canvas of={MultiSelectStories.SamparkScrimCatchesOutsideClick} sourceState="none" />
-
-<FrameworkTabs of={MultiSelectStories.SamparkScrimCatchesOutsideClick} snippets={multiSelectSnippets.SamparkScrimCatchesOutsideClick} />
+</DemoCard>
 
 </BrandOnly>
 
@@ -224,3 +176,5 @@ Inputs, outputs and their types, read from the component's own source.
 | <kbd>Space / Enter</kbd>   | Opens the panel; toggles the highlighted option when open. |
 | <kbd>Arrow Up / Down</kbd> | Moves through the options.                                 |
 | <kbd>Esc</kbd>             | Closes the panel.                                          |
+
+<PageNav />

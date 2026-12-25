@@ -85,6 +85,32 @@ export const Playground: Story = {
   }),
 };
 
+const VOLUNTEERS = ['Nilesh Patel', 'Priya Shah', 'Ketan Desai', 'Anjali Mehta', 'Ravi Joshi'].map((name) => ({ name }));
+const findVolunteers = (q: string) => VOLUNTEERS.filter((v) => v.name.toLowerCase().includes((q ?? '').toLowerCase()));
+
+/**
+ * Assigning a lead for a seva shift: the coordinator types part of a name
+ * and picks the volunteer from the matches.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { items: [], value: null, findVolunteers },
+    template: `
+      <label style="display:grid;gap:var(--space-1);max-width:20rem">
+        <span>Shift lead</span>
+        <baps-autocomplete
+          ariaLabel="Shift lead"
+          optionLabel="name"
+          placeholder="Search by name"
+          [forceSelection]="true"
+          [suggestions]="items"
+          (completeMethod)="items = findVolunteers($event.query)"
+          [(ngModel)]="value"
+        />
+      </label>`,
+  }),
+};
+
 /** PrimeNG "Basic": strings in, strings out. */
 export const Basic: Story = {
   render: () => ({ props: props(), template: field('City', 'ariaLabel="City" placeholder="Type a city"', 'value', 'filterStrings') }),
@@ -135,7 +161,7 @@ export const ClearIcon: Story = {
 export const Sizes: Story = {
   render: () => ({
     props: props({ a: null, b: null, c: null }),
-    template: `<div style="display:grid;gap:var(--space-3)">
+    template: `<div style="display:grid;gap:var(--space-3);justify-content:center;grid-template-columns:repeat(auto-fill,minmax(14rem,20rem))">
       ${field('Small', 'ariaLabel="Small" optionLabel="name" size="small" placeholder="Small"', 'a')}
       ${field('Normal', 'ariaLabel="Normal" optionLabel="name" placeholder="Normal"', 'b')}
       ${field('Large', 'ariaLabel="Large" optionLabel="name" size="large" placeholder="Large"', 'c')}
@@ -147,7 +173,7 @@ export const Sizes: Story = {
 export const States: Story = {
   render: () => ({
     props: props({ a: null, b: null, c: null }),
-    template: `<div style="display:grid;gap:var(--space-3)">
+    template: `<div style="display:grid;gap:var(--space-3);justify-content:center;grid-template-columns:repeat(auto-fill,minmax(14rem,20rem))">
       ${field('Filled', 'ariaLabel="Filled" optionLabel="name" variant="filled"', 'a')}
       ${field('Invalid', 'ariaLabel="Invalid" optionLabel="name" [invalid]="true" placeholder="Search"', 'b')}
       ${field('Disabled', 'ariaLabel="Disabled" optionLabel="name" [disabled]="true" placeholder="Disabled"', 'c')}

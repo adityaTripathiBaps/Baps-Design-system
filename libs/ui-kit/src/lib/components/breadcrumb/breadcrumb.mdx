@@ -1,12 +1,29 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { PropsTable } from '@baps/docs-blocks';
+import {
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as BreadcrumbStories from './breadcrumb.stories';
+import { breadcrumbSnippets } from './breadcrumb.snippets';
 
 <Meta of={BreadcrumbStories} />
 
-# Breadcrumb
+<PageHeader title="Breadcrumb" copyOf={BreadcrumbStories.Default}>
+A navigation trail showing the user's location in a hierarchy.
+</PageHeader>
 
-A navigation trail showing the user's location in a hierarchy. `baps-breadcrumb` wraps PrimeNG's `p-breadcrumb` directly — no template changes, no custom slots — and adds a Sampark visual skin scoped to `brand="sampark"` or the page-wide `.baps-ds-sampark` class.
+<DemoCard
+  centre="host"
+  title="Breadcrumb example"
+  of={BreadcrumbStories.Example}
+  snippets={breadcrumbSnippets.Example}
+/>
+
+## Overview
+
+`baps-breadcrumb` wraps PrimeNG's `p-breadcrumb` directly — no template changes, no custom slots — and adds a Sampark visual skin scoped to `brand="sampark"` or the page-wide `.baps-ds-sampark` class.
 
 ## Usage
 
@@ -23,11 +40,7 @@ A navigation trail showing the user's location in a hierarchy. `baps-breadcrumb`
 
 ## Examples
 
-### Default
-
-<Canvas of={BreadcrumbStories.Default} />
-
-<Controls of={BreadcrumbStories.Default} />
+<DemoCard centre="host" title="Default" of={BreadcrumbStories.Default} controls />
 
 ## API
 
@@ -51,3 +64,5 @@ Inputs, outputs and their types, read from the component's own source.
 - Items without a `url`/`command` render as inert text, not a `<button>` or empty anchor — they won't appear in the tab order, which is correct since they're not actionable.
 - The active (last) item is marked **`aria-current="page"`** by this wrapper, so a screen reader says which crumb is the page you are on rather than reading the trail as a row of ordinary links. PrimeNG does not do this itself, and it offers no hook that knows which item is last — `itemTemplate`'s context is `{ $implicit: MenuItem }` with no index — so the wrapper sets the attribute on the rendered link. Nothing to do at the call site.
 - Focus-visible ring is only defined for the Sampark skin; MyBKY relies on the global preset's default focus styling.
+
+<PageNav />

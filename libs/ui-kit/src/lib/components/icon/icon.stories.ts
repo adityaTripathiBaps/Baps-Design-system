@@ -217,6 +217,28 @@ type Story = StoryObj<BapsIcon>;
 
 export const Playground: Story = {};
 
+/**
+ * The when-and-where line of an event card. Each icon sits beside its own
+ * text, so all three are decorative and carry no label.
+ */
+export const Example: Story = {
+  render: () => ({
+    template: `
+      <div style="display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center;">
+        <span style="display:inline-flex; align-items:center; gap:.4rem;">
+          <baps-icon name="calendar" size="md" /> 8 November 2026
+        </span>
+        <span style="display:inline-flex; align-items:center; gap:.4rem;">
+          <baps-icon name="clock" size="md" /> 5:30 PM
+        </span>
+        <span style="display:inline-flex; align-items:center; gap:.4rem;">
+          <baps-icon name="map-pin" size="md" /> Robbinsville mandir
+        </span>
+      </div>
+    `,
+  }),
+};
+
 export const Sizes: Story = {
   render: () => ({
     template: `

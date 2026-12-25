@@ -84,6 +84,26 @@ type Story = StoryObj<BapsUsersDropdown>;
 /** Interactive — click the trigger to open, search, and pick a user. */
 export const Playground: Story = {};
 
+/** Assigning a lead on a project form. Click the field to search and pick a karyakar. */
+export const Example: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { users: USERS, lead: null },
+    template: `
+      <div style="min-height:460px; display:flex; flex-direction:column; gap:8px; max-width:20rem;">
+        <span>Project lead</span>
+        <baps-users-dropdown
+          aria-label="Project lead"
+          [users]="users"
+          [(value)]="lead"
+          placeholder="Assign a lead"
+          searchPlaceholder="Search karyakars"
+        ></baps-users-dropdown>
+      </div>
+    `,
+  }),
+};
+
 /** The panel/list design, shown open (the Figma overlay frame). */
 export const OpenPanel: Story = {
   args: { open: true },

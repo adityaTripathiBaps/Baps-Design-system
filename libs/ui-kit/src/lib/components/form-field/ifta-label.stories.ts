@@ -31,6 +31,27 @@ export const Playground: StoryObj<{ label: string; invalid: boolean; disabled: b
   }),
 };
 
+/**
+ * A compact filter row above a volunteer roster, where labels above each
+ * field would push the list down the page.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { name: '', centre: 'Robbinsville', centres: ['Robbinsville', 'Edison', 'Atlanta'] },
+    template: `
+      <div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+        <baps-iftalabel style="display:block;width:14rem">
+          <input bapsInputText id="ifta-ex-name" [(ngModel)]="name" autocomplete="off" />
+          <label for="ifta-ex-name">Volunteer name</label>
+        </baps-iftalabel>
+        <baps-iftalabel style="display:block;width:14rem">
+          <baps-select inputId="ifta-ex-centre" [options]="centres" [(ngModel)]="centre" />
+          <label for="ifta-ex-centre">Centre</label>
+        </baps-iftalabel>
+      </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": the label sits inside the field, above the value. */
 export const Basic: Story = {
   render: () => ({

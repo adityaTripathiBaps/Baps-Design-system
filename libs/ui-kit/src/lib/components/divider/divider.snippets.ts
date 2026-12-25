@@ -38,6 +38,27 @@ export default function ${name}() {
 });
 
 export const dividerSnippets: Record<string, SnippetSet> = {
+  Example: {
+    primeng: `<div style="display:flex; flex-direction:column; gap:0.25rem; width:20rem">
+  <strong>Diwali Annakut</strong>
+  <span>8 November 2026 · 5:30 PM</span>
+  <baps-divider />
+  <strong>Volunteers</strong>
+  <span>36 confirmed, 4 pending</span>
+</div>`,
+    ...examples(
+      'EventSummary',
+      `(
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, width: 320 }}>
+      <strong>Diwali Annakut</strong>
+      <span>8 November 2026 · 5:30 PM</span>
+      <BapsDivider />
+      <strong>Volunteers</strong>
+      <span>36 confirmed, 4 pending</span>
+    </div>
+  )`,
+    ),
+  },
   Default: {
     primeng: `<baps-divider align="center">OR</baps-divider>`,
     ...examples(

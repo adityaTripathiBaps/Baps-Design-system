@@ -72,6 +72,37 @@ export function Example() {
   );
 }`;
 
+const EXAMPLE_MODEL = `[
+  {
+    label: 'Events',
+    icon: 'pi pi-calendar',
+    expanded: true,
+    items: [
+      { label: 'Upcoming', icon: 'pi pi-clock' },
+      { label: 'Past events', icon: 'pi pi-history' },
+    ],
+  },
+  {
+    label: 'Volunteers',
+    icon: 'pi pi-users',
+    items: [
+      { label: 'Rosters', icon: 'pi pi-list' },
+      { label: 'Attendance', icon: 'pi pi-check-square' },
+    ],
+  },
+  { label: 'Reports', icon: 'pi pi-chart-bar', items: [{ label: 'Monthly summary', icon: 'pi pi-file' }] },
+]`;
+
+const EXAMPLE_REACT = `${setupFor('panel-menu', false, '@org/ui-kit-react/styles')}
+
+import { BapsPanelMenu, type BapsPanelMenuItem } from '@org/ui-kit-react';
+
+const items: BapsPanelMenuItem[] = ${EXAMPLE_MODEL};
+
+export function Example() {
+  return <BapsPanelMenu model={items} style={{ width: '20rem' }} />;
+}`;
+
 export const panelMenuSnippets: Record<string, SnippetSet> = {
   Playground: {
     react: BASIC_REACT,
@@ -79,6 +110,13 @@ export const panelMenuSnippets: Record<string, SnippetSet> = {
     primeng: `<baps-panel-menu [model]="items" />
 
 // ${model}`,
+  },
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<baps-panel-menu [model]="items" />
+
+// items: MenuItem[] = ${EXAMPLE_MODEL};`,
   },
   Basic: {
     react: BASIC_REACT,

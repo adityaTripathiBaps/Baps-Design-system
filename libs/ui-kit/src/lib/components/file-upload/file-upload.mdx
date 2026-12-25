@@ -1,13 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as FileUploadStories from './file-upload.stories';
 import { fileUploadSnippets } from './file-upload.snippets';
 
 <Meta of={FileUploadStories} />
 
-# FileUpload
+<PageHeader title="FileUpload" copyOf={FileUploadStories.Playground}>
+A click-or-drag dropzone (Sampark Portal "Web File Upload", Figma node 13197:87830).
+</PageHeader>
 
-A click-or-drag dropzone (Sampark Portal "Web File Upload", Figma node 13197:87830). Deliberately **not** a PrimeNG `p-fileupload` wrap: the Figma spec is a plain dropzone (icon, button, hint), while `p-fileupload` ships a toolbar/file-list UI that would need more CSS to erase than this component costs to build. Selection and drag-drop use the native `<input type="file">`; the component emits raw `File[]` and leaves upload/validation entirely to the consumer.
+<DemoCard title="FileUpload example" of={FileUploadStories.Example} snippets={fileUploadSnippets.Example} hideCustom />
+
+## Overview
+
+Deliberately **not** a PrimeNG `p-fileupload` wrap: the Figma spec is a plain dropzone (icon, button, hint), while `p-fileupload` ships a toolbar/file-list UI that would need more CSS to erase than this component costs to build. Selection and drag-drop use the native `<input type="file">`; the component emits raw `File[]` and leaves upload/validation entirely to the consumer.
 
 ## Usage
 
@@ -26,24 +38,9 @@ A click-or-drag dropzone (Sampark Portal "Web File Upload", Figma node 13197:878
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={FileUploadStories.Playground} snippets={fileUploadSnippets.Playground} />
 
-<Canvas of={FileUploadStories.Playground} sourceState="none" />
-
-<FrameworkTabs
-  of={FileUploadStories.Playground}
-  snippets={fileUploadSnippets.Playground}
-/>
-<Controls of={FileUploadStories.Playground} />
-
-### States
-
-<Canvas of={FileUploadStories.States} sourceState="none" />
-
-<FrameworkTabs
-  of={FileUploadStories.States}
-  snippets={fileUploadSnippets.States}
-/>
+<DemoCard title="States" of={FileUploadStories.States} snippets={fileUploadSnippets.States} />
 
 ## API
 
@@ -67,3 +64,5 @@ Inputs, outputs and their types, read from the component's own source.
 - `keydown.enter` and `keydown.space` both trigger `open()`; the Space handler calls `preventDefault()` first so the page doesn't scroll.
 - The projected `baps-button` is marked `inert` deliberately — without it, the button is a second tab stop whose own Enter/Space both activates itself _and_ bubbles to the dropzone, opening the native picker twice. `inert` keeps the visual affordance but removes it from the tab order and lets clicks fall through to the zone (see the source comment in `file-upload.component.ts`).
 - `aria-disabled` is set alongside the native `disabled` on the hidden input, so both the control's accessible state and its actual interactivity move together.
+
+<PageNav />

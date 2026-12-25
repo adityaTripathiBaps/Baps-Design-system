@@ -72,7 +72,46 @@ ${ACTIONS}
 const CANAL = ['/images/canal.jpg', 'Canal and townhouses at night'] as const;
 const preview = `<baps-image src="${CANAL[0]}" alt="${CANAL[1]}" width="250" [preview]="true" />`;
 
+const EXAMPLE_REACT = `${setup()}
+
+export function Example() {
+  return (
+    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--space-4)', maxWidth: '32rem' }}>
+      <BapsImage
+        src="/images/coast-small.jpg"
+        previewImageSrc="/images/coast.jpg"
+        alt="Rocky coast at sunset beside the campsite"
+        width={160}
+        preview
+      />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
+        <strong>Site option 2: coastal campsite</strong>
+        <span>Room for 120 campers. Two hours from the mandir.</span>
+      </div>
+    </div>
+  );
+}`;
+
 export const imageSnippets: Record<string, SnippetSet> = {
+  // The page's opening example. No custom: the Custom tab lives on the other entries.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<div style="display:flex; align-items:flex-start; gap:var(--space-4); max-width:32rem">
+  <baps-image
+    src="/images/coast-small.jpg"
+    previewImageSrc="/images/coast.jpg"
+    alt="Rocky coast at sunset beside the campsite"
+    width="160"
+    [preview]="true"
+  />
+  <div style="display:flex; flex-direction:column; gap:var(--space-1)">
+    <strong>Site option 2: coastal campsite</strong>
+    <span>Room for 120 campers. Two hours from the mandir.</span>
+  </div>
+</div>`,
+    interactive: true,
+  },
   Playground: set(
     react(`src="${CANAL[0]}"
       alt="${CANAL[1]}"

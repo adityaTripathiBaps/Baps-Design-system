@@ -49,7 +49,52 @@ const blockedBox = (inner?: string) => `<!-- The target is the positioning box f
 ${MASK(inner)}
 </div>`;
 
+const EXAMPLE_REACT = `${setup('BapsBlockUI, BapsButton, BapsPanel, BapsSpinner')}
+
+export function Example() {
+  const sheet = useRef<HTMLDivElement>(null);
+  const [saving, setSaving] = useState(false);
+  const save = () => {
+    setSaving(true);
+    setTimeout(() => setSaving(false), 3000);
+  };
+  return (
+    <>
+      <div ref={sheet} style={{ maxWidth: '28rem' }}>
+        <BapsPanel header="Yuva Sabha attendance · 3 May">
+          <p style={{ margin: 0 }}>42 of 50 members marked present. 8 marked absent.</p>
+        </BapsPanel>
+      </div>
+      <BapsBlockUI target={sheet} blocked={saving}>
+        <BapsSpinner ariaLabel="Saving attendance" />
+      </BapsBlockUI>
+      <BapsButton
+        style={{ marginTop: 'var(--space-3)' }}
+        label="Save attendance"
+        disabled={saving}
+        onClick={save}
+      />
+    </>
+  );
+}`;
+
 export const blockUISnippets: Record<string, SnippetSet> = {
+  // The page's opening example: one sheet masked while it saves. No
+  // `custom` — Template already shows the masked box as static markup.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<div #sheet style="max-width: 28rem">
+  <baps-panel header="Yuva Sabha attendance · 3 May">
+    <p>42 of 50 members marked present. 8 marked absent.</p>
+  </baps-panel>
+</div>
+<baps-block-ui [target]="sheet" [blocked]="saving">
+  <baps-spinner ariaLabel="Saving attendance" />
+</baps-block-ui>
+<baps-button label="Save attendance" [disabled]="saving" (click)="save()" />`,
+    interactive: true,
+  },
   Playground: set(
     `${setup('BapsBlockUI, BapsPanel')}
 

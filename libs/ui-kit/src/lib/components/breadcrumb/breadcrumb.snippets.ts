@@ -17,6 +17,51 @@ export type { SnippetSet };
 const SETUP = setupFor('breadcrumb', true);
 
 export const breadcrumbSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: the trail on an event's registrations page.
+  Example: {
+    react: `${SETUP}
+
+import { BapsBreadcrumb } from '@org/ui-kit-react';
+
+export function Example() {
+  return (
+    <BapsBreadcrumb
+      home={{ icon: 'pi pi-home', url: '/' }}
+      model={[
+        { label: 'Events', url: '/events' },
+        { label: 'Yuva shibir 2026', url: '/events/yuva-shibir-2026' },
+        { label: 'Registrations' },
+      ]}
+    />
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { BapsBreadcrumb } from '@org/ui-kit-react';
+
+export default function Example() {
+  return (
+    <BapsBreadcrumb
+      home={{ icon: 'pi pi-home', url: '/' }}
+      model={[
+        { label: 'Events', url: '/events' },
+        { label: 'Yuva shibir 2026', url: '/events/yuva-shibir-2026' },
+        { label: 'Registrations' },
+      ]}
+    />
+  );
+}`,
+    primeng: `<baps-breadcrumb
+  [home]="{ icon: 'pi pi-home', routerLink: '/' }"
+  [model]="[
+    { label: 'Events', routerLink: '/events' },
+    { label: 'Yuva shibir 2026', routerLink: '/events/yuva-shibir-2026' },
+    { label: 'Registrations' }
+  ]"
+></baps-breadcrumb>`,
+  },
   Default: {
     react: `${SETUP}
 

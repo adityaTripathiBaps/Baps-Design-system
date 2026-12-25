@@ -1,13 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as InputGroupStories from './input-group.stories';
 import { inputGroupSnippets } from './input-group.snippets';
 
 <Meta of={InputGroupStories} />
 
-# InputGroup
+<PageHeader title="InputGroup" copyOf={InputGroupStories.Default}>
+A control with a fixed prefix or suffix — a unit, a currency, a bounded range.
+</PageHeader>
 
-A control with a fixed prefix or suffix — a unit, a currency, a bounded range. `baps-input-group` owns the border and the focus ring; the control inside is chromeless.
+<DemoCard title="InputGroup example" of={InputGroupStories.Example} snippets={inputGroupSnippets.Example} />
+
+## Overview
+
+`baps-input-group` owns the border and the focus ring; the control inside is chromeless.
 
 Use `prefix` and `suffix` for plain text. For icons or richer markup, project an element with `input-group-prefix` or `input-group-suffix`. Projected content takes precedence when the matching string input is also present.
 
@@ -26,88 +39,42 @@ Use `prefix` and `suffix` for plain text. For icons or richer markup, project an
 
 ## Examples
 
-### Default
+<DemoCard controls title="Default" of={InputGroupStories.Default} snippets={inputGroupSnippets.Default} />
 
-<Canvas of={InputGroupStories.Default} sourceState="none" />
+<DemoCard title="Suffix Only" of={InputGroupStories.SuffixOnly} snippets={inputGroupSnippets.SuffixOnly} />
 
-<FrameworkTabs
-  of={InputGroupStories.Default}
-  snippets={inputGroupSnippets.Default}
-/>
-<Controls of={InputGroupStories.Default} />
+<DemoCard title="Projected Addons" of={InputGroupStories.ProjectedAddons} snippets={inputGroupSnippets.ProjectedAddons} />
 
-### Suffix Only
-
-<Canvas of={InputGroupStories.SuffixOnly} sourceState="none" />
-
-<FrameworkTabs
-  of={InputGroupStories.SuffixOnly}
-  snippets={inputGroupSnippets.SuffixOnly}
-/>
-
-### Projected Addons
-
-<Canvas of={InputGroupStories.ProjectedAddons} sourceState="none" />
-
-<FrameworkTabs
-  of={InputGroupStories.ProjectedAddons}
-  snippets={inputGroupSnippets.ProjectedAddons}
-/>
-
-### Min Max Row
-
-<Canvas of={InputGroupStories.MinMaxRow} sourceState="none" />
-
-<FrameworkTabs
-  of={InputGroupStories.MinMaxRow}
-  snippets={inputGroupSnippets.MinMaxRow}
-/>
+<DemoCard title="Min Max Row" of={InputGroupStories.MinMaxRow} snippets={inputGroupSnippets.MinMaxRow} />
 
 <BrandOnly brand="sampark">
 
-### With Input Number
+<DemoCard title="With Input Number" of={InputGroupStories.WithInputNumber}>
 
 `baps-input-number` inside the group stretches to fill it, with a chromeless
 input and joined spinner buttons. Sampark only; MyBKY is unchanged.
 
-<Canvas of={InputGroupStories.WithInputNumber} sourceState="none" />
+</DemoCard>
 
-### Sampark Control Addons
+<DemoCard title="Sampark Control Addons" of={InputGroupStories.SamparkControlAddons} snippets={inputGroupSnippets.SamparkControlAddons}>
 
 A control in the `input-group-control` slot instead of a text addon: a number
 with a unit select, and a time picker with an AM/PM button.
 
-<Canvas of={InputGroupStories.SamparkControlAddons} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs
-  of={InputGroupStories.SamparkControlAddons}
-  snippets={inputGroupSnippets.SamparkControlAddons}
-/>
-
-### Sampark Bare p-inputgroup
+<DemoCard title="Sampark Bare p-inputgroup" of={InputGroupStories.SamparkBarePInputGroup} snippets={inputGroupSnippets.SamparkBarePInputGroup}>
 
 A plain PrimeNG `p-inputgroup` on a Sampark page, not `baps-input-group`. The
 group draws no frame, so the input keeps its own border and white fill.
 
-<Canvas of={InputGroupStories.SamparkBarePInputGroup} sourceState="none" />
-
-<FrameworkTabs
-  of={InputGroupStories.SamparkBarePInputGroup}
-  snippets={inputGroupSnippets.SamparkBarePInputGroup}
-/>
+</DemoCard>
 
 </BrandOnly>
 
 <BrandOnly brand="comparison">
 
-### Brands
-
-<Canvas of={InputGroupStories.Brands} sourceState="none" />
-
-<FrameworkTabs
-  of={InputGroupStories.Brands}
-  snippets={inputGroupSnippets.Brands}
-/>
+<DemoCard title="Brands" of={InputGroupStories.Brands} snippets={inputGroupSnippets.Brands} />
 
 </BrandOnly>
 
@@ -132,3 +99,5 @@ Inputs, outputs and their types, read from the component's own source.
 - The addons are decoration — they carry no role and are not focusable. The control inside keeps its own label.
 - An addon is not a label. Give the inner control an `aria-label` or a visible label; "min" alone does not say what is being measured.
 - Give projected interactive content its own accessible name. Decorative icons should use `aria-hidden="true"`.
+
+<PageNav />

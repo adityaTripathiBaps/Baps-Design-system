@@ -61,6 +61,26 @@ export const Default: StoryObj<BapsProgressBar> = {
   },
 };
 
+/**
+ * A volunteer uploading event photos: the text says what is happening and
+ * how far along, the bar shows it. The count stays in words because
+ * "3 of 8" means more to a person than "38%".
+ */
+export const Example: StoryObj<BapsProgressBar> = {
+  args: {},
+  render: () => ({
+    template: `
+      <div style="display:flex; flex-direction:column; gap:0.5rem; width:24rem;">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Uploading photos</span>
+          <span>3 of 8</span>
+        </div>
+        <baps-progressbar [value]="38" ariaLabel="Photo upload"></baps-progressbar>
+      </div>
+    `,
+  }),
+};
+
 /** The four semantic fills under MyBKY (default brand) — pill radius, blue.600 default fill. */
 export const SeveritiesMyBKY: StoryObj<BapsProgressBar> = {
   // Pinned to one brand — hidden from the other brand's sidebar.

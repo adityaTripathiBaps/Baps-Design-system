@@ -64,6 +64,7 @@ ${lines.map((l) => `      <Field ${l} />`).join('\n')}
 };
 
 const R = {
+  Example: fields('GuestCount', ['label="Number of guests" initial={2} buttonLayout="horizontal" min={1} max={10}']),
   Numerals: fields('Numerals', [
     'label="Integer only" initial={42723} showButtons={false}',
     'label="Without grouping" initial={58151} showButtons={false} useGrouping={false}',
@@ -110,6 +111,13 @@ const R = {
 };
 
 export const inputNumberSnippets: Record<string, SnippetSet> = {
+  Example: {
+    ...R.Example,
+    primeng: `<label>
+  Number of guests
+  <baps-input-number buttonLayout="horizontal" [min]="1" [max]="10" [(ngModel)]="guests" />
+</label>`,
+  },
   Default: {
     primeng: `<label>
   Attendance

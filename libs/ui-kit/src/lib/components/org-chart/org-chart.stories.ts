@@ -70,6 +70,26 @@ export const Basic: Story = {
   },
 };
 
+/** Use case: who handles what on a festival's organising committee. Fold a team to hide its sub-teams. */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      tree: [
+        {
+          label: 'Diwali festival committee',
+          expanded: true,
+          children: [
+            { label: 'Food and kitchen', expanded: true, children: [{ label: 'Cooking' }, { label: 'Serving' }] },
+            { label: 'Guest services', expanded: true, children: [{ label: 'Registration desk' }, { label: 'Parking' }] },
+            { label: 'Programme', expanded: true, children: [{ label: 'Stage' }, { label: 'Sound and lighting' }] },
+          ],
+        },
+      ] as TreeNode[],
+    },
+    template: `<baps-organizationchart [value]="tree" [collapsible]="true" />`,
+  }),
+};
+
 /** PrimeNG "Template": a person card for `type: 'person'`, plain label otherwise. */
 export const Template: Story = {
   render: () => ({

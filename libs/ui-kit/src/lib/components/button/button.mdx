@@ -1,29 +1,42 @@
 import { Meta } from '@storybook/blocks';
 import {
   BrandOnly,
-  ResourceTabs,
   DemoCard,
   CodeBlock,
   PropsTable,
   TokensTable,
   KeyboardTable,
+  PageHeader,
+  PageNav,
 } from '@baps/docs-blocks';
 import * as ButtonStories from './button.stories';
 import { buttonSnippets } from './button.snippets';
 
 <Meta of={ButtonStories} />
 
-# Button
+<PageHeader
+  title="Button"
+  lead="Triggers a single action or navigation."
+  copyOf={ButtonStories.Playground}
+  links={[
+    { label: 'Figma · MyBKY', href: 'https://www.figma.com/design/yY5bmcEifXbcCwhauoiy6Y/%F0%9F%9F%A2-MyBKY?node-id=22465-93605' },
+    { label: 'Figma · Sampark', href: 'https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/%F0%9F%9F%A2-Sampark-Portal?node-id=13197-91897' },
+    { label: 'PrimeNG Button', href: 'https://primeng.org/button' },
+  ]}
+/>
 
-Triggers a single action or navigation.
+<DemoCard
+  title="Button example"
+  of={ButtonStories.Example}
+  snippets={buttonSnippets.Example}
+  hideCustom
+/>
 
-<ResourceTabs />
+## Installation
 
 `baps-button` wraps PrimeNG's `p-button` and themes it globally — this page documents that usage against the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`), verified pixel-for-pixel against Figma node [22465:93605](https://www.figma.com/design/yY5bmcEifXbcCwhauoiy6Y/%F0%9F%9F%A2-MyBKY?node-id=22465-93605).
 
 The wrapper also carries a second visual skin — `brand="sampark"` — implementing the Sampark Portal button set from Figma node [13197:91897](https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/%F0%9F%9F%A2-Sampark-Portal?node-id=13197-91897).
-
-## Usage
 
 <CodeBlock
   filename="karyakar-list.component.html"
@@ -39,13 +52,12 @@ The wrapper also carries a second visual skin — `brand="sampark"` — implemen
 <baps-button brand="sampark" label="View details" [link]="true" />`}
 />
 
-## Examples
+## Button examples
 
-The Playground carries the full input surface; each card after it isolates one axis — variant, size or state — and the Sampark set repeats those axes under the second skin.
+Each card isolates one axis — variant, size or state — and the Sampark set repeats those axes under the second skin.
 
 <DemoCard
   title="Playground"
-  description="Every input on one button — use the controls panel to try combinations."
   of={ButtonStories.Playground}
   controls
   snippets={buttonSnippets.Playground}
@@ -72,14 +84,14 @@ The Playground carries the full input surface; each card after it isolates one a
   snippets={buttonSnippets.States}
 />
 
-<DemoCard
+<DemoCard centre
   title="With Icons"
   description="Leading, trailing, top and bottom icon placements. The glyph comes from the BAPS registry; the last one shows a PrimeIcon."
   of={ButtonStories.WithIcons}
   snippets={buttonSnippets.WithIcons}
 />
 
-<DemoCard
+<DemoCard centre
   title="Icon Only"
   description="Icon-only buttons across the size steps and severities. Each is square on its own height: 32 / 36 / 36 / 42."
   of={ButtonStories.IconOnly}
@@ -223,3 +235,5 @@ A filled button supplies its own ground, so the white-on-maroon pair is unaffect
 | Laying out a row of page-level actions             | `baps-toolbar` as the container                  | Buttons positioned with ad-hoc margins                                                              |
 
 `[link]="true"` _looks_ like a link but is still a `<button>` — when the destination is a URL, use `baps-link`.
+
+<PageNav />

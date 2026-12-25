@@ -16,7 +16,10 @@ baps-terminal {
   display: block;
   --p-terminal-height: 18rem;
   --p-terminal-padding: 0.5625rem 1rem;
-  --p-terminal-border-radius: 99px;
+  /* Panel radius, not the preset's 99px form-field pill: a pill on an 18rem
+     multi-line box clipped the first and last characters of every line at
+     the rounded ends (measured 2026-12-25). */
+  --p-terminal-border-radius: var(--radius-mybky-md);
   --p-terminal-prompt-gap: 0.25rem;
   --p-terminal-command-response-margin: 2px 0;
   --p-terminal-background: var(--color-mybky-surface-card);

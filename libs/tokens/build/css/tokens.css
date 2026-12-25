@@ -27,6 +27,7 @@
   --color-mybky-mono-800: #2b2f32; /** Figma Mono/80 — secondary text */
   --color-mybky-mono-900: #181b1d; /** Figma Mono/100 — primary text / dark-mode surface */
   --color-mybky-mono-950: #0f0f0e; /** interpolated — near black */
+  --color-mybky-mono-alpha4: rgba(43, 47, 50, 0.04); /** Figma "Mono/20% Black" #2B2F320A (MyBKY) — a tint that sits on any surface. The count cell on the MyBKY filter accordion header (node 25317:119689) overlays the mono.50 header fill. */
   --color-mybky-error-80: #e05255; /** invalid / destructive states, gradient light stop */
   --color-mybky-error-100: #c32226; /** danger button gradient dark stop, Figma node 22465:93605 */
   --color-mybky-error-surface: #ffebeb; /** Avatar status fill — Figma "error/10" on node 22465:97983 */
@@ -632,7 +633,7 @@
   --drawer-mybky-shadow: var(--shadow-mybky-drawer);
   --drawer-mybky-padding: var(--space-8); /** 32px, and it wraps header + body + footer together */
   --drawer-mybky-gap: var(--space-6); /** 24px between header, content and footer */
-  --drawer-mybky-header-gap: var(--space-2); /** 8px between title, actions and close — the same step the sampark half uses; the header row is identical geometry in both brands */
+  --drawer-mybky-header-gap: var(--space-3); /** 12px between the header actions and the close button, per MyBKY node 25317:119681 (Clear All · Apply · close). Sampark keeps 8px. */
   --badge-mybky-radius: var(--radius-mybky-pill);
   --badge-sampark-notification-background: var(--color-sampark-error-80); /** alert count — the only filled-red element in the family */
   --badge-sampark-notification-text: var(--color-sampark-mono-0);

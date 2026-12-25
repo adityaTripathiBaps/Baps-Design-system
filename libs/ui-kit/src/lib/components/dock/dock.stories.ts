@@ -46,6 +46,24 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * An event-day screen in a volunteer app: the dock keeps the four things a
+ * volunteer reaches for most one tap away along the bottom edge.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      items: [
+        { label: 'Schedule', icon: 'pi pi-calendar' },
+        { label: 'Check in', icon: 'pi pi-qrcode' },
+        { label: 'My team', icon: 'pi pi-users' },
+        { label: 'Announcements', icon: 'pi pi-megaphone' },
+      ],
+    },
+    template: `<div style="${stage}"><baps-dock [model]="items" position="bottom" ariaLabel="Event day" /></div>`,
+  }),
+};
+
 /** PrimeNG "Basic": the same dock on each edge of its container. */
 export const Basic: Story = {
   render: () => ({

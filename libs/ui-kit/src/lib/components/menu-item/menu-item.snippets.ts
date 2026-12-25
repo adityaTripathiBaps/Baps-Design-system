@@ -142,6 +142,59 @@ export default function MenuItems({ onSelect }) {
 }`,
   },
 
+  // The page's opening example: people rows with avatars, one selected.
+  Example: {
+    primeng: `<div role="menu" aria-label="Event lead" style="width:300px; display:flex; flex-direction:column;">
+  <baps-menu-item title="Nilesh Patel" subtitle="Kitchen coordinator" media="avatar" avatarLabel="NP" [selected]="true" />
+  <baps-menu-item title="Priya Shah" subtitle="Registration lead" media="avatar" avatarLabel="PS" />
+  <baps-menu-item title="Ketan Desai" subtitle="Parking lead" media="avatar" avatarLabel="KD" />
+</div>`,
+    react: `${REACT_SETUP}
+
+import { useState } from 'react';
+import { BapsMenuItem } from '@org/ui-kit-react';
+
+const LEADS = [
+  { id: 'np', title: 'Nilesh Patel', subtitle: 'Kitchen coordinator', avatarLabel: 'NP' },
+  { id: 'ps', title: 'Priya Shah', subtitle: 'Registration lead', avatarLabel: 'PS' },
+  { id: 'kd', title: 'Ketan Desai', subtitle: 'Parking lead', avatarLabel: 'KD' },
+];
+
+export function EventLeadPicker() {
+  const [lead, setLead] = useState('np');
+  return (
+    <div role="menu" aria-label="Event lead" style={{ width: 300, display: 'flex', flexDirection: 'column' }}>
+      {LEADS.map(({ id, ...row }) => (
+        <BapsMenuItem key={id} {...row} media="avatar" selected={lead === id} onActivated={() => setLead(id)} />
+      ))}
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${REACT_SETUP}
+
+import { useState } from 'react';
+import { BapsMenuItem } from '@org/ui-kit-react';
+
+const LEADS = [
+  { id: 'np', title: 'Nilesh Patel', subtitle: 'Kitchen coordinator', avatarLabel: 'NP' },
+  { id: 'ps', title: 'Priya Shah', subtitle: 'Registration lead', avatarLabel: 'PS' },
+  { id: 'kd', title: 'Ketan Desai', subtitle: 'Parking lead', avatarLabel: 'KD' },
+];
+
+export default function EventLeadPicker() {
+  const [lead, setLead] = useState('np');
+  return (
+    <div role="menu" aria-label="Event lead" style={{ width: 300, display: 'flex', flexDirection: 'column' }}>
+      {LEADS.map(({ id, ...row }) => (
+        <BapsMenuItem key={id} {...row} media="avatar" selected={lead === id} onActivated={() => setLead(id)} />
+      ))}
+    </div>
+  );
+}`,
+  },
+
   // The controls story: one row, every knob reachable.
   MenuItemPlayground: {
     primeng: `<baps-menu-item title="Export as CSV" icon="pi-download" media="icon" />`,

@@ -61,6 +61,23 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * The bulk-action bar above a registrations table: three decisions on the
+ * same selection, joined so they read as one set.
+ */
+export const Example: Story = {
+  render: () => ({
+    template: `<div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <span>3 registrations selected</span>
+        <baps-button-group>
+          <baps-button label="Approve" severity="secondary" [outlined]="true" />
+          <baps-button label="Waitlist" severity="secondary" [outlined]="true" />
+          <baps-button label="Decline" severity="secondary" [outlined]="true" />
+        </baps-button-group>
+      </div>`,
+  }),
+};
+
 /** PrimeNG "Button Group": Save, Delete, Cancel joined in one bar. */
 export const Basic: Story = {
   render: () => ({

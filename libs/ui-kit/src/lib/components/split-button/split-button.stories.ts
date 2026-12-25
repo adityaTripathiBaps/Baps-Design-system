@@ -80,6 +80,21 @@ type Story = StoryObj<SplitButtonArgs>;
 export const Playground: Story = {};
 
 /**
+ * The footer of an event editor: publishing is what most people came to do,
+ * so it is the button; scheduling, saving a draft and previewing wait in the
+ * menu.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      onClicked: action('clicked'),
+      model: [{ label: 'Schedule for later' }, { label: 'Save as draft' }, { label: 'Preview' }] as MenuItem[],
+    },
+    template: `<baps-split-button label="Publish event" icon="pi pi-send" [model]="model" (clicked)="onClicked($event)"></baps-split-button>`,
+  }),
+};
+
+/**
  * The count pill — Figma "Button Notification Counts" (Sampark 13197:92212,
  * MyBKY 22465:94086). A 16px white pill with a hairline border and a 12px
  * semibold number, sitting after the label inside the action segment.

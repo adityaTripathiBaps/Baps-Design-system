@@ -1,13 +1,23 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { PropsTable } from '@baps/docs-blocks';
+import {
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as PopoverStories from './popover.stories';
+import { popoverSnippets } from './popover.snippets';
 
 <Meta of={PopoverStories} />
 
-# Popover
-
+<PageHeader title="Popover" copyOf={PopoverStories.Default}>
 A small floating panel anchored to whatever opened it. `baps-popover` wraps
 PrimeNG's `p-popover`.
+</PageHeader>
+
+<DemoCard centre title="Popover example" of={PopoverStories.Example} snippets={popoverSnippets.Example} />
+
+## Overview
 
 <Canvas of={PopoverStories.Default} />
 
@@ -60,21 +70,15 @@ Inputs, outputs and their types, read from the component's own source.
 
 ## Examples
 
-### Default
-
-<Canvas of={PopoverStories.Default} />
-
-### With actions
+<DemoCard centre title="With actions" of={PopoverStories.WithActions}>
 
 The panel closes on click-outside and on <kbd>Esc</kbd>. **v21's Popover has no
 close-button input**, so if the content needs an explicit close affordance it
 has to be part of the content.
 
-<Canvas of={PopoverStories.WithActions} />
+</DemoCard>
 
-### Anchoring
-
-<Canvas of={PopoverStories.Anchoring} />
+<DemoCard title="Anchoring" of={PopoverStories.Anchoring} />
 
 ## Interaction
 
@@ -90,3 +94,5 @@ has to be part of the content.
 - Content inside the panel is ordinary DOM — a heading, a list, buttons all
   behave normally. Focus is **not** trapped, which is deliberate: a popover is
   an aside, not a modal.
+
+<PageNav />

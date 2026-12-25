@@ -1,13 +1,22 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as DialogStories from './dialog.stories';
 import { dialogSnippets } from './dialog.snippets';
 
 <Meta of={DialogStories} />
 
-# Dialog
-
+<PageHeader title="Dialog" copyOf={DialogStories.Default}>
 A modal window for a decision or a short form. `baps-dialog` wraps PrimeNG’s `p-dialog` and projects its own header, body and footer.
+</PageHeader>
+
+<DemoCard centre title="Dialog example" of={DialogStories.Example} snippets={dialogSnippets.Example} />
 
 ## Usage
 
@@ -23,79 +32,55 @@ A modal window for a decision or a short form. `baps-dialog` wraps PrimeNG’s `
 
 ## Examples
 
-### Default
+<DemoCard centre title="Default" of={DialogStories.Default} controls />
 
-<Canvas of={DialogStories.Default} />
-
-<Controls of={DialogStories.Default} />
-
-### Open
-
-<Canvas of={DialogStories.Open} />
+<DemoCard centre title="Open" of={DialogStories.Open} />
 
 <BrandOnly brand="mybky">
 
-### My Bky
-
-<Canvas of={DialogStories.MyBky} />
+<DemoCard centre title="My Bky" of={DialogStories.MyBky} />
 
 </BrandOnly>
 
-### Form Modal
+<DemoCard centre title="Form Modal" of={DialogStories.FormModal} />
 
-<Canvas of={DialogStories.FormModal} />
+<DemoCard centre title="Actions End" of={DialogStories.ActionsEnd} />
 
-### Actions End
-
-<Canvas of={DialogStories.ActionsEnd} />
-
-### Actions Center Auto
+<DemoCard centre title="Actions Center Auto" of={DialogStories.ActionsCenterAuto} snippets={dialogSnippets.ActionsCenterAuto}>
 
 `actionsAlign="center-auto"` keeps the footer buttons centred but at their own widths, 16px apart.
 
-<Canvas of={DialogStories.ActionsCenterAuto} />
+</DemoCard>
 
-<FrameworkTabs of={DialogStories.ActionsCenterAuto} snippets={dialogSnippets.ActionsCenterAuto} />
-
-### Draggable
+<DemoCard title="Draggable" of={DialogStories.Draggable} snippets={dialogSnippets.Draggable}>
 
 `[draggable]="true"` moves the panel by its header (the header shows a move cursor) and `keepInViewport` keeps it on screen. Off by default: a blocking decision should not move under the cursor. Use it for non-blocking panels.
 
-<Canvas of={DialogStories.Draggable} />
+</DemoCard>
 
-<FrameworkTabs of={DialogStories.Draggable} snippets={dialogSnippets.Draggable} />
-
-### Maximizable and responsive
+<DemoCard title="Maximizable and responsive" of={DialogStories.MaximizableResponsive} snippets={dialogSnippets.MaximizableResponsive}>
 
 `[maximizable]="true"` adds a maximize button; `breakpoints` sets the width per max-width breakpoint, e.g. `{ '1199px': '75vw', '575px': '90vw' }`.
 
-<Canvas of={DialogStories.MaximizableResponsive} />
+</DemoCard>
 
-<FrameworkTabs of={DialogStories.MaximizableResponsive} snippets={dialogSnippets.MaximizableResponsive} />
-
-### Position
+<DemoCard title="Position" of={DialogStories.Position} snippets={dialogSnippets.Position}>
 
 `position` docks the panel to an edge or corner: left, right, top, bottom, topleft, topright, bottomleft, bottomright (default center).
 
-<Canvas of={DialogStories.Position} />
+</DemoCard>
 
-<FrameworkTabs of={DialogStories.Position} snippets={dialogSnippets.Position} />
-
-### Without modal
+<DemoCard title="Without modal" of={DialogStories.WithoutModal} snippets={dialogSnippets.WithoutModal}>
 
 `[modal]="false"` leaves the page usable; pair it with `[blockScroll]="false"`.
 
-<Canvas of={DialogStories.WithoutModal} />
+</DemoCard>
 
-<FrameworkTabs of={DialogStories.WithoutModal} snippets={dialogSnippets.WithoutModal} />
-
-### Headless and full screen
+<DemoCard title="Headless and full screen" of={DialogStories.HeadlessAndFullScreen} snippets={dialogSnippets.HeadlessAndFullScreen}>
 
 `[showHeader]="false"` drops the title bar when the body has its own heading (give it `ariaLabel`); a full-screen panel is a 100vw width with a 100vh style. `maskStyleClass` and `contentStyleClass` add classes to the mask and the content.
 
-<Canvas of={DialogStories.HeadlessAndFullScreen} />
-
-<FrameworkTabs of={DialogStories.HeadlessAndFullScreen} snippets={dialogSnippets.HeadlessAndFullScreen} />
+</DemoCard>
 
 ## API
 
@@ -125,3 +110,5 @@ Inputs, outputs and their types, read from the component's own source.
 | --- | --- |
 | <kbd>Tab</kbd> | Cycles focus inside the dialog — focus is trapped while it is open. |
 | <kbd>Esc</kbd> | Closes it, unless `closeOnEscape` is off. |
+
+<PageNav />

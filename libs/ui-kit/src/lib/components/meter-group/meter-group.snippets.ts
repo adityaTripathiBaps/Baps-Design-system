@@ -354,7 +354,23 @@ const CUSTOM = {
 </baps-meter-group>`,
 };
 
+const BUDGET = `const value: MeterItem[] = [
+  { label: 'Venue', value: 35, color: 'var(--baps-meter-group-primary)', icon: 'pi pi-building' },
+  { label: 'Food', value: 25, color: 'var(--baps-meter-group-success)', icon: 'pi pi-shopping-cart' },
+  { label: 'Decoration', value: 10, color: 'var(--baps-meter-group-warning)', icon: 'pi pi-star' },
+  { label: 'Transport', value: 8, color: 'var(--baps-meter-group-info)', icon: 'pi pi-car' },
+];`;
+
+const BUDGET_REACT = react(BUDGET, `    <BapsMeterGroup aria-label="Event budget used" value={value} />`);
+
 export const meterGroupSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: BUDGET_REACT,
+    next: next(BUDGET_REACT),
+    primeng: `<baps-meter-group ariaLabel="Event budget used" [value]="value" />
+
+<!-- ${BUDGET} -->`,
+  },
   Playground: set(
     react(STORAGE, field(' min={0} max={100} orientation="horizontal" labelPosition="end" labelOrientation="horizontal"')),
     `<!-- value = [{ label: 'Apps', value: 14, color: 'var(--baps-meter-group-primary)', icon: 'pi pi-table' }, …] -->

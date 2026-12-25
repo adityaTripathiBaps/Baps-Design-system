@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as BlockUIStories from './block-ui.stories';
@@ -6,9 +11,20 @@ import { blockUISnippets } from './block-ui.snippets';
 
 <Meta of={BlockUIStories} />
 
-# BlockUI
+<PageHeader title="BlockUI" copyOf={BlockUIStories.Playground}>
+`baps-block-ui` lays a mask over one element, or the whole page, so it cannot be used while something runs.
+</PageHeader>
 
-`baps-block-ui` lays a mask over one element, or the whole page, so it cannot be used while something runs. It wraps PrimeNG's `p-blockui` ([primeng.dev/blockui](https://primeng.dev/blockui)). The mask is the preset's overlay mask, so it follows the brand.
+<DemoCard
+  title="BlockUI example"
+  of={BlockUIStories.Example}
+  snippets={blockUISnippets.Example}
+  hideCustom
+/>
+
+## Overview
+
+It wraps PrimeNG's `p-blockui` ([primeng.dev/blockui](https://primeng.dev/blockui)). The mask is the preset's overlay mask, so it follows the brand.
 
 Block only what the work touches, and only for as long as it runs. Put a spinner or a short message on the mask so people know why they cannot click.
 
@@ -25,39 +41,17 @@ Block only what the work touches, and only for as long as it runs. Put a spinner
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={BlockUIStories.Playground} snippets={blockUISnippets.Playground} />
 
-<Canvas of={BlockUIStories.Playground} sourceState="none" />
+<DemoCard title="Basic" of={BlockUIStories.Basic} snippets={blockUISnippets.Basic} />
 
-<FrameworkTabs of={BlockUIStories.Playground} snippets={blockUISnippets.Playground} />
-
-<Controls of={BlockUIStories.Playground} />
-
-### Basic
-
-<Canvas of={BlockUIStories.Basic} />
-
-<FrameworkTabs of={BlockUIStories.Basic} snippets={blockUISnippets.Basic} />
-
-### Template
+<DemoCard title="Template" of={BlockUIStories.Template} snippets={blockUISnippets.Template}>
 
 Content inside the tag shows centred on the mask.
 
-<Canvas of={BlockUIStories.Template} />
+</DemoCard>
 
-<FrameworkTabs
-  of={BlockUIStories.Template}
-  snippets={blockUISnippets.Template}
-/>
-
-### Document
-
-<Canvas of={BlockUIStories.Document} />
-
-<FrameworkTabs
-  of={BlockUIStories.Document}
-  snippets={blockUISnippets.Document}
-/>
+<DemoCard title="Document" of={BlockUIStories.Document} snippets={blockUISnippets.Document} />
 
 ## Inputs
 
@@ -66,3 +60,5 @@ Content inside the tag shows centred on the mask.
 ## Accessibility
 
 The mask stops pointer use but not the keyboard: focus can still move into the blocked area. Disable the controls the work touches as well, and say what is happening in text the screen reader reads (a spinner with `ariaLabel`, or a live region).
+
+<PageNav />

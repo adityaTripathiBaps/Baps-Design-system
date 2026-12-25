@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as CascadeSelectStories from './cascade-select.stories';
@@ -6,9 +11,20 @@ import { cascadeSelectSnippets } from './cascade-select.snippets';
 
 <Meta of={CascadeSelectStories} />
 
-# CascadeSelect
+<PageHeader title="CascadeSelect" copyOf={CascadeSelectStories.Playground}>
+`baps-cascade-select` picks one value from a nested tree, one level at a time (country → state → city).
+</PageHeader>
 
-`baps-cascade-select` picks one value from a nested tree, one level at a time (country → state → city). It wraps PrimeNG's `p-cascadeselect` ([primeng.dev/cascadeselect](https://primeng.dev/cascadeselect)). The field is the same as `baps-select` in both brands; each deeper level opens as its own panel to the right. Sampark rows take the Sampark Select rhythm (37px), since SPM dev has no cascade screen to measure.
+<DemoCard
+  title="CascadeSelect example"
+  of={CascadeSelectStories.Example}
+  snippets={cascadeSelectSnippets.Example}
+  hideCustom
+/>
+
+## Overview
+
+It wraps PrimeNG's `p-cascadeselect` ([primeng.dev/cascadeselect](https://primeng.dev/cascadeselect)). The field is the same as `baps-select` in both brands; each deeper level opens as its own panel to the right. Sampark rows take the Sampark Select rhythm (37px), since SPM dev has no cascade screen to measure.
 
 Hovering a group opens its next level; clicking the last level picks the value and closes the panel. The keyboard works the same way: arrows move, Right opens a level, Left closes it, Enter picks.
 
@@ -29,59 +45,29 @@ Hovering a group opens its next level; clicking the last level picks the value a
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={CascadeSelectStories.Playground} snippets={cascadeSelectSnippets.Playground} />
 
-<Canvas of={CascadeSelectStories.Playground} sourceState="none" />
+<DemoCard title="Basic" of={CascadeSelectStories.Basic} snippets={cascadeSelectSnippets.Basic} />
 
-<FrameworkTabs of={CascadeSelectStories.Playground} snippets={cascadeSelectSnippets.Playground} />
-
-<Controls of={CascadeSelectStories.Playground} />
-
-### Basic
-
-<Canvas of={CascadeSelectStories.Basic} />
-
-<FrameworkTabs of={CascadeSelectStories.Basic} snippets={cascadeSelectSnippets.Basic} />
-
-### Template
+<DemoCard title="Template" of={CascadeSelectStories.Template} snippets={cascadeSelectSnippets.Template}>
 
 `pTemplate="option"` customises every row; `value`, `header`, `footer`, `triggericon`, `loadingicon`, `groupicon` and `clearicon` are forwarded too.
 
-<Canvas of={CascadeSelectStories.Template} />
+</DemoCard>
 
-<FrameworkTabs of={CascadeSelectStories.Template} snippets={cascadeSelectSnippets.Template} />
+<DemoCard title="Loading and clear icon" of={CascadeSelectStories.LoadingAndClear} snippets={cascadeSelectSnippets.LoadingAndClear} />
 
-### Loading and clear icon
+<DemoCard title="Sizes" of={CascadeSelectStories.Sizes} snippets={cascadeSelectSnippets.Sizes} />
 
-<Canvas of={CascadeSelectStories.LoadingAndClear} />
-
-<FrameworkTabs of={CascadeSelectStories.LoadingAndClear} snippets={cascadeSelectSnippets.LoadingAndClear} />
-
-### Sizes
-
-<Canvas of={CascadeSelectStories.Sizes} />
-
-<FrameworkTabs of={CascadeSelectStories.Sizes} snippets={cascadeSelectSnippets.Sizes} />
-
-### Filled, invalid and disabled
+<DemoCard title="Filled, invalid and disabled" of={CascadeSelectStories.States} snippets={cascadeSelectSnippets.States}>
 
 Left unset, `invalid` on a Sampark field follows its form control (invalid and touched or dirty).
 
-<Canvas of={CascadeSelectStories.States} />
+</DemoCard>
 
-<FrameworkTabs of={CascadeSelectStories.States} snippets={cascadeSelectSnippets.States} />
+<DemoCard title="Fluid" of={CascadeSelectStories.Fluid} snippets={cascadeSelectSnippets.Fluid} />
 
-### Fluid
-
-<Canvas of={CascadeSelectStories.Fluid} />
-
-<FrameworkTabs of={CascadeSelectStories.Fluid} snippets={cascadeSelectSnippets.Fluid} />
-
-### Reactive form
-
-<Canvas of={CascadeSelectStories.ReactiveForm} />
-
-<FrameworkTabs of={CascadeSelectStories.ReactiveForm} snippets={cascadeSelectSnippets.ReactiveForm} />
+<DemoCard title="Reactive form" of={CascadeSelectStories.ReactiveForm} snippets={cascadeSelectSnippets.ReactiveForm} />
 
 ## Events
 
@@ -90,3 +76,5 @@ Left unset, `invalid` on a Sampark field follows its form control (invalid and t
 ## Accessibility
 
 Name the field with a `<label for>` and `inputId`, or `ariaLabel`. PrimeNG supplies the combobox and tree roles and the screen-reader messages (`searchMessage`, `emptyMessage`, `selectionMessage`, `emptySelectionMessage`). Below `breakpoint` (960px) the levels stack instead of cascading sideways.
+
+<PageNav />

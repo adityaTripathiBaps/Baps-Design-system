@@ -37,6 +37,24 @@ export const Playground: Story = {
   }),
 };
 
+const VOLUNTEER_HISTORY = [
+  { status: 'Registered as a volunteer', date: '2 April 2026' },
+  { status: 'Seva assigned: parking', date: '5 April 2026' },
+  { status: 'Training attended', date: '20 April 2026' },
+  { status: 'Shift confirmed', date: '28 April 2026' },
+];
+
+/** One volunteer's history for a festival: sign-up to confirmed shift, dated on the opposite side. */
+export const Example: Story = {
+  render: () => ({
+    props: { history: VOLUNTEER_HISTORY },
+    template: `<baps-timeline [value]="history">
+      <ng-template pTemplate="opposite" let-e>{{ e.date }}</ng-template>
+      <ng-template pTemplate="content" let-e>{{ e.status }}</ng-template>
+    </baps-timeline>`,
+  }),
+};
+
 /** PrimeNG "Alignment": content on the left, the right or alternating. */
 export const Alignment: Story = {
   render: () => ({

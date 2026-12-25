@@ -1,12 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as InternalNavbarStories from './internal-navbar.stories';
+import { internalNavbarSnippets } from './internal-navbar.snippets';
 
 <Meta of={InternalNavbarStories} />
 
-# Internal Navbar
+<PageHeader title="Internal Navbar" copyOf={InternalNavbarStories.Default}>
+Sidebar / secondary navigation.
+</PageHeader>
 
-Sidebar / secondary navigation. `baps-internal-navbar` is a fully custom component (not a PrimeNG wrap) — it renders a 264px vertical menu with an optional collapsed state and a left accent bar on the active item.
+<DemoCard centre title="Internal navbar example" of={InternalNavbarStories.Example} snippets={internalNavbarSnippets.Example} hideCustom />
+
+## Overview
+
+`baps-internal-navbar` is a fully custom component (not a PrimeNG wrap) — it renders a 264px vertical menu with an optional collapsed state and a left accent bar on the active item.
 
 Setting `brand="sampark"` together with `[collapsed]="true"` switches to a distinct **dark 72px icon rail** modelled on the Sampark Portal Figma ("Web Nav Bar" component, node 13197:89998) — icon-over-label tiles on a Secondary/100 background, Secondary/80 on hover, Secondary/60 + drop shadow when selected. This is a genuinely different collapsed layout from the generic (MyBKY) collapse, which stays a plain 56px icon-only rail — every rail-specific rule in the component is scoped under `.baps-sampark` so the two never bleed into each other.
 
@@ -36,34 +49,27 @@ menuItems: InternalNavItem[] = [
 
 ## Examples
 
-### Default
-
-<Canvas of={InternalNavbarStories.Default} />
-<Controls of={InternalNavbarStories.Default} />
+<DemoCard centre title="Default" of={InternalNavbarStories.Default} controls />
 
 <BrandOnly brand="sampark">
 
-### Sampark Rail
+<DemoCard title="Sampark Rail" of={InternalNavbarStories.SamparkRail} />
 
-<Canvas of={InternalNavbarStories.SamparkRail} />
-
-### Sampark Rail Compact
+<DemoCard title="Sampark Rail Compact" of={InternalNavbarStories.SamparkRailCompact}>
 
 `[compact]="true"` gives the live SPM Portal rail: 80px wide, filling its column's height, instead of Figma's 104px frame.
 
-<Canvas of={InternalNavbarStories.SamparkRailCompact} />
+</DemoCard>
 
-### Sampark Rail Flyout
+<DemoCard title="Sampark Rail Flyout" of={InternalNavbarStories.SamparkRailFlyout}>
 
 A parent tile opens its children in a 240px panel beside the rail on click. The current page is bold. Outside click or Escape closes the panel.
 
-<Canvas of={InternalNavbarStories.SamparkRailFlyout} />
+</DemoCard>
 
 </BrandOnly>
 
-### Nested
-
-<Canvas of={InternalNavbarStories.Nested} />
+<DemoCard centre title="Nested" of={InternalNavbarStories.Nested} />
 
 ## API
 
@@ -88,3 +94,5 @@ Inputs, outputs and their types, read from the component's own source.
 - Each item is a native `<button>` — focusable and keyboard-activatable by default; `aria-current="page"` is set on the active item's button.
 - Icons carry `aria-hidden="true"` — they are decorative alongside the text label.
 - **Known gap**: when `collapsed` is true and `brand` is **not** `'sampark'`, the label `<span>` is removed from the DOM outright (`@if (!collapsed || brand === 'sampark')`), not just visually hidden — the icon itself is `aria-hidden`, so a collapsed MyBKY item button has **no accessible name** at all. There's no per-item `ariaLabel`/tooltip override in the current `InternalNavItem` API to compensate. Worth fixing (e.g. keep the label in the DOM as visually-hidden text, or add an `ariaLabel` field to `InternalNavItem`) before shipping a collapsed MyBKY rail in a real app.
+
+<PageNav />

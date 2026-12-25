@@ -175,6 +175,31 @@ export const FilterPanel: Story = {
 };
 
 /**
+ * The questions section of a shibir registration page: one answer open at a
+ * time, so a visitor reads the one they came for and the rest stay folded.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { open: 'parking' },
+    template: `
+      <div style="width: 452px">
+        <baps-accordion [value]="open">
+          <baps-accordion-panel value="parking" label="Where do I park?">
+            <div style="margin: 0; padding: 0 var(--space-2) var(--space-2); font-size: var(--font-size-sm); line-height: var(--font-line-height-normal)">Use the north car park on Mandir Road. Volunteers guide you from the gate.</div>
+          </baps-accordion-panel>
+          <baps-accordion-panel value="bring" label="What should I bring?">
+            <div style="margin: 0; padding: 0 var(--space-2) var(--space-2); font-size: var(--font-size-sm); line-height: var(--font-line-height-normal)">A water bottle, a notebook and your registration QR code.</div>
+          </baps-accordion-panel>
+          <baps-accordion-panel value="children" label="Can my children attend?">
+            <div style="margin: 0; padding: 0 var(--space-2) var(--space-2); font-size: var(--font-size-sm); line-height: var(--font-line-height-normal)">Yes. Bal Sabha runs alongside every session for ages 5 to 12.</div>
+          </baps-accordion-panel>
+        </baps-accordion>
+      </div>
+    `,
+  }),
+};
+
+/**
  * Sections without the filter-panel content — the skin on its own. `multiple`
  * is off here, so opening one section closes the others.
  */

@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as ContextMenuStories from './context-menu.stories';
@@ -6,9 +11,19 @@ import { contextMenuSnippets } from './context-menu.snippets';
 
 <Meta of={ContextMenuStories} />
 
-# ContextMenu
+<PageHeader title="ContextMenu" copyOf={ContextMenuStories.Playground}>
+`baps-context-menu` opens a menu at the pointer when someone right-clicks an element (long-press on touch).
+</PageHeader>
 
-`baps-context-menu` opens a menu at the pointer when someone right-clicks an element (long-press on touch). It wraps PrimeNG's `p-contextmenu` ([primeng.dev/contextmenu](https://primeng.dev/contextmenu)). Rows use the kit's list skin.
+<DemoCard
+  title="ContextMenu example"
+  of={ContextMenuStories.Example}
+  snippets={contextMenuSnippets.Example}
+/>
+
+## Overview
+
+It wraps PrimeNG's `p-contextmenu` ([primeng.dev/contextmenu](https://primeng.dev/contextmenu)). Rows use the kit's list skin.
 
 A right-click menu is hidden: nobody finds it by looking. Put every action in it somewhere visible as well, such as a button or a `baps-menu`.
 
@@ -25,31 +40,13 @@ The panel is placed on `<body>`, so a parent with `overflow: hidden` cannot cut 
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={ContextMenuStories.Playground} snippets={contextMenuSnippets.Playground} />
 
-<Canvas of={ContextMenuStories.Playground} sourceState="none" />
+<DemoCard title="Basic" of={ContextMenuStories.Basic} snippets={contextMenuSnippets.Basic} />
 
-<FrameworkTabs of={ContextMenuStories.Playground} snippets={contextMenuSnippets.Playground} />
+<DemoCard title="Global" of={ContextMenuStories.Global} snippets={contextMenuSnippets.Global} />
 
-<Controls of={ContextMenuStories.Playground} />
-
-### Basic
-
-<Canvas of={ContextMenuStories.Basic} />
-
-<FrameworkTabs of={ContextMenuStories.Basic} snippets={contextMenuSnippets.Basic} />
-
-### Global
-
-<Canvas of={ContextMenuStories.Global} />
-
-<FrameworkTabs of={ContextMenuStories.Global} snippets={contextMenuSnippets.Global} />
-
-### Rows
-
-<Canvas of={ContextMenuStories.Rows} />
-
-<FrameworkTabs of={ContextMenuStories.Rows} snippets={contextMenuSnippets.Rows} />
+<DemoCard title="Rows" of={ContextMenuStories.Rows} snippets={contextMenuSnippets.Rows} />
 
 ## Inputs and outputs
 
@@ -58,3 +55,5 @@ The panel is placed on `<body>`, so a parent with `overflow: hidden` cannot cut 
 ## Accessibility
 
 PrimeNG renders `role="menu"` and moves focus into it when it opens. Arrow keys move through items and submenus, Enter or Space runs one, Escape closes. Name the menu with `ariaLabel`. Keyboard users cannot right-click, so the same actions must be reachable another way.
+
+<PageNav />

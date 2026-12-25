@@ -1,13 +1,23 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { PropsTable } from '@baps/docs-blocks';
+import {
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as ToastStories from './toast.stories';
+import { toastSnippets } from './toast.snippets';
 
 <Meta of={ToastStories} />
 
-# Toast
-
+<PageHeader title="Toast" copyOf={ToastStories.Default}>
 Transient notifications, rendered once near the app root. `baps-toast` wraps
 PrimeNG's `p-toast`.
+</PageHeader>
+
+<DemoCard centre="host" title="Toast example" of={ToastStories.Example} snippets={toastSnippets.Example} />
+
+## Overview
 
 <Canvas of={ToastStories.Default} />
 
@@ -84,16 +94,14 @@ Inputs, outputs and their types, read from the component's own source.
 
 ## Examples
 
-### Bottom centre
+<DemoCard centre="host" title="Bottom centre" of={ToastStories.BottomCenter} />
 
-<Canvas of={ToastStories.BottomCenter} />
-
-### No duplicates
+<DemoCard centre="host" title="No duplicates" of={ToastStories.NoDuplicates}>
 
 Repeated identical messages collapse rather than stacking. A user who clicks
 Save three times should see one confirmation, not three.
 
-<Canvas of={ToastStories.NoDuplicates} />
+</DemoCard>
 
 ## Accessibility
 
@@ -108,3 +116,5 @@ Save three times should see one confirmation, not three.
 - There is no interaction story here, deliberately. Driving a toast means
   driving `MessageService`, which is the application's object rather than the
   component's — what would be under test is the story's own host.
+
+<PageNav />

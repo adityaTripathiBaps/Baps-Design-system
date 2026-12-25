@@ -39,7 +39,7 @@ type Brand = 'mybky' | 'sampark';
 /* ── index.json ────────────────────────────────────────────────────────────
    The live story index. Reading it (instead of a hand-kept list) means a new
    component appears in the gallery with no edit here. */
-type IndexEntry = {
+export type IndexEntry = {
   id: string;
   title: string;
   name: string;
@@ -47,7 +47,7 @@ type IndexEntry = {
   tags?: string[];
 };
 let indexPromise: Promise<IndexEntry[]> | undefined;
-const loadIndex = () =>
+export const loadIndex = () =>
   (indexPromise ??= fetch('index.json')
     .then((r) => r.json())
     .then((j: { entries: Record<string, IndexEntry> }) =>

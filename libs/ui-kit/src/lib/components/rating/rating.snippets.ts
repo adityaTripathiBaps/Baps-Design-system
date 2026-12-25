@@ -34,6 +34,22 @@ export const ratingSnippets: Record<string, SnippetSet> = {
     ),
     `<baps-rating [stars]="5" [(ngModel)]="value" />`,
   ),
+  Example: set(
+    example(
+      `  const [value, setValue] = useState<number | null>(null);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'start' }}>
+      <strong>How was Diwali shibir?</strong>
+      <BapsRating value={value} onValueChange={setValue} />
+      <small>Your answer helps the team plan next year.</small>
+    </div>
+  );`,
+      `\nimport { useState } from 'react';`,
+    ),
+    `<strong>How was Diwali shibir?</strong>
+<baps-rating [(ngModel)]="value" />
+<small>Your answer helps the team plan next year.</small>`,
+  ),
   Basic: set(
     example(
       `  const [value, setValue] = useState<number | null>(null);

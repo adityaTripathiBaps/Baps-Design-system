@@ -59,6 +59,38 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * An event admin's sidebar: Events starts open so today's work is one click
+ * away; Volunteers and Reports stay folded until needed.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: {
+      items: [
+        {
+          label: 'Events',
+          icon: 'pi pi-calendar',
+          expanded: true,
+          items: [
+            { label: 'Upcoming', icon: 'pi pi-clock' },
+            { label: 'Past events', icon: 'pi pi-history' },
+          ],
+        },
+        {
+          label: 'Volunteers',
+          icon: 'pi pi-users',
+          items: [
+            { label: 'Rosters', icon: 'pi pi-list' },
+            { label: 'Attendance', icon: 'pi pi-check-square' },
+          ],
+        },
+        { label: 'Reports', icon: 'pi pi-chart-bar', items: [{ label: 'Monthly summary', icon: 'pi pi-file' }] },
+      ],
+    },
+    template: `<baps-panel-menu [model]="items" style="display:block;width:20rem" />`,
+  }),
+};
+
 /** PrimeNG "Basic": click a header to open its panel; opening another closes it. */
 export const Basic: Story = {
   render: () => ({

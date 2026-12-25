@@ -228,12 +228,19 @@ export const CHROME_ACCENT: Record<ChromeBrand, { light: string; dark: string }>
  * text-primary step: 9.84 and 8.41.
  */
 export const CHROME_SELECTION: Record<ChromeBrand, Record<'light' | 'dark', { bg: string; text: string }>> = {
+  // Neutral since 2026-12-24 (Untitled UI docs pass): the selected item is a
+  // grey pill with heading-colour text, and brand colour is left to links and
+  // the active outline item. Text on pill: MyBKY #181b1d on #eff1f3 and
+  // Sampark #151414 on #f3f2f2 are both above 15:1.
   mybky: {
-    light: { bg: tokens.ColorMybkyBlue50, text: tokens.ColorMybkyPrimaryHover },
+    light: { bg: tokens.ColorMybkyMono100, text: tokens.ColorMybkyTextPrimary },
     dark: { bg: tokens.ColorMybkyDarkSurfaceHover, text: tokens.ColorMybkyDarkTextPrimary },
   },
   sampark: {
-    light: { bg: tokens.ColorSamparkPrimary0, text: tokens.ColorSamparkPrimaryHover },
+    light: { bg: tokens.ColorSamparkMono20, text: tokens.ColorSamparkTextPrimary },
     dark: { bg: tokens.ColorSamparkDarkSurfaceHover, text: tokens.ColorSamparkDarkTextPrimary },
   },
 };
+
+/** Sidebar row and breadcrumb pill radius (manager-head.html): MyBKY's sm step, 6px, as on untitledui.com. */
+export const CHROME_RADIUS_SM = tokens.RadiusMybkySm;

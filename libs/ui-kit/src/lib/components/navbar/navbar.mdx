@@ -1,12 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as NavbarStories from './navbar.stories';
+import { navbarSnippets } from './navbar.snippets';
 
 <Meta of={NavbarStories} />
 
-# Navbar
+<PageHeader title="Navbar" copyOf={NavbarStories.Playground}>
+Top application navigation bar.
+</PageHeader>
 
-Top application navigation bar. `baps-navbar` is a fully custom component — PrimeNG has no toolbar with this layout — built around one PrimeNG dependency, the `pRipple` directive on its two buttons.
+<DemoCard title="Navbar example" of={NavbarStories.Example} snippets={navbarSnippets.Example} hideCustom />
+
+## Overview
+
+`baps-navbar` is a fully custom component — PrimeNG has no toolbar with this layout — built around one PrimeNG dependency, the `pRipple` directive on its two buttons.
 
 Anatomy: `[ logo | title | version ] [ menu button ] ─ stretch ─ [ actions ] [ mobile button ]`
 
@@ -38,46 +51,31 @@ The two brands render genuinely different bars, not two tints of one component:
 
 ## Examples
 
-### Playground
-
-<Canvas of={NavbarStories.Playground} />
-<Controls of={NavbarStories.Playground} />
+<DemoCard title="Playground" of={NavbarStories.Playground} controls />
 
 <BrandOnly brand="sampark">
 
-### Sampark
+<DemoCard title="Sampark" of={NavbarStories.Sampark} />
 
-<Canvas of={NavbarStories.Sampark} />
+<DemoCard title="Sampark Light Topbar" of={NavbarStories.SamparkLightTopbar} />
 
-### Sampark Light Topbar
+<DemoCard title="Sampark Topbar Themes" of={NavbarStories.SamparkTopbarThemes} />
 
-<Canvas of={NavbarStories.SamparkLightTopbar} />
+<DemoCard title="Sampark Menu States" of={NavbarStories.SamparkMenuStates} />
 
-### Sampark Topbar Themes
+<DemoCard title="Sampark Mobile" of={NavbarStories.SamparkMobile} />
 
-<Canvas of={NavbarStories.SamparkTopbarThemes} />
-
-### Sampark Menu States
-
-<Canvas of={NavbarStories.SamparkMenuStates} />
-
-### Sampark Mobile
-
-<Canvas of={NavbarStories.SamparkMobile} />
-
-### Sampark Fixed Shell
+<DemoCard title="Sampark Fixed Shell" of={NavbarStories.SamparkFixedShell}>
 
 `[fixed]="true"` pins the 50px bar to the top of the page. `menuButton="mobile"` shows the menu chevron below 768px only. In this example the frame holds the fixed bar.
 
-<Canvas of={NavbarStories.SamparkFixedShell} />
+</DemoCard>
 
 </BrandOnly>
 
 <BrandOnly brand="mybky">
 
-### My Bky
-
-<Canvas of={NavbarStories.MyBky} />
+<DemoCard title="My Bky" of={NavbarStories.MyBky} />
 
 </BrandOnly>
 
@@ -104,3 +102,5 @@ Inputs, outputs and their types, read from the component's own source.
 - Both the menu-toggle and mobile-toggle buttons are native `<button>`s with `aria-label` (reflecting open/closed: "Expand/Collapse menu", "Open/Close menu") and `aria-expanded` bound to their respective open state — correctly announced by assistive tech.
 - Decorative SVG icons (chevron, hamburger dots, logo wrapper) carry `aria-hidden="true"`.
 - The logo `<img>` uses `title` (or the literal string `'Logo'` if no title is set) as its `alt` text — if a real product name isn't passed via `title`, screen readers will announce the generic word "Logo" rather than anything meaningful.
+
+<PageNav />

@@ -79,6 +79,22 @@ export const Default: StoryObj<BapsPaginator> = {
   },
 };
 
+/** Use case: paging through a festival's volunteer list, 10 names at a time. */
+export const Example: StoryObj<BapsPaginator> = {
+  render: () => ({
+    template: `
+      <baps-paginator
+        [totalRecords]="86"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {first}-{last} of {totalRecords} volunteers"
+        [showFirstLastIcon]="false"
+      />
+    `,
+  }),
+};
+
 /**
  * Same strip under `brand="mybky"` (the input's own default) — 30×30 pill
  * nav/page buttons, filled Mono/100 active page, matching events-ui's

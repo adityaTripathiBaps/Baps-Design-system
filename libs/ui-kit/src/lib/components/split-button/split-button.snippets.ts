@@ -43,7 +43,39 @@ const ITEMS = [
   { label: 'Save as draft', command: () => {} },
 ];`;
 
+const EVENT_IMPORTS = `import { BapsSplitButton } from '@org/ui-kit-react';
+
+/* Replace the empty commands with your own handlers. */
+const EVENT_ITEMS = [
+  { label: 'Schedule for later', command: () => {} },
+  { label: 'Save as draft', command: () => {} },
+  { label: 'Preview', command: () => {} },
+];`;
+
 export const splitButtonSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: an event editor's publish action.
+  Example: {
+    primeng: `<!-- items: MenuItem[] = [{ label: 'Schedule for later' }, { label: 'Save as draft' }, { label: 'Preview' }] -->
+<baps-split-button label="Publish event" icon="pi pi-send" [model]="items" (clicked)="publish()" />`,
+    react: `${SETUP}
+
+${EVENT_IMPORTS}
+
+export function PublishSplit({ onPublish }) {
+  return <BapsSplitButton label="Publish event" icon="pi pi-send" model={EVENT_ITEMS} onClick={onPublish} />;
+}`,
+    next: `'use client';
+
+${SETUP}
+
+${EVENT_IMPORTS}
+
+/* 'use client': the menu opens on click and positions itself. */
+export default function PublishSplit({ onPublish }) {
+  return <BapsSplitButton label="Publish event" icon="pi pi-send" model={EVENT_ITEMS} onClick={onPublish} />;
+}`,
+  },
+
   // The controls story.
   Playground: {
     primeng: `<baps-split-button label="Save" [model]="items" />`,

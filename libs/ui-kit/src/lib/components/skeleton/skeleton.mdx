@@ -1,14 +1,24 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as SkeletonStories from './skeleton.stories';
 import { skeletonSnippets } from './skeleton.snippets';
 
 <Meta of={SkeletonStories} />
 
-# Skeleton
-
+<PageHeader title="Skeleton" copyOf={SkeletonStories.Default}>
 A placeholder block shown while real content loads. `baps-skeleton` wraps
 PrimeNG's `p-skeleton`.
+</PageHeader>
+
+<DemoCard title="Skeleton example" of={SkeletonStories.Example} snippets={skeletonSnippets.Example} hideCustom />
+
+## Overview
 
 <Canvas of={SkeletonStories.Default} sourceState="none" />
 
@@ -61,32 +71,13 @@ Inputs, outputs and their types, read from the component's own source.
 
 ## Examples
 
-### Circle
+<DemoCard centre title="Circle" of={SkeletonStories.Circle} snippets={skeletonSnippets.Circle} />
 
-<Canvas of={SkeletonStories.Circle} sourceState="none" />
+<DemoCard centre title="Static" of={SkeletonStories.Static} snippets={skeletonSnippets.Static} />
 
-<FrameworkTabs of={SkeletonStories.Circle} snippets={skeletonSnippets.Circle} />
+<DemoCard title="List item" of={SkeletonStories.ListItem} snippets={skeletonSnippets.ListItem} />
 
-### Static
-
-<Canvas of={SkeletonStories.Static} sourceState="none" />
-
-<FrameworkTabs of={SkeletonStories.Static} snippets={skeletonSnippets.Static} />
-
-### List item
-
-<Canvas of={SkeletonStories.ListItem} sourceState="none" />
-
-<FrameworkTabs
-  of={SkeletonStories.ListItem}
-  snippets={skeletonSnippets.ListItem}
-/>
-
-### Card
-
-<Canvas of={SkeletonStories.Card} sourceState="none" />
-
-<FrameworkTabs of={SkeletonStories.Card} snippets={skeletonSnippets.Card} />
+<DemoCard title="Card" of={SkeletonStories.Card} snippets={skeletonSnippets.Card} />
 
 ## Accessibility
 
@@ -113,3 +104,5 @@ There is **no interaction story** for this component, deliberately: a skeleton
 has no behaviour to exercise. Its coverage is visual — see the
 [visual baseline](/docs/guidelines-accessibility--docs) note on which suite
 owns which question.
+
+<PageNav />

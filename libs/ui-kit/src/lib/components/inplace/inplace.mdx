@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as InplaceStories from './inplace.stories';
@@ -6,9 +11,15 @@ import { inplaceSnippets } from './inplace.snippets';
 
 <Meta of={InplaceStories} />
 
-# Inplace
+<PageHeader title="Inplace" copyOf={InplaceStories.Playground}>
+`baps-inplace` shows a short read-only display that turns into its content on click, for example a value that becomes an input.
+</PageHeader>
 
-`baps-inplace` shows a short read-only display that turns into its content on click, for example a value that becomes an input. It wraps PrimeNG's `p-inplace` ([primeng.dev/inplace](https://primeng.dev/inplace)). The display picks up the brand's hover surface from the preset; the content is whatever kit components you put in it.
+<DemoCard centre title="Inplace example" of={InplaceStories.Example} snippets={inplaceSnippets.Example} hideCustom />
+
+## Overview
+
+It wraps PrimeNG's `p-inplace` ([primeng.dev/inplace](https://primeng.dev/inplace)). The display picks up the brand's hover surface from the preset; the content is whatever kit components you put in it.
 
 Use it for one value that people rarely change. A form with several fields reads better as a form.
 
@@ -26,41 +37,23 @@ Use it for one value that people rarely change. A form with several fields reads
 
 ## Examples
 
-### Playground
+<DemoCard centre controls title="Playground" of={InplaceStories.Playground} snippets={inplaceSnippets.Playground} />
 
-<Canvas of={InplaceStories.Playground} sourceState="none" />
+<DemoCard centre title="Basic" of={InplaceStories.Basic} snippets={inplaceSnippets.Basic} />
 
-<FrameworkTabs of={InplaceStories.Playground} snippets={inplaceSnippets.Playground} />
-
-<Controls of={InplaceStories.Playground} />
-
-### Basic
-
-<Canvas of={InplaceStories.Basic} />
-
-<FrameworkTabs of={InplaceStories.Basic} snippets={inplaceSnippets.Basic} />
-
-### Input
+<DemoCard centre title="Input" of={InplaceStories.Input} snippets={inplaceSnippets.Input}>
 
 The content template gets `closeCallback`; call it to show the display again.
 
-<Canvas of={InplaceStories.Input} />
+</DemoCard>
 
-<FrameworkTabs of={InplaceStories.Input} snippets={inplaceSnippets.Input} />
+<DemoCard centre title="Image" of={InplaceStories.Image} snippets={inplaceSnippets.Image} />
 
-### Image
-
-<Canvas of={InplaceStories.Image} />
-
-<FrameworkTabs of={InplaceStories.Image} snippets={inplaceSnippets.Image} />
-
-### Lazy
+<DemoCard centre title="Lazy" of={InplaceStories.Lazy} snippets={inplaceSnippets.Lazy}>
 
 `activated` fires when the content opens, so you can load it then.
 
-<Canvas of={InplaceStories.Lazy} />
-
-<FrameworkTabs of={InplaceStories.Lazy} snippets={inplaceSnippets.Lazy} />
+</DemoCard>
 
 ## Inputs and events
 
@@ -69,3 +62,5 @@ The content template gets `closeCallback`; call it to show the display again.
 ## Accessibility
 
 PrimeNG renders the display as a `role="button"` with `tabindex="0"`, so Enter opens it from the keyboard. Make the display text say what opens ("Edit name", not "Click here"). Move focus into the content when it opens (`autofocus` on the input) and give any icon-only close button an `ariaLabel`.
+
+<PageNav />

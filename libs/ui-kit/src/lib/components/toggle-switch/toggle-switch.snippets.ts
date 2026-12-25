@@ -106,6 +106,24 @@ const sw = (
 const ROW = 'display:flex; gap: 24px; align-items: center;';
 
 export const toggleSwitchSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: notification settings. No `custom`.
+  Example: {
+    primeng: `<div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
+  <baps-toggleswitch [(ngModel)]="reminders" label="Event reminders" />
+  <baps-toggleswitch [(ngModel)]="shifts" label="Seva shift changes" />
+  <baps-toggleswitch [(ngModel)]="newsletter" label="Weekly newsletter" />
+</div>`,
+    ...examples(
+      'Example',
+      `(
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'flex-start' }}>
+      <BapsToggleSwitch id="event-reminders" label="Event reminders" defaultChecked />
+      <BapsToggleSwitch id="shift-changes" label="Seva shift changes" defaultChecked />
+      <BapsToggleSwitch id="newsletter" label="Weekly newsletter" />
+    </div>
+  )`,
+    ),
+  },
   Playground: {
     custom: `  <label style="display:flex; flex-direction:column; gap:8px; align-items:center">
     Notifications

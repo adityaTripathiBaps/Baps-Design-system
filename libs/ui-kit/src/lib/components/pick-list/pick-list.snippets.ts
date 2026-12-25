@@ -168,7 +168,65 @@ const ITEM = `  <ng-template pTemplate="item" let-k>
     <small>{{ k.center }}</small>
   </ng-template>`;
 
+const EXAMPLE_REACT = `${setupFor('pick-list', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsPickList } from '@org/ui-kit-react';
+
+const KARYAKARS = [
+${KARYAKARS.map(([name, center], i) => `  { id: ${i + 1}, name: '${name}', center: '${center}' },`).join('\n')}
+];
+
+export function Example() {
+  const [source, setSource] = useState(KARYAKARS.slice(2));
+  const [target, setTarget] = useState(KARYAKARS.slice(0, 2));
+  return (
+    <BapsPickList
+      source={source}
+      onSourceChange={setSource}
+      target={target}
+      onTargetChange={setTarget}
+      dataKey="id"
+      filterBy="name"
+      dragdrop
+      sourceHeader="Available volunteers"
+      targetHeader="Parking seva"
+      sourceFilterPlaceholder="Search by name"
+      targetFilterPlaceholder="Search by name"
+      showSourceControls={false}
+      showTargetControls={false}
+      renderItem={(k) => (
+        <>
+          <span>{k.name}</span>
+          <small>{k.center}</small>
+        </>
+      )}
+    />
+  );
+}`;
+
 export const pickListSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    next: `'use client';\n\n${EXAMPLE_REACT.replace('export function Example()', 'export default function Example()')}`,
+    primeng: `<!-- source: volunteers not yet placed; target: the two already on parking -->
+<baps-pick-list
+  [(source)]="source"
+  [(target)]="target"
+  dataKey="id"
+  filterBy="name"
+  [dragdrop]="true"
+  sourceHeader="Available volunteers"
+  targetHeader="Parking seva"
+  sourceFilterPlaceholder="Search by name"
+  targetFilterPlaceholder="Search by name"
+  [showSourceControls]="false"
+  [showTargetControls]="false"
+>
+${ITEM}
+</baps-pick-list>`,
+    interactive: true,
+  },
   Basic: set(
     react('\n      dragdrop\n      responsive\n      breakpoint="900px"'),
     `<baps-pick-list

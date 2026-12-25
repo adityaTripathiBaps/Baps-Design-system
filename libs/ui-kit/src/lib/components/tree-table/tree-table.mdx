@@ -1,13 +1,23 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { PropsTable } from '@baps/docs-blocks';
+import {
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as TreeTableStories from './tree-table.stories';
+import { treeTableSnippets } from './tree-table.snippets';
 
 <Meta of={TreeTableStories} />
 
-# TreeTable
-
+<PageHeader title="TreeTable" copyOf={TreeTableStories.Default}>
 A table whose rows nest, for data that is a hierarchy rather than a list.
 `baps-tree-table` wraps PrimeNG's `p-treetable`.
+</PageHeader>
+
+<DemoCard title="TreeTable example" of={TreeTableStories.Example} snippets={treeTableSnippets.Example} />
+
+## Overview
 
 <Canvas of={TreeTableStories.Default} />
 
@@ -87,13 +97,9 @@ Inputs, outputs and their types, read from the component's own source.
 
 ## Examples
 
-### Empty
+<DemoCard title="Empty" of={TreeTableStories.Empty} />
 
-<Canvas of={TreeTableStories.Empty} />
-
-### Loading
-
-<Canvas of={TreeTableStories.Loading} />
+<DemoCard title="Loading" of={TreeTableStories.Loading} />
 
 ## Accessibility
 
@@ -108,3 +114,5 @@ Inputs, outputs and their types, read from the component's own source.
 - Loading state: put `aria-busy` on the region rather than announcing the
   placeholder rows — see
   [Guidelines/Accessibility](/docs/guidelines-accessibility--docs).
+
+<PageNav />

@@ -37,6 +37,67 @@ export type { SnippetSet };
 const SETUP = setupFor('accordion', true);
 
 export const accordionSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: a shibir FAQ, one answer open at a time.
+  Example: {
+    primeng: `<div style="width: 452px">
+  <baps-accordion value="parking">
+    <baps-accordion-panel value="parking" label="Where do I park?">
+      <div style="margin: 0; padding: 0 var(--space-2) var(--space-2); font-size: var(--font-size-sm); line-height: var(--font-line-height-normal)">Use the north car park on Mandir Road. Volunteers guide you from the gate.</div>
+    </baps-accordion-panel>
+    <baps-accordion-panel value="bring" label="What should I bring?">
+      <div style="margin: 0; padding: 0 var(--space-2) var(--space-2); font-size: var(--font-size-sm); line-height: var(--font-line-height-normal)">A water bottle, a notebook and your registration QR code.</div>
+    </baps-accordion-panel>
+    <baps-accordion-panel value="children" label="Can my children attend?">
+      <div style="margin: 0; padding: 0 var(--space-2) var(--space-2); font-size: var(--font-size-sm); line-height: var(--font-line-height-normal)">Yes. Bal Sabha runs alongside every session for ages 5 to 12.</div>
+    </baps-accordion-panel>
+  </baps-accordion>
+</div>`,
+    react: `${SETUP}
+
+import { BapsAccordion, BapsAccordionPanel } from '@org/ui-kit-react';
+
+export function AccordionExample() {
+  return (
+    <div style={{ width: 452 }}>
+      <BapsAccordion defaultValue="parking">
+        <BapsAccordionPanel value="parking" label="Where do I park?">
+          <div style={{ margin: 0, padding: '0 var(--space-2) var(--space-2)', fontSize: 'var(--font-size-sm)', lineHeight: 'var(--font-line-height-normal)' }}>Use the north car park on Mandir Road. Volunteers guide you from the gate.</div>
+        </BapsAccordionPanel>
+        <BapsAccordionPanel value="bring" label="What should I bring?">
+          <div style={{ margin: 0, padding: '0 var(--space-2) var(--space-2)', fontSize: 'var(--font-size-sm)', lineHeight: 'var(--font-line-height-normal)' }}>A water bottle, a notebook and your registration QR code.</div>
+        </BapsAccordionPanel>
+        <BapsAccordionPanel value="children" label="Can my children attend?">
+          <div style={{ margin: 0, padding: '0 var(--space-2) var(--space-2)', fontSize: 'var(--font-size-sm)', lineHeight: 'var(--font-line-height-normal)' }}>Yes. Bal Sabha runs alongside every session for ages 5 to 12.</div>
+        </BapsAccordionPanel>
+      </BapsAccordion>
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+import { BapsAccordion, BapsAccordionPanel } from '@org/ui-kit-react';
+
+export default function AccordionExample() {
+  return (
+    <div style={{ width: 452 }}>
+      <BapsAccordion defaultValue="parking">
+        <BapsAccordionPanel value="parking" label="Where do I park?">
+          <div style={{ margin: 0, padding: '0 var(--space-2) var(--space-2)', fontSize: 'var(--font-size-sm)', lineHeight: 'var(--font-line-height-normal)' }}>Use the north car park on Mandir Road. Volunteers guide you from the gate.</div>
+        </BapsAccordionPanel>
+        <BapsAccordionPanel value="bring" label="What should I bring?">
+          <div style={{ margin: 0, padding: '0 var(--space-2) var(--space-2)', fontSize: 'var(--font-size-sm)', lineHeight: 'var(--font-line-height-normal)' }}>A water bottle, a notebook and your registration QR code.</div>
+        </BapsAccordionPanel>
+        <BapsAccordionPanel value="children" label="Can my children attend?">
+          <div style={{ margin: 0, padding: '0 var(--space-2) var(--space-2)', fontSize: 'var(--font-size-sm)', lineHeight: 'var(--font-line-height-normal)' }}>Yes. Bal Sabha runs alongside every session for ages 5 to 12.</div>
+        </BapsAccordionPanel>
+      </BapsAccordion>
+    </div>
+  );
+}`,
+  },
+
   // The reason the component exists: the Sampark filter panel, where each
   // section holds a real control rather than text.
   //

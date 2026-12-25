@@ -25,6 +25,37 @@ export const Playground: Story = {
   render: (args) => ({ props: { ...args, lines: LINES }, template: `<baps-scrollpanel [step]="step" ${box}>${body}</baps-scrollpanel>` }),
 };
 
+const AGENDA = [
+  { time: '6:00 AM', what: 'Mangla aarti' },
+  { time: '7:00 AM', what: 'Breakfast' },
+  { time: '8:00 AM', what: 'Morning sabha' },
+  { time: '10:00 AM', what: 'Group discussions' },
+  { time: '12:30 PM', what: 'Lunch' },
+  { time: '2:00 PM', what: 'Seva in teams' },
+  { time: '4:00 PM', what: 'Sports' },
+  { time: '6:00 PM', what: 'Evening aarti' },
+  { time: '7:00 PM', what: 'Dinner' },
+  { time: '8:00 PM', what: 'Closing sabha' },
+];
+
+/**
+ * A day's shibir schedule on an event page: the list is longer than the
+ * card, so it scrolls inside a fixed height and the page around it stays put.
+ */
+export const Example: Story = {
+  render: () => ({
+    props: { agenda: AGENDA },
+    template: `<div style="display:grid;gap:var(--space-2);width:100%;max-width:28rem">
+      <strong>Schedule for 3 May</strong>
+      <baps-scrollpanel ${box}>
+        @for (a of agenda; track a.time) {
+          <div style="display:flex;gap:var(--space-3);margin:0 0 var(--space-3)"><span style="min-width:5rem">{{ a.time }}</span><span>{{ a.what }}</span></div>
+        }
+      </baps-scrollpanel>
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": a fixed-height area with the thin scrollbar. */
 export const Basic: Story = {
   args: { step: 5 },

@@ -42,6 +42,27 @@ export default function ${name}() {
 });
 
 export const formFieldSnippets: Record<string, SnippetSet> = {
+  Example: {
+    primeng: `<label for="name">Full name</label>
+<input id="name" bapsInputText [(ngModel)]="name" autocomplete="name" />
+
+<label for="phone">Mobile number</label>
+<input id="phone" bapsInputText type="tel" [(ngModel)]="phone" autocomplete="tel" aria-describedby="phone-help" />
+<baps-message id="phone-help" severity="info" variant="simple" size="small">We text shift reminders to this number.</baps-message>`,
+    ...examples(
+      'VolunteerContact',
+      `<>
+      <label htmlFor="name">Full name</label>
+      <BapsInputText id="name" autoComplete="name" />
+
+      <label htmlFor="phone">Mobile number</label>
+      <BapsInputText id="phone" type="tel" autoComplete="tel" aria-describedby="phone-help" />
+      <BapsMessage id="phone-help" severity="info" variant="simple" size="small">
+        We text shift reminders to this number.
+      </BapsMessage>
+    </>`,
+    ),
+  },
   Playground: {
     primeng: `<label for="email">Email</label>
 <input id="email" bapsInputText placeholder="you@baps.dev" aria-describedby="email-help" />

@@ -50,6 +50,19 @@ type Story = StoryObj<BapsInputOtp>;
 
 export const Playground: Story = {};
 
+/** Use case: confirming a member's mobile number with the 4-digit code sent by SMS. */
+export const Example: Story = {
+  render: () => ({
+    props: { code: '' },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <label for="otp-example">Enter the code sent to +91 98765 43210</label>
+        <baps-input-otp inputId="otp-example" [length]="4" [(ngModel)]="code" />
+      </div>
+    `,
+  }),
+};
+
 /**
  * Every Figma state, 4 and 6 digits, with the label and hint composed around
  * the field the way a Sampark form does it. Hover and focus are live: point at

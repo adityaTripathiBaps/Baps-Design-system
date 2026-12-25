@@ -29,7 +29,39 @@ export default function ${name}() {
 }`,
 });
 
+const EXAMPLE_BODY = `const [tags, setTags] = useState(['Yuva', 'Outdoor']);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--space-1)', maxWidth: '24rem' }}>
+      <span>Event tags</span>
+      <BapsChipsInput value={tags} onChange={setTags} placeholder="Add a tag" separator="," />
+    </div>
+  );`;
+
 export const chipsInputSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: tagging a new event.
+  Example: {
+    primeng: `<div style="display:grid; gap:var(--space-1); max-width:24rem">
+  <span id="event-tags-label">Event tags</span>
+  <baps-chips-input
+    aria-labelledby="event-tags-label"
+    [(ngModel)]="tags"
+    placeholder="Add a tag"
+    separator=","
+  />
+</div>`,
+    react: `${SETUP}
+
+export function EventTags() {
+  ${EXAMPLE_BODY}
+}`,
+    next: `'use client';
+
+${SETUP}
+
+export default function EventTags() {
+  ${EXAMPLE_BODY}
+}`,
+  },
   Default: {
     primeng: `<span id="skills-label">Skills</span>
   <baps-chips-input

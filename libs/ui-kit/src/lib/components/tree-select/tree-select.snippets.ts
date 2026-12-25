@@ -40,7 +40,41 @@ export function Example() {
 const next = (source: string) =>
   `'use client';\n\n${source.replace('export function Example()', 'export default function Example()')}`;
 
+const EXAMPLE_REACT = `${SETUP}
+
+export function Example() {
+  return (
+    <div style={{ maxWidth: '20rem', display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <span id="host-centre-label">Host centre</span>
+      <BapsTreeSelect
+        ariaLabelledBy="host-centre-label"
+        placeholder="Choose a centre"
+        options={regions}
+        filter
+        filterPlaceholder="Search centres"
+      />
+    </div>
+  );
+}`;
+
 export const treeSelectSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: the host centre field on an event form.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<div style="max-width: 20rem; display: flex; flex-direction: column; gap: 8px">
+  <span id="host-centre-label">Host centre</span>
+  <baps-tree-select
+    appendTo="body"
+    ariaLabelledBy="host-centre-label"
+    placeholder="Choose a centre"
+    [options]="regions"
+    [(ngModel)]="hostCentre"
+    [filter]="true"
+    filterPlaceholder="Search centres"
+  />
+</div>`,
+  },
   Default: {
     react: component('placeholder="Select a location"'),
     next: next(component('placeholder="Select a location"')),

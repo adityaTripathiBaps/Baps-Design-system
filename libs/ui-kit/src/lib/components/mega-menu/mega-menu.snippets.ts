@@ -70,7 +70,44 @@ export function Example() {
   );
 }`;
 
+const EVENT_MODEL = `[
+  {
+    label: 'Events',
+    icon: 'pi pi-calendar',
+    items: [
+      [{ label: 'Upcoming', items: [{ label: 'Diwali celebration' }, { label: 'Annakut' }, { label: 'Youth convention' }] }],
+      [{ label: 'By type', items: [{ label: 'Weekly sabha' }, { label: 'Workshops' }, { label: 'Retreats' }] }],
+    ],
+  },
+  {
+    label: 'Seva',
+    icon: 'pi pi-heart',
+    items: [
+      [{ label: 'Volunteer', items: [{ label: 'Sign up for seva' }, { label: 'My shifts' }] }],
+      [{ label: 'Give', items: [{ label: 'Annadan seva' }, { label: 'Mandir fund' }] }],
+    ],
+  },
+];`;
+
+const EXAMPLE_REACT = `${setupFor('mega-menu', false, '@org/ui-kit-react/styles')}
+
+import { BapsMegaMenu, type BapsMegaMenuItem } from '@org/ui-kit-react';
+
+// Each inner array is a column; each column holds groups.
+const items: BapsMegaMenuItem[] = ${EVENT_MODEL}
+
+export function Example() {
+  return <BapsMegaMenu model={items} ariaLabel="Site" />;
+}`;
+
 export const megaMenuSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<baps-mega-menu [model]="items" ariaLabel="Site" />
+
+// items: MegaMenuItem[] = ${EVENT_MODEL}`,
+  },
   Playground: {
     react: BASIC_REACT,
     next: next(BASIC_REACT),

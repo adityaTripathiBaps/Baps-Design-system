@@ -44,6 +44,21 @@ export const inputGroupSnippets: Record<string, SnippetSet> = {
     </BapsInputGroup>`,
     ),
   },
+  Example: {
+    primeng: `<div style="width:240px">
+  <baps-input-group prefix="₹" suffix="per guest">
+    <input bapsInputText type="number" aria-label="Registration fee" />
+  </baps-input-group>
+</div>`,
+    ...examples(
+      'EventFeeInputGroup',
+      `<div style={{ width: 240 }}>
+      <BapsInputGroup prefix="₹" suffix="per guest">
+        <BapsInputText type="number" aria-label="Registration fee" />
+      </BapsInputGroup>
+    </div>`,
+    ),
+  },
   SuffixOnly: {
     primeng: `<baps-input-group suffix="kg">
   <input bapsInputText type="number" aria-label="Weight" />

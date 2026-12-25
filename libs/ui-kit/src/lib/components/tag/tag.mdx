@@ -1,13 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as TagStories from './tag.stories';
 import { tagSnippets } from './tag.snippets';
 
 <Meta of={TagStories} />
 
-# Tag
+<PageHeader title="Tag" copyOf={TagStories.Playground}>
+A labelled status or category chip — event status, member group, role code.
+</PageHeader>
 
-A labelled status or category chip — event status, member group, role code. The BAPS wrapper (`baps-tag`) wraps PrimeNG's `p-tag` and applies the MyBKY "Badge" spec from Figma (node 22465:95582): pill radius, Inter 500, a 1px tinted border with a hover ring, four sizes and a disabled state. Severity fills come from the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`); the border, hover, size and disabled rules live in the wrapper against the `--tag-mybky-*` CSS variables.
+<DemoCard title="Tag example" of={TagStories.Example} snippets={tagSnippets.Example} hideCustom />
+
+## Overview
+
+The BAPS wrapper (`baps-tag`) wraps PrimeNG's `p-tag` and applies the MyBKY "Badge" spec from Figma (node 22465:95582): pill radius, Inter 500, a 1px tinted border with a hover ring, four sizes and a disabled state. Severity fills come from the `MyBky` preset (`libs/ui-kit/src/lib/theme/baps.theme.ts`); the border, hover, size and disabled rules live in the wrapper against the `--tag-mybky-*` CSS variables.
 
 ## Usage
 
@@ -30,59 +43,29 @@ A labelled status or category chip — event status, member group, role code. Th
 
 ## Examples
 
-### Playground
+<DemoCard title="Playground" of={TagStories.Playground} controls snippets={tagSnippets.Playground} />
 
-<Canvas of={TagStories.Playground} sourceState="none" />
+<DemoCard title="Severities" of={TagStories.Severities} snippets={tagSnippets.Severities} />
 
-<Controls of={TagStories.Playground} />
-
-<FrameworkTabs of={TagStories.Playground} snippets={tagSnippets.Playground} />
-
-### Severities
-
-<Canvas of={TagStories.Severities} sourceState="none" />
-
-<FrameworkTabs of={TagStories.Severities} snippets={tagSnippets.Severities} />
-
-### Sizes
-
-<Canvas of={TagStories.Sizes} sourceState="none" />
-
-<FrameworkTabs of={TagStories.Sizes} snippets={tagSnippets.Sizes} />
+<DemoCard title="Sizes" of={TagStories.Sizes} snippets={tagSnippets.Sizes} />
 
 <BrandOnly brand="sampark">
 
-### Sampark Severities
+<DemoCard title="Sampark Severities" of={TagStories.SamparkSeverities} snippets={tagSnippets.SamparkSeverities} />
 
-<Canvas of={TagStories.SamparkSeverities} sourceState="none" />
-
-<FrameworkTabs
-  of={TagStories.SamparkSeverities}
-  snippets={tagSnippets.SamparkSeverities}
-/>
-
-### Sampark Sizes
-
-<Canvas of={TagStories.SamparkSizes} sourceState="none" />
-
-<FrameworkTabs
-  of={TagStories.SamparkSizes}
-  snippets={tagSnippets.SamparkSizes}
-/>
+<DemoCard title="Sampark Sizes" of={TagStories.SamparkSizes} snippets={tagSnippets.SamparkSizes} />
 
 </BrandOnly>
 
-### Chevron
+<DemoCard title="Chevron" of={TagStories.ChevronAxis} snippets={tagSnippets.ChevronAxis}>
 
 A decorative disclosure caret after the label — 8px at `xs`, 10px at `s`, 12px
 at `l`. Not interactive and not announced, so it hints that something opens
 without claiming to be the control that opens it.
 
-<Canvas of={TagStories.ChevronAxis} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={TagStories.ChevronAxis} snippets={tagSnippets.ChevronAxis} />
-
-### Trailing Action
+<DemoCard title="Trailing Action" of={TagStories.TrailingActionAxis} snippets={tagSnippets.TrailingActionAxis} hideCustom>
 
 A real `<button>` with its own hover plate and an `actionClick` output — not a
 decorative glyph. Figma names the frame "Badge Hover Action" and draws a
@@ -90,73 +73,38 @@ diagonal arrow rather than a cross, which is why the input is `action` and not
 `removable`. `actionLabel` has no default: the button carries no text, so
 without one it is announced as nothing.
 
-<Canvas of={TagStories.TrailingActionAxis} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs
-  of={TagStories.TrailingActionAxis}
-  snippets={tagSnippets.TrailingActionAxis}
-  hideCustom
-/>
-
-### Icon Only
+<DemoCard title="Icon Only" of={TagStories.IconOnlyAxis} snippets={tagSnippets.IconOnlyAxis}>
 
 Figma's `Text=False` column: a square icon box (20 / 22 / 28), not a chip
 collapsed to its icon. Chevron-only and icon + chevron grow past the square.
 
-<Canvas of={TagStories.IconOnlyAxis} sourceState="none" />
-
-<FrameworkTabs
-  of={TagStories.IconOnlyAxis}
-  snippets={tagSnippets.IconOnlyAxis}
-/>
+</DemoCard>
 
 <BrandOnly brand="comparison">
 
-### Chevron — both brands
+<DemoCard title="Chevron — both brands" of={TagStories.Chevron} snippets={tagSnippets.Chevron}>
 
 The same axis with one tag pinned to Sampark beside the brand-following ones.
 Shown only with the **Comparison** toolbar toggle on, since it renders two
 brands at once.
 
-<Canvas of={TagStories.Chevron} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={TagStories.Chevron} snippets={tagSnippets.Chevron} />
+<DemoCard title="Trailing Action — both brands" of={TagStories.TrailingAction} snippets={tagSnippets.TrailingAction} hideCustom />
 
-### Trailing Action — both brands
-
-<Canvas of={TagStories.TrailingAction} sourceState="none" />
-
-<FrameworkTabs
-  of={TagStories.TrailingAction}
-  snippets={tagSnippets.TrailingAction}
-  hideCustom
-/>
-
-### Icon Only — both brands
-
-<Canvas of={TagStories.IconOnly} sourceState="none" />
-
-<FrameworkTabs of={TagStories.IconOnly} snippets={tagSnippets.IconOnly} />
+<DemoCard title="Icon Only — both brands" of={TagStories.IconOnly} snippets={tagSnippets.IconOnly} />
 
 </BrandOnly>
 
-### With Icon
+<DemoCard title="With Icon" of={TagStories.WithIcon} snippets={tagSnippets.WithIcon} />
 
-<Canvas of={TagStories.WithIcon} sourceState="none" />
-
-<FrameworkTabs of={TagStories.WithIcon} snippets={tagSnippets.WithIcon} />
-
-### Full Matrix
+<DemoCard title="Full Matrix" of={TagStories.FullMatrix} snippets={tagSnippets.FullMatrix} hideCustom>
 
 Every severity crossed with all four size steps and content treatments.
 
-<Canvas of={TagStories.FullMatrix} sourceState="none" />
-
-<FrameworkTabs
-  of={TagStories.FullMatrix}
-  snippets={tagSnippets.FullMatrix}
-  hideCustom
-/>
+</DemoCard>
 
 ## API
 
@@ -193,3 +141,5 @@ Beyond that trio:
 - A tag is announced by its text — keep the value short and meaningful ("Draft", "Registered"), not decorative.
 - Don't rely on the fill color alone to convey status; the label text must carry the meaning on its own.
 - Disabled tags remain readable (distinct fill, not an opacity dim) and drop pointer events.
+
+<PageNav />

@@ -1,14 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 
 import * as InputMaskStories from './input-mask.stories';
 import { inputMaskSnippets } from './input-mask.snippets';
 
 <Meta of={InputMaskStories} />
 
-# InputMask
+<PageHeader title="InputMask" copyOf={InputMaskStories.Playground}>
+`baps-input-mask` takes input in a fixed format: a phone number, a date, a serial number.
+</PageHeader>
 
-`baps-input-mask` takes input in a fixed format: a phone number, a date, a serial number. It wraps PrimeNG's `p-inputmask` ([primeng.dev/inputmask](https://primeng.dev/inputmask)). The inner field is a `pInputText`, so it is the kit input in both brands (MyBKY 36px pill, Sampark 32px with a 4px radius), sizes included. React and Next use `BapsInputMask` from `@org/ui-kit-react`: PrimeNG's mask engine on the same markup and stylesheets, with `value` / `onValueChange` and `onComplete`.
+<DemoCard title="InputMask example" of={InputMaskStories.Example} snippets={inputMaskSnippets.Example} />
+
+## Overview
+
+It wraps PrimeNG's `p-inputmask` ([primeng.dev/inputmask](https://primeng.dev/inputmask)). The inner field is a `pInputText`, so it is the kit input in both brands (MyBKY 36px pill, Sampark 32px with a 4px radius), sizes included. React and Next use `BapsInputMask` from `@org/ui-kit-react`: PrimeNG's mask engine on the same markup and stylesheets, with `value` / `onValueChange` and `onComplete`.
 
 ## Usage
 
@@ -21,93 +32,47 @@ In `mask`, `9` is a digit, `a` a letter (`characterPattern` changes which), `*` 
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={InputMaskStories.Playground} snippets={inputMaskSnippets.Playground} />
 
-<Canvas of={InputMaskStories.Playground} sourceState="none" />
+<DemoCard title="Basic" of={InputMaskStories.Basic} snippets={inputMaskSnippets.Basic} />
 
-<FrameworkTabs of={InputMaskStories.Playground} snippets={inputMaskSnippets.Playground} />
+<DemoCard title="Mask" of={InputMaskStories.Mask} snippets={inputMaskSnippets.Mask} />
 
-<Controls of={InputMaskStories.Playground} />
-
-### Basic
-
-<Canvas of={InputMaskStories.Basic} sourceState="none" />
-
-<FrameworkTabs of={InputMaskStories.Basic} snippets={inputMaskSnippets.Basic} />
-
-### Mask
-
-<Canvas of={InputMaskStories.Mask} sourceState="none" />
-
-<FrameworkTabs of={InputMaskStories.Mask} snippets={inputMaskSnippets.Mask} />
-
-### Optional
+<DemoCard title="Optional" of={InputMaskStories.Optional} snippets={inputMaskSnippets.Optional}>
 
 Everything after `?` may be left empty.
 
-<Canvas of={InputMaskStories.Optional} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={InputMaskStories.Optional} snippets={inputMaskSnippets.Optional} />
+<DemoCard title="SlotChar" of={InputMaskStories.SlotChar} snippets={inputMaskSnippets.SlotChar} />
 
-### SlotChar
+<DemoCard title="Filled" of={InputMaskStories.Filled} snippets={inputMaskSnippets.Filled} />
 
-<Canvas of={InputMaskStories.SlotChar} sourceState="none" />
+<DemoCard title="Float label" of={InputMaskStories.FloatLabel} snippets={inputMaskSnippets.FloatLabel} />
 
-<FrameworkTabs of={InputMaskStories.SlotChar} snippets={inputMaskSnippets.SlotChar} />
+<DemoCard title="Ifta label" of={InputMaskStories.IftaLabel} snippets={inputMaskSnippets.IftaLabel} />
 
-### Filled
+<DemoCard title="Sizes" of={InputMaskStories.Sizes} snippets={inputMaskSnippets.Sizes} />
 
-<Canvas of={InputMaskStories.Filled} sourceState="none" />
-
-<FrameworkTabs of={InputMaskStories.Filled} snippets={inputMaskSnippets.Filled} />
-
-### Float label
-
-<Canvas of={InputMaskStories.FloatLabel} sourceState="none" />
-
-<FrameworkTabs of={InputMaskStories.FloatLabel} snippets={inputMaskSnippets.FloatLabel} />
-
-### Ifta label
-
-<Canvas of={InputMaskStories.IftaLabel} sourceState="none" />
-
-<FrameworkTabs of={InputMaskStories.IftaLabel} snippets={inputMaskSnippets.IftaLabel} />
-
-### Sizes
-
-<Canvas of={InputMaskStories.Sizes} sourceState="none" />
-
-<FrameworkTabs of={InputMaskStories.Sizes} snippets={inputMaskSnippets.Sizes} />
-
-### Invalid
+<DemoCard title="Invalid" of={InputMaskStories.Invalid} snippets={inputMaskSnippets.Invalid}>
 
 Left unset, `invalid` on a Sampark field follows its form control (invalid and touched or dirty).
 
-<Canvas of={InputMaskStories.Invalid} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={InputMaskStories.Invalid} snippets={inputMaskSnippets.Invalid} />
+<DemoCard title="Disabled" of={InputMaskStories.Disabled} snippets={inputMaskSnippets.Disabled} />
 
-### Disabled
-
-<Canvas of={InputMaskStories.Disabled} sourceState="none" />
-
-<FrameworkTabs of={InputMaskStories.Disabled} snippets={inputMaskSnippets.Disabled} />
-
-### Show clear
+<DemoCard title="Show clear" of={InputMaskStories.ShowClear} snippets={inputMaskSnippets.ShowClear}>
 
 `showClear` puts a clear icon at the end of a filled field, in the kit clear colour and size used by `baps-select`.
 
-<Canvas of={InputMaskStories.ShowClear} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={InputMaskStories.ShowClear} snippets={inputMaskSnippets.ShowClear} />
-
-### Reactive form
+<DemoCard title="Reactive form" of={InputMaskStories.ReactiveForm} snippets={inputMaskSnippets.ReactiveForm}>
 
 `completed` fires once every required slot is filled.
 
-<Canvas of={InputMaskStories.ReactiveForm} sourceState="none" />
-
-<FrameworkTabs of={InputMaskStories.ReactiveForm} snippets={inputMaskSnippets.ReactiveForm} />
+</DemoCard>
 
 ## Events
 
@@ -118,3 +83,5 @@ Left unset, `invalid` on a Sampark field follows its form control (invalid and t
 ## Accessibility
 
 Name the field with a `<label for>` and `inputId`, or `ariaLabel`. Show the expected format in the label or the placeholder: the slots alone do not say what goes in them.
+
+<PageNav />

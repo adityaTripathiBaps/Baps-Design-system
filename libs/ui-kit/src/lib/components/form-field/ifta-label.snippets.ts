@@ -18,6 +18,38 @@ import { useState } from 'react';
 import { ${names} } from '@org/ui-kit-react';`;
 
 export const iftaLabelSnippets: Record<string, SnippetSet> = {
+  Example: set(
+    `${setup('BapsIftaLabel, BapsInputText, BapsSelect')}
+
+const centres = ['Robbinsville', 'Edison', 'Atlanta'].map((centre) => ({ label: centre, value: centre }));
+
+export function Example() {
+  const [name, setName] = useState('');
+  const [centre, setCentre] = useState<string | null>('Robbinsville');
+  return (
+    <div style={{ display: 'flex', gap: 'var(--space-3)', flexWrap: 'wrap' }}>
+      <BapsIftaLabel style={{ display: 'block', width: '14rem' }}>
+        <BapsInputText id="ifta-ex-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
+        <label htmlFor="ifta-ex-name">Volunteer name</label>
+      </BapsIftaLabel>
+      <BapsIftaLabel style={{ display: 'block', width: '14rem' }}>
+        <BapsSelect inputId="ifta-ex-centre" ariaLabel="Centre" options={centres} value={centre} onValueChange={(next) => setCentre(next)} />
+        <label htmlFor="ifta-ex-centre">Centre</label>
+      </BapsIftaLabel>
+    </div>
+  );
+}`,
+    `<div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+  <baps-iftalabel style="display:block;width:14rem">
+    <input bapsInputText id="ifta-ex-name" [(ngModel)]="name" autocomplete="off" />
+    <label for="ifta-ex-name">Volunteer name</label>
+  </baps-iftalabel>
+  <baps-iftalabel style="display:block;width:14rem">
+    <baps-select inputId="ifta-ex-centre" [options]="centres" [(ngModel)]="centre" />
+    <label for="ifta-ex-centre">Centre</label>
+  </baps-iftalabel>
+</div>`,
+  ),
   Playground: set(
     `${setup('BapsIftaLabel, BapsInputText')}
 

@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as ButtonGroupStories from './button-group.stories';
@@ -6,9 +11,20 @@ import { buttonGroupSnippets } from './button-group.snippets';
 
 <Meta of={ButtonGroupStories} />
 
-# ButtonGroup
+<PageHeader title="ButtonGroup" copyOf={ButtonGroupStories.Playground}>
+`baps-button-group` joins related `baps-button`s into one bar: shared inner edges, rounded outer corners.
+</PageHeader>
 
-`baps-button-group` joins related `baps-button`s into one bar: shared inner edges, rounded outer corners. It wraps PrimeNG's `p-buttongroup` ([primeng.dev/button#buttongroup](https://primeng.dev/button#buttongroup)).
+<DemoCard
+  title="ButtonGroup example"
+  of={ButtonGroupStories.Example}
+  snippets={buttonGroupSnippets.Example}
+  hideCustom
+/>
+
+## Overview
+
+It wraps PrimeNG's `p-buttongroup` ([primeng.dev/button#buttongroup](https://primeng.dev/button#buttongroup)).
 
 Use it for a few actions on the same thing. For one choice out of several, use `baps-segmented` (PrimeNG SelectButton) instead, which keeps the selected state.
 
@@ -26,44 +42,23 @@ Put `baps-button`s directly inside the tag. Wrapping them in another element bre
 
 ## Examples
 
-### Playground
-
-<Canvas of={ButtonGroupStories.Playground} sourceState="none" />
-
-<FrameworkTabs
-  of={ButtonGroupStories.Playground}
-  snippets={buttonGroupSnippets.Playground}
-/>
-
 The controls below are not inputs of `baps-button-group`: the Playground passes them to every `baps-button` in the bar.
 
 <Controls of={ButtonGroupStories.Playground} />
 
-### Basic
+<DemoCard title="Playground" of={ButtonGroupStories.Playground} snippets={buttonGroupSnippets.Playground} />
 
-<Canvas of={ButtonGroupStories.Basic} />
+<DemoCard title="Basic" of={ButtonGroupStories.Basic} snippets={buttonGroupSnippets.Basic} />
 
-<FrameworkTabs of={ButtonGroupStories.Basic} snippets={buttonGroupSnippets.Basic} />
+<DemoCard title="Outlined" of={ButtonGroupStories.Outlined} snippets={buttonGroupSnippets.Outlined} />
 
-### Outlined
+<DemoCard centre title="MyBKY skin" of={ButtonGroupStories.MyBKYSkin} snippets={buttonGroupSnippets.MyBKYSkin} />
 
-<Canvas of={ButtonGroupStories.Outlined} />
-
-<FrameworkTabs of={ButtonGroupStories.Outlined} snippets={buttonGroupSnippets.Outlined} />
-
-### MyBKY skin
-
-<Canvas of={ButtonGroupStories.MyBKYSkin} />
-
-<FrameworkTabs of={ButtonGroupStories.MyBKYSkin} snippets={buttonGroupSnippets.MyBKYSkin} />
-
-### Sampark skin
+<DemoCard centre title="Sampark skin" of={ButtonGroupStories.SamparkSkin} snippets={buttonGroupSnippets.SamparkSkin}>
 
 `brand="sampark"` goes on each `baps-button`; the group itself has no brand.
 
-<Canvas of={ButtonGroupStories.SamparkSkin} />
-
-<FrameworkTabs of={ButtonGroupStories.SamparkSkin} snippets={buttonGroupSnippets.SamparkSkin} />
+</DemoCard>
 
 ## Inputs
 
@@ -72,3 +67,5 @@ None. Size, severity, brand and state are set on each `baps-button`.
 ## Accessibility
 
 PrimeNG renders the bar as `role="group"`. Each button keeps its own label; an icon-only button needs `ariaLabel`.
+
+<PageNav />

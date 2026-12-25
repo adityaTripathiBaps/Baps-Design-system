@@ -44,6 +44,18 @@ export const Playground: Story = {
   }),
 };
 
+/** RSVP on an event card: one press marks the member as attending, another takes it back. */
+export const Example: Story = {
+  render: () => ({
+    props: { attending: false },
+    template: `<div style="${row}">
+      <span>Yuva Sabha, 3 May 2026 at 4:00 PM</span>
+      <baps-toggle-button [(ngModel)]="attending" onLabel="Attending" offLabel="Mark attending"
+        onIcon="pi pi-check" offIcon="pi pi-calendar-plus" />
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic". */
 export const Basic: Story = {
   render: () => ({

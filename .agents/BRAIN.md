@@ -343,10 +343,21 @@ Blocked on design, not on implementation. Never invent these.
   | reference value | closest token today | gap |
   | --- | --- | --- |
   | frame radius 20px | `--radius-mybky-md` 8px (largest non-pill) | no `lg`/`xl` radius step |
-  | frame min-height 320px | none | no sizing/dimension tokens at all |
+  | frame min-height 320px | `calc(var(--space-16) * 5)` | no sizing/dimension tokens at all |
+  | page container 1280px (2026-12-24) | literal `1280px` on `.sbdocs-content` | no layout-width token |
 
-  The frame uses `--radius-mybky-md` and no min-height until design decides
-  whether these become tokens (and whether Sampark gets its own docs radius).
+  The frame uses `--radius-mybky-md`. The min-height is space-ramp arithmetic
+  and the container is a literal until design decides whether these become
+  tokens (and whether Sampark gets its own docs radius).
+- **Featured icon: one contrast gap, one missing size step** (2026-12-21,
+  `baps-featured-icon`). (a) Sampark has no warning step darker than
+  `warning-80` #e08705: the icon measures 2.53:1 on `warning-10` (light
+  theme) and 2.75:1 under white (dark theme), under the 3:1 a meaningful
+  graphic needs. Every other severity passes in both brands and both
+  schemes. (b) The space ramp has `--space-12` (3rem) and `--space-16` but
+  no 3.5rem step, so the xl box is a literal. sm/md/lg use `--space-8/10/12`
+  and the outline rings `--border-width-2`. Both gaps are marked in
+  `_featured-icon.scss`; the docs page states (a).
 
 - **An indeterminate progress bar still advertises a position.** PrimeNG puts
   `role="progressbar"` on the `<p-progressbar>` host and binds
@@ -403,6 +414,10 @@ shipped, and what stays as it was:
 | Drawer shadow, disabled input text, tree-select selected bg, disabled text button | Figma rulings are final. spm-ui's `styles.scss:17-27` override is for the spm-ui side to drop (spm-ui CSS freeze) | no kit change |
 | MyBKY input-group + input-number | Integrated in both brands (the 2b1f628 scope is lifted for the input-number block only; `.w-auto` stays Sampark) | `_input-group.scss`, story |
 | Sampark dark mode | Stays off. No Sampark dark palette for now | no change |
+| Image avatar hover (2026-12-25) | Neutral grey lift (`--shadow-mybky-tooltip`), never the status colour glow | `avatar.component.ts`, `_avatar.scss` |
+| MyBKY accordion + filters drawer (2026-12-25) | MyBKY Figma yY5bmcEifXbcCwhauoiy6Y 25317:119689: accordion header is a 40px pill (`--radius-mybky-pill`), count cell 40px on new token `--color-mybky-mono-alpha4` (Figma "Mono/20% Black" #2B2F320A), no divider, rows 36px. Supersedes an interim md (8px) pick made before the node was found. Sampark stays 4px/32px (node 17512:84432). Node 25317:119681: drawer header gap 12px (`--drawer-mybky-header-gap` = space-3), all four corners 32px (was flat on the anchored edge). Story: drawer MyBkyFilters | `_accordion.scss`, `_drawer.scss`, tokens |
+| MyBKY terminal radius (2026-12-25) | The preset's 99px pill clipped text on the multi-line box; panel radius `--radius-mybky-md` | `_terminal.scss` |
+| Portalled body copy (2026-12-25) | Drawer content and confirm-popup message take `--font-size-sm`, as the dialog does; they inherited the page's 16px | `_drawer*.scss`, `_confirm-popup.scss` |
 
 Still open, upstream rather than design: the Angular indeterminate progress
 bar (PrimeNG host binding), recorded above.

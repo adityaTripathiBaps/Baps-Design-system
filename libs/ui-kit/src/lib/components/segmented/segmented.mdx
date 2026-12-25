@@ -1,13 +1,22 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as SegmentedStories from './segmented.stories';
 import { segmentedSnippets } from './segmented.snippets';
 
 <Meta of={SegmentedStories} />
 
-# Segmented
-
+<PageHeader title="Segmented" copyOf={SegmentedStories.Default}>
 Two to five mutually exclusive options, all visible at once. `baps-segmented` wraps PrimeNG’s `p-selectbutton`.
+</PageHeader>
+
+<DemoCard title="Segmented example" of={SegmentedStories.Example} snippets={segmentedSnippets.Example} />
 
 ## Usage
 
@@ -23,70 +32,27 @@ Two to five mutually exclusive options, all visible at once. `baps-segmented` wr
 
 ## Examples
 
-### Default
+<DemoCard title="Default" of={SegmentedStories.Default} controls snippets={segmentedSnippets.Default} />
 
-<Canvas of={SegmentedStories.Default} sourceState="none" />
+<DemoCard centre title="Two Up" of={SegmentedStories.TwoUp} snippets={segmentedSnippets.TwoUp} />
 
-<Controls of={SegmentedStories.Default} />
+<DemoCard title="Multiple" of={SegmentedStories.Multiple} snippets={segmentedSnippets.Multiple} />
 
-<FrameworkTabs
-  of={SegmentedStories.Default}
-  snippets={segmentedSnippets.Default}
-/>
-
-### Two Up
-
-<Canvas of={SegmentedStories.TwoUp} sourceState="none" />
-
-<FrameworkTabs of={SegmentedStories.TwoUp} snippets={segmentedSnippets.TwoUp} />
-
-### Multiple
-
-<Canvas of={SegmentedStories.Multiple} sourceState="none" />
-
-<FrameworkTabs
-  of={SegmentedStories.Multiple}
-  snippets={segmentedSnippets.Multiple}
-/>
-
-### Object Options
-
-<Canvas of={SegmentedStories.ObjectOptions} sourceState="none" />
-
-<FrameworkTabs
-  of={SegmentedStories.ObjectOptions}
-  snippets={segmentedSnippets.ObjectOptions}
-/>
+<DemoCard centre title="Object Options" of={SegmentedStories.ObjectOptions} snippets={segmentedSnippets.ObjectOptions} />
 
 <BrandOnly brand="comparison">
 
-### Brands
-
-<Canvas of={SegmentedStories.Brands} sourceState="none" />
-
-<FrameworkTabs
-  of={SegmentedStories.Brands}
-  snippets={segmentedSnippets.Brands}
-/>
+<DemoCard title="Brands" of={SegmentedStories.Brands} snippets={segmentedSnippets.Brands} />
 
 </BrandOnly>
 
-### Tabs
+<DemoCard centre title="Tabs" of={SegmentedStories.Tabs} snippets={segmentedSnippets.Tabs}>
 
 `variant="tabs"` is the SPM tab strip: content-width tabs, a tinted resting tab, a lifting hover. `optionCount` names the option property shown as a count badge after the label.
 
-<Canvas of={SegmentedStories.Tabs} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs of={SegmentedStories.Tabs} snippets={segmentedSnippets.Tabs} />
-
-### Disabled
-
-<Canvas of={SegmentedStories.Disabled} sourceState="none" />
-
-<FrameworkTabs
-  of={SegmentedStories.Disabled}
-  snippets={segmentedSnippets.Disabled}
-/>
+<DemoCard centre title="Disabled" of={SegmentedStories.Disabled} snippets={segmentedSnippets.Disabled} />
 
 ## API
 
@@ -117,3 +83,5 @@ Inputs, outputs and their types, read from the component's own source.
 | <kbd>Tab</kbd>           | Moves focus into the group.  |
 | <kbd>Arrow keys</kbd>    | Moves between segments.      |
 | <kbd>Space / Enter</kbd> | Selects the focused segment. |
+
+<PageNav />

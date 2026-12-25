@@ -37,6 +37,27 @@ export default function ${name}() {
 });
 
 export const progressBarSnippets: Record<string, SnippetSet> = {
+  Example: {
+    primeng: `<div style="display:flex; flex-direction:column; gap:0.5rem; width:24rem;">
+  <div style="display:flex; justify-content:space-between;">
+    <span>Uploading photos</span>
+    <span>{{ uploaded }} of {{ total }}</span>
+  </div>
+  <baps-progressbar [value]="(uploaded / total) * 100" ariaLabel="Photo upload" />
+</div>`,
+    ...examples(
+      'PhotoUploadProgress',
+      `(
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: '24rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <span>Uploading photos</span>
+        <span>3 of 8</span>
+      </div>
+      <BapsProgressBar value={38} aria-label="Photo upload" />
+    </div>
+  )`,
+    ),
+  },
   Default: {
     primeng: `<baps-progressbar [value]="64" ariaLabel="Upload progress" />`,
     ...examples(

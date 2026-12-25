@@ -85,6 +85,27 @@ export const Default: StoryObj<TabsArgs> = {
   },
 };
 
+/** An event's detail page: overview, the registration list and the volunteer roster, one tab each. */
+export const Example: StoryObj<TabsArgs> = {
+  render: () => ({
+    props: { active: '0' },
+    template: `
+      <p-tabs bapsTabs [(value)]="active">
+        <p-tablist>
+          <p-tab value="0">Overview</p-tab>
+          <p-tab value="1">Registrations</p-tab>
+          <p-tab value="2">Volunteers</p-tab>
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">Yuva Sabha, 3 May 2026 at 4:00 PM, Edison.</p-tabpanel>
+          <p-tabpanel value="1">128 people registered. 12 on the waitlist.</p-tabpanel>
+          <p-tabpanel value="2">18 volunteers across parking, kitchen and welcome desk.</p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    `,
+  }),
+};
+
 /** Disabled tabs keep their place in the strip but drop out of the tab order. */
 export const WithDisabled: StoryObj<TabsArgs> = {
   render: (args) => ({

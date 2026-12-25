@@ -487,6 +487,39 @@ export const Default: StoryObj<BapsTable> = {
   }),
 };
 
+const upcomingEvents = [
+  { name: 'Yuva Sabha', date: '3 May 2026', time: '4:00 PM', centre: 'Edison', status: 'Open', severity: 'success' },
+  { name: 'Bal Sabha', date: '10 May 2026', time: '11:00 AM', centre: 'Toronto', status: 'Full', severity: 'danger' },
+  { name: 'Diwali Annakut', date: '8 November 2026', time: '10:00 AM', centre: 'Robbinsville', status: 'Waitlist', severity: 'warn' },
+];
+
+/** The upcoming events list an event coordinator checks first: when, where, and whether registration is still open. */
+export const Example: StoryObj<BapsTable> = {
+  render: () => ({
+    props: { upcomingEvents },
+    template: `
+      <baps-table [value]="upcomingEvents">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Centre</th>
+            <th>Registration</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-row>
+          <tr>
+            <td>{{ row.name }}</td>
+            <td><span class="baps-table-cell">{{ row.date }}<small>{{ row.time }}</small></span></td>
+            <td>{{ row.centre }}</td>
+            <td><baps-tag [value]="row.status" [severity]="row.severity" /></td>
+          </tr>
+        </ng-template>
+      </baps-table>
+    `,
+  }),
+};
+
 /**
  * Row actions have to be reachable from the keyboard, which a screenshot of the
  * table cannot show. Spreads `Default` so there is one table definition, not

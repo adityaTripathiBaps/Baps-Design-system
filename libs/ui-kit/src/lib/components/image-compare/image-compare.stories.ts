@@ -28,6 +28,23 @@ export const Playground: Story = {
   }),
 };
 
+/**
+ * Choosing the banner photo for an event page: the organiser drags between
+ * the dusk and the night shot of the same view before picking one.
+ */
+export const Example: Story = {
+  render: () => ({
+    template: `<div style="display:flex;flex-direction:column;gap:var(--space-2);max-width:40rem">
+      <strong>Banner photo</strong>
+      <baps-image-compare ariaLabel="Compare the dusk and night shots">
+        <ng-template pTemplate="left"><img src="${CDN}/island1.jpg" alt="Dusk shot" style="width:100%" /></ng-template>
+        <ng-template pTemplate="right"><img src="${CDN}/island2.jpg" alt="Night shot" style="width:100%" /></ng-template>
+      </baps-image-compare>
+      <span>Drag to compare. The shot you pick appears at the top of the event page.</span>
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic": drag the slider (or use the arrow keys) to compare. */
 export const Basic: Story = {
   render: () => ({

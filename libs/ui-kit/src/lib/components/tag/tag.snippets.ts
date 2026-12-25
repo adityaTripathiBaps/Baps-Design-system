@@ -66,6 +66,20 @@ const sizeTags = layout(
 );
 
 export const tagSnippets: Record<string, SnippetSet> = {
+  // The page's opening example. No `custom`, same as the other hero examples.
+  Example: {
+    ...frameworkExamples(
+      'Example',
+      layout(`  <BapsTag value="Registered" severity="success" />
+  <BapsTag value="Yuva Sabha" severity="contrast" />
+  <BapsTag value="Parking seva" severity="info" />`),
+    ),
+    primeng: `<div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+  <baps-tag value="Registered" severity="success" />
+  <baps-tag value="Yuva Sabha" severity="contrast" />
+  <baps-tag value="Parking seva" severity="info" />
+</div>`,
+  },
   TrailingAction: {
     interactive: true,
     primeng: `<div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">

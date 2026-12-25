@@ -54,6 +54,31 @@ type Story = StoryObj<BapsBadge>;
 export const Playground: Story = {};
 
 /**
+ * A coordinator's sidebar: each queue shows how many items wait in it, so
+ * the one that needs attention stands out before anything is opened.
+ */
+export const Example: Story = {
+  render: () => ({
+    template: `
+      <div style="display:flex; flex-direction:column; gap: 12px; width: 16rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>Pending approvals</span>
+          <baps-badge value="12" severity="danger" />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>Assigned to me</span>
+          <baps-badge value="3" severity="info" />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>Completed this week</span>
+          <baps-badge value="28" severity="success" />
+        </div>
+      </div>
+    `,
+  }),
+};
+
+/**
  * Severities map to the semantic palettes already defined in the MyBky preset.
  * MyBKY does not formally define a "secondary" or "contrast" badge in Figma —
  * they inherit PrimeNG's defaults, retinted by the preset's mono palette.

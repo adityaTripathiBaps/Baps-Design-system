@@ -135,8 +135,7 @@
   }
 
   /* A photo has no fill and no border, only a box-shadow, as baps-avatar's
-     image type: the lift shadow at rest, plus a soft glow in the hover colour
-     on hover (no 1px spread ring, which read as a border). */
+     image type: the lift shadow at rest, plus a neutral grey lift on hover. */
   &:has(> img) {
     background: transparent;
     border: none;
@@ -145,11 +144,9 @@
       0 2px 4px 0 rgba(16, 24, 40, 0.06);
   }
 
+  /* Neutral grey lift, never the status colour (user ruling 2026-12-25). */
   &.baps-avatar-html:has(> img):hover {
-    box-shadow:
-      0 0 6px 0 var(--baps-avatar-border-hover, var(--color-mybky-blue-400)),
-      0 1px 4px 0 rgba(16, 24, 40, 0.12),
-      0 2px 4px 0 rgba(16, 24, 40, 0.06);
+    box-shadow: var(--shadow-mybky-tooltip);
   }
 
   img {

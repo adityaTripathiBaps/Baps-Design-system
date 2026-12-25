@@ -57,7 +57,29 @@ const outlined = (icon: string, label: string) => `  <button type="button" class
     <span class="baps-button__label">${label}</span>
   </button>`;
 
+const EXAMPLE_REACT = react(`    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      <span>3 registrations selected</span>
+      <BapsButtonGroup>
+        <BapsButton label="Approve" severity="secondary" outlined />
+        <BapsButton label="Waitlist" severity="secondary" outlined />
+        <BapsButton label="Decline" severity="secondary" outlined />
+      </BapsButtonGroup>
+    </div>`);
+
 export const buttonGroupSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: a bulk-action bar. No `custom`.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+  <span>3 registrations selected</span>
+  <baps-button-group>
+    <baps-button label="Approve" severity="secondary" [outlined]="true" />
+    <baps-button label="Waitlist" severity="secondary" [outlined]="true" />
+    <baps-button label="Decline" severity="secondary" [outlined]="true" />
+  </baps-button-group>
+</div>`,
+  },
   Playground: set(ICONS_REACT, ICONS_PRIMENG(' severity="primary"'), ICONS_CUSTOM),
   Basic: set(ICONS_REACT, ICONS_PRIMENG(''), ICONS_CUSTOM),
   Outlined: set(

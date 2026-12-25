@@ -59,6 +59,56 @@ const SETUP = `${setupFor('icon', false, '@org/ui-kit-react/styles')}
 import { BapsIcon } from '@org/ui-kit-react';`;
 
 export const iconSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: decorative icons beside their own text.
+  Example: {
+    primeng: `<div style="display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center;">
+  <span style="display:inline-flex; align-items:center; gap:.4rem;">
+    <baps-icon name="calendar" size="md" /> 8 November 2026
+  </span>
+  <span style="display:inline-flex; align-items:center; gap:.4rem;">
+    <baps-icon name="clock" size="md" /> 5:30 PM
+  </span>
+  <span style="display:inline-flex; align-items:center; gap:.4rem;">
+    <baps-icon name="map-pin" size="md" /> Robbinsville mandir
+  </span>
+</div>`,
+    react: `${SETUP}
+
+export function EventMeta() {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center' }}>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+        <BapsIcon name="calendar" size="md" /> 8 November 2026
+      </span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+        <BapsIcon name="clock" size="md" /> 5:30 PM
+      </span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+        <BapsIcon name="map-pin" size="md" /> Robbinsville mandir
+      </span>
+    </div>
+  );
+}`,
+    next: `${SETUP}
+
+/* No 'use client': BapsIcon is server-renderable markup. */
+export default function EventMeta() {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center' }}>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+        <BapsIcon name="calendar" size="md" /> 8 November 2026
+      </span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+        <BapsIcon name="clock" size="md" /> 5:30 PM
+      </span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+        <BapsIcon name="map-pin" size="md" /> Robbinsville mandir
+      </span>
+    </div>
+  );
+}`,
+  },
+
   // The accessibility axis, and the only input that decides it.
   //
   //   label SET    role="img" + aria-label — the icon IS the content

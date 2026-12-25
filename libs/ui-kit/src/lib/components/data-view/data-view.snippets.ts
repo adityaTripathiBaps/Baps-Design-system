@@ -147,7 +147,56 @@ const R = {
     />`),
 };
 
+const EXAMPLE_REACT = `${setupFor('data-view', false, '@org/ui-kit-react/styles')}
+
+import { BapsDataView, BapsTag } from '@org/ui-kit-react';
+
+const shifts = [
+  { name: 'Parking', time: '4:00 PM', spots: 6 },
+  { name: 'Annakut setup', time: '5:30 PM', spots: 2 },
+  { name: 'Shoe stand', time: '6:00 PM', spots: 0 },
+];
+
+export function Example() {
+  return (
+    <BapsDataView
+      value={shifts}
+      header={<strong>Open shifts · Diwali, 8 November</strong>}
+      renderList={(items) => items.map((item) => (
+        <div key={item.name}>
+          <strong>{item.name}</strong>
+          <span>Starts {item.time}</span>
+          <BapsTag
+            value={item.spots ? item.spots + ' spots left' : 'Full'}
+            severity={item.spots ? 'success' : 'secondary'}
+          />
+        </div>
+      ))}
+    />
+  );
+}`;
+
 export const dataViewSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    next: "'use client';\n\n" + EXAMPLE_REACT.replace('export function Example()', 'export default function Example()'),
+    primeng: `<!-- shifts: { name, time, spots }[] -->
+<baps-data-view [value]="shifts">
+  <ng-template #header><strong>Open shifts · Diwali, 8 November</strong></ng-template>
+  <ng-template #list let-items>
+    @for (item of items; track item.name) {
+      <div>
+        <strong>{{ item.name }}</strong>
+        <span>Starts {{ item.time }}</span>
+        <baps-tag
+          [value]="item.spots ? item.spots + ' spots left' : 'Full'"
+          [severity]="item.spots ? 'success' : 'secondary'"
+        />
+      </div>
+    }
+  </ng-template>
+</baps-data-view>`,
+  },
   Basic: {
     ...R.Basic,
     primeng: `<baps-data-view [value]="centers" layout="list">

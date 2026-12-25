@@ -64,7 +64,37 @@ ${display(closed)}
 <!-- Once active -->
 ${opened(open)}`;
 
+const EXAMPLE_REACT = `${setup('BapsButton, BapsInplace, BapsInputText', false, true)}
+
+export function Example() {
+  const [title, setTitle] = useState('Book the hall for Yuva Sabha');
+  return (
+    <BapsInplace
+      display={<strong>{title}</strong>}
+      content={(close) => (
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+          <BapsInputText aria-label="Task title" value={title} onChange={(e) => setTitle(e.target.value)} autoFocus />
+          <BapsButton size="small" onClick={close}>Save</BapsButton>
+        </span>
+      )}
+    />
+  );
+}`;
+
 export const inplaceSnippets: Record<string, SnippetSet> = {
+  // The page's opening example. No custom: the Custom tab lives on the other entries.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<baps-inplace>
+  <ng-template pTemplate="display"><strong>{{ title }}</strong></ng-template>
+  <ng-template pTemplate="content" let-closeCallback="closeCallback">
+    <input bapsInputText type="text" aria-label="Task title" [(ngModel)]="title" autofocus />
+    <baps-button label="Save" size="small" (click)="closeCallback($event)" />
+  </ng-template>
+</baps-inplace>`,
+    interactive: true,
+  },
   Playground: set(
     simple(true),
     `<baps-inplace [closable]="true" closeAriaLabel="Close">

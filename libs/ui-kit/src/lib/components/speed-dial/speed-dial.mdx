@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as SpeedDialStories from './speed-dial.stories';
@@ -6,9 +11,15 @@ import { speedDialSnippets } from './speed-dial.snippets';
 
 <Meta of={SpeedDialStories} />
 
-# SpeedDial
+<PageHeader title="SpeedDial" copyOf={SpeedDialStories.Playground}>
+`baps-speed-dial` is a floating button that fans out a few related actions.
+</PageHeader>
 
-`baps-speed-dial` is a floating button that fans out a few related actions. It wraps PrimeNG's `p-speeddial` ([primeng.dev/speeddial](https://primeng.dev/speeddial)). The main button and the actions are kit buttons: primary circle (MyBKY 36px, Sampark 32px) and secondary actions; the icon turns 45° while open, so a plus reads as a close.
+<DemoCard title="SpeedDial example" of={SpeedDialStories.Example} snippets={speedDialSnippets.Example} />
+
+## Overview
+
+It wraps PrimeNG's `p-speeddial` ([primeng.dev/speeddial](https://primeng.dev/speeddial)). The main button and the actions are kit buttons: primary circle (MyBKY 36px, Sampark 32px) and secondary actions; the icon turns 45° while open, so a plus reads as a close.
 
 Keep it to three to six actions that belong together, on a page where they are the main thing to do. Elsewhere, a split button or a menu is easier to find.
 
@@ -29,59 +40,29 @@ Position the dial yourself (`[style]="{ position: 'fixed', right: '1.5rem', bott
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={SpeedDialStories.Playground} snippets={speedDialSnippets.Playground} />
 
-<Canvas of={SpeedDialStories.Playground} sourceState="none" />
+<DemoCard title="Linear" of={SpeedDialStories.Linear} snippets={speedDialSnippets.Linear} />
 
-<FrameworkTabs of={SpeedDialStories.Playground} snippets={speedDialSnippets.Playground} />
+<DemoCard title="Circle" of={SpeedDialStories.Circle} snippets={speedDialSnippets.Circle} />
 
-<Controls of={SpeedDialStories.Playground} />
+<DemoCard title="Semi circle" of={SpeedDialStories.SemiCircle} snippets={speedDialSnippets.SemiCircle} />
 
-### Linear
+<DemoCard title="Quarter circle" of={SpeedDialStories.QuarterCircle} snippets={speedDialSnippets.QuarterCircle} />
 
-<Canvas of={SpeedDialStories.Linear} />
-
-<FrameworkTabs of={SpeedDialStories.Linear} snippets={speedDialSnippets.Linear} />
-
-### Circle
-
-<Canvas of={SpeedDialStories.Circle} />
-
-<FrameworkTabs of={SpeedDialStories.Circle} snippets={speedDialSnippets.Circle} />
-
-### Semi circle
-
-<Canvas of={SpeedDialStories.SemiCircle} />
-
-<FrameworkTabs of={SpeedDialStories.SemiCircle} snippets={speedDialSnippets.SemiCircle} />
-
-### Quarter circle
-
-<Canvas of={SpeedDialStories.QuarterCircle} />
-
-<FrameworkTabs of={SpeedDialStories.QuarterCircle} snippets={speedDialSnippets.QuarterCircle} />
-
-### Tooltip
+<DemoCard centre title="Tooltip" of={SpeedDialStories.Tooltip} snippets={speedDialSnippets.Tooltip}>
 
 `tooltipOptions` on each item (or on the dial for all of them) names the action on hover.
 
-<Canvas of={SpeedDialStories.Tooltip} />
+</DemoCard>
 
-<FrameworkTabs of={SpeedDialStories.Tooltip} snippets={speedDialSnippets.Tooltip} />
+<DemoCard centre title="Mask" of={SpeedDialStories.Mask} snippets={speedDialSnippets.Mask} />
 
-### Mask
-
-<Canvas of={SpeedDialStories.Mask} />
-
-<FrameworkTabs of={SpeedDialStories.Mask} snippets={speedDialSnippets.Mask} />
-
-### Template
+<DemoCard title="Template" of={SpeedDialStories.Template} snippets={speedDialSnippets.Template}>
 
 `button`, `item` and `icon` templates; call `toggleCallback` to open, close or run an item.
 
-<Canvas of={SpeedDialStories.Template} />
-
-<FrameworkTabs of={SpeedDialStories.Template} snippets={speedDialSnippets.Template} />
+</DemoCard>
 
 ## Events
 
@@ -90,3 +71,5 @@ Position the dial yourself (`[style]="{ position: 'fixed', right: '1.5rem', bott
 ## Accessibility
 
 Give the dial an `ariaLabel`. PrimeNG makes the main button control a menu of the actions (`aria-expanded`, `aria-controls`); the arrow keys move through the actions and Escape closes it. Icon-only actions need a `label` or a tooltip so they are named.
+
+<PageNav />

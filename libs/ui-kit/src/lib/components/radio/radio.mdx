@@ -1,13 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as RadioStories from './radio.stories';
 import { radioSnippets } from './radio.snippets';
 
 <Meta of={RadioStories} />
 
-# Radio
+<PageHeader title="Radio" copyOf={RadioStories.Default}>
+A single choice from a small set.
+</PageHeader>
 
-A single choice from a small set. `baps-radio` wraps PrimeNG’s `p-radiobutton` and implements `ControlValueAccessor`, so a group of them binds to one model value.
+<DemoCard centre title="Radio example" of={RadioStories.Example} snippets={radioSnippets.Example} hideCustom />
+
+## Overview
+
+`baps-radio` wraps PrimeNG’s `p-radiobutton` and implements `ControlValueAccessor`, so a group of them binds to one model value.
 
 ## Usage
 
@@ -23,37 +36,11 @@ A single choice from a small set. `baps-radio` wraps PrimeNG’s `p-radiobutton`
 
 ## Examples
 
-### Default
+<DemoCard centre title="Default" of={RadioStories.Default} controls snippets={radioSnippets.Default} hideCustom />
 
-<Canvas of={RadioStories.Default} sourceState="none" />
+<DemoCard centre title="Sizes" of={RadioStories.Sizes} snippets={radioSnippets.Sizes} hideCustom />
 
-<Controls of={RadioStories.Default} />
-
-<FrameworkTabs
-  of={RadioStories.Default}
-  snippets={radioSnippets.Default}
-  hideCustom
-/>
-
-### Sizes
-
-<Canvas of={RadioStories.Sizes} sourceState="none" />
-
-<FrameworkTabs
-  of={RadioStories.Sizes}
-  snippets={radioSnippets.Sizes}
-  hideCustom
-/>
-
-### States
-
-<Canvas of={RadioStories.States} sourceState="none" />
-
-<FrameworkTabs
-  of={RadioStories.States}
-  snippets={radioSnippets.States}
-  hideCustom
-/>
+<DemoCard centre title="States" of={RadioStories.States} snippets={radioSnippets.States} hideCustom />
 
 ### Brands
 
@@ -136,3 +123,5 @@ Inputs, outputs and their types, read from the component's own source.
 | <kbd>Tab</kbd>        | Moves focus into the group, landing on the checked radio. |
 | <kbd>Arrow keys</kbd> | Moves between radios in the group and selects as it goes. |
 | <kbd>Space</kbd>      | Selects the focused radio.                                |
+
+<PageNav />

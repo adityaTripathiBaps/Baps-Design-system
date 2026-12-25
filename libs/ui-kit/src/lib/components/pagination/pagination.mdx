@@ -6,15 +6,24 @@ import {
   CodeBlock,
   PropsTable,
   KeyboardTable,
+  PageHeader,
+  PageNav,
 } from '@baps/docs-blocks';
 import * as PaginationStories from './pagination.stories';
 import { paginationSnippets } from './pagination.snippets';
 
 <Meta of={PaginationStories} />
 
-# Pagination
+<PageHeader title="Pagination" copyOf={PaginationStories.Default}>
+Table / list pagination controls — record count, rows-per-page, first/prev/next/last, truncated page links, and an optional "Go to" field.
+</PageHeader>
 
-Table / list pagination controls — record count, rows-per-page, first/prev/next/last, truncated page links, and an optional "Go to" field. `baps-paginator` (component class `BapsPaginator`) is built for Sampark Portal (Figma node [17512:73228](https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/%F0%9F%9F%A2-Sampark-Portal?node-id=17512-73228)).
+<DemoCard centre
+  title="Pagination example"
+  of={PaginationStories.Example}
+  snippets={paginationSnippets.Example}
+  hideCustom
+/>
 
 Unlike every other component in this library, this one **does not wrap** PrimeNG's `p-paginator`. The Figma spec calls for a truncated page-link list (`1 2 … 24 25` instead of one button per page) with the rows-per-page dropdown and a "Go to" field in a specific DOM order. PrimeNG's `Paginator` renders a fixed window of `pageLinkSize` consecutive links with no ellipsis, no first/last anchoring, and no template hook that reaches inside the link row (`paginatorleft`/`paginatorright` only bracket it) — there is no configuration of `p-paginator` that produces this layout. Same call as `bapsTabs` (see the design system's "When NOT to wrap" rule): where PrimeNG can't express the design, the markup is owned outright rather than fought. The public API is still kept `p-paginator`-shaped (`rows`, `first`, `totalRecords`, a `pageChange` event whose payload mirrors PrimeNG's `PageEvent`) so call sites read the same. The rows-per-page control itself **is** a real `p-select`, so it still inherits the shared select skin instead of a hand-rolled dropdown.
 
@@ -41,7 +50,7 @@ React and Next.js consumers use the real typed `BapsPagination` export from `@or
 
 ## Examples
 
-<DemoCard
+<DemoCard centre
   title="Default"
   description="The full strip exactly as the Figma draws it — count, page size, first / prev, truncated links, next / last, and 'Go to'."
   of={PaginationStories.Default}
@@ -53,7 +62,7 @@ React and Next.js consumers use the real typed `BapsPagination` export from `@or
 
 ### My BKY
 
-<DemoCard
+<DemoCard centre
   title="MyBKY"
   description="Same strip under brand='mybky' (the input's own default) — 30×30 pill nav/page buttons, filled Mono/100 active page."
   of={PaginationStories.MyBKY}
@@ -62,21 +71,21 @@ React and Next.js consumers use the real typed `BapsPagination` export from `@or
 
 </BrandOnly>
 
-<DemoCard
+<DemoCard centre
   title="Mid Range"
   description="Opened at the existing first=240 checkpoint: the final page of 13 for 250 records at 20 rows per page, with the leading range truncated."
   of={PaginationStories.MidRange}
   snippets={paginationSnippets.MidRange}
 />
 
-<DemoCard
+<DemoCard centre
   title="Few Pages"
   description="Under six pages there is nothing to elide, so every page is listed and no '...' appears."
   of={PaginationStories.FewPages}
   snippets={paginationSnippets.FewPages}
 />
 
-<DemoCard
+<DemoCard centre
   title="Compact"
   description="Just the arrows and links. Use this under a short list where the record count and page-size control would be more chrome than the list itself."
   of={PaginationStories.Compact}
@@ -118,3 +127,7 @@ Inputs, outputs and their types, read from the component's own source.
 - The `…` gap is `aria-hidden="true"` and not a `<button>` — it never enters the tab order.
 - The rows-per-page `p-select` has a hardcoded `ariaLabel="Rows per page"`.
 - The jump-to-page input has `aria-label="Go to page"` and `inputmode="numeric"`; it commits on `Enter`/`blur` so screen-reader/AT users aren't fighting a page change on every keystroke.
+
+<PageNav />
+
+`baps-paginator` (component class `BapsPaginator`) is built for Sampark Portal (Figma node [17512:73228](https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/%F0%9F%9F%A2-Sampark-Portal?node-id=17512-73228)).

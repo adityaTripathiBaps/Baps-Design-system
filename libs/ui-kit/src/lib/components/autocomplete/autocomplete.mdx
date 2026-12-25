@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as AutocompleteStories from './autocomplete.stories';
@@ -6,9 +11,20 @@ import { autocompleteSnippets } from './autocomplete.snippets';
 
 <Meta of={AutocompleteStories} />
 
-# AutoComplete
+<PageHeader title="AutoComplete" copyOf={AutocompleteStories.Playground}>
+`baps-autocomplete` is a text field that suggests matches as the user types.
+</PageHeader>
 
-`baps-autocomplete` is a text field that suggests matches as the user types. It wraps PrimeNG's `p-autocomplete` ([primeng.dev/autocomplete](https://primeng.dev/autocomplete)) and is skinned for both **MyBKY** and **Sampark** by the shared select styles, so the field and its panel match `baps-select`.
+<DemoCard
+  title="AutoComplete example"
+  of={AutocompleteStories.Example}
+  snippets={autocompleteSnippets.Example}
+  hideCustom
+/>
+
+## Overview
+
+It wraps PrimeNG's `p-autocomplete` ([primeng.dev/autocomplete](https://primeng.dev/autocomplete)) and is skinned for both **MyBKY** and **Sampark** by the shared select styles, so the field and its panel match `baps-select`.
 
 The app does the filtering: listen to `(completeMethod)`, read `$event.query`, and set `[suggestions]`. That keeps a server search, a local filter and a debounced API call the same shape. `delay` (300 ms) and `minQueryLength` control when the query fires.
 
@@ -28,109 +44,69 @@ For several values shown as chips, use [Chips input](?path=/docs/components-chip
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={AutocompleteStories.Playground} snippets={autocompleteSnippets.Playground} />
 
-<Canvas of={AutocompleteStories.Playground} sourceState="none" />
-
-<FrameworkTabs of={AutocompleteStories.Playground} snippets={autocompleteSnippets.Playground} />
-
-<Controls of={AutocompleteStories.Playground} />
-
-### Basic
+<DemoCard title="Basic" of={AutocompleteStories.Basic} snippets={autocompleteSnippets.Basic}>
 
 Strings in, strings out.
 
-<Canvas of={AutocompleteStories.Basic} />
+</DemoCard>
 
-<FrameworkTabs of={AutocompleteStories.Basic} snippets={autocompleteSnippets.Basic} />
-
-### Objects
+<DemoCard title="Objects" of={AutocompleteStories.Objects} snippets={autocompleteSnippets.Objects}>
 
 Suggestions are objects; `optionLabel` names the field shown and the form value is the whole object (or `optionValue`).
 
-<Canvas of={AutocompleteStories.Objects} />
+</DemoCard>
 
-<FrameworkTabs of={AutocompleteStories.Objects} snippets={autocompleteSnippets.Objects} />
-
-### Dropdown
+<DemoCard title="Dropdown" of={AutocompleteStories.Dropdown} snippets={autocompleteSnippets.Dropdown}>
 
 `[dropdown]="true"` adds a button that opens every suggestion. `dropdownMode` is `blank` (query "") or `current` (the typed text).
 
-<Canvas of={AutocompleteStories.Dropdown} />
+</DemoCard>
 
-<FrameworkTabs of={AutocompleteStories.Dropdown} snippets={autocompleteSnippets.Dropdown} />
-
-### Force selection
+<DemoCard title="Force selection" of={AutocompleteStories.ForceSelection} snippets={autocompleteSnippets.ForceSelection}>
 
 `[forceSelection]="true"` clears typed text that is not one of the suggestions when the field loses focus.
 
-<Canvas of={AutocompleteStories.ForceSelection} />
+</DemoCard>
 
-<FrameworkTabs of={AutocompleteStories.ForceSelection} snippets={autocompleteSnippets.ForceSelection} />
-
-### Group
+<DemoCard title="Group" of={AutocompleteStories.Group} snippets={autocompleteSnippets.Group}>
 
 `[group]="true"` with `optionGroupLabel` and `optionGroupChildren`.
 
-<Canvas of={AutocompleteStories.Group} />
+</DemoCard>
 
-<FrameworkTabs of={AutocompleteStories.Group} snippets={autocompleteSnippets.Group} />
-
-### Template
+<DemoCard title="Template" of={AutocompleteStories.Template} snippets={autocompleteSnippets.Template}>
 
 `pTemplate` `item`, `header`, `footer`, `group`, `empty`, `selecteditem`, `loader`, `removeicon`, `loadingicon`, `clearicon` and `dropdownicon` are forwarded to PrimeNG.
 
-<Canvas of={AutocompleteStories.Template} />
+</DemoCard>
 
-<FrameworkTabs of={AutocompleteStories.Template} snippets={autocompleteSnippets.Template} />
+<DemoCard title="Clear icon" of={AutocompleteStories.ClearIcon} snippets={autocompleteSnippets.ClearIcon} />
 
-### Clear icon
+<DemoCard title="Sizes" of={AutocompleteStories.Sizes} snippets={autocompleteSnippets.Sizes} />
 
-<Canvas of={AutocompleteStories.ClearIcon} />
-
-<FrameworkTabs of={AutocompleteStories.ClearIcon} snippets={autocompleteSnippets.ClearIcon} />
-
-### Sizes
-
-<Canvas of={AutocompleteStories.Sizes} />
-
-<FrameworkTabs of={AutocompleteStories.Sizes} snippets={autocompleteSnippets.Sizes} />
-
-### Filled, invalid and disabled
+<DemoCard title="Filled, invalid and disabled" of={AutocompleteStories.States} snippets={autocompleteSnippets.States}>
 
 Left unset, `invalid` on a Sampark field follows its form control (invalid and touched or dirty), as `baps-select` does.
 
-<Canvas of={AutocompleteStories.States} />
+</DemoCard>
 
-<FrameworkTabs of={AutocompleteStories.States} snippets={autocompleteSnippets.States} />
+<DemoCard title="Fluid" of={AutocompleteStories.Fluid} snippets={autocompleteSnippets.Fluid} />
 
-### Fluid
-
-<Canvas of={AutocompleteStories.Fluid} />
-
-<FrameworkTabs of={AutocompleteStories.Fluid} snippets={autocompleteSnippets.Fluid} />
-
-### Virtual scroll
+<DemoCard title="Virtual scroll" of={AutocompleteStories.VirtualScroll} snippets={autocompleteSnippets.VirtualScroll}>
 
 `[virtualScroll]="true"` with `virtualScrollItemSize` renders only the visible rows.
 
-<Canvas of={AutocompleteStories.VirtualScroll} />
+</DemoCard>
 
-<FrameworkTabs of={AutocompleteStories.VirtualScroll} snippets={autocompleteSnippets.VirtualScroll} />
-
-### Focus behavior
+<DemoCard title="Focus behavior" of={AutocompleteStories.FocusBehavior} snippets={autocompleteSnippets.FocusBehavior}>
 
 `autoOptionFocus`, `selectOnFocus` and `focusOnHover`.
 
-<Canvas of={AutocompleteStories.FocusBehavior} />
+</DemoCard>
 
-<FrameworkTabs of={AutocompleteStories.FocusBehavior} snippets={autocompleteSnippets.FocusBehavior} />
-
-### Reactive form
-
-<Canvas of={AutocompleteStories.ReactiveForm} />
-
-<FrameworkTabs of={AutocompleteStories.ReactiveForm} snippets={autocompleteSnippets.ReactiveForm} />
+<DemoCard title="Reactive form" of={AutocompleteStories.ReactiveForm} snippets={autocompleteSnippets.ReactiveForm} />
 
 ## Events
 
@@ -139,3 +115,5 @@ Left unset, `invalid` on a Sampark field follows its form control (invalid and t
 ## Accessibility
 
 Give the field a name: a `<label for>` with `inputId`, or `ariaLabel`. PrimeNG supplies the combobox role, `aria-expanded`, the listbox and the screen-reader messages (`searchMessage`, `emptySelectionMessage`, `selectionMessage`). Name the dropdown button with `dropdownAriaLabel`.
+
+<PageNav />

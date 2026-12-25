@@ -1,14 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 
 import * as KeyFilterStories from './key-filter.stories';
 import { keyFilterSnippets } from './key-filter.snippets';
 
 <Meta of={KeyFilterStories} />
 
-# KeyFilter
+<PageHeader title="KeyFilter" copyOf={KeyFilterStories.Playground}>
+`bapsKeyFilter` blocks keystrokes and pastes that do not fit a pattern, on any text field.
+</PageHeader>
 
-`bapsKeyFilter` blocks keystrokes and pastes that do not fit a pattern, on any text field. It is PrimeNG's `pKeyFilter` ([primeng.dev/keyfilter](https://primeng.dev/keyfilter)) as a host directive: no wrapper, the field keeps its own skin. React and Next spread `keyFilter(filter)` from `@org/ui-kit-react` on the field: the same key and paste checks as plain handlers, and `matchesKeyFilter(filter, value)` for `validateOnly`.
+<DemoCard title="KeyFilter example" of={KeyFilterStories.Example} snippets={keyFilterSnippets.Example} />
+
+## Overview
+
+It is PrimeNG's `pKeyFilter` ([primeng.dev/keyfilter](https://primeng.dev/keyfilter)) as a host directive: no wrapper, the field keeps its own skin. React and Next spread `keyFilter(filter)` from `@org/ui-kit-react` on the field: the same key and paste checks as plain handlers, and `matchesKeyFilter(filter, value)` for `validateOnly`.
 
 ## Usage
 
@@ -21,34 +32,24 @@ Presets: `pint` (positive integer), `int`, `pnum` (positive number), `num`, `mon
 
 ## Examples
 
-### Playground
+<DemoCard title="Playground" of={KeyFilterStories.Playground} controls>
 
 One field, driven by the Controls panel.
 
-<Canvas of={KeyFilterStories.Playground} />
+</DemoCard>
 
-<Controls of={KeyFilterStories.Playground} />
+<DemoCard title="Presets" of={KeyFilterStories.Presets} snippets={keyFilterSnippets.Presets} />
 
-### Presets
+<DemoCard title="Regex" of={KeyFilterStories.Regex} snippets={keyFilterSnippets.Regex} />
 
-<Canvas of={KeyFilterStories.Presets} sourceState="none" />
-
-<FrameworkTabs of={KeyFilterStories.Presets} snippets={keyFilterSnippets.Presets} />
-
-### Regex
-
-<Canvas of={KeyFilterStories.Regex} sourceState="none" />
-
-<FrameworkTabs of={KeyFilterStories.Regex} snippets={keyFilterSnippets.Regex} />
-
-### Validate only
+<DemoCard title="Validate only" of={KeyFilterStories.ValidateOnly} snippets={keyFilterSnippets.ValidateOnly}>
 
 `[validateOnly]="true"` lets anything be typed and marks the form control invalid instead. A paste that does not fit is still refused (PrimeNG does this; React's `keyFilter(filter, { validateOnly: true })` does the same).
 
-<Canvas of={KeyFilterStories.ValidateOnly} sourceState="none" />
-
-<FrameworkTabs of={KeyFilterStories.ValidateOnly} snippets={keyFilterSnippets.ValidateOnly} />
+</DemoCard>
 
 ## Accessibility
 
 A blocked key does nothing and says nothing. Say what the field accepts in its label or hint, so a screen-reader user knows why a character did not appear.
+
+<PageNav />

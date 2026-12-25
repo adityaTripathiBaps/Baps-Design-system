@@ -45,3 +45,17 @@ export const Default: StoryObj<BapsBreadcrumb> = {
     ],
   },
 };
+
+/**
+ * The top of an event's registrations page: the trail back to the event and
+ * the events list, so a coordinator can step up one level without the menu.
+ */
+export const Example: StoryObj<BapsBreadcrumb> = {
+  render: () => ({
+    props: {
+      home: { icon: 'pi pi-home', url: '#' },
+      model: [{ label: 'Events', url: '#' }, { label: 'Yuva shibir 2026', url: '#' }, { label: 'Registrations' }],
+    },
+    template: `<baps-breadcrumb [home]="home" [model]="model"></baps-breadcrumb>`,
+  }),
+};

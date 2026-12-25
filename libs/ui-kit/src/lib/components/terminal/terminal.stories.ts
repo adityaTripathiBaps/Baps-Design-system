@@ -50,6 +50,28 @@ export const Playground: Story = {
   }),
 };
 
+/** Check-in desk handler: `count` prints the tally, `checkin <badge>` marks a badge as arrived. */
+const checkIn = (e: BapsTerminalCommand) => {
+  const [cmd, badge] = e.command.trim().split(' ');
+  if (cmd === 'count') e.respond('212 checked in of 340 registered');
+  else if (cmd === 'checkin' && badge) e.respond('Badge ' + badge + ' checked in');
+  else e.respond('Unknown command: ' + cmd);
+};
+
+/** An admin console at an event's check-in desk. Type `count` or `checkin 1042`. */
+export const Example: Story = {
+  render: () => ({
+    props: { checkIn },
+    template: `<baps-terminal
+        welcomeMessage="Yuva Sabha check-in. Type count or checkin followed by a badge number."
+        prompt="check-in $"
+        ariaLabel="Check-in command"
+        (commandSubmit)="checkIn($event)"
+        style="height:12rem"
+      />`,
+  }),
+};
+
 /** PrimeNG "Basic": click the terminal and type `date`, `greet Ram` or `random`. */
 export const Basic: Story = {
   render: () => ({

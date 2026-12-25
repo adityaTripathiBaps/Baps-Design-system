@@ -15,6 +15,7 @@ import { BapsRadio } from '../radio/radio.component';
 import { BapsDatepicker } from '../datepicker/datepicker.component';
 import { BapsSlider } from '../slider/slider.component';
 import { BapsInputGroup } from '../input-group/input-group.component';
+import { BapsCheckbox } from '../checkbox/checkbox.component';
 
 /** The component's inputs plus the output spies these stories bind. */
 type Args = BapsDrawer & Record<'onShown', (event?: unknown) => void>;
@@ -43,6 +44,7 @@ const meta: Meta<Args> = {
         BapsSlider,
         BapsInputGroup,
         BapsToggleSwitch,
+        BapsCheckbox,
       ],
     }),
   ],
@@ -136,6 +138,41 @@ type Story = StoryObj<Args>;
 
 /** Click "Open drawer" to slide the panel in. */
 export const Playground: Story = {};
+
+/**
+ * A volunteer roster row opens the person's details at the side, so the
+ * coordinator keeps the list in view while moving them to another shift.
+ */
+export const Example: Story = {
+  args: { header: 'Volunteer details' },
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="padding:1.5rem">
+        <baps-button label="View Nilesh Patel" severity="secondary" [outlined]="true" [brand]="brand" (click)="visible = true" />
+      </div>
+
+      <baps-drawer
+        [(visible)]="visible"
+        [header]="header"
+        [position]="position"
+        [appendTo]="appendTo"
+        [brand]="brand"
+      >
+        <div style="display:flex; flex-direction:column; gap: var(--space-3); font-size: var(--font-size-sm); line-height: var(--font-line-height-normal)">
+          <strong>Nilesh Patel</strong>
+          <span>Parking seva · Diwali, 8 November</span>
+          <span>Shift starts 4:00 PM at Gate 2.</span>
+        </div>
+
+        <div drawer-footer style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap: var(--space-2)">
+          <baps-button label="Remove" severity="secondary" [outlined]="true" size="small" [brand]="brand" (click)="visible = false" />
+          <baps-button label="Change shift" size="small" [brand]="brand" (click)="visible = false" />
+        </div>
+      </baps-drawer>
+    `,
+  }),
+};
 
 /**
  * Click "Open drawer" to see the Sampark geometry. Not open by default —
@@ -325,7 +362,7 @@ export const NonDismissible: Story = {
 /**
  * Open the panel, then close it with its own close button.
  *
- * Two measured facts shape this. The panel is appended to <body>, so it is
+ * Two measured facts shape this. The panel is appended to `<body>`, so it is
  * queried on the document, not the canvas. And PrimeNG gives it
  * `role="complementary"` with NO `aria-modal` — so it is found by that role,
  * not by "dialog". Worth knowing rather than hiding: a panel that traps focus
@@ -334,10 +371,72 @@ export const NonDismissible: Story = {
  * recorded here rather than patched.
  *
  * Not open by default, for the reason the Open story records: the mask is a
- * fixed full-viewport div on <body>, and a story that mounts open leaves it
+ * fixed full-viewport div on `<body>`, and a story that mounts open leaves it
  * there for the whole autodocs page. Opening inside `play` keeps the mask's
  * lifetime inside this one story.
  */
+/**
+ * The MyBKY filter panel, Figma node 25317:119681 (MyBKY Phase 1): title,
+ * `Clear all` / `Apply` and a bordered close on one header row, over
+ * collapsible sections of checkboxes laid two per row.
+ *
+ * Each section header counts what is ticked in it. `Apply` stays disabled
+ * until something is ticked, which is the state the frame draws (both
+ * counts at 0, `Apply` greyed). `Clear all` unticks everything.
+ */
+export const MyBkyFilters: Story = {
+  name: 'MyBKY filters',
+  args: { header: 'Filters', width: '31.25rem' },
+  render: (args, { globals }) => ({
+    props: {
+      ...args,
+      brand: globals['designSystem'] === 'sampark' ? 'sampark' : 'mybky',
+      open: ['scope', 'status'],
+      scope: { global: false, event: false },
+      status: { active: false, inactive: false, deprecated: false },
+      count(group: Record<string, boolean>) {
+        return Object.values(group).filter(Boolean).length;
+      },
+      clearAll(this: { scope: Record<string, boolean>; status: Record<string, boolean> }) {
+        for (const g of [this.scope, this.status]) for (const k of Object.keys(g)) g[k] = false;
+      },
+    },
+    template: `
+      <div style="padding: 1.5rem">
+        <baps-button label="Open filters" [brand]="brand" (click)="visible = true">
+          <baps-icon name="filter" size="sm" />
+        </baps-button>
+      </div>
+
+      <baps-drawer [(visible)]="visible" [header]="header" [position]="position" [width]="width" [appendTo]="appendTo" [brand]="brand">
+        <div drawer-actions>
+          <baps-button label="Clear all" severity="secondary" [outlined]="true" [brand]="brand" (click)="clearAll()" />
+          <baps-button label="Apply" [brand]="brand" [disabled]="count(scope) + count(status) === 0" (click)="visible = false" />
+        </div>
+
+        <baps-accordion [brand]="brand" [multiple]="true" [value]="open">
+          <baps-accordion-panel value="scope" label="Scope" [count]="count(scope)">
+            <div class="baps-accordion-row">
+              <div class="baps-accordion-cell"><baps-checkbox [brand]="brand" label="Global" [(ngModel)]="scope.global" /></div>
+              <div class="baps-accordion-cell"><baps-checkbox [brand]="brand" label="Event" [(ngModel)]="scope.event" /></div>
+            </div>
+          </baps-accordion-panel>
+
+          <baps-accordion-panel value="status" label="Status" [count]="count(status)">
+            <div class="baps-accordion-row">
+              <div class="baps-accordion-cell"><baps-checkbox [brand]="brand" label="Active" [(ngModel)]="status.active" /></div>
+              <div class="baps-accordion-cell"><baps-checkbox [brand]="brand" label="Inactive" [(ngModel)]="status.inactive" /></div>
+            </div>
+            <div class="baps-accordion-row">
+              <div class="baps-accordion-cell"><baps-checkbox [brand]="brand" label="Deprecated" [(ngModel)]="status.deprecated" /></div>
+            </div>
+          </baps-accordion-panel>
+        </baps-accordion>
+      </baps-drawer>
+    `,
+  }),
+};
+
 export const OpenCloseInteraction: Story = {
   name: 'Interaction — open and close',
   play: async ({ canvasElement }) => {

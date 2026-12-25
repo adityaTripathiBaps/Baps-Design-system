@@ -1,12 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as SplitButtonStories from './split-button.stories';
+import { splitButtonSnippets } from './split-button.snippets';
 
 <Meta of={SplitButtonStories} />
 
-# SplitButton
+<PageHeader title="SplitButton" copyOf={SplitButtonStories.Playground}>
+A primary action button paired with a dropdown of secondary actions.
+</PageHeader>
 
-A primary action button paired with a dropdown of secondary actions. `baps-split-button` (`BapsSplitButton`) wraps PrimeNG's `p-splitbutton` — Sampark Portal "Split Button", Figma node [13197:92206](https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/%F0%9F%9F%A2-Sampark-Portal?node-id=13197-92206).
+<DemoCard centre title="SplitButton example" of={SplitButtonStories.Example} snippets={splitButtonSnippets.Example} />
+
+## Overview
+
+`baps-split-button` (`BapsSplitButton`) wraps PrimeNG's `p-splitbutton` — Sampark Portal "Split Button", Figma node [13197:92206](https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/%F0%9F%9F%A2-Sampark-Portal?node-id=13197-92206).
 
 **Known limitation, carried over from the component's own doc comment:** unlike `baps-button`, the Sampark skin here is CSS-only — there is no scoped `dt` input. `p-splitbutton` renders two inner `p-button` instances internally, and a scoped `dt` on the host component can't reach their nested button design tokens. So instead of theming through PrimeNG's token system, `split-button.component.ts` restates the `button.sampark.*` palette (heights, radii, colors, font weight) as plain CSS rules targeting `.p-splitbutton .p-button` / `.p-splitbutton-dropdown`. It works, but it's a duplicate of the button tokens rather than a single source of truth — if `button.sampark.*` changes, this file needs a matching manual update.
 
@@ -30,31 +43,21 @@ A primary action button paired with a dropdown of secondary actions. `baps-split
 
 ## Examples
 
-### Playground
-
-<Canvas of={SplitButtonStories.Playground} />
-
-<Controls of={SplitButtonStories.Playground} />
+<DemoCard centre title="Matrix" of={SplitButtonStories.Matrix} />
 
 <BrandOnly brand="comparison">
 
-### With Count
-
-<Canvas of={SplitButtonStories.WithCount} />
+<DemoCard title="With Count" of={SplitButtonStories.WithCount} />
 
 </BrandOnly>
 
 <BrandOnly brand="mybky">
 
-### My BKY
-
-<Canvas of={SplitButtonStories.MyBKY} />
+<DemoCard title="My BKY" of={SplitButtonStories.MyBKY} />
 
 </BrandOnly>
 
-### Matrix
-
-<Canvas of={SplitButtonStories.Matrix} />
+<DemoCard title="Playground" of={SplitButtonStories.Playground} controls />
 
 ## API
 
@@ -79,3 +82,5 @@ Inputs, outputs and their types, read from the component's own source.
 - The dropdown segment carries PrimeNG's own `aria-haspopup` and `aria-expanded` (reflecting the open menu state), plus its own default `expandAriaLabel` — none of which `BapsSplitButton` overrides or forwards a custom value for.
 - `BapsSplitButton` doesn't expose an `ariaLabel` input of its own for the label segment — for a labeled button this is fine (PrimeNG falls back to `label`), but an icon-only label segment (no `label`, `icon` only) would have no accessible name, since there's no override input to supply one. Always set `label` on this component, or add an explicit fix before shipping an icon-only variant.
 - The dropdown menu itself is keyboard-operable (native PrimeNG menu: arrow keys, Enter/Space to activate, Escape to close) with no additional wiring needed from this wrapper.
+
+<PageNav />

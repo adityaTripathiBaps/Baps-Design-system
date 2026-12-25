@@ -75,7 +75,28 @@ const basicReact = react(`    <>
       <BapsColorPicker inputId="brand-colour" value={color} onChange={setColor} />
     </>`);
 
+const exampleReact = react(`    <div style={{ display: 'grid', gap: 'var(--space-1)', justifyItems: 'start' }}>
+      <div style={{ display: 'flex', gap: 'var(--space-4)', alignItems: 'center' }}>
+        <label htmlFor="calendar-colour">Calendar colour</label>
+        <BapsColorPicker inputId="calendar-colour" value={color} onChange={setColor} />
+      </div>
+      <span>Used for every Yuva Sabha event on the calendar.</span>
+    </div>`);
+
 export const colorPickerSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: one event category's calendar colour.
+  Example: {
+    react: exampleReact,
+    next: `'use client';\n\n${exampleReact.replace('export function Example()', 'export default function Example()')}`,
+    primeng: `<div style="display:grid; gap:var(--space-1); justify-items:start">
+  <div style="display:flex; gap:var(--space-4); align-items:center">
+    <label for="calendar-colour">Calendar colour</label>
+    <baps-color-picker inputId="calendar-colour" [(ngModel)]="color" />
+  </div>
+  <span>Used for every Yuva Sabha event on the calendar.</span>
+</div>`,
+    interactive: true,
+  },
   Playground: set(
     basicReact,
     `<label for="brand-colour">Colour</label>

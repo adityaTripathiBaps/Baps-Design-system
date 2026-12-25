@@ -255,6 +255,9 @@
   padding: var(--space-3) var(--space-8) var(--space-8);
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Kit body copy (14px); portalled to <body>, it inherited 16px otherwise. */
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-normal);
 }
 
 /* ── Footer ──────────────────────────────────────────────────────────── */

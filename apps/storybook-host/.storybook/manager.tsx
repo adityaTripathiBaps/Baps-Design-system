@@ -5,11 +5,18 @@ import {
   useChannel,
   useGlobals,
   useStorybookApi,
+  useStorybookState,
 } from 'storybook/internal/manager-api';
 import { DOCS_RENDERED, STORY_RENDERED } from 'storybook/internal/core-events';
 import { IconButton, WithTooltip, Separator } from 'storybook/internal/components';
 import { DARK_MODE_EVENT_NAME, UPDATE_DARK_MODE_EVENT_NAME } from 'storybook-dark-mode';
-import { CHROME_THEMES, CHROME_ACCENT, CHROME_SELECTION, type ChromeBrand } from './chrome-theme';
+import {
+  CHROME_THEMES,
+  CHROME_ACCENT,
+  CHROME_SELECTION,
+  CHROME_RADIUS_SM,
+  type ChromeBrand,
+} from './chrome-theme';
 
 /**
  * Dark mode (Theme mode action) — handled by storybook-dark-mode. It owns the
@@ -213,7 +220,12 @@ const brandFromUrl = (): ChromeBrand => {
 };
 const BOOT_BRAND = brandFromUrl();
 seedDarkStore(BOOT_BRAND);
-addons.setConfig({ theme: CHROME_THEMES[BOOT_BRAND][readPersistedDark() ? 'dark' : 'light'] });
+addons.setConfig({
+  theme: CHROME_THEMES[BOOT_BRAND][readPersistedDark() ? 'dark' : 'light'],
+  // Untitled UI's sidebar is 248px. A width the reader drags to is persisted by
+  // Storybook and wins over this, which is the behaviour we want.
+  navSize: 248,
+});
 
 /**
  * Brand -> chrome. Reads the `designSystem` global and the dark-mode addon's
@@ -360,6 +372,14 @@ const ThemeSync: React.FC = () => {
     const selection = CHROME_SELECTION[brand][mode];
     root.style.setProperty('--baps-chrome-selected-bg', selection.bg);
     root.style.setProperty('--baps-chrome-selected-text', selection.text);
+
+    // The rest of the Untitled UI sidebar pass (manager-head.html) reads the
+    // chrome theme's own roles, so it follows brand and mode the same way.
+    const theme = CHROME_THEMES[brand][mode];
+    root.style.setProperty('--baps-chrome-text', theme.textColor);
+    root.style.setProperty('--baps-chrome-text-secondary', theme.barTextColor);
+    root.style.setProperty('--baps-chrome-border', theme.appBorderColor);
+    root.style.setProperty('--baps-chrome-radius-sm', CHROME_RADIUS_SM);
   }, [api, brand, dark]);
 
   return null;
@@ -655,7 +675,79 @@ const SettingsTool = () => (
   </WithTooltip>
 );
 
+/**
+ * Breadcrumb at the left of the header, as on untitledui.com/react/docs:
+ * the story's title path, with the current page in a soft pill. Read from the
+ * story index, so it follows every navigation without a hand-kept list.
+ */
+const crumbNav: React.CSSProperties = {
+  order: -1,
+  display: 'flex',
+  alignItems: 'center',
+  paddingInline: '0.75rem 0.5rem',
+  marginRight: '0.5rem',
+  borderRight: '1px solid var(--baps-chrome-border, currentColor)',
+};
+const crumbList: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '0.25rem',
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+  fontSize: '0.875rem',
+  fontWeight: 500,
+  lineHeight: '1.25rem',
+  whiteSpace: 'nowrap',
+};
+const crumbItem: React.CSSProperties = { color: 'var(--baps-chrome-text-secondary, inherit)' };
+const crumbCurrent: React.CSSProperties = {
+  padding: '0.125rem 0.5rem',
+  borderRadius: 'var(--baps-chrome-radius-sm, 0.375rem)',
+  background: 'var(--baps-chrome-selected-bg, transparent)',
+  color: 'var(--baps-chrome-text, inherit)',
+  fontWeight: 600,
+};
+
+const Breadcrumb: React.FC = () => {
+  const api = useStorybookApi();
+  const { storyId } = useStorybookState();
+  const title = storyId ? api.getData(storyId)?.title : undefined;
+  if (!title) return null;
+  const parts = title.split('/');
+  /* Styled here, not in manager-head.html: a manager whose head file is from
+     an older build rendered this as a bare numbered <ol>. The colours are
+     ThemeSync's --baps-chrome-* properties, with plain fallbacks for the
+     first paint before ThemeSync has run. */
+  return (
+    <nav aria-label="Breadcrumb" style={crumbNav}>
+      <ol style={crumbList}>
+        {parts.map((part, i) => {
+          const current = i === parts.length - 1;
+          return (
+            <React.Fragment key={part + i}>
+              {i > 0 && (
+                <li aria-hidden="true" style={crumbItem}>
+                  ›
+                </li>
+              )}
+              <li aria-current={current ? 'page' : undefined} style={current ? crumbCurrent : crumbItem}>
+                {part}
+              </li>
+            </React.Fragment>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+};
+
 addons.register('baps/global-actions', () => {
+  addons.add('baps/global-actions/breadcrumb', {
+    type: types.TOOL,
+    title: 'Breadcrumb',
+    render: () => <Breadcrumb />,
+  });
   // Registered as a tool purely because Storybook has no "invisible manager
   // component" slot — a TOOLEXTRA is always mounted, which is what the sync
   // needs. It renders null, so it costs no toolbar space.

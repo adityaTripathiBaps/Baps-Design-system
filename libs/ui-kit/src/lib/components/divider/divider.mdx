@@ -1,13 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as DividerStories from './divider.stories';
 import { dividerSnippets } from './divider.snippets';
 
 <Meta of={DividerStories} />
 
-# Divider
+<PageHeader title="Divider" copyOf={DividerStories.Default}>
+A visual separator between content sections.
+</PageHeader>
 
-A visual separator between content sections. `baps-divider` wraps PrimeNG's `p-divider` and projects `<ng-content>` straight through to it for the optional content slot (text or icon centered on the line).
+<DemoCard title="Divider example" of={DividerStories.Example} snippets={dividerSnippets.Example} hideCustom />
+
+## Overview
+
+`baps-divider` wraps PrimeNG's `p-divider` and projects `<ng-content>` straight through to it for the optional content slot (text or icon centered on the line).
 
 ## Usage
 
@@ -28,61 +41,34 @@ A visual separator between content sections. `baps-divider` wraps PrimeNG's `p-d
 
 ## Examples
 
-### Default
-
-<Canvas of={DividerStories.Default} sourceState="none" />
-<Controls of={DividerStories.Default} />
-
-<FrameworkTabs
-  of={DividerStories.Default}
-  snippets={dividerSnippets.Default}
-  hideCustom
-/>
+<DemoCard title="Default" of={DividerStories.Default} controls snippets={dividerSnippets.Default} hideCustom />
 
 <BrandOnly brand="sampark">
 
-### Toolbar Separator
+<DemoCard title="Toolbar Separator" of={DividerStories.ToolbarSeparator} snippets={dividerSnippets.ToolbarSeparator} hideCustom>
 
 Vertical rules between the action groups of a `baps-toolbar` — the one place a
 divider is used inside another component rather than between page sections. The
 surrounding chips are flat mark-up with literal Sampark colours, standing in for
 a toolbar this stories file cannot import.
 
-<Canvas of={DividerStories.ToolbarSeparator} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs
-  of={DividerStories.ToolbarSeparator}
-  snippets={dividerSnippets.ToolbarSeparator}
-  hideCustom
-/>
-
-### Header Separator
+<DemoCard title="Header Separator" of={DividerStories.SamparkHeaderSeparator} snippets={dividerSnippets.SamparkHeaderSeparator} hideCustom>
 
 A vertical rule between header actions, such as between Publish and close in the
 SPM Template header. It has no margin or padding, is 20px tall, and is spaced
 only by the row's 8px gap.
 
-<Canvas of={DividerStories.SamparkHeaderSeparator} sourceState="none" />
+</DemoCard>
 
-<FrameworkTabs
-  of={DividerStories.SamparkHeaderSeparator}
-  snippets={dividerSnippets.SamparkHeaderSeparator}
-  hideCustom
-/>
-
-### Horizontal in a Column
+<DemoCard title="Horizontal in a Column" of={DividerStories.SamparkHorizontalInColumn} snippets={dividerSnippets.SamparkHorizontalInColumn} hideCustom>
 
 A horizontal divider inside a flex column, as in the SPM Default Project
 Creation card. It spans the column; only the vertical header separator is
 centred and content-sized.
 
-<Canvas of={DividerStories.SamparkHorizontalInColumn} sourceState="none" />
-
-<FrameworkTabs
-  of={DividerStories.SamparkHorizontalInColumn}
-  snippets={dividerSnippets.SamparkHorizontalInColumn}
-  hideCustom
-/>
+</DemoCard>
 
 </BrandOnly>
 
@@ -106,3 +92,5 @@ Inputs, outputs and their types, read from the component's own source.
 
 - A divider is presentational — PrimeNG renders it without a semantic role for reading order, and its content (if any) is not announced as a heading or landmark.
 - Don't rely on a divider's projected text to convey document structure to assistive technology; use a real heading element for that, and treat the divider purely as a visual rule.
+
+<PageNav />

@@ -73,9 +73,34 @@ export function Example() {
   );
 }`;
 
+const EXAMPLE_REACT = `${setupFor('steps', false, '@org/ui-kit-react/styles')}
+
+import { BapsSteps, type BapsStepItem } from '@org/ui-kit-react';
+
+const volunteerSteps: BapsStepItem[] = [
+  { label: 'Your details' },
+  { label: 'Choose seva' },
+  { label: 'Confirm' },
+];
+
+export function Example() {
+  return <BapsSteps model={volunteerSteps} activeIndex={1} aria-label="Volunteer sign-up progress" />;
+}`;
+
 const ssr = (source: string) => source.replace('export function Example(', 'export default function Example(');
 
 export const stepsSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: EXAMPLE_REACT,
+    next: ssr(EXAMPLE_REACT),
+    primeng: `<baps-steps [model]="volunteerSteps" [activeIndex]="1" />
+
+// volunteerSteps: MenuItem[] = [
+//   { label: 'Your details' },
+//   { label: 'Choose seva' },
+//   { label: 'Confirm' },
+// ];`,
+  },
   Playground: {
     react: PLAYGROUND_REACT,
     next: ssr(PLAYGROUND_REACT),

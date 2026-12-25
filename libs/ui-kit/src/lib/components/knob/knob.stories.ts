@@ -51,6 +51,17 @@ export const Playground: Story = {
   }),
 };
 
+/** Use case: a read-only dial on an event dashboard showing how many of 50 volunteer slots are filled. */
+export const Example: Story = {
+  render: () => ({
+    props: { value: 36 },
+    template: `<div style="display:grid;gap:var(--space-2);justify-items:center;width:max-content">
+      <baps-knob ariaLabel="Volunteer slots filled" [max]="50" valueTemplate="{value}/50" [readonly]="true" [(ngModel)]="value" />
+      <span>Volunteer slots filled</span>
+    </div>`,
+  }),
+};
+
 /** PrimeNG "Basic". */
 export const Basic: Story = { render: () => one('') };
 

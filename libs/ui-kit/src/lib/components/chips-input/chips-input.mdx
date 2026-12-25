@@ -1,67 +1,49 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as ChipsInputStories from './chips-input.stories';
 import { chipsInputSnippets } from './chips-input.snippets';
 
 <Meta of={ChipsInputStories} />
 
-# Chips Input
-
+<PageHeader title="Chips Input" copyOf={ChipsInputStories.Default}>
 A free-text multi-value form control. Enter or the configured separator commits the current text, and each committed value is rendered by `baps-chip`.
+</PageHeader>
+
+<DemoCard
+  centre
+  title="Chips input example"
+  of={ChipsInputStories.Example}
+  snippets={chipsInputSnippets.Example}
+/>
+
+## Overview
 
 PrimeNG removed `p-chips`; the Angular wrapper uses its official replacement, AutoComplete with multiple mode enabled and typeahead disabled. React provides the same behavior without an Angular runtime.
 
 ## Examples
 
-### Default
+<DemoCard centre controls title="Default" of={ChipsInputStories.Default} snippets={chipsInputSnippets.Default} />
 
-<Canvas of={ChipsInputStories.Default} sourceState="none" />
+<DemoCard centre title="Custom Separator" of={ChipsInputStories.CustomSeparator} snippets={chipsInputSnippets.CustomSeparator} />
 
-<FrameworkTabs
-  of={ChipsInputStories.Default}
-  snippets={chipsInputSnippets.Default}
-/>
-
-<Controls of={ChipsInputStories.Default} />
-
-### Custom Separator
-
-<Canvas of={ChipsInputStories.CustomSeparator} sourceState="none" />
-
-<FrameworkTabs
-  of={ChipsInputStories.CustomSeparator}
-  snippets={chipsInputSnippets.CustomSeparator}
-/>
-
-### Disabled
-
-<Canvas of={ChipsInputStories.Disabled} sourceState="none" />
-
-<FrameworkTabs
-  of={ChipsInputStories.Disabled}
-  snippets={chipsInputSnippets.Disabled}
-/>
+<DemoCard centre title="Disabled" of={ChipsInputStories.Disabled} snippets={chipsInputSnippets.Disabled} />
 
 <BrandOnly brand="comparison">
 
-### Brands
-
-<Canvas of={ChipsInputStories.Brands} sourceState="none" />
-
-<FrameworkTabs
-  of={ChipsInputStories.Brands}
-  snippets={chipsInputSnippets.Brands}
-/>
+<DemoCard title="Brands" of={ChipsInputStories.Brands} snippets={chipsInputSnippets.Brands} />
 
 </BrandOnly>
 
 <BrandOnly brand="comparison">
 
-### Both brands in dark mode
-
-<Canvas of={ChipsInputStories.Dark} sourceState="none" />
-
-<FrameworkTabs of={ChipsInputStories.Dark} snippets={chipsInputSnippets.Dark} />
+<DemoCard title="Both brands in dark mode" of={ChipsInputStories.Dark} snippets={chipsInputSnippets.Dark} />
 
 </BrandOnly>
 
@@ -90,3 +72,5 @@ Inputs and their types, read from the component source.
 - Enter adds the current value. Backspace on an empty field removes the last value.
 - Every visible chip has a keyboard-operable remove control with an accessible name.
 - Disabled state reaches the native input and removes all chip actions from the tab order.
+
+<PageNav />

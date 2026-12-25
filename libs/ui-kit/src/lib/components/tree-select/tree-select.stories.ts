@@ -129,6 +129,27 @@ export const Default: Story = {
   }),
 };
 
+/** Creating an event: the organiser picks the host centre from the region hierarchy, with search for long lists. */
+export const Example: Story = {
+  render: () => ({
+    props: { options: REGIONS, model: null },
+    template: `
+      <div style="max-width: 20rem; display: flex; flex-direction: column; gap: 8px">
+        <span id="host-centre-label">Host centre</span>
+        <baps-tree-select
+          appendTo="body"
+          ariaLabelledBy="host-centre-label"
+          placeholder="Choose a centre"
+          [options]="options"
+          [(ngModel)]="model"
+          [filter]="true"
+          filterPlaceholder="Search centres"
+        ></baps-tree-select>
+      </div>
+    `,
+  }),
+};
+
 /**
  * `selectionMode="checkbox"` — parents and children selectable together.
  * `propagateSelectionDown` and `propagateSelectionUp` are both on by default,

@@ -84,6 +84,24 @@ export const Default: StoryObj<BapsCheckbox> = {
 };
 
 /**
+ * The availability step of a volunteer sign-up form: tick every day you can
+ * help. One question, several independent answers.
+ */
+export const Example: StoryObj<BapsCheckbox> = {
+  render: () => ({
+    props: { fri: false, sat: true, sun: true },
+    template: `
+      <fieldset style="border:0; padding:0; margin:0; display:flex; flex-direction:column; gap:0.75rem; align-items:flex-start">
+        <legend style="padding:0; margin-bottom:0.75rem">Which days can you help?</legend>
+        <baps-checkbox label="Friday, 6:00 PM to 9:00 PM" [(ngModel)]="fri"></baps-checkbox>
+        <baps-checkbox label="Saturday, all day" [(ngModel)]="sat"></baps-checkbox>
+        <baps-checkbox label="Sunday, all day" [(ngModel)]="sun"></baps-checkbox>
+      </fieldset>
+    `,
+  }),
+};
+
+/**
  * The two Figma size steps. S (16px box / 14px label) is the default; L
  * ("L (24) (Mob)" in Figma) is the mobile step. Note the box it draws is 22px, not 24 — the 24 is the nominal step name.
  */

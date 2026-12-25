@@ -10,6 +10,12 @@ const items = [
   { label: 'Review' },
 ];
 
+const volunteerSteps = [
+  { label: 'Your details' },
+  { label: 'Choose seva' },
+  { label: 'Confirm' },
+];
+
 const meta: Meta<BapsSteps> = {
   title: 'Components/Molecules/Steps',
   id: 'components-steps',
@@ -27,6 +33,14 @@ export const Playground: Story = {
   render: (args) => ({
     props: args,
     template: `<baps-steps [model]="model" [activeIndex]="activeIndex" [readonly]="readonly" />`,
+  }),
+};
+
+/** A volunteer sign-up form, part way through: details done, seva next. */
+export const Example: Story = {
+  render: () => ({
+    props: { volunteerSteps },
+    template: `<baps-steps [model]="volunteerSteps" [activeIndex]="1" />`,
   }),
 };
 

@@ -53,6 +53,19 @@ export const Default: StoryObj<BapsLink> = {
   },
 };
 
+/** Use case: a link inside a seva sign-up notice, pointing to the volunteer guidelines. */
+export const Example: StoryObj<BapsLink> = {
+  render: () => ({
+    template: `
+      <p style="margin:0; max-width:420px;">
+        Seva sign-ups close on 3 May 2026. Read the
+        <baps-link href="#">volunteer guidelines</baps-link>
+        before you choose a shift.
+      </p>
+    `,
+  }),
+};
+
 /**
  * Primary rides the brand ramp (maroon for Sampark, blue for MyBKY);
  * Secondary is the shared mono ramp — #595656 at rest, #151414 + underline

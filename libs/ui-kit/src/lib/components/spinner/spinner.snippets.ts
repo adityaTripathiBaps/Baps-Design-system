@@ -21,6 +21,21 @@ export default function ${name}() {
 });
 
 export const spinnerSnippets: Record<string, SnippetSet> = {
+  Example: {
+    primeng: `<div style="display: flex; gap: 0.75rem; align-items: center">
+  <baps-spinner size="small" ariaLabel="Loading this week's sevas" />
+  <span aria-hidden="true">Loading this week's sevas…</span>
+</div>`,
+    ...examples(
+      'SevasLoading',
+      `(
+    <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+      <BapsSpinner size="small" ariaLabel="Loading this week's sevas" />
+      <span aria-hidden="true">Loading this week's sevas…</span>
+    </div>
+  )`,
+    ),
+  },
   Indeterminate: {
     primeng: `<baps-spinner ariaLabel="Loading projects" />`,
     custom: `<!-- role="status", not progressbar: an indeterminate spinner has no

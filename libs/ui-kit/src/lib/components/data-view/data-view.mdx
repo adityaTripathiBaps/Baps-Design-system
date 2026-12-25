@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as DataViewStories from './data-view.stories';
@@ -6,9 +11,15 @@ import { dataViewSnippets } from './data-view.snippets';
 
 <Meta of={DataViewStories} />
 
-# DataView
+<PageHeader title="DataView" copyOf={DataViewStories.Basic}>
+DataView lays out a collection with your own template per item, as a list or a grid.
+</PageHeader>
 
-DataView lays out a collection with your own template per item, as a list or a grid. `baps-dataview` (also `baps-data-view`) wraps PrimeNG's `p-dataview` ([primeng.dev/dataview](https://primeng.dev/dataview)). Write its `#list`, `#grid`, `#header`, `#footer` and `#emptymessage` templates (or the same names as `pTemplate`) inside the tag, as PrimeNG documents them; the wrapper hands each to DataView under its name.
+<DemoCard title="DataView example" of={DataViewStories.Example} snippets={dataViewSnippets.Example} />
+
+## Overview
+
+`baps-dataview` (also `baps-data-view`) wraps PrimeNG's `p-dataview` ([primeng.dev/dataview](https://primeng.dev/dataview)). Write its `#list`, `#grid`, `#header`, `#footer` and `#emptymessage` templates (or the same names as `pTemplate`) inside the tag, as PrimeNG documents them; the wrapper hands each to DataView under its name.
 
 For rows of fields with sorting, selection and column control, use `baps-table` instead.
 
@@ -23,49 +34,29 @@ For rows of fields with sorting, selection and column control, use `baps-table` 
 
 ## Examples
 
-### Basic
+<DemoCard controls title="Basic" of={DataViewStories.Basic} snippets={dataViewSnippets.Basic} />
 
-<Canvas of={DataViewStories.Basic} />
-
-<FrameworkTabs of={DataViewStories.Basic} snippets={dataViewSnippets.Basic} />
-
-<Controls of={DataViewStories.Basic} />
-
-### Pagination
+<DemoCard title="Pagination" of={DataViewStories.Pagination} snippets={dataViewSnippets.Pagination}>
 
 DataView's own `[paginator]` draws PrimeNG's paginator, not the kit's. Page the value and put `baps-paginator` under it, as with `baps-table`.
 
-<Canvas of={DataViewStories.Pagination} />
+</DemoCard>
 
-<FrameworkTabs of={DataViewStories.Pagination} snippets={dataViewSnippets.Pagination} />
-
-### Sort
+<DemoCard title="Sort" of={DataViewStories.Sort} snippets={dataViewSnippets.Sort}>
 
 `sortField` and `sortOrder` (1 or -1) order the items; the `#header` template is the place for the control.
 
-<Canvas of={DataViewStories.Sort} />
+</DemoCard>
 
-<FrameworkTabs of={DataViewStories.Sort} snippets={dataViewSnippets.Sort} />
-
-### Layout
+<DemoCard title="Layout" of={DataViewStories.Layout} snippets={dataViewSnippets.Layout}>
 
 `layout` switches between the `#list` and `#grid` templates.
 
-<Canvas of={DataViewStories.Layout} />
+</DemoCard>
 
-<FrameworkTabs of={DataViewStories.Layout} snippets={dataViewSnippets.Layout} />
+<DemoCard title="Loading" of={DataViewStories.Loading} snippets={dataViewSnippets.Loading} />
 
-### Loading
-
-<Canvas of={DataViewStories.Loading} />
-
-<FrameworkTabs of={DataViewStories.Loading} snippets={dataViewSnippets.Loading} />
-
-### Empty
-
-<Canvas of={DataViewStories.Empty} />
-
-<FrameworkTabs of={DataViewStories.Empty} snippets={dataViewSnippets.Empty} />
+<DemoCard title="Empty" of={DataViewStories.Empty} snippets={dataViewSnippets.Empty} />
 
 ## Events
 
@@ -74,3 +65,5 @@ DataView's own `[paginator]` draws PrimeNG's paginator, not the kit's. Page the 
 ## Accessibility
 
 DataView adds no roles of its own; the templates are the content. Use a list (`ul` / `li`) or headings in them where the items are a list, and keep the sort and layout controls labelled.
+
+<PageNav />

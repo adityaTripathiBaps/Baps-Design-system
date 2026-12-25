@@ -40,6 +40,10 @@
 body {
   --baps-docs-ground: var(--color-mybky-mono-0, #ffffff);
   --baps-docs-raised: var(--color-mybky-mono-50, #f8fafb);
+  /* The page behind the cards, as on primeng.dev: the lightest grey step,
+     so every white box (preview, code, table) stands off it without the page
+     reading as grey. mono-100 was tried first and read too heavy. */
+  --baps-docs-page: var(--color-mybky-mono-50, #f8fafb);
   --baps-docs-heading: var(--color-mybky-mono-900, #181b1d);
   --baps-docs-text: var(--color-mybky-mono-800, #2b2f32);
   --baps-docs-muted: var(--color-mybky-mono-500, #6f777d);
@@ -52,6 +56,7 @@ body {
 body.baps-ds-sampark {
   --baps-docs-ground: var(--color-sampark-mono-0, #ffffff);
   --baps-docs-raised: var(--color-sampark-mono-10, #f8f7f7);
+  --baps-docs-page: var(--color-sampark-mono-10, #f8f7f7);
   --baps-docs-heading: var(--color-sampark-text-primary, #151414);
   --baps-docs-text: var(--color-sampark-text-secondary, #595656);
   --baps-docs-muted: var(--color-sampark-text-muted, #9f9c9c);
@@ -64,6 +69,7 @@ body.baps-ds-sampark {
 body.baps-dark {
   --baps-docs-ground: var(--color-mybky-dark-surface-ground, #181b1d);
   --baps-docs-raised: var(--color-mybky-dark-surface-card, #2b2f32);
+  --baps-docs-page: var(--color-mybky-dark-surface-ground, #181b1d);
   --baps-docs-heading: var(--color-mybky-dark-text-primary, #f8fafb);
   --baps-docs-text: var(--color-mybky-dark-text-secondary, #e4ecf1);
   --baps-docs-muted: var(--color-mybky-dark-text-muted, #b6b6af);
@@ -85,6 +91,7 @@ body.baps-dark {
 body.baps-dark.baps-ds-sampark {
   --baps-docs-ground: var(--color-sampark-dark-surface-ground, #1d1c1b);
   --baps-docs-raised: var(--color-sampark-dark-surface-card, #2c2c2a);
+  --baps-docs-page: var(--color-sampark-dark-surface-ground, #1d1c1b);
   --baps-docs-heading: var(--color-sampark-dark-text-primary, #f8f7f7);
   --baps-docs-text: var(--color-sampark-dark-text-secondary, #e6e6e5);
   --baps-docs-muted: var(--color-sampark-dark-text-muted, #b7b6b3);
@@ -118,10 +125,37 @@ body.baps-dark #storybook-docs {
    .sbdocs-* / .docblock-* / .docs-story classes — the emotion hashes beside
    them change between builds and cannot be hooked. */
 
+/* The page is grey and the cards on it are the white ground. Every layer
+   from body down paints it: addon-docs puts its own white on the wrapper's
+   parent, which left a grey 900px band between two white margins. */
+body:has(.sbdocs-wrapper),
+#storybook-docs,
+#storybook-docs :has(> .sbdocs-wrapper),
 .sbdocs-wrapper {
-  background: var(--baps-docs-ground) !important;
+  background: var(--baps-docs-page) !important;
+}
+
+.sbdocs-wrapper {
   max-width: 900px;
   margin-inline: auto;
+  /* Same top and bottom rhythm as the component template pages. */
+  padding-top: var(--space-8, 2rem) !important;
+  padding-bottom: var(--space-16, 4rem) !important;
+}
+
+/* "On this page" is position:fixed at the content column's end, outside the
+   wrapper, so a centred 900px wrapper in the manager's ~1190px iframe pushed
+   it ~20px past the edge and clipped every long entry. Reserve its room inside
+   the wrapper instead. 10rem is addon-docs' own TOC width, not a design value. */
+@media (min-width: 768px) {
+  .sbdocs-wrapper:has(.toc-wrapper) {
+    padding-right: calc(10rem + var(--space-8, 2rem)) !important;
+  }
+
+  /* A gallery page keeps its own wider cap, set further down. */
+  .sbdocs-wrapper:has(.toc-wrapper):not(:has(.baps-docs-gallery)) {
+    max-width: calc(900px + 10rem + var(--space-8, 2rem));
+  }
 }
 
 /* Prose. Matched on the real rendered elements rather than addon-docs' own
@@ -444,18 +478,34 @@ body.baps-dark {
   color: var(--baps-docs-heading) !important;
 }
 
+/* Prose chips at prose weight: one step smaller than the text and tight
+   padding, so a sentence with five tag names still reads as a sentence
+   (the reference sets inline code at 14px with a 2px/6px pad). */
+.sbdocs-wrapper .sbdocs-content :is(p, li, td, .baps-page-header__lead, .baps-example__desc) > code {
+  padding: var(--space-0-5, 0.125rem) var(--space-1-5, 0.375rem) !important;
+  border-radius: var(--radius-mybky-sm, 0.375rem) !important;
+  font-size: var(--font-size-sm, 0.875rem) !important;
+  line-height: normal !important;
+  vertical-align: baseline;
+}
+
 /* ── Rhythm ─────────────────────────────────────────────────────────────────
    Structural only, and mode-agnostic — every value is a --space-* / --radius-*
    / --font-* property the components already consume, so no new numbers enter
    the system here. */
 
+/* Untitled UI docs scale (measured 2026-12-24 on untitledui.com/react/docs):
+   h1 24/32, h2 20/30, h3 16/24, all 600 with no tracking; body 16/24. The
+   !important on size carries the same reason as the margins below: addon-docs'
+   emotion classes for h1/h2 are injected after this file. */
 .sbdocs-wrapper :where(h1, h2, h3) {
-  font-weight: var(--font-weight-bold, 700);
-  letter-spacing: -0.02em;
+  font-weight: var(--font-weight-semibold, 600) !important;
+  letter-spacing: 0;
 }
 
 .sbdocs-wrapper :where(h1) {
-  font-size: var(--font-size-3xl, 1.75rem);
+  font-size: var(--font-size-2xl, 1.5rem) !important;
+  line-height: var(--space-8, 2rem) !important;
   margin-bottom: var(--space-2, 0.5rem);
 }
 
@@ -466,17 +516,30 @@ body.baps-dark {
    without it the page ran on Storybook's rhythm (20px above an h2, 0 above an
    h3) rather than ours — which is what made the gap above 'Examples' twice the
    gap below it. */
+/* Each section opens on a dashed hairline with 3rem either side, the way
+   Untitled UI separates "What is…", "Tech stack" and the rest. addon-docs'
+   own bottom rule under h2 goes: one divider per section, above it. */
 .sbdocs-wrapper :where(h2) {
-  font-size: var(--font-size-xl, 1.25rem);
-  margin-top: var(--space-9, 2.25rem) !important;
+  font-size: var(--font-size-xl, 1.25rem) !important;
+  line-height: 1.875rem !important;
+  margin-top: var(--space-12, 3rem) !important;
   margin-bottom: var(--space-3, 0.75rem) !important;
+  padding-top: var(--space-12, 3rem) !important;
+  padding-bottom: 0 !important;
+  border-top: 1px dashed var(--baps-docs-divider) !important;
+  border-bottom: 0 !important;
 }
 
 .sbdocs-wrapper :where(h3) {
-  font-size: var(--font-size-lg, 1.125rem);
-  font-weight: var(--font-weight-semibold, 600);
-  margin-top: var(--space-6, 1.5rem) !important;
+  font-size: var(--font-size-md, 1rem) !important;
+  line-height: var(--space-6, 1.5rem) !important;
+  margin-top: var(--space-8, 2rem) !important;
   margin-bottom: var(--space-2, 0.5rem) !important;
+}
+
+.sbdocs-wrapper :where(p, li):not(.docs-story *) {
+  font-size: var(--font-size-md, 1rem) !important;
+  line-height: var(--space-6, 1.5rem) !important;
 }
 
 .sbdocs-wrapper :where(p) {
@@ -582,9 +645,13 @@ body.baps-dark .sbdocs-wrapper {
 /* Untitled UI's outline: neutral links, no underline, and the brand colour
    on the current section only. `.sbdocs a` and the in-prose underline rule
    above both reach these links, so this needs the extra class to win. */
+/* Body-text colour, not muted: Sampark's muted step (#9f9c9c) is 2.6:1 on
+   white, under AA for 14px. Untitled UI's outline uses its body grey too. */
 .sbdocs .toc-wrapper .toc-link {
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--font-size-xl, 1.25rem);
   font-weight: var(--font-weight-medium, 500);
-  color: var(--baps-docs-muted) !important;
+  color: var(--baps-docs-text) !important;
   text-decoration: none !important;
 }
 
@@ -592,24 +659,38 @@ body.baps-dark .sbdocs-wrapper {
   color: var(--baps-docs-heading) !important;
 }
 
+/* Untitled UI marks the current section with heading colour, not brand. */
 .sbdocs .toc-wrapper .toc-link.is-active-link {
   font-weight: var(--font-weight-semibold, 600);
-  color: var(--baps-docs-link) !important;
+  color: var(--baps-docs-heading) !important;
 }
 
 /* ── Page header ──
    Title, then the one-line description as a lead paragraph in the muted
    tone, as on the Untitled UI component pages. */
+/* Lead in body-text colour, as on untitledui.com; muted failed AA in Sampark. */
 .sbdocs-wrapper h1 + p {
   font-size: var(--font-size-md, 1rem);
-  color: var(--baps-docs-muted) !important;
+  color: var(--baps-docs-text) !important;
 }
 
 /* ResourceTabs (blocks/index.tsx): in-page section links styled as a neutral
    strip. Brand colour is kept for prose links and the active outline item. */
+/* As Untitled UI's GitHub / React Aria / Figma chips under the lead: small
+   bordered pills, not a tab strip. */
+.sbdocs nav[aria-label='Sections on this page'] {
+  border-bottom: 0 !important;
+}
+
 .sbdocs nav[aria-label='Sections on this page'] a {
-  color: var(--baps-docs-muted) !important;
+  color: var(--baps-docs-text) !important;
   text-decoration: none !important;
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 1.125rem;
+  padding: var(--space-0-5, 0.125rem) var(--space-1-5, 0.375rem) !important;
+  border: 1px solid var(--baps-docs-divider);
+  border-radius: var(--radius-mybky-sm, 0.375rem);
 }
 
 .sbdocs nav[aria-label='Sections on this page'] a:hover {
@@ -2041,4 +2122,431 @@ body.baps-dark.baps-ds-sampark {
     .p-tieredmenu-overlay
   ) {
   overflow: visible !important;
+}
+
+/* ── Component page template (blocks/page.tsx + DemoCard) ───────────────────
+   Untitled UI docs anatomy: a title row with brand badges, Copy and
+   previous/next arrows; a lead; resource pills; then each example as a header
+   row (heading, Copy, Preview | Code) over one frame. A page that carries the
+   template drops the "On this page" rail and takes the full content width,
+   as the reference component pages do.
+
+   Small text uses --baps-docs-text, never --baps-docs-muted: Sampark's muted
+   step is 2.6:1 on white. */
+
+/* Full width, no TOC rail. Doubled :has() outranks the rail reservation. */
+.sbdocs-wrapper:has(.baps-page-header):has(.baps-page-header) {
+  max-width: none;
+  padding: var(--space-8, 2rem) var(--space-8, 2rem) var(--space-16, 4rem) !important;
+}
+
+@media (min-width: 1024px) {
+  .sbdocs-wrapper:has(.baps-page-header):has(.baps-page-header) {
+    padding-inline: var(--space-12, 3rem) !important;
+  }
+}
+
+/* One container for header, prose and frames alike, centred: on a wide
+   screen the page no longer runs edge to edge with 32px gutters. 1280px is
+   the reference's container width; there is no layout-width token yet
+   (BRAIN.md token gaps). */
+.sbdocs-wrapper:has(.baps-page-header) .sbdocs-content {
+  max-width: 1280px !important;
+  margin-inline: auto !important;
+}
+
+/* The rail is the wrapper's second child (label + list); its empty column
+   still took ~180px after the list was hidden, so the whole column goes. */
+.sbdocs-wrapper:has(.baps-page-header) > :not(.sbdocs-content) {
+  display: none !important;
+}
+
+/* Centre the demo in its frame, as the reference does, WITHOUT touching any
+   width. The story root is a block holding the story's inline host element,
+   so centring the root's text centres an inline demo (a button, an avatar
+   row) while a block-level story (a grid, a table, a form) still fills the
+   frame exactly as before. width: fit-content was tried first and shrank
+   every container-sized layout to its minimum (the icon library fell to two
+   columns). Alignment is reset to start one level down, so text inside a
+   component is never centred by this. */
+.sbdocs-wrapper .baps-example .sb-story > * {
+  text-align: center;
+}
+
+.sbdocs-wrapper .baps-example .sb-story > * > * {
+  text-align: start;
+}
+
+/* Text centring only reaches an inline demo. Two more cases, measured over
+   all 460 component examples (323 sat off-centre):
+   - a block with its own width or max-width (a 20rem form field, a 56rem
+     stepper) centres with auto margins; a block at width auto still fills,
+     so nothing narrows;
+   - a flex row (display: flex written inline, no direction or justify of
+     its own) centres its items, wrapped lines included.
+   A column stack is left alone: fit-content on it centred the labelled
+   rows but narrowed nine full-width stacks (alerts, form controls). */
+.sbdocs-wrapper .baps-example .sb-story > * > * > * {
+  margin-inline: auto;
+}
+
+/* Story copy at the kit's body size. The frame inherited the docs page's
+   16px, so a story's own labels and captions ("Event date", "Shift lead")
+   sat a step above the 14px components next to them: 41 of 93 heroes
+   (measured 2026-12-25). Components set their own sizes and are untouched. */
+.sbdocs-wrapper .baps-example .sb-story {
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-normal);
+}
+
+.sbdocs-wrapper .baps-example .sb-story > * > * > [style*="display: flex"]:not([style*="column"]):not([style*="justify-content"]) {
+  justify-content: center;
+}
+
+/* Opt-in per card (<DemoCard centre>): the story root shrinks to its content
+   and centres. Not a default, because it narrows full-width demos (alerts,
+   stacked form controls); each card that carries it was measured to centre
+   with no loss of width. */
+.sbdocs-wrapper .baps-example--centre .sb-story > * > * > * {
+  width: fit-content !important;
+  max-width: 100%;
+  margin-inline: auto !important;
+}
+
+/* <DemoCard centre="host">: the root is an inline host (a demo component,
+   a label), so it becomes a column that centres what it holds. */
+.sbdocs-wrapper .baps-example--centre-host .sb-story > * > * > * {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* The template pads the wrapper var(--space-8) at the top, and the header
+   carries no top margin, so the title sits 32px under the toolbar. */
+.sbdocs-wrapper .baps-page-header {
+  margin: 0 0 var(--space-10, 2.5rem);
+}
+
+/* The first section after the header is not a section break: no dashed rule,
+   no 48px + 48px gap on top of the header's own margin. Together they left
+   ~144px of white between the lead and the first content; the reference
+   has ~46px. The :not() picks only the first h2 after the header. */
+.sbdocs-wrapper .baps-page-header ~ h2:not(.baps-page-header ~ h2 ~ h2) {
+  margin-top: var(--space-10, 2.5rem) !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+/* Prose moved out of an over-long lead sits right under the header. */
+.sbdocs-wrapper .baps-page-header + p {
+  margin-top: calc(var(--space-6, 1.5rem) * -1) !important;
+}
+
+.sbdocs-wrapper .baps-page-header__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+}
+
+.sbdocs-wrapper .baps-page-header__row h1 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+.sbdocs-wrapper .baps-page-header__badge {
+  padding: 0 var(--space-2, 0.5rem);
+  border: 1px solid var(--baps-docs-divider);
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--space-6, 1.5rem);
+  color: var(--baps-docs-text);
+}
+
+.sbdocs-wrapper .baps-page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  margin-left: auto;
+}
+
+/* 28px square, 6px radius, as on untitledui.com. */
+.sbdocs-wrapper .baps-page-header__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7, 1.75rem);
+  height: var(--space-7, 1.75rem);
+  border: 1px solid var(--baps-docs-divider);
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  color: var(--baps-docs-text) !important;
+  text-decoration: none !important;
+  transition: background var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease);
+}
+
+.sbdocs-wrapper :is(.baps-page-header__arrow, .baps-page-nav__card, .baps-page-header__links a):hover {
+  background: var(--baps-docs-raised);
+}
+
+.sbdocs-wrapper :is(.baps-page-header__arrow, .baps-page-nav__card, .baps-page-header__links a, .baps-segmented button):focus-visible {
+  outline: 2px solid var(--baps-docs-accent);
+  outline-offset: 2px;
+}
+
+/* 12px under the title. No measure cap: a capped lead read as a fixed-width
+   box beside full-width code and examples (user decision 2026-12-24). */
+.sbdocs-wrapper .baps-page-header__lead {
+  margin: var(--space-3, 0.75rem) 0 0 !important;
+  font-size: var(--font-size-md, 1rem) !important;
+  line-height: var(--space-6, 1.5rem) !important;
+  color: var(--baps-docs-text) !important;
+}
+
+.sbdocs-wrapper ul.baps-page-header__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem);
+  margin: var(--space-5, 1.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sbdocs-wrapper ul.baps-page-header__links li {
+  margin: 0 !important;
+}
+
+.sbdocs-wrapper .baps-page-header__links a {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
+  border: 1px solid var(--baps-docs-divider);
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  font-size: var(--font-size-xs, 0.75rem) !important;
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 1.2;
+  color: var(--baps-docs-text) !important;
+  text-decoration: none !important;
+}
+
+/* ── Example card ── */
+.sbdocs-wrapper .baps-example {
+  margin: 0 0 var(--space-12, 3rem);
+}
+
+.sbdocs-wrapper .baps-example__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4, 1rem);
+  margin-bottom: var(--space-4, 1rem);
+}
+
+.sbdocs-wrapper .baps-example__title h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.sbdocs-wrapper .baps-example__title :is(p, .baps-example__desc p) {
+  margin: var(--space-1, 0.25rem) 0 0 !important;
+  font-size: var(--font-size-sm, 0.875rem) !important;
+  line-height: var(--font-size-xl, 1.25rem) !important;
+  color: var(--baps-docs-text) !important;
+}
+
+.sbdocs-wrapper .baps-example__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+}
+
+/* Preview | Code: a raised track with the selected segment lifted onto the
+   page ground. aria-pressed carries the state; colour is not the only cue. */
+.sbdocs-wrapper .baps-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--baps-docs-divider);
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  background: var(--baps-docs-raised);
+}
+
+.sbdocs-wrapper .baps-segmented button {
+  appearance: none;
+  padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem);
+  border: 1px solid transparent;
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  background: transparent;
+  font: inherit;
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-size-xl, 1.25rem);
+  color: var(--baps-docs-text);
+  cursor: pointer;
+}
+
+.sbdocs-wrapper .baps-segmented button[aria-pressed='true'] {
+  border-color: var(--baps-docs-divider);
+  background: var(--baps-docs-ground);
+  color: var(--baps-docs-heading);
+  box-shadow: var(--shadow-mybky-xs, 0 1px 2px rgba(16, 24, 40, 0.05));
+}
+
+/* The header row already holds Copy and the view switch, so the canvas's own
+   action row (Show code / prompt) is not drawn inside the card. */
+.sbdocs-wrapper .baps-example .docs-story > div:has(> :is(.docblock-code-toggle, .baps-docs-canvas-prompt)) {
+  display: none !important;
+}
+
+/* The frame, as on untitledui.com: a plain white stage at least 320px tall
+   (5 × --space-16; there is no sizing token) with the demo centred in it
+   both ways. No dot grid: the reference stage is blank. */
+.sbdocs-wrapper .baps-example .docs-story > div:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--space-16, 4rem) * 5);
+  padding: var(--space-12, 3rem) var(--space-8, 2rem);
+  background-image: none;
+}
+
+/* In the flex stage a story sized by its content (the circular carousel,
+   every wide table) grew past the frame: the carousel by 335px, tables by
+   436px with their own scroller never engaged. Capping the stage child at
+   the frame width lets the carousel fit and each table scroll inside itself. */
+.sbdocs-wrapper .baps-example .docs-story > div:first-child > * {
+  max-width: 100%;
+}
+
+.sbdocs-wrapper .baps-example .sbdocs-preview {
+  margin: 0 !important;
+}
+
+.sbdocs-wrapper .baps-example__pane > [data-baps-framework-tabs] {
+  margin: 0 !important;
+}
+
+/* ── Previous / next ── */
+.sbdocs-wrapper .baps-page-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4, 1rem);
+  margin: var(--space-16, 4rem) 0 var(--space-8, 2rem);
+  padding-top: var(--space-8, 2rem);
+  border-top: 1px dashed var(--baps-docs-divider);
+}
+
+.sbdocs-wrapper .baps-page-nav__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 0.25rem);
+  padding: var(--space-4, 1rem) var(--space-5, 1.25rem);
+  border: 1px solid var(--baps-docs-divider);
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  text-decoration: none !important;
+  transition: background var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease);
+}
+
+.sbdocs-wrapper .baps-page-nav__card--next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.sbdocs-wrapper .baps-page-nav__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 0.25rem);
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--baps-docs-text);
+}
+
+.sbdocs-wrapper .baps-page-nav__name {
+  font-size: var(--font-size-md, 1rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--baps-docs-heading);
+}
+
+@media (max-width: 767px) {
+  .sbdocs-wrapper .baps-example__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sbdocs-wrapper .baps-page-nav {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Controls fold under the preview, closed: the frame stays the first thing
+   read, and the table is one click away. */
+/* Closed, Controls is a quiet text toggle under the frame, not a second
+   bordered bar; open, the table gets the card. */
+.sbdocs-wrapper .baps-example__controls {
+  margin-top: var(--space-3, 0.75rem);
+}
+
+.sbdocs-wrapper .baps-example__controls[open] {
+  border: 1px solid var(--baps-docs-divider);
+  border-radius: var(--radius-mybky-md, 0.5rem);
+}
+
+/* list-item keeps the native disclosure triangle; fit-content keeps the
+   hover fill to the label instead of the whole row. */
+.sbdocs-wrapper .baps-example__controls > summary {
+  display: list-item;
+  width: fit-content;
+  padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--baps-docs-text);
+  cursor: pointer;
+}
+
+.sbdocs-wrapper .baps-example__controls > summary:hover {
+  color: var(--baps-docs-heading);
+  background: var(--baps-docs-raised);
+}
+
+.sbdocs-wrapper .baps-example__controls[open] > summary {
+  width: auto;
+  border-radius: 0;
+  padding: var(--space-2, 0.5rem) var(--space-4, 1rem);
+}
+
+.sbdocs-wrapper .baps-example__controls > summary:focus-visible {
+  outline: 2px solid var(--baps-docs-accent);
+  outline-offset: 2px;
+}
+
+.sbdocs-wrapper .baps-example__controls[open] > summary {
+  border-bottom: 1px solid var(--baps-docs-divider);
+}
+
+.sbdocs-wrapper .baps-example__controls .docblock-argstable {
+  margin: 0 !important;
+}
+
+/* On the grey page, every bordered control is a white card too. */
+.sbdocs-wrapper :is(.baps-page-header__badge, .baps-page-header__arrow, .baps-page-header__links a, .baps-page-nav__card, .baps-example__controls[open], [data-baps-framework-tabs]) {
+  background: var(--baps-docs-ground);
+}
+
+.sbdocs-wrapper [data-baps-framework-tabs] {
+  border: 1px solid var(--baps-docs-divider);
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  overflow: hidden;
+}
+
+.sbdocs-wrapper [data-baps-framework-tabs] .docblock-source {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.sbdocs-wrapper div.baps-page-header__lead > p {
+  margin: 0 !important;
+  font-size: inherit !important;
+  color: inherit !important;
 }

@@ -99,6 +99,46 @@ export function Example() {
 
 function assignFamilies() {}`;
 
+const exampleReact = `${setup}
+
+import { useState } from 'react';
+import { BapsButton, BapsConfirmProvider, useConfirm } from '@org/ui-kit-react';
+
+function RotaRow() {
+  const { confirm } = useConfirm();
+  const [removed, setRemoved] = useState(false);
+  if (removed) return <span>Ravi Joshi was removed from the rota.</span>;
+  return (
+    <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', justifyContent: 'space-between', maxWidth: '28rem' }}>
+      <span>Ravi Joshi · Parking · Saturday</span>
+      <BapsButton
+        label="Remove"
+        severity="danger"
+        outlined
+        onClick={async (e) => {
+          const ok = await confirm({
+            target: e.currentTarget,
+            message: "Remove Ravi Joshi from Saturday's parking rota?",
+            icon: 'pi pi-exclamation-triangle',
+            acceptLabel: 'Remove',
+            rejectLabel: 'Keep',
+            acceptSeverity: 'danger',
+          });
+          if (ok) setRemoved(true);
+        }}
+      />
+    </div>
+  );
+}
+
+export function Example() {
+  return (
+    <BapsConfirmProvider>
+      <RotaRow />
+    </BapsConfirmProvider>
+  );
+}`;
+
 /* ── Custom ─────────────────────────────────────────────────────────── */
 
 const custom = (body: string, reject: string, accept: string) => `<!-- Portalled to <body>, placed under the button that asked. -->
@@ -120,6 +160,40 @@ ${body}
 /* ── Examples ───────────────────────────────────────────────────────── */
 
 export const confirmPopupSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: removing a volunteer from a rota. No `custom`.
+  Example: {
+    react: exampleReact,
+    next: next(exampleReact),
+    primeng: `@Component({
+  imports: [BapsConfirmPopup, BapsButton],
+  template: \`
+    <baps-confirm-popup />
+    @if (removed) {
+      <span>Ravi Joshi was removed from the rota.</span>
+    } @else {
+      <span>Ravi Joshi · Parking · Saturday</span>
+      <baps-button label="Remove" severity="danger" [outlined]="true" (click)="remove($event)" />
+    }
+  \`,
+})
+export class RotaRow {
+  private readonly confirm = inject(BapsConfirmationService);
+  removed = false;
+
+  remove(event: Event): void {
+    this.confirm.confirm({
+      target: event.currentTarget,
+      message: "Remove Ravi Joshi from Saturday's parking rota?",
+      icon: 'pi pi-exclamation-triangle',
+      acceptLabel: 'Remove',
+      rejectLabel: 'Keep',
+      acceptSeverity: 'danger',
+      accept: () => (this.removed = true),
+    });
+  }
+}`,
+    interactive: true,
+  },
   Basic: {
     react: basicReact,
     next: next(basicReact),

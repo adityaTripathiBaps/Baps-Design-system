@@ -67,6 +67,20 @@ export const Default: StoryObj<BapsInputGroup> = {
   }),
 };
 
+/** Use case: the fee field on an event registration form, priced per guest. */
+export const Example: StoryObj<BapsInputGroup> = {
+  render: () => ({
+    props: { fee: 500 },
+    template: `
+      <div style="width:18rem">
+        <baps-input-group prefix="₹" suffix="per guest">
+          <input pInputText type="number" aria-label="Registration fee" [(ngModel)]="fee" />
+        </baps-input-group>
+      </div>
+    `,
+  }),
+};
+
 /** Trailing addon only — the Week and Time instances (node 17512:78172). */
 export const SuffixOnly: StoryObj<BapsInputGroup> = {
   render: () => ({

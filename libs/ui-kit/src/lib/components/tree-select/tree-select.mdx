@@ -1,13 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, FrameworkTabs, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  FrameworkTabs,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as TreeSelectStories from './tree-select.stories';
 import { treeSelectSnippets } from './tree-select.snippets';
 
 <Meta of={TreeSelectStories} />
 
-# TreeSelect
+<PageHeader title="TreeSelect" copyOf={TreeSelectStories.Default}>
+A hierarchy dropdown — a select whose options are a tree rather than a flat list.
+</PageHeader>
 
-A hierarchy dropdown — a select whose options are a tree rather than a flat list. `baps-tree-select` (`BapsTreeSelect`) wraps PrimeNG's `p-treeselect`, implements `ControlValueAccessor`, and adds per-instance brand scoping. The skin lives in `_select.scss` / `_select-sampark.scss`; the wrapper's own `styles` block only sets `display: block`.
+<DemoCard title="TreeSelect example" of={TreeSelectStories.Example} snippets={treeSelectSnippets.Example} />
+
+## Overview
+
+`baps-tree-select` (`BapsTreeSelect`) wraps PrimeNG's `p-treeselect`, implements `ControlValueAccessor`, and adds per-instance brand scoping. The skin lives in `_select.scss` / `_select-sampark.scss`; the wrapper's own `styles` block only sets `display: block`.
 
 ## Usage
 
@@ -53,64 +66,21 @@ export class LocationPicker {
 
 ## Examples
 
-### Default
+<DemoCard controls title="Default" of={TreeSelectStories.Default} snippets={treeSelectSnippets.Default} />
 
-<Canvas of={TreeSelectStories.Default} sourceState="none" />
+<DemoCard title="Checkbox" of={TreeSelectStories.Checkbox} snippets={treeSelectSnippets.Checkbox} />
 
-<FrameworkTabs
-  of={TreeSelectStories.Default}
-  snippets={treeSelectSnippets.Default}
-/>
-<Controls of={TreeSelectStories.Default} />
+<DemoCard title="Filter" of={TreeSelectStories.Filter} snippets={treeSelectSnippets.Filter} />
 
-### Checkbox
-
-<Canvas of={TreeSelectStories.Checkbox} sourceState="none" />
-
-<FrameworkTabs
-  of={TreeSelectStories.Checkbox}
-  snippets={treeSelectSnippets.Checkbox}
-/>
-
-### Filter
-
-<Canvas of={TreeSelectStories.Filter} sourceState="none" />
-
-<FrameworkTabs
-  of={TreeSelectStories.Filter}
-  snippets={treeSelectSnippets.Filter}
-/>
-
-### Sizes
-
-<Canvas of={TreeSelectStories.Sizes} sourceState="none" />
-
-<FrameworkTabs
-  of={TreeSelectStories.Sizes}
-  snippets={treeSelectSnippets.Sizes}
-/>
+<DemoCard title="Sizes" of={TreeSelectStories.Sizes} snippets={treeSelectSnippets.Sizes} />
 
 <BrandOnly brand="comparison">
 
-### Brands
-
-<Canvas of={TreeSelectStories.Brands} sourceState="none" />
-
-<FrameworkTabs
-  of={TreeSelectStories.Brands}
-  snippets={treeSelectSnippets.Brands}
-/>
+<DemoCard title="Brands" of={TreeSelectStories.Brands} snippets={treeSelectSnippets.Brands} />
 
 </BrandOnly>
 
-### Disabled
-
-<Canvas of={TreeSelectStories.Disabled} sourceState="none" />
-
-<FrameworkTabs
-  of={TreeSelectStories.Disabled}
-  snippets={treeSelectSnippets.Disabled}
-/>
+<DemoCard title="Disabled" of={TreeSelectStories.Disabled} snippets={treeSelectSnippets.Disabled} />
 
 ## Forms
 
@@ -171,3 +141,5 @@ Inputs, outputs and their types, read from the component's own source.
 | <kbd>Arrow Up / Down</kbd>    | Moves between visible nodes.                             |
 | <kbd>Arrow Right / Left</kbd> | Expands and collapses the focused node.                  |
 | <kbd>Esc</kbd>                | Closes the panel.                                        |
+
+<PageNav />

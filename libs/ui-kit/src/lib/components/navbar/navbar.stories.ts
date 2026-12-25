@@ -107,6 +107,22 @@ type Story = StoryObj<Args>;
 
 export const Playground: Story = {};
 
+/** Use case: the top bar of an event-planning app, with notifications and the signed-in organiser. */
+export const Example: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    template: `
+      <baps-navbar title="Event planner">
+        <button navbar-end type="button" aria-label="Notifications"
+                style="border:none;background:transparent;cursor:pointer;">
+          <baps-icon name="notification"></baps-icon>
+        </button>
+        <baps-avatar navbar-end size="m" label="PS"></baps-avatar>
+      </baps-navbar>
+    `,
+  }),
+};
+
 /**
  * The reference render — matched against a screenshot of the running app:
  * dark 50px bar, `Sampark` wordmark + `v1.1.0` badge, and on the right the

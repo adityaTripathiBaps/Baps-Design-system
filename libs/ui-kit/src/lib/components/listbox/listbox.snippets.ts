@@ -98,7 +98,42 @@ const RX = {
   );`),
 };
 
+const SEVA = `${setupFor('listbox', false, '@org/ui-kit-react/styles')}
+
+import { BapsListbox } from '@org/ui-kit-react';
+
+const sevaTeams = [
+  { label: 'Kitchen', value: 'kitchen' },
+  { label: 'Parking', value: 'parking' },
+  { label: 'Registration desk', value: 'registration' },
+  { label: 'Sound and lighting', value: 'sound' },
+  { label: 'Cleanup', value: 'cleanup' },
+];
+
+export function Example() {
+  return (
+    <div style={{ maxWidth: 320 }}>
+      <BapsListbox ariaLabel="Seva teams" options={sevaTeams} multiple checkbox defaultValue={['kitchen', 'registration']} />
+    </div>
+  );
+}`;
+
 export const listboxSnippets: Record<string, SnippetSet> = {
+  Example: {
+    react: SEVA,
+    next: next(SEVA),
+    primeng: `<div style="max-width: 320px;">
+  <baps-listbox
+    ariaLabel="Seva teams"
+    [options]="sevaTeams"
+    optionLabel="label"
+    optionValue="value"
+    [multiple]="true"
+    [checkbox]="true"
+    [(ngModel)]="selectedTeams"
+  />
+</div>`,
+  },
   ListboxPlayground: {
     react: component('defaultValue="NY"'),
     next: next(component('defaultValue="NY"')),

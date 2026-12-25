@@ -134,6 +134,26 @@ export const SamparkPlayground: Story = {
   },
 };
 
+/**
+ * The team row on a project card: who is on the shibir logistics team, with
+ * the overflow counted rather than listed.
+ */
+export const Example: Story = {
+  render: () => ({
+    template: `
+      <div style="display:flex; gap: 12px; align-items: center;">
+        <baps-avatargroup aria-label="Logistics team">
+          <baps-avatar label="NP" />
+          <baps-avatar label="PS" variant="secondary" />
+          <baps-avatar label="KD" variant="success" />
+          <baps-avatar label="+4" variant="secondary" />
+        </baps-avatargroup>
+        <span>Logistics team · 7 volunteers</span>
+      </div>
+    `,
+  }),
+};
+
 export const HtmlCss: Story = {
   name: 'HTML/CSS — MyBKY',
   render: () => ({

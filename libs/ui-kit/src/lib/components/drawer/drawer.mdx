@@ -1,13 +1,26 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as DrawerStories from './drawer.stories';
 import { drawerSnippets } from './drawer.snippets';
 
 <Meta of={DrawerStories} />
 
-# Drawer
+<PageHeader title="Drawer" copyOf={DrawerStories.Playground}>
+A slide-in panel anchored to an edge of the screen.
+</PageHeader>
 
-A slide-in panel anchored to an edge of the screen. `baps-drawer` wraps PrimeNG v21's `p-drawer`, so positioning and behavior (mask, focus trap, Esc to close, scroll blocking) are PrimeNG's own. What this wrapper adds is the Sampark Portal skin (Figma node 17512:72588): 16px radius on the two inner corners, a deep float shadow, a fluid width, and a header reordered to `title · actions · close`.
+<DemoCard centre title="Drawer example" of={DrawerStories.Example} snippets={drawerSnippets.Example} />
+
+## Overview
+
+`baps-drawer` wraps PrimeNG v21's `p-drawer`, so positioning and behavior (mask, focus trap, Esc to close, scroll blocking) are PrimeNG's own. What this wrapper adds is the Sampark Portal skin (Figma node 17512:72588): 16px radius on the two inner corners, a deep float shadow, a fluid width, and a header reordered to `title · actions · close`.
 
 ## Usage
 
@@ -45,15 +58,6 @@ A slide-in panel anchored to an edge of the screen. `baps-drawer` wraps PrimeNG 
 
 ## Examples
 
-### Playground
-
-<Canvas of={DrawerStories.Playground} sourceState="none" />
-
-<FrameworkTabs
-  of={DrawerStories.Playground}
-  snippets={drawerSnippets.Playground}
-/>
-
 {/* Text controls (styleClass, header, width) are left out ON PURPOSE: with any
     of them on this page the Docs page locked up - its main thread spun on
     selectionchange events from Storybook's autosize textarea, in the real
@@ -62,51 +66,25 @@ A slide-in panel anchored to an edge of the screen. `baps-drawer` wraps PrimeNG 
     three from the Playground story's own Controls tab instead. */}
 <Controls of={DrawerStories.Playground} exclude={['styleClass', 'header', 'width']} />
 
-### Open
+<DemoCard centre title="Playground" of={DrawerStories.Playground} snippets={drawerSnippets.Playground} />
 
-<Canvas of={DrawerStories.Open} sourceState="none" />
+<DemoCard centre title="Open" of={DrawerStories.Open} snippets={drawerSnippets.Open} />
 
-<FrameworkTabs of={DrawerStories.Open} snippets={drawerSnippets.Open} />
+<DemoCard centre title="Filter Panel" of={DrawerStories.FilterPanel} snippets={drawerSnippets.FilterPanel} />
 
-### Filter Panel
+<DemoCard centre title="MyBKY filters" of={DrawerStories.MyBkyFilters} snippets={drawerSnippets.MyBkyFilters} />
 
-<Canvas of={DrawerStories.FilterPanel} sourceState="none" />
+<DemoCard title="Positions" of={DrawerStories.Positions} snippets={drawerSnippets.Positions} />
 
-<FrameworkTabs
-  of={DrawerStories.FilterPanel}
-  snippets={drawerSnippets.FilterPanel}
-/>
-
-### Positions
-
-<Canvas of={DrawerStories.Positions} sourceState="none" />
-
-<FrameworkTabs
-  of={DrawerStories.Positions}
-  snippets={drawerSnippets.Positions}
-/>
-
-### Non Dismissible
-
-<Canvas of={DrawerStories.NonDismissible} sourceState="none" />
-
-<FrameworkTabs
-  of={DrawerStories.NonDismissible}
-  snippets={drawerSnippets.NonDismissible}
-/>
+<DemoCard centre title="Non Dismissible" of={DrawerStories.NonDismissible} snippets={drawerSnippets.NonDismissible} />
 
 <BrandOnly brand="sampark">
 
-### Sampark Bottom Sheet
+<DemoCard title="Sampark Bottom Sheet" of={DrawerStories.SamparkBottomSheet} snippets={drawerSnippets.SamparkBottomSheet}>
 
 The mobile bottom sheet (Figma 7776:96792). Use `position="bottom"` and add `styleClass="baps-drawer-sheet"`. That gives the sheet 32px top corners, a 48×4 handle and a 20px header inset. Actions in `drawer-footer` share the width equally. The handle is only a visual cue: the sheet still closes from its close button, the scrim or Escape, not by dragging.
 
-<Canvas of={DrawerStories.SamparkBottomSheet} sourceState="none" />
-
-<FrameworkTabs
-  of={DrawerStories.SamparkBottomSheet}
-  snippets={drawerSnippets.SamparkBottomSheet}
-/>
+</DemoCard>
 
 </BrandOnly>
 
@@ -134,3 +112,5 @@ Also avoid it on `brand="mybky"`: there is no MyBKY skin, so the panel renders a
 - `ariaCloseLabel` (default `'Close'`) is forwarded to PrimeNG's close button.
 - `appendTo="body"` (used in these stories) escapes any clipping `overflow`/`transform` ancestor so the fixed-position panel actually docks to the viewport edge — the realistic setting for production use, versus PrimeNG's own `'self'` default.
 - When `closable="false"` and `dismissible="false"`, the panel can only be closed by an action you provide in `drawer-footer` — make sure that action is always reachable by keyboard.
+
+<PageNav />

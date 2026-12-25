@@ -65,6 +65,28 @@ export const Default: Story = {
 };
 
 /**
+ * An event on a volunteer's schedule: the name opens the when and where,
+ * with one follow-up action, and the schedule stays in view behind it.
+ */
+export const Example: Story = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="padding:3rem">
+        <baps-button label="Yuva sabha" severity="secondary" [outlined]="true" [brand]="brand" (click)="pop.toggle($event)" />
+        <baps-popover #pop [brand]="brand">
+          <div style="min-width:14rem; display:flex; flex-direction:column; gap: var(--space-2); font-size: var(--font-size-sm); line-height: var(--font-line-height-normal)">
+            <strong>Yuva sabha</strong>
+            <span>3 May, 4:00 PM · Main hall</span>
+            <baps-button label="Add to calendar" size="small" [brand]="brand" (click)="pop.close()" />
+          </div>
+        </baps-popover>
+      </div>
+    `,
+  }),
+};
+
+/**
  * A popover holding actions rather than prose. Note the panel closes on
  * click-outside and on Escape — v21's Popover has no close-button input, so
  * an explicit close affordance has to be part of the content.
@@ -110,7 +132,7 @@ export const Anchoring: Story = {
 /**
  * Toggle open, then dismiss with Escape.
  *
- * Portaled to <body>, so the panel is queried on the document. The dismissal
+ * Portaled to `<body>`, so the panel is queried on the document. The dismissal
  * paths ARE the contract here: v21's Popover has no close-button input, so
  * click-outside and Escape are the only ways out, and a regression in either
  * leaves a panel the user cannot close.

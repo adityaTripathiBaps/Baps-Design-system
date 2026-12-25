@@ -1,12 +1,25 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as TabsStories from './tabs.stories';
+import { tabsSnippets } from './tabs.snippets';
 
 <Meta of={TabsStories} />
 
-# Tabs
+<PageHeader title="Tabs" copyOf={TabsStories.Default}>
+Sampark skin opt-in for PrimeNG v21's tab strip.
+</PageHeader>
 
-Sampark skin opt-in for PrimeNG v21's tab strip. There is **no `baps-tabs` wrapper component** — `bapsTabs` is a directive applied straight to `p-tabs`, following the same convention as `bapsInputText`/`bapsTextarea` (a directive on the real element) rather than the `baps-*` wrapper-component pattern used by most other components in this library. That is a deliberate, load-bearing choice, not a stylistic preference — see below.
+<DemoCard title="Tabs example" of={TabsStories.Example} snippets={tabsSnippets.Example} />
+
+## Overview
+
+There is **no `baps-tabs` wrapper component** — `bapsTabs` is a directive applied straight to `p-tabs`, following the same convention as `bapsInputText`/`bapsTextarea` (a directive on the real element) rather than the `baps-*` wrapper-component pattern used by most other components in this library. That is a deliberate, load-bearing choice, not a stylistic preference — see below.
 
 ## Usage
 
@@ -27,25 +40,15 @@ Sampark skin opt-in for PrimeNG v21's tab strip. There is **no `baps-tabs` wrapp
 
 ## Examples
 
-### Default
+<DemoCard title="Default" of={TabsStories.Default} controls />
 
-<Canvas of={TabsStories.Default} />
+<DemoCard title="With Disabled" of={TabsStories.WithDisabled} />
 
-<Controls of={TabsStories.Default} />
-
-### With Disabled
-
-<Canvas of={TabsStories.WithDisabled} />
-
-### Page Wide Scope Only
-
-<Canvas of={TabsStories.PageWideScopeOnly} />
+<DemoCard centre="host" title="Page Wide Scope Only" of={TabsStories.PageWideScopeOnly} />
 
 <BrandOnly brand="sampark">
 
-### Sizes
-
-<Canvas of={TabsStories.Sizes} />
+<DemoCard title="Sizes" of={TabsStories.Sizes} />
 
 </BrandOnly>
 
@@ -71,3 +74,5 @@ Inputs, outputs and their types, read from the component's own source.
 - `p-tabs` is raw PrimeNG markup, so its built-in ARIA (tablist/tab/tabpanel roles, roving tabindex, arrow-key navigation) applies unmodified — the directive changes no accessibility behavior, only appearance.
 - Disabled tabs (`WithDisabled`) keep their place in the strip but drop out of the tab order — don't rely on ordering alone to communicate "unavailable."
 - The focus-visible ring is a deliberate override of the preset's own tab colors (`!important` in `_tabs-sampark.scss`); don't strip it when customizing further.
+
+<PageNav />

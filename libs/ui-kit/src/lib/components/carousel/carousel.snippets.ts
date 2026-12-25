@@ -63,7 +63,58 @@ const responsiveOptions = [
 const CIRCULAR_REACT = react('numVisible={3} numScroll={1} circular header={<h3>New arrivals</h3>}');
 const VERTICAL_REACT = react('numVisible={1} numScroll={1} orientation="vertical" verticalViewPortHeight="330px"');
 
+const EXAMPLE_REACT = `${setupFor('carousel', false, '@org/ui-kit-react/styles')}
+
+import { BapsCarousel } from '@org/ui-kit-react';
+
+interface UpcomingEvent {
+  name: string;
+  date: string;
+  place: string;
+}
+
+const events: UpcomingEvent[] = [
+  { name: 'Yuva shibir', date: '3 May', place: 'Sarangpur' },
+  { name: 'Bal Sabha annual day', date: '10 May', place: 'Robbinsville' },
+  { name: 'Mahila sammelan', date: '17 May', place: 'Leicester' },
+  { name: 'Annakut darshan', date: '24 May', place: 'Atlanta' },
+  { name: 'Seva day', date: '31 May', place: 'Nairobi' },
+];
+
+const card = (event: UpcomingEvent) => (
+  <div style={{ margin: '0.5rem', padding: '1rem', border: '1px solid var(--p-content-border-color)', borderRadius: '0.5rem' }}>
+    <div style={{ fontWeight: 'var(--font-weight-bold)' }}>{event.name}</div>
+    <div>{event.date} · {event.place}</div>
+  </div>
+);
+
+export function Example() {
+  return (
+    <BapsCarousel
+      value={events}
+      item={card}
+      numVisible={3}
+      numScroll={1}
+      header={<h3>Upcoming events</h3>}
+    />
+  );
+}`;
+
 export const carouselSnippets: Record<string, SnippetSet> = {
+  // The page's opening example: an upcoming-events strip.
+  Example: {
+    react: EXAMPLE_REACT,
+    next: next(EXAMPLE_REACT),
+    primeng: `<baps-carousel [value]="events" [numVisible]="3" [numScroll]="1">
+  <ng-template pTemplate="header"><h3>Upcoming events</h3></ng-template>
+  <ng-template pTemplate="item" let-event>
+    <div style="margin: 0.5rem; padding: 1rem; border: 1px solid var(--p-content-border-color); border-radius: 0.5rem">
+      <div style="font-weight: var(--font-weight-bold)">{{ event.name }}</div>
+      <div>{{ event.date }} · {{ event.place }}</div>
+    </div>
+  </ng-template>
+</baps-carousel>`,
+  },
   Playground: {
     react: PLAYGROUND_REACT,
     next: next(PLAYGROUND_REACT),
