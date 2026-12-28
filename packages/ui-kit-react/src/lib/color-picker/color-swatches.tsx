@@ -371,7 +371,7 @@ export function BapsColorPickerPanel({
           <BapsColorSlider
             channel="alpha"
             value={opacity}
-            color={current ?? undefined}
+            {...(typeof current === 'string' ? { color: current } : {})}
             disabled={disabled}
             brand={brand}
             onChange={commitAlpha}

@@ -47,7 +47,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -117,7 +117,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -191,7 +191,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -261,7 +261,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -331,7 +331,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -401,7 +401,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -482,7 +482,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
           </div>
           <span class="baps-credit-card__number">
             •••• •••• •••• 2100
-            <span class="baps-credit-card__strut">​</span>
+            <span class="baps-credit-card__strut">\u200B</span>
           </span>
         </div>
         <span class="baps-credit-card__network">
@@ -570,7 +570,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
           </div>
           <span class="baps-credit-card__number">
             •••• •••• •••• 2100
-            <span class="baps-credit-card__strut">​</span>
+            <span class="baps-credit-card__strut">\u200B</span>
           </span>
         </div>
         <span class="baps-credit-card__network">
@@ -653,7 +653,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
           </div>
           <span class="baps-credit-card__number">
             •••• •••• •••• 2100
-            <span class="baps-credit-card__strut">​</span>
+            <span class="baps-credit-card__strut">\u200B</span>
           </span>
         </div>
         <span class="baps-credit-card__network">
@@ -725,7 +725,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -796,7 +796,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -867,7 +867,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -938,7 +938,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -1009,7 +1009,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -1080,7 +1080,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -1161,7 +1161,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
           </div>
           <span class="baps-credit-card__number">
             •••• •••• •••• 2100
-            <span class="baps-credit-card__strut">​</span>
+            <span class="baps-credit-card__strut">\u200B</span>
           </span>
         </div>
         <span class="baps-credit-card__network">
@@ -1237,7 +1237,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
           </div>
           <span class="baps-credit-card__number">
             •••• •••• •••• 2100
-            <span class="baps-credit-card__strut">​</span>
+            <span class="baps-credit-card__strut">\u200B</span>
           </span>
         </div>
         <span class="baps-credit-card__network">
@@ -1308,7 +1308,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
           </div>
           <span class="baps-credit-card__number">
             •••• •••• •••• 2100
-            <span class="baps-credit-card__strut">​</span>
+            <span class="baps-credit-card__strut">\u200B</span>
           </span>
         </div>
         <span class="baps-credit-card__network">
@@ -1379,7 +1379,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -1449,7 +1449,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -1519,7 +1519,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• •••• •••• 2100
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -1589,7 +1589,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           •••• 4410
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -1660,7 +1660,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
         </div>
         <span class="baps-credit-card__number">
           4111 2222 3333 4444
-          <span class="baps-credit-card__strut">​</span>
+          <span class="baps-credit-card__strut">\u200B</span>
         </span>
       </div>
       <span class="baps-credit-card__network">
@@ -1729,7 +1729,7 @@ export const creditCardCustomSnippets: Record<string, string> = {
           <span class="baps-credit-card__holder">Arjun Mehta</span>
           <span class="baps-credit-card__expiration">12/27</span>
         </div>
-        <span class="baps-credit-card__number"><span class="baps-credit-card__strut">​</span></span>
+        <span class="baps-credit-card__number"><span class="baps-credit-card__strut">\u200B</span></span>
       </div>
       <span class="baps-credit-card__network">
         <svg viewBox="0 0 28 20" fill="none" aria-hidden="true" focusable="false">

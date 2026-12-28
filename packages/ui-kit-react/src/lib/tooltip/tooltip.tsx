@@ -43,7 +43,7 @@ interface TriggerProps {
   onMouseLeave?: (event: ReactMouseEvent<HTMLElement>) => void;
   onFocus?: (event: ReactFocusEvent<HTMLElement>) => void;
   onBlur?: (event: ReactFocusEvent<HTMLElement>) => void;
-  'aria-describedby'?: string;
+  'aria-describedby'?: string | undefined;
 }
 
 const assignRef = <T,>(ref: Ref<T> | undefined, value: T | null) => {

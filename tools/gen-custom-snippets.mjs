@@ -230,7 +230,10 @@ for (const dir of readdirSync(ROOT).sort()) {
     `   then run the script again. */\n\n` +
     `export const ${name}: Record<string, string> = {\n` +
     Object.entries(out)
-      .map(([k, v]) => `  ${k}: \`${v.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')}\`,`)
+      // Invisible characters (a zero-width strut, a no-break space) are
+      // written as \u escapes: same string, but lint's no-irregular-whitespace
+      // and a reviewer can see them.
+      .map(([k, v]) => `  ${k}: \`${v.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${').replace(/[\u00A0\u200B-\u200D\u2060\uFEFF]/g, (c) => `\\u${c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')}`)}\`,`)
       .join('\n') +
     `\n};\n`;
   const prev = existsSync(target) ? readFileSync(target, 'utf8') : '';

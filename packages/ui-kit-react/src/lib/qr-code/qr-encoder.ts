@@ -43,6 +43,13 @@ const ALIGN: ReadonlyArray<readonly number[]> = [
 
 export const QR_MAX_VERSION = 10;
 
+/** Indexed read that fails loudly instead of yielding undefined. Every index here is in range by construction. */
+function item<T>(list: ArrayLike<T>, i: number): T {
+  const value = list[i];
+  if (value === undefined) throw new RangeError(`QR encoder index ${i} out of range`);
+  return value;
+}
+
 /* GF(256), primitive polynomial x^8 + x^4 + x^3 + x^2 + 1 (0x11d). */
 const EXP = new Uint8Array(512);
 const LOG = new Uint8Array(256);
@@ -54,9 +61,9 @@ const LOG = new Uint8Array(256);
     x <<= 1;
     if (x & 0x100) x ^= 0x11d;
   }
-  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  for (let i = 255; i < 512; i++) EXP[i] = item(EXP, i - 255);
 }
-const gfMul = (a: number, b: number): number => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+const gfMul = (a: number, b: number): number => (a && b ? item(EXP, item(LOG, a) + item(LOG, b)) : 0);
 
 /** Reed-Solomon EC codewords for one block. Exported for the spec's known-vector check. */
 export function rsRemainder(data: readonly number[], ecLength: number): number[] {
@@ -65,8 +72,9 @@ export function rsRemainder(data: readonly number[], ecLength: number): number[]
   for (let i = 0; i < ecLength; i++) {
     const next = new Array<number>(gen.length + 1).fill(0);
     for (let j = 0; j < gen.length; j++) {
-      next[j] ^= gen[j];
-      next[j + 1] ^= gfMul(gen[j], EXP[i]);
+      const g = item(gen, j);
+      next[j] = item(next, j) ^ g;
+      next[j + 1] = item(next, j + 1) ^ gfMul(g, item(EXP, i));
     }
     gen = next;
   }
@@ -74,7 +82,7 @@ export function rsRemainder(data: readonly number[], ecLength: number): number[]
   for (const byte of data) {
     const factor = byte ^ (rem.shift() as number);
     rem.push(0);
-    for (let j = 0; j < ecLength; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+    for (let j = 0; j < ecLength; j++) rem[j] = item(rem, j) ^ gfMul(item(gen, j + 1), factor);
   }
   return rem;
 }
@@ -105,7 +113,7 @@ const MASKS: ReadonlyArray<(r: number, c: number) => boolean> = [
 ];
 
 const dataCapacity = (v: number): number =>
-  BLOCKS_M[v - 1][1].reduce((n, [count, size]) => n + count * size, 0);
+  item(BLOCKS_M, v - 1)[1].reduce((n, [count, size]) => n + count * size, 0);
 
 /** Encodes text as a QR module matrix. Throws if it does not fit version 10-M. */
 export function encodeQr(text: string, forcedMask?: number): boolean[][] {
@@ -139,7 +147,7 @@ export function encodeQr(text: string, forcedMask?: number): boolean[][] {
   for (let pad = 0xec; codewords.length < capacity; pad ^= 0xec ^ 0x11) codewords.push(pad);
 
   // Split into blocks, add EC, interleave.
-  const [ecLength, groups] = BLOCKS_M[version - 1];
+  const [ecLength, groups] = item(BLOCKS_M, version - 1);
   const blocks: number[][] = [];
   let offset = 0;
   for (const [count, size] of groups) {
@@ -151,22 +159,22 @@ export function encodeQr(text: string, forcedMask?: number): boolean[][] {
   const ecBlocks = blocks.map((b) => rsRemainder(b, ecLength));
   const stream: number[] = [];
   const longest = Math.max(...blocks.map((b) => b.length));
-  for (let i = 0; i < longest; i++) for (const b of blocks) if (i < b.length) stream.push(b[i]);
-  for (let i = 0; i < ecLength; i++) for (const b of ecBlocks) stream.push(b[i]);
+  for (let i = 0; i < longest; i++) for (const b of blocks) if (i < b.length) stream.push(item(b, i));
+  for (let i = 0; i < ecLength; i++) for (const b of ecBlocks) stream.push(item(b, i));
 
   // Function patterns.
   const size = version * 4 + 17;
   const modules = Array.from({ length: size }, () => new Array<boolean>(size).fill(false));
   const isFunction = Array.from({ length: size }, () => new Array<boolean>(size).fill(false));
   const set = (r: number, c: number, dark: boolean) => {
-    modules[r][c] = dark;
-    isFunction[r][c] = true;
+    item(modules, r)[c] = dark;
+    item(isFunction, r)[c] = true;
   };
   for (let i = 0; i < size; i++) {
     set(6, i, i % 2 === 0);
     set(i, 6, i % 2 === 0);
   }
-  for (const [cr, cc] of [[3, 3], [3, size - 4], [size - 4, 3]]) {
+  for (const [cr, cc] of [[3, 3], [3, size - 4], [size - 4, 3]] as const) {
     for (let dr = -4; dr <= 4; dr++) {
       for (let dc = -4; dc <= 4; dc++) {
         const r = cr + dr;
@@ -177,7 +185,7 @@ export function encodeQr(text: string, forcedMask?: number): boolean[][] {
       }
     }
   }
-  const align = ALIGN[version - 1];
+  const align = item(ALIGN, version - 1);
   const last = align.length - 1;
   align.forEach((ar, i) =>
     align.forEach((ac, j) => {
@@ -221,17 +229,20 @@ export function encodeQr(text: string, forcedMask?: number): boolean[][] {
       const r = upward ? size - 1 - vert : vert;
       for (let j = 0; j < 2; j++) {
         const c = right - j;
-        if (isFunction[r][c]) continue;
+        if (item(isFunction, r)[c]) continue;
         // Remainder bits past the stream stay light.
-        modules[r][c] = k < stream.length * 8 && ((stream[k >>> 3] >>> (7 - (k & 7))) & 1) === 1;
+        item(modules, r)[c] = k < stream.length * 8 && ((item(stream, k >>> 3) >>> (7 - (k & 7))) & 1) === 1;
         k++;
       }
     }
   }
 
   const applyMask = (mask: number) => {
+    const flip = item(MASKS, mask);
     for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) if (!isFunction[r][c] && MASKS[mask](r, c)) modules[r][c] = !modules[r][c];
+      const row = item(modules, r);
+      const fnRow = item(isFunction, r);
+      for (let c = 0; c < size; c++) if (!fnRow[c] && flip(r, c)) row[c] = !row[c];
     }
   };
 
@@ -258,7 +269,7 @@ export function encodeQr(text: string, forcedMask?: number): boolean[][] {
 function penalty(m: boolean[][]): number {
   const size = m.length;
   let score = 0;
-  const at = (r: number, c: number, byRow: boolean) => (byRow ? m[r][c] : m[c][r]);
+  const at = (r: number, c: number, byRow: boolean) => (byRow ? item(m, r)[c] : item(m, c)[r]);
   const FINDER_A = [true, false, true, true, true, false, true, false, false, false, false];
   const FINDER_B = [false, false, false, false, true, false, true, true, true, false, true];
   for (const byRow of [true, false]) {
@@ -282,11 +293,13 @@ function penalty(m: boolean[][]): number {
   }
   let dark = 0;
   for (let r = 0; r < size; r++) {
+    const row = item(m, r);
     for (let c = 0; c < size; c++) {
-      if (m[r][c]) dark++;
+      if (row[c]) dark++;
       if (r < size - 1 && c < size - 1) {
-        const v = m[r][c];
-        if (m[r][c + 1] === v && m[r + 1][c] === v && m[r + 1][c + 1] === v) score += 3;
+        const below = item(m, r + 1);
+        const v = row[c];
+        if (row[c + 1] === v && below[c] === v && below[c + 1] === v) score += 3;
       }
     }
   }

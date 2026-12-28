@@ -152,8 +152,10 @@ let nextCommandMenuId = 0;
                     [attr.aria-selected]="item === activeItem"
                     [attr.aria-disabled]="item.disabled ? true : null"
                     (mousemove)="hover(item)"
+                    tabindex="-1"
                     (mousedown)="$event.preventDefault()"
                     (click)="select(item)"
+                    (keydown.enter)="select(item)"
                   >
                     @if (item.icon) {
                       <baps-icon class="baps-command-menu__icon" [name]="item.icon" size="md" />

@@ -112,7 +112,7 @@ const ngDropdown = (label: string, card: string) => `<baps-button severity="seco
   [label]="${label}" (click)="pop.toggle($event)" />
 <baps-popover #pop styleClass="baps-calendar-card-popover" ariaLabel="Date picker">
   <baps-calendar-card ${card} [value]="value"
-    (apply)="value = $event; pop.hide()" (cancel)="pop.hide()" />
+    (apply)="value = $event; pop.hide()" (dismiss)="pop.hide()" />
 </baps-popover>`;
 
 const DATE_PICKER = dropdown('new Date(2026, 10, 8)', "fmt(value) || 'Select date'", '          ariaLabel="Shibir date"');
@@ -221,11 +221,11 @@ export function Example() {
   CalendarCard: {
     react: CALENDAR_CARD,
     next: next(CALENDAR_CARD),
-    primeng: `<baps-calendar-card ariaLabel="Mandir visit" [value]="value" (apply)="save($event)" (cancel)="close()" />`,
+    primeng: `<baps-calendar-card ariaLabel="Mandir visit" [value]="value" (apply)="save($event)" (dismiss)="close()" />`,
   },
   RangeCalendarCard: {
     react: RANGE_CALENDAR_CARD,
     next: next(RANGE_CALENDAR_CARD),
-    primeng: `<baps-calendar-card ariaLabel="Shibir dates" selectionMode="range" [value]="range" (apply)="save($event)" (cancel)="close()" />`,
+    primeng: `<baps-calendar-card ariaLabel="Shibir dates" selectionMode="range" [value]="range" (apply)="save($event)" (dismiss)="close()" />`,
   },
 };

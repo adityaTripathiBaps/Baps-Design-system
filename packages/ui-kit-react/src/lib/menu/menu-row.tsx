@@ -43,7 +43,7 @@ export function hasRichMenuRows(
   );
 }
 
-/** Class list of a rich row's link, the same as Angular's a[bapsMenuRow]. */
+/** Class list of a rich row's link, the same as Angular's baps-menu-row. */
 export const menuRowClass = (item: BapsMenuRowFields, prefix: 'p-menu' | 'p-contextmenu'): string =>
   `${prefix}-item-link baps-menu-row${item.sectionHeader ? ' baps-menu-row--header' : ''}`;
 
@@ -51,7 +51,7 @@ const TICK = <path d="M20 6 9 17l-5-5" />;
 
 /**
  * The inside of one rich row, markup for markup with Angular's
- * a[bapsMenuRow]: indicator, picture or icon, label and description,
+ * baps-menu-row: indicator, picture or icon, label and description,
  * shortcut, trailing indicator, submenu arrow. The caller owns the link.
  */
 export function MenuRowParts({

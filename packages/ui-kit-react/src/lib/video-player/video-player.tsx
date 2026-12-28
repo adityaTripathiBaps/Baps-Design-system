@@ -133,6 +133,7 @@ export function BapsVideoPlayer({
   const nextSpeed = () => {
     const i = BAPS_VIDEO_PLAYER_SPEEDS.indexOf(speed as (typeof BAPS_VIDEO_PLAYER_SPEEDS)[number]);
     const next = BAPS_VIDEO_PLAYER_SPEEDS[(i + 1) % BAPS_VIDEO_PLAYER_SPEEDS.length];
+    if (next === undefined) return;
     setSpeed(next);
     const v = video();
     if (v) v.playbackRate = next;

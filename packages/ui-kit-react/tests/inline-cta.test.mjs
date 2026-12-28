@@ -15,7 +15,7 @@ test('BapsInlineCta: icon media, text, children then actions; X only with onDism
 });
 
 test('BapsInlineCta image wins over icon and onDismiss adds a named X', () => {
-  const html = renderToStaticMarkup(h(BapsInlineCta, { icon: 'calendar', image: 'm.jpg', layout: 'column', onDismiss: () => {} }));
+  const html = renderToStaticMarkup(h(BapsInlineCta, { icon: 'calendar', image: 'm.jpg', layout: 'column', onDismiss: () => undefined }));
   assert.doesNotMatch(html, /baps-featured-icon/);
   assert.match(html, /<img class="baps-inline-cta__image" src="m.jpg" alt=""/);
   assert.match(html, /baps-inline-cta--column baps-inline-cta--dismissible/);

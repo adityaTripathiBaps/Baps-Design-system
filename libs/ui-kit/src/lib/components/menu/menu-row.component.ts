@@ -52,16 +52,16 @@ export function hasRichMenuRows(
 /**
  * One menu row with the Untitled parts PrimeNG's own row has no place for:
  * selection indicator, avatar or logo, description, shortcut. Internal: the
- * menu wrappers render it as their item template, keeping PrimeNG's link
+ * menu wrappers render it as their item template, inside a link that keeps PrimeNG's
  * class so row geometry, hover and focus are the kit's existing ones.
  */
 @Component({
-  selector: 'a[bapsMenuRow]',
+  selector: 'baps-menu-row',
   template: `
     @if (indicator === 'checkbox' || indicator === 'radio') {
       <span
         class="baps-menu-row__control baps-menu-row__control--{{ indicator }}"
-        [class.is-checked]="item.checked"
+        [class.is-checked]="row.checked"
         aria-hidden="true"
       >
         @if (indicator === 'checkbox') {
@@ -71,25 +71,25 @@ export function hasRichMenuRows(
         }
       </span>
     }
-    @if (item.avatarUrl) {
-      <img class="baps-menu-row__avatar" [src]="item.avatarUrl" alt="" />
-    } @else if (item.imageUrl) {
-      <img class="baps-menu-row__image" [src]="item.imageUrl" alt="" />
-    } @else if (item.icon) {
-      <span class="{{ prefix }}-item-icon {{ item.icon }}" aria-hidden="true"></span>
+    @if (row.avatarUrl) {
+      <img class="baps-menu-row__avatar" [src]="row.avatarUrl" alt="" />
+    } @else if (row.imageUrl) {
+      <img class="baps-menu-row__image" [src]="row.imageUrl" alt="" />
+    } @else if (row.icon) {
+      <span class="{{ prefix }}-item-icon {{ row.icon }}" aria-hidden="true"></span>
     }
     <span class="baps-menu-row__text">
-      <span class="{{ prefix }}-item-label">{{ item.label }}</span>
-      @if (item.description) {
-        <span class="baps-menu-row__description">{{ item.description }}</span>
+      <span class="{{ prefix }}-item-label">{{ row.label }}</span>
+      @if (row.description) {
+        <span class="baps-menu-row__description">{{ row.description }}</span>
       }
     </span>
-    @if (item.shortcut) {
-      <kbd class="baps-menu-row__shortcut">{{ item.shortcut }}</kbd>
+    @if (row.shortcut) {
+      <kbd class="baps-menu-row__shortcut">{{ row.shortcut }}</kbd>
     }
     @if (indicator === 'toggle') {
-      <span class="baps-menu-row__toggle" [class.is-checked]="item.checked" aria-hidden="true"></span>
-    } @else if (indicator === 'checkmark' && item.checked) {
+      <span class="baps-menu-row__toggle" [class.is-checked]="row.checked" aria-hidden="true"></span>
+    } @else if (indicator === 'checkmark' && row.checked) {
       <svg class="baps-menu-row__checkmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M20 6 9 17l-5-5" />
       </svg>
@@ -101,21 +101,18 @@ export function hasRichMenuRows(
     }
   `,
   encapsulation: ViewEncapsulation.None,
-  host: {
-    '[class]': "prefix + '-item-link baps-menu-row' + (item.sectionHeader ? ' baps-menu-row--header' : '')",
-    tabindex: '-1',
-    '[attr.href]': 'item.url ?? null',
-    '[attr.target]': 'item.target ?? null',
-  },
+  // The wrappers own the <a> (class, href, tabindex); this host adds no box,
+  // so its parts lay out as the link's own flex children.
+  host: { style: 'display: contents' },
 })
 export class BapsMenuRow {
-  @Input({ alias: 'bapsMenuRow', required: true }) item!: BapsMenuRowFields;
+  @Input({ required: true }) row!: BapsMenuRowFields;
   /** PrimeNG class prefix of the hosting menu. */
   @Input() prefix: 'p-menu' | 'p-contextmenu' = 'p-menu';
   @Input() hasSubmenu = false;
 
   protected get indicator(): BapsMenuSelectionIndicator | null {
-    if (this.item.checked === undefined) return null;
-    return this.item.selectionIndicator ?? 'checkmark';
+    if (this.row.checked === undefined) return null;
+    return this.row.selectionIndicator ?? 'checkmark';
   }
 }

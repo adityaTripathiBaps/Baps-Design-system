@@ -75,7 +75,7 @@ export function BapsAvatarLabelGroup({
   const shared = {
     size: AVATAR_SIZE[size],
     statusDot,
-    companyImage,
+    ...(companyImage !== undefined ? { companyImage } : {}),
     brand,
     'aria-hidden': true,
   } as const;

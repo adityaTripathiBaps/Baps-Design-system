@@ -121,7 +121,7 @@ const ITEM_PT = {
         /></ng-template>
       } @else if (rich) {
         <ng-template #item let-item>
-          <a [bapsMenuRow]="item" prefix="p-contextmenu" [hasSubmenu]="!!item.items?.length"></a>
+          <a class="p-contextmenu-item-link baps-menu-row" [class.baps-menu-row--header]="item.sectionHeader" tabindex="-1" [attr.href]="item.url ?? null" [attr.target]="item.target ?? null"><baps-menu-row [row]="item" prefix="p-contextmenu" [hasSubmenu]="!!item.items?.length" /></a>
         </ng-template>
       }
       @if (tpl('submenuicon'); as t) {

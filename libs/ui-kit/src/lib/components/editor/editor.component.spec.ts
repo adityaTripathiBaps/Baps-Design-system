@@ -123,7 +123,7 @@ describe('BapsEditor Untitled options', () => {
   });
 
   it('shows characters left, then over the limit, without blocking input', async () => {
-    const { fixture, host, ed } = await untitled();
+    const { fixture, host } = await untitled();
     const hint = () => host.querySelector('.baps-editor__hint');
     expect(hint()?.textContent?.trim()).toBe('10 characters left');
     // Through PrimeNG's output, so the template listener marks the view dirty.

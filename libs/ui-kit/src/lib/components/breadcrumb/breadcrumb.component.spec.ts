@@ -59,7 +59,7 @@ async function setup() {
   return fixture;
 }
 
-async function apply(fixture: Awaited<ReturnType<typeof setup>>) {
+async function apply(fixture: { whenStable(): Promise<unknown>; detectChanges(): void }) {
   await fixture.whenStable();
   fixture.detectChanges();
   await fixture.whenStable();

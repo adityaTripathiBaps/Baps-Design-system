@@ -233,7 +233,7 @@ export function BapsContextMenu({
   return createElement('baps-context-menu', null, menu && portal ? createPortal(menu, portal) : null);
 }
 
-/** The rich row, the same link markup as Angular's a[bapsMenuRow]. */
+/** The rich row, the same link markup as Angular's baps-menu-row. */
 function renderRichRow(item: BapsContextMenuItem, { hasSubmenu }: { hasSubmenu: boolean }): ReactNode {
   return (
     <a href={item.url} target={item.target} className={menuRowClass(item, 'p-contextmenu')} tabIndex={-1}>

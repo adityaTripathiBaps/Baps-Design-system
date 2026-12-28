@@ -124,7 +124,7 @@ export function BapsBreadcrumb({
   const max = maxVisibleItems ?? 0;
   const collapse = !expanded && max >= 2 && model.length > max;
   const shown: Array<BreadcrumbItem | null> = collapse
-    ? [model[0], null, ...model.slice(model.length - (max - 1))]
+    ? [...model.slice(0, 1), null, ...model.slice(model.length - (max - 1))]
     : model;
 
   const allItems: Array<{ item: BreadcrumbItem | null; isHome: boolean }> = [];

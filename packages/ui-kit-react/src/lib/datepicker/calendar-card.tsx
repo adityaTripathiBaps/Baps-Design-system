@@ -94,7 +94,7 @@ const Action = ({
   label: string;
   onClick: () => void;
 }) => {
-  const props = { label, onClick, size: small ? ('small' as const) : undefined, outlined: !primary };
+  const props = { label, onClick, ...(small ? { size: 'small' as const } : {}), outlined: !primary };
   const severity = primary ? ('primary' as const) : ('secondary' as const);
   return brand === 'sampark' ? (
     <BapsButton {...props} brand="sampark" severity={severity} />

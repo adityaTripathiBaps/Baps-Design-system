@@ -11,7 +11,7 @@ test('BapsSectionHeader renders an h2 and a named dots button only with onMenuCl
   assert.doesNotMatch(plain, /baps-section-header__end/);
 
   const withMenu = renderToStaticMarkup(
-    h(BapsSectionHeader, { title: 'Seva teams', headingLevel: 3, onMenuClick: () => {}, tabs: h('div', null, 'Tabs') }),
+    h(BapsSectionHeader, { title: 'Seva teams', headingLevel: 3, onMenuClick: () => undefined, tabs: h('div', null, 'Tabs') }),
   );
   assert.match(withMenu, /aria-level="3"/);
   assert.match(withMenu, /aria-label="More actions"/);

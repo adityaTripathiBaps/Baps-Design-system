@@ -65,7 +65,9 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
         <div
           class="baps-gradient-picker__track"
           [style.background-image]="trackCss"
+          tabindex="-1"
           (click)="trackClick($event)"
+          (keydown.enter)="trackKey($event)"
         >
           @for (stop of current; track $index; let i = $index) {
             <button
@@ -238,6 +240,12 @@ export class BapsGradientPicker {
     if (list.length <= 2) return;
     this.update(list.filter((_, j) => j !== i));
     this.selected = Math.max(0, Math.min(this.selected, list.length - 2));
+  }
+
+  /** Enter on the focused track itself (not a stop inside it) adds a stop, as Add stop does. */
+  trackKey(event: Event): void {
+    if (event.target !== event.currentTarget || !this.multiStop || this.disabled) return;
+    this.addStop();
   }
 
   trackClick(event: MouseEvent): void {

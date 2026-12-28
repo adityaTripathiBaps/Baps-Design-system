@@ -20,7 +20,7 @@ import {
       [value]="value"
       brand="sampark"
       (apply)="applied = $event"
-      (cancel)="cancelled = true"
+      (dismiss)="cancelled = true"
     />
   `,
 })

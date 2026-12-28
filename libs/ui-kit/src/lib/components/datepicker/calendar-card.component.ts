@@ -76,7 +76,7 @@ export function fromIsoDate(value: string): Date | null {
  *   picker with presets").
  *
  * The picked value is a draft until Apply, which emits it; Cancel emits
- * nothing but `cancel`. Put the card in a baps-popover with
+ * nothing but `dismiss`. Put the card in a baps-popover with
  * `styleClass="baps-calendar-card-popover"` for the dropdown pickers.
  *
  * The calendar itself is baps-datepicker, unchanged: its cells, colours and
@@ -158,7 +158,7 @@ export function fromIsoDate(value: string): Date | null {
             </div>
           }
           <div class="baps-calendar-card__actions">
-            <baps-button label="Cancel" severity="secondary" [outlined]="true" [size]="actionSize" [brand]="brand" (click)="cancel.emit()" />
+            <baps-button label="Cancel" severity="secondary" [outlined]="true" [size]="actionSize" [brand]="brand" (click)="dismiss.emit()" />
             <baps-button label="Apply" [size]="actionSize" [brand]="brand" (click)="onApply()" />
           </div>
         </div>
@@ -192,7 +192,7 @@ export class BapsCalendarCard implements OnInit, OnDestroy {
 
   /** Apply was pressed; carries the draft. */
   @Output() readonly apply = new EventEmitter<BapsCalendarCardValue>();
-  @Output() readonly cancel = new EventEmitter<void>();
+  @Output() readonly dismiss = new EventEmitter<void>();
 
   draft: BapsCalendarCardValue = null;
   time = '09:00';

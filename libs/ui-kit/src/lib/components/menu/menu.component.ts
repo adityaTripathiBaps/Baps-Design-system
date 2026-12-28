@@ -104,7 +104,7 @@ export interface BapsMenuModelItem
       </ng-template>
       @if (rich) {
         <ng-template #item let-item>
-          <a [bapsMenuRow]="item" prefix="p-menu"></a>
+          <a class="p-menu-item-link baps-menu-row" [class.baps-menu-row--header]="item.sectionHeader" tabindex="-1" [attr.href]="item.url ?? null" [attr.target]="item.target ?? null"><baps-menu-row [row]="item" prefix="p-menu" /></a>
         </ng-template>
       }
     </p-menu>

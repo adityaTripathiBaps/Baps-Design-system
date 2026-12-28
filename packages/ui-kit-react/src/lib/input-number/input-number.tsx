@@ -101,7 +101,9 @@ function normaliseValue(
   return next;
 }
 
-type FormatOptions = Pick<
+/** The format props as resolved inside the component, where each may still be undefined. */
+type FormatOptions = { [K in keyof FormatProps]: FormatProps[K] | undefined };
+type FormatProps = Pick<
   BapsInputNumberProps,
   | 'locale'
   | 'mode'

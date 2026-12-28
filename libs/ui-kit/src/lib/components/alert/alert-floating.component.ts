@@ -88,14 +88,12 @@ abstract class BapsAlertBase {
   }
 }
 
-const CLOSE = `
-  <button type="button" class="baps-alert-floating__close" [attr.aria-label]="closeLabel" (click)="dismissed.emit()">
-    <baps-icon name="x" [size]="20" />
-  </button>
-`;
-
-const FEATURED = `
-  <baps-featured-icon
+/** Untitled UI AlertFloating: a bordered card with a featured icon. */
+@Component({
+  selector: 'baps-alert-floating',
+  imports: [BapsFeaturedIcon, BapsIcon],
+  template: `
+    <baps-featured-icon
     class="baps-alert-floating__icon"
     [icon]="icon ?? featured.icon"
     [severity]="featured.severity"
@@ -103,23 +101,6 @@ const FEATURED = `
     [brand]="brand"
     size="md"
   />
-`;
-
-const LINKS = `
-  @if (dismissLabel) {
-    <button type="button" class="baps-alert-floating__link baps-alert-floating__link--gray" (click)="dismissed.emit()">{{ dismissLabel }}</button>
-  }
-  @if (confirmLabel) {
-    <button type="button" class="baps-alert-floating__link baps-alert-floating__link--color" (click)="confirmed.emit()">{{ confirmLabel }}</button>
-  }
-`;
-
-/** Untitled UI AlertFloating: a bordered card with a featured icon. */
-@Component({
-  selector: 'baps-alert-floating',
-  imports: [BapsFeaturedIcon, BapsIcon],
-  template: `
-    ${FEATURED}
     <div class="baps-alert-floating__content">
       <div class="baps-alert-floating__text">
         <p class="baps-alert-floating__title">{{ title }}</p>
@@ -129,10 +110,17 @@ const LINKS = `
         <ng-content></ng-content>
       </div>
       @if (dismissLabel || confirmLabel) {
-        <div class="baps-alert-floating__actions">${LINKS}</div>
+        <div class="baps-alert-floating__actions">@if (dismissLabel) {
+    <button type="button" class="baps-alert-floating__link baps-alert-floating__link--gray" (click)="dismissed.emit()">{{ dismissLabel }}</button>
+  }
+  @if (confirmLabel) {
+    <button type="button" class="baps-alert-floating__link baps-alert-floating__link--color" (click)="confirmed.emit()">{{ confirmLabel }}</button>
+  }</div>
       }
     </div>
-    ${CLOSE}
+    <button type="button" class="baps-alert-floating__close" [attr.aria-label]="closeLabel" (click)="dismissed.emit()">
+    <baps-icon name="x" [size]="20" />
+  </button>
   `,
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['../../styles/components/alert/_alert-floating.scss'],
@@ -158,7 +146,14 @@ export class BapsAlertFloating extends BapsAlertBase {}
   template: `
     <div class="baps-alert-full-width__inner">
       <div class="baps-alert-full-width__body">
-        ${FEATURED}
+        <baps-featured-icon
+    class="baps-alert-floating__icon"
+    [icon]="icon ?? featured.icon"
+    [severity]="featured.severity"
+    [theme]="featured.theme"
+    [brand]="brand"
+    size="md"
+  />
         <div class="baps-alert-full-width__text">
           <p class="baps-alert-floating__title">{{ title }}</p>
           @if (description) {
@@ -175,9 +170,16 @@ export class BapsAlertFloating extends BapsAlertBase {}
             <baps-button size="small" [brand]="brand" [label]="confirmLabel" (click)="confirmed.emit()" />
           }
         } @else {
-          ${LINKS}
+          @if (dismissLabel) {
+    <button type="button" class="baps-alert-floating__link baps-alert-floating__link--gray" (click)="dismissed.emit()">{{ dismissLabel }}</button>
+  }
+  @if (confirmLabel) {
+    <button type="button" class="baps-alert-floating__link baps-alert-floating__link--color" (click)="confirmed.emit()">{{ confirmLabel }}</button>
+  }
         }
-        ${CLOSE}
+        <button type="button" class="baps-alert-floating__close" [attr.aria-label]="closeLabel" (click)="dismissed.emit()">
+    <baps-icon name="x" [size]="20" />
+  </button>
       </div>
     </div>
   `,

@@ -114,6 +114,7 @@ export function BapsGradientPicker({
   };
   const addStop = (position?: number) => {
     const from = current[selected] ?? current[0];
+    if (!from) return;
     let p = position;
     if (p === undefined) {
       const right = current.filter((s) => s.position > from.position).sort((a, b) => a.position - b.position)[0];
@@ -132,7 +133,9 @@ export function BapsGradientPicker({
     return r.width ? ((clientX - r.left) / r.width) * 100 : 0;
   };
   const stopKey = (event: ReactKeyboardEvent<HTMLButtonElement>, i: number) => {
-    const pos = current[i].position;
+    const stop = current[i];
+    if (!stop) return;
+    const pos = stop.position;
     const step = event.shiftKey ? 10 : 1;
     const next: Record<string, number> = {
       ArrowLeft: pos - step,
@@ -142,10 +145,11 @@ export function BapsGradientPicker({
       Home: 0,
       End: 100,
     };
-    if (event.key in next) {
+    const target = next[event.key];
+    if (target !== undefined) {
       event.preventDefault();
       setSelected(i);
-      setPosition(i, next[event.key]);
+      setPosition(i, target);
     } else if ((event.key === 'Delete' || event.key === 'Backspace') && multiStop) {
       event.preventDefault();
       removeStop(i);

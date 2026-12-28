@@ -173,7 +173,7 @@ export function BapsImagePicker({
           <BapsFileUpload
             className="baps-image-picker__zone"
             accept={accept}
-            maxFileSize={maxFileSize}
+            {...(maxFileSize !== undefined ? { maxFileSize } : {})}
             disabled={disabled}
             invalid={!!error}
             brand={brand}

@@ -166,6 +166,7 @@ export function BapsCommandMenu({
       const step = event.key === 'ArrowDown' ? 1 : -1;
       const at = active ? enabled.indexOf(active) : -1;
       const next = enabled[(at + step + enabled.length) % enabled.length];
+      if (!next) return;
       setActiveId(next.id);
       event.currentTarget.ownerDocument
         .getElementById(optionId(next))
@@ -300,7 +301,7 @@ export function BapsCommandMenu({
     ) : (
       <BapsDialog
         visible={visible}
-        onVisibleChange={onVisibleChange}
+        {...(onVisibleChange ? { onVisibleChange } : {})}
         aria-label={ariaLabel}
         showHeader={false}
         width={width}

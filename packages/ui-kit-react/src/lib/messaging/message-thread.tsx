@@ -35,12 +35,18 @@ const ext = (name: string) => {
   return dot > 0 ? name.slice(dot + 1, dot + 5).toUpperCase() : 'FILE';
 };
 
-function Avatar({ author, brand }: { author: BapsChatAuthor; brand: BapsMessageThreadBrand }): ReactElement {
+function Avatar({
+  author,
+  brand,
+}: {
+  author: Omit<BapsChatAuthor, 'status'> & { status?: BapsChatAuthor['status'] | undefined };
+  brand: BapsMessageThreadBrand;
+}): ReactElement {
   const common = { 'aria-hidden': true, shape: 'circle', statusDot: author.status ?? false, brand } as const;
   return author.avatar ? <BapsAvatar {...common} image={author.avatar} imageAlt="" /> : <BapsAvatar {...common} label={bapsChatInitials(author.name)} />;
 }
 
-function Voice({ id, src, duration, waveform }: { id: string; src: string; duration: number; waveform?: number[] }): ReactElement {
+function Voice({ id, src, duration, waveform }: { id: string; src: string; duration: number; waveform?: number[] | undefined }): ReactElement {
   const player = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);

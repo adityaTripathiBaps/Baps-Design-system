@@ -365,7 +365,7 @@ export const DatePicker: StoryObj<BapsDatepicker> = {
           [label]="fmt(value) || 'Select date'" (click)="pop.toggle($event)" />
         <baps-popover #pop [brand]="brand" styleClass="baps-calendar-card-popover" ariaLabel="Date picker">
           <baps-calendar-card [brand]="brand" ariaLabel="Shibir date" [value]="value"
-            (apply)="value = $event; pop.hide()" (cancel)="pop.hide()" />
+            (apply)="value = $event; pop.hide()" (dismiss)="pop.hide()" />
         </baps-popover>
       </div>
     `,
@@ -383,7 +383,7 @@ export const DateTimePicker: StoryObj<BapsDatepicker> = {
           [label]="fmtTime(value) || 'Select date and time'" (click)="pop.toggle($event)" />
         <baps-popover #pop [brand]="brand" styleClass="baps-calendar-card-popover" ariaLabel="Date and time picker">
           <baps-calendar-card [brand]="brand" ariaLabel="Sabha start" [showTime]="true" [value]="value"
-            (apply)="value = $event; pop.hide()" (cancel)="pop.hide()" />
+            (apply)="value = $event; pop.hide()" (dismiss)="pop.hide()" />
         </baps-popover>
       </div>
     `,
@@ -404,7 +404,7 @@ export const DateRangePicker: StoryObj<BapsDatepicker> = {
           [label]="fmtRange(value) || 'Select dates'" (click)="pop.toggle($event)" />
         <baps-popover #pop [brand]="brand" styleClass="baps-calendar-card-popover" ariaLabel="Date range picker">
           <baps-calendar-card [brand]="brand" selectionMode="range" [showPresets]="true" [today]="today"
-            ariaLabel="Report period" [value]="value" (apply)="value = $event; pop.hide()" (cancel)="pop.hide()" />
+            ariaLabel="Report period" [value]="value" (apply)="value = $event; pop.hide()" (dismiss)="pop.hide()" />
         </baps-popover>
       </div>
     `,
@@ -419,7 +419,7 @@ export const CalendarCard: StoryObj<BapsDatepicker> = {
     template: `
       <div style="display:grid; gap:var(--space-3); justify-items:start">
         <baps-calendar-card [brand]="brand" ariaLabel="Mandir visit" [value]="value"
-          (apply)="applied = 'Applied ' + fmt($event)" (cancel)="applied = 'Cancelled'" />
+          (apply)="applied = 'Applied ' + fmt($event)" (dismiss)="applied = 'Cancelled'" />
         <span aria-live="polite">{{ applied }}</span>
       </div>
     `,
@@ -434,7 +434,7 @@ export const RangeCalendarCard: StoryObj<BapsDatepicker> = {
     template: `
       <div style="display:grid; gap:var(--space-3); justify-items:start">
         <baps-calendar-card [brand]="brand" selectionMode="range" ariaLabel="Shibir dates" [value]="value"
-          (apply)="applied = 'Applied ' + fmtRange($event)" (cancel)="applied = 'Cancelled'" />
+          (apply)="applied = 'Applied ' + fmtRange($event)" (dismiss)="applied = 'Cancelled'" />
         <span aria-live="polite">{{ applied }}</span>
       </div>
     `,

@@ -81,7 +81,7 @@ function Featured({
   brand,
 }: {
   color: BapsAlertColor;
-  icon?: BapsIconName;
+  icon?: BapsIconName | undefined;
   brand: BapsAlertFloatingBrand;
 }): ReactElement {
   const featured = bapsAlertIcon(color);
@@ -97,7 +97,7 @@ function Featured({
   );
 }
 
-function Close({ label, onClick }: { label: string; onClick?: () => void }): ReactElement {
+function Close({ label, onClick }: { label: string; onClick?: (() => void) | undefined }): ReactElement {
   return (
     <button type="button" className="baps-alert-floating__close" aria-label={label} onClick={onClick}>
       <BapsIcon name="x" size={20} />
@@ -110,7 +110,12 @@ function Links({
   confirmLabel,
   onDismiss,
   onConfirm,
-}: Pick<BapsAlertFloatingProps, 'dismissLabel' | 'confirmLabel' | 'onDismiss' | 'onConfirm'>): ReactElement {
+}: {
+  dismissLabel?: ReactNode;
+  confirmLabel?: ReactNode;
+  onDismiss?: (() => void) | undefined;
+  onConfirm?: (() => void) | undefined;
+}): ReactElement {
   return (
     <>
       {dismissLabel ? (

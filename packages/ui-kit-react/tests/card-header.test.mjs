@@ -11,7 +11,7 @@ test('BapsCardHeader puts the badge beside an h3 and the dots button after the a
       description: 'Last 7 days.',
       badge: h('span', null, 'Live'),
       actions: h('button', null, 'Export'),
-      onMenuClick: () => {},
+      onMenuClick: () => undefined,
       avatarLabel: 'YS',
     }),
   );

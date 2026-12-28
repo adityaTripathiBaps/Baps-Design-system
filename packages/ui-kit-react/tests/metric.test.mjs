@@ -15,6 +15,6 @@ test('BapsMetric: layout and trend classes, change direction in words', () => {
 });
 
 test('BapsMetric shows the menu only with onMenuClick, named after the label', () => {
-  const html = renderToStaticMarkup(BapsMetric({ label: 'Sabha attendance', value: '1,284', onMenuClick: () => {} }));
+  const html = renderToStaticMarkup(BapsMetric({ label: 'Sabha attendance', value: '1,284', onMenuClick: () => undefined }));
   assert.ok(html.includes('aria-label="More options, Sabha attendance"'));
 });

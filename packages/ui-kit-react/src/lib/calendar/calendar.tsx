@@ -67,15 +67,15 @@ export function getCalendarHeading(view: BapsCalendarView, date: Date, days: Bap
     return { title: `${MONTHS[date.getMonth()]} ${date.getFullYear()}`, range: `${shortDate(first)} ${first.getFullYear()} – ${shortDate(last)} ${last.getFullYear()}` };
   }
   if (view === 'week') {
-    const first = days[0].date;
-    const last = days[6].date;
+    const first = days[0]?.date ?? date;
+    const last = days[6]?.date ?? date;
     const title =
       first.getMonth() === last.getMonth()
         ? `${MONTHS[first.getMonth()]} ${first.getFullYear()}`
-        : `${MONTHS[first.getMonth()].slice(0, 3)} – ${MONTHS[last.getMonth()].slice(0, 3)} ${last.getFullYear()}`;
+        : `${(MONTHS[first.getMonth()] ?? '').slice(0, 3)} – ${(MONTHS[last.getMonth()] ?? '').slice(0, 3)} ${last.getFullYear()}`;
     return { title, range: `${shortDate(first)} ${first.getFullYear()} – ${shortDate(last)} ${last.getFullYear()}` };
   }
-  const n = days[0].items.length;
+  const n = days[0]?.items.length ?? 0;
   return { title: bapsFormatDate(date), range: n === 0 ? 'No events' : n === 1 ? '1 event' : `${n} events` };
 }
 
@@ -138,7 +138,7 @@ export function BapsCalendar({
   const weeks = view === 'month' ? bapsMonthGrid(date, weekStartsOn).map((w) => w.map((d) => toDay(d, d.getMonth() === date.getMonth()))) : [];
   const days = view === 'week' ? bapsWeekDays(date, weekStartsOn).map((d) => toDay(d)) : view === 'day' ? [toDay(bapsStartOfDay(date))] : [];
   const agendaDays = view === 'month' ? weeks.flat().filter((d) => d.key === focusKey) : days;
-  const weekdayNames = Array.from({ length: 7 }, (_, i) => WEEKDAYS[(i + weekStartsOn) % 7]);
+  const weekdayNames = Array.from({ length: 7 }, (_, i) => WEEKDAYS[(i + weekStartsOn) % 7] ?? '');
   const hours: string[] = [];
   for (let h = hourStart; h < hourEnd; h++) hours.push(`${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`);
   const span = (hourEnd - hourStart) * 60;
@@ -185,7 +185,7 @@ export function BapsCalendar({
     <div className="baps-calendar__header">
       <div className="baps-calendar__heading">
         <span className="baps-calendar__tile" aria-hidden="true">
-          <span className="baps-calendar__tile-month">{MONTHS[today.getMonth()].slice(0, 3)}</span>
+          <span className="baps-calendar__tile-month">{MONTHS[today.getMonth()]?.slice(0, 3)}</span>
           <span className="baps-calendar__tile-day">{today.getDate()}</span>
         </span>
         <div className="baps-calendar__titles">
@@ -221,7 +221,7 @@ export function BapsCalendar({
         ))}
       </div>
       {weeks.map((week) => (
-        <div key={week[0].key} className="baps-calendar__week" role="row">
+        <div key={week[0]?.key} className="baps-calendar__week" role="row">
           {week.map((day) => {
             const focused = day.key === focusKey;
             const shown = visible(day);
@@ -278,7 +278,7 @@ export function BapsCalendar({
         <span className="baps-calendar__gutter" />
         {days.map((day) => (
           <span key={day.key} className={['baps-calendar__column-head', day.today && 'baps-calendar__column-head--today'].filter(Boolean).join(' ')}>
-            <span className="baps-calendar__column-weekday">{WEEKDAYS[day.date.getDay()].slice(0, 3)}</span>
+            <span className="baps-calendar__column-weekday">{WEEKDAYS[day.date.getDay()]?.slice(0, 3)}</span>
             <span className="baps-calendar__column-date">{day.date.getDate()}</span>
           </span>
         ))}

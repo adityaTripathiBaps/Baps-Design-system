@@ -126,7 +126,7 @@ export function dayKey(d: Date): string {
 }
 
 export function shortDate(d: Date): string {
-  return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+  return `${d.getDate()} ${(MONTHS[d.getMonth()] ?? '').slice(0, 3)}`;
 }
 
 /** The events on one day, all-day and multi-day first, then by start. */

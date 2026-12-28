@@ -25,6 +25,9 @@
       "@org/ui-kit": [
         "./libs/ui-kit/src/index.ts"
       ],
+      "@org/ui-kit/docs/custom-snippets": [
+        "./libs/ui-kit/src/lib/docs/custom-snippets.generated.ts"
+      ],
       "@org/tokens/*": [
         "./libs/tokens/dist/*"
       ]

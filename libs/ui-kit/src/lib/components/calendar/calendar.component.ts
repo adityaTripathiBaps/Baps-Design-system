@@ -251,7 +251,7 @@ export function bapsLayoutTimed(items: readonly BapsCalendarItem[], hourStart: n
     </div>
 
     @if (view === 'month') {
-      <div class="baps-calendar__month" role="grid" [attr.aria-labelledby]="titleId" (keydown)="onGridKey($event)">
+      <div class="baps-calendar__month" role="grid" [attr.aria-labelledby]="titleId">
         <div class="baps-calendar__weekdays" role="row">
           @for (d of weekdayNames; track d) {
             <span class="baps-calendar__weekday" role="columnheader"><abbr [attr.title]="d">{{ d.slice(0, 3) }}</abbr></span>
@@ -270,6 +270,7 @@ export function bapsLayoutTimed(items: readonly BapsCalendarItem[], hourStart: n
                 [attr.aria-selected]="day.key === focusKey"
                 [attr.aria-current]="day.today ? 'date' : null"
                 (click)="focusDay(day.date)"
+                (keydown)="onGridKey($event)"
               >
                 <span class="baps-calendar__date" aria-hidden="true">{{ day.date.getDate() }}</span>
                 <span class="baps-calendar__sr">{{ cellLabel(day) }}</span>

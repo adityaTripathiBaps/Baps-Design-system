@@ -80,7 +80,7 @@ export function bapsChatInitials(name: string): string {
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
+    .map((w) => w.charAt(0).toUpperCase())
     .join('');
 }
 
@@ -100,10 +100,10 @@ export function bapsChatRows(messages: readonly BapsChatMessage[], currentUserId
           : `${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
     const a = message.attachment;
     return {
-      file: a?.kind === 'file' ? a : undefined,
-      image: a?.kind === 'image' ? a : undefined,
-      audio: a?.kind === 'audio' ? a : undefined,
-      link: a?.kind === 'link' ? a : undefined,
+      ...(a?.kind === 'file' ? { file: a } : {}),
+      ...(a?.kind === 'image' ? { image: a } : {}),
+      ...(a?.kind === 'audio' ? { audio: a } : {}),
+      ...(a?.kind === 'link' ? { link: a } : {}),
       message,
       outgoing: message.author.id === currentUserId,
       continued: !newDay && prev.author.id === message.author.id && d.getTime() - prev.sentAt.getTime() < GROUP_MS,

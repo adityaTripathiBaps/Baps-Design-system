@@ -19,7 +19,7 @@
 import React, { useEffect, useState } from 'react';
 import { Canvas, Controls, Source, useOf } from '@storybook/blocks';
 import { CopyPrompt, INTERACTIVE_NOTE, setFramework, useFramework, useRegisterSnippets, type PromptFramework } from './prompt';
-import { GENERATED_CUSTOM } from '../../../../libs/ui-kit/src/lib/docs/custom-snippets.generated';
+import { GENERATED_CUSTOM } from '@org/ui-kit/docs/custom-snippets';
 
 /** Source only accepts the languages Prism is loaded for, so mirror its type. */
 type SourceLanguage = React.ComponentProps<typeof Source>['language'];
