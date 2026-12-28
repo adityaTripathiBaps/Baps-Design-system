@@ -316,7 +316,7 @@ export function BapsPickList<Item>({
             if (item !== undefined) (side === 'source' ? onSourceReorder : onTargetReorder)?.({ items: [item] });
           }}
           onItemDoubleClick={(item) => !disabled && transfer(side, [item])}
-          ariaLabel={side === 'source' ? sourceAriaLabel : targetAriaLabel}
+          ariaLabel={(side === 'source' ? sourceAriaLabel : targetAriaLabel) ?? (typeof header === 'string' ? header : undefined)}
           emptyMessage={side === 'source' ? sourceEmptyMessage : targetEmptyMessage}
         />
       </div>

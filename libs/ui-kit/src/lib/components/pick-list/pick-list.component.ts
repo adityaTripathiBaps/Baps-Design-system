@@ -48,8 +48,8 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [targetOptionDisabled]="targetOptionDisabled!"
       [sourceStyle]="sourceStyle"
       [targetStyle]="targetStyle"
-      [sourceAriaLabel]="sourceAriaLabel!"
-      [targetAriaLabel]="targetAriaLabel!"
+      [sourceAriaLabel]="(sourceAriaLabel ?? sourceHeader)!"
+      [targetAriaLabel]="(targetAriaLabel ?? targetHeader)!"
       [ariaSourceFilterLabel]="ariaSourceFilterLabel!"
       [ariaTargetFilterLabel]="ariaTargetFilterLabel!"
       [autoOptionFocus]="autoOptionFocus"
@@ -109,7 +109,9 @@ export class BapsPickList {
   @Input() targetOptionDisabled?: string;
   @Input() sourceStyle: any;
   @Input() targetStyle: any;
+  /** Name of the source list. Falls back to `sourceHeader`; PrimeNG names the list from this input only. */
   @Input() sourceAriaLabel?: string;
+  /** Name of the target list. Falls back to `targetHeader`. */
   @Input() targetAriaLabel?: string;
   @Input() ariaSourceFilterLabel?: string;
   @Input() ariaTargetFilterLabel?: string;
