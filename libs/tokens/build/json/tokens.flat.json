@@ -5096,9 +5096,10 @@
       "warning",
       "text"
     ],
-    "value": "#c38222",
-    "original": "{color.mybky.warning.80}",
-    "legacyMapping": {}
+    "value": "#916119",
+    "original": "#916119",
+    "legacyMapping": {},
+    "comment": "Text-on-tag step: hue of warning-80, lightness lowered to clear WCAG AA on the tag fill (4.65:1; warning-80 was 2.80). User ruling 2026-12-28"
   },
   {
     "name": "TagMybkyErrorBackground",
@@ -5148,9 +5149,10 @@
       "error",
       "text"
     ],
-    "value": "#c32226",
-    "original": "{color.mybky.error.100}",
-    "legacyMapping": {}
+    "value": "#bf2125",
+    "original": "#bf2125",
+    "legacyMapping": {},
+    "comment": "Text-on-tag step: hue of error-100, lightness lowered to clear WCAG AA on the tag fill (4.62:1; error-100 was 4.47). User ruling 2026-12-28"
   },
   {
     "name": "TagMybkySuccessBackground",
@@ -5200,9 +5202,10 @@
       "success",
       "text"
     ],
-    "value": "#178251",
-    "original": "#178251",
-    "legacyMapping": {}
+    "value": "#167e4e",
+    "original": "#167e4e",
+    "legacyMapping": {},
+    "comment": "Text-on-tag step: hue of Success/100, lightness lowered to clear WCAG AA on the tag fill (4.64:1; #178251 was 4.41). User ruling 2026-12-28"
   },
   {
     "name": "TagMybkyDisabledBackground",

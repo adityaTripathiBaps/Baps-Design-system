@@ -34,7 +34,8 @@ baps-message-thread {
   --baps-chat-line: var(--color-mybky-border-default, #e4ecf1);
   --baps-chat-text: var(--color-mybky-text-primary, #181b1d);
   --baps-chat-text-2: var(--color-mybky-text-secondary, #2b2f32);
-  --baps-chat-muted: var(--color-mybky-text-muted, #6f777d);
+  /* MyBKY text-muted is 4.35:1 on the thread surface; mono-600 keeps it quiet at 4.5+. */
+  --baps-chat-muted: var(--color-mybky-mono-600, #565652);
   --baps-chat-accent: var(--color-mybky-primary-hover, #4c6095);
   --baps-chat-on-accent: var(--color-mybky-text-inverse, #ffffff);
   --baps-chat-pressed: var(--color-mybky-blue-50, #eef0f8);

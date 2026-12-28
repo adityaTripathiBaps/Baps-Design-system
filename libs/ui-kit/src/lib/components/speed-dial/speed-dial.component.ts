@@ -1,11 +1,14 @@
 import {
+  AfterViewChecked,
   Component,
+  ElementRef,
   ContentChildren,
   EventEmitter,
   Input,
   Output,
   QueryList,
   TemplateRef,
+  inject,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { MenuItem, PrimeTemplate, SharedModule } from 'primeng/api';
@@ -71,7 +74,22 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   `,
   host: { '[class.baps-sampark]': "brand === 'sampark'" },
 })
-export class BapsSpeedDial {
+export class BapsSpeedDial implements AfterViewChecked {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  /**
+   * PrimeNG 21 gives every action <li> `aria-controls="<id>_item"`, an id no
+   * element has, so axe reports aria-valid-attr-value once per action when the
+   * dial is open. Drop the dangling reference; the toggle's own aria-controls
+   * (the list) is valid and stays.
+   */
+  ngAfterViewChecked(): void {
+    for (const li of this.host.nativeElement.querySelectorAll('.p-speeddial-item[aria-controls]')) {
+      const target = li.getAttribute('aria-controls');
+      if (target && !document.getElementById(target)) li.removeAttribute('aria-controls');
+    }
+  }
+
   @Input() model: MenuItem[] | null = null;
   /** Open state. Two-way bindable: `[(visible)]`. */
   @Input() visible = false;

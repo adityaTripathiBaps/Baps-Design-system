@@ -32,7 +32,8 @@ baps-calendar {
   --baps-calendar-line: var(--color-mybky-border-default, #e4ecf1);
   --baps-calendar-text: var(--color-mybky-text-primary, #181b1d);
   --baps-calendar-text-2: var(--color-mybky-text-secondary, #2b2f32);
-  --baps-calendar-muted: var(--color-mybky-text-muted, #6f777d);
+  /* MyBKY text-muted is 4.35:1 on the calendar surface; mono-600 keeps it quiet at 4.5+. */
+  --baps-calendar-muted: var(--color-mybky-mono-600, #565652);
   --baps-calendar-accent: var(--color-mybky-primary-hover, #4c6095);
   --baps-calendar-on-accent: var(--color-mybky-text-inverse, #ffffff);
   --baps-calendar-focus: var(--color-mybky-primary-default, #5f78b8);

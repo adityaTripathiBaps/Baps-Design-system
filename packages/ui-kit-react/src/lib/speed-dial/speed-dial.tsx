@@ -372,7 +372,6 @@ export function BapsSpeedDial({
                 key={liId}
                 id={liId}
                 role="menuitem"
-                aria-controls={`${id}_item`}
                 data-p-active={activeId === liId}
                 className={['p-speeddial-item', it.visible === false && 'p-hidden', activeId === liId && 'p-focus'].filter(Boolean).join(' ')}
                 style={{

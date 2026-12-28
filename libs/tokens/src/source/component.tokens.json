@@ -763,7 +763,8 @@
           "value": "{color.mybky.warning.80}"
         },
         "text": {
-          "value": "{color.mybky.warning.80}"
+          "value": "#916119",
+          "comment": "Text-on-tag step: hue of warning-80, lightness lowered to clear WCAG AA on the tag fill (4.65:1; warning-80 was 2.80). User ruling 2026-12-28"
         }
       },
       "error": {
@@ -782,7 +783,8 @@
           "value": "{color.mybky.error.100}"
         },
         "text": {
-          "value": "{color.mybky.error.100}"
+          "value": "#bf2125",
+          "comment": "Text-on-tag step: hue of error-100, lightness lowered to clear WCAG AA on the tag fill (4.62:1; error-100 was 4.47). User ruling 2026-12-28"
         }
       },
       "success": {
@@ -801,7 +803,8 @@
           "comment": "Success/100 — no matching step in color.mybky.success (50/400/600 only)"
         },
         "text": {
-          "value": "#178251"
+          "value": "#167e4e",
+          "comment": "Text-on-tag step: hue of Success/100, lightness lowered to clear WCAG AA on the tag fill (4.64:1; #178251 was 4.41). User ruling 2026-12-28"
         }
       },
       "disabled": {

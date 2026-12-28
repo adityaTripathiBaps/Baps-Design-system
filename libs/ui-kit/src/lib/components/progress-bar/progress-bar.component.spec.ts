@@ -217,6 +217,14 @@ describe('BapsProgressBar accessibility', () => {
   //
   // So the attribute stays. The test asserts that rather than the behaviour we
   // want, so the day PrimeNG fixes it this fails and tells us to delete it.
+  // PrimeNG 21 binds aria-level="40%" (not allowed on role=progressbar, and
+  // not an integer). The wrapper strips it after each check; if this fails,
+  // axe reports aria-allowed-attr + aria-valid-attr-value on every bar again.
+  it('drops the invalid aria-level PrimeNG writes', async () => {
+    const el = await bar({ value: 40 });
+    expect(el.hasAttribute('aria-level')).toBe(false);
+  });
+
   it('still advertises a position in indeterminate mode — a PrimeNG limit', async () => {
     const el = await bar({ mode: 'indeterminate', value: 40 });
     expect(el.getAttribute('aria-valuenow')).toBe('40');

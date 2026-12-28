@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, ViewChild, inject } from '@angular/core';
 import { ScrollPanel } from 'primeng/scrollpanel';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 
@@ -18,13 +18,24 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   `,
   host: { style: 'display: block' },
 })
-export class BapsScrollPanel {
+export class BapsScrollPanel implements AfterViewInit {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   /** Pixels per arrow-key press on the focused bar (PrimeNG default 5). */
   @Input() step = 5;
   @Input() styleClass?: string;
   @Input() brand: BapsBrand = injectBapsBrand();
 
   @ViewChild(ScrollPanel) private panel?: ScrollPanel;
+
+  /**
+   * PrimeNG 21 points both scrollbars at `aria-controls="<contentId>"` but never
+   * puts that id on the content, so axe reports aria-valid-attr-value. Give the
+   * content the id the bars already name, which makes the reference real.
+   */
+  ngAfterViewInit(): void {
+    const content = this.host.nativeElement.querySelector('.p-scrollpanel-content');
+    if (content && this.panel?.contentId && !content.id) content.id = this.panel.contentId;
+  }
 
   /** Scroll the content to a y offset, px. */
   scrollTop(y: number): void {

@@ -146,19 +146,19 @@
 .baps-tag--warning {
   background-color: var(--tag-mybky-warning-background, #fdedd8);
   border-color: var(--tag-mybky-warning-border, #e0a65233);
-  color: var(--tag-mybky-warning-text, #c38222);
+  color: var(--tag-mybky-warning-text, #916119);
 }
 
 .baps-tag--error {
   background-color: var(--tag-mybky-error-background, #fdd8d8);
   border-color: var(--tag-mybky-error-border, #b8474a33);
-  color: var(--tag-mybky-error-text, #c32226);
+  color: var(--tag-mybky-error-text, #bf2125);
 }
 
 .baps-tag--success {
   background-color: var(--tag-mybky-success-background, #d8fdeb);
   border-color: var(--tag-mybky-success-border, #40bf8433);
-  color: var(--tag-mybky-success-text, #178251);
+  color: var(--tag-mybky-success-text, #167e4e);
 }
 
 /* Disabled overrides whatever severity is also present, which is why it is

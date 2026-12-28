@@ -25,7 +25,7 @@ test('BapsSpeedDial renders PrimeNG speeddial markup, closed', () => {
   assert.match(html, /<button type="button" class="p-button-rounded p-speeddial-button p-button p-component p-button-icon-only p-speeddial-rotate" aria-expanded="false" aria-haspopup="true" aria-controls="sd_list" aria-label="Actions"><svg [^>]*class="p-icon p-button-icon"/);
   assert.match(html, /<ul class="p-speeddial-list" role="menu" id="sd_list" tabindex="-1" style="flex-direction:column-reverse">/);
   // Closed: the actions keep their default tab stop off, delay runs in reverse.
-  assert.match(html, /<li id="sd_0" role="menuitem" aria-controls="sd_item" data-p-active="false" class="p-speeddial-item" style="transition-delay:60ms"><button type="button" class="p-speeddial-action [^"]+" role="menuitem" aria-label="Add"><span class="pi pi-pencil p-button-icon"><\/span>/);
+  assert.match(html, /<li id="sd_0" role="menuitem" data-p-active="false" class="p-speeddial-item" style="transition-delay:60ms"><button type="button" class="p-speeddial-action [^"]+" role="menuitem" aria-label="Add"><span class="pi pi-pencil p-button-icon"><\/span>/);
 });
 
 test('BapsSpeedDial places actions on PrimeNG arcs', () => {

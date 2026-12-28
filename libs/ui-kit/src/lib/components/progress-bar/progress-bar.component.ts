@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, Input, ViewEncapsulation, inject } from '@angular/core';
 import { ProgressBar } from 'primeng/progressbar';
 // Sampark skin lives in the theme layer so one token block drives both the
 // whole-preview Sampark preset and this per-instance dt scoping — same
@@ -163,7 +163,20 @@ export type BapsProgressBarLabelLayout =
     '[class.baps-progressbar-error]': "severity === 'error'",
   },
 })
-export class BapsProgressBar {
+export class BapsProgressBar implements AfterViewChecked {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  /**
+   * PrimeNG 21 binds `aria-level="75%"` on the progressbar host. aria-level is
+   * not allowed on role=progressbar and "75%" is not an integer, so axe
+   * reports both aria-allowed-attr and aria-valid-attr-value on every bar.
+   * The binding only rewrites the attribute when the value changes, so
+   * removing it after each check keeps it off.
+   */
+  ngAfterViewChecked(): void {
+    this.host.nativeElement.querySelector('p-progressbar')?.removeAttribute('aria-level');
+  }
+
   /**
    * Accessible name for the bar. Required in practice: PrimeNG puts
    * `role="progressbar"` on the `<p-progressbar>` host and sets no name, so

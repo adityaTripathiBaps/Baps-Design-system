@@ -245,11 +245,13 @@
   --tag-mybky-secondary-border: #6f777d33; /** Mono/60 @ 20% */
   --tag-mybky-info-border: #528de033; /** Info/60 @ 20% */
   --tag-mybky-warning-border: #e0a65233; /** Warning/60 @ 20% */
+  --tag-mybky-warning-text: #916119; /** Text-on-tag step: hue of warning-80, lightness lowered to clear WCAG AA on the tag fill (4.65:1; warning-80 was 2.80). User ruling 2026-12-28 */
   --tag-mybky-error-background: #fdd8d8; /** Error/20 — no matching step in color.mybky.error (80/100 only) */
   --tag-mybky-error-border: #b8474a33; /** Error/60 @ 20% */
+  --tag-mybky-error-text: #bf2125; /** Text-on-tag step: hue of error-100, lightness lowered to clear WCAG AA on the tag fill (4.62:1; error-100 was 4.47). User ruling 2026-12-28 */
   --tag-mybky-success-border: #40bf8433; /** Success/400 @ 20% */
   --tag-mybky-success-border-hover: #178251; /** Success/100 — no matching step in color.mybky.success (50/400/600 only) */
-  --tag-mybky-success-text: #178251;
+  --tag-mybky-success-text: #167e4e; /** Text-on-tag step: hue of Success/100, lightness lowered to clear WCAG AA on the tag fill (4.64:1; #178251 was 4.41). User ruling 2026-12-28 */
   --tag-mybky-disabled-background: #2b2f320a; /** Mono/80 @ 4% */
   --tag-sampark-radius-l: 0.375rem; /** 6px — l only */
   --tag-sampark-gap: 0.125rem; /** 2px icon-label gap, xs/s */
@@ -659,9 +661,7 @@
   --tag-mybky-info-text: var(--color-mybky-info-80);
   --tag-mybky-warning-background: var(--color-mybky-warning-20);
   --tag-mybky-warning-border-hover: var(--color-mybky-warning-80);
-  --tag-mybky-warning-text: var(--color-mybky-warning-80);
   --tag-mybky-error-border-hover: var(--color-mybky-error-100);
-  --tag-mybky-error-text: var(--color-mybky-error-100);
   --tag-mybky-success-background: var(--color-mybky-success-50);
   --tag-mybky-disabled-border: var(--color-mybky-mono-300); /** no hover change on disabled */
   --tag-mybky-disabled-text: var(--color-mybky-mono-450); /** Mono/40 'Disable Item' #8d9ba5. Was #bd9ba5, carried verbatim from events-ui and repeated in both badge style guides. The Figma disabled badge (22465:95659) binds this text to Mono/40 (Disable Item) = #8d9ba5, and Sampark's disabled badge (13197:90751) binds ITS text to its own Mono/40 — so both brands read the same token and #bd9ba5 was a one-character slip (b for 8) that the guides inherited */
