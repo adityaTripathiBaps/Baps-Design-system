@@ -10,6 +10,15 @@ export const inputGroupCustomSnippets: Record<string, string> = {
     <span class="p-inputgroupaddon p-component">day/s</span>
   </div>
 </baps-input-group>`,
+  Example: `<div style="width: 240px">
+  <baps-input-group>
+    <div class="p-inputgroup p-component">
+      <span class="p-inputgroupaddon p-component">₹</span>
+      <input aria-label="Registration fee" class="p-inputtext p-component" type="number" />
+      <span class="p-inputgroupaddon p-component">per guest</span>
+    </div>
+  </baps-input-group>
+</div>`,
   SuffixOnly: `<baps-input-group>
   <div class="p-inputgroup p-component">
     <input aria-label="Weight" class="p-inputtext p-component" type="number" />
@@ -156,6 +165,25 @@ export const inputGroupCustomSnippets: Record<string, string> = {
     <span class="p-inputgroupaddon p-component">days</span>
   </div>
 </baps-input-group>`,
+  LeadingDropdown: `<label for="seva-phone">Phone number for seva updates</label>
+<baps-input-group>
+  <div class="p-inputgroup p-component">
+    <span input-group-leading-control="">
+      <select aria-label="Country code">
+        <option value="+91" selected="">IN</option>
+        <option value="+1">US</option>
+        <option value="+44">UK</option>
+      </select>
+    </span>
+    <input
+      id="seva-phone"
+      autocomplete="tel-national"
+      placeholder="98765 43210"
+      class="p-inputtext p-component"
+      type="tel"
+    />
+  </div>
+</baps-input-group>`,
   SamparkControlAddons: `<baps-input-group class="baps-sampark">
   <div class="p-inputgroup p-component">
     <baps-input-number class="baps-sampark" data-mode="decimal">
@@ -212,4 +240,225 @@ export const inputGroupCustomSnippets: Record<string, string> = {
     </div>
   </div>
 </baps-input-group>`,
+  LeadingText: `<label for="mandir-site">Mandir website</label>
+<baps-input-group>
+  <div class="p-inputgroup p-component">
+    <span class="p-inputgroupaddon p-component">https://</span>
+    <input
+      id="mandir-site"
+      inputmode="url"
+      placeholder="www.baps.org"
+      class="p-inputtext p-component"
+      type="text"
+    />
+  </div>
+</baps-input-group>`,
+  TrailingDropdown: `<label for="seva-amount">Annadan seva amount</label>
+<baps-input-group>
+  <div class="p-inputgroup p-component">
+    <input
+      id="seva-amount"
+      inputmode="decimal"
+      placeholder="2,100.00"
+      class="p-inputtext p-component"
+      type="text"
+    />
+    <span input-group-trailing-control="">
+      <select aria-label="Currency">
+        <option value="INR" selected="">INR</option>
+        <option value="USD">USD</option>
+        <option value="GBP">GBP</option>
+      </select>
+    </span>
+  </div>
+</baps-input-group>`,
+  TrailingButton: `<label for="sabha-link">Yuva sabha link</label>
+<baps-input-group>
+  <div class="p-inputgroup p-component">
+    <input
+      id="sabha-link"
+      readonly=""
+      class="p-inputtext p-component"
+      type="text"
+      value="baps.org/sabha/yuva-2027"
+    />
+    <button input-group-control="" type="button">
+      <baps-icon aria-hidden="" style="--baps-icon-size: 16px">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g transform="translate(-243.000 -7009.000) scale(3.427979)" stroke-width="0.291717">
+              <path
+                d="M72.6376 2050.19C72.1542 2050.19 71.7624 2049.8 71.7624 2049.31V2047.56C71.7624 2046.46 71.7624 2045.91 72.1042 2045.57C72.4459 2045.23 72.996 2045.23 74.0961 2045.23H75.263C75.7463 2045.23 76.1382 2045.62 76.1382 2046.1M74.3879 2051.06H75.263C76.0881 2051.06 76.5007 2051.06 76.757 2050.81C77.0133 2050.55 77.0133 2050.14 77.0133 2049.31V2047.85C77.0133 2047.03 77.0133 2046.62 76.757 2046.36C76.5007 2046.1 76.0881 2046.1 75.263 2046.1H74.3879C73.5628 2046.1 73.1502 2046.1 72.8939 2046.36C72.6376 2046.62 72.6376 2047.03 72.6376 2047.85V2049.31C72.6376 2050.14 72.6376 2050.55 72.8939 2050.81C73.1502 2051.06 73.5628 2051.06 74.3879 2051.06Z"
+                stroke="currentColor"
+                stroke-width="0.291717"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </g>
+          </svg>
+        </span>
+      </baps-icon>
+      Copy
+    </button>
+  </div>
+</baps-input-group>`,
+  Shortcut: `<baps-input-group>
+  <div class="p-inputgroup p-component">
+    <span input-group-leading-control="">
+      <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true"></span>
+      </baps-icon>
+    </span>
+    <input
+      aria-label="Search sevas"
+      placeholder="Search sevas"
+      class="p-inputtext p-component"
+      type="search"
+    />
+    <span input-group-trailing-control=""><kbd class="baps-input-group__shortcut">⌘K</kbd></span>
+  </div>
+</baps-input-group>`,
+  PaymentInput: `<label for="card-number">Card number</label>
+<baps-input-group>
+  <div class="p-inputgroup p-component">
+    <span input-group-leading-control="">
+      <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g transform="translate(-307.000 -12100.000) scale(3.427979)" stroke-width="0.291717">
+              <path
+                d="M95.0998 3535.61V3533.86M94.5163 3534.44L95.0998 3533.86L95.6832 3534.44M93.6412 3535.61H92.4743C91.3742 3535.61 90.8241 3535.61 90.4824 3535.27C90.1406 3534.93 90.1406 3534.38 90.1406 3533.28C90.1406 3532.18 90.1406 3531.63 90.4824 3531.29C90.8241 3530.94 91.3742 3530.94 92.4743 3530.94H93.6412C94.7413 3530.94 95.2914 3530.94 95.6332 3531.29C95.9749 3531.63 95.9749 3532.18 95.9749 3533.28M92.4743 3534.44H91.3075M93.3495 3534.44H93.2036M90.1406 3532.69H95.9749"
+                stroke="currentColor"
+                stroke-width="0.291717"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </g>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+    <input
+      id="card-number"
+      inputmode="numeric"
+      autocomplete="cc-number"
+      placeholder="1234 1234 1234 1234"
+      class="p-inputtext p-component"
+      type="text"
+    />
+  </div>
+</baps-input-group>`,
+  DateInput: `<label for="shibir-date">Shibir date</label>
+<baps-input-group>
+  <div class="p-inputgroup p-component">
+    <input id="shibir-date" class="p-inputtext p-component" type="date" />
+  </div>
+</baps-input-group>`,
+  TagInput: `<label for="seva-skills">Seva skills</label>
+<baps-input-group>
+  <div class="p-inputgroup p-component">
+    <input
+      id="seva-skills"
+      placeholder="Type a skill, then press Enter"
+      aria-describedby="seva-skills-hint"
+      class="p-inputtext p-component"
+      value=""
+    />
+  </div>
+</baps-input-group>
+<small id="seva-skills-hint" class="input-hint">Press Enter to add a skill.</small>
+<div class="baps-tag-group">
+  <div class="baps-tag-group__list" role="group" aria-label="Seva skills">
+    <span class="baps-tag baps-tag--grey">
+      <span class="baps-tag__label">Kitchen</span>
+      <button type="button" class="baps-tag-action" aria-label="Remove Kitchen">
+        <span class="baps-tag-action__icon" aria-hidden="true">
+          <baps-icon style="--baps-icon-size: 24px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-563.000 -7137.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+        </span>
+      </button>
+    </span>
+    <span class="baps-tag baps-tag--grey">
+      <span class="baps-tag__label">Parking</span>
+      <button type="button" class="baps-tag-action" aria-label="Remove Parking">
+        <span class="baps-tag-action__icon" aria-hidden="true">
+          <baps-icon style="--baps-icon-size: 24px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-563.000 -7137.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+        </span>
+      </button>
+    </span>
+  </div>
+</div>`,
+  Invalid: `<label for="karyakar-email">Email</label>
+<baps-input-group>
+  <div class="p-inputgroup p-component">
+    <input
+      id="karyakar-email"
+      aria-describedby="karyakar-email-error"
+      aria-invalid="true"
+      class="p-inputtext p-component p-invalid"
+      type="email"
+      value="harikrishna@baps"
+    />
+    <span input-group-trailing-control="">
+      <baps-icon class="baps-input-group__error-icon" aria-hidden="" style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g transform="translate(-371.000 -6881.000) scale(3.427979)" stroke-width="0.291717">
+              <path
+                d="M111.874 2009.35C111.874 2009.27 111.808 2009.2 111.728 2009.2C111.647 2009.2 111.582 2009.27 111.582 2009.35H111.728H111.874ZM111.582 2010.81C111.582 2010.89 111.647 2010.95 111.728 2010.95C111.808 2010.95 111.874 2010.89 111.874 2010.81H111.728H111.582ZM114.645 2010.81H114.499C114.499 2012.34 113.258 2013.58 111.728 2013.58V2013.72V2013.87C113.419 2013.87 114.791 2012.5 114.791 2010.81H114.645ZM111.728 2013.72V2013.58C110.197 2013.58 108.956 2012.34 108.956 2010.81H108.81H108.665C108.665 2012.5 110.036 2013.87 111.728 2013.87V2013.72ZM108.81 2010.81H108.956C108.956 2009.28 110.197 2008.03 111.728 2008.03V2007.89V2007.74C110.036 2007.74 108.665 2009.11 108.665 2010.81H108.81ZM111.728 2007.89V2008.03C113.258 2008.03 114.499 2009.28 114.499 2010.81H114.645H114.791C114.791 2009.11 113.419 2007.74 111.728 2007.74V2007.89ZM111.728 2009.35H111.582V2010.81H111.728H111.874V2009.35H111.728ZM111.874 2011.83H111.728V2011.97V2012.12C111.889 2012.12 112.019 2011.99 112.019 2011.83H111.874ZM111.728 2011.97V2011.83H111.582H111.436C111.436 2011.99 111.567 2012.12 111.728 2012.12V2011.97ZM111.582 2011.83H111.728V2011.68V2011.54C111.567 2011.54 111.436 2011.67 111.436 2011.83H111.582ZM111.728 2011.68V2011.83H111.874H112.019C112.019 2011.67 111.889 2011.54 111.728 2011.54V2011.68Z"
+                fill="currentColor"
+              ></path>
+            </g>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-input-group>
+<small id="karyakar-email-error" class="input-hint p-error">
+  Enter an email address like name@baps.org.
+</small>`,
 };

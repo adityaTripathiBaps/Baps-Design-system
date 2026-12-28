@@ -3,2226 +3,1766 @@
    then run the script again. */
 
 export const tableCustomSnippets: Record<string, string> = {
-  GroupedProjects: `<section>
-  <h3>Edison</h3>
-  <baps-table>
-    <div class="p-datatable p-component">
-      <div class="p-datatable-table-container">
-        <table class="p-datatable-table">
-          <thead class="p-datatable-thead">
-            <tr>
-              <th scope="col" aria-sort="none">
-                <button type="button">
-                  <div class="p-datatable-column-header-content">
-                    <span class="p-datatable-column-title">Name</span>
-                    <svg
-                      class="p-datatable-sort-icon"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                        fill="currentColor"
-                      ></path>
-                      <path
-                        d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                        fill="currentColor"
-                      ></path>
-                    </svg>
-                  </div>
-                </button>
-              </th>
-              <th scope="col" aria-sort="none">
-                <button type="button">
-                  <div class="p-datatable-column-header-content">
-                    <span class="p-datatable-column-title">Centre</span>
-                    <svg
-                      class="p-datatable-sort-icon"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                        fill="currentColor"
-                      ></path>
-                      <path
-                        d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                        fill="currentColor"
-                      ></path>
-                    </svg>
-                  </div>
-                </button>
-              </th>
-              <th scope="col">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Role</span>
-                </div>
-              </th>
-              <th scope="col">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Status</span>
-                </div>
-              </th>
-            </tr>
-          </thead>
-          <tbody class="p-datatable-tbody">
-            <tr>
-              <td>Hiren Patel</td>
-              <td>Edison</td>
-              <td>Coordinator</td>
-              <td>Active</td>
-            </tr>
-          </tbody>
-        </table>
+  TableCard: `<baps-table-card>
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+        <span class="baps-tag baps-tag--primary baps-tag--rounded">
+          <span class="baps-tag__label">86 volunteers</span>
+        </span>
       </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
     </div>
-  </baps-table>
-</section>
-<section>
-  <h3>Toronto</h3>
-  <baps-table>
-    <div class="p-datatable p-component">
-      <div class="p-datatable-table-container">
-        <table class="p-datatable-table">
-          <thead class="p-datatable-thead">
-            <tr>
-              <th scope="col" aria-sort="none">
-                <button type="button">
-                  <div class="p-datatable-column-header-content">
-                    <span class="p-datatable-column-title">Name</span>
-                    <svg
-                      class="p-datatable-sort-icon"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                        fill="currentColor"
-                      ></path>
-                      <path
-                        d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                        fill="currentColor"
-                      ></path>
-                    </svg>
-                  </div>
-                </button>
-              </th>
-              <th scope="col" aria-sort="none">
-                <button type="button">
-                  <div class="p-datatable-column-header-content">
-                    <span class="p-datatable-column-title">Centre</span>
-                    <svg
-                      class="p-datatable-sort-icon"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                        fill="currentColor"
-                      ></path>
-                      <path
-                        d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                        fill="currentColor"
-                      ></path>
-                    </svg>
-                  </div>
-                </button>
-              </th>
-              <th scope="col">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Role</span>
-                </div>
-              </th>
-              <th scope="col">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Status</span>
-                </div>
-              </th>
-            </tr>
-          </thead>
-          <tbody class="p-datatable-tbody">
-            <tr>
-              <td>Anjali Shah</td>
-              <td>Toronto</td>
-              <td>Volunteer</td>
-              <td>Active</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </baps-table>
-</section>
-<section>
-  <h3>Houston</h3>
-  <baps-table>
-    <div class="p-datatable p-component">
-      <div class="p-datatable-table-container">
-        <table class="p-datatable-table">
-          <thead class="p-datatable-thead">
-            <tr>
-              <th scope="col" aria-sort="none">
-                <button type="button">
-                  <div class="p-datatable-column-header-content">
-                    <span class="p-datatable-column-title">Name</span>
-                    <svg
-                      class="p-datatable-sort-icon"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                        fill="currentColor"
-                      ></path>
-                      <path
-                        d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                        fill="currentColor"
-                      ></path>
-                    </svg>
-                  </div>
-                </button>
-              </th>
-              <th scope="col" aria-sort="none">
-                <button type="button">
-                  <div class="p-datatable-column-header-content">
-                    <span class="p-datatable-column-title">Centre</span>
-                    <svg
-                      class="p-datatable-sort-icon"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                        fill="currentColor"
-                      ></path>
-                      <path
-                        d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                        fill="currentColor"
-                      ></path>
-                    </svg>
-                  </div>
-                </button>
-              </th>
-              <th scope="col">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Role</span>
-                </div>
-              </th>
-              <th scope="col">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Status</span>
-                </div>
-              </th>
-            </tr>
-          </thead>
-          <tbody class="p-datatable-tbody">
-            <tr>
-              <td>Rakesh Desai</td>
-              <td>Houston</td>
-              <td>Lead</td>
-              <td>Inactive</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </baps-table>
-</section>`,
-  FullListingPage: `<baps-toolbar>
-  <div class="p-toolbar p-component baps-toolbar">
-    <div
-      class="p-toolbar-group-start p-toolbar-group-left p-toolbar-start baps-toolbar__start"
-    ></div>
-    <div class="p-toolbar-group-end p-toolbar-group-right p-toolbar-end baps-toolbar__end"></div>
-  </div>
-</baps-toolbar>
-<baps-table>
-  <div class="p-datatable p-component">
-    <div class="p-datatable-table-container">
-      <table class="p-datatable-table">
-        <thead class="p-datatable-thead">
-          <tr>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Name</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Centre</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Role</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Status</span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="p-datatable-tbody">
-          <tr>
-            <td>Hiren Patel</td>
-            <td>Edison</td>
-            <td>Coordinator</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Anjali Shah</td>
-            <td>Toronto</td>
-            <td>Volunteer</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Rakesh Desai</td>
-            <td>Houston</td>
-            <td>Lead</td>
-            <td>Inactive</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="baps-table-card__actions">
+      <button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+        <baps-icon style="--baps-icon-size: 18px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-499.000 -11302.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M147.4 3302.53C146.71 3302.53 146.15 3301.98 146.15 3301.29C146.15 3300.61 146.71 3300.06 147.4 3300.06C147.483 3300.06 147.564 3300.07 147.643 3300.08M150.672 3302.49C151.422 3302.33 151.985 3301.67 151.985 3300.88C151.985 3300.16 151.516 3299.55 150.863 3299.32C150.692 3299.27 150.509 3299.23 150.318 3299.23C150.123 3299.23 149.936 3299.27 149.762 3299.33M147.643 3300.08C147.576 3299.9 147.539 3299.71 147.539 3299.51C147.539 3298.6 148.286 3297.86 149.206 3297.86C150.064 3297.86 150.77 3298.5 150.863 3299.32M147.643 3300.08C147.807 3300.11 147.96 3300.18 148.095 3300.27M149.067 3303.4V3301.65M148.484 3302.82L149.067 3303.4L149.651 3302.82"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+        <span class="baps-button__label">Export</span>
+      </button>
+      <button type="button" class="baps-button baps-button--primary">
+        <baps-icon style="--baps-icon-size: 18px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-371.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M114.061 2085.49H111.728M111.728 2085.49H109.394M111.728 2085.49L111.728 2083.15M111.728 2085.49V2087.82"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+        <span class="baps-button__label">Add volunteer</span>
+      </button>
     </div>
   </div>
-</baps-table>
-<baps-paginator>
-  <nav class="baps-paginator" aria-label="Pagination">
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="First page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <g transform="translate(-371.000 -13329.000) scale(3.427979)" stroke-width="0.291717">
-              <path
-                d="M111.519 3893.26L110.269 3891.8L111.519 3890.34M113.186 3893.26L111.936 3891.8L113.186 3890.34"
-                stroke="currentColor"
-                stroke-width="0.291717"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </g>
-          </svg>
-        </span>
-      </baps-icon>
-    </button>
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="Previous page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <path
-              d="M14 8L10 12L14 16"
-              stroke="currentColor"
-              stroke-width="1"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-        </span>
-      </baps-icon>
-    </button>
-    <button
-      type="button"
-      class="baps-paginator__page baps-paginator__page--active"
-      aria-current="page"
-      aria-label="Page 1"
-    >
-      1
-    </button>
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="Next page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <path
-              d="M10 8L14 12L10 16"
-              stroke="currentColor"
-              stroke-width="1"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-        </span>
-      </baps-icon>
-    </button>
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="Last page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <g transform="translate(-435.000 -13329.000) scale(3.427979)" stroke-width="0.291717">
-              <path
-                d="M130.606 3893.26L131.856 3891.8L130.606 3890.34M128.939 3893.26L130.189 3891.8L128.939 3890.34"
-                stroke="currentColor"
-                stroke-width="0.291717"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </g>
-          </svg>
-        </span>
-      </baps-icon>
-    </button>
-  </nav>
-</baps-paginator>
-<baps-table-column-config></baps-table-column-config>`,
-  TreeLevels: `<baps-table>
-  <div class="p-datatable p-component">
-    <div class="p-datatable-table-container">
-      <table class="p-datatable-table">
-        <thead class="p-datatable-thead">
-          <tr>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Location</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Provider</span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="p-datatable-tbody">
-          <tr>
-            <td>
-              <span class="baps-table-cell">
-                <span>Edison</span>
-                <span class="baps-table-badge">12</span>
-              </span>
-            </td>
-            <td>Mandir</td>
-          </tr>
-          <tr>
-            <td>
-              <span class="baps-table-cell">
-                <span>Robbinsville</span>
-                <span class="baps-table-badge">8</span>
-              </span>
-            </td>
-            <td>Mandir</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</baps-table>`,
-  KaryakarAssignments: `<baps-table>
-  <div class="p-datatable p-component">
-    <div class="p-datatable-table-container">
-      <table class="p-datatable-table">
-        <thead class="p-datatable-thead">
-          <tr>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Karyakar</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Status</span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="p-datatable-tbody">
-          <tr>
-            <td>
-              <span class="baps-table-cell">
-                <span class="baps-avatar-wrap baps-avatar-wrap--s">
-                  <span
-                    class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
-                  >
-                    HP
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr>
+                <td>Hiren Patel</td>
+                <td>Parking seva lead</td>
+                <td>Robbinsville</td>
+                <td>
+                  <span class="baps-tag baps-tag--success baps-tag--rounded">
+                    <span class="baps-tag__label">Active</span>
                   </span>
-                </span>
-                <span>Hiren Patel</span>
-              </span>
-            </td>
-            <td>
-              <span class="baps-tag baps-tag--success">
-                <span class="baps-tag__label">Confirmed</span>
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <span class="baps-table-cell">
-                <span class="baps-avatar-wrap baps-avatar-wrap--s">
-                  <span
-                    class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
-                  >
-                    AS
+                </td>
+              </tr>
+              <tr>
+                <td>Anjali Shah</td>
+                <td>Kitchen seva</td>
+                <td>Toronto</td>
+                <td>
+                  <span class="baps-tag baps-tag--success baps-tag--rounded">
+                    <span class="baps-tag__label">Active</span>
                   </span>
-                </span>
-                <span>Anjali Shah</span>
-              </span>
-            </td>
-            <td>
-              <span class="baps-tag baps-tag--warning">
-                <span class="baps-tag__label">Pending</span>
-              </span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+                </td>
+              </tr>
+              <tr>
+                <td>Rakesh Desai</td>
+                <td>Sabha setup</td>
+                <td>Houston</td>
+                <td>
+                  <span class="baps-tag baps-tag--secondary baps-tag--rounded">
+                    <span class="baps-tag__label">On leave</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
+  </div>
+  <baps-pagination-bar class="baps-pagination-bar--card baps-pagination-bar--align-right">
+    <nav class="baps-pagination-bar__nav" aria-label="Pagination">
+      <span class="baps-pagination-bar__side">
+        <button
+          type="button"
+          class="baps-pagination-bar__button baps-pagination-bar__prev"
+          aria-label="Previous"
+          disabled=""
+        >
+          <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-627.000 -13329.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M188.741 3891.8H184.073M185.824 3893.55L184.073 3891.8L185.824 3890.05"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+          <span class="baps-pagination-bar__label">Previous</span>
+        </button>
+      </span>
+      <span class="baps-pagination-bar__report baps-pagination-bar__report--mobile">
+        Page 1 of 10
+      </span>
+      <span class="baps-pagination-bar__pages">
+        <button
+          type="button"
+          class="baps-pagination-bar__page baps-pagination-bar__page--current"
+          aria-current="page"
+          aria-label="Page 1"
+        >
+          1
+        </button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 2">2</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 3">3</button>
+        <span class="baps-pagination-bar__page baps-pagination-bar__gap" aria-hidden="true">
+          ...
+        </span>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 8">8</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 9">9</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 10">10</button>
+      </span>
+      <span class="baps-pagination-bar__side baps-pagination-bar__side--end">
+        <button
+          type="button"
+          class="baps-pagination-bar__button baps-pagination-bar__next"
+          aria-label="Next"
+        >
+          <span class="baps-pagination-bar__label">Next</span>
+          <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-691.000 -13329.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M202.743 3891.8H207.411M205.661 3893.55L207.411 3891.8L205.661 3890.05"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+        </button>
+      </span>
+    </nav>
+  </baps-pagination-bar>
+</baps-table-card>`,
+  TableCardDotsMenu: `<baps-table-card>
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+        <span class="baps-tag baps-tag--primary baps-tag--rounded">
+          <span class="baps-tag__label">86 volunteers</span>
+        </span>
+      </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
+    </div>
+    <div class="baps-table-card__actions">
+      <button
+        aria-label="More actions"
+        type="button"
+        class="baps-button baps-button--ghost-secondary baps-button--icon-only"
+      >
+        <baps-icon style="--baps-icon-size: 18px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-819.000 -6881.000) scale(3.427979)" stroke-width="0.291717">
+                <g>
+                  <path
+                    d="M240.958 2010.81C240.958 2011.13 240.697 2011.39 240.375 2011.39C240.053 2011.39 239.791 2011.13 239.791 2010.81C239.791 2010.48 240.053 2010.22 240.375 2010.22C240.697 2010.22 240.958 2010.48 240.958 2010.81Z"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M243 2010.81C243 2011.13 242.739 2011.39 242.417 2011.39C242.095 2011.39 241.833 2011.13 241.833 2010.81C241.833 2010.48 242.095 2010.22 242.417 2010.22C242.739 2010.22 243 2010.48 243 2010.81Z"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M245.042 2010.81C245.042 2011.13 244.781 2011.39 244.459 2011.39C244.137 2011.39 243.876 2011.13 243.876 2010.81C243.876 2010.48 244.137 2010.22 244.459 2010.22C244.781 2010.22 245.042 2010.48 245.042 2010.81Z"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+      </button>
     </div>
   </div>
-</baps-table>`,
-  WithPagination: `<baps-table>
-  <div class="p-datatable p-component">
-    <div class="p-datatable-table-container">
-      <table class="p-datatable-table">
-        <thead class="p-datatable-thead">
-          <tr>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Name</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Centre</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Role</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Status</span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="p-datatable-tbody">
-          <tr>
-            <td>Hiren Patel</td>
-            <td>Edison</td>
-            <td>Coordinator</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Anjali Shah</td>
-            <td>Toronto</td>
-            <td>Volunteer</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Rakesh Desai</td>
-            <td>Houston</td>
-            <td>Lead</td>
-            <td>Inactive</td>
-          </tr>
-        </tbody>
-      </table>
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr>
+                <td>Hiren Patel</td>
+                <td>Parking seva lead</td>
+                <td>Robbinsville</td>
+                <td>
+                  <span class="baps-tag baps-tag--success baps-tag--rounded">
+                    <span class="baps-tag__label">Active</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>Anjali Shah</td>
+                <td>Kitchen seva</td>
+                <td>Toronto</td>
+                <td>
+                  <span class="baps-tag baps-tag--success baps-tag--rounded">
+                    <span class="baps-tag__label">Active</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>Rakesh Desai</td>
+                <td>Sabha setup</td>
+                <td>Houston</td>
+                <td>
+                  <span class="baps-tag baps-tag--secondary baps-tag--rounded">
+                    <span class="baps-tag__label">On leave</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
+  </div>
+  <baps-pagination-bar class="baps-pagination-bar--card baps-pagination-bar--align-right">
+    <nav class="baps-pagination-bar__nav" aria-label="Pagination">
+      <span class="baps-pagination-bar__side">
+        <button
+          type="button"
+          class="baps-pagination-bar__button baps-pagination-bar__prev"
+          aria-label="Previous"
+          disabled=""
+        >
+          <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-627.000 -13329.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M188.741 3891.8H184.073M185.824 3893.55L184.073 3891.8L185.824 3890.05"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+          <span class="baps-pagination-bar__label">Previous</span>
+        </button>
+      </span>
+      <span class="baps-pagination-bar__report baps-pagination-bar__report--mobile">
+        Page 1 of 10
+      </span>
+      <span class="baps-pagination-bar__pages">
+        <button
+          type="button"
+          class="baps-pagination-bar__page baps-pagination-bar__page--current"
+          aria-current="page"
+          aria-label="Page 1"
+        >
+          1
+        </button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 2">2</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 3">3</button>
+        <span class="baps-pagination-bar__page baps-pagination-bar__gap" aria-hidden="true">
+          ...
+        </span>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 8">8</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 9">9</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 10">10</button>
+      </span>
+      <span class="baps-pagination-bar__side baps-pagination-bar__side--end">
+        <button
+          type="button"
+          class="baps-pagination-bar__button baps-pagination-bar__next"
+          aria-label="Next"
+        >
+          <span class="baps-pagination-bar__label">Next</span>
+          <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-691.000 -13329.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M202.743 3891.8H207.411M205.661 3893.55L207.411 3891.8L205.661 3890.05"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+        </button>
+      </span>
+    </nav>
+  </baps-pagination-bar>
+</baps-table-card>`,
+  TableCardSmall: `<baps-table-card class="baps-table-card--sm">
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+        <span class="baps-tag baps-tag--primary baps-tag--rounded">
+          <span class="baps-tag__label">86 volunteers</span>
+        </span>
+      </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
+    </div>
+    <div class="baps-table-card__actions">
+      <button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+        <baps-icon style="--baps-icon-size: 18px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-499.000 -11302.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M147.4 3302.53C146.71 3302.53 146.15 3301.98 146.15 3301.29C146.15 3300.61 146.71 3300.06 147.4 3300.06C147.483 3300.06 147.564 3300.07 147.643 3300.08M150.672 3302.49C151.422 3302.33 151.985 3301.67 151.985 3300.88C151.985 3300.16 151.516 3299.55 150.863 3299.32C150.692 3299.27 150.509 3299.23 150.318 3299.23C150.123 3299.23 149.936 3299.27 149.762 3299.33M147.643 3300.08C147.576 3299.9 147.539 3299.71 147.539 3299.51C147.539 3298.6 148.286 3297.86 149.206 3297.86C150.064 3297.86 150.77 3298.5 150.863 3299.32M147.643 3300.08C147.807 3300.11 147.96 3300.18 148.095 3300.27M149.067 3303.4V3301.65M148.484 3302.82L149.067 3303.4L149.651 3302.82"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+        <span class="baps-button__label">Export</span>
+      </button>
+      <button type="button" class="baps-button baps-button--primary">
+        <baps-icon style="--baps-icon-size: 18px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-371.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M114.061 2085.49H111.728M111.728 2085.49H109.394M111.728 2085.49L111.728 2083.15M111.728 2085.49V2087.82"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+        <span class="baps-button__label">Add volunteer</span>
+      </button>
     </div>
   </div>
-</baps-table>
-<baps-paginator>
-  <nav class="baps-paginator" aria-label="Pagination">
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="First page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <g transform="translate(-371.000 -13329.000) scale(3.427979)" stroke-width="0.291717">
-              <path
-                d="M111.519 3893.26L110.269 3891.8L111.519 3890.34M113.186 3893.26L111.936 3891.8L113.186 3890.34"
-                stroke="currentColor"
-                stroke-width="0.291717"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </g>
-          </svg>
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component p-datatable-sm">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr>
+                <td>Hiren Patel</td>
+                <td>Parking seva lead</td>
+                <td>Robbinsville</td>
+                <td>
+                  <span class="baps-tag baps-tag--success baps-tag--rounded">
+                    <span class="baps-tag__label">Active</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>Anjali Shah</td>
+                <td>Kitchen seva</td>
+                <td>Toronto</td>
+                <td>
+                  <span class="baps-tag baps-tag--success baps-tag--rounded">
+                    <span class="baps-tag__label">Active</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>Rakesh Desai</td>
+                <td>Sabha setup</td>
+                <td>Houston</td>
+                <td>
+                  <span class="baps-tag baps-tag--secondary baps-tag--rounded">
+                    <span class="baps-tag__label">On leave</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
+  </div>
+  <baps-pagination-bar class="baps-pagination-bar--card baps-pagination-bar--align-right">
+    <nav class="baps-pagination-bar__nav" aria-label="Pagination">
+      <span class="baps-pagination-bar__side">
+        <button
+          type="button"
+          class="baps-pagination-bar__button baps-pagination-bar__prev"
+          aria-label="Previous"
+          disabled=""
+        >
+          <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-627.000 -13329.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M188.741 3891.8H184.073M185.824 3893.55L184.073 3891.8L185.824 3890.05"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+          <span class="baps-pagination-bar__label">Previous</span>
+        </button>
+      </span>
+      <span class="baps-pagination-bar__report baps-pagination-bar__report--mobile">
+        Page 1 of 10
+      </span>
+      <span class="baps-pagination-bar__pages">
+        <button
+          type="button"
+          class="baps-pagination-bar__page baps-pagination-bar__page--current"
+          aria-current="page"
+          aria-label="Page 1"
+        >
+          1
+        </button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 2">2</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 3">3</button>
+        <span class="baps-pagination-bar__page baps-pagination-bar__gap" aria-hidden="true">
+          ...
         </span>
-      </baps-icon>
-    </button>
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="Previous page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <path
-              d="M14 8L10 12L14 16"
-              stroke="currentColor"
-              stroke-width="1"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 8">8</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 9">9</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 10">10</button>
+      </span>
+      <span class="baps-pagination-bar__side baps-pagination-bar__side--end">
+        <button
+          type="button"
+          class="baps-pagination-bar__button baps-pagination-bar__next"
+          aria-label="Next"
+        >
+          <span class="baps-pagination-bar__label">Next</span>
+          <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-691.000 -13329.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M202.743 3891.8H207.411M205.661 3893.55L207.411 3891.8L205.661 3890.05"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+        </button>
+      </span>
+    </nav>
+  </baps-pagination-bar>
+</baps-table-card>`,
+  DividerLines: `<baps-table-card>
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+        <span class="baps-tag baps-tag--primary baps-tag--rounded">
+          <span class="baps-tag__label">86 volunteers</span>
         </span>
-      </baps-icon>
-    </button>
-    <button
-      type="button"
-      class="baps-paginator__page baps-paginator__page--active"
-      aria-current="page"
-      aria-label="Page 1"
-    >
-      1
-    </button>
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="Next page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <path
-              d="M10 8L14 12L10 16"
-              stroke="currentColor"
-              stroke-width="1"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-        </span>
-      </baps-icon>
-    </button>
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="Last page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <g transform="translate(-435.000 -13329.000) scale(3.427979)" stroke-width="0.291717">
-              <path
-                d="M130.606 3893.26L131.856 3891.8L130.606 3890.34M128.939 3893.26L130.189 3891.8L128.939 3890.34"
-                stroke="currentColor"
-                stroke-width="0.291717"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </g>
-          </svg>
-        </span>
-      </baps-icon>
-    </button>
-  </nav>
-</baps-paginator>`,
-  SortableStickyPaginated: `<baps-table>
-  <div class="p-datatable p-component p-datatable-scrollable">
-    <div class="p-datatable-table-container" style="max-height: 25rem">
-      <table class="p-datatable-table">
-        <thead class="p-datatable-thead">
-          <tr>
-            <th scope="col" class="p-datatable-column-sorted" aria-sort="ascending">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Name</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Centre</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Role</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Status</span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="p-datatable-tbody">
-          <tr>
-            <td>Hiren Patel</td>
-            <td>Edison</td>
-            <td>Coordinator</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Anjali Shah</td>
-            <td>Toronto</td>
-            <td>Volunteer</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Rakesh Desai</td>
-            <td>Houston</td>
-            <td>Lead</td>
-            <td>Inactive</td>
-          </tr>
-        </tbody>
-      </table>
+      </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
+    </div>
+    <div class="baps-table-card__actions">
+      <button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+        <baps-icon style="--baps-icon-size: 18px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-499.000 -11302.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M147.4 3302.53C146.71 3302.53 146.15 3301.98 146.15 3301.29C146.15 3300.61 146.71 3300.06 147.4 3300.06C147.483 3300.06 147.564 3300.07 147.643 3300.08M150.672 3302.49C151.422 3302.33 151.985 3301.67 151.985 3300.88C151.985 3300.16 151.516 3299.55 150.863 3299.32C150.692 3299.27 150.509 3299.23 150.318 3299.23C150.123 3299.23 149.936 3299.27 149.762 3299.33M147.643 3300.08C147.576 3299.9 147.539 3299.71 147.539 3299.51C147.539 3298.6 148.286 3297.86 149.206 3297.86C150.064 3297.86 150.77 3298.5 150.863 3299.32M147.643 3300.08C147.807 3300.11 147.96 3300.18 148.095 3300.27M149.067 3303.4V3301.65M148.484 3302.82L149.067 3303.4L149.651 3302.82"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+        <span class="baps-button__label">Export</span>
+      </button>
+      <button type="button" class="baps-button baps-button--primary">
+        <baps-icon style="--baps-icon-size: 18px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-371.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M114.061 2085.49H111.728M111.728 2085.49H109.394M111.728 2085.49L111.728 2083.15M111.728 2085.49V2087.82"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+        <span class="baps-button__label">Add volunteer</span>
+      </button>
     </div>
   </div>
-</baps-table>
-<baps-paginator>
-  <nav class="baps-paginator" aria-label="Pagination">
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="First page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <g transform="translate(-371.000 -13329.000) scale(3.427979)" stroke-width="0.291717">
-              <path
-                d="M111.519 3893.26L110.269 3891.8L111.519 3890.34M113.186 3893.26L111.936 3891.8L113.186 3890.34"
-                stroke="currentColor"
-                stroke-width="0.291717"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </g>
-          </svg>
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component p-datatable-gridlines">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr>
+                <td>Hiren Patel</td>
+                <td>Parking seva lead</td>
+                <td>Robbinsville</td>
+                <td>
+                  <span class="baps-tag baps-tag--success baps-tag--rounded">
+                    <span class="baps-tag__label">Active</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>Anjali Shah</td>
+                <td>Kitchen seva</td>
+                <td>Toronto</td>
+                <td>
+                  <span class="baps-tag baps-tag--success baps-tag--rounded">
+                    <span class="baps-tag__label">Active</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>Rakesh Desai</td>
+                <td>Sabha setup</td>
+                <td>Houston</td>
+                <td>
+                  <span class="baps-tag baps-tag--secondary baps-tag--rounded">
+                    <span class="baps-tag__label">On leave</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
+  </div>
+  <baps-pagination-bar class="baps-pagination-bar--card baps-pagination-bar--align-right">
+    <nav class="baps-pagination-bar__nav" aria-label="Pagination">
+      <span class="baps-pagination-bar__side">
+        <button
+          type="button"
+          class="baps-pagination-bar__button baps-pagination-bar__prev"
+          aria-label="Previous"
+          disabled=""
+        >
+          <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-627.000 -13329.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M188.741 3891.8H184.073M185.824 3893.55L184.073 3891.8L185.824 3890.05"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+          <span class="baps-pagination-bar__label">Previous</span>
+        </button>
+      </span>
+      <span class="baps-pagination-bar__report baps-pagination-bar__report--mobile">
+        Page 1 of 10
+      </span>
+      <span class="baps-pagination-bar__pages">
+        <button
+          type="button"
+          class="baps-pagination-bar__page baps-pagination-bar__page--current"
+          aria-current="page"
+          aria-label="Page 1"
+        >
+          1
+        </button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 2">2</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 3">3</button>
+        <span class="baps-pagination-bar__page baps-pagination-bar__gap" aria-hidden="true">
+          ...
         </span>
-      </baps-icon>
-    </button>
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="Previous page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <path
-              d="M14 8L10 12L14 16"
-              stroke="currentColor"
-              stroke-width="1"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 8">8</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 9">9</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 10">10</button>
+      </span>
+      <span class="baps-pagination-bar__side baps-pagination-bar__side--end">
+        <button
+          type="button"
+          class="baps-pagination-bar__button baps-pagination-bar__next"
+          aria-label="Next"
+        >
+          <span class="baps-pagination-bar__label">Next</span>
+          <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-691.000 -13329.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M202.743 3891.8H207.411M205.661 3893.55L207.411 3891.8L205.661 3890.05"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+        </button>
+      </span>
+    </nav>
+  </baps-pagination-bar>
+</baps-table-card>`,
+  AlternatingFills: `<baps-table-card>
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+        <span class="baps-tag baps-tag--primary baps-tag--rounded">
+          <span class="baps-tag__label">86 volunteers</span>
         </span>
-      </baps-icon>
-    </button>
-    <button
-      type="button"
-      class="baps-paginator__page baps-paginator__page--active"
-      aria-current="page"
-      aria-label="Page 1"
-    >
-      1
-    </button>
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="Next page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <path
-              d="M10 8L14 12L10 16"
-              stroke="currentColor"
-              stroke-width="1"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-        </span>
-      </baps-icon>
-    </button>
-    <button type="button" class="baps-paginator__nav" disabled="" aria-label="Last page">
-      <baps-icon aria-hidden="true" style="--baps-icon-size: 1em">
-        <span class="baps-icon__glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <g transform="translate(-435.000 -13329.000) scale(3.427979)" stroke-width="0.291717">
-              <path
-                d="M130.606 3893.26L131.856 3891.8L130.606 3890.34M128.939 3893.26L130.189 3891.8L128.939 3890.34"
-                stroke="currentColor"
-                stroke-width="0.291717"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </g>
-          </svg>
-        </span>
-      </baps-icon>
-    </button>
-  </nav>
-</baps-paginator>`,
-  Default: `<baps-table>
-  <div class="p-datatable p-component">
-    <div class="p-datatable-table-container">
-      <table class="p-datatable-table">
-        <thead class="p-datatable-thead">
-          <tr>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Name</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Centre</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Role</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Status</span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="p-datatable-tbody">
-          <tr>
-            <td>Hiren Patel</td>
-            <td>Edison</td>
-            <td>Coordinator</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Anjali Shah</td>
-            <td>Toronto</td>
-            <td>Volunteer</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Rakesh Desai</td>
-            <td>Houston</td>
-            <td>Lead</td>
-            <td>Inactive</td>
-          </tr>
-        </tbody>
-      </table>
+      </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
+    </div>
+    <div class="baps-table-card__actions">
+      <button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+        <baps-icon style="--baps-icon-size: 18px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-499.000 -11302.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M147.4 3302.53C146.71 3302.53 146.15 3301.98 146.15 3301.29C146.15 3300.61 146.71 3300.06 147.4 3300.06C147.483 3300.06 147.564 3300.07 147.643 3300.08M150.672 3302.49C151.422 3302.33 151.985 3301.67 151.985 3300.88C151.985 3300.16 151.516 3299.55 150.863 3299.32C150.692 3299.27 150.509 3299.23 150.318 3299.23C150.123 3299.23 149.936 3299.27 149.762 3299.33M147.643 3300.08C147.576 3299.9 147.539 3299.71 147.539 3299.51C147.539 3298.6 148.286 3297.86 149.206 3297.86C150.064 3297.86 150.77 3298.5 150.863 3299.32M147.643 3300.08C147.807 3300.11 147.96 3300.18 148.095 3300.27M149.067 3303.4V3301.65M148.484 3302.82L149.067 3303.4L149.651 3302.82"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+        <span class="baps-button__label">Export</span>
+      </button>
+      <button type="button" class="baps-button baps-button--primary">
+        <baps-icon style="--baps-icon-size: 18px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-371.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M114.061 2085.49H111.728M111.728 2085.49H109.394M111.728 2085.49L111.728 2083.15M111.728 2085.49V2087.82"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+        <span class="baps-button__label">Add volunteer</span>
+      </button>
     </div>
   </div>
-</baps-table>`,
-  Compact: `<baps-table>
-  <div class="p-datatable p-component p-datatable-sm">
-    <div class="p-datatable-table-container">
-      <table class="p-datatable-table">
-        <thead class="p-datatable-thead">
-          <tr>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Name</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Centre</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Role</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Status</span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="p-datatable-tbody">
-          <tr>
-            <td>Hiren Patel</td>
-            <td>Edison</td>
-            <td>Coordinator</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Anjali Shah</td>
-            <td>Toronto</td>
-            <td>Volunteer</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Rakesh Desai</td>
-            <td>Houston</td>
-            <td>Lead</td>
-            <td>Inactive</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component p-datatable-striped">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr>
+                <td>Hiren Patel</td>
+                <td>Parking seva lead</td>
+                <td>Robbinsville</td>
+                <td>
+                  <span class="baps-tag baps-tag--success baps-tag--rounded">
+                    <span class="baps-tag__label">Active</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>Anjali Shah</td>
+                <td>Kitchen seva</td>
+                <td>Toronto</td>
+                <td>
+                  <span class="baps-tag baps-tag--success baps-tag--rounded">
+                    <span class="baps-tag__label">Active</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>Rakesh Desai</td>
+                <td>Sabha setup</td>
+                <td>Houston</td>
+                <td>
+                  <span class="baps-tag baps-tag--secondary baps-tag--rounded">
+                    <span class="baps-tag__label">On leave</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
   </div>
-</baps-table>`,
-  Loading: `<baps-table>
-  <div class="p-datatable p-component">
-    <div class="p-datatable-table-container">
-      <table class="p-datatable-table">
-        <thead class="p-datatable-thead">
-          <tr>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Name</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Centre</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Role</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Status</span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="p-datatable-tbody">
-          <tr>
-            <td>Hiren Patel</td>
-            <td>Edison</td>
-            <td>Coordinator</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Anjali Shah</td>
-            <td>Toronto</td>
-            <td>Volunteer</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Rakesh Desai</td>
-            <td>Houston</td>
-            <td>Lead</td>
-            <td>Inactive</td>
-          </tr>
-        </tbody>
-      </table>
+  <baps-pagination-bar class="baps-pagination-bar--card baps-pagination-bar--align-right">
+    <nav class="baps-pagination-bar__nav" aria-label="Pagination">
+      <span class="baps-pagination-bar__side">
+        <button
+          type="button"
+          class="baps-pagination-bar__button baps-pagination-bar__prev"
+          aria-label="Previous"
+          disabled=""
+        >
+          <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-627.000 -13329.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M188.741 3891.8H184.073M185.824 3893.55L184.073 3891.8L185.824 3890.05"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+          <span class="baps-pagination-bar__label">Previous</span>
+        </button>
+      </span>
+      <span class="baps-pagination-bar__report baps-pagination-bar__report--mobile">
+        Page 1 of 10
+      </span>
+      <span class="baps-pagination-bar__pages">
+        <button
+          type="button"
+          class="baps-pagination-bar__page baps-pagination-bar__page--current"
+          aria-current="page"
+          aria-label="Page 1"
+        >
+          1
+        </button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 2">2</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 3">3</button>
+        <span class="baps-pagination-bar__page baps-pagination-bar__gap" aria-hidden="true">
+          ...
+        </span>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 8">8</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 9">9</button>
+        <button type="button" class="baps-pagination-bar__page" aria-label="Page 10">10</button>
+      </span>
+      <span class="baps-pagination-bar__side baps-pagination-bar__side--end">
+        <button
+          type="button"
+          class="baps-pagination-bar__button baps-pagination-bar__next"
+          aria-label="Next"
+        >
+          <span class="baps-pagination-bar__label">Next</span>
+          <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-691.000 -13329.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M202.743 3891.8H207.411M205.661 3893.55L207.411 3891.8L205.661 3890.05"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+        </button>
+      </span>
+    </nav>
+  </baps-pagination-bar>
+</baps-table-card>`,
+  NoResultsFound: `<baps-table-card>
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+      </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
     </div>
+    <div class="baps-table-card__actions"></div>
   </div>
-</baps-table>`,
-  Empty: `<baps-table>
-  <div class="p-datatable p-component">
-    <div class="p-datatable-table-container">
-      <table class="p-datatable-table">
-        <thead class="p-datatable-thead">
-          <tr>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Name</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col" aria-sort="none">
-              <button type="button">
-                <div class="p-datatable-column-header-content">
-                  <span class="p-datatable-column-title">Centre</span>
-                  <svg
-                    class="p-datatable-sort-icon"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.99994 14C6.91097 14.0004 6.82281 13.983 6.74064 13.9489C6.65843 13.9148 6.58387 13.8646 6.52133 13.8013L1.10198 8.38193C0.982318 8.25351 0.917158 8.08367 0.920256 7.90817C0.923354 7.73267 0.994471 7.56523 1.11862 7.44109C1.24276 7.31694 1.4102 7.24582 1.5857 7.24273C1.7612 7.23963 1.93104 7.30479 2.05946 7.42445L6.99994 12.3649L11.9404 7.42445C12.0688 7.30479 12.2387 7.23963 12.4142 7.24273C12.5897 7.24582 12.7571 7.31694 12.8813 7.44109C13.0054 7.56523 13.0765 7.73267 13.0796 7.90817C13.0827 8.08367 13.0176 8.25351 12.8979 8.38193L7.47855 13.8013C7.41601 13.8646 7.34145 13.9148 7.25924 13.9489C7.17707 13.983 7.08891 14.0004 6.99994 14Z"
-                      fill="currentColor"
-                    ></path>
-                    <path
-                      d="M6.99994 -0.000136375C6.91097 -0.000542799 6.82281 0.0167359 6.74064 0.0508408C6.65843 0.0849457 6.58387 0.135169 6.52133 0.198481L1.10198 5.61784C0.982318 5.74625 0.917158 5.91609 0.920256 6.09159C0.923354 6.2671 0.994471 6.43454 1.11862 6.55868C1.24276 6.68282 1.4102 6.75394 1.5857 6.75704C1.7612 6.76014 1.93104 6.69498 2.05946 6.57532L6.99994 1.63484L11.9404 6.57532C12.0688 6.69498 12.2387 6.76014 12.4142 6.75704C12.5897 6.75394 12.7571 6.68282 12.8813 6.55868C13.0054 6.43454 13.0765 6.2671 13.0796 6.09159C13.0827 5.91609 13.0176 5.74625 12.8979 5.61784L7.47855 0.198481C7.41601 0.135169 7.34145 0.0849457 7.25924 0.0508408C7.17707 0.0167359 7.08891 -0.000542799 6.99994 -0.000136375Z"
-                      fill="currentColor"
-                    ></path>
-                  </svg>
-                </div>
-              </button>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Role</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Status</span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="p-datatable-tbody">
-          <tr class="p-datatable-empty-message"><td colspan="4">No results found</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</baps-table>`,
-  WithColumnConfig: `<baps-table class="baps-sampark">
-  <div class="p-datatable p-component p-datatable-scrollable">
-    <div class="p-datatable-table-container" style="max-height: 25rem">
-      <table class="p-datatable-table">
-        <thead class="p-datatable-thead">
-          <tr>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Template name</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Project / Sampark type</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Location scope / level</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Department/s</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Duration</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Created by</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">Status</span>
-              </div>
-            </th>
-            <th scope="col">
-              <div class="p-datatable-column-header-content">
-                <span class="p-datatable-column-title">
-                  <button
-                    aria-label="Column settings"
-                    type="button"
-                    class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                  >
-                    <baps-icon style="--baps-icon-size: 18px">
-                      <span class="baps-icon__glyph" aria-hidden="true">
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                          focusable="false"
-                        >
-                          <g
-                            transform="translate(-371.000 -4854.000) scale(3.427979)"
-                            stroke-width="0.291717"
-                          >
-                            <path
-                              d="M111.728 1416.87H111.436C110.336 1416.87 109.786 1416.87 109.444 1417.21C109.102 1417.55 109.102 1418.1 109.102 1419.2V1419.79C109.102 1420.89 109.102 1421.44 109.444 1421.78C109.786 1422.12 110.336 1422.12 111.436 1422.12H111.728M111.728 1416.87V1422.12M111.728 1416.87L112.019 1416.87C113.12 1416.87 113.67 1416.87 114.011 1417.21C114.353 1417.55 114.353 1418.1 114.353 1419.2L114.353 1419.79C114.353 1420.89 114.353 1421.44 114.011 1421.78C113.67 1422.12 113.12 1422.12 112.019 1422.12H111.728"
-                              stroke="currentColor"
-                              stroke-width="0.291717"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            ></path>
-                          </g>
-                        </svg>
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr class="p-datatable-empty-message">
+                <td colspan="4">
+                  <baps-table-state role="status">
+                    <baps-featured-icon
+                      class="baps-featured-icon--modern baps-featured-icon--grey baps-featured-icon--lg"
+                    >
+                      <span class="baps-featured-icon__glyph" aria-hidden="true">
+                        <baps-icon style="--baps-icon-size: 24px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-115.000 -9036.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M38.7546 2641.16L39.6735 2642.08M39.411 2639.33C39.411 2640.7 38.2943 2641.82 36.9168 2641.82C35.5393 2641.82 34.4226 2640.7 34.4226 2639.33C34.4226 2637.95 35.5393 2636.83 36.9168 2636.83C38.2943 2636.83 39.411 2637.95 39.411 2639.33Z"
+                                  stroke="currentColor"
+                                  stroke-width="0.291717"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
                       </span>
-                    </baps-icon>
-                  </button>
-                </span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="p-datatable-tbody">
-          <tr>
-            <td>
-              <div>Diwali New Year Prasad - 2025</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Celebrate the spirit of Diwali through seva and be a part of the grand festivities
-                at the Mandir.
-              </small>
-            </td>
-            <td>
-              <div>Family</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Home visit
-              </small>
-            </td>
-            <td>
-              <div>North America</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Center
-              </small>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">Satsang network</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">1</span>
-                </span>
-              </span>
-            </td>
-            <td>
-              <div>01 Oct 2025 - 15 Nov 2025</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Once (30-45 days)
-              </small>
-            </td>
-            <td>
-              <div>Rajesh Haripara</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Created on : 01 Jan 2025
-              </small>
-            </td>
-            <td>
-              <span class="baps-tag baps-tag--grey baps-sampark">
-                <span class="baps-tag__label">Draft</span>
-              </span>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <button
-                  aria-label="Edit"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
+                    </baps-featured-icon>
+                    <div class="baps-table-state__text">
+                      <p class="baps-table-state__title">No results found</p>
+                      <p class="baps-table-state__description">
+                        No volunteers match “Ramesh”. Check the spelling or try another name.
+                      </p>
+                    </div>
+                    <div class="baps-table-state__actions">
+                      <button
+                        type="button"
+                        class="baps-button baps-button--secondary baps-button--outlined"
                       >
-                        <g
-                          transform="translate(-115.000 -13824.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M37.7365 4033.89L38.0069 4033.62C38.4549 4033.17 39.1813 4033.17 39.6293 4033.62C40.0772 4034.06 40.0772 4034.79 39.6293 4035.24L39.3589 4035.51M37.7365 4033.89C37.7365 4033.89 37.7703 4034.46 38.2773 4034.97C38.7843 4035.48 39.3589 4035.51 39.3589 4035.51M39.3589 4035.51L36.8731 4038C36.7047 4038.16 36.6205 4038.25 36.5277 4038.32C36.4182 4038.41 36.2997 4038.48 36.1744 4038.54C36.0681 4038.59 35.9552 4038.63 35.7293 4038.7L34.7721 4039.02L34.5381 4039.1C34.4269 4039.14 34.3044 4039.11 34.2215 4039.02C34.1387 4038.94 34.1097 4038.82 34.1468 4038.71L34.2248 4038.47L34.5438 4037.52C34.6191 4037.29 34.6568 4037.18 34.7074 4037.07C34.7672 4036.95 34.8404 4036.83 34.9258 4036.72C34.9982 4036.63 35.0824 4036.54 35.2508 4036.37L37.7365 4033.89M34.7721 4039.02L34.2248 4038.47"
-                            stroke="currentColor"
-                            stroke-width="0.291717"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-                <button
-                  aria-label="Delete"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-819.000 -6945.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M244.897 2027.87C244.977 2027.87 245.042 2027.81 245.042 2027.73C245.042 2027.65 244.977 2027.58 244.897 2027.58V2027.73V2027.87ZM239.937 2027.58C239.857 2027.58 239.791 2027.65 239.791 2027.73C239.791 2027.81 239.857 2027.87 239.937 2027.87V2027.73V2027.58ZM244.276 2030.47L244.131 2030.46V2030.46L244.276 2030.47ZM244.556 2028.46C244.561 2028.38 244.5 2028.31 244.42 2028.31C244.34 2028.3 244.27 2028.36 244.265 2028.45L244.41 2028.45L244.556 2028.46ZM240.569 2028.45C240.564 2028.36 240.494 2028.3 240.414 2028.31C240.333 2028.31 240.273 2028.38 240.278 2028.46L240.424 2028.45L240.569 2028.45ZM240.558 2030.47L240.412 2030.48L240.558 2030.47ZM240.888 2031.87L240.987 2031.76V2031.76L240.888 2031.87ZM243.417 2027.23L243.555 2027.18V2027.18L243.417 2027.23ZM243.445 2027.31L243.307 2027.36V2027.36L243.445 2027.31ZM241.388 2027.31L241.25 2027.26L241.25 2027.26L241.388 2027.31ZM241.417 2027.23L241.278 2027.18V2027.18L241.417 2027.23ZM241.378 2027.34L241.515 2027.39L241.515 2027.39L241.378 2027.34ZM240.813 2027.58C240.732 2027.58 240.667 2027.65 240.667 2027.73C240.667 2027.81 240.732 2027.87 240.813 2027.87V2027.73V2027.58ZM240.844 2027.73L240.848 2027.87H240.848L240.844 2027.73ZM243.456 2027.34L243.593 2027.29L243.593 2027.29L243.456 2027.34ZM244.021 2027.87C244.102 2027.87 244.167 2027.81 244.167 2027.73C244.167 2027.65 244.102 2027.58 244.021 2027.58V2027.73V2027.87ZM243.99 2027.73L243.986 2027.87H243.986L243.99 2027.73ZM243.046 2026.86L243.069 2026.71V2026.71L243.046 2026.86ZM243.365 2027.09L243.494 2027.02L243.494 2027.02L243.365 2027.09ZM241.788 2026.86L241.765 2026.71V2026.71L241.788 2026.86ZM241.469 2027.09L241.34 2027.02L241.34 2027.02L241.469 2027.09ZM244.897 2027.73V2027.58H239.937V2027.73V2027.87H244.897V2027.73ZM242.304 2032.1V2032.25H242.53V2032.1V2031.96H242.304V2032.1ZM244.276 2030.47L244.422 2030.48L244.556 2028.46L244.41 2028.45L244.265 2028.45L244.131 2030.46L244.276 2030.47ZM240.424 2028.45L240.278 2028.46L240.412 2030.48L240.558 2030.47L240.703 2030.46L240.569 2028.45L240.424 2028.45ZM242.53 2032.1V2032.25C242.914 2032.25 243.216 2032.25 243.453 2032.22C243.695 2032.18 243.889 2032.12 244.046 2031.97L243.946 2031.87L243.847 2031.76C243.752 2031.85 243.625 2031.9 243.416 2031.93C243.202 2031.96 242.922 2031.96 242.53 2031.96V2032.1ZM244.276 2030.47L244.131 2030.46C244.105 2030.85 244.086 2031.13 244.043 2031.34C244.002 2031.55 243.942 2031.67 243.847 2031.76L243.946 2031.87L244.046 2031.97C244.203 2031.82 244.282 2031.64 244.33 2031.4C244.376 2031.16 244.396 2030.86 244.422 2030.48L244.276 2030.47ZM242.304 2032.1V2031.96C241.912 2031.96 241.632 2031.96 241.418 2031.93C241.209 2031.9 241.082 2031.85 240.987 2031.76L240.888 2031.87L240.788 2031.97C240.945 2032.12 241.139 2032.18 241.38 2032.22C241.618 2032.25 241.92 2032.25 242.304 2032.25V2032.1ZM240.558 2030.47L240.412 2030.48C240.438 2030.86 240.458 2031.16 240.504 2031.4C240.552 2031.64 240.631 2031.82 240.788 2031.97L240.888 2031.87L240.987 2031.76C240.892 2031.67 240.832 2031.55 240.79 2031.34C240.748 2031.13 240.729 2030.85 240.703 2030.46L240.558 2030.47ZM241.937 2026.85V2027H242.897V2026.85V2026.7H241.937V2026.85ZM243.417 2027.23L243.279 2027.27L243.307 2027.36L243.445 2027.31L243.584 2027.26L243.555 2027.18L243.417 2027.23ZM241.388 2027.31L241.527 2027.36L241.555 2027.27L241.417 2027.23L241.278 2027.18L241.25 2027.26L241.388 2027.31ZM241.388 2027.31L241.25 2027.26C241.245 2027.28 241.243 2027.29 241.241 2027.29L241.378 2027.34L241.515 2027.39C241.519 2027.38 241.522 2027.37 241.527 2027.36L241.388 2027.31ZM240.813 2027.73V2027.87C240.828 2027.87 240.838 2027.87 240.848 2027.87L240.844 2027.73L240.841 2027.58C240.836 2027.58 240.83 2027.58 240.813 2027.58V2027.73ZM241.378 2027.34L241.241 2027.29C241.18 2027.46 241.021 2027.58 240.841 2027.58L240.844 2027.73L240.848 2027.87C241.148 2027.86 241.413 2027.67 241.515 2027.39L241.378 2027.34ZM243.445 2027.31L243.307 2027.36C243.312 2027.37 243.315 2027.38 243.319 2027.39L243.456 2027.34L243.593 2027.29C243.591 2027.29 243.589 2027.28 243.584 2027.26L243.445 2027.31ZM244.021 2027.73V2027.58C244.004 2027.58 243.998 2027.58 243.993 2027.58L243.99 2027.73L243.986 2027.87C243.996 2027.87 244.006 2027.87 244.021 2027.87V2027.73ZM243.456 2027.34L243.319 2027.39C243.421 2027.67 243.686 2027.86 243.986 2027.87L243.99 2027.73L243.993 2027.58C243.813 2027.58 243.654 2027.46 243.593 2027.29L243.456 2027.34ZM242.897 2026.85V2027C242.978 2027 243.003 2027 243.023 2027L243.046 2026.86L243.069 2026.71C243.02 2026.7 242.968 2026.7 242.897 2026.7V2026.85ZM243.417 2027.23L243.555 2027.18C243.533 2027.11 243.517 2027.06 243.494 2027.02L243.365 2027.09L243.235 2027.15C243.245 2027.17 243.253 2027.19 243.279 2027.27L243.417 2027.23ZM243.046 2026.86L243.023 2027C243.114 2027.01 243.193 2027.07 243.235 2027.15L243.365 2027.09L243.494 2027.02C243.409 2026.85 243.251 2026.74 243.069 2026.71L243.046 2026.86ZM241.937 2026.85V2026.7C241.866 2026.7 241.814 2026.7 241.765 2026.71L241.788 2026.86L241.811 2027C241.831 2027 241.856 2027 241.937 2027V2026.85ZM241.417 2027.23L241.555 2027.27C241.581 2027.19 241.589 2027.17 241.598 2027.15L241.469 2027.09L241.34 2027.02C241.317 2027.06 241.301 2027.11 241.278 2027.18L241.417 2027.23ZM241.788 2026.86L241.765 2026.71C241.583 2026.74 241.425 2026.85 241.34 2027.02L241.469 2027.09L241.598 2027.15C241.641 2027.07 241.72 2027.01 241.811 2027L241.788 2026.86Z"
-                            fill="currentColor"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <div>New Family Introduction Drive</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Systematically connects with newly joined families and ensures smooth integration
-                into satsang.
-              </small>
-            </td>
-            <td>
-              <div>Family</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Home visit
-              </small>
-            </td>
-            <td>
-              <div>NorthEast</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Center
-              </small>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">Satsang network</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">+2</span>
-                </span>
-              </span>
-            </td>
-            <td>
-              <div>01 Jan 2025 - 31 Dec 2025</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Every Qtr (10-15 days)
-              </small>
-            </td>
-            <td>
-              <div>Rajesh Haripara</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Created on : 01 Jan 2025
-              </small>
-            </td>
-            <td>
-              <span class="baps-tag baps-tag--success baps-sampark">
-                <span class="baps-tag__label">Published</span>
-              </span>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <button
-                  aria-label="Edit"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-115.000 -13824.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M37.7365 4033.89L38.0069 4033.62C38.4549 4033.17 39.1813 4033.17 39.6293 4033.62C40.0772 4034.06 40.0772 4034.79 39.6293 4035.24L39.3589 4035.51M37.7365 4033.89C37.7365 4033.89 37.7703 4034.46 38.2773 4034.97C38.7843 4035.48 39.3589 4035.51 39.3589 4035.51M39.3589 4035.51L36.8731 4038C36.7047 4038.16 36.6205 4038.25 36.5277 4038.32C36.4182 4038.41 36.2997 4038.48 36.1744 4038.54C36.0681 4038.59 35.9552 4038.63 35.7293 4038.7L34.7721 4039.02L34.5381 4039.1C34.4269 4039.14 34.3044 4039.11 34.2215 4039.02C34.1387 4038.94 34.1097 4038.82 34.1468 4038.71L34.2248 4038.47L34.5438 4037.52C34.6191 4037.29 34.6568 4037.18 34.7074 4037.07C34.7672 4036.95 34.8404 4036.83 34.9258 4036.72C34.9982 4036.63 35.0824 4036.54 35.2508 4036.37L37.7365 4033.89M34.7721 4039.02L34.2248 4038.47"
-                            stroke="currentColor"
-                            stroke-width="0.291717"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-                <button
-                  aria-label="Delete"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-819.000 -6945.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M244.897 2027.87C244.977 2027.87 245.042 2027.81 245.042 2027.73C245.042 2027.65 244.977 2027.58 244.897 2027.58V2027.73V2027.87ZM239.937 2027.58C239.857 2027.58 239.791 2027.65 239.791 2027.73C239.791 2027.81 239.857 2027.87 239.937 2027.87V2027.73V2027.58ZM244.276 2030.47L244.131 2030.46V2030.46L244.276 2030.47ZM244.556 2028.46C244.561 2028.38 244.5 2028.31 244.42 2028.31C244.34 2028.3 244.27 2028.36 244.265 2028.45L244.41 2028.45L244.556 2028.46ZM240.569 2028.45C240.564 2028.36 240.494 2028.3 240.414 2028.31C240.333 2028.31 240.273 2028.38 240.278 2028.46L240.424 2028.45L240.569 2028.45ZM240.558 2030.47L240.412 2030.48L240.558 2030.47ZM240.888 2031.87L240.987 2031.76V2031.76L240.888 2031.87ZM243.417 2027.23L243.555 2027.18V2027.18L243.417 2027.23ZM243.445 2027.31L243.307 2027.36V2027.36L243.445 2027.31ZM241.388 2027.31L241.25 2027.26L241.25 2027.26L241.388 2027.31ZM241.417 2027.23L241.278 2027.18V2027.18L241.417 2027.23ZM241.378 2027.34L241.515 2027.39L241.515 2027.39L241.378 2027.34ZM240.813 2027.58C240.732 2027.58 240.667 2027.65 240.667 2027.73C240.667 2027.81 240.732 2027.87 240.813 2027.87V2027.73V2027.58ZM240.844 2027.73L240.848 2027.87H240.848L240.844 2027.73ZM243.456 2027.34L243.593 2027.29L243.593 2027.29L243.456 2027.34ZM244.021 2027.87C244.102 2027.87 244.167 2027.81 244.167 2027.73C244.167 2027.65 244.102 2027.58 244.021 2027.58V2027.73V2027.87ZM243.99 2027.73L243.986 2027.87H243.986L243.99 2027.73ZM243.046 2026.86L243.069 2026.71V2026.71L243.046 2026.86ZM243.365 2027.09L243.494 2027.02L243.494 2027.02L243.365 2027.09ZM241.788 2026.86L241.765 2026.71V2026.71L241.788 2026.86ZM241.469 2027.09L241.34 2027.02L241.34 2027.02L241.469 2027.09ZM244.897 2027.73V2027.58H239.937V2027.73V2027.87H244.897V2027.73ZM242.304 2032.1V2032.25H242.53V2032.1V2031.96H242.304V2032.1ZM244.276 2030.47L244.422 2030.48L244.556 2028.46L244.41 2028.45L244.265 2028.45L244.131 2030.46L244.276 2030.47ZM240.424 2028.45L240.278 2028.46L240.412 2030.48L240.558 2030.47L240.703 2030.46L240.569 2028.45L240.424 2028.45ZM242.53 2032.1V2032.25C242.914 2032.25 243.216 2032.25 243.453 2032.22C243.695 2032.18 243.889 2032.12 244.046 2031.97L243.946 2031.87L243.847 2031.76C243.752 2031.85 243.625 2031.9 243.416 2031.93C243.202 2031.96 242.922 2031.96 242.53 2031.96V2032.1ZM244.276 2030.47L244.131 2030.46C244.105 2030.85 244.086 2031.13 244.043 2031.34C244.002 2031.55 243.942 2031.67 243.847 2031.76L243.946 2031.87L244.046 2031.97C244.203 2031.82 244.282 2031.64 244.33 2031.4C244.376 2031.16 244.396 2030.86 244.422 2030.48L244.276 2030.47ZM242.304 2032.1V2031.96C241.912 2031.96 241.632 2031.96 241.418 2031.93C241.209 2031.9 241.082 2031.85 240.987 2031.76L240.888 2031.87L240.788 2031.97C240.945 2032.12 241.139 2032.18 241.38 2032.22C241.618 2032.25 241.92 2032.25 242.304 2032.25V2032.1ZM240.558 2030.47L240.412 2030.48C240.438 2030.86 240.458 2031.16 240.504 2031.4C240.552 2031.64 240.631 2031.82 240.788 2031.97L240.888 2031.87L240.987 2031.76C240.892 2031.67 240.832 2031.55 240.79 2031.34C240.748 2031.13 240.729 2030.85 240.703 2030.46L240.558 2030.47ZM241.937 2026.85V2027H242.897V2026.85V2026.7H241.937V2026.85ZM243.417 2027.23L243.279 2027.27L243.307 2027.36L243.445 2027.31L243.584 2027.26L243.555 2027.18L243.417 2027.23ZM241.388 2027.31L241.527 2027.36L241.555 2027.27L241.417 2027.23L241.278 2027.18L241.25 2027.26L241.388 2027.31ZM241.388 2027.31L241.25 2027.26C241.245 2027.28 241.243 2027.29 241.241 2027.29L241.378 2027.34L241.515 2027.39C241.519 2027.38 241.522 2027.37 241.527 2027.36L241.388 2027.31ZM240.813 2027.73V2027.87C240.828 2027.87 240.838 2027.87 240.848 2027.87L240.844 2027.73L240.841 2027.58C240.836 2027.58 240.83 2027.58 240.813 2027.58V2027.73ZM241.378 2027.34L241.241 2027.29C241.18 2027.46 241.021 2027.58 240.841 2027.58L240.844 2027.73L240.848 2027.87C241.148 2027.86 241.413 2027.67 241.515 2027.39L241.378 2027.34ZM243.445 2027.31L243.307 2027.36C243.312 2027.37 243.315 2027.38 243.319 2027.39L243.456 2027.34L243.593 2027.29C243.591 2027.29 243.589 2027.28 243.584 2027.26L243.445 2027.31ZM244.021 2027.73V2027.58C244.004 2027.58 243.998 2027.58 243.993 2027.58L243.99 2027.73L243.986 2027.87C243.996 2027.87 244.006 2027.87 244.021 2027.87V2027.73ZM243.456 2027.34L243.319 2027.39C243.421 2027.67 243.686 2027.86 243.986 2027.87L243.99 2027.73L243.993 2027.58C243.813 2027.58 243.654 2027.46 243.593 2027.29L243.456 2027.34ZM242.897 2026.85V2027C242.978 2027 243.003 2027 243.023 2027L243.046 2026.86L243.069 2026.71C243.02 2026.7 242.968 2026.7 242.897 2026.7V2026.85ZM243.417 2027.23L243.555 2027.18C243.533 2027.11 243.517 2027.06 243.494 2027.02L243.365 2027.09L243.235 2027.15C243.245 2027.17 243.253 2027.19 243.279 2027.27L243.417 2027.23ZM243.046 2026.86L243.023 2027C243.114 2027.01 243.193 2027.07 243.235 2027.15L243.365 2027.09L243.494 2027.02C243.409 2026.85 243.251 2026.74 243.069 2026.71L243.046 2026.86ZM241.937 2026.85V2026.7C241.866 2026.7 241.814 2026.7 241.765 2026.71L241.788 2026.86L241.811 2027C241.831 2027 241.856 2027 241.937 2027V2026.85ZM241.417 2027.23L241.555 2027.27C241.581 2027.19 241.589 2027.17 241.598 2027.15L241.469 2027.09L241.34 2027.02C241.317 2027.06 241.301 2027.11 241.278 2027.18L241.417 2027.23ZM241.788 2026.86L241.765 2026.71C241.583 2026.74 241.425 2026.85 241.34 2027.02L241.469 2027.09L241.598 2027.15C241.641 2027.07 241.72 2027.01 241.811 2027L241.788 2026.86Z"
-                            fill="currentColor"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <div>Event Participation Outreach</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Tracks invitations, confirmations, and follow-ups for mandal or shibir events.
-              </small>
-            </td>
-            <td>
-              <div>Family</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Home visit
-              </small>
-            </td>
-            <td>
-              <div>SouthWest</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Center
-              </small>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">BKY</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">Outreach</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">+1</span>
-                </span>
-              </span>
-            </td>
-            <td>
-              <div>12 Jun 2025 - 18 Jun 2025</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Once (7 days)
-              </small>
-            </td>
-            <td>
-              <div>Rajesh Haripara</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Created on : 01 Jan 2025
-              </small>
-            </td>
-            <td>
-              <span class="baps-tag baps-tag--success baps-sampark">
-                <span class="baps-tag__label">Published</span>
-              </span>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <button
-                  aria-label="Edit"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-115.000 -13824.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M37.7365 4033.89L38.0069 4033.62C38.4549 4033.17 39.1813 4033.17 39.6293 4033.62C40.0772 4034.06 40.0772 4034.79 39.6293 4035.24L39.3589 4035.51M37.7365 4033.89C37.7365 4033.89 37.7703 4034.46 38.2773 4034.97C38.7843 4035.48 39.3589 4035.51 39.3589 4035.51M39.3589 4035.51L36.8731 4038C36.7047 4038.16 36.6205 4038.25 36.5277 4038.32C36.4182 4038.41 36.2997 4038.48 36.1744 4038.54C36.0681 4038.59 35.9552 4038.63 35.7293 4038.7L34.7721 4039.02L34.5381 4039.1C34.4269 4039.14 34.3044 4039.11 34.2215 4039.02C34.1387 4038.94 34.1097 4038.82 34.1468 4038.71L34.2248 4038.47L34.5438 4037.52C34.6191 4037.29 34.6568 4037.18 34.7074 4037.07C34.7672 4036.95 34.8404 4036.83 34.9258 4036.72C34.9982 4036.63 35.0824 4036.54 35.2508 4036.37L37.7365 4033.89M34.7721 4039.02L34.2248 4038.47"
-                            stroke="currentColor"
-                            stroke-width="0.291717"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-                <button
-                  aria-label="Delete"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-819.000 -6945.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M244.897 2027.87C244.977 2027.87 245.042 2027.81 245.042 2027.73C245.042 2027.65 244.977 2027.58 244.897 2027.58V2027.73V2027.87ZM239.937 2027.58C239.857 2027.58 239.791 2027.65 239.791 2027.73C239.791 2027.81 239.857 2027.87 239.937 2027.87V2027.73V2027.58ZM244.276 2030.47L244.131 2030.46V2030.46L244.276 2030.47ZM244.556 2028.46C244.561 2028.38 244.5 2028.31 244.42 2028.31C244.34 2028.3 244.27 2028.36 244.265 2028.45L244.41 2028.45L244.556 2028.46ZM240.569 2028.45C240.564 2028.36 240.494 2028.3 240.414 2028.31C240.333 2028.31 240.273 2028.38 240.278 2028.46L240.424 2028.45L240.569 2028.45ZM240.558 2030.47L240.412 2030.48L240.558 2030.47ZM240.888 2031.87L240.987 2031.76V2031.76L240.888 2031.87ZM243.417 2027.23L243.555 2027.18V2027.18L243.417 2027.23ZM243.445 2027.31L243.307 2027.36V2027.36L243.445 2027.31ZM241.388 2027.31L241.25 2027.26L241.25 2027.26L241.388 2027.31ZM241.417 2027.23L241.278 2027.18V2027.18L241.417 2027.23ZM241.378 2027.34L241.515 2027.39L241.515 2027.39L241.378 2027.34ZM240.813 2027.58C240.732 2027.58 240.667 2027.65 240.667 2027.73C240.667 2027.81 240.732 2027.87 240.813 2027.87V2027.73V2027.58ZM240.844 2027.73L240.848 2027.87H240.848L240.844 2027.73ZM243.456 2027.34L243.593 2027.29L243.593 2027.29L243.456 2027.34ZM244.021 2027.87C244.102 2027.87 244.167 2027.81 244.167 2027.73C244.167 2027.65 244.102 2027.58 244.021 2027.58V2027.73V2027.87ZM243.99 2027.73L243.986 2027.87H243.986L243.99 2027.73ZM243.046 2026.86L243.069 2026.71V2026.71L243.046 2026.86ZM243.365 2027.09L243.494 2027.02L243.494 2027.02L243.365 2027.09ZM241.788 2026.86L241.765 2026.71V2026.71L241.788 2026.86ZM241.469 2027.09L241.34 2027.02L241.34 2027.02L241.469 2027.09ZM244.897 2027.73V2027.58H239.937V2027.73V2027.87H244.897V2027.73ZM242.304 2032.1V2032.25H242.53V2032.1V2031.96H242.304V2032.1ZM244.276 2030.47L244.422 2030.48L244.556 2028.46L244.41 2028.45L244.265 2028.45L244.131 2030.46L244.276 2030.47ZM240.424 2028.45L240.278 2028.46L240.412 2030.48L240.558 2030.47L240.703 2030.46L240.569 2028.45L240.424 2028.45ZM242.53 2032.1V2032.25C242.914 2032.25 243.216 2032.25 243.453 2032.22C243.695 2032.18 243.889 2032.12 244.046 2031.97L243.946 2031.87L243.847 2031.76C243.752 2031.85 243.625 2031.9 243.416 2031.93C243.202 2031.96 242.922 2031.96 242.53 2031.96V2032.1ZM244.276 2030.47L244.131 2030.46C244.105 2030.85 244.086 2031.13 244.043 2031.34C244.002 2031.55 243.942 2031.67 243.847 2031.76L243.946 2031.87L244.046 2031.97C244.203 2031.82 244.282 2031.64 244.33 2031.4C244.376 2031.16 244.396 2030.86 244.422 2030.48L244.276 2030.47ZM242.304 2032.1V2031.96C241.912 2031.96 241.632 2031.96 241.418 2031.93C241.209 2031.9 241.082 2031.85 240.987 2031.76L240.888 2031.87L240.788 2031.97C240.945 2032.12 241.139 2032.18 241.38 2032.22C241.618 2032.25 241.92 2032.25 242.304 2032.25V2032.1ZM240.558 2030.47L240.412 2030.48C240.438 2030.86 240.458 2031.16 240.504 2031.4C240.552 2031.64 240.631 2031.82 240.788 2031.97L240.888 2031.87L240.987 2031.76C240.892 2031.67 240.832 2031.55 240.79 2031.34C240.748 2031.13 240.729 2030.85 240.703 2030.46L240.558 2030.47ZM241.937 2026.85V2027H242.897V2026.85V2026.7H241.937V2026.85ZM243.417 2027.23L243.279 2027.27L243.307 2027.36L243.445 2027.31L243.584 2027.26L243.555 2027.18L243.417 2027.23ZM241.388 2027.31L241.527 2027.36L241.555 2027.27L241.417 2027.23L241.278 2027.18L241.25 2027.26L241.388 2027.31ZM241.388 2027.31L241.25 2027.26C241.245 2027.28 241.243 2027.29 241.241 2027.29L241.378 2027.34L241.515 2027.39C241.519 2027.38 241.522 2027.37 241.527 2027.36L241.388 2027.31ZM240.813 2027.73V2027.87C240.828 2027.87 240.838 2027.87 240.848 2027.87L240.844 2027.73L240.841 2027.58C240.836 2027.58 240.83 2027.58 240.813 2027.58V2027.73ZM241.378 2027.34L241.241 2027.29C241.18 2027.46 241.021 2027.58 240.841 2027.58L240.844 2027.73L240.848 2027.87C241.148 2027.86 241.413 2027.67 241.515 2027.39L241.378 2027.34ZM243.445 2027.31L243.307 2027.36C243.312 2027.37 243.315 2027.38 243.319 2027.39L243.456 2027.34L243.593 2027.29C243.591 2027.29 243.589 2027.28 243.584 2027.26L243.445 2027.31ZM244.021 2027.73V2027.58C244.004 2027.58 243.998 2027.58 243.993 2027.58L243.99 2027.73L243.986 2027.87C243.996 2027.87 244.006 2027.87 244.021 2027.87V2027.73ZM243.456 2027.34L243.319 2027.39C243.421 2027.67 243.686 2027.86 243.986 2027.87L243.99 2027.73L243.993 2027.58C243.813 2027.58 243.654 2027.46 243.593 2027.29L243.456 2027.34ZM242.897 2026.85V2027C242.978 2027 243.003 2027 243.023 2027L243.046 2026.86L243.069 2026.71C243.02 2026.7 242.968 2026.7 242.897 2026.7V2026.85ZM243.417 2027.23L243.555 2027.18C243.533 2027.11 243.517 2027.06 243.494 2027.02L243.365 2027.09L243.235 2027.15C243.245 2027.17 243.253 2027.19 243.279 2027.27L243.417 2027.23ZM243.046 2026.86L243.023 2027C243.114 2027.01 243.193 2027.07 243.235 2027.15L243.365 2027.09L243.494 2027.02C243.409 2026.85 243.251 2026.74 243.069 2026.71L243.046 2026.86ZM241.937 2026.85V2026.7C241.866 2026.7 241.814 2026.7 241.765 2026.71L241.788 2026.86L241.811 2027C241.831 2027 241.856 2027 241.937 2027V2026.85ZM241.417 2027.23L241.555 2027.27C241.581 2027.19 241.589 2027.17 241.598 2027.15L241.469 2027.09L241.34 2027.02C241.317 2027.06 241.301 2027.11 241.278 2027.18L241.417 2027.23ZM241.788 2026.86L241.765 2026.71C241.583 2026.74 241.425 2026.85 241.34 2027.02L241.469 2027.09L241.598 2027.15C241.641 2027.07 241.72 2027.01 241.811 2027L241.788 2026.86Z"
-                            fill="currentColor"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <div>Youth Re-Engagement Initiative</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Designed to reconnect less-active youths through guided sampark and interest-based
-                touchpoints.
-              </small>
-            </td>
-            <td>
-              <div>Individual</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Phone Call
-              </small>
-            </td>
-            <td>
-              <div>North America</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Center
-              </small>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">Yuvak</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">Yuvati</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">BKY</span>
-                </span>
-              </span>
-            </td>
-            <td>
-              <div>15 Aug 2025 - 30 Nov 2025</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Ad-hoc (5-7 days)
-              </small>
-            </td>
-            <td>
-              <div>Rajesh Haripara</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Created on : 01 Jan 2025
-              </small>
-            </td>
-            <td>
-              <span class="baps-tag baps-tag--grey baps-sampark">
-                <span class="baps-tag__label">Draft</span>
-              </span>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <button
-                  aria-label="Edit"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-115.000 -13824.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M37.7365 4033.89L38.0069 4033.62C38.4549 4033.17 39.1813 4033.17 39.6293 4033.62C40.0772 4034.06 40.0772 4034.79 39.6293 4035.24L39.3589 4035.51M37.7365 4033.89C37.7365 4033.89 37.7703 4034.46 38.2773 4034.97C38.7843 4035.48 39.3589 4035.51 39.3589 4035.51M39.3589 4035.51L36.8731 4038C36.7047 4038.16 36.6205 4038.25 36.5277 4038.32C36.4182 4038.41 36.2997 4038.48 36.1744 4038.54C36.0681 4038.59 35.9552 4038.63 35.7293 4038.7L34.7721 4039.02L34.5381 4039.1C34.4269 4039.14 34.3044 4039.11 34.2215 4039.02C34.1387 4038.94 34.1097 4038.82 34.1468 4038.71L34.2248 4038.47L34.5438 4037.52C34.6191 4037.29 34.6568 4037.18 34.7074 4037.07C34.7672 4036.95 34.8404 4036.83 34.9258 4036.72C34.9982 4036.63 35.0824 4036.54 35.2508 4036.37L37.7365 4033.89M34.7721 4039.02L34.2248 4038.47"
-                            stroke="currentColor"
-                            stroke-width="0.291717"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-                <button
-                  aria-label="Delete"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-819.000 -6945.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M244.897 2027.87C244.977 2027.87 245.042 2027.81 245.042 2027.73C245.042 2027.65 244.977 2027.58 244.897 2027.58V2027.73V2027.87ZM239.937 2027.58C239.857 2027.58 239.791 2027.65 239.791 2027.73C239.791 2027.81 239.857 2027.87 239.937 2027.87V2027.73V2027.58ZM244.276 2030.47L244.131 2030.46V2030.46L244.276 2030.47ZM244.556 2028.46C244.561 2028.38 244.5 2028.31 244.42 2028.31C244.34 2028.3 244.27 2028.36 244.265 2028.45L244.41 2028.45L244.556 2028.46ZM240.569 2028.45C240.564 2028.36 240.494 2028.3 240.414 2028.31C240.333 2028.31 240.273 2028.38 240.278 2028.46L240.424 2028.45L240.569 2028.45ZM240.558 2030.47L240.412 2030.48L240.558 2030.47ZM240.888 2031.87L240.987 2031.76V2031.76L240.888 2031.87ZM243.417 2027.23L243.555 2027.18V2027.18L243.417 2027.23ZM243.445 2027.31L243.307 2027.36V2027.36L243.445 2027.31ZM241.388 2027.31L241.25 2027.26L241.25 2027.26L241.388 2027.31ZM241.417 2027.23L241.278 2027.18V2027.18L241.417 2027.23ZM241.378 2027.34L241.515 2027.39L241.515 2027.39L241.378 2027.34ZM240.813 2027.58C240.732 2027.58 240.667 2027.65 240.667 2027.73C240.667 2027.81 240.732 2027.87 240.813 2027.87V2027.73V2027.58ZM240.844 2027.73L240.848 2027.87H240.848L240.844 2027.73ZM243.456 2027.34L243.593 2027.29L243.593 2027.29L243.456 2027.34ZM244.021 2027.87C244.102 2027.87 244.167 2027.81 244.167 2027.73C244.167 2027.65 244.102 2027.58 244.021 2027.58V2027.73V2027.87ZM243.99 2027.73L243.986 2027.87H243.986L243.99 2027.73ZM243.046 2026.86L243.069 2026.71V2026.71L243.046 2026.86ZM243.365 2027.09L243.494 2027.02L243.494 2027.02L243.365 2027.09ZM241.788 2026.86L241.765 2026.71V2026.71L241.788 2026.86ZM241.469 2027.09L241.34 2027.02L241.34 2027.02L241.469 2027.09ZM244.897 2027.73V2027.58H239.937V2027.73V2027.87H244.897V2027.73ZM242.304 2032.1V2032.25H242.53V2032.1V2031.96H242.304V2032.1ZM244.276 2030.47L244.422 2030.48L244.556 2028.46L244.41 2028.45L244.265 2028.45L244.131 2030.46L244.276 2030.47ZM240.424 2028.45L240.278 2028.46L240.412 2030.48L240.558 2030.47L240.703 2030.46L240.569 2028.45L240.424 2028.45ZM242.53 2032.1V2032.25C242.914 2032.25 243.216 2032.25 243.453 2032.22C243.695 2032.18 243.889 2032.12 244.046 2031.97L243.946 2031.87L243.847 2031.76C243.752 2031.85 243.625 2031.9 243.416 2031.93C243.202 2031.96 242.922 2031.96 242.53 2031.96V2032.1ZM244.276 2030.47L244.131 2030.46C244.105 2030.85 244.086 2031.13 244.043 2031.34C244.002 2031.55 243.942 2031.67 243.847 2031.76L243.946 2031.87L244.046 2031.97C244.203 2031.82 244.282 2031.64 244.33 2031.4C244.376 2031.16 244.396 2030.86 244.422 2030.48L244.276 2030.47ZM242.304 2032.1V2031.96C241.912 2031.96 241.632 2031.96 241.418 2031.93C241.209 2031.9 241.082 2031.85 240.987 2031.76L240.888 2031.87L240.788 2031.97C240.945 2032.12 241.139 2032.18 241.38 2032.22C241.618 2032.25 241.92 2032.25 242.304 2032.25V2032.1ZM240.558 2030.47L240.412 2030.48C240.438 2030.86 240.458 2031.16 240.504 2031.4C240.552 2031.64 240.631 2031.82 240.788 2031.97L240.888 2031.87L240.987 2031.76C240.892 2031.67 240.832 2031.55 240.79 2031.34C240.748 2031.13 240.729 2030.85 240.703 2030.46L240.558 2030.47ZM241.937 2026.85V2027H242.897V2026.85V2026.7H241.937V2026.85ZM243.417 2027.23L243.279 2027.27L243.307 2027.36L243.445 2027.31L243.584 2027.26L243.555 2027.18L243.417 2027.23ZM241.388 2027.31L241.527 2027.36L241.555 2027.27L241.417 2027.23L241.278 2027.18L241.25 2027.26L241.388 2027.31ZM241.388 2027.31L241.25 2027.26C241.245 2027.28 241.243 2027.29 241.241 2027.29L241.378 2027.34L241.515 2027.39C241.519 2027.38 241.522 2027.37 241.527 2027.36L241.388 2027.31ZM240.813 2027.73V2027.87C240.828 2027.87 240.838 2027.87 240.848 2027.87L240.844 2027.73L240.841 2027.58C240.836 2027.58 240.83 2027.58 240.813 2027.58V2027.73ZM241.378 2027.34L241.241 2027.29C241.18 2027.46 241.021 2027.58 240.841 2027.58L240.844 2027.73L240.848 2027.87C241.148 2027.86 241.413 2027.67 241.515 2027.39L241.378 2027.34ZM243.445 2027.31L243.307 2027.36C243.312 2027.37 243.315 2027.38 243.319 2027.39L243.456 2027.34L243.593 2027.29C243.591 2027.29 243.589 2027.28 243.584 2027.26L243.445 2027.31ZM244.021 2027.73V2027.58C244.004 2027.58 243.998 2027.58 243.993 2027.58L243.99 2027.73L243.986 2027.87C243.996 2027.87 244.006 2027.87 244.021 2027.87V2027.73ZM243.456 2027.34L243.319 2027.39C243.421 2027.67 243.686 2027.86 243.986 2027.87L243.99 2027.73L243.993 2027.58C243.813 2027.58 243.654 2027.46 243.593 2027.29L243.456 2027.34ZM242.897 2026.85V2027C242.978 2027 243.003 2027 243.023 2027L243.046 2026.86L243.069 2026.71C243.02 2026.7 242.968 2026.7 242.897 2026.7V2026.85ZM243.417 2027.23L243.555 2027.18C243.533 2027.11 243.517 2027.06 243.494 2027.02L243.365 2027.09L243.235 2027.15C243.245 2027.17 243.253 2027.19 243.279 2027.27L243.417 2027.23ZM243.046 2026.86L243.023 2027C243.114 2027.01 243.193 2027.07 243.235 2027.15L243.365 2027.09L243.494 2027.02C243.409 2026.85 243.251 2026.74 243.069 2026.71L243.046 2026.86ZM241.937 2026.85V2026.7C241.866 2026.7 241.814 2026.7 241.765 2026.71L241.788 2026.86L241.811 2027C241.831 2027 241.856 2027 241.937 2027V2026.85ZM241.417 2027.23L241.555 2027.27C241.581 2027.19 241.589 2027.17 241.598 2027.15L241.469 2027.09L241.34 2027.02C241.317 2027.06 241.301 2027.11 241.278 2027.18L241.417 2027.23ZM241.788 2026.86L241.765 2026.71C241.583 2026.74 241.425 2026.85 241.34 2027.02L241.469 2027.09L241.598 2027.15C241.641 2027.07 241.72 2027.01 241.811 2027L241.788 2026.86Z"
-                            fill="currentColor"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <div>Family Well-Being Check-In</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Captures health, career, or personal concerns to provide appropriate sahay,
-                guidance, or prarthana.
-              </small>
-            </td>
-            <td>
-              <div>Family</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Home visit
-              </small>
-            </td>
-            <td>
-              <div>East</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Center
-              </small>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">Satsang network</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">+3</span>
-                </span>
-              </span>
-            </td>
-            <td>
-              <div>01 Jan 2025 - 31 Dec 2025</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Every Qtr (10-15 days)
-              </small>
-            </td>
-            <td>
-              <div>Rajesh Haripara</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Created on : 01 Jan 2025
-              </small>
-            </td>
-            <td>
-              <span class="baps-tag baps-tag--success baps-sampark">
-                <span class="baps-tag__label">Published</span>
-              </span>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <button
-                  aria-label="Edit"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-115.000 -13824.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M37.7365 4033.89L38.0069 4033.62C38.4549 4033.17 39.1813 4033.17 39.6293 4033.62C40.0772 4034.06 40.0772 4034.79 39.6293 4035.24L39.3589 4035.51M37.7365 4033.89C37.7365 4033.89 37.7703 4034.46 38.2773 4034.97C38.7843 4035.48 39.3589 4035.51 39.3589 4035.51M39.3589 4035.51L36.8731 4038C36.7047 4038.16 36.6205 4038.25 36.5277 4038.32C36.4182 4038.41 36.2997 4038.48 36.1744 4038.54C36.0681 4038.59 35.9552 4038.63 35.7293 4038.7L34.7721 4039.02L34.5381 4039.1C34.4269 4039.14 34.3044 4039.11 34.2215 4039.02C34.1387 4038.94 34.1097 4038.82 34.1468 4038.71L34.2248 4038.47L34.5438 4037.52C34.6191 4037.29 34.6568 4037.18 34.7074 4037.07C34.7672 4036.95 34.8404 4036.83 34.9258 4036.72C34.9982 4036.63 35.0824 4036.54 35.2508 4036.37L37.7365 4033.89M34.7721 4039.02L34.2248 4038.47"
-                            stroke="currentColor"
-                            stroke-width="0.291717"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-                <button
-                  aria-label="Delete"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-819.000 -6945.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M244.897 2027.87C244.977 2027.87 245.042 2027.81 245.042 2027.73C245.042 2027.65 244.977 2027.58 244.897 2027.58V2027.73V2027.87ZM239.937 2027.58C239.857 2027.58 239.791 2027.65 239.791 2027.73C239.791 2027.81 239.857 2027.87 239.937 2027.87V2027.73V2027.58ZM244.276 2030.47L244.131 2030.46V2030.46L244.276 2030.47ZM244.556 2028.46C244.561 2028.38 244.5 2028.31 244.42 2028.31C244.34 2028.3 244.27 2028.36 244.265 2028.45L244.41 2028.45L244.556 2028.46ZM240.569 2028.45C240.564 2028.36 240.494 2028.3 240.414 2028.31C240.333 2028.31 240.273 2028.38 240.278 2028.46L240.424 2028.45L240.569 2028.45ZM240.558 2030.47L240.412 2030.48L240.558 2030.47ZM240.888 2031.87L240.987 2031.76V2031.76L240.888 2031.87ZM243.417 2027.23L243.555 2027.18V2027.18L243.417 2027.23ZM243.445 2027.31L243.307 2027.36V2027.36L243.445 2027.31ZM241.388 2027.31L241.25 2027.26L241.25 2027.26L241.388 2027.31ZM241.417 2027.23L241.278 2027.18V2027.18L241.417 2027.23ZM241.378 2027.34L241.515 2027.39L241.515 2027.39L241.378 2027.34ZM240.813 2027.58C240.732 2027.58 240.667 2027.65 240.667 2027.73C240.667 2027.81 240.732 2027.87 240.813 2027.87V2027.73V2027.58ZM240.844 2027.73L240.848 2027.87H240.848L240.844 2027.73ZM243.456 2027.34L243.593 2027.29L243.593 2027.29L243.456 2027.34ZM244.021 2027.87C244.102 2027.87 244.167 2027.81 244.167 2027.73C244.167 2027.65 244.102 2027.58 244.021 2027.58V2027.73V2027.87ZM243.99 2027.73L243.986 2027.87H243.986L243.99 2027.73ZM243.046 2026.86L243.069 2026.71V2026.71L243.046 2026.86ZM243.365 2027.09L243.494 2027.02L243.494 2027.02L243.365 2027.09ZM241.788 2026.86L241.765 2026.71V2026.71L241.788 2026.86ZM241.469 2027.09L241.34 2027.02L241.34 2027.02L241.469 2027.09ZM244.897 2027.73V2027.58H239.937V2027.73V2027.87H244.897V2027.73ZM242.304 2032.1V2032.25H242.53V2032.1V2031.96H242.304V2032.1ZM244.276 2030.47L244.422 2030.48L244.556 2028.46L244.41 2028.45L244.265 2028.45L244.131 2030.46L244.276 2030.47ZM240.424 2028.45L240.278 2028.46L240.412 2030.48L240.558 2030.47L240.703 2030.46L240.569 2028.45L240.424 2028.45ZM242.53 2032.1V2032.25C242.914 2032.25 243.216 2032.25 243.453 2032.22C243.695 2032.18 243.889 2032.12 244.046 2031.97L243.946 2031.87L243.847 2031.76C243.752 2031.85 243.625 2031.9 243.416 2031.93C243.202 2031.96 242.922 2031.96 242.53 2031.96V2032.1ZM244.276 2030.47L244.131 2030.46C244.105 2030.85 244.086 2031.13 244.043 2031.34C244.002 2031.55 243.942 2031.67 243.847 2031.76L243.946 2031.87L244.046 2031.97C244.203 2031.82 244.282 2031.64 244.33 2031.4C244.376 2031.16 244.396 2030.86 244.422 2030.48L244.276 2030.47ZM242.304 2032.1V2031.96C241.912 2031.96 241.632 2031.96 241.418 2031.93C241.209 2031.9 241.082 2031.85 240.987 2031.76L240.888 2031.87L240.788 2031.97C240.945 2032.12 241.139 2032.18 241.38 2032.22C241.618 2032.25 241.92 2032.25 242.304 2032.25V2032.1ZM240.558 2030.47L240.412 2030.48C240.438 2030.86 240.458 2031.16 240.504 2031.4C240.552 2031.64 240.631 2031.82 240.788 2031.97L240.888 2031.87L240.987 2031.76C240.892 2031.67 240.832 2031.55 240.79 2031.34C240.748 2031.13 240.729 2030.85 240.703 2030.46L240.558 2030.47ZM241.937 2026.85V2027H242.897V2026.85V2026.7H241.937V2026.85ZM243.417 2027.23L243.279 2027.27L243.307 2027.36L243.445 2027.31L243.584 2027.26L243.555 2027.18L243.417 2027.23ZM241.388 2027.31L241.527 2027.36L241.555 2027.27L241.417 2027.23L241.278 2027.18L241.25 2027.26L241.388 2027.31ZM241.388 2027.31L241.25 2027.26C241.245 2027.28 241.243 2027.29 241.241 2027.29L241.378 2027.34L241.515 2027.39C241.519 2027.38 241.522 2027.37 241.527 2027.36L241.388 2027.31ZM240.813 2027.73V2027.87C240.828 2027.87 240.838 2027.87 240.848 2027.87L240.844 2027.73L240.841 2027.58C240.836 2027.58 240.83 2027.58 240.813 2027.58V2027.73ZM241.378 2027.34L241.241 2027.29C241.18 2027.46 241.021 2027.58 240.841 2027.58L240.844 2027.73L240.848 2027.87C241.148 2027.86 241.413 2027.67 241.515 2027.39L241.378 2027.34ZM243.445 2027.31L243.307 2027.36C243.312 2027.37 243.315 2027.38 243.319 2027.39L243.456 2027.34L243.593 2027.29C243.591 2027.29 243.589 2027.28 243.584 2027.26L243.445 2027.31ZM244.021 2027.73V2027.58C244.004 2027.58 243.998 2027.58 243.993 2027.58L243.99 2027.73L243.986 2027.87C243.996 2027.87 244.006 2027.87 244.021 2027.87V2027.73ZM243.456 2027.34L243.319 2027.39C243.421 2027.67 243.686 2027.86 243.986 2027.87L243.99 2027.73L243.993 2027.58C243.813 2027.58 243.654 2027.46 243.593 2027.29L243.456 2027.34ZM242.897 2026.85V2027C242.978 2027 243.003 2027 243.023 2027L243.046 2026.86L243.069 2026.71C243.02 2026.7 242.968 2026.7 242.897 2026.7V2026.85ZM243.417 2027.23L243.555 2027.18C243.533 2027.11 243.517 2027.06 243.494 2027.02L243.365 2027.09L243.235 2027.15C243.245 2027.17 243.253 2027.19 243.279 2027.27L243.417 2027.23ZM243.046 2026.86L243.023 2027C243.114 2027.01 243.193 2027.07 243.235 2027.15L243.365 2027.09L243.494 2027.02C243.409 2026.85 243.251 2026.74 243.069 2026.71L243.046 2026.86ZM241.937 2026.85V2026.7C241.866 2026.7 241.814 2026.7 241.765 2026.71L241.788 2026.86L241.811 2027C241.831 2027 241.856 2027 241.937 2027V2026.85ZM241.417 2027.23L241.555 2027.27C241.581 2027.19 241.589 2027.17 241.598 2027.15L241.469 2027.09L241.34 2027.02C241.317 2027.06 241.301 2027.11 241.278 2027.18L241.417 2027.23ZM241.788 2026.86L241.765 2026.71C241.583 2026.74 241.425 2026.85 241.34 2027.02L241.469 2027.09L241.598 2027.15C241.641 2027.07 241.72 2027.01 241.811 2027L241.788 2026.86Z"
-                            fill="currentColor"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <div>Bal Parent Sampark Plan</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Focuses on parents of balaks/balikas to understand attendance, behaviour, and
-                satsang needs.
-              </small>
-            </td>
-            <td>
-              <div>Family</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Home visit
-              </small>
-            </td>
-            <td>
-              <div>Canada</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Center
-              </small>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">Bal</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">Balika</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">BKY</span>
-                </span>
-              </span>
-            </td>
-            <td>
-              <div>01 Jan 2025 - 31 Dec 2025</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Half Yearly (10-15 days)
-              </small>
-            </td>
-            <td>
-              <div>Rajesh Haripara</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Created on : 01 Jan 2025
-              </small>
-            </td>
-            <td>
-              <span class="baps-tag baps-tag--success baps-sampark">
-                <span class="baps-tag__label">Published</span>
-              </span>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <button
-                  aria-label="Edit"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-115.000 -13824.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M37.7365 4033.89L38.0069 4033.62C38.4549 4033.17 39.1813 4033.17 39.6293 4033.62C40.0772 4034.06 40.0772 4034.79 39.6293 4035.24L39.3589 4035.51M37.7365 4033.89C37.7365 4033.89 37.7703 4034.46 38.2773 4034.97C38.7843 4035.48 39.3589 4035.51 39.3589 4035.51M39.3589 4035.51L36.8731 4038C36.7047 4038.16 36.6205 4038.25 36.5277 4038.32C36.4182 4038.41 36.2997 4038.48 36.1744 4038.54C36.0681 4038.59 35.9552 4038.63 35.7293 4038.7L34.7721 4039.02L34.5381 4039.1C34.4269 4039.14 34.3044 4039.11 34.2215 4039.02C34.1387 4038.94 34.1097 4038.82 34.1468 4038.71L34.2248 4038.47L34.5438 4037.52C34.6191 4037.29 34.6568 4037.18 34.7074 4037.07C34.7672 4036.95 34.8404 4036.83 34.9258 4036.72C34.9982 4036.63 35.0824 4036.54 35.2508 4036.37L37.7365 4033.89M34.7721 4039.02L34.2248 4038.47"
-                            stroke="currentColor"
-                            stroke-width="0.291717"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-                <button
-                  aria-label="Delete"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-819.000 -6945.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M244.897 2027.87C244.977 2027.87 245.042 2027.81 245.042 2027.73C245.042 2027.65 244.977 2027.58 244.897 2027.58V2027.73V2027.87ZM239.937 2027.58C239.857 2027.58 239.791 2027.65 239.791 2027.73C239.791 2027.81 239.857 2027.87 239.937 2027.87V2027.73V2027.58ZM244.276 2030.47L244.131 2030.46V2030.46L244.276 2030.47ZM244.556 2028.46C244.561 2028.38 244.5 2028.31 244.42 2028.31C244.34 2028.3 244.27 2028.36 244.265 2028.45L244.41 2028.45L244.556 2028.46ZM240.569 2028.45C240.564 2028.36 240.494 2028.3 240.414 2028.31C240.333 2028.31 240.273 2028.38 240.278 2028.46L240.424 2028.45L240.569 2028.45ZM240.558 2030.47L240.412 2030.48L240.558 2030.47ZM240.888 2031.87L240.987 2031.76V2031.76L240.888 2031.87ZM243.417 2027.23L243.555 2027.18V2027.18L243.417 2027.23ZM243.445 2027.31L243.307 2027.36V2027.36L243.445 2027.31ZM241.388 2027.31L241.25 2027.26L241.25 2027.26L241.388 2027.31ZM241.417 2027.23L241.278 2027.18V2027.18L241.417 2027.23ZM241.378 2027.34L241.515 2027.39L241.515 2027.39L241.378 2027.34ZM240.813 2027.58C240.732 2027.58 240.667 2027.65 240.667 2027.73C240.667 2027.81 240.732 2027.87 240.813 2027.87V2027.73V2027.58ZM240.844 2027.73L240.848 2027.87H240.848L240.844 2027.73ZM243.456 2027.34L243.593 2027.29L243.593 2027.29L243.456 2027.34ZM244.021 2027.87C244.102 2027.87 244.167 2027.81 244.167 2027.73C244.167 2027.65 244.102 2027.58 244.021 2027.58V2027.73V2027.87ZM243.99 2027.73L243.986 2027.87H243.986L243.99 2027.73ZM243.046 2026.86L243.069 2026.71V2026.71L243.046 2026.86ZM243.365 2027.09L243.494 2027.02L243.494 2027.02L243.365 2027.09ZM241.788 2026.86L241.765 2026.71V2026.71L241.788 2026.86ZM241.469 2027.09L241.34 2027.02L241.34 2027.02L241.469 2027.09ZM244.897 2027.73V2027.58H239.937V2027.73V2027.87H244.897V2027.73ZM242.304 2032.1V2032.25H242.53V2032.1V2031.96H242.304V2032.1ZM244.276 2030.47L244.422 2030.48L244.556 2028.46L244.41 2028.45L244.265 2028.45L244.131 2030.46L244.276 2030.47ZM240.424 2028.45L240.278 2028.46L240.412 2030.48L240.558 2030.47L240.703 2030.46L240.569 2028.45L240.424 2028.45ZM242.53 2032.1V2032.25C242.914 2032.25 243.216 2032.25 243.453 2032.22C243.695 2032.18 243.889 2032.12 244.046 2031.97L243.946 2031.87L243.847 2031.76C243.752 2031.85 243.625 2031.9 243.416 2031.93C243.202 2031.96 242.922 2031.96 242.53 2031.96V2032.1ZM244.276 2030.47L244.131 2030.46C244.105 2030.85 244.086 2031.13 244.043 2031.34C244.002 2031.55 243.942 2031.67 243.847 2031.76L243.946 2031.87L244.046 2031.97C244.203 2031.82 244.282 2031.64 244.33 2031.4C244.376 2031.16 244.396 2030.86 244.422 2030.48L244.276 2030.47ZM242.304 2032.1V2031.96C241.912 2031.96 241.632 2031.96 241.418 2031.93C241.209 2031.9 241.082 2031.85 240.987 2031.76L240.888 2031.87L240.788 2031.97C240.945 2032.12 241.139 2032.18 241.38 2032.22C241.618 2032.25 241.92 2032.25 242.304 2032.25V2032.1ZM240.558 2030.47L240.412 2030.48C240.438 2030.86 240.458 2031.16 240.504 2031.4C240.552 2031.64 240.631 2031.82 240.788 2031.97L240.888 2031.87L240.987 2031.76C240.892 2031.67 240.832 2031.55 240.79 2031.34C240.748 2031.13 240.729 2030.85 240.703 2030.46L240.558 2030.47ZM241.937 2026.85V2027H242.897V2026.85V2026.7H241.937V2026.85ZM243.417 2027.23L243.279 2027.27L243.307 2027.36L243.445 2027.31L243.584 2027.26L243.555 2027.18L243.417 2027.23ZM241.388 2027.31L241.527 2027.36L241.555 2027.27L241.417 2027.23L241.278 2027.18L241.25 2027.26L241.388 2027.31ZM241.388 2027.31L241.25 2027.26C241.245 2027.28 241.243 2027.29 241.241 2027.29L241.378 2027.34L241.515 2027.39C241.519 2027.38 241.522 2027.37 241.527 2027.36L241.388 2027.31ZM240.813 2027.73V2027.87C240.828 2027.87 240.838 2027.87 240.848 2027.87L240.844 2027.73L240.841 2027.58C240.836 2027.58 240.83 2027.58 240.813 2027.58V2027.73ZM241.378 2027.34L241.241 2027.29C241.18 2027.46 241.021 2027.58 240.841 2027.58L240.844 2027.73L240.848 2027.87C241.148 2027.86 241.413 2027.67 241.515 2027.39L241.378 2027.34ZM243.445 2027.31L243.307 2027.36C243.312 2027.37 243.315 2027.38 243.319 2027.39L243.456 2027.34L243.593 2027.29C243.591 2027.29 243.589 2027.28 243.584 2027.26L243.445 2027.31ZM244.021 2027.73V2027.58C244.004 2027.58 243.998 2027.58 243.993 2027.58L243.99 2027.73L243.986 2027.87C243.996 2027.87 244.006 2027.87 244.021 2027.87V2027.73ZM243.456 2027.34L243.319 2027.39C243.421 2027.67 243.686 2027.86 243.986 2027.87L243.99 2027.73L243.993 2027.58C243.813 2027.58 243.654 2027.46 243.593 2027.29L243.456 2027.34ZM242.897 2026.85V2027C242.978 2027 243.003 2027 243.023 2027L243.046 2026.86L243.069 2026.71C243.02 2026.7 242.968 2026.7 242.897 2026.7V2026.85ZM243.417 2027.23L243.555 2027.18C243.533 2027.11 243.517 2027.06 243.494 2027.02L243.365 2027.09L243.235 2027.15C243.245 2027.17 243.253 2027.19 243.279 2027.27L243.417 2027.23ZM243.046 2026.86L243.023 2027C243.114 2027.01 243.193 2027.07 243.235 2027.15L243.365 2027.09L243.494 2027.02C243.409 2026.85 243.251 2026.74 243.069 2026.71L243.046 2026.86ZM241.937 2026.85V2026.7C241.866 2026.7 241.814 2026.7 241.765 2026.71L241.788 2026.86L241.811 2027C241.831 2027 241.856 2027 241.937 2027V2026.85ZM241.417 2027.23L241.555 2027.27C241.581 2027.19 241.589 2027.17 241.598 2027.15L241.469 2027.09L241.34 2027.02C241.317 2027.06 241.301 2027.11 241.278 2027.18L241.417 2027.23ZM241.788 2026.86L241.765 2026.71C241.583 2026.74 241.425 2026.85 241.34 2027.02L241.469 2027.09L241.598 2027.15C241.641 2027.07 241.72 2027.01 241.811 2027L241.788 2026.86Z"
-                            fill="currentColor"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <div>Festive Greetings &amp; Mahotsav Touchpoints</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                A structured approach for sending greetings, prasang sharings, and annual festival
-                sampark.
-              </small>
-            </td>
-            <td>
-              <div>Family</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Home visit
-              </small>
-            </td>
-            <td>
-              <div>North America</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Center
-              </small>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">Satsang network</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">+1</span>
-                </span>
-              </span>
-            </td>
-            <td>
-              <div>12 Jun 2025 - 18 Jun 2025</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Once (7 days)
-              </small>
-            </td>
-            <td>
-              <div>Rajesh Haripara</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Created on : 01 Jan 2025
-              </small>
-            </td>
-            <td>
-              <span class="baps-tag baps-tag--success baps-sampark">
-                <span class="baps-tag__label">Published</span>
-              </span>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <button
-                  aria-label="Edit"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-115.000 -13824.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M37.7365 4033.89L38.0069 4033.62C38.4549 4033.17 39.1813 4033.17 39.6293 4033.62C40.0772 4034.06 40.0772 4034.79 39.6293 4035.24L39.3589 4035.51M37.7365 4033.89C37.7365 4033.89 37.7703 4034.46 38.2773 4034.97C38.7843 4035.48 39.3589 4035.51 39.3589 4035.51M39.3589 4035.51L36.8731 4038C36.7047 4038.16 36.6205 4038.25 36.5277 4038.32C36.4182 4038.41 36.2997 4038.48 36.1744 4038.54C36.0681 4038.59 35.9552 4038.63 35.7293 4038.7L34.7721 4039.02L34.5381 4039.1C34.4269 4039.14 34.3044 4039.11 34.2215 4039.02C34.1387 4038.94 34.1097 4038.82 34.1468 4038.71L34.2248 4038.47L34.5438 4037.52C34.6191 4037.29 34.6568 4037.18 34.7074 4037.07C34.7672 4036.95 34.8404 4036.83 34.9258 4036.72C34.9982 4036.63 35.0824 4036.54 35.2508 4036.37L37.7365 4033.89M34.7721 4039.02L34.2248 4038.47"
-                            stroke="currentColor"
-                            stroke-width="0.291717"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-                <button
-                  aria-label="Delete"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-819.000 -6945.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M244.897 2027.87C244.977 2027.87 245.042 2027.81 245.042 2027.73C245.042 2027.65 244.977 2027.58 244.897 2027.58V2027.73V2027.87ZM239.937 2027.58C239.857 2027.58 239.791 2027.65 239.791 2027.73C239.791 2027.81 239.857 2027.87 239.937 2027.87V2027.73V2027.58ZM244.276 2030.47L244.131 2030.46V2030.46L244.276 2030.47ZM244.556 2028.46C244.561 2028.38 244.5 2028.31 244.42 2028.31C244.34 2028.3 244.27 2028.36 244.265 2028.45L244.41 2028.45L244.556 2028.46ZM240.569 2028.45C240.564 2028.36 240.494 2028.3 240.414 2028.31C240.333 2028.31 240.273 2028.38 240.278 2028.46L240.424 2028.45L240.569 2028.45ZM240.558 2030.47L240.412 2030.48L240.558 2030.47ZM240.888 2031.87L240.987 2031.76V2031.76L240.888 2031.87ZM243.417 2027.23L243.555 2027.18V2027.18L243.417 2027.23ZM243.445 2027.31L243.307 2027.36V2027.36L243.445 2027.31ZM241.388 2027.31L241.25 2027.26L241.25 2027.26L241.388 2027.31ZM241.417 2027.23L241.278 2027.18V2027.18L241.417 2027.23ZM241.378 2027.34L241.515 2027.39L241.515 2027.39L241.378 2027.34ZM240.813 2027.58C240.732 2027.58 240.667 2027.65 240.667 2027.73C240.667 2027.81 240.732 2027.87 240.813 2027.87V2027.73V2027.58ZM240.844 2027.73L240.848 2027.87H240.848L240.844 2027.73ZM243.456 2027.34L243.593 2027.29L243.593 2027.29L243.456 2027.34ZM244.021 2027.87C244.102 2027.87 244.167 2027.81 244.167 2027.73C244.167 2027.65 244.102 2027.58 244.021 2027.58V2027.73V2027.87ZM243.99 2027.73L243.986 2027.87H243.986L243.99 2027.73ZM243.046 2026.86L243.069 2026.71V2026.71L243.046 2026.86ZM243.365 2027.09L243.494 2027.02L243.494 2027.02L243.365 2027.09ZM241.788 2026.86L241.765 2026.71V2026.71L241.788 2026.86ZM241.469 2027.09L241.34 2027.02L241.34 2027.02L241.469 2027.09ZM244.897 2027.73V2027.58H239.937V2027.73V2027.87H244.897V2027.73ZM242.304 2032.1V2032.25H242.53V2032.1V2031.96H242.304V2032.1ZM244.276 2030.47L244.422 2030.48L244.556 2028.46L244.41 2028.45L244.265 2028.45L244.131 2030.46L244.276 2030.47ZM240.424 2028.45L240.278 2028.46L240.412 2030.48L240.558 2030.47L240.703 2030.46L240.569 2028.45L240.424 2028.45ZM242.53 2032.1V2032.25C242.914 2032.25 243.216 2032.25 243.453 2032.22C243.695 2032.18 243.889 2032.12 244.046 2031.97L243.946 2031.87L243.847 2031.76C243.752 2031.85 243.625 2031.9 243.416 2031.93C243.202 2031.96 242.922 2031.96 242.53 2031.96V2032.1ZM244.276 2030.47L244.131 2030.46C244.105 2030.85 244.086 2031.13 244.043 2031.34C244.002 2031.55 243.942 2031.67 243.847 2031.76L243.946 2031.87L244.046 2031.97C244.203 2031.82 244.282 2031.64 244.33 2031.4C244.376 2031.16 244.396 2030.86 244.422 2030.48L244.276 2030.47ZM242.304 2032.1V2031.96C241.912 2031.96 241.632 2031.96 241.418 2031.93C241.209 2031.9 241.082 2031.85 240.987 2031.76L240.888 2031.87L240.788 2031.97C240.945 2032.12 241.139 2032.18 241.38 2032.22C241.618 2032.25 241.92 2032.25 242.304 2032.25V2032.1ZM240.558 2030.47L240.412 2030.48C240.438 2030.86 240.458 2031.16 240.504 2031.4C240.552 2031.64 240.631 2031.82 240.788 2031.97L240.888 2031.87L240.987 2031.76C240.892 2031.67 240.832 2031.55 240.79 2031.34C240.748 2031.13 240.729 2030.85 240.703 2030.46L240.558 2030.47ZM241.937 2026.85V2027H242.897V2026.85V2026.7H241.937V2026.85ZM243.417 2027.23L243.279 2027.27L243.307 2027.36L243.445 2027.31L243.584 2027.26L243.555 2027.18L243.417 2027.23ZM241.388 2027.31L241.527 2027.36L241.555 2027.27L241.417 2027.23L241.278 2027.18L241.25 2027.26L241.388 2027.31ZM241.388 2027.31L241.25 2027.26C241.245 2027.28 241.243 2027.29 241.241 2027.29L241.378 2027.34L241.515 2027.39C241.519 2027.38 241.522 2027.37 241.527 2027.36L241.388 2027.31ZM240.813 2027.73V2027.87C240.828 2027.87 240.838 2027.87 240.848 2027.87L240.844 2027.73L240.841 2027.58C240.836 2027.58 240.83 2027.58 240.813 2027.58V2027.73ZM241.378 2027.34L241.241 2027.29C241.18 2027.46 241.021 2027.58 240.841 2027.58L240.844 2027.73L240.848 2027.87C241.148 2027.86 241.413 2027.67 241.515 2027.39L241.378 2027.34ZM243.445 2027.31L243.307 2027.36C243.312 2027.37 243.315 2027.38 243.319 2027.39L243.456 2027.34L243.593 2027.29C243.591 2027.29 243.589 2027.28 243.584 2027.26L243.445 2027.31ZM244.021 2027.73V2027.58C244.004 2027.58 243.998 2027.58 243.993 2027.58L243.99 2027.73L243.986 2027.87C243.996 2027.87 244.006 2027.87 244.021 2027.87V2027.73ZM243.456 2027.34L243.319 2027.39C243.421 2027.67 243.686 2027.86 243.986 2027.87L243.99 2027.73L243.993 2027.58C243.813 2027.58 243.654 2027.46 243.593 2027.29L243.456 2027.34ZM242.897 2026.85V2027C242.978 2027 243.003 2027 243.023 2027L243.046 2026.86L243.069 2026.71C243.02 2026.7 242.968 2026.7 242.897 2026.7V2026.85ZM243.417 2027.23L243.555 2027.18C243.533 2027.11 243.517 2027.06 243.494 2027.02L243.365 2027.09L243.235 2027.15C243.245 2027.17 243.253 2027.19 243.279 2027.27L243.417 2027.23ZM243.046 2026.86L243.023 2027C243.114 2027.01 243.193 2027.07 243.235 2027.15L243.365 2027.09L243.494 2027.02C243.409 2026.85 243.251 2026.74 243.069 2026.71L243.046 2026.86ZM241.937 2026.85V2026.7C241.866 2026.7 241.814 2026.7 241.765 2026.71L241.788 2026.86L241.811 2027C241.831 2027 241.856 2027 241.937 2027V2026.85ZM241.417 2027.23L241.555 2027.27C241.581 2027.19 241.589 2027.17 241.598 2027.15L241.469 2027.09L241.34 2027.02C241.317 2027.06 241.301 2027.11 241.278 2027.18L241.417 2027.23ZM241.788 2026.86L241.765 2026.71C241.583 2026.74 241.425 2026.85 241.34 2027.02L241.469 2027.09L241.598 2027.15C241.641 2027.07 241.72 2027.01 241.811 2027L241.788 2026.86Z"
-                            fill="currentColor"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <div>Niyam &amp; Daily Satsang Progress Sampark</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Helps track members' niyam adherence and offers motivation for daily spiritual
-                practices.
-              </small>
-            </td>
-            <td>
-              <div>Individual</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Phone Call
-              </small>
-            </td>
-            <td>
-              <div>North America</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Center
-              </small>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">Satsang network</span>
-                </span>
-                <span class="baps-tag baps-tag--grey baps-sampark">
-                  <span class="baps-tag__label">+2</span>
-                </span>
-              </span>
-            </td>
-            <td>
-              <div>15 Aug 2025 - 30 Nov 2025</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Ad-hoc (5-7 days)
-              </small>
-            </td>
-            <td>
-              <div>Rajesh Haripara</div>
-              <small
-                style="font-size: var(--font-size-xs); color: var(--color-sampark-text-secondary)"
-              >
-                Created on : 01 Jan 2025
-              </small>
-            </td>
-            <td>
-              <span class="baps-tag baps-tag--warning baps-sampark">
-                <span class="baps-tag__label">Archived</span>
-              </span>
-            </td>
-            <td>
-              <span style="display: inline-flex; gap: var(--space-1)">
-                <button
-                  aria-label="Edit"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-115.000 -13824.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M37.7365 4033.89L38.0069 4033.62C38.4549 4033.17 39.1813 4033.17 39.6293 4033.62C40.0772 4034.06 40.0772 4034.79 39.6293 4035.24L39.3589 4035.51M37.7365 4033.89C37.7365 4033.89 37.7703 4034.46 38.2773 4034.97C38.7843 4035.48 39.3589 4035.51 39.3589 4035.51M39.3589 4035.51L36.8731 4038C36.7047 4038.16 36.6205 4038.25 36.5277 4038.32C36.4182 4038.41 36.2997 4038.48 36.1744 4038.54C36.0681 4038.59 35.9552 4038.63 35.7293 4038.7L34.7721 4039.02L34.5381 4039.1C34.4269 4039.14 34.3044 4039.11 34.2215 4039.02C34.1387 4038.94 34.1097 4038.82 34.1468 4038.71L34.2248 4038.47L34.5438 4037.52C34.6191 4037.29 34.6568 4037.18 34.7074 4037.07C34.7672 4036.95 34.8404 4036.83 34.9258 4036.72C34.9982 4036.63 35.0824 4036.54 35.2508 4036.37L37.7365 4033.89M34.7721 4039.02L34.2248 4038.47"
-                            stroke="currentColor"
-                            stroke-width="0.291717"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-                <button
-                  aria-label="Delete"
-                  type="button"
-                  class="baps-button baps-sampark baps-button--ghost-primary baps-button--icon-only"
-                >
-                  <baps-icon style="--baps-icon-size: 18px">
-                    <span class="baps-icon__glyph" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        focusable="false"
-                      >
-                        <g
-                          transform="translate(-819.000 -6945.000) scale(3.427979)"
-                          stroke-width="0.291717"
-                        >
-                          <path
-                            d="M244.897 2027.87C244.977 2027.87 245.042 2027.81 245.042 2027.73C245.042 2027.65 244.977 2027.58 244.897 2027.58V2027.73V2027.87ZM239.937 2027.58C239.857 2027.58 239.791 2027.65 239.791 2027.73C239.791 2027.81 239.857 2027.87 239.937 2027.87V2027.73V2027.58ZM244.276 2030.47L244.131 2030.46V2030.46L244.276 2030.47ZM244.556 2028.46C244.561 2028.38 244.5 2028.31 244.42 2028.31C244.34 2028.3 244.27 2028.36 244.265 2028.45L244.41 2028.45L244.556 2028.46ZM240.569 2028.45C240.564 2028.36 240.494 2028.3 240.414 2028.31C240.333 2028.31 240.273 2028.38 240.278 2028.46L240.424 2028.45L240.569 2028.45ZM240.558 2030.47L240.412 2030.48L240.558 2030.47ZM240.888 2031.87L240.987 2031.76V2031.76L240.888 2031.87ZM243.417 2027.23L243.555 2027.18V2027.18L243.417 2027.23ZM243.445 2027.31L243.307 2027.36V2027.36L243.445 2027.31ZM241.388 2027.31L241.25 2027.26L241.25 2027.26L241.388 2027.31ZM241.417 2027.23L241.278 2027.18V2027.18L241.417 2027.23ZM241.378 2027.34L241.515 2027.39L241.515 2027.39L241.378 2027.34ZM240.813 2027.58C240.732 2027.58 240.667 2027.65 240.667 2027.73C240.667 2027.81 240.732 2027.87 240.813 2027.87V2027.73V2027.58ZM240.844 2027.73L240.848 2027.87H240.848L240.844 2027.73ZM243.456 2027.34L243.593 2027.29L243.593 2027.29L243.456 2027.34ZM244.021 2027.87C244.102 2027.87 244.167 2027.81 244.167 2027.73C244.167 2027.65 244.102 2027.58 244.021 2027.58V2027.73V2027.87ZM243.99 2027.73L243.986 2027.87H243.986L243.99 2027.73ZM243.046 2026.86L243.069 2026.71V2026.71L243.046 2026.86ZM243.365 2027.09L243.494 2027.02L243.494 2027.02L243.365 2027.09ZM241.788 2026.86L241.765 2026.71V2026.71L241.788 2026.86ZM241.469 2027.09L241.34 2027.02L241.34 2027.02L241.469 2027.09ZM244.897 2027.73V2027.58H239.937V2027.73V2027.87H244.897V2027.73ZM242.304 2032.1V2032.25H242.53V2032.1V2031.96H242.304V2032.1ZM244.276 2030.47L244.422 2030.48L244.556 2028.46L244.41 2028.45L244.265 2028.45L244.131 2030.46L244.276 2030.47ZM240.424 2028.45L240.278 2028.46L240.412 2030.48L240.558 2030.47L240.703 2030.46L240.569 2028.45L240.424 2028.45ZM242.53 2032.1V2032.25C242.914 2032.25 243.216 2032.25 243.453 2032.22C243.695 2032.18 243.889 2032.12 244.046 2031.97L243.946 2031.87L243.847 2031.76C243.752 2031.85 243.625 2031.9 243.416 2031.93C243.202 2031.96 242.922 2031.96 242.53 2031.96V2032.1ZM244.276 2030.47L244.131 2030.46C244.105 2030.85 244.086 2031.13 244.043 2031.34C244.002 2031.55 243.942 2031.67 243.847 2031.76L243.946 2031.87L244.046 2031.97C244.203 2031.82 244.282 2031.64 244.33 2031.4C244.376 2031.16 244.396 2030.86 244.422 2030.48L244.276 2030.47ZM242.304 2032.1V2031.96C241.912 2031.96 241.632 2031.96 241.418 2031.93C241.209 2031.9 241.082 2031.85 240.987 2031.76L240.888 2031.87L240.788 2031.97C240.945 2032.12 241.139 2032.18 241.38 2032.22C241.618 2032.25 241.92 2032.25 242.304 2032.25V2032.1ZM240.558 2030.47L240.412 2030.48C240.438 2030.86 240.458 2031.16 240.504 2031.4C240.552 2031.64 240.631 2031.82 240.788 2031.97L240.888 2031.87L240.987 2031.76C240.892 2031.67 240.832 2031.55 240.79 2031.34C240.748 2031.13 240.729 2030.85 240.703 2030.46L240.558 2030.47ZM241.937 2026.85V2027H242.897V2026.85V2026.7H241.937V2026.85ZM243.417 2027.23L243.279 2027.27L243.307 2027.36L243.445 2027.31L243.584 2027.26L243.555 2027.18L243.417 2027.23ZM241.388 2027.31L241.527 2027.36L241.555 2027.27L241.417 2027.23L241.278 2027.18L241.25 2027.26L241.388 2027.31ZM241.388 2027.31L241.25 2027.26C241.245 2027.28 241.243 2027.29 241.241 2027.29L241.378 2027.34L241.515 2027.39C241.519 2027.38 241.522 2027.37 241.527 2027.36L241.388 2027.31ZM240.813 2027.73V2027.87C240.828 2027.87 240.838 2027.87 240.848 2027.87L240.844 2027.73L240.841 2027.58C240.836 2027.58 240.83 2027.58 240.813 2027.58V2027.73ZM241.378 2027.34L241.241 2027.29C241.18 2027.46 241.021 2027.58 240.841 2027.58L240.844 2027.73L240.848 2027.87C241.148 2027.86 241.413 2027.67 241.515 2027.39L241.378 2027.34ZM243.445 2027.31L243.307 2027.36C243.312 2027.37 243.315 2027.38 243.319 2027.39L243.456 2027.34L243.593 2027.29C243.591 2027.29 243.589 2027.28 243.584 2027.26L243.445 2027.31ZM244.021 2027.73V2027.58C244.004 2027.58 243.998 2027.58 243.993 2027.58L243.99 2027.73L243.986 2027.87C243.996 2027.87 244.006 2027.87 244.021 2027.87V2027.73ZM243.456 2027.34L243.319 2027.39C243.421 2027.67 243.686 2027.86 243.986 2027.87L243.99 2027.73L243.993 2027.58C243.813 2027.58 243.654 2027.46 243.593 2027.29L243.456 2027.34ZM242.897 2026.85V2027C242.978 2027 243.003 2027 243.023 2027L243.046 2026.86L243.069 2026.71C243.02 2026.7 242.968 2026.7 242.897 2026.7V2026.85ZM243.417 2027.23L243.555 2027.18C243.533 2027.11 243.517 2027.06 243.494 2027.02L243.365 2027.09L243.235 2027.15C243.245 2027.17 243.253 2027.19 243.279 2027.27L243.417 2027.23ZM243.046 2026.86L243.023 2027C243.114 2027.01 243.193 2027.07 243.235 2027.15L243.365 2027.09L243.494 2027.02C243.409 2026.85 243.251 2026.74 243.069 2026.71L243.046 2026.86ZM241.937 2026.85V2026.7C241.866 2026.7 241.814 2026.7 241.765 2026.71L241.788 2026.86L241.811 2027C241.831 2027 241.856 2027 241.937 2027V2026.85ZM241.417 2027.23L241.555 2027.27C241.581 2027.19 241.589 2027.17 241.598 2027.15L241.469 2027.09L241.34 2027.02C241.317 2027.06 241.301 2027.11 241.278 2027.18L241.417 2027.23ZM241.788 2026.86L241.765 2026.71C241.583 2026.74 241.425 2026.85 241.34 2027.02L241.469 2027.09L241.598 2027.15C241.641 2027.07 241.72 2027.01 241.811 2027L241.788 2026.86Z"
-                            fill="currentColor"
-                          ></path>
-                        </g>
-                      </svg>
-                    </span>
-                  </baps-icon>
-                </button>
-              </span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+                        <span class="baps-button__label">Clear search</span>
+                      </button>
+                      <button type="button" class="baps-button baps-button--primary">
+                        <baps-icon style="--baps-icon-size: 18px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-371.000 -7137.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M114.061 2085.49H111.728M111.728 2085.49H109.394M111.728 2085.49L111.728 2083.15M111.728 2085.49V2087.82"
+                                  stroke="currentColor"
+                                  stroke-width="0.291717"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
+                        <span class="baps-button__label">Add volunteer</span>
+                      </button>
+                    </div>
+                  </baps-table-state>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
   </div>
-</baps-table>
-<baps-table-column-config class="baps-sampark"></baps-table-column-config>`,
+</baps-table-card>`,
+  SomethingWentWrong: `<baps-table-card>
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+      </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
+    </div>
+    <div class="baps-table-card__actions"></div>
+  </div>
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr class="p-datatable-empty-message">
+                <td colspan="4">
+                  <baps-table-state role="status">
+                    <baps-featured-icon
+                      class="baps-featured-icon--modern baps-featured-icon--error baps-featured-icon--lg"
+                    >
+                      <span class="baps-featured-icon__glyph" aria-hidden="true">
+                        <baps-icon style="--baps-icon-size: 24px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-435.000 -6881.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M130.252 2012.26C130.252 2012.35 130.317 2012.41 130.398 2012.41C130.478 2012.41 130.543 2012.35 130.543 2012.26H130.398H130.252ZM130.543 2010.81C130.543 2010.73 130.478 2010.66 130.398 2010.66C130.317 2010.66 130.252 2010.73 130.252 2010.81H130.398H130.543ZM133.315 2010.81H133.169C133.169 2012.34 131.928 2013.58 130.398 2013.58V2013.72V2013.87C132.089 2013.87 133.461 2012.5 133.461 2010.81H133.315ZM130.398 2013.72V2013.58C128.867 2013.58 127.626 2012.34 127.626 2010.81H127.48H127.335C127.335 2012.5 128.706 2013.87 130.398 2013.87V2013.72ZM127.48 2010.81H127.626C127.626 2009.28 128.867 2008.03 130.398 2008.03V2007.89V2007.74C128.706 2007.74 127.335 2009.11 127.335 2010.81H127.48ZM130.398 2007.89V2008.03C131.928 2008.03 133.169 2009.28 133.169 2010.81H133.315H133.461C133.461 2009.11 132.089 2007.74 130.398 2007.74V2007.89ZM130.398 2012.26H130.543V2010.81H130.398H130.252V2012.26H130.398ZM130.543 2009.79H130.398V2009.93V2010.08C130.559 2010.08 130.689 2009.95 130.689 2009.79H130.543ZM130.398 2009.93V2009.79H130.252H130.106C130.106 2009.95 130.236 2010.08 130.398 2010.08V2009.93ZM130.252 2009.79H130.398V2009.64V2009.49C130.236 2009.49 130.106 2009.62 130.106 2009.79H130.252ZM130.398 2009.64V2009.79H130.543H130.689C130.689 2009.62 130.559 2009.49 130.398 2009.49V2009.64Z"
+                                  fill="currentColor"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
+                      </span>
+                    </baps-featured-icon>
+                    <div class="baps-table-state__text">
+                      <p class="baps-table-state__title">Something went wrong</p>
+                      <p class="baps-table-state__description">
+                        We could not load the volunteers. Try again in a moment.
+                      </p>
+                    </div>
+                    <div class="baps-table-state__actions">
+                      <button
+                        type="button"
+                        class="baps-button baps-button--secondary baps-button--outlined"
+                      >
+                        <baps-icon style="--baps-icon-size: 18px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-243.000 -13393.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M71.9607 3910.76L71.9607 3910.27C71.9607 3908.93 73.0577 3907.84 74.4109 3907.84C75.2974 3907.84 76.0739 3908.31 76.5041 3909.01M71.4707 3910.27L71.9607 3910.76L72.4508 3910.27M76.8132 3910.18V3910.66C76.8132 3912 75.712 3913.09 74.3537 3913.09C73.4637 3913.09 72.6842 3912.63 72.2524 3911.93M77.3051 3910.66L76.8132 3910.18L76.3213 3910.66"
+                                  stroke="currentColor"
+                                  stroke-width="0.291717"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
+                        <span class="baps-button__label">Try again</span>
+                      </button>
+                    </div>
+                  </baps-table-state>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
+  </div>
+</baps-table-card>`,
+  NoUsersFound: `<baps-table-card>
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+      </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
+    </div>
+    <div class="baps-table-card__actions"></div>
+  </div>
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr class="p-datatable-empty-message">
+                <td colspan="4">
+                  <baps-table-state role="status">
+                    <baps-featured-icon
+                      class="baps-featured-icon--modern baps-featured-icon--grey baps-featured-icon--lg"
+                    >
+                      <span class="baps-featured-icon__glyph" aria-hidden="true">
+                        <baps-icon style="--baps-icon-size: 24px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-179.000 -3019.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M56.739 883.465C57.2223 883.465 57.6141 883.073 57.6141 882.59C57.6141 882.107 57.2223 881.715 56.739 881.715M57.6141 884.924C58.1259 885.036 58.4893 885.32 58.4893 885.653C58.4893 885.953 58.1936 886.214 57.76 886.345M56.1555 882.59C56.1555 883.235 55.6331 883.757 54.9887 883.757C54.3442 883.757 53.8218 883.235 53.8218 882.59C53.8218 881.946 54.3442 881.423 54.9887 881.423C55.6331 881.423 56.1555 881.946 56.1555 882.59ZM57.0307 885.799C57.0307 886.443 56.1165 886.966 54.9887 886.966C53.8609 886.966 52.9467 886.443 52.9467 885.799C52.9467 885.155 53.8609 884.632 54.9887 884.632C56.1165 884.632 57.0307 885.155 57.0307 885.799Z"
+                                  stroke="currentColor"
+                                  stroke-width="0.291717"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
+                      </span>
+                    </baps-featured-icon>
+                    <div class="baps-table-state__text">
+                      <p class="baps-table-state__title">No volunteers found</p>
+                      <p class="baps-table-state__description">
+                        No one has signed up for seva at this mandir yet.
+                      </p>
+                    </div>
+                    <div class="baps-table-state__actions">
+                      <button
+                        type="button"
+                        class="baps-button baps-button--secondary baps-button--outlined"
+                      >
+                        <span class="baps-button__label">Share sign-up link</span>
+                      </button>
+                    </div>
+                  </baps-table-state>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
+  </div>
+</baps-table-card>`,
+  AddFirstItem: `<baps-table-card>
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+      </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
+    </div>
+    <div class="baps-table-card__actions"></div>
+  </div>
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr class="p-datatable-empty-message">
+                <td colspan="4">
+                  <baps-table-state role="status">
+                    <baps-featured-icon
+                      class="baps-featured-icon--modern baps-featured-icon--primary baps-featured-icon--lg"
+                    >
+                      <span class="baps-featured-icon__glyph" aria-hidden="true">
+                        <baps-icon style="--baps-icon-size: 24px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-243.000 -625.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M76.8675 186.407C76.8675 186.488 76.9328 186.553 77.0133 186.553C77.0939 186.553 77.1592 186.488 77.1592 186.407H77.0133H76.8675ZM74.6796 188.887C74.7601 188.887 74.8254 188.822 74.8254 188.741C74.8254 188.66 74.7601 188.595 74.6796 188.595V188.741V188.887ZM76.6716 183.248L76.5684 183.352V183.352L76.6716 183.248ZM73.221 185.678C73.1404 185.678 73.0751 185.743 73.0751 185.824C73.0751 185.904 73.1404 185.97 73.221 185.97V185.824V185.678ZM74.0961 185.97C74.1767 185.97 74.242 185.904 74.242 185.824C74.242 185.743 74.1767 185.678 74.0961 185.678V185.824V185.97ZM73.221 184.511C73.1404 184.511 73.0751 184.576 73.0751 184.657C73.0751 184.737 73.1404 184.803 73.221 184.803V184.657V184.511ZM75.5547 184.803C75.6353 184.803 75.7006 184.737 75.7006 184.657C75.7006 184.576 75.6353 184.511 75.5547 184.511V184.657V184.803ZM73.221 186.845C73.1404 186.845 73.0751 186.91 73.0751 186.991C73.0751 187.071 73.1404 187.137 73.221 187.137V186.991V186.845ZM73.5127 187.137C73.5933 187.137 73.6586 187.071 73.6586 186.991C73.6586 186.91 73.5933 186.845 73.5127 186.845V186.991V187.137ZM76.1819 187.574C76.2625 187.574 76.3278 187.509 76.3278 187.428C76.3278 187.348 76.2625 187.282 76.1819 187.282V187.428V187.574ZM75.2193 187.282C75.1387 187.282 75.0734 187.348 75.0734 187.428C75.0734 187.509 75.1387 187.574 75.2193 187.574V187.428V187.282ZM75.8464 186.947C75.8464 186.866 75.7811 186.801 75.7006 186.801C75.62 186.801 75.5547 186.866 75.5547 186.947H75.7006H75.8464ZM75.5547 187.91C75.5547 187.99 75.62 188.055 75.7006 188.055C75.7811 188.055 75.8464 187.99 75.8464 187.91H75.7006H75.5547ZM74.0961 182.907V183.052H74.6796V182.907V182.761H74.0961V182.907ZM77.0133 185.24H76.8675V186.407H77.0133H77.1592V185.24H77.0133ZM74.6796 188.741V188.595H74.0961V188.741V188.887H74.6796V188.741ZM71.7624 186.407H71.9083V185.24H71.7624H71.6166V186.407H71.7624ZM74.0961 188.741V188.595C73.542 188.595 73.141 188.595 72.8352 188.554C72.5336 188.513 72.3466 188.435 72.2073 188.296L72.1042 188.399L72.001 188.502C72.2035 188.705 72.4624 188.798 72.7963 188.843C73.1261 188.887 73.5502 188.887 74.0961 188.887V188.741ZM71.7624 186.407H71.6166C71.6166 186.953 71.6162 187.377 71.6606 187.707C71.7055 188.041 71.7985 188.3 72.001 188.502L72.1042 188.399L72.2073 188.296C72.068 188.157 71.9902 187.97 71.9497 187.668C71.9086 187.362 71.9083 186.961 71.9083 186.407H71.7624ZM74.6796 182.907V183.052C75.2338 183.052 75.6347 183.053 75.9405 183.094C76.2421 183.134 76.4291 183.212 76.5684 183.352L76.6716 183.248L76.7747 183.145C76.5722 182.943 76.3133 182.85 75.9794 182.805C75.6497 182.76 75.2255 182.761 74.6796 182.761V182.907ZM77.0133 185.24H77.1592C77.1592 184.694 77.1595 184.27 77.1152 183.941C77.0703 183.607 76.9772 183.348 76.7747 183.145L76.6716 183.248L76.5684 183.352C76.7077 183.491 76.7855 183.678 76.826 183.979C76.8671 184.285 76.8675 184.686 76.8675 185.24H77.0133ZM74.0961 182.907V182.761C73.5502 182.761 73.1261 182.76 72.7963 182.805C72.4624 182.85 72.2035 182.943 72.001 183.145L72.1042 183.248L72.2073 183.352C72.3466 183.212 72.5336 183.134 72.8352 183.094C73.141 183.053 73.542 183.052 74.0961 183.052V182.907ZM71.7624 185.24H71.9083C71.9083 184.686 71.9086 184.285 71.9497 183.979C71.9902 183.678 72.068 183.491 72.2073 183.352L72.1042 183.248L72.001 183.145C71.7985 183.348 71.7055 183.607 71.6606 183.941C71.6162 184.27 71.6166 184.694 71.6166 185.24H71.7624ZM73.221 185.824V185.97H74.0961V185.824V185.678H73.221V185.824ZM73.221 184.657V184.803H75.5547V184.657V184.511H73.221V184.657ZM73.221 186.991V187.137H73.5127V186.991V186.845H73.221V186.991ZM77.305 187.428H77.1592C77.1592 188.234 76.5061 188.887 75.7006 188.887V189.033V189.179C76.6673 189.179 77.4509 188.395 77.4509 187.428H77.305ZM75.7006 189.033V188.887C74.895 188.887 74.242 188.234 74.242 187.428H74.0961H73.9503C73.9503 188.395 74.7339 189.179 75.7006 189.179V189.033ZM74.0961 187.428H74.242C74.242 186.623 74.895 185.97 75.7006 185.97V185.824V185.678C74.7339 185.678 73.9503 186.462 73.9503 187.428H74.0961ZM75.7006 185.824V185.97C76.5061 185.97 77.1592 186.623 77.1592 187.428H77.305H77.4509C77.4509 186.462 76.6673 185.678 75.7006 185.678V185.824ZM76.1819 187.428V187.282H75.7006V187.428V187.574H76.1819V187.428ZM75.7006 187.428V187.282H75.2193V187.428V187.574H75.7006V187.428ZM75.7006 186.947H75.5547V187.428H75.7006H75.8464V186.947H75.7006ZM75.7006 187.428H75.5547V187.91H75.7006H75.8464V187.428H75.7006Z"
+                                  fill="currentColor"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
+                      </span>
+                    </baps-featured-icon>
+                    <div class="baps-table-state__text">
+                      <p class="baps-table-state__title">Add your first sabha</p>
+                      <p class="baps-table-state__description">
+                        Sabhas you create appear here with their date, mandir and attendance.
+                      </p>
+                    </div>
+                    <div class="baps-table-state__actions">
+                      <button type="button" class="baps-button baps-button--primary">
+                        <baps-icon style="--baps-icon-size: 18px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-371.000 -7137.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M114.061 2085.49H111.728M111.728 2085.49H109.394M111.728 2085.49L111.728 2083.15M111.728 2085.49V2087.82"
+                                  stroke="currentColor"
+                                  stroke-width="0.291717"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
+                        <span class="baps-button__label">Add sabha</span>
+                      </button>
+                    </div>
+                  </baps-table-state>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
+  </div>
+</baps-table-card>`,
+  InviteFirstUser: `<baps-table-card>
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+      </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
+    </div>
+    <div class="baps-table-card__actions"></div>
+  </div>
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr class="p-datatable-empty-message">
+                <td colspan="4">
+                  <baps-table-state role="status">
+                    <baps-featured-icon
+                      class="baps-featured-icon--modern baps-featured-icon--primary baps-featured-icon--lg"
+                    >
+                      <span class="baps-featured-icon__glyph" aria-hidden="true">
+                        <baps-icon style="--baps-icon-size: 24px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-307.000 -3019.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M93.9329 884.582C93.6627 884.52 93.3672 884.487 93.0578 884.487C91.7689 884.487 90.724 885.074 90.724 885.799C90.724 886.524 90.724 887.112 93.0578 887.112C94.7169 887.112 95.1965 886.815 95.3351 886.383M94.8081 884.973V885.751M94.4191 885.362H95.197M94.2246 882.445C94.2246 883.089 93.7022 883.611 93.0578 883.611C92.4133 883.611 91.8909 883.089 91.8909 882.445C91.8909 881.8 92.4133 881.278 93.0578 881.278C93.7022 881.278 94.2246 881.8 94.2246 882.445ZM95.9749 885.362C95.9749 886.006 95.4525 886.529 94.8081 886.529C94.1636 886.529 93.6412 886.006 93.6412 885.362C93.6412 884.717 94.1636 884.195 94.8081 884.195C95.4525 884.195 95.9749 884.717 95.9749 885.362Z"
+                                  stroke="currentColor"
+                                  stroke-width="0.291717"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
+                      </span>
+                    </baps-featured-icon>
+                    <div class="baps-table-state__text">
+                      <p class="baps-table-state__title">Invite your first volunteer</p>
+                      <p class="baps-table-state__description">
+                        Volunteers you invite can sign up for seva shifts and see the sabha
+                        schedule.
+                      </p>
+                    </div>
+                    <div class="baps-table-state__actions">
+                      <button type="button" class="baps-button baps-button--primary">
+                        <baps-icon style="--baps-icon-size: 18px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-307.000 -3019.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M93.9329 884.582C93.6627 884.52 93.3672 884.487 93.0578 884.487C91.7689 884.487 90.724 885.074 90.724 885.799C90.724 886.524 90.724 887.112 93.0578 887.112C94.7169 887.112 95.1965 886.815 95.3351 886.383M94.8081 884.973V885.751M94.4191 885.362H95.197M94.2246 882.445C94.2246 883.089 93.7022 883.611 93.0578 883.611C92.4133 883.611 91.8909 883.089 91.8909 882.445C91.8909 881.8 92.4133 881.278 93.0578 881.278C93.7022 881.278 94.2246 881.8 94.2246 882.445ZM95.9749 885.362C95.9749 886.006 95.4525 886.529 94.8081 886.529C94.1636 886.529 93.6412 886.006 93.6412 885.362C93.6412 884.717 94.1636 884.195 94.8081 884.195C95.4525 884.195 95.9749 884.717 95.9749 885.362Z"
+                                  stroke="currentColor"
+                                  stroke-width="0.291717"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
+                        <span class="baps-button__label">Invite volunteer</span>
+                      </button>
+                    </div>
+                  </baps-table-state>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
+  </div>
+</baps-table-card>`,
+  Offline: `<baps-table-card>
+  <div class="baps-table-card__header">
+    <div class="baps-table-card__heading">
+      <div class="baps-table-card__title-row">
+        <h2 class="baps-table-card__title">Volunteers</h2>
+      </div>
+      <p class="baps-table-card__description">Everyone on seva for the Diwali sabha.</p>
+    </div>
+    <div class="baps-table-card__actions"></div>
+  </div>
+  <div class="baps-table-card__body">
+    <baps-table>
+      <div class="p-datatable p-component">
+        <div class="p-datatable-table-container">
+          <table class="p-datatable-table">
+            <thead class="p-datatable-thead">
+              <tr>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Name</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Seva</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Mandir</span>
+                  </div>
+                </th>
+                <th scope="col">
+                  <div class="p-datatable-column-header-content">
+                    <span class="p-datatable-column-title">Status</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="p-datatable-tbody">
+              <tr class="p-datatable-empty-message">
+                <td colspan="4">
+                  <baps-table-state role="status">
+                    <baps-featured-icon
+                      class="baps-featured-icon--modern baps-featured-icon--warning baps-featured-icon--lg"
+                    >
+                      <span class="baps-featured-icon__glyph" aria-hidden="true">
+                        <baps-icon style="--baps-icon-size: 24px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-563.000 -4120.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M167.154 1203.35L167.261 1203.25C167.971 1202.58 169.121 1202.58 169.831 1203.25C170.54 1203.91 170.54 1204.99 169.831 1205.65L169.188 1206.25M168.321 1207.4L168.214 1207.5C167.508 1208.17 166.353 1208.17 165.646 1207.49C164.947 1206.82 164.93 1205.73 165.62 1205.05L165.884 1204.79M166.158 1202.75L166.425 1203.39M165.258 1203.65L166.877 1204.44"
+                                  stroke="currentColor"
+                                  stroke-width="0.291717"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
+                      </span>
+                    </baps-featured-icon>
+                    <div class="baps-table-state__text">
+                      <p class="baps-table-state__title">You are offline</p>
+                      <p class="baps-table-state__description">
+                        Check your connection. The volunteer list refreshes when you are back
+                        online.
+                      </p>
+                    </div>
+                    <div class="baps-table-state__actions">
+                      <button
+                        type="button"
+                        class="baps-button baps-button--secondary baps-button--outlined"
+                      >
+                        <baps-icon style="--baps-icon-size: 18px">
+                          <span class="baps-icon__glyph" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              focusable="false"
+                            >
+                              <g
+                                transform="translate(-243.000 -13393.000) scale(3.427979)"
+                                stroke-width="0.291717"
+                              >
+                                <path
+                                  d="M71.9607 3910.76L71.9607 3910.27C71.9607 3908.93 73.0577 3907.84 74.4109 3907.84C75.2974 3907.84 76.0739 3908.31 76.5041 3909.01M71.4707 3910.27L71.9607 3910.76L72.4508 3910.27M76.8132 3910.18V3910.66C76.8132 3912 75.712 3913.09 74.3537 3913.09C73.4637 3913.09 72.6842 3912.63 72.2524 3911.93M77.3051 3910.66L76.8132 3910.18L76.3213 3910.66"
+                                  stroke="currentColor"
+                                  stroke-width="0.291717"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                ></path>
+                              </g>
+                            </svg>
+                          </span>
+                        </baps-icon>
+                        <span class="baps-button__label">Try again</span>
+                      </button>
+                    </div>
+                  </baps-table-state>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </baps-table>
+  </div>
+</baps-table-card>`,
 };

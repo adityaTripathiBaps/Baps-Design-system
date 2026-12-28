@@ -3,6 +3,109 @@
    then run the script again. */
 
 export const tabsCustomSnippets: Record<string, string> = {
+  Example: `<p-tabs
+  id="baps-id-1"
+  class="p-component p-tabs"
+  data-pc-name="tabs"
+  data-pc-section="root"
+  data-baps-framework="react"
+>
+  <p-tablist class="p-tablist" data-pc-name="tablist" data-pc-section="root">
+    <div class="p-tablist-content p-tablist-viewport" data-pc-section="content">
+      <div role="tablist" class="p-tablist-tab-list" data-pc-section="tablist">
+        <p-tab
+          id="baps-id-1_tab_0"
+          class="p-tab p-tab-active"
+          role="tab"
+          aria-controls="baps-id-1_tabpanel_0"
+          aria-selected="true"
+          aria-disabled="false"
+          tabindex="0"
+          data-pc-name="tab"
+          data-pc-section="root"
+          data-p-active="true"
+          data-p-disabled="false"
+        >
+          Overview
+        </p-tab>
+        <p-tab
+          id="baps-id-1_tab_1"
+          class="p-tab"
+          role="tab"
+          aria-controls="baps-id-1_tabpanel_1"
+          aria-selected="false"
+          aria-disabled="false"
+          tabindex="-1"
+          data-pc-name="tab"
+          data-pc-section="root"
+          data-p-active="false"
+          data-p-disabled="false"
+        >
+          Registrations
+        </p-tab>
+        <p-tab
+          id="baps-id-1_tab_2"
+          class="p-tab"
+          role="tab"
+          aria-controls="baps-id-1_tabpanel_2"
+          aria-selected="false"
+          aria-disabled="false"
+          tabindex="-1"
+          data-pc-name="tab"
+          data-pc-section="root"
+          data-p-active="false"
+          data-p-disabled="false"
+        >
+          Volunteers
+        </p-tab>
+        <span
+          role="presentation"
+          class="p-tablist-active-bar"
+          data-pc-section="activebar"
+          style="width: 0px"
+        ></span>
+      </div>
+    </div>
+  </p-tablist>
+  <p-tabpanels
+    role="presentation"
+    class="p-tabpanels"
+    data-pc-name="tabpanels"
+    data-pc-section="root"
+  >
+    <p-tabpanel
+      id="baps-id-1_tabpanel_0"
+      role="tabpanel"
+      aria-labelledby="baps-id-1_tab_0"
+      class="p-tabpanel p-tabpanel-active"
+      data-pc-name="tabpanel"
+      data-pc-section="root"
+      data-p-active="true"
+    >
+      Yuva Sabha, 3 May 2026 at 4:00 PM, Edison.
+    </p-tabpanel>
+    <p-tabpanel
+      id="baps-id-1_tabpanel_1"
+      role="tabpanel"
+      aria-labelledby="baps-id-1_tab_1"
+      hidden=""
+      class="p-tabpanel"
+      data-pc-name="tabpanel"
+      data-pc-section="root"
+      data-p-active="false"
+    ></p-tabpanel>
+    <p-tabpanel
+      id="baps-id-1_tabpanel_2"
+      role="tabpanel"
+      aria-labelledby="baps-id-1_tab_2"
+      hidden=""
+      class="p-tabpanel"
+      data-pc-name="tabpanel"
+      data-pc-section="root"
+      data-p-active="false"
+    ></p-tabpanel>
+  </p-tabpanels>
+</p-tabs>`,
   Default: `<p-tabs
   id="baps-id-1"
   class="p-component p-tabs"

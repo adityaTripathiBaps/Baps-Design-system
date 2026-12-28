@@ -3,6 +3,27 @@
    then run the script again. */
 
 export const sliderCustomSnippets: Record<string, string> = {
+  Example: `<div style="max-width: 20rem; display: flex; flex-direction: column; gap: 1rem">
+  <div style="display: flex; justify-content: space-between">
+    <span id="hours-label">Hours per week</span>
+    <span>6 hours</span>
+  </div>
+  <baps-slider>
+    <div class="p-slider p-component p-slider-horizontal">
+      <span class="p-slider-range" style="width: 26.31578947368421%"></span>
+      <span
+        role="slider"
+        tabindex="0"
+        class="p-slider-handle"
+        aria-labelledby="hours-label"
+        aria-valuemin="1"
+        aria-valuemax="20"
+        aria-valuenow="6"
+        aria-orientation="horizontal"
+      ></span>
+    </div>
+  </baps-slider>
+</div>`,
   Default: `<baps-slider>
   <div class="p-slider p-component p-slider-horizontal">
     <span class="p-slider-range" style="width: 40%"></span>
@@ -58,6 +79,78 @@ export const sliderCustomSnippets: Record<string, string> = {
     ></span>
   </div>
   <span class="baps-slider-tooltip" aria-hidden="true">40</span>
+</baps-slider>`,
+  ValueLabels: `<div style="max-width: 20rem; display: grid; gap: 1.5rem">
+  <baps-slider class="baps-slider--label-bottom">
+    <div class="p-slider p-component p-slider-horizontal">
+      <span class="p-slider-range" style="width: 25%"></span>
+      <span
+        role="slider"
+        tabindex="0"
+        class="p-slider-handle"
+        aria-label="Share of seva slots minimum"
+        aria-valuemin="0"
+        aria-valuemax="50"
+        aria-valuenow="25"
+        aria-orientation="horizontal"
+      ></span>
+      <span
+        role="slider"
+        tabindex="0"
+        class="p-slider-handle"
+        aria-label="Share of seva slots maximum"
+        aria-valuemin="25"
+        aria-valuemax="100"
+        aria-valuenow="50"
+        aria-orientation="horizontal"
+      ></span>
+    </div>
+    <span class="baps-slider-label" aria-hidden="true">25%</span>
+    <span class="baps-slider-label" aria-hidden="true">50%</span>
+  </baps-slider>
+  <baps-slider class="baps-slider--label-bottom-floating">
+    <div class="p-slider p-component p-slider-horizontal">
+      <span class="p-slider-range" style="width: 40%"></span>
+      <span
+        role="slider"
+        tabindex="0"
+        class="p-slider-handle"
+        aria-label="Share of seva slots"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="40"
+        aria-orientation="horizontal"
+      ></span>
+    </div>
+    <span class="baps-slider-label" aria-hidden="true">40%</span>
+  </baps-slider>
+</div>`,
+  LargeSize: `<baps-slider class="baps-slider--label-bottom baps-slider--lg">
+  <div class="p-slider p-component p-slider-horizontal">
+    <span class="p-slider-range" style="width: 25%"></span>
+    <span
+      role="slider"
+      tabindex="0"
+      class="p-slider-handle"
+      aria-label="Value minimum"
+      aria-valuemin="0"
+      aria-valuemax="50"
+      aria-valuenow="25"
+      aria-orientation="horizontal"
+    ></span>
+    <span
+      role="slider"
+      tabindex="0"
+      class="p-slider-handle"
+      aria-label="Value maximum"
+      aria-valuemin="25"
+      aria-valuemax="100"
+      aria-valuenow="50"
+      aria-orientation="horizontal"
+    ></span>
+  </div>
+  <span class="baps-slider-label" aria-hidden="true">25%</span>
+  <span class="baps-slider-label" aria-hidden="true">50%</span>
 </baps-slider>`,
   Disabled: `<baps-slider>
   <div class="p-slider p-component p-slider-horizontal p-disabled">

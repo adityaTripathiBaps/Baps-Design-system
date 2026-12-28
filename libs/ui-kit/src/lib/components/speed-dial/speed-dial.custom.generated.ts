@@ -3,6 +3,101 @@
    then run the script again. */
 
 export const speedDialCustomSnippets: Record<string, string> = {
+  Example: `<div style="position: relative; height: 22rem">
+  <div
+    class="p-speeddial p-component p-speeddial-linear p-speeddial-direction-up"
+    style="
+      position: absolute;
+      right: 0px;
+      bottom: 0px;
+      align-items: center;
+      flex-direction: column-reverse;
+    "
+  >
+    <button
+      type="button"
+      class="p-button-rounded p-speeddial-button p-button p-component p-button-icon-only p-speeddial-rotate"
+      aria-expanded="false"
+      aria-haspopup="true"
+      aria-controls="baps-id-1_list"
+      aria-label="Gate actions"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 14 14"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="p-icon p-button-icon"
+        aria-hidden="true"
+      >
+        <path
+          d="M7.67742 6.32258V0.677419C7.67742 0.497757 7.60605 0.325452 7.47901 0.198411C7.35197 0.0713707 7.17966 0 7 0C6.82034 0 6.64803 0.0713707 6.52099 0.198411C6.39395 0.325452 6.32258 0.497757 6.32258 0.677419V6.32258H0.677419C0.497757 6.32258 0.325452 6.39395 0.198411 6.52099C0.0713707 6.64803 0 6.82034 0 7C0 7.17966 0.0713707 7.35197 0.198411 7.47901C0.325452 7.60605 0.497757 7.67742 0.677419 7.67742H6.32258V13.3226C6.32492 13.5015 6.39704 13.6725 6.52358 13.799C6.65012 13.9255 6.82106 13.9977 7 14C7.17966 14 7.35197 13.9286 7.47901 13.8016C7.60605 13.6745 7.67742 13.5022 7.67742 13.3226V7.67742H13.3226C13.5022 7.67742 13.6745 7.60605 13.8016 7.47901C13.9286 7.35197 14 7.17966 14 7C13.9977 6.82106 13.9255 6.65012 13.799 6.52358C13.6725 6.39704 13.5015 6.32492 13.3226 6.32258H7.67742Z"
+          fill="currentColor"
+        ></path>
+      </svg>
+    </button>
+    <ul
+      class="p-speeddial-list"
+      role="menu"
+      id="baps-id-1_list"
+      tabindex="-1"
+      style="flex-direction: column-reverse"
+    >
+      <li
+        id="baps-id-1_0"
+        role="menuitem"
+        aria-controls="baps-id-1_item"
+        data-p-active="false"
+        class="p-speeddial-item"
+        style="transition-delay: 60ms"
+      >
+        <button
+          type="button"
+          class="p-speeddial-action p-button-icon-only p-button p-component p-button-secondary p-button-rounded p-button-sm"
+          role="menuitem"
+          aria-label="Mark attendance"
+        >
+          <span class="pi pi-check-square p-button-icon"></span>
+        </button>
+      </li>
+      <li
+        id="baps-id-1_1"
+        role="menuitem"
+        aria-controls="baps-id-1_item"
+        data-p-active="false"
+        class="p-speeddial-item"
+        style="transition-delay: 30ms"
+      >
+        <button
+          type="button"
+          class="p-speeddial-action p-button-icon-only p-button p-component p-button-secondary p-button-rounded p-button-sm"
+          role="menuitem"
+          aria-label="Scan badge"
+        >
+          <span class="pi pi-qrcode p-button-icon"></span>
+        </button>
+      </li>
+      <li
+        id="baps-id-1_2"
+        role="menuitem"
+        aria-controls="baps-id-1_item"
+        data-p-active="false"
+        class="p-speeddial-item"
+        style="transition-delay: 0ms"
+      >
+        <button
+          type="button"
+          class="p-speeddial-action p-button-icon-only p-button p-component p-button-secondary p-button-rounded p-button-sm"
+          role="menuitem"
+          aria-label="Report an issue"
+        >
+          <span class="pi pi-flag p-button-icon"></span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>`,
   Playground: `<div style="position: relative; height: 22rem">
   <div
     class="p-speeddial p-component p-speeddial-linear p-speeddial-direction-up"

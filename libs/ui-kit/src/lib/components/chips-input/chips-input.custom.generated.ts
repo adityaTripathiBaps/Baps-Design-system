@@ -3,6 +3,87 @@
    then run the script again. */
 
 export const chipsInputCustomSnippets: Record<string, string> = {
+  Example: `<div style="display: grid; gap: var(--space-1); max-width: 24rem">
+  <span>Event tags</span>
+  <baps-chips-input>
+    <div class="baps-chips-input__control">
+      <baps-chip>
+        <div class="p-chip p-component">
+          <span class="p-chip-label">Yuva</span>
+          <button type="button" class="p-chip-remove-icon" aria-label="Remove Yuva">
+            <baps-icon style="--baps-icon-size: 1em">
+              <span class="baps-icon__glyph" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  focusable="false"
+                >
+                  <g
+                    transform="translate(-179.000 -6881.000) scale(3.427979)"
+                    stroke-width="0.291717"
+                  >
+                    <path
+                      d="M56.4472 2010.08L55.718 2010.81M55.718 2010.81L54.9887 2011.54M55.718 2010.81L54.9887 2010.08M55.718 2010.81L56.4472 2011.54M58.6351 2010.81C58.6351 2012.42 57.3291 2013.72 55.718 2013.72C54.1069 2013.72 52.8008 2012.42 52.8008 2010.81C52.8008 2009.19 54.1069 2007.89 55.718 2007.89C57.3291 2007.89 58.6351 2009.19 58.6351 2010.81Z"
+                      stroke="currentColor"
+                      stroke-width="0.291717"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </g>
+                </svg>
+              </span>
+            </baps-icon>
+          </button>
+        </div>
+      </baps-chip>
+      <baps-chip>
+        <div class="p-chip p-component">
+          <span class="p-chip-label">Outdoor</span>
+          <button type="button" class="p-chip-remove-icon" aria-label="Remove Outdoor">
+            <baps-icon style="--baps-icon-size: 1em">
+              <span class="baps-icon__glyph" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  focusable="false"
+                >
+                  <g
+                    transform="translate(-179.000 -6881.000) scale(3.427979)"
+                    stroke-width="0.291717"
+                  >
+                    <path
+                      d="M56.4472 2010.08L55.718 2010.81M55.718 2010.81L54.9887 2011.54M55.718 2010.81L54.9887 2010.08M55.718 2010.81L56.4472 2011.54M58.6351 2010.81C58.6351 2012.42 57.3291 2013.72 55.718 2013.72C54.1069 2013.72 52.8008 2012.42 52.8008 2010.81C52.8008 2009.19 54.1069 2007.89 55.718 2007.89C57.3291 2007.89 58.6351 2009.19 58.6351 2010.81Z"
+                      stroke="currentColor"
+                      stroke-width="0.291717"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </g>
+                </svg>
+              </span>
+            </baps-icon>
+          </button>
+        </div>
+      </baps-chip>
+      <span class="p-autocomplete p-component p-inputwrapper p-inputwrapper-filled p-filled">
+        <div class="p-autocomplete-input-multiple" role="group" aria-label="Add a tag values">
+          <div class="p-autocomplete-input-chip">
+            <input
+              class="p-autocomplete-input"
+              role="combobox"
+              aria-label="Add a tag"
+              aria-autocomplete="none"
+              aria-expanded="false"
+              value=""
+            />
+          </div>
+        </div>
+      </span>
+    </div>
+  </baps-chips-input>
+</div>`,
   Default: `<div>
   <span>Skills</span>
   <baps-chips-input>

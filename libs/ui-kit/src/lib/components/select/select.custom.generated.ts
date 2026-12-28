@@ -3,6 +3,38 @@
    then run the script again. */
 
 export const selectCustomSnippets: Record<string, string> = {
+  Example: `<span id="centre-label">Centre</span>
+<baps-select>
+  <div
+    id="baps-id-1-trigger"
+    role="combobox"
+    tabindex="0"
+    aria-labelledby="centre-label"
+    aria-controls="baps-id-1-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="p-select p-component p-inputwrapper"
+  >
+    <span class="p-select-label-container">
+      <span class="p-select-label p-placeholder p-select-label-empty">Choose a centre</span>
+    </span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-select>`,
   Default: `<baps-select>
   <div
     id="baps-id-1-trigger"
@@ -120,6 +152,465 @@ export const selectCustomSnippets: Record<string, string> = {
           fill="currentColor"
         ></path>
       </svg>
+    </span>
+  </div>
+</baps-select>`,
+  Checkmark: `<baps-select>
+  <div
+    id="baps-id-1-trigger"
+    role="combobox"
+    tabindex="0"
+    aria-label="Volunteer"
+    aria-controls="baps-id-1-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="p-select p-component p-inputwrapper p-inputwrapper-filled p-filled"
+  >
+    <span class="p-select-label-container"><span class="p-select-label">Hari Patel</span></span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-select>`,
+  LeadingIcon: `<baps-select>
+  <div
+    id="baps-id-1-trigger"
+    role="combobox"
+    tabindex="0"
+    aria-label="Seva"
+    aria-controls="baps-id-1-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="p-select p-component p-inputwrapper p-inputwrapper-filled p-filled"
+  >
+    <span class="p-select-label-container"><span class="p-select-label">Kitchen seva</span></span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-select>`,
+  AvatarOption: `<baps-select>
+  <div
+    id="baps-id-1-trigger"
+    role="combobox"
+    tabindex="0"
+    aria-label="Volunteer"
+    aria-controls="baps-id-1-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="p-select p-component p-inputwrapper p-inputwrapper-filled p-filled"
+  >
+    <span class="p-select-label-container"><span class="p-select-label">Hari Patel</span></span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-select>`,
+  DotOption: `<baps-select>
+  <div
+    id="baps-id-1-trigger"
+    role="combobox"
+    tabindex="0"
+    aria-label="Volunteer"
+    aria-controls="baps-id-1-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="p-select p-component p-inputwrapper p-inputwrapper-filled p-filled"
+  >
+    <span class="p-select-label-container"><span class="p-select-label">Hari Patel</span></span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-select>`,
+  LabelAndHint: `<div style="display: flex; flex-direction: column; gap: var(--space-1-5)">
+  <span id="lead-label">Mandal lead</span>
+  <baps-select>
+    <div
+      id="baps-id-1-trigger"
+      role="combobox"
+      tabindex="0"
+      aria-labelledby="lead-label lead-hint"
+      aria-controls="baps-id-1-listbox"
+      aria-expanded="false"
+      aria-haspopup="listbox"
+      class="p-select p-component p-inputwrapper"
+    >
+      <span class="p-select-label-container">
+        <span class="p-select-label p-placeholder p-select-label-empty">Select a volunteer</span>
+      </span>
+      <span class="p-select-dropdown" aria-hidden="true">
+        <baps-icon style="--baps-icon-size: 1em">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <path
+                d="M8 10L12 14L16 10"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </span>
+        </baps-icon>
+      </span>
+    </div>
+  </baps-select>
+  <span id="lead-hint">They get the weekly sabha reminders.</span>
+</div>`,
+  Search: `<baps-input-group>
+  <div class="p-inputgroup p-component">
+    <span input-group-leading-control="">
+      <baps-icon aria-hidden="" style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true"></span>
+      </baps-icon>
+    </span>
+    <baps-autocomplete>
+      <div class="p-autocomplete p-component p-inputwrapper" style="position: relative">
+        <input
+          role="combobox"
+          aria-autocomplete="list"
+          aria-label="Search volunteers"
+          aria-expanded="false"
+          autocomplete="off"
+          class="p-autocomplete-input p-component p-inputtext"
+          placeholder="Search"
+          type="text"
+          value=""
+        />
+      </div>
+    </baps-autocomplete>
+    <span input-group-trailing-control=""><kbd class="baps-input-group__shortcut">⌘K</kbd></span>
+  </div>
+</baps-input-group>`,
+  Tags: `<baps-multi-select>
+  <div
+    id="baps-id-1-trigger"
+    role="combobox"
+    tabindex="0"
+    aria-label="Seva areas"
+    aria-controls="baps-id-1-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="p-multiselect p-component p-inputwrapper p-inputwrapper-filled p-filled"
+  >
+    <span class="p-multiselect-label-container">
+      <span class="p-multiselect-label">
+        <span class="p-multiselect-chip-item">
+          <span class="p-chip p-component">
+            <span class="p-chip-label">Kitchen seva</span>
+            <button
+              type="button"
+              class="p-chip-remove-icon baps-selection-clear"
+              aria-label="Remove Kitchen seva"
+            >
+              <baps-icon style="--baps-icon-size: 1em">
+                <span class="baps-icon__glyph" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    focusable="false"
+                  >
+                    <g
+                      transform="translate(-179.000 -6881.000) scale(3.427979)"
+                      stroke-width="0.291717"
+                    >
+                      <path
+                        d="M56.4472 2010.08L55.718 2010.81M55.718 2010.81L54.9887 2011.54M55.718 2010.81L54.9887 2010.08M55.718 2010.81L56.4472 2011.54M58.6351 2010.81C58.6351 2012.42 57.3291 2013.72 55.718 2013.72C54.1069 2013.72 52.8008 2012.42 52.8008 2010.81C52.8008 2009.19 54.1069 2007.89 55.718 2007.89C57.3291 2007.89 58.6351 2009.19 58.6351 2010.81Z"
+                        stroke="currentColor"
+                        stroke-width="0.291717"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </g>
+                  </svg>
+                </span>
+              </baps-icon>
+            </button>
+          </span>
+        </span>
+        <span class="p-multiselect-chip-item">
+          <span class="p-chip p-component">
+            <span class="p-chip-label">Sabha setup</span>
+            <button
+              type="button"
+              class="p-chip-remove-icon baps-selection-clear"
+              aria-label="Remove Sabha setup"
+            >
+              <baps-icon style="--baps-icon-size: 1em">
+                <span class="baps-icon__glyph" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    focusable="false"
+                  >
+                    <g
+                      transform="translate(-179.000 -6881.000) scale(3.427979)"
+                      stroke-width="0.291717"
+                    >
+                      <path
+                        d="M56.4472 2010.08L55.718 2010.81M55.718 2010.81L54.9887 2011.54M55.718 2010.81L54.9887 2010.08M55.718 2010.81L56.4472 2011.54M58.6351 2010.81C58.6351 2012.42 57.3291 2013.72 55.718 2013.72C54.1069 2013.72 52.8008 2012.42 52.8008 2010.81C52.8008 2009.19 54.1069 2007.89 55.718 2007.89C57.3291 2007.89 58.6351 2009.19 58.6351 2010.81Z"
+                        stroke="currentColor"
+                        stroke-width="0.291717"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </g>
+                  </svg>
+                </span>
+              </baps-icon>
+            </button>
+          </span>
+        </span>
+      </span>
+    </span>
+    <span class="p-multiselect-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-multi-select>`,
+  CustomFooter: `<baps-select>
+  <div
+    id="baps-id-1-trigger"
+    role="combobox"
+    tabindex="0"
+    aria-label="Mandal lead"
+    aria-controls="baps-id-1-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="p-select p-component p-inputwrapper"
+  >
+    <span class="p-select-label-container">
+      <span class="p-select-label p-placeholder p-select-label-empty">Select a volunteer</span>
+    </span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-select>`,
+  Sizes: `<baps-select>
+  <div
+    id="baps-id-1-trigger"
+    role="combobox"
+    tabindex="0"
+    aria-label="Small"
+    aria-controls="baps-id-1-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="p-select p-component p-inputwrapper p-inputwrapper-filled p-filled p-select-sm"
+  >
+    <span class="p-select-label-container"><span class="p-select-label">Hari Patel</span></span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-select>
+<baps-select>
+  <div
+    id="baps-id-2-trigger"
+    role="combobox"
+    tabindex="0"
+    aria-label="Default"
+    aria-controls="baps-id-2-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="p-select p-component p-inputwrapper p-inputwrapper-filled p-filled"
+  >
+    <span class="p-select-label-container"><span class="p-select-label">Hari Patel</span></span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-select>
+<baps-select>
+  <div
+    id="baps-id-3-trigger"
+    role="combobox"
+    tabindex="0"
+    aria-label="Large"
+    aria-controls="baps-id-3-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="p-select p-component p-inputwrapper p-inputwrapper-filled p-filled p-select-lg"
+  >
+    <span class="p-select-label-container"><span class="p-select-label">Hari Patel</span></span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-select>`,
+  Disabled: `<baps-select>
+  <div
+    id="baps-id-1-trigger"
+    role="combobox"
+    aria-label="Mandal lead"
+    aria-controls="baps-id-1-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    aria-disabled="true"
+    class="p-select p-component p-inputwrapper p-disabled"
+  >
+    <span class="p-select-label-container">
+      <span class="p-select-label p-placeholder p-select-label-empty">Select a volunteer</span>
+    </span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </div>
+</baps-select>
+<baps-select>
+  <div
+    id="baps-id-2-trigger"
+    role="combobox"
+    aria-label="Sabha coordinator"
+    aria-controls="baps-id-2-listbox"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    aria-disabled="true"
+    class="p-select p-component p-inputwrapper p-inputwrapper-filled p-filled p-disabled"
+  >
+    <span class="p-select-label-container"><span class="p-select-label">Meera Shah</span></span>
+    <span class="p-select-dropdown" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 1em">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <path
+              d="M8 10L12 14L16 10"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </baps-icon>
     </span>
   </div>
 </baps-select>`,

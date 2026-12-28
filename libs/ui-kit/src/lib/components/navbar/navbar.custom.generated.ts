@@ -3,6 +3,65 @@
    then run the script again. */
 
 export const navbarCustomSnippets: Record<string, string> = {
+  Example: `<baps-navbar>
+  <nav class="baps-navbar" aria-label="Main navigation">
+    <div class="baps-navbar__start"><span class="baps-navbar__title">Event planner</span></div>
+    <div class="baps-navbar__center"></div>
+    <div class="baps-navbar__end">
+      <button type="button" aria-label="Notifications">
+        <baps-icon style="--baps-icon-size: 24px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-115.000 -258.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M35.7353 80.8057C35.9264 81.3155 36.442 81.6808 37.0481 81.6808C37.6541 81.6808 38.1697 81.3155 38.3608 80.8057M39.0169 77.8899V78.0955C39.0169 78.3422 39.0873 78.5833 39.2191 78.7886L39.5421 79.2915C39.8372 79.7509 39.612 80.3754 39.0987 80.5206C37.7561 80.9007 36.34 80.9007 34.9974 80.5206C34.4842 80.3754 34.2589 79.7509 34.554 79.2915L34.8771 78.7886C35.0089 78.5833 35.0792 78.3422 35.0792 78.0955V77.8899C35.0792 76.7614 35.9607 75.8465 37.0481 75.8465C38.1354 75.8465 39.0169 76.7614 39.0169 77.8899Z"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+      </button>
+      <span class="baps-avatar-wrap baps-avatar-wrap--m">
+        <span
+          class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+        >
+          PS
+        </span>
+      </span>
+    </div>
+    <button
+      type="button"
+      class="baps-navbar__mobile-button"
+      aria-label="Open menu"
+      aria-expanded="false"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="1"></circle>
+        <circle cx="12" cy="5" r="1"></circle>
+        <circle cx="12" cy="19" r="1"></circle>
+      </svg>
+    </button>
+  </nav>
+</baps-navbar>`,
   SamparkFixedShell: `<baps-navbar class="baps-sampark baps-navbar-fixed baps-navbar-menu-mobile-only">
   <nav class="baps-navbar" aria-label="Main navigation">
     <div class="baps-navbar__start">
@@ -59,6 +118,295 @@ export const navbarCustomSnippets: Record<string, string> = {
         <circle cx="12" cy="19" r="1"></circle>
       </svg>
     </button>
+  </nav>
+</baps-navbar>`,
+  HeaderLinks: `<!-- Markup and styles only: opening, keyboard and focus need your own script. -->
+<baps-navbar class="baps-navbar-has-links">
+  <nav class="baps-navbar" aria-label="Main navigation">
+    <div class="baps-navbar__start"><span class="baps-navbar__title">Mandir</span></div>
+    <div class="baps-navbar__center">
+      <ul class="baps-navbar__links">
+        <li><button type="button" class="baps-navbar__link">Home</button></li>
+        <li>
+          <button
+            type="button"
+            class="baps-navbar__link baps-navbar__link--current"
+            aria-current="page"
+          >
+            Sabha
+          </button>
+        </li>
+        <li><button type="button" class="baps-navbar__link">Seva</button></li>
+        <li><button type="button" class="baps-navbar__link">Events</button></li>
+        <li><button type="button" class="baps-navbar__link">Reports</button></li>
+      </ul>
+    </div>
+    <div class="baps-navbar__end">
+      <input
+        placeholder="Search"
+        aria-label="Search"
+        class="p-inputtext p-component"
+        type="search"
+      />
+      <button
+        type="button"
+        aria-label="Notifications"
+        style="border: medium; background: transparent; color: inherit; cursor: pointer"
+      >
+        <baps-icon style="--baps-icon-size: 24px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-115.000 -258.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M35.7353 80.8057C35.9264 81.3155 36.442 81.6808 37.0481 81.6808C37.6541 81.6808 38.1697 81.3155 38.3608 80.8057M39.0169 77.8899V78.0955C39.0169 78.3422 39.0873 78.5833 39.2191 78.7886L39.5421 79.2915C39.8372 79.7509 39.612 80.3754 39.0987 80.5206C37.7561 80.9007 36.34 80.9007 34.9974 80.5206C34.4842 80.3754 34.2589 79.7509 34.554 79.2915L34.8771 78.7886C35.0089 78.5833 35.0792 78.3422 35.0792 78.0955V77.8899C35.0792 76.7614 35.9607 75.8465 37.0481 75.8465C38.1354 75.8465 39.0169 76.7614 39.0169 77.8899Z"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+      </button>
+      <span class="baps-avatar-wrap baps-avatar-wrap--m">
+        <span
+          class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+        >
+          NP
+        </span>
+      </span>
+    </div>
+    <button
+      type="button"
+      class="baps-navbar__mobile-button"
+      aria-label="Open menu"
+      aria-expanded="false"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="1"></circle>
+        <circle cx="12" cy="5" r="1"></circle>
+        <circle cx="12" cy="19" r="1"></circle>
+      </svg>
+    </button>
+  </nav>
+</baps-navbar>`,
+  DualTierHeader: `<!-- Markup and styles only: opening, keyboard and focus need your own script. -->
+<baps-navbar class="baps-navbar-has-links">
+  <nav class="baps-navbar" aria-label="Main navigation">
+    <div class="baps-navbar__start"><span class="baps-navbar__title">Mandir</span></div>
+    <div class="baps-navbar__center">
+      <ul class="baps-navbar__links">
+        <li><button type="button" class="baps-navbar__link">Home</button></li>
+        <li>
+          <button
+            type="button"
+            class="baps-navbar__link baps-navbar__link--current"
+            aria-current="page"
+          >
+            Sabha
+          </button>
+        </li>
+        <li><button type="button" class="baps-navbar__link">Seva</button></li>
+        <li><button type="button" class="baps-navbar__link">Events</button></li>
+        <li><button type="button" class="baps-navbar__link">Reports</button></li>
+      </ul>
+    </div>
+    <div class="baps-navbar__end">
+      <input
+        placeholder="Search"
+        aria-label="Search"
+        class="p-inputtext p-component"
+        type="search"
+      />
+      <button
+        type="button"
+        aria-label="Notifications"
+        style="border: medium; background: transparent; color: inherit; cursor: pointer"
+      >
+        <baps-icon style="--baps-icon-size: 24px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-115.000 -258.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M35.7353 80.8057C35.9264 81.3155 36.442 81.6808 37.0481 81.6808C37.6541 81.6808 38.1697 81.3155 38.3608 80.8057M39.0169 77.8899V78.0955C39.0169 78.3422 39.0873 78.5833 39.2191 78.7886L39.5421 79.2915C39.8372 79.7509 39.612 80.3754 39.0987 80.5206C37.7561 80.9007 36.34 80.9007 34.9974 80.5206C34.4842 80.3754 34.2589 79.7509 34.554 79.2915L34.8771 78.7886C35.0089 78.5833 35.0792 78.3422 35.0792 78.0955V77.8899C35.0792 76.7614 35.9607 75.8465 37.0481 75.8465C38.1354 75.8465 39.0169 76.7614 39.0169 77.8899Z"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+      </button>
+      <span class="baps-avatar-wrap baps-avatar-wrap--m">
+        <span
+          class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+        >
+          NP
+        </span>
+      </span>
+    </div>
+    <button
+      type="button"
+      class="baps-navbar__mobile-button"
+      aria-label="Open menu"
+      aria-expanded="false"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="1"></circle>
+        <circle cx="12" cy="5" r="1"></circle>
+        <circle cx="12" cy="19" r="1"></circle>
+      </svg>
+    </button>
+  </nav>
+  <nav class="baps-navbar__subnav" aria-label="Sabha pages">
+    <ul class="baps-navbar__links">
+      <li><button type="button" class="baps-navbar__link">This week</button></li>
+      <li>
+        <button
+          type="button"
+          class="baps-navbar__link baps-navbar__link--current"
+          aria-current="page"
+        >
+          Attendance
+        </button>
+      </li>
+      <li><button type="button" class="baps-navbar__link">Speakers</button></li>
+      <li><button type="button" class="baps-navbar__link">Archive</button></li>
+    </ul>
+  </nav>
+</baps-navbar>`,
+  HeaderMobileMenu: `<!-- Markup and styles only: opening, keyboard and focus need your own script. -->
+<baps-navbar class="baps-navbar-has-links">
+  <nav class="baps-navbar" aria-label="Main navigation">
+    <div class="baps-navbar__start"><span class="baps-navbar__title">Mandir</span></div>
+    <div class="baps-navbar__center">
+      <ul class="baps-navbar__links">
+        <li><button type="button" class="baps-navbar__link">Home</button></li>
+        <li><button type="button" class="baps-navbar__link">Sabha</button></li>
+        <li>
+          <button
+            type="button"
+            class="baps-navbar__link baps-navbar__link--current"
+            aria-current="page"
+          >
+            Seva
+          </button>
+        </li>
+        <li><button type="button" class="baps-navbar__link">Events</button></li>
+        <li><button type="button" class="baps-navbar__link">Reports</button></li>
+      </ul>
+    </div>
+    <div class="baps-navbar__end">
+      <input
+        placeholder="Search"
+        aria-label="Search"
+        class="p-inputtext p-component"
+        type="search"
+      />
+      <button
+        type="button"
+        aria-label="Notifications"
+        style="border: medium; background: transparent; color: inherit; cursor: pointer"
+      >
+        <baps-icon style="--baps-icon-size: 24px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-115.000 -258.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M35.7353 80.8057C35.9264 81.3155 36.442 81.6808 37.0481 81.6808C37.6541 81.6808 38.1697 81.3155 38.3608 80.8057M39.0169 77.8899V78.0955C39.0169 78.3422 39.0873 78.5833 39.2191 78.7886L39.5421 79.2915C39.8372 79.7509 39.612 80.3754 39.0987 80.5206C37.7561 80.9007 36.34 80.9007 34.9974 80.5206C34.4842 80.3754 34.2589 79.7509 34.554 79.2915L34.8771 78.7886C35.0089 78.5833 35.0792 78.3422 35.0792 78.0955V77.8899C35.0792 76.7614 35.9607 75.8465 37.0481 75.8465C38.1354 75.8465 39.0169 76.7614 39.0169 77.8899Z"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+      </button>
+      <span class="baps-avatar-wrap baps-avatar-wrap--m">
+        <span
+          class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+        >
+          NP
+        </span>
+      </span>
+    </div>
+    <button
+      type="button"
+      class="baps-navbar__mobile-button"
+      aria-label="Open menu"
+      aria-expanded="false"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="1"></circle>
+        <circle cx="12" cy="5" r="1"></circle>
+        <circle cx="12" cy="19" r="1"></circle>
+      </svg>
+    </button>
+  </nav>
+  <nav class="baps-navbar__subnav" aria-label="Seva pages">
+    <ul class="baps-navbar__links">
+      <li>
+        <button
+          type="button"
+          class="baps-navbar__link baps-navbar__link--current"
+          aria-current="page"
+        >
+          Rota
+        </button>
+      </li>
+      <li><button type="button" class="baps-navbar__link">Volunteers</button></li>
+      <li><button type="button" class="baps-navbar__link">Hours</button></li>
+    </ul>
   </nav>
 </baps-navbar>`,
 };

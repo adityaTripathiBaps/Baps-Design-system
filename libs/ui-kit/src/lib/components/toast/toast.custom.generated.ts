@@ -3,19 +3,498 @@
    then run the script again. */
 
 export const toastCustomSnippets: Record<string, string> = {
-  Default: `<div
-  class="p-toast p-component p-toast-top-right"
-  style="position: fixed; right: 20px; z-index: 1000"
-  data-baps-framework="react"
-></div>`,
-  BottomCenter: `<div
-  class="p-toast p-component p-toast-bottom-center"
-  style="position: fixed; bottom: 20px; z-index: 1000"
-  data-baps-framework="react"
-></div>`,
-  NoDuplicates: `<div
-  class="p-toast p-component p-toast-top-right"
-  style="position: fixed; right: 20px; z-index: 1000"
-  data-baps-framework="react"
-></div>`,
+  IconNotificationDefault: `<baps-notification role="status" class="baps-notification--icon baps-notification--default">
+  <baps-featured-icon
+    class="baps-featured-icon--modern baps-featured-icon--grey baps-featured-icon--md baps-notification__leading"
+  >
+    <span class="baps-featured-icon__glyph" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g transform="translate(-435.000 -6881.000) scale(3.427979)" stroke-width="0.291717">
+              <path
+                d="M130.252 2012.26C130.252 2012.35 130.317 2012.41 130.398 2012.41C130.478 2012.41 130.543 2012.35 130.543 2012.26H130.398H130.252ZM130.543 2010.81C130.543 2010.73 130.478 2010.66 130.398 2010.66C130.317 2010.66 130.252 2010.73 130.252 2010.81H130.398H130.543ZM133.315 2010.81H133.169C133.169 2012.34 131.928 2013.58 130.398 2013.58V2013.72V2013.87C132.089 2013.87 133.461 2012.5 133.461 2010.81H133.315ZM130.398 2013.72V2013.58C128.867 2013.58 127.626 2012.34 127.626 2010.81H127.48H127.335C127.335 2012.5 128.706 2013.87 130.398 2013.87V2013.72ZM127.48 2010.81H127.626C127.626 2009.28 128.867 2008.03 130.398 2008.03V2007.89V2007.74C128.706 2007.74 127.335 2009.11 127.335 2010.81H127.48ZM130.398 2007.89V2008.03C131.928 2008.03 133.169 2009.28 133.169 2010.81H133.315H133.461C133.461 2009.11 132.089 2007.74 130.398 2007.74V2007.89ZM130.398 2012.26H130.543V2010.81H130.398H130.252V2012.26H130.398ZM130.543 2009.79H130.398V2009.93V2010.08C130.559 2010.08 130.689 2009.95 130.689 2009.79H130.543ZM130.398 2009.93V2009.79H130.252H130.106C130.106 2009.95 130.236 2010.08 130.398 2010.08V2009.93ZM130.252 2009.79H130.398V2009.64V2009.49C130.236 2009.49 130.106 2009.62 130.106 2009.79H130.252ZM130.398 2009.64V2009.79H130.543H130.689C130.689 2009.62 130.559 2009.49 130.398 2009.49V2009.64Z"
+                fill="currentColor"
+              ></path>
+            </g>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </baps-featured-icon>
+  <div class="baps-notification__content">
+    <div class="baps-notification__text">
+      <p class="baps-notification__heading">
+        <span class="baps-notification__title">Sabha starts in 15 minutes</span>
+      </p>
+      <p class="baps-notification__description">
+        Sunday sabha begins at 4:00 PM in the main hall. Seating opens at 3:45 PM.
+      </p>
+    </div>
+    <div class="baps-notification__actions">
+      <button type="button" class="baps-notification__link baps-notification__link--gray">
+        Dismiss
+      </button>
+      <button type="button" class="baps-notification__link baps-notification__link--color">
+        View details
+      </button>
+    </div>
+  </div>
+  <button type="button" class="baps-notification__close" aria-label="Close">
+    <baps-icon style="--baps-icon-size: 20px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-563.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+            <path
+              d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+              stroke="currentColor"
+              stroke-width="0.291717"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</baps-notification>`,
+  IconNotificationBrand: `<baps-notification role="status" class="baps-notification--icon baps-notification--brand">
+  <baps-featured-icon
+    class="baps-featured-icon--outline baps-featured-icon--primary baps-featured-icon--md baps-notification__leading"
+  >
+    <span class="baps-featured-icon__glyph" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g transform="translate(-435.000 -6881.000) scale(3.427979)" stroke-width="0.291717">
+              <path
+                d="M130.252 2012.26C130.252 2012.35 130.317 2012.41 130.398 2012.41C130.478 2012.41 130.543 2012.35 130.543 2012.26H130.398H130.252ZM130.543 2010.81C130.543 2010.73 130.478 2010.66 130.398 2010.66C130.317 2010.66 130.252 2010.73 130.252 2010.81H130.398H130.543ZM133.315 2010.81H133.169C133.169 2012.34 131.928 2013.58 130.398 2013.58V2013.72V2013.87C132.089 2013.87 133.461 2012.5 133.461 2010.81H133.315ZM130.398 2013.72V2013.58C128.867 2013.58 127.626 2012.34 127.626 2010.81H127.48H127.335C127.335 2012.5 128.706 2013.87 130.398 2013.87V2013.72ZM127.48 2010.81H127.626C127.626 2009.28 128.867 2008.03 130.398 2008.03V2007.89V2007.74C128.706 2007.74 127.335 2009.11 127.335 2010.81H127.48ZM130.398 2007.89V2008.03C131.928 2008.03 133.169 2009.28 133.169 2010.81H133.315H133.461C133.461 2009.11 132.089 2007.74 130.398 2007.74V2007.89ZM130.398 2012.26H130.543V2010.81H130.398H130.252V2012.26H130.398ZM130.543 2009.79H130.398V2009.93V2010.08C130.559 2010.08 130.689 2009.95 130.689 2009.79H130.543ZM130.398 2009.93V2009.79H130.252H130.106C130.106 2009.95 130.236 2010.08 130.398 2010.08V2009.93ZM130.252 2009.79H130.398V2009.64V2009.49C130.236 2009.49 130.106 2009.62 130.106 2009.79H130.252ZM130.398 2009.64V2009.79H130.543H130.689C130.689 2009.62 130.559 2009.49 130.398 2009.49V2009.64Z"
+                fill="currentColor"
+              ></path>
+            </g>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </baps-featured-icon>
+  <div class="baps-notification__content">
+    <div class="baps-notification__text">
+      <p class="baps-notification__heading">
+        <span class="baps-notification__title">New event published</span>
+      </p>
+      <p class="baps-notification__description">
+        Diwali annakut, 8 November, is now open for volunteer sign-up.
+      </p>
+    </div>
+    <div class="baps-notification__actions">
+      <button type="button" class="baps-notification__link baps-notification__link--gray">
+        Dismiss
+      </button>
+      <button type="button" class="baps-notification__link baps-notification__link--color">
+        Sign up
+      </button>
+    </div>
+  </div>
+  <button type="button" class="baps-notification__close" aria-label="Close">
+    <baps-icon style="--baps-icon-size: 20px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-563.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+            <path
+              d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+              stroke="currentColor"
+              stroke-width="0.291717"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</baps-notification>`,
+  IconNotificationGray: `<baps-notification role="status" class="baps-notification--icon baps-notification--gray">
+  <baps-featured-icon
+    class="baps-featured-icon--outline baps-featured-icon--grey baps-featured-icon--md baps-notification__leading"
+  >
+    <span class="baps-featured-icon__glyph" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g transform="translate(-435.000 -6881.000) scale(3.427979)" stroke-width="0.291717">
+              <path
+                d="M130.252 2012.26C130.252 2012.35 130.317 2012.41 130.398 2012.41C130.478 2012.41 130.543 2012.35 130.543 2012.26H130.398H130.252ZM130.543 2010.81C130.543 2010.73 130.478 2010.66 130.398 2010.66C130.317 2010.66 130.252 2010.73 130.252 2010.81H130.398H130.543ZM133.315 2010.81H133.169C133.169 2012.34 131.928 2013.58 130.398 2013.58V2013.72V2013.87C132.089 2013.87 133.461 2012.5 133.461 2010.81H133.315ZM130.398 2013.72V2013.58C128.867 2013.58 127.626 2012.34 127.626 2010.81H127.48H127.335C127.335 2012.5 128.706 2013.87 130.398 2013.87V2013.72ZM127.48 2010.81H127.626C127.626 2009.28 128.867 2008.03 130.398 2008.03V2007.89V2007.74C128.706 2007.74 127.335 2009.11 127.335 2010.81H127.48ZM130.398 2007.89V2008.03C131.928 2008.03 133.169 2009.28 133.169 2010.81H133.315H133.461C133.461 2009.11 132.089 2007.74 130.398 2007.74V2007.89ZM130.398 2012.26H130.543V2010.81H130.398H130.252V2012.26H130.398ZM130.543 2009.79H130.398V2009.93V2010.08C130.559 2010.08 130.689 2009.95 130.689 2009.79H130.543ZM130.398 2009.93V2009.79H130.252H130.106C130.106 2009.95 130.236 2010.08 130.398 2010.08V2009.93ZM130.252 2009.79H130.398V2009.64V2009.49C130.236 2009.49 130.106 2009.62 130.106 2009.79H130.252ZM130.398 2009.64V2009.79H130.543H130.689C130.689 2009.62 130.559 2009.49 130.398 2009.49V2009.64Z"
+                fill="currentColor"
+              ></path>
+            </g>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </baps-featured-icon>
+  <div class="baps-notification__content">
+    <div class="baps-notification__text">
+      <p class="baps-notification__heading">
+        <span class="baps-notification__title">Roster updated</span>
+      </p>
+      <p class="baps-notification__description">
+        The parking seva roster for this weekend changed. Check your shift.
+      </p>
+    </div>
+    <div class="baps-notification__actions">
+      <button type="button" class="baps-notification__link baps-notification__link--gray">
+        Dismiss
+      </button>
+      <button type="button" class="baps-notification__link baps-notification__link--color">
+        View roster
+      </button>
+    </div>
+  </div>
+  <button type="button" class="baps-notification__close" aria-label="Close">
+    <baps-icon style="--baps-icon-size: 20px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-563.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+            <path
+              d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+              stroke="currentColor"
+              stroke-width="0.291717"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</baps-notification>`,
+  IconNotificationError: `<baps-notification role="alert" class="baps-notification--icon baps-notification--error">
+  <baps-featured-icon
+    class="baps-featured-icon--outline baps-featured-icon--error baps-featured-icon--md baps-notification__leading"
+  >
+    <span class="baps-featured-icon__glyph" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g transform="translate(-371.000 -6881.000) scale(3.427979)" stroke-width="0.291717">
+              <path
+                d="M111.874 2009.35C111.874 2009.27 111.808 2009.2 111.728 2009.2C111.647 2009.2 111.582 2009.27 111.582 2009.35H111.728H111.874ZM111.582 2010.81C111.582 2010.89 111.647 2010.95 111.728 2010.95C111.808 2010.95 111.874 2010.89 111.874 2010.81H111.728H111.582ZM114.645 2010.81H114.499C114.499 2012.34 113.258 2013.58 111.728 2013.58V2013.72V2013.87C113.419 2013.87 114.791 2012.5 114.791 2010.81H114.645ZM111.728 2013.72V2013.58C110.197 2013.58 108.956 2012.34 108.956 2010.81H108.81H108.665C108.665 2012.5 110.036 2013.87 111.728 2013.87V2013.72ZM108.81 2010.81H108.956C108.956 2009.28 110.197 2008.03 111.728 2008.03V2007.89V2007.74C110.036 2007.74 108.665 2009.11 108.665 2010.81H108.81ZM111.728 2007.89V2008.03C113.258 2008.03 114.499 2009.28 114.499 2010.81H114.645H114.791C114.791 2009.11 113.419 2007.74 111.728 2007.74V2007.89ZM111.728 2009.35H111.582V2010.81H111.728H111.874V2009.35H111.728ZM111.874 2011.83H111.728V2011.97V2012.12C111.889 2012.12 112.019 2011.99 112.019 2011.83H111.874ZM111.728 2011.97V2011.83H111.582H111.436C111.436 2011.99 111.567 2012.12 111.728 2012.12V2011.97ZM111.582 2011.83H111.728V2011.68V2011.54C111.567 2011.54 111.436 2011.67 111.436 2011.83H111.582ZM111.728 2011.68V2011.83H111.874H112.019C112.019 2011.67 111.889 2011.54 111.728 2011.54V2011.68Z"
+                fill="currentColor"
+              ></path>
+            </g>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </baps-featured-icon>
+  <div class="baps-notification__content">
+    <div class="baps-notification__text">
+      <p class="baps-notification__heading">
+        <span class="baps-notification__title">Could not save attendance</span>
+      </p>
+      <p class="baps-notification__description">
+        The server did not respond. Your marks are kept on this device; try again.
+      </p>
+    </div>
+    <div class="baps-notification__actions">
+      <button type="button" class="baps-notification__link baps-notification__link--gray">
+        Dismiss
+      </button>
+      <button type="button" class="baps-notification__link baps-notification__link--color">
+        Try again
+      </button>
+    </div>
+  </div>
+  <button type="button" class="baps-notification__close" aria-label="Close">
+    <baps-icon style="--baps-icon-size: 20px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-563.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+            <path
+              d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+              stroke="currentColor"
+              stroke-width="0.291717"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</baps-notification>`,
+  IconNotificationWarning: `<baps-notification role="status" class="baps-notification--icon baps-notification--warning">
+  <baps-featured-icon
+    class="baps-featured-icon--outline baps-featured-icon--warning baps-featured-icon--md baps-notification__leading"
+  >
+    <span class="baps-featured-icon__glyph" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g transform="translate(-371.000 -6881.000) scale(3.427979)" stroke-width="0.291717">
+              <path
+                d="M111.874 2009.35C111.874 2009.27 111.808 2009.2 111.728 2009.2C111.647 2009.2 111.582 2009.27 111.582 2009.35H111.728H111.874ZM111.582 2010.81C111.582 2010.89 111.647 2010.95 111.728 2010.95C111.808 2010.95 111.874 2010.89 111.874 2010.81H111.728H111.582ZM114.645 2010.81H114.499C114.499 2012.34 113.258 2013.58 111.728 2013.58V2013.72V2013.87C113.419 2013.87 114.791 2012.5 114.791 2010.81H114.645ZM111.728 2013.72V2013.58C110.197 2013.58 108.956 2012.34 108.956 2010.81H108.81H108.665C108.665 2012.5 110.036 2013.87 111.728 2013.87V2013.72ZM108.81 2010.81H108.956C108.956 2009.28 110.197 2008.03 111.728 2008.03V2007.89V2007.74C110.036 2007.74 108.665 2009.11 108.665 2010.81H108.81ZM111.728 2007.89V2008.03C113.258 2008.03 114.499 2009.28 114.499 2010.81H114.645H114.791C114.791 2009.11 113.419 2007.74 111.728 2007.74V2007.89ZM111.728 2009.35H111.582V2010.81H111.728H111.874V2009.35H111.728ZM111.874 2011.83H111.728V2011.97V2012.12C111.889 2012.12 112.019 2011.99 112.019 2011.83H111.874ZM111.728 2011.97V2011.83H111.582H111.436C111.436 2011.99 111.567 2012.12 111.728 2012.12V2011.97ZM111.582 2011.83H111.728V2011.68V2011.54C111.567 2011.54 111.436 2011.67 111.436 2011.83H111.582ZM111.728 2011.68V2011.83H111.874H112.019C112.019 2011.67 111.889 2011.54 111.728 2011.54V2011.68Z"
+                fill="currentColor"
+              ></path>
+            </g>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </baps-featured-icon>
+  <div class="baps-notification__content">
+    <div class="baps-notification__text">
+      <p class="baps-notification__heading">
+        <span class="baps-notification__title">Storage almost full</span>
+      </p>
+      <p class="baps-notification__description">
+        The centre photo library is 90% full. Archive old albums to free space.
+      </p>
+    </div>
+    <div class="baps-notification__actions">
+      <button type="button" class="baps-notification__link baps-notification__link--gray">
+        Dismiss
+      </button>
+      <button type="button" class="baps-notification__link baps-notification__link--color">
+        Manage storage
+      </button>
+    </div>
+  </div>
+  <button type="button" class="baps-notification__close" aria-label="Close">
+    <baps-icon style="--baps-icon-size: 20px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-563.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+            <path
+              d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+              stroke="currentColor"
+              stroke-width="0.291717"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</baps-notification>`,
+  IconNotificationSuccess: `<baps-notification role="status" class="baps-notification--icon baps-notification--success">
+  <baps-featured-icon
+    class="baps-featured-icon--outline baps-featured-icon--success baps-featured-icon--md baps-notification__leading"
+  >
+    <span class="baps-featured-icon__glyph" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g transform="translate(-115.000 -6881.000) scale(3.427979)" stroke-width="0.291717">
+              <path
+                d="M36.0271 2010.95L36.6105 2011.54L38.0691 2010.08M39.9652 2010.81C39.9652 2012.42 38.6592 2013.72 37.0481 2013.72C35.437 2013.72 34.1309 2012.42 34.1309 2010.81C34.1309 2009.19 35.437 2007.89 37.0481 2007.89C38.6592 2007.89 39.9652 2009.19 39.9652 2010.81Z"
+                stroke="currentColor"
+                stroke-width="0.291717"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </g>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </baps-featured-icon>
+  <div class="baps-notification__content">
+    <div class="baps-notification__text">
+      <p class="baps-notification__heading">
+        <span class="baps-notification__title">Registration confirmed</span>
+      </p>
+      <p class="baps-notification__description">
+        Nilesh is on the parking team for Diwali, 8 November at 4:00 PM.
+      </p>
+    </div>
+    <div class="baps-notification__actions">
+      <button type="button" class="baps-notification__link baps-notification__link--gray">
+        Dismiss
+      </button>
+      <button type="button" class="baps-notification__link baps-notification__link--color">
+        View details
+      </button>
+    </div>
+  </div>
+  <button type="button" class="baps-notification__close" aria-label="Close">
+    <baps-icon style="--baps-icon-size: 20px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-563.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+            <path
+              d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+              stroke="currentColor"
+              stroke-width="0.291717"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</baps-notification>`,
+  ProgressNotification: `<baps-notification role="status" class="baps-notification--icon baps-notification--brand">
+  <baps-featured-icon
+    class="baps-featured-icon--outline baps-featured-icon--primary baps-featured-icon--md baps-notification__leading"
+  >
+    <span class="baps-featured-icon__glyph" aria-hidden="true">
+      <baps-icon style="--baps-icon-size: 20px">
+        <span class="baps-icon__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <g transform="translate(-563.000 -11302.000) scale(3.427979)" stroke-width="0.291717">
+              <path
+                d="M166.07 3302.53C165.38 3302.53 164.82 3301.98 164.82 3301.29C164.82 3300.61 165.38 3300.06 166.07 3300.06C166.153 3300.06 166.234 3300.07 166.313 3300.08M169.342 3302.49C170.092 3302.33 170.655 3301.67 170.655 3300.88C170.655 3300.16 170.186 3299.55 169.533 3299.32C169.362 3299.27 169.179 3299.23 168.988 3299.23C168.793 3299.23 168.606 3299.27 168.432 3299.33M166.313 3300.08C166.246 3299.9 166.209 3299.71 166.209 3299.51C166.209 3298.6 166.956 3297.86 167.876 3297.86C168.734 3297.86 169.44 3298.5 169.533 3299.32M166.313 3300.08C166.477 3300.11 166.63 3300.18 166.765 3300.27M167.737 3301.65V3303.4M167.154 3302.24L167.737 3301.65L168.321 3302.24"
+                stroke="currentColor"
+                stroke-width="0.291717"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </g>
+          </svg>
+        </span>
+      </baps-icon>
+    </span>
+  </baps-featured-icon>
+  <div class="baps-notification__content">
+    <div class="baps-notification__text">
+      <p class="baps-notification__heading">
+        <span class="baps-notification__title">Uploading shibir photos</span>
+      </p>
+      <p class="baps-notification__description">
+        12 of 30 photos from the Yuva shibir are uploaded to the centre album.
+      </p>
+    </div>
+    <baps-progressbar
+      aria-label="Uploading shibir photos"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="40"
+      class="baps-progressbar--detailed baps-notification__progress"
+    >
+      <div class="p-progressbar p-component p-progressbar-determinate" aria-hidden="true">
+        <div class="p-progressbar-value" style="width: 40%"></div>
+      </div>
+      <span class="baps-progressbar__caption" aria-hidden="true">40% uploaded...</span>
+    </baps-progressbar>
+    <div class="baps-notification__actions">
+      <button type="button" class="baps-notification__link baps-notification__link--gray">
+        Cancel
+      </button>
+      <button type="button" class="baps-notification__link baps-notification__link--color">
+        Upload more
+      </button>
+    </div>
+  </div>
+  <button type="button" class="baps-notification__close" aria-label="Close">
+    <baps-icon style="--baps-icon-size: 20px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-563.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+            <path
+              d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+              stroke="currentColor"
+              stroke-width="0.291717"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</baps-notification>`,
+  ImageNotification: `<baps-notification role="status" class="baps-notification--image baps-notification--default">
+  <img class="baps-notification__image" alt="" src="/images/janmashtami.jpg" />
+  <div class="baps-notification__content">
+    <div class="baps-notification__text">
+      <p class="baps-notification__heading">
+        <span class="baps-notification__title">Festival album is live</span>
+        <span class="baps-notification__time">2 mins ago</span>
+      </p>
+      <p class="baps-notification__description">
+        Photos from the Janmashtami celebration are ready to view and share.
+      </p>
+    </div>
+    <div class="baps-notification__actions">
+      <button type="button" class="baps-notification__link baps-notification__link--gray">
+        Dismiss
+      </button>
+      <button type="button" class="baps-notification__link baps-notification__link--color">
+        View album
+      </button>
+    </div>
+  </div>
+  <button type="button" class="baps-notification__close" aria-label="Close">
+    <baps-icon style="--baps-icon-size: 20px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-563.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+            <path
+              d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+              stroke="currentColor"
+              stroke-width="0.291717"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</baps-notification>`,
+  AvatarNotification: `<baps-notification role="status" class="baps-notification--avatar baps-notification--default">
+  <span
+    class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot baps-notification__leading"
+  >
+    <span
+      class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <img alt="Amita Patel" src="/images/amita.jpg" />
+    </span>
+    <span class="baps-avatar-wrap__markers" aria-hidden="true">
+      <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--online"></span>
+    </span>
+    <span class="baps-avatar-wrap__sr">Online</span>
+  </span>
+  <div class="baps-notification__content">
+    <div class="baps-notification__text">
+      <p class="baps-notification__heading">
+        <span class="baps-notification__title">Amita Patel</span>
+        <span class="baps-notification__time">2 mins ago</span>
+      </p>
+      <p class="baps-notification__description">
+        Shared the bal mandal lesson plan for 18 May with you.
+      </p>
+    </div>
+    <div class="baps-notification__actions">
+      <button type="button" class="baps-notification__link baps-notification__link--gray">
+        Dismiss
+      </button>
+      <button type="button" class="baps-notification__link baps-notification__link--color">
+        Open plan
+      </button>
+    </div>
+  </div>
+  <button type="button" class="baps-notification__close" aria-label="Close">
+    <baps-icon style="--baps-icon-size: 20px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-563.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+            <path
+              d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+              stroke="currentColor"
+              stroke-width="0.291717"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</baps-notification>`,
 };

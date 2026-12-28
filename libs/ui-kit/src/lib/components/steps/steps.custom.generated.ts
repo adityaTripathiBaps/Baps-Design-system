@@ -3,6 +3,30 @@
    then run the script again. */
 
 export const stepsCustomSnippets: Record<string, string> = {
+  Example: `<baps-steps>
+  <nav aria-label="Volunteer sign-up progress" class="p-steps p-component p-readonly">
+    <ul class="p-steps-list">
+      <li class="p-steps-item p-disabled">
+        <a role="link" class="p-steps-item-link" tabindex="-1" aria-disabled="true">
+          <span class="p-steps-item-number">1</span>
+          <span class="p-steps-item-label">Your details</span>
+        </a>
+      </li>
+      <li aria-current="step" class="p-steps-item p-steps-item-active">
+        <a role="link" class="p-steps-item-link" tabindex="0" aria-disabled="false">
+          <span class="p-steps-item-number">2</span>
+          <span class="p-steps-item-label">Choose seva</span>
+        </a>
+      </li>
+      <li class="p-steps-item p-disabled">
+        <a role="link" class="p-steps-item-link" tabindex="-1" aria-disabled="true">
+          <span class="p-steps-item-number">3</span>
+          <span class="p-steps-item-label">Confirm</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</baps-steps>`,
   Playground: `<baps-steps>
   <nav aria-label="Booking progress" class="p-steps p-component p-readonly">
     <ul class="p-steps-list">

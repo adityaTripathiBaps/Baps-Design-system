@@ -64,6 +64,92 @@ export const inputOtpCustomSnippets: Record<string, string> = {
     />
   </div>
 </baps-input-otp>`,
+  Example: `<div style="display: flex; flex-direction: column; gap: 8px">
+  <label for="otp-example">Enter the code sent to +91 98765 43210</label>
+  <baps-input-otp>
+    <div class="p-component p-inputotp">
+      <input
+        id="otp-example"
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="4"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        aria-label="Digit 1 of 4"
+        type="text"
+        value=""
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 2 of 4"
+        type="text"
+        value=""
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 3 of 4"
+        type="text"
+        value=""
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 4 of 4"
+        type="text"
+        value=""
+      />
+    </div>
+  </baps-input-otp>
+</div>`,
+  Sizes: `<label for="otp-md">Enter the code sent to +91 98765 43210</label>
+<baps-input-otp class="baps-input-otp--md">
+  <div class="p-component p-inputotp">
+    <input
+      id="otp-md"
+      class="p-inputotp-input p-component p-inputtext"
+      maxlength="4"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      aria-label="Digit 1 of 4"
+      type="text"
+      value=""
+    />
+    <input
+      class="p-inputotp-input p-component p-inputtext"
+      maxlength="1"
+      inputmode="numeric"
+      autocomplete="off"
+      aria-label="Digit 2 of 4"
+      type="text"
+      value=""
+    />
+    <input
+      class="p-inputotp-input p-component p-inputtext"
+      maxlength="1"
+      inputmode="numeric"
+      autocomplete="off"
+      aria-label="Digit 3 of 4"
+      type="text"
+      value=""
+    />
+    <input
+      class="p-inputotp-input p-component p-inputtext"
+      maxlength="1"
+      inputmode="numeric"
+      autocomplete="off"
+      aria-label="Digit 4 of 4"
+      type="text"
+      value=""
+    />
+  </div>
+</baps-input-otp>`,
   SamparkStates: `<div class="baps-ds-sampark">
   <div class="field">
     <label for="otp">Verification code</label>
@@ -110,5 +196,148 @@ export const inputOtpCustomSnippets: Record<string, string> = {
     </baps-input-otp>
     <small class="input-hint">This is a hint text to help user.</small>
   </div>
+</div>`,
+  FourDigits: `<div style="display: flex; flex-direction: column; gap: var(--space-1-5)">
+  <label for="otp-fourdigits">Check-in code</label>
+  <baps-input-otp class="baps-input-otp--md">
+    <div class="p-component p-inputotp">
+      <input
+        id="otp-fourdigits"
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="4"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        aria-label="Digit 1 of 4"
+        type="text"
+        value=""
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 2 of 4"
+        type="text"
+        value=""
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 3 of 4"
+        type="text"
+        value=""
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 4 of 4"
+        type="text"
+        value=""
+      />
+    </div>
+  </baps-input-otp>
+  <small class="input-hint">The 4-digit code on your sabha pass.</small>
+</div>`,
+  Disabled: `<div style="display: flex; flex-direction: column; gap: var(--space-1-5)">
+  <label for="otp-disabled">Check-in code</label>
+  <baps-input-otp class="baps-input-otp--md">
+    <div class="p-component p-inputotp">
+      <input
+        id="otp-disabled"
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="4"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        aria-label="Digit 1 of 4"
+        disabled=""
+        type="text"
+        value="2"
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 2 of 4"
+        disabled=""
+        type="text"
+        value="4"
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 3 of 4"
+        disabled=""
+        type="text"
+        value="6"
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 4 of 4"
+        disabled=""
+        type="text"
+        value="8"
+      />
+    </div>
+  </baps-input-otp>
+  <small class="input-hint">Check-in has closed for this sabha.</small>
+</div>`,
+  Invalid: `<div style="display: flex; flex-direction: column; gap: var(--space-1-5)">
+  <label for="otp-invalid">Check-in code</label>
+  <baps-input-otp class="baps-input-otp--md">
+    <div class="p-component p-inputotp">
+      <input
+        id="otp-invalid"
+        class="p-inputotp-input p-component p-inputtext p-invalid"
+        maxlength="4"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        aria-label="Digit 1 of 4"
+        aria-invalid="true"
+        type="text"
+        value="1"
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext p-invalid"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 2 of 4"
+        aria-invalid="true"
+        type="text"
+        value="3"
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext p-invalid"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 3 of 4"
+        aria-invalid="true"
+        type="text"
+        value="5"
+      />
+      <input
+        class="p-inputotp-input p-component p-inputtext p-invalid"
+        maxlength="1"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-label="Digit 4 of 4"
+        aria-invalid="true"
+        type="text"
+        value="7"
+      />
+    </div>
+  </baps-input-otp>
+  <small class="input-hint p-error">This code does not match your sabha pass.</small>
 </div>`,
 };

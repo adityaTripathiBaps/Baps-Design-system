@@ -3,6 +3,26 @@
    then run the script again. */
 
 export const segmentedCustomSnippets: Record<string, string> = {
+  Example: `<span id="shift-label">Preferred shift</span>
+<baps-segmented>
+  <div role="group" aria-labelledby="shift-label" class="p-selectbutton p-component">
+    <button
+      type="button"
+      aria-pressed="true"
+      class="p-togglebutton p-component p-togglebutton-checked"
+    >
+      <span class="p-togglebutton-content"><span class="p-togglebutton-label">Morning</span></span>
+    </button>
+    <button type="button" aria-pressed="false" class="p-togglebutton p-component">
+      <span class="p-togglebutton-content">
+        <span class="p-togglebutton-label">Afternoon</span>
+      </span>
+    </button>
+    <button type="button" aria-pressed="false" class="p-togglebutton p-component">
+      <span class="p-togglebutton-content"><span class="p-togglebutton-label">Evening</span></span>
+    </button>
+  </div>
+</baps-segmented>`,
   Default: `<baps-segmented>
   <div role="group" aria-label="View" class="p-selectbutton p-component">
     <button

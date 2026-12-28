@@ -3,6 +3,32 @@
    then run the script again. */
 
 export const dataViewCustomSnippets: Record<string, string> = {
+  Example: `<baps-data-view>
+  <div class="p-dataview p-component p-dataview-list">
+    <div class="p-dataview-header"><strong>Open shifts · Diwali, 8 November</strong></div>
+    <div class="p-dataview-content">
+      <div>
+        <strong>Parking</strong>
+        <span>Starts 4:00 PM</span>
+        <span class="baps-tag baps-tag--success">
+          <span class="baps-tag__label">6 spots left</span>
+        </span>
+      </div>
+      <div>
+        <strong>Annakut setup</strong>
+        <span>Starts 5:30 PM</span>
+        <span class="baps-tag baps-tag--success">
+          <span class="baps-tag__label">2 spots left</span>
+        </span>
+      </div>
+      <div>
+        <strong>Shoe stand</strong>
+        <span>Starts 6:00 PM</span>
+        <span class="baps-tag baps-tag--secondary"><span class="baps-tag__label">Full</span></span>
+      </div>
+    </div>
+  </div>
+</baps-data-view>`,
   Basic: `<baps-data-view>
   <div class="p-dataview p-component p-dataview-list">
     <div class="p-dataview-content">

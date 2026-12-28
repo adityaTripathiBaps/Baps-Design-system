@@ -747,6 +747,39 @@ export const avatarCustomSnippets: Record<string, string> = {
     </span>
   </span>
 </div>`,
+  Example: `<div style="display: flex; gap: 12px; align-items: center">
+  <div aria-label="Logistics team" role="group" class="baps-avatar-group baps-avatar-group--m">
+    <span class="baps-avatar-wrap baps-avatar-wrap--m">
+      <span
+        class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        NP
+      </span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--m">
+      <span
+        class="baps-avatar-html baps-avatar-html--m baps-avatar-html--secondary baps-avatar-html--circle"
+      >
+        PS
+      </span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--m">
+      <span
+        class="baps-avatar-html baps-avatar-html--m baps-avatar-html--success baps-avatar-html--circle"
+      >
+        KD
+      </span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--m">
+      <span
+        class="baps-avatar-html baps-avatar-html--m baps-avatar-html--secondary baps-avatar-html--circle"
+      >
+        +4
+      </span>
+    </span>
+  </div>
+  <span>Logistics team · 7 volunteers</span>
+</div>`,
   Shapes: `<div style="display: flex; gap: 16px; align-items: center">
   <span class="baps-avatar-wrap baps-avatar-wrap--l">
     <span
@@ -1026,6 +1059,619 @@ export const avatarCustomSnippets: Record<string, string> = {
   <span class="baps-avatar-wrap baps-avatar-wrap--m">
     <span class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-sampark">
       +3
+    </span>
+  </span>
+</div>`,
+  OnlineIndicator: `<div style="display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; gap: 16px; align-items: center">
+    <span class="baps-avatar-wrap baps-avatar-wrap--xs baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--xs baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        NP
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--online"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Online</span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        NP
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--online"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Online</span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        NP
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--online"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Online</span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--l baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--l baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        NP
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--online"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Online</span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--xl baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--xl baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        NP
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--online"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Online</span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--2xl baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--2xl baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        NP
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--online"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Online</span>
+    </span>
+  </div>
+  <div style="display: flex; gap: 16px; align-items: center">
+    <span class="baps-avatar-wrap baps-avatar-wrap--xs baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--xs baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        RS
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--offline"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Offline</span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        RS
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--offline"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Offline</span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        RS
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--offline"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Offline</span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--l baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--l baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        RS
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--offline"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Offline</span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--xl baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--xl baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        RS
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--offline"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Offline</span>
+    </span>
+    <span class="baps-avatar-wrap baps-avatar-wrap--2xl baps-avatar-wrap--dot">
+      <span
+        class="baps-avatar-html baps-avatar-html--2xl baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        RS
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--offline"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Offline</span>
+    </span>
+  </div>
+</div>`,
+  CompanyBadge: `<div style="display: flex; gap: 16px; align-items: center">
+  <span class="baps-avatar-wrap baps-avatar-wrap--xs">
+    <span
+      class="baps-avatar-html baps-avatar-html--xs baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <img class="baps-avatar-wrap__company" alt="" src="/favicon.svg" />
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--s">
+    <span
+      class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <img class="baps-avatar-wrap__company" alt="" src="/favicon.svg" />
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--m">
+    <span
+      class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <img class="baps-avatar-wrap__company" alt="" src="/favicon.svg" />
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--l">
+    <span
+      class="baps-avatar-html baps-avatar-html--l baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <img class="baps-avatar-wrap__company" alt="" src="/favicon.svg" />
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--xl">
+    <span
+      class="baps-avatar-html baps-avatar-html--xl baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <img class="baps-avatar-wrap__company" alt="" src="/favicon.svg" />
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--2xl">
+    <span
+      class="baps-avatar-html baps-avatar-html--2xl baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <img class="baps-avatar-wrap__company" alt="" src="/favicon.svg" />
+  </span>
+</div>`,
+  Focused: `<button
+  type="button"
+  aria-label="Open Nilesh Patel's profile"
+  style="border: 0px; padding: 4px; background: none; border-radius: 999px; cursor: pointer"
+>
+  <span class="baps-avatar-wrap baps-avatar-wrap--l baps-avatar-wrap--dot" aria-hidden="true">
+    <span
+      class="baps-avatar-html baps-avatar-html--l baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <span class="baps-avatar-wrap__markers" aria-hidden="true">
+      <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--online"></span>
+    </span>
+    <span class="baps-avatar-wrap__sr">Online</span>
+  </span>
+</button>`,
+  ProfilePhoto: `<div style="display: flex; gap: 24px; align-items: center">
+  <span class="baps-avatar-wrap baps-avatar-wrap--profile-md">
+    <span
+      class="baps-avatar-html baps-avatar-html--profile-md baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--profile-lg">
+    <span
+      class="baps-avatar-html baps-avatar-html--profile-lg baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--profile-md">
+    <span
+      class="baps-avatar-html baps-avatar-html--profile-md baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <img
+        alt="Amy Elsner"
+        src="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+      />
+    </span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--profile-lg">
+    <span
+      class="baps-avatar-html baps-avatar-html--profile-lg baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <img
+        alt="Amy Elsner"
+        src="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+      />
+    </span>
+  </span>
+</div>`,
+  Placeholder: `<div style="display: flex; gap: 16px; align-items: center">
+  <span class="baps-avatar-wrap baps-avatar-wrap--m" role="img" aria-label="Guest">
+    <span
+      class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <span class="baps-avatar-html__icon" aria-hidden="true">
+        <svg
+          class="baps-avatar-html__placeholder"
+          viewBox="0 0 24 24"
+          fill="none"
+          focusable="false"
+        >
+          <g
+            transform="translate(-115.000 -3019.000) scale(3.427979)"
+            stroke-width="0.291717"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M38.2149 882.445C38.2149 883.089 37.6925 883.611 37.0481 883.611C36.4036 883.611 35.8812 883.089 35.8812 882.445C35.8812 881.8 36.4036 881.278 37.0481 881.278C37.6925 881.278 38.2149 881.8 38.2149 882.445Z"
+            ></path>
+            <path
+              d="M39.3818 885.799C39.3818 886.524 39.3818 887.112 37.0481 887.112C34.7143 887.112 34.7143 886.524 34.7143 885.799C34.7143 885.074 35.7592 884.487 37.0481 884.487C38.337 884.487 39.3818 885.074 39.3818 885.799Z"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--l" role="img" aria-label="Guest">
+    <span
+      class="baps-avatar-html baps-avatar-html--l baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <span class="baps-avatar-html__icon" aria-hidden="true">
+        <svg
+          class="baps-avatar-html__placeholder"
+          viewBox="0 0 24 24"
+          fill="none"
+          focusable="false"
+        >
+          <g
+            transform="translate(-115.000 -3019.000) scale(3.427979)"
+            stroke-width="0.291717"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M38.2149 882.445C38.2149 883.089 37.6925 883.611 37.0481 883.611C36.4036 883.611 35.8812 883.089 35.8812 882.445C35.8812 881.8 36.4036 881.278 37.0481 881.278C37.6925 881.278 38.2149 881.8 38.2149 882.445Z"
+            ></path>
+            <path
+              d="M39.3818 885.799C39.3818 886.524 39.3818 887.112 37.0481 887.112C34.7143 887.112 34.7143 886.524 34.7143 885.799C34.7143 885.074 35.7592 884.487 37.0481 884.487C38.337 884.487 39.3818 885.074 39.3818 885.799Z"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </span>
+  </span>
+  <span
+    class="baps-avatar-wrap baps-avatar-wrap--l"
+    role="img"
+    aria-label="Mandal with no logo yet"
+  >
+    <span
+      class="baps-avatar-html baps-avatar-html--l baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <span class="baps-avatar-html__icon" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 21h18"></path>
+          <path d="M5 21V10l7-5 7 5v11"></path>
+          <path d="M10 21v-5h4v5"></path>
+        </svg>
+      </span>
+    </span>
+  </span>
+</div>`,
+  Verified: `<div style="display: flex; gap: 16px; align-items: center">
+  <span class="baps-avatar-wrap baps-avatar-wrap--xs">
+    <span
+      class="baps-avatar-html baps-avatar-html--xs baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <svg
+      class="baps-avatar-wrap__verified"
+      viewBox="0 0 10 10"
+      focusable="false"
+      aria-hidden="true"
+    >
+      <path
+        class="baps-avatar-wrap__verified-badge"
+        d="M5.00 0.00L5.48 0.14L5.90 0.49L6.25 0.87L6.61 1.12L7.04 1.19L7.56 1.18L8.10 1.23L8.54 1.46L8.77 1.90L8.82 2.44L8.81 2.96L8.88 3.39L9.13 3.75L9.51 4.10L9.86 4.52L10.00 5.00L9.86 5.48L9.51 5.90L9.13 6.25L8.88 6.61L8.81 7.04L8.82 7.56L8.77 8.10L8.54 8.54L8.10 8.77L7.56 8.82L7.04 8.81L6.61 8.88L6.25 9.13L5.90 9.51L5.48 9.86L5.00 10.00L4.52 9.86L4.10 9.51L3.75 9.13L3.39 8.88L2.96 8.81L2.44 8.82L1.90 8.77L1.46 8.54L1.23 8.10L1.18 7.56L1.19 7.04L1.12 6.61L0.87 6.25L0.49 5.90L0.14 5.48L0.00 5.00L0.14 4.52L0.49 4.10L0.87 3.75L1.12 3.39L1.19 2.96L1.18 2.44L1.23 1.90L1.46 1.46L1.90 1.23L2.44 1.18L2.96 1.19L3.39 1.12L3.75 0.87L4.10 0.49L4.52 0.14Z"
+      ></path>
+      <path
+        class="baps-avatar-wrap__verified-tick"
+        d="M3.1 5.1L4.4 6.4L6.9 3.8"
+        fill="none"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="baps-avatar-wrap__sr">Verified</span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--s">
+    <span
+      class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <svg
+      class="baps-avatar-wrap__verified"
+      viewBox="0 0 10 10"
+      focusable="false"
+      aria-hidden="true"
+    >
+      <path
+        class="baps-avatar-wrap__verified-badge"
+        d="M5.00 0.00L5.48 0.14L5.90 0.49L6.25 0.87L6.61 1.12L7.04 1.19L7.56 1.18L8.10 1.23L8.54 1.46L8.77 1.90L8.82 2.44L8.81 2.96L8.88 3.39L9.13 3.75L9.51 4.10L9.86 4.52L10.00 5.00L9.86 5.48L9.51 5.90L9.13 6.25L8.88 6.61L8.81 7.04L8.82 7.56L8.77 8.10L8.54 8.54L8.10 8.77L7.56 8.82L7.04 8.81L6.61 8.88L6.25 9.13L5.90 9.51L5.48 9.86L5.00 10.00L4.52 9.86L4.10 9.51L3.75 9.13L3.39 8.88L2.96 8.81L2.44 8.82L1.90 8.77L1.46 8.54L1.23 8.10L1.18 7.56L1.19 7.04L1.12 6.61L0.87 6.25L0.49 5.90L0.14 5.48L0.00 5.00L0.14 4.52L0.49 4.10L0.87 3.75L1.12 3.39L1.19 2.96L1.18 2.44L1.23 1.90L1.46 1.46L1.90 1.23L2.44 1.18L2.96 1.19L3.39 1.12L3.75 0.87L4.10 0.49L4.52 0.14Z"
+      ></path>
+      <path
+        class="baps-avatar-wrap__verified-tick"
+        d="M3.1 5.1L4.4 6.4L6.9 3.8"
+        fill="none"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="baps-avatar-wrap__sr">Verified</span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--m">
+    <span
+      class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <svg
+      class="baps-avatar-wrap__verified"
+      viewBox="0 0 10 10"
+      focusable="false"
+      aria-hidden="true"
+    >
+      <path
+        class="baps-avatar-wrap__verified-badge"
+        d="M5.00 0.00L5.48 0.14L5.90 0.49L6.25 0.87L6.61 1.12L7.04 1.19L7.56 1.18L8.10 1.23L8.54 1.46L8.77 1.90L8.82 2.44L8.81 2.96L8.88 3.39L9.13 3.75L9.51 4.10L9.86 4.52L10.00 5.00L9.86 5.48L9.51 5.90L9.13 6.25L8.88 6.61L8.81 7.04L8.82 7.56L8.77 8.10L8.54 8.54L8.10 8.77L7.56 8.82L7.04 8.81L6.61 8.88L6.25 9.13L5.90 9.51L5.48 9.86L5.00 10.00L4.52 9.86L4.10 9.51L3.75 9.13L3.39 8.88L2.96 8.81L2.44 8.82L1.90 8.77L1.46 8.54L1.23 8.10L1.18 7.56L1.19 7.04L1.12 6.61L0.87 6.25L0.49 5.90L0.14 5.48L0.00 5.00L0.14 4.52L0.49 4.10L0.87 3.75L1.12 3.39L1.19 2.96L1.18 2.44L1.23 1.90L1.46 1.46L1.90 1.23L2.44 1.18L2.96 1.19L3.39 1.12L3.75 0.87L4.10 0.49L4.52 0.14Z"
+      ></path>
+      <path
+        class="baps-avatar-wrap__verified-tick"
+        d="M3.1 5.1L4.4 6.4L6.9 3.8"
+        fill="none"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="baps-avatar-wrap__sr">Verified</span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--l">
+    <span
+      class="baps-avatar-html baps-avatar-html--l baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <svg
+      class="baps-avatar-wrap__verified"
+      viewBox="0 0 10 10"
+      focusable="false"
+      aria-hidden="true"
+    >
+      <path
+        class="baps-avatar-wrap__verified-badge"
+        d="M5.00 0.00L5.48 0.14L5.90 0.49L6.25 0.87L6.61 1.12L7.04 1.19L7.56 1.18L8.10 1.23L8.54 1.46L8.77 1.90L8.82 2.44L8.81 2.96L8.88 3.39L9.13 3.75L9.51 4.10L9.86 4.52L10.00 5.00L9.86 5.48L9.51 5.90L9.13 6.25L8.88 6.61L8.81 7.04L8.82 7.56L8.77 8.10L8.54 8.54L8.10 8.77L7.56 8.82L7.04 8.81L6.61 8.88L6.25 9.13L5.90 9.51L5.48 9.86L5.00 10.00L4.52 9.86L4.10 9.51L3.75 9.13L3.39 8.88L2.96 8.81L2.44 8.82L1.90 8.77L1.46 8.54L1.23 8.10L1.18 7.56L1.19 7.04L1.12 6.61L0.87 6.25L0.49 5.90L0.14 5.48L0.00 5.00L0.14 4.52L0.49 4.10L0.87 3.75L1.12 3.39L1.19 2.96L1.18 2.44L1.23 1.90L1.46 1.46L1.90 1.23L2.44 1.18L2.96 1.19L3.39 1.12L3.75 0.87L4.10 0.49L4.52 0.14Z"
+      ></path>
+      <path
+        class="baps-avatar-wrap__verified-tick"
+        d="M3.1 5.1L4.4 6.4L6.9 3.8"
+        fill="none"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="baps-avatar-wrap__sr">Verified</span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--xl">
+    <span
+      class="baps-avatar-html baps-avatar-html--xl baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <svg
+      class="baps-avatar-wrap__verified"
+      viewBox="0 0 10 10"
+      focusable="false"
+      aria-hidden="true"
+    >
+      <path
+        class="baps-avatar-wrap__verified-badge"
+        d="M5.00 0.00L5.48 0.14L5.90 0.49L6.25 0.87L6.61 1.12L7.04 1.19L7.56 1.18L8.10 1.23L8.54 1.46L8.77 1.90L8.82 2.44L8.81 2.96L8.88 3.39L9.13 3.75L9.51 4.10L9.86 4.52L10.00 5.00L9.86 5.48L9.51 5.90L9.13 6.25L8.88 6.61L8.81 7.04L8.82 7.56L8.77 8.10L8.54 8.54L8.10 8.77L7.56 8.82L7.04 8.81L6.61 8.88L6.25 9.13L5.90 9.51L5.48 9.86L5.00 10.00L4.52 9.86L4.10 9.51L3.75 9.13L3.39 8.88L2.96 8.81L2.44 8.82L1.90 8.77L1.46 8.54L1.23 8.10L1.18 7.56L1.19 7.04L1.12 6.61L0.87 6.25L0.49 5.90L0.14 5.48L0.00 5.00L0.14 4.52L0.49 4.10L0.87 3.75L1.12 3.39L1.19 2.96L1.18 2.44L1.23 1.90L1.46 1.46L1.90 1.23L2.44 1.18L2.96 1.19L3.39 1.12L3.75 0.87L4.10 0.49L4.52 0.14Z"
+      ></path>
+      <path
+        class="baps-avatar-wrap__verified-tick"
+        d="M3.1 5.1L4.4 6.4L6.9 3.8"
+        fill="none"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="baps-avatar-wrap__sr">Verified</span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--2xl">
+    <span
+      class="baps-avatar-html baps-avatar-html--2xl baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      NP
+    </span>
+    <svg
+      class="baps-avatar-wrap__verified"
+      viewBox="0 0 10 10"
+      focusable="false"
+      aria-hidden="true"
+    >
+      <path
+        class="baps-avatar-wrap__verified-badge"
+        d="M5.00 0.00L5.48 0.14L5.90 0.49L6.25 0.87L6.61 1.12L7.04 1.19L7.56 1.18L8.10 1.23L8.54 1.46L8.77 1.90L8.82 2.44L8.81 2.96L8.88 3.39L9.13 3.75L9.51 4.10L9.86 4.52L10.00 5.00L9.86 5.48L9.51 5.90L9.13 6.25L8.88 6.61L8.81 7.04L8.82 7.56L8.77 8.10L8.54 8.54L8.10 8.77L7.56 8.82L7.04 8.81L6.61 8.88L6.25 9.13L5.90 9.51L5.48 9.86L5.00 10.00L4.52 9.86L4.10 9.51L3.75 9.13L3.39 8.88L2.96 8.81L2.44 8.82L1.90 8.77L1.46 8.54L1.23 8.10L1.18 7.56L1.19 7.04L1.12 6.61L0.87 6.25L0.49 5.90L0.14 5.48L0.00 5.00L0.14 4.52L0.49 4.10L0.87 3.75L1.12 3.39L1.19 2.96L1.18 2.44L1.23 1.90L1.46 1.46L1.90 1.23L2.44 1.18L2.96 1.19L3.39 1.12L3.75 0.87L4.10 0.49L4.52 0.14Z"
+      ></path>
+      <path
+        class="baps-avatar-wrap__verified-tick"
+        d="M3.1 5.1L4.4 6.4L6.9 3.8"
+        fill="none"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="baps-avatar-wrap__sr">Verified</span>
+  </span>
+</div>`,
+  GroupWithCount: `<div aria-label="Sabha volunteers" role="group" class="baps-avatar-group baps-avatar-group--m">
+  <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--border">
+    <span
+      class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <img
+        alt="Amy Elsner"
+        src="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+      />
+    </span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--border">
+    <span
+      class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <img
+        alt="Asiya Javayant"
+        src="https://primefaces.org/cdn/primeng/images/demo/avatar/asiyajavayant.png"
+      />
+    </span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--border">
+    <span
+      class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <img
+        alt="Onyama Limba"
+        src="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png"
+      />
+    </span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--border">
+    <span
+      class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      HP
+    </span>
+  </span>
+  <span
+    class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--border"
+    role="img"
+    aria-label="5 more volunteers"
+  >
+    <span
+      class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      +5
+    </span>
+  </span>
+</div>`,
+  ProfilePlaceholder: `<div style="display: flex; gap: 24px; align-items: center">
+  <span class="baps-avatar-wrap baps-avatar-wrap--profile-md" role="img" aria-label="No photo yet">
+    <span
+      class="baps-avatar-html baps-avatar-html--profile-md baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <span class="baps-avatar-html__icon" aria-hidden="true">
+        <svg
+          class="baps-avatar-html__placeholder"
+          viewBox="0 0 24 24"
+          fill="none"
+          focusable="false"
+        >
+          <g
+            transform="translate(-115.000 -3019.000) scale(3.427979)"
+            stroke-width="0.291717"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M38.2149 882.445C38.2149 883.089 37.6925 883.611 37.0481 883.611C36.4036 883.611 35.8812 883.089 35.8812 882.445C35.8812 881.8 36.4036 881.278 37.0481 881.278C37.6925 881.278 38.2149 881.8 38.2149 882.445Z"
+            ></path>
+            <path
+              d="M39.3818 885.799C39.3818 886.524 39.3818 887.112 37.0481 887.112C34.7143 887.112 34.7143 886.524 34.7143 885.799C34.7143 885.074 35.7592 884.487 37.0481 884.487C38.337 884.487 39.3818 885.074 39.3818 885.799Z"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--profile-lg" role="img" aria-label="No photo yet">
+    <span
+      class="baps-avatar-html baps-avatar-html--profile-lg baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      <span class="baps-avatar-html__icon" aria-hidden="true">
+        <svg
+          class="baps-avatar-html__placeholder"
+          viewBox="0 0 24 24"
+          fill="none"
+          focusable="false"
+        >
+          <g
+            transform="translate(-115.000 -3019.000) scale(3.427979)"
+            stroke-width="0.291717"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M38.2149 882.445C38.2149 883.089 37.6925 883.611 37.0481 883.611C36.4036 883.611 35.8812 883.089 35.8812 882.445C35.8812 881.8 36.4036 881.278 37.0481 881.278C37.6925 881.278 38.2149 881.8 38.2149 882.445Z"
+            ></path>
+            <path
+              d="M39.3818 885.799C39.3818 886.524 39.3818 887.112 37.0481 887.112C34.7143 887.112 34.7143 886.524 34.7143 885.799C34.7143 885.074 35.7592 884.487 37.0481 884.487C38.337 884.487 39.3818 885.074 39.3818 885.799Z"
+            ></path>
+          </g>
+        </svg>
+      </span>
+    </span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--profile-md">
+    <span
+      class="baps-avatar-html baps-avatar-html--profile-md baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      HP
+    </span>
+  </span>
+  <span class="baps-avatar-wrap baps-avatar-wrap--profile-lg">
+    <span
+      class="baps-avatar-html baps-avatar-html--profile-lg baps-avatar-html--primary baps-avatar-html--circle"
+    >
+      HP
     </span>
   </span>
 </div>`,

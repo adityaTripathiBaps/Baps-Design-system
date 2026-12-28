@@ -3,6 +3,58 @@
    then run the script again. */
 
 export const panelCustomSnippets: Record<string, string> = {
+  Example: `<baps-panel>
+  <div class="p-component p-panel p-panel-expanded p-panel-toggleable">
+    <div class="p-panel-header" id="baps-id-1-titlebar">
+      <span class="p-panel-title" id="baps-id-1-header">Arrival instructions</span>
+      <div class="p-panel-header-actions p-panel-icons-end">
+        <button
+          aria-label="Arrival instructions"
+          aria-controls="baps-id-1-content"
+          aria-expanded="true"
+          type="button"
+          class="baps-button baps-button--ghost-secondary baps-button--icon-only p-panel-toggle-button"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            aria-hidden="true"
+            class="p-icon"
+          >
+            <path
+              d="M13.2222 7.77778H0.777778C0.571498 7.77778 0.373667 7.69584 0.227806 7.54998C0.0819442 7.40412 0 7.20629 0 7.00001C0 6.79373 0.0819442 6.5959 0.227806 6.45003C0.373667 6.30417 0.571498 6.22223 0.777778 6.22223H13.2222C13.4285 6.22223 13.6263 6.30417 13.7722 6.45003C13.9181 6.5959 14 6.79373 14 7.00001C14 7.20629 13.9181 7.40412 13.7722 7.54998C13.6263 7.69584 13.4285 7.77778 13.2222 7.77778Z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div
+      class="p-panel-content-container"
+      id="baps-id-1-content"
+      role="region"
+      aria-labelledby="baps-id-1-header"
+    >
+      <div class="p-panel-content-wrapper">
+        <div class="p-panel-content">
+          <p>
+            Report to the north gate by 5:30 PM on 3 May. Bring your seva badge; parking passes are
+            at the welcome desk.
+          </p>
+        </div>
+        <div class="p-panel-footer">
+          <div style="display: flex; justify-content: flex-end">
+            <button type="button" class="baps-button baps-button--primary baps-button--s">
+              <span class="baps-button__label">Confirm attendance</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</baps-panel>`,
   Basic: `<baps-panel>
   <div class="p-component p-panel p-panel-expanded">
     <div class="p-panel-header" id="baps-id-1-titlebar">

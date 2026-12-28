@@ -3,6 +3,44 @@
    then run the script again. */
 
 export const usersDropdownCustomSnippets: Record<string, string> = {
+  Example: `<div style="display: flex; flex-direction: column; gap: 8px; max-width: 20rem">
+  <span id="project-lead-label">Project lead</span>
+  <baps-users-dropdown class="baps-sampark">
+    <div class="ud">
+      <button
+        type="button"
+        class="ud__trigger ud__trigger--placeholder"
+        role="combobox"
+        aria-labelledby="project-lead-label"
+        aria-haspopup="listbox"
+        aria-controls="baps-id-1-listbox"
+        aria-expanded="false"
+      >
+        <span class="ud__trigger-label">Assign a lead</span>
+        <span class="ud__chevron" aria-hidden="true">
+          <baps-icon style="--baps-icon-size: 1em">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <path
+                  d="M8 10L12 14L16 10"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </span>
+          </baps-icon>
+        </span>
+      </button>
+    </div>
+  </baps-users-dropdown>
+</div>`,
   Playground: `<baps-users-dropdown class="baps-sampark">
   <div class="ud">
     <button

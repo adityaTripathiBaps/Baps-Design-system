@@ -3,6 +3,26 @@
    then run the script again. */
 
 export const spinnerCustomSnippets: Record<string, string> = {
+  Example: `<div style="display: flex; gap: 0.75rem; align-items: center">
+  <baps-spinner
+    role="status"
+    aria-label="Loading this week's sevas"
+    class="baps-spinner-small baps-spinner-indeterminate"
+  >
+    <svg class="baps-spinner-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle class="baps-spinner-track" cx="16" cy="16" r="14"></circle>
+      <circle
+        class="baps-spinner-arc"
+        cx="16"
+        cy="16"
+        r="14"
+        stroke-dasharray="21.991148575128552 87.96459430051421"
+        stroke-dashoffset="0"
+      ></circle>
+    </svg>
+  </baps-spinner>
+  <span aria-hidden="true">Loading this week's sevas…</span>
+</div>`,
   DeterminateSteps: `<baps-spinner
   role="progressbar"
   aria-label="Step 1 of 4"
@@ -78,5 +98,194 @@ export const spinnerCustomSnippets: Record<string, string> = {
       stroke-dashoffset="0"
     ></circle>
   </svg>
+</baps-spinner>`,
+  Types: `<baps-spinner
+  role="status"
+  aria-label="Loading sevas"
+  class="baps-spinner-md baps-spinner-indeterminate"
+>
+  <svg class="baps-spinner-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle class="baps-spinner-track" cx="16" cy="16" r="14"></circle>
+    <circle
+      class="baps-spinner-arc"
+      cx="16"
+      cy="16"
+      r="14"
+      stroke-dasharray="21.991148575128552 87.96459430051421"
+      stroke-dashoffset="0"
+    ></circle>
+  </svg>
+</baps-spinner>
+<baps-spinner
+  role="status"
+  aria-label="Loading sevas"
+  class="baps-spinner-md baps-spinner-indeterminate"
+>
+  <svg class="baps-spinner-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle
+      class="baps-spinner-arc"
+      cx="16"
+      cy="16"
+      r="14"
+      stroke-dasharray="100"
+      stroke-dashoffset="40"
+    ></circle>
+  </svg>
+</baps-spinner>
+<baps-spinner
+  role="status"
+  aria-label="Loading sevas"
+  class="baps-spinner-md baps-spinner-indeterminate"
+>
+  <svg
+    class="baps-spinner-svg baps-spinner-dots"
+    viewBox="0 0 36 36"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <circle cx="34" cy="17.95" r="2" opacity="1"></circle>
+    <circle cx="31.97" cy="10.2" r="2" opacity="0.97"></circle>
+    <circle cx="26.43" cy="4.4" r="2" opacity="0.88"></circle>
+    <circle cx="18.78" cy="2.02" r="2" opacity="0.76"></circle>
+    <circle cx="10.94" cy="3.64" r="2" opacity="0.64"></circle>
+    <circle cx="4.86" cy="8.87" r="2" opacity="0.54"></circle>
+    <circle cx="2.08" cy="16.39" r="2" opacity="0.5"></circle>
+    <circle cx="3.24" cy="24.17" r="2" opacity="0.48"></circle>
+    <circle cx="8.08" cy="30.55" r="2" opacity="0.4"></circle>
+    <circle cx="15.41" cy="33.79" r="2" opacity="0.28"></circle>
+    <circle cx="23.39" cy="33.06" r="2" opacity="0.16"></circle>
+    <circle cx="30.02" cy="28.56" r="2" opacity="0.05"></circle>
+  </svg>
+</baps-spinner>`,
+  UntitledSizes: `<baps-spinner role="status" aria-label="Loading" class="baps-spinner-sm baps-spinner-indeterminate">
+  <svg class="baps-spinner-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle class="baps-spinner-track" cx="16" cy="16" r="14"></circle>
+    <circle
+      class="baps-spinner-arc"
+      cx="16"
+      cy="16"
+      r="14"
+      stroke-dasharray="21.991148575128552 87.96459430051421"
+      stroke-dashoffset="0"
+    ></circle>
+  </svg>
+</baps-spinner>
+<baps-spinner role="status" aria-label="Loading" class="baps-spinner-md baps-spinner-indeterminate">
+  <svg class="baps-spinner-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle class="baps-spinner-track" cx="16" cy="16" r="14"></circle>
+    <circle
+      class="baps-spinner-arc"
+      cx="16"
+      cy="16"
+      r="14"
+      stroke-dasharray="21.991148575128552 87.96459430051421"
+      stroke-dashoffset="0"
+    ></circle>
+  </svg>
+</baps-spinner>
+<baps-spinner role="status" aria-label="Loading" class="baps-spinner-lg baps-spinner-indeterminate">
+  <svg class="baps-spinner-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle class="baps-spinner-track" cx="16" cy="16" r="14"></circle>
+    <circle
+      class="baps-spinner-arc"
+      cx="16"
+      cy="16"
+      r="14"
+      stroke-dasharray="21.991148575128552 87.96459430051421"
+      stroke-dashoffset="0"
+    ></circle>
+  </svg>
+</baps-spinner>
+<baps-spinner role="status" aria-label="Loading" class="baps-spinner-xl baps-spinner-indeterminate">
+  <svg class="baps-spinner-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle class="baps-spinner-track" cx="16" cy="16" r="14"></circle>
+    <circle
+      class="baps-spinner-arc"
+      cx="16"
+      cy="16"
+      r="14"
+      stroke-dasharray="21.991148575128552 87.96459430051421"
+      stroke-dashoffset="0"
+    ></circle>
+  </svg>
+</baps-spinner>`,
+  WithLabel: `<baps-spinner
+  role="status"
+  aria-label="Loading sabha list"
+  class="baps-spinner-sm baps-spinner--labelled baps-spinner-indeterminate"
+>
+  <svg class="baps-spinner-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle class="baps-spinner-track" cx="16" cy="16" r="14"></circle>
+    <circle
+      class="baps-spinner-arc"
+      cx="16"
+      cy="16"
+      r="14"
+      stroke-dasharray="21.991148575128552 87.96459430051421"
+      stroke-dashoffset="0"
+    ></circle>
+  </svg>
+  <span class="baps-spinner__label" aria-hidden="true">Loading sabha list</span>
+</baps-spinner>
+<baps-spinner
+  role="status"
+  aria-label="Loading sabha list"
+  class="baps-spinner-md baps-spinner--labelled baps-spinner-indeterminate"
+>
+  <svg class="baps-spinner-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle
+      class="baps-spinner-arc"
+      cx="16"
+      cy="16"
+      r="14"
+      stroke-dasharray="100"
+      stroke-dashoffset="40"
+    ></circle>
+  </svg>
+  <span class="baps-spinner__label" aria-hidden="true">Loading sabha list</span>
+</baps-spinner>
+<baps-spinner
+  role="status"
+  aria-label="Loading sabha list"
+  class="baps-spinner-lg baps-spinner--labelled baps-spinner-indeterminate"
+>
+  <svg
+    class="baps-spinner-svg baps-spinner-dots"
+    viewBox="0 0 36 36"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <circle cx="34" cy="17.95" r="2" opacity="1"></circle>
+    <circle cx="31.97" cy="10.2" r="2" opacity="0.97"></circle>
+    <circle cx="26.43" cy="4.4" r="2" opacity="0.88"></circle>
+    <circle cx="18.78" cy="2.02" r="2" opacity="0.76"></circle>
+    <circle cx="10.94" cy="3.64" r="2" opacity="0.64"></circle>
+    <circle cx="4.86" cy="8.87" r="2" opacity="0.54"></circle>
+    <circle cx="2.08" cy="16.39" r="2" opacity="0.5"></circle>
+    <circle cx="3.24" cy="24.17" r="2" opacity="0.48"></circle>
+    <circle cx="8.08" cy="30.55" r="2" opacity="0.4"></circle>
+    <circle cx="15.41" cy="33.79" r="2" opacity="0.28"></circle>
+    <circle cx="23.39" cy="33.06" r="2" opacity="0.16"></circle>
+    <circle cx="30.02" cy="28.56" r="2" opacity="0.05"></circle>
+  </svg>
+  <span class="baps-spinner__label" aria-hidden="true">Loading sabha list</span>
+</baps-spinner>
+<baps-spinner
+  role="status"
+  aria-label="Loading sabha list"
+  class="baps-spinner-xl baps-spinner--labelled baps-spinner-indeterminate"
+>
+  <svg class="baps-spinner-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle class="baps-spinner-track" cx="16" cy="16" r="14"></circle>
+    <circle
+      class="baps-spinner-arc"
+      cx="16"
+      cy="16"
+      r="14"
+      stroke-dasharray="21.991148575128552 87.96459430051421"
+      stroke-dashoffset="0"
+    ></circle>
+  </svg>
+  <span class="baps-spinner__label" aria-hidden="true">Loading sabha list</span>
 </baps-spinner>`,
 };

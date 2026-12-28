@@ -11,6 +11,19 @@ export const inputMaskCustomSnippets: Record<string, string> = {
     </span>
   </baps-input-mask>
 </div>`,
+  Example: `<div style="display: grid; gap: var(--space-1); max-width: 18rem">
+  <label for="im-example">Mobile number</label>
+  <baps-input-mask>
+    <span class="p-inputmask p-component p-inputwrapper">
+      <input
+        id="im-example"
+        placeholder="+91 98765 43210"
+        class="p-component p-inputtext"
+        type="text"
+      />
+    </span>
+  </baps-input-mask>
+</div>`,
   Basic: `<div style="display: grid; gap: var(--space-1); max-width: 18rem">
   <label for="im-basic">Serial</label>
   <baps-input-mask>

@@ -3,6 +3,111 @@
    then run the script again. */
 
 export const listboxCustomSnippets: Record<string, string> = {
+  Example: `<div style="max-width: 320px">
+  <baps-listbox defaultvalue="kitchen,registration">
+    <div class="p-listbox p-component">
+      <div class="p-listbox-list-container">
+        <ul
+          id="baps-id-1-listbox"
+          class="p-listbox-list"
+          role="listbox"
+          tabindex="0"
+          aria-label="Seva teams"
+          aria-multiselectable="true"
+        >
+          <li
+            id="baps-id-1-option-0"
+            role="option"
+            aria-selected="true"
+            class="p-listbox-option p-listbox-option-selected"
+          >
+            <span class="p-checkbox p-component p-checkbox-checked" aria-hidden="true">
+              <span class="p-checkbox-box">
+                <baps-icon style="--baps-icon-size: 1em">
+                  <span class="baps-icon__glyph" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      focusable="false"
+                    >
+                      <g
+                        transform="translate(-499.000 -7137.000) scale(3.427979)"
+                        stroke-width="0.291717"
+                      >
+                        <path
+                          d="M147.025 2085.78L148.192 2086.94L151.109 2084.03"
+                          stroke="currentColor"
+                          stroke-width="0.291717"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                      </g>
+                    </svg>
+                  </span>
+                </baps-icon>
+              </span>
+            </span>
+            <span class="baps-listbox-default-label">Kitchen</span>
+          </li>
+          <li id="baps-id-1-option-1" role="option" aria-selected="false" class="p-listbox-option">
+            <span class="p-checkbox p-component" aria-hidden="true">
+              <span class="p-checkbox-box"></span>
+            </span>
+            <span class="baps-listbox-default-label">Parking</span>
+          </li>
+          <li
+            id="baps-id-1-option-2"
+            role="option"
+            aria-selected="true"
+            class="p-listbox-option p-listbox-option-selected"
+          >
+            <span class="p-checkbox p-component p-checkbox-checked" aria-hidden="true">
+              <span class="p-checkbox-box">
+                <baps-icon style="--baps-icon-size: 1em">
+                  <span class="baps-icon__glyph" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      focusable="false"
+                    >
+                      <g
+                        transform="translate(-499.000 -7137.000) scale(3.427979)"
+                        stroke-width="0.291717"
+                      >
+                        <path
+                          d="M147.025 2085.78L148.192 2086.94L151.109 2084.03"
+                          stroke="currentColor"
+                          stroke-width="0.291717"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        ></path>
+                      </g>
+                    </svg>
+                  </span>
+                </baps-icon>
+              </span>
+            </span>
+            <span class="baps-listbox-default-label">Registration desk</span>
+          </li>
+          <li id="baps-id-1-option-3" role="option" aria-selected="false" class="p-listbox-option">
+            <span class="p-checkbox p-component" aria-hidden="true">
+              <span class="p-checkbox-box"></span>
+            </span>
+            <span class="baps-listbox-default-label">Sound and lighting</span>
+          </li>
+          <li id="baps-id-1-option-4" role="option" aria-selected="false" class="p-listbox-option">
+            <span class="p-checkbox p-component" aria-hidden="true">
+              <span class="p-checkbox-box"></span>
+            </span>
+            <span class="baps-listbox-default-label">Cleanup</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </baps-listbox>
+</div>`,
   ListboxPlayground: `<baps-listbox defaultvalue="NY">
   <div class="p-listbox p-component">
     <div class="p-listbox-list-container">

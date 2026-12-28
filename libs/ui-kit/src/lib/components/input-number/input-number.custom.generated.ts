@@ -3,6 +3,77 @@
    then run the script again. */
 
 export const inputNumberCustomSnippets: Record<string, string> = {
+  Example: `<label style="display: grid; gap: 4px">
+  Number of guests
+  <baps-input-number data-mode="decimal">
+    <span class="baps-input-number__control baps-input-number__control--horizontal">
+      <button
+        type="button"
+        class="baps-input-number__button baps-input-number__button--side baps-input-number__button--decrement"
+        aria-label="Decrease value"
+      >
+        <baps-icon style="--baps-icon-size: 12px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-435.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M132.731 2085.49H128.064"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+      </button>
+      <span class="p-inputnumber p-component p-inputwrapper p-inputwrapper-filled">
+        <input
+          inputmode="numeric"
+          role="spinbutton"
+          aria-valuemin="1"
+          aria-valuemax="10"
+          aria-valuenow="2"
+          class="p-inputtext p-component p-inputnumber-input p-filled"
+          type="text"
+          value="2"
+        />
+      </span>
+      <button
+        type="button"
+        class="baps-input-number__button baps-input-number__button--side baps-input-number__button--increment"
+        aria-label="Increase value"
+      >
+        <baps-icon style="--baps-icon-size: 12px">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <g transform="translate(-371.000 -7137.000) scale(3.427979)" stroke-width="0.291717">
+                <path
+                  d="M114.061 2085.49H111.728M111.728 2085.49H109.394M111.728 2085.49L111.728 2083.15M111.728 2085.49V2087.82"
+                  stroke="currentColor"
+                  stroke-width="0.291717"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </span>
+        </baps-icon>
+      </button>
+    </span>
+  </baps-input-number>
+</label>`,
   Default: `<label>
   Attendance
   <baps-input-number data-mode="decimal">

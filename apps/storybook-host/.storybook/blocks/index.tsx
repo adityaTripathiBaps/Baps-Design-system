@@ -18,7 +18,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { Canvas, Controls, Source, useOf } from '@storybook/blocks';
-import { INTERACTIVE_NOTE, setFramework, useFramework, useRegisterSnippets, type PromptFramework } from './prompt';
+import { CopyPrompt, INTERACTIVE_NOTE, setFramework, useFramework, useRegisterSnippets, type PromptFramework } from './prompt';
 import { GENERATED_CUSTOM } from '../../../../libs/ui-kit/src/lib/docs/custom-snippets.generated';
 
 /** Source only accepts the languages Prism is loaded for, so mirror its type. */
@@ -88,6 +88,14 @@ export const ResourceTabs = ({
   );
 };
 
+/* The example's Copy prompt, in the card's header row beside Preview | Code.
+   A component of its own because useOf cannot run conditionally, and only a
+   card with `of` has a story to build a prompt from. */
+const DemoCardPrompt = ({ of }: { of: unknown }) => {
+  const resolved = useOf(of as never) as { type?: string; story?: { id: string } };
+  return resolved.type === 'story' && resolved.story ? <CopyPrompt storyId={resolved.story.id} size="sm" /> : null;
+};
+
 /* ── DemoCard ──────────────────────────────────────────────────────────────
    One example, as on the Untitled UI docs: a header row (heading, one sentence
    of context, a Preview | Code segmented toggle) over one
@@ -145,6 +153,7 @@ export const DemoCard = ({
         </div>
         {hasCode ? (
           <div className="baps-example__actions">
+            <DemoCardPrompt of={of} />
             <div className="baps-segmented" role="group" aria-label={`${title} view`}>
               {(['preview', 'code'] as const).map((p) => (
                 <button key={p} type="button" aria-pressed={pane === p} onClick={() => setPane(p)}>

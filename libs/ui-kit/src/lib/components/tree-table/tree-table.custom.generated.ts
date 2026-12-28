@@ -3,6 +3,84 @@
    then run the script again. */
 
 export const treeTableCustomSnippets: Record<string, string> = {
+  Example: `<baps-tree-table>
+  <div class="p-treetable p-component">
+    <div class="p-treetable-table-container">
+      <table class="p-treetable-table">
+        <thead class="p-treetable-thead">
+          <tr>
+            <th scope="col" class="p-treetable-header-cell">Seva team</th>
+            <th scope="col" class="p-treetable-header-cell">Volunteers</th>
+            <th scope="col" class="p-treetable-header-cell">Lead</th>
+            <th scope="col" class="p-treetable-header-cell">Status</th>
+          </tr>
+        </thead>
+        <tbody class="p-treetable-tbody">
+          <tr aria-level="1" aria-expanded="true">
+            <td>
+              <span style="padding-inline-start: 0rem" aria-hidden="true"></span>
+              <button type="button" class="p-treetable-node-toggle-button" aria-label="Collapse">
+                ▾
+              </button>
+              Kitchen
+            </td>
+            <td>24</td>
+            <td>Nilesh Patel</td>
+            <td>
+              <span class="baps-tag baps-tag--success">
+                <span class="baps-tag__label">Staffed</span>
+              </span>
+            </td>
+          </tr>
+          <tr aria-level="2">
+            <td>
+              <span style="padding-inline-start: 1.25rem" aria-hidden="true"></span>
+              <span class="p-treetable-node-toggle-button" aria-hidden="true"></span>
+              Prep
+            </td>
+            <td>14</td>
+            <td>Anjali Shah</td>
+            <td>
+              <span class="baps-tag baps-tag--success">
+                <span class="baps-tag__label">Staffed</span>
+              </span>
+            </td>
+          </tr>
+          <tr aria-level="2">
+            <td>
+              <span style="padding-inline-start: 1.25rem" aria-hidden="true"></span>
+              <span class="p-treetable-node-toggle-button" aria-hidden="true"></span>
+              Serving
+            </td>
+            <td>10</td>
+            <td>Hiren Desai</td>
+            <td>
+              <span class="baps-tag baps-tag--success">
+                <span class="baps-tag__label">Staffed</span>
+              </span>
+            </td>
+          </tr>
+          <tr aria-level="1" aria-expanded="false">
+            <td>
+              <span style="padding-inline-start: 0rem" aria-hidden="true"></span>
+              <button type="button" class="p-treetable-node-toggle-button" aria-label="Expand">
+                ▸
+              </button>
+              Parking
+            </td>
+            <td>8</td>
+            <td>Rakesh Amin</td>
+            <td>
+              <span class="baps-tag baps-tag--warning">
+                <span class="baps-tag__label">Short by 4</span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</baps-tree-table>`,
   Default: `<baps-tree-table>
   <div class="p-treetable p-component">
     <div class="p-treetable-table-container">

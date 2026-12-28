@@ -101,8 +101,25 @@ const tmp = mkdtempSync(join(tmpdir(), 'gen-custom-'));
 process.on('exit', () => rmSync(tmp, { recursive: true, force: true }));
 let n = 0;
 
+/* A snippet may import a relative data module (app-store-badge's art map,
+   icon-set): transpile it, and what it imports, into tmp so the specifier
+   resolves. */
+function transpileSiblings(src, file) {
+  return src.replace(/from ['"](\.\.?\/[^'"]+)['"];/g, (_, spec) => {
+    const sib = resolve(file, '..', `${spec}.ts`);
+    const out = join(tmp, `r-${sib.replace(/[^\w]+/g, '-')}.mjs`);
+    if (!existsSync(out)) {
+      const code = transpileSiblings(readFileSync(sib, 'utf8'), sib);
+      writeFileSync(out, ts.transpileModule(code, {
+        compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+      }).outputText);
+    }
+    return `from '${pathToFileURL(out).href}';`;
+  });
+}
+
 async function load(file) {
-  const src = readFileSync(file, 'utf8').replace(
+  const src = transpileSiblings(readFileSync(file, 'utf8'), file).replace(
     /^import \{[^}]*\} from '\.\.\/\.\.\/docs\/snippet-setup';$/m,
     "const setupFor = () => '';",
   );

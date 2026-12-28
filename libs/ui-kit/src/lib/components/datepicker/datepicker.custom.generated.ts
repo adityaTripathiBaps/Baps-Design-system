@@ -3,6 +3,55 @@
    then run the script again. */
 
 export const datepickerCustomSnippets: Record<string, string> = {
+  Example: `<div style="display: flex; flex-direction: column; gap: 8px; width: 288px">
+  <label id="event-date-label">Event date</label>
+  <baps-datepicker>
+    <p-datepicker class="p-datepicker p-component p-inputwrapper">
+      <div class="p-datepicker-input-group">
+        <input
+          id="baps-id-1-input"
+          class="p-inputtext p-component p-datepicker-input"
+          placeholder="Pick a date"
+          role="combobox"
+          aria-labelledby="event-date-label"
+          aria-haspopup="dialog"
+          aria-controls="baps-id-1-panel"
+          aria-expanded="false"
+          type="text"
+          value="11/08/2026"
+        />
+        <button
+          type="button"
+          class="p-datepicker-dropdown"
+          aria-label="Open calendar"
+          aria-controls="baps-id-1-panel"
+          aria-expanded="false"
+        >
+          <baps-icon style="--baps-icon-size: 1em">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-115.000 -8669.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M35.4436 2530.06C35.4436 2530.14 35.5089 2530.21 35.5895 2530.21C35.67 2530.21 35.7353 2530.14 35.7353 2530.06H35.5895H35.4436ZM35.7353 2529.62C35.7353 2529.54 35.67 2529.48 35.5895 2529.48C35.5089 2529.48 35.4436 2529.54 35.4436 2529.62H35.5895H35.7353ZM38.3608 2530.06C38.3608 2530.14 38.4261 2530.21 38.5067 2530.21C38.5872 2530.21 38.6525 2530.14 38.6525 2530.06H38.5067H38.3608ZM38.6525 2529.62C38.6525 2529.54 38.5872 2529.48 38.5067 2529.48C38.4261 2529.48 38.3608 2529.54 38.3608 2529.62H38.5067H38.6525ZM34.2768 2531.38C34.1962 2531.38 34.1309 2531.44 34.1309 2531.52C34.1309 2531.6 34.1962 2531.67 34.2768 2531.67V2531.52V2531.38ZM39.8194 2531.67C39.8999 2531.67 39.9652 2531.6 39.9652 2531.52C39.9652 2531.44 39.8999 2531.38 39.8194 2531.38V2531.52V2531.67ZM36.4646 2530.06V2530.21H37.6315V2530.06V2529.92H36.4646V2530.06ZM39.9652 2532.4H39.8194V2532.98H39.9652H40.1111V2532.4H39.9652ZM37.6315 2535.31V2535.17H36.4646V2535.31V2535.46H37.6315V2535.31ZM34.1309 2532.98H34.2768V2532.4H34.1309H33.985V2532.98H34.1309ZM36.4646 2535.31V2535.17C35.9104 2535.17 35.5095 2535.17 35.2037 2535.13C34.9021 2535.09 34.7151 2535.01 34.5758 2534.87L34.4727 2534.97L34.3695 2535.07C34.572 2535.28 34.8309 2535.37 35.1648 2535.42C35.4946 2535.46 35.9187 2535.46 36.4646 2535.46V2535.31ZM34.1309 2532.98H33.985C33.985 2533.53 33.9847 2533.95 34.0291 2534.28C34.074 2534.61 34.167 2534.87 34.3695 2535.07L34.4727 2534.97L34.5758 2534.87C34.4365 2534.73 34.3587 2534.54 34.3182 2534.24C34.2771 2533.93 34.2768 2533.53 34.2768 2532.98H34.1309ZM39.9652 2532.98H39.8194C39.8194 2533.53 39.8191 2533.93 39.778 2534.24C39.7374 2534.54 39.6596 2534.73 39.5203 2534.87L39.6235 2534.97L39.7266 2535.07C39.9291 2534.87 40.0222 2534.61 40.0671 2534.28C40.1114 2533.95 40.1111 2533.53 40.1111 2532.98H39.9652ZM37.6315 2535.31V2535.46C38.1775 2535.46 38.6016 2535.46 38.9313 2535.42C39.2652 2535.37 39.5241 2535.28 39.7266 2535.07L39.6235 2534.97L39.5203 2534.87C39.3811 2535.01 39.194 2535.09 38.8924 2535.13C38.5867 2535.17 38.1857 2535.17 37.6315 2535.17V2535.31ZM37.6315 2530.06V2530.21C38.1857 2530.21 38.5867 2530.21 38.8924 2530.25C39.194 2530.29 39.3811 2530.37 39.5203 2530.51L39.6235 2530.4L39.7266 2530.3C39.5241 2530.1 39.2652 2530.01 38.9313 2529.96C38.6016 2529.92 38.1775 2529.92 37.6315 2529.92V2530.06ZM39.9652 2532.4H40.1111C40.1111 2531.85 40.1114 2531.43 40.0671 2531.1C40.0222 2530.76 39.9291 2530.5 39.7266 2530.3L39.6235 2530.4L39.5203 2530.51C39.6596 2530.65 39.7374 2530.83 39.778 2531.14C39.8191 2531.44 39.8194 2531.84 39.8194 2532.4H39.9652ZM36.4646 2530.06V2529.92C35.9187 2529.92 35.4946 2529.92 35.1648 2529.96C34.8309 2530.01 34.572 2530.1 34.3695 2530.3L34.4727 2530.4L34.5758 2530.51C34.7151 2530.37 34.9021 2530.29 35.2037 2530.25C35.5095 2530.21 35.9104 2530.21 36.4646 2530.21V2530.06ZM34.1309 2532.4H34.2768C34.2768 2531.84 34.2771 2531.44 34.3182 2531.14C34.3587 2530.83 34.4365 2530.65 34.5758 2530.51L34.4727 2530.4L34.3695 2530.3C34.167 2530.5 34.074 2530.76 34.0291 2531.1C33.9847 2531.43 33.985 2531.85 33.985 2532.4H34.1309ZM35.5895 2530.06H35.7353V2529.62H35.5895H35.4436V2530.06H35.5895ZM38.5067 2530.06H38.6525V2529.62H38.5067H38.3608V2530.06H38.5067ZM34.2768 2531.52V2531.67H39.8194V2531.52V2531.38H34.2768V2531.52Z"
+                    fill="currentColor"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+        </button>
+      </div>
+    </p-datepicker>
+  </baps-datepicker>
+</div>`,
   Default: `<baps-datepicker>
   <p-datepicker class="p-datepicker p-component p-inputwrapper">
     <div
@@ -1382,4 +1431,1340 @@ export const datepickerCustomSnippets: Record<string, string> = {
     </div>
   </p-datepicker>
 </baps-datepicker>`,
+  DatePicker: `<button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+  <baps-icon style="--baps-icon-size: 18px">
+    <span class="baps-icon__glyph" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <g transform="translate(-115.000 -8669.000) scale(3.427979)" stroke-width="0.291717">
+          <path
+            d="M35.4436 2530.06C35.4436 2530.14 35.5089 2530.21 35.5895 2530.21C35.67 2530.21 35.7353 2530.14 35.7353 2530.06H35.5895H35.4436ZM35.7353 2529.62C35.7353 2529.54 35.67 2529.48 35.5895 2529.48C35.5089 2529.48 35.4436 2529.54 35.4436 2529.62H35.5895H35.7353ZM38.3608 2530.06C38.3608 2530.14 38.4261 2530.21 38.5067 2530.21C38.5872 2530.21 38.6525 2530.14 38.6525 2530.06H38.5067H38.3608ZM38.6525 2529.62C38.6525 2529.54 38.5872 2529.48 38.5067 2529.48C38.4261 2529.48 38.3608 2529.54 38.3608 2529.62H38.5067H38.6525ZM34.2768 2531.38C34.1962 2531.38 34.1309 2531.44 34.1309 2531.52C34.1309 2531.6 34.1962 2531.67 34.2768 2531.67V2531.52V2531.38ZM39.8194 2531.67C39.8999 2531.67 39.9652 2531.6 39.9652 2531.52C39.9652 2531.44 39.8999 2531.38 39.8194 2531.38V2531.52V2531.67ZM36.4646 2530.06V2530.21H37.6315V2530.06V2529.92H36.4646V2530.06ZM39.9652 2532.4H39.8194V2532.98H39.9652H40.1111V2532.4H39.9652ZM37.6315 2535.31V2535.17H36.4646V2535.31V2535.46H37.6315V2535.31ZM34.1309 2532.98H34.2768V2532.4H34.1309H33.985V2532.98H34.1309ZM36.4646 2535.31V2535.17C35.9104 2535.17 35.5095 2535.17 35.2037 2535.13C34.9021 2535.09 34.7151 2535.01 34.5758 2534.87L34.4727 2534.97L34.3695 2535.07C34.572 2535.28 34.8309 2535.37 35.1648 2535.42C35.4946 2535.46 35.9187 2535.46 36.4646 2535.46V2535.31ZM34.1309 2532.98H33.985C33.985 2533.53 33.9847 2533.95 34.0291 2534.28C34.074 2534.61 34.167 2534.87 34.3695 2535.07L34.4727 2534.97L34.5758 2534.87C34.4365 2534.73 34.3587 2534.54 34.3182 2534.24C34.2771 2533.93 34.2768 2533.53 34.2768 2532.98H34.1309ZM39.9652 2532.98H39.8194C39.8194 2533.53 39.8191 2533.93 39.778 2534.24C39.7374 2534.54 39.6596 2534.73 39.5203 2534.87L39.6235 2534.97L39.7266 2535.07C39.9291 2534.87 40.0222 2534.61 40.0671 2534.28C40.1114 2533.95 40.1111 2533.53 40.1111 2532.98H39.9652ZM37.6315 2535.31V2535.46C38.1775 2535.46 38.6016 2535.46 38.9313 2535.42C39.2652 2535.37 39.5241 2535.28 39.7266 2535.07L39.6235 2534.97L39.5203 2534.87C39.3811 2535.01 39.194 2535.09 38.8924 2535.13C38.5867 2535.17 38.1857 2535.17 37.6315 2535.17V2535.31ZM37.6315 2530.06V2530.21C38.1857 2530.21 38.5867 2530.21 38.8924 2530.25C39.194 2530.29 39.3811 2530.37 39.5203 2530.51L39.6235 2530.4L39.7266 2530.3C39.5241 2530.1 39.2652 2530.01 38.9313 2529.96C38.6016 2529.92 38.1775 2529.92 37.6315 2529.92V2530.06ZM39.9652 2532.4H40.1111C40.1111 2531.85 40.1114 2531.43 40.0671 2531.1C40.0222 2530.76 39.9291 2530.5 39.7266 2530.3L39.6235 2530.4L39.5203 2530.51C39.6596 2530.65 39.7374 2530.83 39.778 2531.14C39.8191 2531.44 39.8194 2531.84 39.8194 2532.4H39.9652ZM36.4646 2530.06V2529.92C35.9187 2529.92 35.4946 2529.92 35.1648 2529.96C34.8309 2530.01 34.572 2530.1 34.3695 2530.3L34.4727 2530.4L34.5758 2530.51C34.7151 2530.37 34.9021 2530.29 35.2037 2530.25C35.5095 2530.21 35.9104 2530.21 36.4646 2530.21V2530.06ZM34.1309 2532.4H34.2768C34.2768 2531.84 34.2771 2531.44 34.3182 2531.14C34.3587 2530.83 34.4365 2530.65 34.5758 2530.51L34.4727 2530.4L34.3695 2530.3C34.167 2530.5 34.074 2530.76 34.0291 2531.1C33.9847 2531.43 33.985 2531.85 33.985 2532.4H34.1309ZM35.5895 2530.06H35.7353V2529.62H35.5895H35.4436V2530.06H35.5895ZM38.5067 2530.06H38.6525V2529.62H38.5067H38.3608V2530.06H38.5067ZM34.2768 2531.52V2531.67H39.8194V2531.52V2531.38H34.2768V2531.52Z"
+            fill="currentColor"
+          ></path>
+        </g>
+      </svg>
+    </span>
+  </baps-icon>
+  <span class="baps-button__label">8 Nov 2026</span>
+</button>`,
+  DateTimePicker: `<button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+  <baps-icon style="--baps-icon-size: 18px">
+    <span class="baps-icon__glyph" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <g transform="translate(-115.000 -8669.000) scale(3.427979)" stroke-width="0.291717">
+          <path
+            d="M35.4436 2530.06C35.4436 2530.14 35.5089 2530.21 35.5895 2530.21C35.67 2530.21 35.7353 2530.14 35.7353 2530.06H35.5895H35.4436ZM35.7353 2529.62C35.7353 2529.54 35.67 2529.48 35.5895 2529.48C35.5089 2529.48 35.4436 2529.54 35.4436 2529.62H35.5895H35.7353ZM38.3608 2530.06C38.3608 2530.14 38.4261 2530.21 38.5067 2530.21C38.5872 2530.21 38.6525 2530.14 38.6525 2530.06H38.5067H38.3608ZM38.6525 2529.62C38.6525 2529.54 38.5872 2529.48 38.5067 2529.48C38.4261 2529.48 38.3608 2529.54 38.3608 2529.62H38.5067H38.6525ZM34.2768 2531.38C34.1962 2531.38 34.1309 2531.44 34.1309 2531.52C34.1309 2531.6 34.1962 2531.67 34.2768 2531.67V2531.52V2531.38ZM39.8194 2531.67C39.8999 2531.67 39.9652 2531.6 39.9652 2531.52C39.9652 2531.44 39.8999 2531.38 39.8194 2531.38V2531.52V2531.67ZM36.4646 2530.06V2530.21H37.6315V2530.06V2529.92H36.4646V2530.06ZM39.9652 2532.4H39.8194V2532.98H39.9652H40.1111V2532.4H39.9652ZM37.6315 2535.31V2535.17H36.4646V2535.31V2535.46H37.6315V2535.31ZM34.1309 2532.98H34.2768V2532.4H34.1309H33.985V2532.98H34.1309ZM36.4646 2535.31V2535.17C35.9104 2535.17 35.5095 2535.17 35.2037 2535.13C34.9021 2535.09 34.7151 2535.01 34.5758 2534.87L34.4727 2534.97L34.3695 2535.07C34.572 2535.28 34.8309 2535.37 35.1648 2535.42C35.4946 2535.46 35.9187 2535.46 36.4646 2535.46V2535.31ZM34.1309 2532.98H33.985C33.985 2533.53 33.9847 2533.95 34.0291 2534.28C34.074 2534.61 34.167 2534.87 34.3695 2535.07L34.4727 2534.97L34.5758 2534.87C34.4365 2534.73 34.3587 2534.54 34.3182 2534.24C34.2771 2533.93 34.2768 2533.53 34.2768 2532.98H34.1309ZM39.9652 2532.98H39.8194C39.8194 2533.53 39.8191 2533.93 39.778 2534.24C39.7374 2534.54 39.6596 2534.73 39.5203 2534.87L39.6235 2534.97L39.7266 2535.07C39.9291 2534.87 40.0222 2534.61 40.0671 2534.28C40.1114 2533.95 40.1111 2533.53 40.1111 2532.98H39.9652ZM37.6315 2535.31V2535.46C38.1775 2535.46 38.6016 2535.46 38.9313 2535.42C39.2652 2535.37 39.5241 2535.28 39.7266 2535.07L39.6235 2534.97L39.5203 2534.87C39.3811 2535.01 39.194 2535.09 38.8924 2535.13C38.5867 2535.17 38.1857 2535.17 37.6315 2535.17V2535.31ZM37.6315 2530.06V2530.21C38.1857 2530.21 38.5867 2530.21 38.8924 2530.25C39.194 2530.29 39.3811 2530.37 39.5203 2530.51L39.6235 2530.4L39.7266 2530.3C39.5241 2530.1 39.2652 2530.01 38.9313 2529.96C38.6016 2529.92 38.1775 2529.92 37.6315 2529.92V2530.06ZM39.9652 2532.4H40.1111C40.1111 2531.85 40.1114 2531.43 40.0671 2531.1C40.0222 2530.76 39.9291 2530.5 39.7266 2530.3L39.6235 2530.4L39.5203 2530.51C39.6596 2530.65 39.7374 2530.83 39.778 2531.14C39.8191 2531.44 39.8194 2531.84 39.8194 2532.4H39.9652ZM36.4646 2530.06V2529.92C35.9187 2529.92 35.4946 2529.92 35.1648 2529.96C34.8309 2530.01 34.572 2530.1 34.3695 2530.3L34.4727 2530.4L34.5758 2530.51C34.7151 2530.37 34.9021 2530.29 35.2037 2530.25C35.5095 2530.21 35.9104 2530.21 36.4646 2530.21V2530.06ZM34.1309 2532.4H34.2768C34.2768 2531.84 34.2771 2531.44 34.3182 2531.14C34.3587 2530.83 34.4365 2530.65 34.5758 2530.51L34.4727 2530.4L34.3695 2530.3C34.167 2530.5 34.074 2530.76 34.0291 2531.1C33.9847 2531.43 33.985 2531.85 33.985 2532.4H34.1309ZM35.5895 2530.06H35.7353V2529.62H35.5895H35.4436V2530.06H35.5895ZM38.5067 2530.06H38.6525V2529.62H38.5067H38.3608V2530.06H38.5067ZM34.2768 2531.52V2531.67H39.8194V2531.52V2531.38H34.2768V2531.52Z"
+            fill="currentColor"
+          ></path>
+        </g>
+      </svg>
+    </span>
+  </baps-icon>
+  <span class="baps-button__label">8 Nov 2026, 18:30</span>
+</button>`,
+  DateRangePicker: `<button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+  <baps-icon style="--baps-icon-size: 18px">
+    <span class="baps-icon__glyph" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <g transform="translate(-115.000 -8669.000) scale(3.427979)" stroke-width="0.291717">
+          <path
+            d="M35.4436 2530.06C35.4436 2530.14 35.5089 2530.21 35.5895 2530.21C35.67 2530.21 35.7353 2530.14 35.7353 2530.06H35.5895H35.4436ZM35.7353 2529.62C35.7353 2529.54 35.67 2529.48 35.5895 2529.48C35.5089 2529.48 35.4436 2529.54 35.4436 2529.62H35.5895H35.7353ZM38.3608 2530.06C38.3608 2530.14 38.4261 2530.21 38.5067 2530.21C38.5872 2530.21 38.6525 2530.14 38.6525 2530.06H38.5067H38.3608ZM38.6525 2529.62C38.6525 2529.54 38.5872 2529.48 38.5067 2529.48C38.4261 2529.48 38.3608 2529.54 38.3608 2529.62H38.5067H38.6525ZM34.2768 2531.38C34.1962 2531.38 34.1309 2531.44 34.1309 2531.52C34.1309 2531.6 34.1962 2531.67 34.2768 2531.67V2531.52V2531.38ZM39.8194 2531.67C39.8999 2531.67 39.9652 2531.6 39.9652 2531.52C39.9652 2531.44 39.8999 2531.38 39.8194 2531.38V2531.52V2531.67ZM36.4646 2530.06V2530.21H37.6315V2530.06V2529.92H36.4646V2530.06ZM39.9652 2532.4H39.8194V2532.98H39.9652H40.1111V2532.4H39.9652ZM37.6315 2535.31V2535.17H36.4646V2535.31V2535.46H37.6315V2535.31ZM34.1309 2532.98H34.2768V2532.4H34.1309H33.985V2532.98H34.1309ZM36.4646 2535.31V2535.17C35.9104 2535.17 35.5095 2535.17 35.2037 2535.13C34.9021 2535.09 34.7151 2535.01 34.5758 2534.87L34.4727 2534.97L34.3695 2535.07C34.572 2535.28 34.8309 2535.37 35.1648 2535.42C35.4946 2535.46 35.9187 2535.46 36.4646 2535.46V2535.31ZM34.1309 2532.98H33.985C33.985 2533.53 33.9847 2533.95 34.0291 2534.28C34.074 2534.61 34.167 2534.87 34.3695 2535.07L34.4727 2534.97L34.5758 2534.87C34.4365 2534.73 34.3587 2534.54 34.3182 2534.24C34.2771 2533.93 34.2768 2533.53 34.2768 2532.98H34.1309ZM39.9652 2532.98H39.8194C39.8194 2533.53 39.8191 2533.93 39.778 2534.24C39.7374 2534.54 39.6596 2534.73 39.5203 2534.87L39.6235 2534.97L39.7266 2535.07C39.9291 2534.87 40.0222 2534.61 40.0671 2534.28C40.1114 2533.95 40.1111 2533.53 40.1111 2532.98H39.9652ZM37.6315 2535.31V2535.46C38.1775 2535.46 38.6016 2535.46 38.9313 2535.42C39.2652 2535.37 39.5241 2535.28 39.7266 2535.07L39.6235 2534.97L39.5203 2534.87C39.3811 2535.01 39.194 2535.09 38.8924 2535.13C38.5867 2535.17 38.1857 2535.17 37.6315 2535.17V2535.31ZM37.6315 2530.06V2530.21C38.1857 2530.21 38.5867 2530.21 38.8924 2530.25C39.194 2530.29 39.3811 2530.37 39.5203 2530.51L39.6235 2530.4L39.7266 2530.3C39.5241 2530.1 39.2652 2530.01 38.9313 2529.96C38.6016 2529.92 38.1775 2529.92 37.6315 2529.92V2530.06ZM39.9652 2532.4H40.1111C40.1111 2531.85 40.1114 2531.43 40.0671 2531.1C40.0222 2530.76 39.9291 2530.5 39.7266 2530.3L39.6235 2530.4L39.5203 2530.51C39.6596 2530.65 39.7374 2530.83 39.778 2531.14C39.8191 2531.44 39.8194 2531.84 39.8194 2532.4H39.9652ZM36.4646 2530.06V2529.92C35.9187 2529.92 35.4946 2529.92 35.1648 2529.96C34.8309 2530.01 34.572 2530.1 34.3695 2530.3L34.4727 2530.4L34.5758 2530.51C34.7151 2530.37 34.9021 2530.29 35.2037 2530.25C35.5095 2530.21 35.9104 2530.21 36.4646 2530.21V2530.06ZM34.1309 2532.4H34.2768C34.2768 2531.84 34.2771 2531.44 34.3182 2531.14C34.3587 2530.83 34.4365 2530.65 34.5758 2530.51L34.4727 2530.4L34.3695 2530.3C34.167 2530.5 34.074 2530.76 34.0291 2531.1C33.9847 2531.43 33.985 2531.85 33.985 2532.4H34.1309ZM35.5895 2530.06H35.7353V2529.62H35.5895H35.4436V2530.06H35.5895ZM38.5067 2530.06H38.6525V2529.62H38.5067H38.3608V2530.06H38.5067ZM34.2768 2531.52V2531.67H39.8194V2531.52V2531.38H34.2768V2531.52Z"
+            fill="currentColor"
+          ></path>
+        </g>
+      </svg>
+    </span>
+  </baps-icon>
+  <span class="baps-button__label">20 Oct 2026 – 3 Nov 2026</span>
+</button>`,
+  CalendarCard: `<baps-calendar-card>
+  <div class="baps-calendar-card__panel" role="group" aria-label="Mandir visit">
+    <div class="baps-calendar-card__main">
+      <div class="baps-calendar-card__body">
+        <div class="baps-calendar-card__fields">
+          <input
+            class="baps-calendar-card__input"
+            aria-label="Date"
+            type="date"
+            value="2026-11-08"
+          />
+          <button
+            type="button"
+            class="baps-button baps-button--secondary baps-button--outlined baps-button--s"
+          >
+            <span class="baps-button__label">Today</span>
+          </button>
+        </div>
+        <baps-datepicker class="baps-calendar-card__calendar">
+          <p-datepicker class="p-datepicker p-component p-inputwrapper">
+            <div
+              id="baps-id-1-panel"
+              role="dialog"
+              aria-label="Choose date"
+              class="p-datepicker-panel p-component p-datepicker-panel-inline"
+            >
+              <div class="p-datepicker-calendar-container">
+                <div class="p-datepicker-group">
+                  <div class="p-datepicker-header">
+                    <button
+                      type="button"
+                      class="p-datepicker-prev-button"
+                      aria-label="Previous month"
+                    >
+                      <baps-icon style="--baps-icon-size: 1em">
+                        <span class="baps-icon__glyph" aria-hidden="true">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            focusable="false"
+                          >
+                            <path
+                              d="M14 8L10 12L14 16"
+                              stroke="currentColor"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            ></path>
+                          </svg>
+                        </span>
+                      </baps-icon>
+                    </button>
+                    <div class="p-datepicker-title" aria-live="polite">
+                      <button type="button" class="p-datepicker-select-month">November</button>
+                      <button type="button" class="p-datepicker-select-year">2026</button>
+                    </div>
+                    <button type="button" class="p-datepicker-next-button" aria-label="Next month">
+                      <baps-icon style="--baps-icon-size: 1em">
+                        <span class="baps-icon__glyph" aria-hidden="true">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            focusable="false"
+                          >
+                            <path
+                              d="M10 8L14 12L10 16"
+                              stroke="currentColor"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            ></path>
+                          </svg>
+                        </span>
+                      </baps-icon>
+                    </button>
+                  </div>
+                  <table class="p-datepicker-calendar" role="grid" aria-label="November 2026">
+                    <thead>
+                      <tr>
+                        <th scope="col"><span class="p-datepicker-weekday">Su</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">Mo</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">Tu</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">We</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">Th</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">Fr</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">Sa</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-01"
+                            tabindex="-1"
+                            aria-label="Sunday, 1 November 2026"
+                          >
+                            1
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-02"
+                            tabindex="-1"
+                            aria-label="Monday, 2 November 2026"
+                          >
+                            2
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-03"
+                            tabindex="-1"
+                            aria-label="Tuesday, 3 November 2026"
+                          >
+                            3
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-04"
+                            tabindex="-1"
+                            aria-label="Wednesday, 4 November 2026"
+                          >
+                            4
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-05"
+                            tabindex="-1"
+                            aria-label="Thursday, 5 November 2026"
+                          >
+                            5
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-06"
+                            tabindex="-1"
+                            aria-label="Friday, 6 November 2026"
+                          >
+                            6
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-07"
+                            tabindex="-1"
+                            aria-label="Saturday, 7 November 2026"
+                          >
+                            7
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected"
+                            data-date="2026-11-08"
+                            tabindex="0"
+                            aria-label="Sunday, 8 November 2026"
+                          >
+                            8
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-09"
+                            tabindex="-1"
+                            aria-label="Monday, 9 November 2026"
+                          >
+                            9
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-10"
+                            tabindex="-1"
+                            aria-label="Tuesday, 10 November 2026"
+                          >
+                            10
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-11"
+                            tabindex="-1"
+                            aria-label="Wednesday, 11 November 2026"
+                          >
+                            11
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-12"
+                            tabindex="-1"
+                            aria-label="Thursday, 12 November 2026"
+                          >
+                            12
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-13"
+                            tabindex="-1"
+                            aria-label="Friday, 13 November 2026"
+                          >
+                            13
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-14"
+                            tabindex="-1"
+                            aria-label="Saturday, 14 November 2026"
+                          >
+                            14
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-15"
+                            tabindex="-1"
+                            aria-label="Sunday, 15 November 2026"
+                          >
+                            15
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-16"
+                            tabindex="-1"
+                            aria-label="Monday, 16 November 2026"
+                          >
+                            16
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-17"
+                            tabindex="-1"
+                            aria-label="Tuesday, 17 November 2026"
+                          >
+                            17
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-18"
+                            tabindex="-1"
+                            aria-label="Wednesday, 18 November 2026"
+                          >
+                            18
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-19"
+                            tabindex="-1"
+                            aria-label="Thursday, 19 November 2026"
+                          >
+                            19
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-20"
+                            tabindex="-1"
+                            aria-label="Friday, 20 November 2026"
+                          >
+                            20
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-21"
+                            tabindex="-1"
+                            aria-label="Saturday, 21 November 2026"
+                          >
+                            21
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-22"
+                            tabindex="-1"
+                            aria-label="Sunday, 22 November 2026"
+                          >
+                            22
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-23"
+                            tabindex="-1"
+                            aria-label="Monday, 23 November 2026"
+                          >
+                            23
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-24"
+                            tabindex="-1"
+                            aria-label="Tuesday, 24 November 2026"
+                          >
+                            24
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-25"
+                            tabindex="-1"
+                            aria-label="Wednesday, 25 November 2026"
+                          >
+                            25
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-26"
+                            tabindex="-1"
+                            aria-label="Thursday, 26 November 2026"
+                          >
+                            26
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-27"
+                            tabindex="-1"
+                            aria-label="Friday, 27 November 2026"
+                          >
+                            27
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-28"
+                            tabindex="-1"
+                            aria-label="Saturday, 28 November 2026"
+                          >
+                            28
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-29"
+                            tabindex="-1"
+                            aria-label="Sunday, 29 November 2026"
+                          >
+                            29
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-11-30"
+                            tabindex="-1"
+                            aria-label="Monday, 30 November 2026"
+                          >
+                            30
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-01"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Tuesday, 1 December 2026"
+                          >
+                            1
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-02"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Wednesday, 2 December 2026"
+                          >
+                            2
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-03"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Thursday, 3 December 2026"
+                          >
+                            3
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-04"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Friday, 4 December 2026"
+                          >
+                            4
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-05"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Saturday, 5 December 2026"
+                          >
+                            5
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-06"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Sunday, 6 December 2026"
+                          >
+                            6
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-07"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Monday, 7 December 2026"
+                          >
+                            7
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-08"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Tuesday, 8 December 2026"
+                          >
+                            8
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-09"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Wednesday, 9 December 2026"
+                          >
+                            9
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-10"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Thursday, 10 December 2026"
+                          >
+                            10
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-11"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Friday, 11 December 2026"
+                          >
+                            11
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-12-12"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Saturday, 12 December 2026"
+                          >
+                            12
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </p-datepicker>
+        </baps-datepicker>
+      </div>
+      <div class="baps-calendar-card__footer">
+        <div class="baps-calendar-card__actions">
+          <button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+            <span class="baps-button__label">Cancel</span>
+          </button>
+          <button type="button" class="baps-button baps-button--primary">
+            <span class="baps-button__label">Apply</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</baps-calendar-card>`,
+  RangeCalendarCard: `<baps-calendar-card class="baps-calendar-card--range">
+  <div class="baps-calendar-card__panel" role="group" aria-label="Shibir dates">
+    <div class="baps-calendar-card__main">
+      <div class="baps-calendar-card__body">
+        <baps-datepicker class="baps-calendar-card__calendar">
+          <p-datepicker class="p-datepicker p-component p-inputwrapper">
+            <div
+              id="baps-id-1-panel"
+              role="dialog"
+              aria-label="Choose date"
+              class="p-datepicker-panel p-component p-datepicker-panel-inline"
+            >
+              <div class="p-datepicker-calendar-container">
+                <div class="p-datepicker-group">
+                  <div class="p-datepicker-header">
+                    <button
+                      type="button"
+                      class="p-datepicker-prev-button"
+                      aria-label="Previous month"
+                    >
+                      <baps-icon style="--baps-icon-size: 1em">
+                        <span class="baps-icon__glyph" aria-hidden="true">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            focusable="false"
+                          >
+                            <path
+                              d="M14 8L10 12L14 16"
+                              stroke="currentColor"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            ></path>
+                          </svg>
+                        </span>
+                      </baps-icon>
+                    </button>
+                    <div class="p-datepicker-title" aria-live="polite">
+                      <button type="button" class="p-datepicker-select-month">October</button>
+                      <button type="button" class="p-datepicker-select-year">2026</button>
+                    </div>
+                    <button type="button" class="p-datepicker-next-button" aria-label="Next month">
+                      <baps-icon style="--baps-icon-size: 1em">
+                        <span class="baps-icon__glyph" aria-hidden="true">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            focusable="false"
+                          >
+                            <path
+                              d="M10 8L14 12L10 16"
+                              stroke="currentColor"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            ></path>
+                          </svg>
+                        </span>
+                      </baps-icon>
+                    </button>
+                  </div>
+                  <table class="p-datepicker-calendar" role="grid" aria-label="October 2026">
+                    <thead>
+                      <tr>
+                        <th scope="col"><span class="p-datepicker-weekday">Su</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">Mo</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">Tu</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">We</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">Th</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">Fr</span></th>
+                        <th scope="col"><span class="p-datepicker-weekday">Sa</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-09-27"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Sunday, 27 September 2026"
+                          >
+                            27
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-09-28"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Monday, 28 September 2026"
+                          >
+                            28
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-09-29"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Tuesday, 29 September 2026"
+                          >
+                            29
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-09-30"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Wednesday, 30 September 2026"
+                          >
+                            30
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-01"
+                            tabindex="-1"
+                            aria-label="Thursday, 1 October 2026"
+                          >
+                            1
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-02"
+                            tabindex="-1"
+                            aria-label="Friday, 2 October 2026"
+                          >
+                            2
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-03"
+                            tabindex="-1"
+                            aria-label="Saturday, 3 October 2026"
+                          >
+                            3
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-04"
+                            tabindex="-1"
+                            aria-label="Sunday, 4 October 2026"
+                          >
+                            4
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-05"
+                            tabindex="-1"
+                            aria-label="Monday, 5 October 2026"
+                          >
+                            5
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-06"
+                            tabindex="-1"
+                            aria-label="Tuesday, 6 October 2026"
+                          >
+                            6
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-07"
+                            tabindex="-1"
+                            aria-label="Wednesday, 7 October 2026"
+                          >
+                            7
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-08"
+                            tabindex="-1"
+                            aria-label="Thursday, 8 October 2026"
+                          >
+                            8
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-09"
+                            tabindex="-1"
+                            aria-label="Friday, 9 October 2026"
+                          >
+                            9
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-10"
+                            tabindex="-1"
+                            aria-label="Saturday, 10 October 2026"
+                          >
+                            10
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-11"
+                            tabindex="-1"
+                            aria-label="Sunday, 11 October 2026"
+                          >
+                            11
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-12"
+                            tabindex="-1"
+                            aria-label="Monday, 12 October 2026"
+                          >
+                            12
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-13"
+                            tabindex="-1"
+                            aria-label="Tuesday, 13 October 2026"
+                          >
+                            13
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-14"
+                            tabindex="-1"
+                            aria-label="Wednesday, 14 October 2026"
+                          >
+                            14
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-15"
+                            tabindex="-1"
+                            aria-label="Thursday, 15 October 2026"
+                          >
+                            15
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-16"
+                            tabindex="-1"
+                            aria-label="Friday, 16 October 2026"
+                          >
+                            16
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-17"
+                            tabindex="-1"
+                            aria-label="Saturday, 17 October 2026"
+                          >
+                            17
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-18"
+                            tabindex="-1"
+                            aria-label="Sunday, 18 October 2026"
+                          >
+                            18
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="false">
+                          <button
+                            type="button"
+                            class="p-datepicker-day"
+                            data-date="2026-10-19"
+                            tabindex="-1"
+                            aria-label="Monday, 19 October 2026"
+                          >
+                            19
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected"
+                            data-date="2026-10-20"
+                            tabindex="0"
+                            aria-label="Tuesday, 20 October 2026"
+                          >
+                            20
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-21"
+                            tabindex="-1"
+                            aria-label="Wednesday, 21 October 2026"
+                          >
+                            21
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-22"
+                            tabindex="-1"
+                            aria-label="Thursday, 22 October 2026"
+                          >
+                            22
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-23"
+                            tabindex="-1"
+                            aria-label="Friday, 23 October 2026"
+                          >
+                            23
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-24"
+                            tabindex="-1"
+                            aria-label="Saturday, 24 October 2026"
+                          >
+                            24
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-25"
+                            tabindex="-1"
+                            aria-label="Sunday, 25 October 2026"
+                          >
+                            25
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-26"
+                            tabindex="-1"
+                            aria-label="Monday, 26 October 2026"
+                          >
+                            26
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-27"
+                            tabindex="-1"
+                            aria-label="Tuesday, 27 October 2026"
+                          >
+                            27
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-28"
+                            tabindex="-1"
+                            aria-label="Wednesday, 28 October 2026"
+                          >
+                            28
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-29"
+                            tabindex="-1"
+                            aria-label="Thursday, 29 October 2026"
+                          >
+                            29
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-30"
+                            tabindex="-1"
+                            aria-label="Friday, 30 October 2026"
+                          >
+                            30
+                          </button>
+                        </td>
+                        <td class="p-datepicker-day-cell" role="gridcell" aria-selected="true">
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-day-selected-range"
+                            data-date="2026-10-31"
+                            tabindex="-1"
+                            aria-label="Saturday, 31 October 2026"
+                          >
+                            31
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="true"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-datepicker-day-selected-range p-disabled"
+                            data-date="2026-11-01"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Sunday, 1 November 2026"
+                          >
+                            1
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="true"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-datepicker-day-selected-range p-disabled"
+                            data-date="2026-11-02"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Monday, 2 November 2026"
+                          >
+                            2
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="true"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-datepicker-day-selected p-disabled"
+                            data-date="2026-11-03"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Tuesday, 3 November 2026"
+                          >
+                            3
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-11-04"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Wednesday, 4 November 2026"
+                          >
+                            4
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-11-05"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Thursday, 5 November 2026"
+                          >
+                            5
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-11-06"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Friday, 6 November 2026"
+                          >
+                            6
+                          </button>
+                        </td>
+                        <td
+                          class="p-datepicker-day-cell p-datepicker-other-month"
+                          role="gridcell"
+                          aria-selected="false"
+                        >
+                          <button
+                            type="button"
+                            class="p-datepicker-day p-datepicker-other-month p-disabled"
+                            data-date="2026-11-07"
+                            disabled=""
+                            tabindex="-1"
+                            aria-label="Saturday, 7 November 2026"
+                          >
+                            7
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </p-datepicker>
+        </baps-datepicker>
+      </div>
+      <div class="baps-calendar-card__footer">
+        <div class="baps-calendar-card__fields baps-calendar-card__fields--range">
+          <input
+            class="baps-calendar-card__input"
+            aria-label="Start date"
+            type="date"
+            value="2026-10-20"
+          />
+          <span class="baps-calendar-card__dash" aria-hidden="true">–</span>
+          <input
+            class="baps-calendar-card__input"
+            aria-label="End date"
+            type="date"
+            value="2026-11-03"
+          />
+        </div>
+        <div class="baps-calendar-card__actions">
+          <button
+            type="button"
+            class="baps-button baps-button--secondary baps-button--outlined baps-button--s"
+          >
+            <span class="baps-button__label">Cancel</span>
+          </button>
+          <button type="button" class="baps-button baps-button--primary baps-button--s">
+            <span class="baps-button__label">Apply</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</baps-calendar-card>`,
 };

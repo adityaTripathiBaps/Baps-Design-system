@@ -3,6 +3,23 @@
    then run the script again. */
 
 export const splitButtonCustomSnippets: Record<string, string> = {
+  Example: `<baps-split-button>
+  <div class="p-splitbutton p-component">
+    <button type="button" class="p-button p-component" aria-label="Publish event">
+      <span class="p-button-icon p-button-icon-left pi pi-send" aria-hidden="true"></span>
+      <span class="p-button-label">Publish event</span>
+    </button>
+    <button
+      type="button"
+      class="p-button p-component p-splitbutton-dropdown"
+      aria-haspopup="true"
+      aria-expanded="false"
+      aria-label="More Options"
+    >
+      <span class="p-button-icon pi pi-chevron-down" aria-hidden="true"></span>
+    </button>
+  </div>
+</baps-split-button>`,
   Playground: `<baps-split-button>
   <div class="p-splitbutton p-component">
     <button type="button" class="p-button p-component" aria-label="Save">

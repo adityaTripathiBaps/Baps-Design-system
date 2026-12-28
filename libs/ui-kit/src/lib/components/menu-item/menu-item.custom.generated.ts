@@ -3,6 +3,60 @@
    then run the script again. */
 
 export const menuItemCustomSnippets: Record<string, string> = {
+  Example: `<div
+  role="menu"
+  aria-label="Event lead"
+  style="width: 300px; display: flex; flex-direction: column"
+>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item menu-item--selected menu-item--two-line" role="menuitem" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="baps-avatar-wrap baps-avatar-wrap--s menu-item__avatar">
+        <span
+          class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
+        >
+          NP
+        </span>
+      </span>
+      <span class="menu-item__text">
+        <span class="menu-item__title">Nilesh Patel</span>
+        <span class="menu-item__subtitle">Kitchen coordinator</span>
+      </span>
+    </div>
+  </baps-menu-item>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item menu-item--two-line" role="menuitem" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="baps-avatar-wrap baps-avatar-wrap--s menu-item__avatar">
+        <span
+          class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
+        >
+          PS
+        </span>
+      </span>
+      <span class="menu-item__text">
+        <span class="menu-item__title">Priya Shah</span>
+        <span class="menu-item__subtitle">Registration lead</span>
+      </span>
+    </div>
+  </baps-menu-item>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item menu-item--two-line" role="menuitem" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="baps-avatar-wrap baps-avatar-wrap--s menu-item__avatar">
+        <span
+          class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
+        >
+          KD
+        </span>
+      </span>
+      <span class="menu-item__text">
+        <span class="menu-item__title">Ketan Desai</span>
+        <span class="menu-item__subtitle">Parking lead</span>
+      </span>
+    </div>
+  </baps-menu-item>
+</div>`,
   SamparkSlots: `<baps-menu-item class="baps-sampark">
   <div class="menu-item" role="menuitem" tabindex="0">
     <span class="menu-item__bar" aria-hidden="true"></span>

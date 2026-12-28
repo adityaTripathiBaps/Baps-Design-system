@@ -3,6 +3,50 @@
    then run the script again. */
 
 export const drawerCustomSnippets: Record<string, string> = {
+  Example: `<button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+  <span class="baps-button__label">View Nilesh Patel</span>
+</button>
+<baps-drawer style="display: contents">
+  <dialog class="p-drawer p-component p-drawer-right baps-drawer-mybky" aria-modal="true" open="">
+    <div class="p-drawer-header">
+      <div class="baps-drawer__actions"></div>
+      <button
+        aria-label="Close"
+        type="button"
+        class="baps-button baps-button--ghost-secondary baps-button--icon-only baps-drawer__close"
+      >
+        <i class="pi pi-times" aria-hidden="true"></i>
+      </button>
+      <div class="p-drawer-title">Volunteer details</div>
+    </div>
+    <div class="p-drawer-content">
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-3);
+          font-size: var(--font-size-sm);
+          line-height: var(--font-line-height-normal);
+        "
+      >
+        <strong>Nilesh Patel</strong>
+        <span>Parking seva · Diwali, 8 November</span>
+        <span>Shift starts 4:00 PM at Gate 2.</span>
+      </div>
+    </div>
+    <div class="p-drawer-footer">
+      <button
+        type="button"
+        class="baps-button baps-button--secondary baps-button--outlined baps-button--s"
+      >
+        <span class="baps-button__label">Remove</span>
+      </button>
+      <button type="button" class="baps-button baps-button--primary baps-button--s">
+        <span class="baps-button__label">Change shift</span>
+      </button>
+    </div>
+  </dialog>
+</baps-drawer>`,
   Playground: `<button class="baps-button baps-button--primary">Open filters</button>
 <div class="p-drawer-mask p-component-overlay p-component-overlay-enter" style="z-index: 1100">
   <div
@@ -98,7 +142,7 @@ export const drawerCustomSnippets: Record<string, string> = {
       />
       <label style="display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem">
         <span style="flex: 1 1 0%">Satsang</span>
-        <baps-toggleswitch>
+        <baps-toggleswitch class="baps-sampark">
           <span class="baps-switch-wrapper">
             <span class="baps-toggle-switch baps-sampark baps-toggle-switch--sm">
               <input role="switch" class="baps-toggle-switch__input" type="checkbox" />
@@ -112,7 +156,7 @@ export const drawerCustomSnippets: Record<string, string> = {
       </label>
       <label style="display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem">
         <span style="flex: 1 1 0%">Seva</span>
-        <baps-toggleswitch>
+        <baps-toggleswitch class="baps-sampark">
           <span class="baps-switch-wrapper">
             <span class="baps-toggle-switch baps-sampark baps-toggle-switch--sm">
               <input role="switch" class="baps-toggle-switch__input" type="checkbox" checked="" />
@@ -126,7 +170,7 @@ export const drawerCustomSnippets: Record<string, string> = {
       </label>
       <label style="display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem">
         <span style="flex: 1 1 0%">Shibir</span>
-        <baps-toggleswitch>
+        <baps-toggleswitch class="baps-sampark">
           <span class="baps-switch-wrapper">
             <span class="baps-toggle-switch baps-sampark baps-toggle-switch--sm">
               <input role="switch" class="baps-toggle-switch__input" type="checkbox" />
@@ -140,7 +184,7 @@ export const drawerCustomSnippets: Record<string, string> = {
       </label>
       <label style="display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem">
         <span style="flex: 1 1 0%">Sabha</span>
-        <baps-toggleswitch>
+        <baps-toggleswitch class="baps-sampark">
           <span class="baps-switch-wrapper">
             <span class="baps-toggle-switch baps-sampark baps-toggle-switch--sm">
               <input role="switch" class="baps-toggle-switch__input" type="checkbox" />
@@ -154,7 +198,7 @@ export const drawerCustomSnippets: Record<string, string> = {
       </label>
       <label style="display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem">
         <span style="flex: 1 1 0%">Utsav</span>
-        <baps-toggleswitch>
+        <baps-toggleswitch class="baps-sampark">
           <span class="baps-switch-wrapper">
             <span class="baps-toggle-switch baps-sampark baps-toggle-switch--sm">
               <input role="switch" class="baps-toggle-switch__input" type="checkbox" />

@@ -3,6 +3,11 @@
    then run the script again. */
 
 export const tagCustomSnippets: Record<string, string> = {
+  Example: `<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+  <span class="baps-tag baps-tag--success"><span class="baps-tag__label">Registered</span></span>
+  <span class="baps-tag baps-tag--primary"><span class="baps-tag__label">Yuva Sabha</span></span>
+  <span class="baps-tag baps-tag--info"><span class="baps-tag__label">Parking seva</span></span>
+</div>`,
   TrailingAction: `<!-- Markup and styles only: opening, keyboard and focus need your own script. -->
 <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
   <span class="baps-tag baps-tag--grey baps-tag--xs">

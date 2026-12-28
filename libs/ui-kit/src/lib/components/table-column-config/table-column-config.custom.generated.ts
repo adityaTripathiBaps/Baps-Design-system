@@ -3,6 +3,25 @@
    then run the script again. */
 
 export const tableColumnConfigCustomSnippets: Record<string, string> = {
+  Example: `<button type="button" class="baps-button baps-button--primary">
+  <baps-icon style="--baps-icon-size: 18px">
+    <span class="baps-icon__glyph" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <g transform="translate(-371.000 -4854.000) scale(3.427979)" stroke-width="0.291717">
+          <path
+            d="M111.728 1416.87H111.436C110.336 1416.87 109.786 1416.87 109.444 1417.21C109.102 1417.55 109.102 1418.1 109.102 1419.2V1419.79C109.102 1420.89 109.102 1421.44 109.444 1421.78C109.786 1422.12 110.336 1422.12 111.436 1422.12H111.728M111.728 1416.87V1422.12M111.728 1416.87L112.019 1416.87C113.12 1416.87 113.67 1416.87 114.011 1417.21C114.353 1417.55 114.353 1418.1 114.353 1419.2L114.353 1419.79C114.353 1420.89 114.353 1421.44 114.011 1421.78C113.67 1422.12 113.12 1422.12 112.019 1422.12H111.728"
+            stroke="currentColor"
+            stroke-width="0.291717"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </g>
+      </svg>
+    </span>
+  </baps-icon>
+  <span class="baps-button__label">Configure fields</span>
+</button>
+<baps-table-column-config></baps-table-column-config>`,
   Playground: `<baps-table-column-config></baps-table-column-config>`,
   Open: `<button type="button" class="baps-button baps-button--secondary baps-button--s">
   <span class="baps-button__label">Fields</span>

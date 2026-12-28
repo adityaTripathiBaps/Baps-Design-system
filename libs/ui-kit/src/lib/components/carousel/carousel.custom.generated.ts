@@ -3,6 +3,184 @@
    then run the script again. */
 
 export const carouselCustomSnippets: Record<string, string> = {
+  Example: `<div id="baps-id-1" role="region" class="p-carousel p-component p-carousel-horizontal">
+  <div class="p-carousel-header"><h3>Upcoming events</h3></div>
+  <div class="p-carousel-content-container">
+    <div class="p-carousel-content" aria-live="off">
+      <button
+        type="button"
+        class="p-carousel-prev-button p-disabled p-button p-button-icon-only p-button-rounded p-button-secondary p-button-text p-component"
+        aria-label="Previous Page"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="p-icon"
+          aria-hidden="true"
+        >
+          <path
+            d="M9.61296 13C9.50997 13.0005 9.40792 12.9804 9.3128 12.9409C9.21767 12.9014 9.13139 12.8433 9.05902 12.7701L3.83313 7.54416C3.68634 7.39718 3.60388 7.19795 3.60388 6.99022C3.60388 6.78249 3.68634 6.58325 3.83313 6.43628L9.05902 1.21039C9.20762 1.07192 9.40416 0.996539 9.60724 1.00012C9.81032 1.00371 10.0041 1.08597 10.1477 1.22959C10.2913 1.37322 10.3736 1.56698 10.3772 1.77005C10.3808 1.97313 10.3054 2.16968 10.1669 2.31827L5.49496 6.99022L10.1669 11.6622C10.3137 11.8091 10.3962 12.0084 10.3962 12.2161C10.3962 12.4238 10.3137 12.6231 10.1669 12.7701C10.0945 12.8433 10.0083 12.9014 9.91313 12.9409C9.81801 12.9804 9.71596 13.0005 9.61296 13Z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </button>
+      <div class="p-carousel-viewport" style="height: auto">
+        <div class="p-carousel-item-list" style="transform: translate3d(0%, 0, 0)">
+          <div
+            role="group"
+            class="p-carousel-item p-carousel-item-active p-carousel-item-start"
+            style="flex: 1 0 33.333333333333336%"
+            aria-hidden="false"
+            aria-label="0"
+            aria-roledescription="Slide"
+          >
+            <div
+              style="
+                margin: 0.5rem;
+                padding: 1rem;
+                border: 1px solid var(--p-content-border-color);
+                border-radius: 0.5rem;
+              "
+            >
+              <div style="font-weight: var(--font-weight-bold)">Yuva shibir</div>
+              <div>3 May · Sarangpur</div>
+            </div>
+          </div>
+          <div
+            role="group"
+            class="p-carousel-item p-carousel-item-active"
+            style="flex: 1 0 33.333333333333336%"
+            aria-hidden="false"
+            aria-label="1"
+            aria-roledescription="Slide"
+          >
+            <div
+              style="
+                margin: 0.5rem;
+                padding: 1rem;
+                border: 1px solid var(--p-content-border-color);
+                border-radius: 0.5rem;
+              "
+            >
+              <div style="font-weight: var(--font-weight-bold)">Bal Sabha annual day</div>
+              <div>10 May · Robbinsville</div>
+            </div>
+          </div>
+          <div
+            role="group"
+            class="p-carousel-item p-carousel-item-active p-carousel-item-end"
+            style="flex: 1 0 33.333333333333336%"
+            aria-hidden="false"
+            aria-label="2"
+            aria-roledescription="Slide"
+          >
+            <div
+              style="
+                margin: 0.5rem;
+                padding: 1rem;
+                border: 1px solid var(--p-content-border-color);
+                border-radius: 0.5rem;
+              "
+            >
+              <div style="font-weight: var(--font-weight-bold)">Mahila sammelan</div>
+              <div>17 May · Leicester</div>
+            </div>
+          </div>
+          <div
+            role="group"
+            class="p-carousel-item"
+            style="flex: 1 0 33.333333333333336%"
+            aria-hidden="true"
+            aria-label="3"
+            aria-roledescription="Slide"
+          >
+            <div
+              style="
+                margin: 0.5rem;
+                padding: 1rem;
+                border: 1px solid var(--p-content-border-color);
+                border-radius: 0.5rem;
+              "
+            >
+              <div style="font-weight: var(--font-weight-bold)">Annakut darshan</div>
+              <div>24 May · Atlanta</div>
+            </div>
+          </div>
+          <div
+            role="group"
+            class="p-carousel-item"
+            style="flex: 1 0 33.333333333333336%"
+            aria-hidden="true"
+            aria-label="4"
+            aria-roledescription="Slide"
+          >
+            <div
+              style="
+                margin: 0.5rem;
+                padding: 1rem;
+                border: 1px solid var(--p-content-border-color);
+                border-radius: 0.5rem;
+              "
+            >
+              <div style="font-weight: var(--font-weight-bold)">Seva day</div>
+              <div>31 May · Nairobi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="p-carousel-next-button p-button p-button-icon-only p-button-rounded p-button-secondary p-button-text p-component"
+        aria-label="Next Page"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="p-icon"
+          aria-hidden="true"
+        >
+          <path
+            d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="p-carousel-indicator-list">
+      <li class="p-carousel-indicator p-carousel-indicator-active">
+        <button
+          type="button"
+          class="p-carousel-indicator-button"
+          aria-label="Page 1"
+          aria-current="page"
+          tabindex="0"
+        ></button>
+      </li>
+      <li class="p-carousel-indicator">
+        <button
+          type="button"
+          class="p-carousel-indicator-button"
+          aria-label="Page 2"
+          tabindex="-1"
+        ></button>
+      </li>
+      <li class="p-carousel-indicator">
+        <button
+          type="button"
+          class="p-carousel-indicator-button"
+          aria-label="Page 3"
+          tabindex="-1"
+        ></button>
+      </li>
+    </ul>
+  </div>
+</div>`,
   Playground: `<div id="baps-id-1" role="region" class="p-carousel p-component p-carousel-horizontal">
   <div class="p-carousel-content-container">
     <div class="p-carousel-content" aria-live="off">
@@ -563,5 +741,231 @@ export const carouselCustomSnippets: Record<string, string> = {
       </li>
     </ul>
   </div>
+</div>`,
+  FramedDotsMd: `<div style="display: flex; flex-direction: column; align-items: center; gap: 1rem">
+  <div id="baps-id-1" role="region" class="p-carousel p-component p-carousel-horizontal">
+    <div class="p-carousel-content-container">
+      <div class="p-carousel-content" aria-live="off">
+        <button
+          type="button"
+          class="p-carousel-prev-button p-disabled p-button p-button-icon-only p-button-rounded p-button-secondary p-button-text p-component"
+          aria-label="Previous Page"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="p-icon"
+            aria-hidden="true"
+          >
+            <path
+              d="M9.61296 13C9.50997 13.0005 9.40792 12.9804 9.3128 12.9409C9.21767 12.9014 9.13139 12.8433 9.05902 12.7701L3.83313 7.54416C3.68634 7.39718 3.60388 7.19795 3.60388 6.99022C3.60388 6.78249 3.68634 6.58325 3.83313 6.43628L9.05902 1.21039C9.20762 1.07192 9.40416 0.996539 9.60724 1.00012C9.81032 1.00371 10.0041 1.08597 10.1477 1.22959C10.2913 1.37322 10.3736 1.56698 10.3772 1.77005C10.3808 1.97313 10.3054 2.16968 10.1669 2.31827L5.49496 6.99022L10.1669 11.6622C10.3137 11.8091 10.3962 12.0084 10.3962 12.2161C10.3962 12.4238 10.3137 12.6231 10.1669 12.7701C10.0945 12.8433 10.0083 12.9014 9.91313 12.9409C9.81801 12.9804 9.71596 13.0005 9.61296 13Z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </button>
+        <div class="p-carousel-viewport" style="height: auto">
+          <div class="p-carousel-item-list" style="transform: translate3d(0%, 0, 0)">
+            <div
+              role="group"
+              class="p-carousel-item p-carousel-item-active p-carousel-item-start p-carousel-item-end"
+              style="flex: 1 0 100%"
+              aria-hidden="false"
+              aria-label="0"
+              aria-roledescription="Slide"
+            >
+              <div class="slide">
+                <strong>Annakut darshan</strong>
+                <p>Over 1,200 vegetarian dishes offered at the mandir on Gujarati New Year.</p>
+              </div>
+            </div>
+            <div
+              role="group"
+              class="p-carousel-item"
+              style="flex: 1 0 100%"
+              aria-hidden="true"
+              aria-label="1"
+              aria-roledescription="Slide"
+            >
+              <div class="slide">
+                <strong>Yuva shibir</strong>
+                <p>Three days of seva, sabha and sports for the youth of the region.</p>
+              </div>
+            </div>
+            <div
+              role="group"
+              class="p-carousel-item"
+              style="flex: 1 0 100%"
+              aria-hidden="true"
+              aria-label="2"
+              aria-roledescription="Slide"
+            >
+              <div class="slide">
+                <strong>Bal Sabha annual day</strong>
+                <p>Children present kirtans, a samvad and a quiz on the Shikshapatri.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="p-carousel-next-button p-button p-button-icon-only p-button-rounded p-button-secondary p-button-text p-component"
+          aria-label="Next Page"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="p-icon"
+            aria-hidden="true"
+          >
+            <path
+              d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <baps-pagination-dots
+    class="baps-pagination-dots--dot baps-pagination-dots--md baps-pagination-dots--framed"
+  >
+    <div class="baps-pagination-dots__track" role="group" aria-label="Festival highlights">
+      <button
+        type="button"
+        class="baps-pagination-dots__mark baps-pagination-dots__mark--current"
+        aria-current="true"
+        aria-label="Go to slide 1 of 3"
+      ></button>
+      <button
+        type="button"
+        class="baps-pagination-dots__mark"
+        aria-label="Go to slide 2 of 3"
+      ></button>
+      <button
+        type="button"
+        class="baps-pagination-dots__mark"
+        aria-label="Go to slide 3 of 3"
+      ></button>
+    </div>
+  </baps-pagination-dots>
+</div>`,
+  FramedDotsLg: `<div style="display: flex; flex-direction: column; align-items: center; gap: 1rem">
+  <div id="baps-id-1" role="region" class="p-carousel p-component p-carousel-horizontal">
+    <div class="p-carousel-content-container">
+      <div class="p-carousel-content" aria-live="off">
+        <button
+          type="button"
+          class="p-carousel-prev-button p-disabled p-button p-button-icon-only p-button-rounded p-button-secondary p-button-text p-component"
+          aria-label="Previous Page"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="p-icon"
+            aria-hidden="true"
+          >
+            <path
+              d="M9.61296 13C9.50997 13.0005 9.40792 12.9804 9.3128 12.9409C9.21767 12.9014 9.13139 12.8433 9.05902 12.7701L3.83313 7.54416C3.68634 7.39718 3.60388 7.19795 3.60388 6.99022C3.60388 6.78249 3.68634 6.58325 3.83313 6.43628L9.05902 1.21039C9.20762 1.07192 9.40416 0.996539 9.60724 1.00012C9.81032 1.00371 10.0041 1.08597 10.1477 1.22959C10.2913 1.37322 10.3736 1.56698 10.3772 1.77005C10.3808 1.97313 10.3054 2.16968 10.1669 2.31827L5.49496 6.99022L10.1669 11.6622C10.3137 11.8091 10.3962 12.0084 10.3962 12.2161C10.3962 12.4238 10.3137 12.6231 10.1669 12.7701C10.0945 12.8433 10.0083 12.9014 9.91313 12.9409C9.81801 12.9804 9.71596 13.0005 9.61296 13Z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </button>
+        <div class="p-carousel-viewport" style="height: auto">
+          <div class="p-carousel-item-list" style="transform: translate3d(0%, 0, 0)">
+            <div
+              role="group"
+              class="p-carousel-item p-carousel-item-active p-carousel-item-start p-carousel-item-end"
+              style="flex: 1 0 100%"
+              aria-hidden="false"
+              aria-label="0"
+              aria-roledescription="Slide"
+            >
+              <div class="slide">
+                <strong>Annakut darshan</strong>
+                <p>Over 1,200 vegetarian dishes offered at the mandir on Gujarati New Year.</p>
+              </div>
+            </div>
+            <div
+              role="group"
+              class="p-carousel-item"
+              style="flex: 1 0 100%"
+              aria-hidden="true"
+              aria-label="1"
+              aria-roledescription="Slide"
+            >
+              <div class="slide">
+                <strong>Yuva shibir</strong>
+                <p>Three days of seva, sabha and sports for the youth of the region.</p>
+              </div>
+            </div>
+            <div
+              role="group"
+              class="p-carousel-item"
+              style="flex: 1 0 100%"
+              aria-hidden="true"
+              aria-label="2"
+              aria-roledescription="Slide"
+            >
+              <div class="slide">
+                <strong>Bal Sabha annual day</strong>
+                <p>Children present kirtans, a samvad and a quiz on the Shikshapatri.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="p-carousel-next-button p-button p-button-icon-only p-button-rounded p-button-secondary p-button-text p-component"
+          aria-label="Next Page"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="p-icon"
+            aria-hidden="true"
+          >
+            <path
+              d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <baps-pagination-dots
+    class="baps-pagination-dots--dot baps-pagination-dots--lg baps-pagination-dots--framed"
+  >
+    <div class="baps-pagination-dots__track" role="group" aria-label="Festival highlights">
+      <button
+        type="button"
+        class="baps-pagination-dots__mark baps-pagination-dots__mark--current"
+        aria-current="true"
+        aria-label="Go to slide 1 of 3"
+      ></button>
+      <button
+        type="button"
+        class="baps-pagination-dots__mark"
+        aria-label="Go to slide 2 of 3"
+      ></button>
+      <button
+        type="button"
+        class="baps-pagination-dots__mark"
+        aria-label="Go to slide 3 of 3"
+      ></button>
+    </div>
+  </baps-pagination-dots>
 </div>`,
 };

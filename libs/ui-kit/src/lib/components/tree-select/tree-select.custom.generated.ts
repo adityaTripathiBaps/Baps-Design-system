@@ -3,6 +3,45 @@
    then run the script again. */
 
 export const treeSelectCustomSnippets: Record<string, string> = {
+  Example: `<div style="max-width: 20rem; display: flex; flex-direction: column; gap: 8px">
+  <span id="host-centre-label">Host centre</span>
+  <baps-tree-select>
+    <div
+      id="baps-id-1-trigger"
+      role="combobox"
+      tabindex="0"
+      aria-labelledby="host-centre-label"
+      aria-controls="baps-id-1-tree"
+      aria-expanded="false"
+      aria-haspopup="tree"
+      class="p-treeselect p-component p-inputwrapper"
+    >
+      <span class="p-treeselect-label-container">
+        <span class="p-treeselect-label p-placeholder">Choose a centre</span>
+      </span>
+      <span class="p-treeselect-dropdown" aria-hidden="true">
+        <baps-icon style="--baps-icon-size: 1em">
+          <span class="baps-icon__glyph" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <path
+                d="M8 10L12 14L16 10"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </span>
+        </baps-icon>
+      </span>
+    </div>
+  </baps-tree-select>
+</div>`,
   Default: `<baps-tree-select>
   <div
     id="baps-id-1-trigger"

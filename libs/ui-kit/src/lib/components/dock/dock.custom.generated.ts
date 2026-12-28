@@ -3,6 +3,81 @@
    then run the script again. */
 
 export const dockCustomSnippets: Record<string, string> = {
+  Example: `<div style="position: relative; height: 16rem">
+  <div class="p-dock p-component p-dock-bottom">
+    <div class="p-dock-list-container">
+      <ul
+        id="baps-id-1"
+        class="p-dock-list"
+        role="menu"
+        aria-orientation="horizontal"
+        tabindex="0"
+        aria-label="Event day"
+      >
+        <li
+          id="baps-id-1_0"
+          role="menuitem"
+          aria-label="Schedule"
+          aria-disabled="false"
+          data-p-disabled="false"
+          data-p-focused="false"
+          class="p-dock-item"
+        >
+          <div class="p-dock-item-content">
+            <a class="p-dock-item-link" tabindex="-1" aria-hidden="true">
+              <span class="p-dock-item-icon pi pi-calendar"></span>
+            </a>
+          </div>
+        </li>
+        <li
+          id="baps-id-1_1"
+          role="menuitem"
+          aria-label="Check in"
+          aria-disabled="false"
+          data-p-disabled="false"
+          data-p-focused="false"
+          class="p-dock-item"
+        >
+          <div class="p-dock-item-content">
+            <a class="p-dock-item-link" tabindex="-1" aria-hidden="true">
+              <span class="p-dock-item-icon pi pi-qrcode"></span>
+            </a>
+          </div>
+        </li>
+        <li
+          id="baps-id-1_2"
+          role="menuitem"
+          aria-label="My team"
+          aria-disabled="false"
+          data-p-disabled="false"
+          data-p-focused="false"
+          class="p-dock-item"
+        >
+          <div class="p-dock-item-content">
+            <a class="p-dock-item-link" tabindex="-1" aria-hidden="true">
+              <span class="p-dock-item-icon pi pi-users"></span>
+            </a>
+          </div>
+        </li>
+        <li
+          id="baps-id-1_3"
+          role="menuitem"
+          aria-label="Announcements"
+          aria-disabled="false"
+          data-p-disabled="false"
+          data-p-focused="false"
+          class="p-dock-item"
+        >
+          <div class="p-dock-item-content">
+            <a class="p-dock-item-link" tabindex="-1" aria-hidden="true">
+              <span class="p-dock-item-icon pi pi-megaphone"></span>
+            </a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>`,
   Playground: `<div style="position: relative; height: 16rem">
   <div class="p-dock p-component p-dock-bottom">
     <div class="p-dock-list-container">

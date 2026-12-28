@@ -3,6 +3,73 @@
    then run the script again. */
 
 export const scrollPanelCustomSnippets: Record<string, string> = {
+  Example: `<div style="display: grid; gap: var(--space-2); max-width: 28rem">
+  <strong>Schedule for 3 May</strong>
+  <baps-scrollpanel style="height: 12rem">
+    <div class="p-scrollpanel p-component" style="height: 100%; width: 100%">
+      <div class="p-scrollpanel-content-container">
+        <div id="baps-id-1-content" class="p-scrollpanel-content">
+          <div style="display: flex; gap: var(--space-3)">
+            <span style="min-width: 5rem">6:00 AM</span>
+            <span>Mangla aarti</span>
+          </div>
+          <div style="display: flex; gap: var(--space-3)">
+            <span style="min-width: 5rem">7:00 AM</span>
+            <span>Breakfast</span>
+          </div>
+          <div style="display: flex; gap: var(--space-3)">
+            <span style="min-width: 5rem">8:00 AM</span>
+            <span>Morning sabha</span>
+          </div>
+          <div style="display: flex; gap: var(--space-3)">
+            <span style="min-width: 5rem">10:00 AM</span>
+            <span>Group discussions</span>
+          </div>
+          <div style="display: flex; gap: var(--space-3)">
+            <span style="min-width: 5rem">12:30 PM</span>
+            <span>Lunch</span>
+          </div>
+          <div style="display: flex; gap: var(--space-3)">
+            <span style="min-width: 5rem">2:00 PM</span>
+            <span>Seva in teams</span>
+          </div>
+          <div style="display: flex; gap: var(--space-3)">
+            <span style="min-width: 5rem">4:00 PM</span>
+            <span>Sports</span>
+          </div>
+          <div style="display: flex; gap: var(--space-3)">
+            <span style="min-width: 5rem">6:00 PM</span>
+            <span>Evening aarti</span>
+          </div>
+          <div style="display: flex; gap: var(--space-3)">
+            <span style="min-width: 5rem">7:00 PM</span>
+            <span>Dinner</span>
+          </div>
+          <div style="display: flex; gap: var(--space-3)">
+            <span style="min-width: 5rem">8:00 PM</span>
+            <span>Closing sabha</span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="p-scrollpanel-bar p-scrollpanel-bar-x p-scrollpanel-hidden"
+        tabindex="0"
+        role="scrollbar"
+        aria-orientation="horizontal"
+        aria-valuenow="0"
+        aria-controls="baps-id-1-content"
+      ></div>
+      <div
+        class="p-scrollpanel-bar p-scrollpanel-bar-y p-scrollpanel-hidden"
+        tabindex="0"
+        role="scrollbar"
+        aria-orientation="vertical"
+        aria-valuenow="0"
+        aria-controls="baps-id-1-content"
+      ></div>
+    </div>
+  </baps-scrollpanel>
+</div>`,
   Playground: `<baps-scrollpanel style="height: 12rem">
   <div class="p-scrollpanel p-component" style="height: 100%; width: 100%">
     <div class="p-scrollpanel-content-container">

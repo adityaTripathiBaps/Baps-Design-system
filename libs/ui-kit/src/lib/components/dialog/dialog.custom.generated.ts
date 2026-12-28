@@ -3,6 +3,162 @@
    then run the script again. */
 
 export const dialogCustomSnippets: Record<string, string> = {
+  Example: `<button type="button" class="baps-button baps-button--primary">
+  <span class="baps-button__label">Invite volunteers</span>
+</button>
+<baps-dialog style="display: contents">
+  <dialog
+    class="p-dialog p-component baps-dialog-panel baps-dialog-align-start"
+    style="width: 31.25rem"
+    aria-labelledby="baps-id-1"
+    aria-modal="true"
+    open=""
+  >
+    <div class="p-dialog-header">
+      <div class="baps-dialog__heading">
+        <div class="baps-dialog__title" id="baps-id-1">Invite volunteers</div>
+      </div>
+    </div>
+    <div class="p-dialog-content">
+      <p>Parking seva, Diwali · 8 November, 4:00 PM</p>
+      <baps-checkbox>
+        <span class="baps-checkbox-wrapper">
+          <span class="p-checkbox p-component p-checkbox-checked">
+            <input id="invite-youth" class="p-checkbox-input" type="checkbox" checked="" />
+            <span class="p-checkbox-box" aria-hidden="true">
+              <baps-icon
+                class="p-checkbox-icon p-checkbox-icon-check"
+                style="--baps-icon-size: 1em"
+              >
+                <span class="baps-icon__glyph" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    focusable="false"
+                  >
+                    <g
+                      transform="translate(-499.000 -7137.000) scale(3.427979)"
+                      stroke-width="0.291717"
+                    >
+                      <path
+                        d="M147.025 2085.78L148.192 2086.94L151.109 2084.03"
+                        stroke="currentColor"
+                        stroke-width="0.291717"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </g>
+                  </svg>
+                </span>
+              </baps-icon>
+              <baps-icon
+                class="p-checkbox-icon p-checkbox-icon-minus"
+                style="--baps-icon-size: 1em"
+              >
+                <span class="baps-icon__glyph" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    focusable="false"
+                  >
+                    <g
+                      transform="translate(-435.000 -7137.000) scale(3.427979)"
+                      stroke-width="0.291717"
+                    >
+                      <path
+                        d="M132.731 2085.49H128.064"
+                        stroke="currentColor"
+                        stroke-width="0.291717"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </g>
+                  </svg>
+                </span>
+              </baps-icon>
+            </span>
+          </span>
+          <label for="invite-youth" class="p-checkbox-label">Yuvak mandal (24 people)</label>
+        </span>
+      </baps-checkbox>
+      <baps-checkbox>
+        <span class="baps-checkbox-wrapper">
+          <span class="p-checkbox p-component">
+            <input id="invite-parking" class="p-checkbox-input" type="checkbox" />
+            <span class="p-checkbox-box" aria-hidden="true">
+              <baps-icon
+                class="p-checkbox-icon p-checkbox-icon-check"
+                style="--baps-icon-size: 1em"
+              >
+                <span class="baps-icon__glyph" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    focusable="false"
+                  >
+                    <g
+                      transform="translate(-499.000 -7137.000) scale(3.427979)"
+                      stroke-width="0.291717"
+                    >
+                      <path
+                        d="M147.025 2085.78L148.192 2086.94L151.109 2084.03"
+                        stroke="currentColor"
+                        stroke-width="0.291717"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </g>
+                  </svg>
+                </span>
+              </baps-icon>
+              <baps-icon
+                class="p-checkbox-icon p-checkbox-icon-minus"
+                style="--baps-icon-size: 1em"
+              >
+                <span class="baps-icon__glyph" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    focusable="false"
+                  >
+                    <g
+                      transform="translate(-435.000 -7137.000) scale(3.427979)"
+                      stroke-width="0.291717"
+                    >
+                      <path
+                        d="M132.731 2085.49H128.064"
+                        stroke="currentColor"
+                        stroke-width="0.291717"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </g>
+                  </svg>
+                </span>
+              </baps-icon>
+            </span>
+          </span>
+          <label for="invite-parking" class="p-checkbox-label">Parking team (12 people)</label>
+        </span>
+      </baps-checkbox>
+    </div>
+    <div class="p-dialog-footer">
+      <button
+        type="button"
+        class="baps-button baps-button--secondary baps-button--outlined baps-button--s"
+      >
+        <span class="baps-button__label">Cancel</span>
+      </button>
+      <button type="button" class="baps-button baps-button--primary baps-button--s">
+        <span class="baps-button__label">Send invites</span>
+      </button>
+    </div>
+  </dialog>
+</baps-dialog>`,
   FormModal: ``,
   ActionsEnd: ``,
   Default: `<button type="button" class="baps-button baps-button--primary">

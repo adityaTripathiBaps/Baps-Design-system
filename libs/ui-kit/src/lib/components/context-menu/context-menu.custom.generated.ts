@@ -3,6 +3,18 @@
    then run the script again. */
 
 export const contextMenuCustomSnippets: Record<string, string> = {
+  Example: `<div
+  style="
+    width: 18rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: 0.5rem;
+  "
+>
+  <div style="font-weight: var(--font-weight-bold)">Book the shibir hall</div>
+  <div>Due 20 April · Logistics</div>
+</div>
+<baps-context-menu></baps-context-menu>`,
   Playground: `<img alt="Canal and townhouses at night" width="250" src="/photo.jpg" />
 <baps-context-menu></baps-context-menu>`,
   Basic: `<img alt="Canal and townhouses at night" width="250" src="/photo.jpg" />
@@ -13,5 +25,7 @@ export const contextMenuCustomSnippets: Record<string, string> = {
   <li>Vadodara</li>
   <li>Surat</li>
 </ul>
+<baps-context-menu></baps-context-menu>`,
+  Advanced: `<div tabindex="0">Book the shibir hall</div>
 <baps-context-menu></baps-context-menu>`,
 };

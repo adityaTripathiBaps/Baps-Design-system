@@ -3,6 +3,20 @@
    then run the script again. */
 
 export const toggleButtonCustomSnippets: Record<string, string> = {
+  Example: `<div style="display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap">
+  <span>Yuva Sabha, 3 May 2026 at 4:00 PM</span>
+  <baps-toggle-button>
+    <button type="button" aria-pressed="false" class="p-togglebutton">
+      <span class="p-togglebutton-content">
+        <span
+          class="p-togglebutton-icon p-togglebutton-icon-left pi pi-calendar-plus"
+          aria-hidden="true"
+        ></span>
+        <span class="p-togglebutton-label">Mark attending</span>
+      </span>
+    </button>
+  </baps-toggle-button>
+</div>`,
   Playground: `<baps-toggle-button>
   <button aria-label="Notifications" type="button" aria-pressed="false" class="p-togglebutton">
     <span class="p-togglebutton-content">

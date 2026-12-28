@@ -3,6 +3,25 @@
    then run the script again. */
 
 export const formFieldCustomSnippets: Record<string, string> = {
+  Example: `<label for="name">Full name</label>
+<input id="name" autocomplete="name" class="p-inputtext p-component" />
+<label for="phone">Mobile number</label>
+<input
+  id="phone"
+  autocomplete="tel"
+  aria-describedby="phone-help"
+  class="p-inputtext p-component"
+  type="tel"
+/>
+<baps-message id="phone-help" role="alert" aria-live="polite">
+  <div class="p-message p-component p-message-info p-message-simple p-message-sm">
+    <div class="p-message-content-wrapper">
+      <div class="p-message-content">
+        <span class="p-message-text">We text shift reminders to this number.</span>
+      </div>
+    </div>
+  </div>
+</baps-message>`,
   Playground: `<label for="email">Email</label>
 <input
   id="email"
@@ -224,7 +243,7 @@ export const formFieldCustomSnippets: Record<string, string> = {
       </span>
     </baps-icon>
     <span class="baps-input-shell__segment">
-      <baps-toggleswitch>
+      <baps-toggleswitch class="baps-sampark">
         <span class="baps-switch-wrapper">
           <span class="baps-toggle-switch baps-sampark baps-toggle-switch--xs">
             <input
@@ -248,6 +267,41 @@ export const formFieldCustomSnippets: Record<string, string> = {
   rows="4"
   placeholder="Add notes"
   class="p-textarea p-component p-textarea-auto-resize"
+></textarea>`,
+  TextareaSizes: `<label for="ta-sm">Small</label>
+<textarea
+  id="ta-sm"
+  rows="4"
+  placeholder="A note for the sabha coordinator"
+  class="p-textarea p-component p-inputtext-sm"
+></textarea>
+<label for="ta-md">Medium</label>
+<textarea
+  id="ta-md"
+  rows="4"
+  placeholder="A note for the sabha coordinator"
+  class="p-textarea p-component"
+></textarea>`,
+  TextareaInvalid: `<label for="ta-invalid">Reason for leave</label>
+<textarea
+  id="ta-invalid"
+  rows="4"
+  aria-describedby="ta-invalid-error"
+  aria-invalid="true"
+  class="p-textarea p-component p-invalid"
+></textarea>
+<small id="ta-invalid-error" class="input-hint p-error">
+  Add a reason so your sanchalak can plan the seva.
+</small>`,
+  TextareaDisabled: `<label for="ta-disabled">Shibir feedback</label>
+<textarea id="ta-disabled" rows="4" disabled="" class="p-textarea p-component">
+Submitted on 12 January. Edits are closed.</textarea>`,
+  TextareaResizable: `<label for="ta-resizable">Your prasang</label>
+<textarea
+  id="ta-resizable"
+  rows="4"
+  placeholder="Share a moment from the mandir"
+  class="p-textarea p-component baps-textarea-resizable"
 ></textarea>`,
   SamparkTextarea: `<baps-floatlabel class="baps-sampark">
   <span class="p-floatlabel">

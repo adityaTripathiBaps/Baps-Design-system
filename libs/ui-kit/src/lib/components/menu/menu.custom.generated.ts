@@ -3,6 +3,44 @@
    then run the script again. */
 
 export const menuCustomSnippets: Record<string, string> = {
+  Example: `<baps-menu>
+  <div class="p-menu p-component baps-menu-panel">
+    <ul class="p-menu-list" role="menu" aria-label="Menu">
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link" role="menuitem" tabindex="0">
+            <span class="p-menu-item-icon pi pi-pencil" aria-hidden="true"></span>
+            <span class="p-menu-item-label">Edit details</span>
+          </a>
+        </div>
+      </li>
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link" role="menuitem" tabindex="0">
+            <span class="p-menu-item-icon pi pi-user-plus" aria-hidden="true"></span>
+            <span class="p-menu-item-label">Invite volunteers</span>
+          </a>
+        </div>
+      </li>
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link" role="menuitem" tabindex="0">
+            <span class="p-menu-item-icon pi pi-download" aria-hidden="true"></span>
+            <span class="p-menu-item-label">Download attendee list</span>
+          </a>
+        </div>
+      </li>
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link" role="menuitem" tabindex="0">
+            <span class="p-menu-item-icon pi pi-times" aria-hidden="true"></span>
+            <span class="p-menu-item-label">Cancel event</span>
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</baps-menu>`,
   Default: `<div>
   <button type="button" class="baps-button baps-button--primary">
     <span class="baps-button__label">Open menu</span>
@@ -14,8 +52,8 @@ export const menuCustomSnippets: Record<string, string> = {
   </button>
 </div>`,
   Inline: `<baps-menu>
-  <div class="p-menu p-component baps-menu-panel" role="menu" aria-label="Menu">
-    <ul class="p-menu-list" role="none">
+  <div class="p-menu p-component baps-menu-panel">
+    <ul class="p-menu-list" role="menu" aria-label="Menu">
       <li class="p-menu-item" role="none">
         <div class="p-menu-item-content">
           <a href="#" class="p-menu-item-link" role="menuitem" tabindex="0">
@@ -48,4 +86,498 @@ export const menuCustomSnippets: Record<string, string> = {
     <span class="baps-button__label">Sampark menu</span>
   </button>
 </div>`,
+  Header: `<baps-menu>
+  <div class="p-menu p-component baps-menu-panel">
+    <div class="p-menu-start"><span class="baps-menu-header">Account menu</span></div>
+    <ul class="p-menu-list" role="menu" aria-label="Menu">
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link" role="menuitem" tabindex="0">
+            <span class="p-menu-item-icon pi pi-user" aria-hidden="true"></span>
+            <span class="p-menu-item-label">View profile</span>
+          </a>
+        </div>
+      </li>
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link" role="menuitem" tabindex="0">
+            <span class="p-menu-item-icon pi pi-calendar" aria-hidden="true"></span>
+            <span class="p-menu-item-label">My seva shifts</span>
+          </a>
+        </div>
+      </li>
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link" role="menuitem" tabindex="0">
+            <span class="p-menu-item-icon pi pi-cog" aria-hidden="true"></span>
+            <span class="p-menu-item-label">Settings</span>
+          </a>
+        </div>
+      </li>
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link" role="menuitem" tabindex="0">
+            <span class="p-menu-item-icon pi pi-sign-out" aria-hidden="true"></span>
+            <span class="p-menu-item-label">Sign out</span>
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</baps-menu>`,
+  AvatarTrigger: `<div>
+  <button
+    type="button"
+    aria-label="Open account menu"
+    aria-haspopup="menu"
+    style="border: 0px; padding: 0px; background: none; border-radius: 999px; cursor: pointer"
+  >
+    <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+      <span
+        class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+      >
+        NP
+      </span>
+      <span class="baps-avatar-wrap__markers" aria-hidden="true">
+        <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--online"></span>
+      </span>
+      <span class="baps-avatar-wrap__sr">Online</span>
+    </span>
+  </button>
+</div>`,
+  IconTrigger: `<div>
+  <button
+    aria-label="More actions"
+    type="button"
+    class="baps-button baps-button--ghost-primary baps-button--icon-only"
+  >
+    <baps-icon style="--baps-icon-size: 18px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-819.000 -6881.000) scale(3.427979)" stroke-width="0.291717">
+            <g>
+              <path
+                d="M240.958 2010.81C240.958 2011.13 240.697 2011.39 240.375 2011.39C240.053 2011.39 239.791 2011.13 239.791 2010.81C239.791 2010.48 240.053 2010.22 240.375 2010.22C240.697 2010.22 240.958 2010.48 240.958 2010.81Z"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+              <path
+                d="M243 2010.81C243 2011.13 242.739 2011.39 242.417 2011.39C242.095 2011.39 241.833 2011.13 241.833 2010.81C241.833 2010.48 242.095 2010.22 242.417 2010.22C242.739 2010.22 243 2010.48 243 2010.81Z"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+              <path
+                d="M245.042 2010.81C245.042 2011.13 244.781 2011.39 244.459 2011.39C244.137 2011.39 243.876 2011.13 243.876 2010.81C243.876 2010.48 244.137 2010.22 244.459 2010.22C244.781 2010.22 245.042 2010.48 245.042 2010.81Z"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </g>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</div>`,
+  CheckboxMenu: `<div
+  role="menu"
+  aria-label="Columns"
+  class="baps-menu-panel"
+  style="width: 15rem; padding: var(--space-1) 0"
+>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item" role="menuitemcheckbox" aria-checked="true" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="menu-item__control menu-item__control--check is-checked" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="menu-item__text"><span class="menu-item__title">Name</span></span>
+    </div>
+  </baps-menu-item>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item" role="menuitemcheckbox" aria-checked="true" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="menu-item__control menu-item__control--check is-checked" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="menu-item__text"><span class="menu-item__title">Mandal</span></span>
+    </div>
+  </baps-menu-item>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item" role="menuitemcheckbox" aria-checked="false" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="menu-item__control menu-item__control--check" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="menu-item__text"><span class="menu-item__title">Phone</span></span>
+    </div>
+  </baps-menu-item>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item" role="menuitemcheckbox" aria-checked="true" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="menu-item__control menu-item__control--check is-checked" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="menu-item__text"><span class="menu-item__title">Seva shift</span></span>
+    </div>
+  </baps-menu-item>
+</div>`,
+  ShortcutMenu: `<div
+  role="menu"
+  aria-label="Volunteer actions"
+  class="baps-menu-panel"
+  style="width: 15rem; padding: var(--space-1) 0"
+>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item" role="menuitem" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="menu-item__text"><span class="menu-item__title">View profile</span></span>
+      <kbd class="menu-item__shortcut">⌘K P</kbd>
+    </div>
+  </baps-menu-item>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item" role="menuitem" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="menu-item__text"><span class="menu-item__title">Assign shift</span></span>
+      <kbd class="menu-item__shortcut">⌘S</kbd>
+    </div>
+  </baps-menu-item>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item" role="menuitem" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="menu-item__text"><span class="menu-item__title">Send reminder</span></span>
+      <kbd class="menu-item__shortcut">⌘R</kbd>
+    </div>
+  </baps-menu-item>
+  <baps-menu-item class="baps-mybky">
+    <div class="menu-item menu-item--danger" role="menuitem" tabindex="0">
+      <span class="menu-item__bar" aria-hidden="true"></span>
+      <span class="menu-item__text"><span class="menu-item__title">Remove from team</span></span>
+      <kbd class="menu-item__shortcut">⌘⌫</kbd>
+    </div>
+  </baps-menu-item>
+</div>`,
+  Integrations: `<baps-menu>
+  <div class="p-menu p-component baps-menu-panel">
+    <div class="p-menu-start"><span class="baps-menu-header">Integrations</span></div>
+    <ul class="p-menu-list" role="menu" aria-label="Menu">
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link baps-menu-row" role="menuitem" tabindex="0">
+            <img class="baps-menu-row__image" alt="" src="/logos/google.svg" />
+            <span class="baps-menu-row__text">
+              <span class="p-menu-item-label">Google</span>
+              <span class="baps-menu-row__description">Sabha calendar</span>
+            </span>
+          </a>
+        </div>
+      </li>
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link baps-menu-row" role="menuitem" tabindex="0">
+            <img class="baps-menu-row__image" alt="" src="/logos/facebook.svg" />
+            <span class="baps-menu-row__text">
+              <span class="p-menu-item-label">Facebook</span>
+              <span class="baps-menu-row__description">Event photos</span>
+            </span>
+          </a>
+        </div>
+      </li>
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link baps-menu-row" role="menuitem" tabindex="0">
+            <img class="baps-menu-row__image" alt="" src="/logos/figma.svg" />
+            <span class="baps-menu-row__text">
+              <span class="p-menu-item-label">Figma</span>
+              <span class="baps-menu-row__description">Poster designs</span>
+            </span>
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</baps-menu>`,
+  Search: `<baps-menu>
+  <div class="p-menu p-component baps-menu-panel">
+    <div class="p-menu-start">
+      <span class="baps-menu-search">
+        <svg
+          class="baps-menu-search__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          placeholder="Search integrations"
+          aria-label="Search integrations"
+          class="p-inputtext p-component baps-menu-search__input"
+          type="search"
+          value=""
+        />
+      </span>
+    </div>
+    <ul class="p-menu-list" role="menu" aria-label="Menu">
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link baps-menu-row" role="menuitem" tabindex="0">
+            <img class="baps-menu-row__image" alt="" src="/logos/google.svg" />
+            <span class="baps-menu-row__text">
+              <span class="p-menu-item-label">Google</span>
+              <span class="baps-menu-row__description">Sabha calendar</span>
+            </span>
+          </a>
+        </div>
+      </li>
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link baps-menu-row" role="menuitem" tabindex="0">
+            <img class="baps-menu-row__image" alt="" src="/logos/facebook.svg" />
+            <span class="baps-menu-row__text">
+              <span class="p-menu-item-label">Facebook</span>
+              <span class="baps-menu-row__description">Event photos</span>
+            </span>
+          </a>
+        </div>
+      </li>
+      <li class="p-menu-item" role="none">
+        <div class="p-menu-item-content">
+          <a href="#" class="p-menu-item-link baps-menu-row" role="menuitem" tabindex="0">
+            <img class="baps-menu-row__image" alt="" src="/logos/figma.svg" />
+            <span class="baps-menu-row__text">
+              <span class="p-menu-item-label">Figma</span>
+              <span class="baps-menu-row__description">Poster designs</span>
+            </span>
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</baps-menu>`,
+  ButtonLink: `<div>
+  <button aria-haspopup="menu" type="button" class="baps-button baps-button--link">
+    <span class="baps-button__label">Options</span>
+    <span class="pi pi-chevron-down" aria-hidden="true"></span>
+  </button>
+</div>`,
+  IconAdvanced: `<div>
+  <button
+    aria-label="Account actions"
+    type="button"
+    class="baps-button baps-button--ghost-primary baps-button--icon-only"
+  >
+    <baps-icon style="--baps-icon-size: 18px">
+      <span class="baps-icon__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g transform="translate(-819.000 -6881.000) scale(3.427979)" stroke-width="0.291717">
+            <g>
+              <path
+                d="M240.958 2010.81C240.958 2011.13 240.697 2011.39 240.375 2011.39C240.053 2011.39 239.791 2011.13 239.791 2010.81C239.791 2010.48 240.053 2010.22 240.375 2010.22C240.697 2010.22 240.958 2010.48 240.958 2010.81Z"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+              <path
+                d="M243 2010.81C243 2011.13 242.739 2011.39 242.417 2011.39C242.095 2011.39 241.833 2011.13 241.833 2010.81C241.833 2010.48 242.095 2010.22 242.417 2010.22C242.739 2010.22 243 2010.48 243 2010.81Z"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+              <path
+                d="M245.042 2010.81C245.042 2011.13 244.781 2011.39 244.459 2011.39C244.137 2011.39 243.876 2011.13 243.876 2010.81C243.876 2010.48 244.137 2010.22 244.459 2010.22C244.781 2010.22 245.042 2010.48 245.042 2010.81Z"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </g>
+          </g>
+        </svg>
+      </span>
+    </baps-icon>
+  </button>
+</div>`,
+  SearchAdvanced: `<baps-menu>
+  <div class="p-menu p-component baps-menu-panel">
+    <div class="p-menu-start">
+      <span class="baps-menu-header">Integrations</span>
+      <span class="baps-menu-search">
+        <svg
+          class="baps-menu-search__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          placeholder="Search integrations"
+          aria-label="Search integrations"
+          class="p-inputtext p-component baps-menu-search__input"
+          type="search"
+          value=""
+        />
+      </span>
+    </div>
+    <ul class="p-menu-list" role="menu" aria-label="Menu">
+      <li role="none">
+        <div class="p-menu-submenu-item" role="none">
+          <span class="p-menu-submenu-label">Connected</span>
+        </div>
+        <ul class="p-menu-list" role="none">
+          <li class="p-menu-item" role="none">
+            <div class="p-menu-item-content">
+              <a href="#" class="p-menu-item-link baps-menu-row" role="menuitem" tabindex="0">
+                <img class="baps-menu-row__image" alt="" src="/logos/google.svg" />
+                <span class="baps-menu-row__text">
+                  <span class="p-menu-item-label">Google</span>
+                  <span class="baps-menu-row__description">Sabha calendar</span>
+                </span>
+              </a>
+            </div>
+          </li>
+          <li class="p-menu-item" role="none">
+            <div class="p-menu-item-content">
+              <a href="#" class="p-menu-item-link baps-menu-row" role="menuitem" tabindex="0">
+                <img class="baps-menu-row__image" alt="" src="/logos/facebook.svg" />
+                <span class="baps-menu-row__text">
+                  <span class="p-menu-item-label">Facebook</span>
+                  <span class="baps-menu-row__description">Event photos</span>
+                </span>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li role="none">
+        <div class="p-menu-submenu-item" role="none">
+          <span class="p-menu-submenu-label">Available</span>
+        </div>
+        <ul class="p-menu-list" role="none">
+          <li class="p-menu-item" role="none">
+            <div class="p-menu-item-content">
+              <a href="#" class="p-menu-item-link baps-menu-row" role="menuitem" tabindex="0">
+                <img class="baps-menu-row__image" alt="" src="/logos/figma.svg" />
+                <span class="baps-menu-row__text">
+                  <span class="p-menu-item-label">Figma</span>
+                  <span class="baps-menu-row__description">Poster designs</span>
+                </span>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</baps-menu>`,
+  AccountButton: `<div>
+  <button type="button" class="baps-menu-account" aria-haspopup="menu">
+    <baps-avatar-label-group class="baps-avatar-label-group--md">
+      <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span
+          class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+        >
+          NP
+        </span>
+        <span class="baps-avatar-wrap__markers" aria-hidden="true">
+          <span class="baps-avatar-wrap__status-dot baps-avatar-wrap__status-dot--online"></span>
+        </span>
+        <span class="baps-avatar-wrap__sr">Online</span>
+      </span>
+      <span class="baps-avatar-label-group__text">
+        <span class="baps-avatar-label-group__title">Nilesh Patel</span>
+        <span class="baps-avatar-label-group__supporting">nilesh@example.org</span>
+        <span class="baps-avatar-label-group__sr">Online</span>
+      </span>
+    </baps-avatar-label-group>
+    <span class="baps-menu-account__chevron pi pi-chevron-down" aria-hidden="true"></span>
+  </button>
+</div>`,
+  AccountCard: `<div>
+  <button type="button" class="baps-menu-account baps-menu-account--card" aria-haspopup="menu">
+    <baps-avatar-label-group class="baps-avatar-label-group--md">
+      <span class="baps-avatar-wrap baps-avatar-wrap--m" aria-hidden="true">
+        <span
+          class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+        >
+          NP
+        </span>
+      </span>
+      <span class="baps-avatar-label-group__text">
+        <span class="baps-avatar-label-group__title">Nilesh Patel</span>
+        <span class="baps-avatar-label-group__supporting">nilesh@example.org</span>
+      </span>
+    </baps-avatar-label-group>
+    <span class="baps-menu-account__chevron pi pi-chevron-down" aria-hidden="true"></span>
+  </button>
+</div>`,
+  AccountBreadcrumb: `<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: var(--space-2)">
+  <baps-link class="baps-link--secondary">
+    <a class="baps-link__anchor" href="/mandals" tabindex="0">Mandals</a>
+  </baps-link>
+  <span aria-hidden="true">/</span>
+  <button type="button" class="baps-menu-account" aria-haspopup="menu" aria-current="page">
+    <baps-avatar-label-group class="baps-avatar-label-group--sm">
+      <span class="baps-avatar-wrap baps-avatar-wrap--s" aria-hidden="true">
+        <span
+          class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
+        >
+          BM
+        </span>
+      </span>
+      <span class="baps-avatar-label-group__text">
+        <span class="baps-avatar-label-group__title">Bal mandal</span>
+      </span>
+    </baps-avatar-label-group>
+    <span class="baps-menu-account__chevron pi pi-chevron-down" aria-hidden="true"></span>
+  </button>
+</nav>`,
 };

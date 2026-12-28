@@ -3,6 +3,41 @@
    then run the script again. */
 
 export const confirmDialogCustomSnippets: Record<string, string> = {
+  Example: `<button>Delete event</button>
+<baps-dialog style="display: contents">
+  <dialog
+    class="p-dialog p-component baps-dialog-panel p-confirmdialog"
+    style="width: 31.25rem; z-index: 0"
+    aria-labelledby="baps-id-1"
+    aria-modal="true"
+    aria-label="Delete this event?"
+    open=""
+  >
+    <div class="p-dialog-header">
+      <div class="baps-dialog__heading">
+        <div class="baps-confirm-dialog__icon-wrapper">
+          <i class="pi pi-exclamation-triangle baps-confirm-dialog__icon" aria-hidden="true"></i>
+        </div>
+        <div class="baps-dialog__title" id="baps-id-1">Delete this event?</div>
+      </div>
+    </div>
+    <div class="p-dialog-content">
+      <p class="baps-confirm-dialog__message">
+        Yuva shibir on 3 May and its 96 registrations will be removed. This cannot be undone.
+      </p>
+    </div>
+    <div class="p-dialog-footer">
+      <div class="baps-confirm-dialog__actions">
+        <button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+          <span class="baps-button__label">Keep event</span>
+        </button>
+        <button type="button" class="baps-button baps-button--danger">
+          <span class="baps-button__label">Delete event</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</baps-dialog>`,
   Default: `<button>Confirm</button>
 <baps-dialog style="display: contents">
   <dialog

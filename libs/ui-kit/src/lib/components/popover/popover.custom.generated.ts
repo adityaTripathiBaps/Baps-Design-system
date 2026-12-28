@@ -3,6 +3,26 @@
    then run the script again. */
 
 export const popoverCustomSnippets: Record<string, string> = {
+  Example: `<button type="button" class="baps-button baps-button--secondary baps-button--outlined">
+  <span class="baps-button__label">Yuva sabha</span>
+</button>
+<baps-popover>
+  <div
+    class="p-popover p-component p-connected-overlay-enter-done"
+    style="transform-origin: top center; z-index: 1000; position: absolute"
+    aria-label="Yuva sabha details"
+    role="dialog"
+    tabindex="-1"
+  >
+    <div class="p-popover-content">
+      <strong>Yuva sabha</strong>
+      <p>3 May, 4:00 PM · Main hall</p>
+      <button type="button" class="baps-button baps-button--primary baps-button--s">
+        <span class="baps-button__label">Add to calendar</span>
+      </button>
+    </div>
+  </div>
+</baps-popover>`,
   Default: `<button type="button" class="baps-button baps-button--secondary baps-button--s">
   <span class="baps-button__label">Details</span>
 </button>

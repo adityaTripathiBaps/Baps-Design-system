@@ -39,6 +39,46 @@ export const knobCustomSnippets: Record<string, string> = {
     </svg>
   </div>
 </baps-knob>`,
+  Example: `<div style="display: grid; gap: var(--space-2); justify-items: center; width: max-content">
+  <baps-knob>
+    <div class="p-component p-knob">
+      <svg
+        viewBox="0 0 100 100"
+        role="slider"
+        aria-valuemin="0"
+        aria-valuemax="50"
+        aria-valuenow="36"
+        aria-label="Volunteer slots filled"
+        aria-readonly="true"
+        tabindex="0"
+        style="width: 100px; height: 100px"
+      >
+        <path
+          class="p-knob-range"
+          d="M 29.999999999999982 84.64101615137754 A 40 40 0 1 1 70 84.64101615137754"
+          stroke-width="14"
+          stroke="var(--p-knob-range-background, var(--baps-knob-range))"
+        ></path>
+        <path
+          class="p-knob-value"
+          d="M 29.999999999999982 84.64101615137754 A 40 40 0 1 1 86.54181830570403 33.73053427696799"
+          stroke-width="14"
+          stroke="var(--p-knob-value-background, var(--baps-knob-value))"
+        ></path>
+        <text
+          text-anchor="middle"
+          class="p-knob-text"
+          x="50"
+          y="57"
+          fill="var(--p-knob-text-color, var(--baps-knob-text))"
+        >
+          36/50
+        </text>
+      </svg>
+    </div>
+  </baps-knob>
+  <span>Volunteer slots filled</span>
+</div>`,
   Basic: `<baps-knob>
   <div class="p-component p-knob">
     <svg

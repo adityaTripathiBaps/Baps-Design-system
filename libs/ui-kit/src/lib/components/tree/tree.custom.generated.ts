@@ -447,4 +447,907 @@ export const treeCustomSnippets: Record<string, string> = {
     </ul>
   </div>
 </div>`,
+  Connectors: `<div bapstree="" class="p-tree p-component baps-tree--connectors baps-tree--sm">
+  <div class="p-tree-root">
+    <ul class="p-tree-root-children" role="tree" aria-label="Centres">
+      <li
+        class="p-tree-node"
+        aria-label="North America"
+        aria-setsize="2"
+        aria-expanded="true"
+        aria-posinset="1"
+        aria-level="1"
+        tabindex="0"
+        data-id="na"
+        role="treeitem"
+      >
+        <div class="p-tree-node-content" draggable="false">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="p-tree-node-toggle-icon p-icon"
+              aria-hidden="true"
+            >
+              <path
+                d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </button>
+          <span class="p-tree-node-label"><span>North America</span></span>
+        </div>
+        <ul class="p-tree-node-children" role="group">
+          <li
+            class="p-tree-node"
+            aria-label="Northeast"
+            aria-setsize="2"
+            aria-expanded="true"
+            aria-posinset="1"
+            aria-level="2"
+            tabindex="-1"
+            data-id="ne"
+            role="treeitem"
+          >
+            <div class="p-tree-node-content" draggable="false">
+              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="p-tree-node-toggle-icon p-icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+              <span class="p-tree-node-label"><span>Northeast</span></span>
+            </div>
+            <ul class="p-tree-node-children" role="group">
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Robbinsville"
+                aria-setsize="0"
+                aria-posinset="1"
+                aria-level="3"
+                tabindex="-1"
+                data-id="rb"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <span class="p-tree-node-label"><span>Robbinsville</span></span>
+                </div>
+              </li>
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Edison"
+                aria-setsize="0"
+                aria-posinset="2"
+                aria-level="3"
+                tabindex="-1"
+                data-id="ed"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <span class="p-tree-node-label"><span>Edison</span></span>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <li
+            class="p-tree-node"
+            aria-label="Southeast"
+            aria-setsize="1"
+            aria-expanded="true"
+            aria-posinset="2"
+            aria-level="2"
+            tabindex="-1"
+            data-id="se"
+            role="treeitem"
+          >
+            <div class="p-tree-node-content" draggable="false">
+              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="p-tree-node-toggle-icon p-icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+              <span class="p-tree-node-label"><span>Southeast</span></span>
+            </div>
+            <ul class="p-tree-node-children" role="group">
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Atlanta"
+                aria-setsize="0"
+                aria-posinset="1"
+                aria-level="3"
+                tabindex="-1"
+                data-id="at"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <span class="p-tree-node-label"><span>Atlanta</span></span>
+                </div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>`,
+  CheckboxCascade: `<div bapstree="" class="p-tree p-component p-tree-selectable baps-tree--connectors baps-tree--sm">
+  <div class="p-tree-root">
+    <ul class="p-tree-root-children" role="tree" aria-label="Centres to notify">
+      <li
+        class="p-tree-node"
+        aria-label="North America"
+        aria-checked="false"
+        aria-setsize="2"
+        aria-expanded="true"
+        aria-posinset="1"
+        aria-level="1"
+        tabindex="-1"
+        data-id="na"
+        role="treeitem"
+      >
+        <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="p-tree-node-toggle-icon p-icon"
+              aria-hidden="true"
+            >
+              <path
+                d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </button>
+          <div class="p-checkbox p-component p-tree-node-checkbox" data-p-partialchecked="true">
+            <input class="p-checkbox-input" tabindex="-1" readonly="" type="checkbox" />
+            <div class="p-checkbox-box">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 14 14"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                class="p-checkbox-icon"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.2222 7.77778H0.777778C0.571498 7.77778 0.373667 7.69584 0.227806 7.54998C0.0819442 7.40412 0 7.20629 0 7.00001C0 6.79373 0.0819442 6.5959 0.227806 6.45003C0.373667 6.30417 0.571498 6.22223 0.777778 6.22223H13.2222C13.4285 6.22223 13.6263 6.30417 13.7722 6.45003C13.9181 6.5959 14 6.79373 14 7.00001C14 7.20629 13.9181 7.40412 13.7722 7.54998C13.6263 7.69584 13.4285 7.77778 13.2222 7.77778Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </div>
+          </div>
+          <span class="p-tree-node-label"><span>North America</span></span>
+        </div>
+        <ul class="p-tree-node-children" role="group">
+          <li
+            class="p-tree-node"
+            aria-label="Northeast"
+            aria-checked="true"
+            aria-setsize="2"
+            aria-expanded="true"
+            aria-posinset="1"
+            aria-level="2"
+            tabindex="0"
+            data-id="ne"
+            role="treeitem"
+          >
+            <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
+              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="p-tree-node-toggle-icon p-icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+              <div
+                class="p-checkbox p-component p-tree-node-checkbox p-checkbox-checked"
+                data-p-partialchecked="false"
+              >
+                <input
+                  class="p-checkbox-input"
+                  tabindex="-1"
+                  readonly=""
+                  type="checkbox"
+                  checked=""
+                />
+                <div class="p-checkbox-box">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="p-checkbox-icon"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4.86199 11.5948C4.78717 11.5923 4.71366 11.5745 4.64596 11.5426C4.57826 11.5107 4.51779 11.4652 4.46827 11.4091L0.753985 7.69483C0.683167 7.64891 0.623706 7.58751 0.580092 7.51525C0.536478 7.44299 0.509851 7.36177 0.502221 7.27771C0.49459 7.19366 0.506156 7.10897 0.536046 7.03004C0.565935 6.95111 0.613367 6.88 0.674759 6.82208C0.736151 6.76416 0.8099 6.72095 0.890436 6.69571C0.970973 6.67046 1.05619 6.66385 1.13966 6.67635C1.22313 6.68886 1.30266 6.72017 1.37226 6.76792C1.44186 6.81567 1.4997 6.8786 1.54141 6.95197L4.86199 10.2503L12.6397 2.49483C12.7444 2.42694 12.8689 2.39617 12.9932 2.40745C13.1174 2.41873 13.2343 2.47141 13.3251 2.55705C13.4159 2.64268 13.4753 2.75632 13.4938 2.87973C13.5123 3.00315 13.4888 3.1292 13.4271 3.23768L5.2557 11.4091C5.20618 11.4652 5.14571 11.5107 5.07801 11.5426C5.01031 11.5745 4.9368 11.5923 4.86199 11.5948Z"
+                      fill="currentColor"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+              <span class="p-tree-node-label"><span>Northeast</span></span>
+            </div>
+            <ul class="p-tree-node-children" role="group">
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Robbinsville"
+                aria-checked="true"
+                aria-setsize="0"
+                aria-posinset="1"
+                aria-level="3"
+                tabindex="-1"
+                data-id="rb"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <div
+                    class="p-checkbox p-component p-tree-node-checkbox p-checkbox-checked"
+                    data-p-partialchecked="false"
+                  >
+                    <input
+                      class="p-checkbox-input"
+                      tabindex="-1"
+                      readonly=""
+                      type="checkbox"
+                      checked=""
+                    />
+                    <div class="p-checkbox-box">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="p-checkbox-icon"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M4.86199 11.5948C4.78717 11.5923 4.71366 11.5745 4.64596 11.5426C4.57826 11.5107 4.51779 11.4652 4.46827 11.4091L0.753985 7.69483C0.683167 7.64891 0.623706 7.58751 0.580092 7.51525C0.536478 7.44299 0.509851 7.36177 0.502221 7.27771C0.49459 7.19366 0.506156 7.10897 0.536046 7.03004C0.565935 6.95111 0.613367 6.88 0.674759 6.82208C0.736151 6.76416 0.8099 6.72095 0.890436 6.69571C0.970973 6.67046 1.05619 6.66385 1.13966 6.67635C1.22313 6.68886 1.30266 6.72017 1.37226 6.76792C1.44186 6.81567 1.4997 6.8786 1.54141 6.95197L4.86199 10.2503L12.6397 2.49483C12.7444 2.42694 12.8689 2.39617 12.9932 2.40745C13.1174 2.41873 13.2343 2.47141 13.3251 2.55705C13.4159 2.64268 13.4753 2.75632 13.4938 2.87973C13.5123 3.00315 13.4888 3.1292 13.4271 3.23768L5.2557 11.4091C5.20618 11.4652 5.14571 11.5107 5.07801 11.5426C5.01031 11.5745 4.9368 11.5923 4.86199 11.5948Z"
+                          fill="currentColor"
+                        ></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <span class="p-tree-node-label"><span>Robbinsville</span></span>
+                </div>
+              </li>
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Edison"
+                aria-checked="true"
+                aria-setsize="0"
+                aria-posinset="2"
+                aria-level="3"
+                tabindex="-1"
+                data-id="ed"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <div
+                    class="p-checkbox p-component p-tree-node-checkbox p-checkbox-checked"
+                    data-p-partialchecked="false"
+                  >
+                    <input
+                      class="p-checkbox-input"
+                      tabindex="-1"
+                      readonly=""
+                      type="checkbox"
+                      checked=""
+                    />
+                    <div class="p-checkbox-box">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="p-checkbox-icon"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M4.86199 11.5948C4.78717 11.5923 4.71366 11.5745 4.64596 11.5426C4.57826 11.5107 4.51779 11.4652 4.46827 11.4091L0.753985 7.69483C0.683167 7.64891 0.623706 7.58751 0.580092 7.51525C0.536478 7.44299 0.509851 7.36177 0.502221 7.27771C0.49459 7.19366 0.506156 7.10897 0.536046 7.03004C0.565935 6.95111 0.613367 6.88 0.674759 6.82208C0.736151 6.76416 0.8099 6.72095 0.890436 6.69571C0.970973 6.67046 1.05619 6.66385 1.13966 6.67635C1.22313 6.68886 1.30266 6.72017 1.37226 6.76792C1.44186 6.81567 1.4997 6.8786 1.54141 6.95197L4.86199 10.2503L12.6397 2.49483C12.7444 2.42694 12.8689 2.39617 12.9932 2.40745C13.1174 2.41873 13.2343 2.47141 13.3251 2.55705C13.4159 2.64268 13.4753 2.75632 13.4938 2.87973C13.5123 3.00315 13.4888 3.1292 13.4271 3.23768L5.2557 11.4091C5.20618 11.4652 5.14571 11.5107 5.07801 11.5426C5.01031 11.5745 4.9368 11.5923 4.86199 11.5948Z"
+                          fill="currentColor"
+                        ></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <span class="p-tree-node-label"><span>Edison</span></span>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <li
+            class="p-tree-node"
+            aria-label="Southeast"
+            aria-checked="false"
+            aria-setsize="1"
+            aria-expanded="true"
+            aria-posinset="2"
+            aria-level="2"
+            tabindex="-1"
+            data-id="se"
+            role="treeitem"
+          >
+            <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
+              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="p-tree-node-toggle-icon p-icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+              <div
+                class="p-checkbox p-component p-tree-node-checkbox"
+                data-p-partialchecked="false"
+              >
+                <input class="p-checkbox-input" tabindex="-1" readonly="" type="checkbox" />
+                <div class="p-checkbox-box"></div>
+              </div>
+              <span class="p-tree-node-label"><span>Southeast</span></span>
+            </div>
+            <ul class="p-tree-node-children" role="group">
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Atlanta"
+                aria-checked="false"
+                aria-setsize="0"
+                aria-posinset="1"
+                aria-level="3"
+                tabindex="-1"
+                data-id="at"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <div
+                    class="p-checkbox p-component p-tree-node-checkbox"
+                    data-p-partialchecked="false"
+                  >
+                    <input class="p-checkbox-input" tabindex="-1" readonly="" type="checkbox" />
+                    <div class="p-checkbox-box"></div>
+                  </div>
+                  <span class="p-tree-node-label"><span>Atlanta</span></span>
+                </div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>`,
+  Sizes: `<div bapstree="" class="p-tree p-component baps-tree--sm baps-tree--connectors">
+  <div class="p-tree-root">
+    <ul class="p-tree-root-children" role="tree" aria-label="Centres, small">
+      <li
+        class="p-tree-node"
+        aria-label="North America"
+        aria-setsize="2"
+        aria-expanded="true"
+        aria-posinset="1"
+        aria-level="1"
+        tabindex="0"
+        data-id="na"
+        role="treeitem"
+      >
+        <div class="p-tree-node-content" draggable="false">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="p-tree-node-toggle-icon p-icon"
+              aria-hidden="true"
+            >
+              <path
+                d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </button>
+          <span class="p-tree-node-label"><span>North America</span></span>
+        </div>
+        <ul class="p-tree-node-children" role="group">
+          <li
+            class="p-tree-node"
+            aria-label="Northeast"
+            aria-setsize="2"
+            aria-expanded="true"
+            aria-posinset="1"
+            aria-level="2"
+            tabindex="-1"
+            data-id="ne"
+            role="treeitem"
+          >
+            <div class="p-tree-node-content" draggable="false">
+              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="p-tree-node-toggle-icon p-icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+              <span class="p-tree-node-label"><span>Northeast</span></span>
+            </div>
+            <ul class="p-tree-node-children" role="group">
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Robbinsville"
+                aria-setsize="0"
+                aria-posinset="1"
+                aria-level="3"
+                tabindex="-1"
+                data-id="rb"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <span class="p-tree-node-label"><span>Robbinsville</span></span>
+                </div>
+              </li>
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Edison"
+                aria-setsize="0"
+                aria-posinset="2"
+                aria-level="3"
+                tabindex="-1"
+                data-id="ed"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <span class="p-tree-node-label"><span>Edison</span></span>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <li
+            class="p-tree-node"
+            aria-label="Southeast"
+            aria-setsize="1"
+            aria-expanded="true"
+            aria-posinset="2"
+            aria-level="2"
+            tabindex="-1"
+            data-id="se"
+            role="treeitem"
+          >
+            <div class="p-tree-node-content" draggable="false">
+              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="p-tree-node-toggle-icon p-icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+              <span class="p-tree-node-label"><span>Southeast</span></span>
+            </div>
+            <ul class="p-tree-node-children" role="group">
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Atlanta"
+                aria-setsize="0"
+                aria-posinset="1"
+                aria-level="3"
+                tabindex="-1"
+                data-id="at"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <span class="p-tree-node-label"><span>Atlanta</span></span>
+                </div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+<div bapstree="" class="p-tree p-component baps-tree--md baps-tree--connectors">
+  <div class="p-tree-root">
+    <ul class="p-tree-root-children" role="tree" aria-label="Centres, medium">
+      <li
+        class="p-tree-node"
+        aria-label="North America"
+        aria-setsize="2"
+        aria-expanded="true"
+        aria-posinset="1"
+        aria-level="1"
+        tabindex="0"
+        data-id="na"
+        role="treeitem"
+      >
+        <div class="p-tree-node-content" draggable="false">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="p-tree-node-toggle-icon p-icon"
+              aria-hidden="true"
+            >
+              <path
+                d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </button>
+          <span class="p-tree-node-label"><span>North America</span></span>
+        </div>
+        <ul class="p-tree-node-children" role="group">
+          <li
+            class="p-tree-node"
+            aria-label="Northeast"
+            aria-setsize="2"
+            aria-expanded="true"
+            aria-posinset="1"
+            aria-level="2"
+            tabindex="-1"
+            data-id="ne"
+            role="treeitem"
+          >
+            <div class="p-tree-node-content" draggable="false">
+              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="p-tree-node-toggle-icon p-icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+              <span class="p-tree-node-label"><span>Northeast</span></span>
+            </div>
+            <ul class="p-tree-node-children" role="group">
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Robbinsville"
+                aria-setsize="0"
+                aria-posinset="1"
+                aria-level="3"
+                tabindex="-1"
+                data-id="rb"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <span class="p-tree-node-label"><span>Robbinsville</span></span>
+                </div>
+              </li>
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Edison"
+                aria-setsize="0"
+                aria-posinset="2"
+                aria-level="3"
+                tabindex="-1"
+                data-id="ed"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <span class="p-tree-node-label"><span>Edison</span></span>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <li
+            class="p-tree-node"
+            aria-label="Southeast"
+            aria-setsize="1"
+            aria-expanded="true"
+            aria-posinset="2"
+            aria-level="2"
+            tabindex="-1"
+            data-id="se"
+            role="treeitem"
+          >
+            <div class="p-tree-node-content" draggable="false">
+              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="p-tree-node-toggle-icon p-icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+              <span class="p-tree-node-label"><span>Southeast</span></span>
+            </div>
+            <ul class="p-tree-node-children" role="group">
+              <li
+                class="p-tree-node p-tree-node-leaf"
+                aria-label="Atlanta"
+                aria-setsize="0"
+                aria-posinset="1"
+                aria-level="3"
+                tabindex="-1"
+                data-id="at"
+                role="treeitem"
+              >
+                <div class="p-tree-node-content" draggable="false">
+                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="p-tree-node-toggle-icon p-icon"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.38708 13C4.28408 13.0005 4.18203 12.9804 4.08691 12.9409C3.99178 12.9014 3.9055 12.8433 3.83313 12.7701C3.68634 12.6231 3.60388 12.4238 3.60388 12.2161C3.60388 12.0084 3.68634 11.8091 3.83313 11.6622L8.50507 6.99022L3.83313 2.31827C3.69467 2.16968 3.61928 1.97313 3.62287 1.77005C3.62645 1.56698 3.70872 1.37322 3.85234 1.22959C3.99596 1.08597 4.18972 1.00371 4.3928 1.00012C4.59588 0.996539 4.79242 1.07192 4.94102 1.21039L10.1669 6.43628C10.3137 6.58325 10.3962 6.78249 10.3962 6.99022C10.3962 7.19795 10.3137 7.39718 10.1669 7.54416L4.94102 12.7701C4.86865 12.8433 4.78237 12.9014 4.68724 12.9409C4.59212 12.9804 4.49007 13.0005 4.38708 13Z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </button>
+                  <span class="p-tree-node-label"><span>Atlanta</span></span>
+                </div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>`,
 };

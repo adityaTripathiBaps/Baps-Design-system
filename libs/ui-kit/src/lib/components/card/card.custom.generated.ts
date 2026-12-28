@@ -3,6 +3,29 @@
    then run the script again. */
 
 export const cardCustomSnippets: Record<string, string> = {
+  Example: `<div style="max-width: 420px">
+  <baps-card class="baps-card-divided">
+    <div class="baps-card__header">
+      <div card-title="">Yuva shibir 2026</div>
+      <div card-subtitle="">3 May, 9:00 AM · Sarangpur</div>
+      <div card-actions="">
+        <button type="button" class="baps-button baps-button--ghost-secondary">
+          <span class="baps-button__label">Edit</span>
+        </button>
+      </div>
+    </div>
+    <div class="baps-card__body">
+      <p style="margin: 0px">96 of 120 seats are filled. Registration closes on 1 May.</p>
+    </div>
+    <div class="baps-card__footer">
+      <div card-footer="">
+        <button type="button" class="baps-button baps-button--primary baps-button--s">
+          <span class="baps-button__label">View registrations</span>
+        </button>
+      </div>
+    </div>
+  </baps-card>
+</div>`,
   DashboardTiles: `<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
   <baps-card>
     <div class="baps-card__header"><div card-title="">Registrations</div></div>

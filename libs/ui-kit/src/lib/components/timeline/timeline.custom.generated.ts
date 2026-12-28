@@ -3,6 +3,39 @@
    then run the script again. */
 
 export const timelineCustomSnippets: Record<string, string> = {
+  Example: `<baps-timeline>
+  <div class="p-component p-timeline p-timeline-left p-timeline-vertical">
+    <div class="p-timeline-event">
+      <div class="p-timeline-event-opposite">2 April 2026</div>
+      <div class="p-timeline-event-separator">
+        <div class="p-timeline-event-marker"></div>
+        <div class="p-timeline-event-connector"></div>
+      </div>
+      <div class="p-timeline-event-content">Registered as a volunteer</div>
+    </div>
+    <div class="p-timeline-event">
+      <div class="p-timeline-event-opposite">5 April 2026</div>
+      <div class="p-timeline-event-separator">
+        <div class="p-timeline-event-marker"></div>
+        <div class="p-timeline-event-connector"></div>
+      </div>
+      <div class="p-timeline-event-content">Seva assigned: parking</div>
+    </div>
+    <div class="p-timeline-event">
+      <div class="p-timeline-event-opposite">20 April 2026</div>
+      <div class="p-timeline-event-separator">
+        <div class="p-timeline-event-marker"></div>
+        <div class="p-timeline-event-connector"></div>
+      </div>
+      <div class="p-timeline-event-content">Training attended</div>
+    </div>
+    <div class="p-timeline-event">
+      <div class="p-timeline-event-opposite">28 April 2026</div>
+      <div class="p-timeline-event-separator"><div class="p-timeline-event-marker"></div></div>
+      <div class="p-timeline-event-content">Shift confirmed</div>
+    </div>
+  </div>
+</baps-timeline>`,
   Playground: `<baps-timeline>
   <div class="p-component p-timeline p-timeline-left p-timeline-vertical">
     <div class="p-timeline-event">
