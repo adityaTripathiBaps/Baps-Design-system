@@ -4,7 +4,10 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
-import type { BapsAvatarBrand, BapsAvatarSize } from './avatar.js';
+import type { BapsAvatarBrand, BapsAvatarSize as AnyAvatarSize } from './avatar.js';
+
+/** Profile sizes are single avatars, never stacked. */
+type BapsAvatarSize = Exclude<AnyAvatarSize, 'profile-md' | 'profile-lg'>;
 
 export interface BapsAvatarGroupProps extends Omit<
   HTMLAttributes<HTMLDivElement>,

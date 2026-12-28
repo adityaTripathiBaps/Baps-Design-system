@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { BapsSpinner } from './spinner.component';
+import { BapsSpinner, type BapsSpinnerSize, type BapsSpinnerType } from './spinner.component';
 
 /**
  * Two things carry real weight here.
@@ -19,11 +19,13 @@ import { BapsSpinner } from './spinner.component';
  */
 @Component({
   imports: [BapsSpinner],
-  template: `<baps-spinner [value]="value" [size]="size" [brand]="brand" [ariaLabel]="ariaLabel" />`,
+  template: `<baps-spinner [value]="value" [size]="size" [brand]="brand" [ariaLabel]="ariaLabel" [type]="type" [label]="label" />`,
 })
 class Host {
   value?: number;
-  size: 'small' | 'large' = 'large';
+  size: BapsSpinnerSize = 'large';
+  type: BapsSpinnerType = 'line-simple';
+  label?: string;
   brand: 'mybky' | 'sampark' = 'mybky';
   ariaLabel = 'Loading';
 }
@@ -151,5 +153,45 @@ describe('BapsSpinner accessible name', () => {
   it('hides the svg from the accessibility tree so the name is not doubled', async () => {
     const svg = (await host()).querySelector('.baps-spinner-svg')!;
     expect(svg.getAttribute('aria-hidden')).toBe('true');
+  });
+});
+
+describe('BapsSpinner Untitled loading indicators', () => {
+  it('line-spinner draws one trackless arc of 60 units', async () => {
+    const el = await host({ type: 'line-spinner' });
+    expect(el.querySelector('.baps-spinner-track')).toBeNull();
+    const arc = el.querySelector('.baps-spinner-arc')!;
+    expect(arc.getAttribute('stroke-dasharray')).toBe('100');
+    expect(arc.getAttribute('stroke-dashoffset')).toBe('40');
+  });
+
+  it('dot-circle draws 12 dots fading from the head', async () => {
+    const dots = (await host({ type: 'dot-circle' })).querySelectorAll('.baps-spinner-dots circle');
+    expect(dots.length).toBe(12);
+    expect(dots[0].getAttribute('opacity')).toBe('1');
+    expect(Number(dots[11].getAttribute('opacity'))).toBeLessThan(0.1);
+  });
+
+  it('ignores type once value is set: a determinate ring is always the track ring', async () => {
+    const el = await host({ type: 'dot-circle', value: 50 });
+    expect(el.querySelector('.baps-spinner-dots')).toBeNull();
+    expect(el.querySelector('.baps-spinner-track')).not.toBeNull();
+  });
+
+  it('maps the Untitled sizes to their own classes and leaves small alone', async () => {
+    for (const size of ['sm', 'md', 'lg', 'xl'] as const) {
+      const el = await host({ size });
+      expect(el.classList.contains(`baps-spinner-${size}`)).toBe(true);
+      expect(el.classList.contains('baps-spinner-small')).toBe(false);
+    }
+  });
+
+  it('shows a label under the ring and uses it as the accessible name', async () => {
+    const el = await host({ label: 'Loading sabha list' });
+    expect(el.classList.contains('baps-spinner--labelled')).toBe(true);
+    const label = el.querySelector('.baps-spinner__label')!;
+    expect(label.textContent?.trim()).toBe('Loading sabha list');
+    expect(label.getAttribute('aria-hidden')).toBe('true');
+    expect(el.getAttribute('aria-label')).toBe('Loading sabha list');
   });
 });

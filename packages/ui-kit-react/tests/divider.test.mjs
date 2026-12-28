@@ -26,3 +26,17 @@ test('BapsDivider renders native separator semantics and shared variant classes'
   assert.match(divider.props.className, /\bp-divider-bottom\b/);
   assert.equal(divider.props.children.props.children, 'OR');
 });
+
+test('BapsDivider content variants centre the content and stay horizontal', () => {
+  const element = BapsDivider({ children: 'Today', variant: 'dual-line' });
+  assert.equal(element.props['data-variant'], 'dual-line');
+  assert.match(element.props.children.props.className, /\bp-divider-center\b/);
+
+  const left = BapsDivider({ children: 'Today', variant: 'single-line', align: 'left' });
+  assert.match(left.props.children.props.className, /\bp-divider-left\b/);
+
+  const vertical = BapsDivider({ layout: 'vertical', variant: 'background-fill' });
+  assert.equal(vertical.props['data-variant'], undefined);
+
+  assert.equal(BapsDivider({}).props['data-variant'], undefined);
+});

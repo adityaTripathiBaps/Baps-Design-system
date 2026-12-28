@@ -1,0 +1,137 @@
+/* baps-page-header — Untitled UI "Page headers" geometry, BAPS tokens only.
+ *
+ *   title 24/32 semibold (Untitled display-xs), supporting text 16/24, 4px apart
+ *   avatar 60px beside the title (Untitled 64: no kit avatar step), 16px gap
+ *   trailing search + actions 12px apart; rows 20px apart
+ *   banner 240px; with an avatar, a 96px avatar overlaps it by 40px
+ *   centred: title 36/44 (Untitled display-md), actions under the text
+ *
+ * Text and border colours read the brand alias tier, which _dark-aliases.scss
+ * flips under .baps-dark, so only the banner tint needs a dark rule.
+ * No token: 240px banner (space arithmetic), 44px line height (space arithmetic).
+ */
+baps-page-header {
+  --baps-page-header-title: var(--color-mybky-text-primary, #181b1d);
+  --baps-page-header-text: var(--color-mybky-text-secondary, #2b2f32);
+  --baps-page-header-border: var(--color-mybky-border-default, #e4ecf1);
+  --baps-page-header-banner: var(--color-mybky-blue-50, #eef0f8);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+:is(baps-page-header.baps-sampark, .baps-ds-sampark baps-page-header) {
+  --baps-page-header-title: var(--color-sampark-text-primary, #151414);
+  --baps-page-header-text: var(--color-sampark-text-secondary, #595656);
+  --baps-page-header-border: var(--color-sampark-border-default, #e1e0e0);
+  --baps-page-header-banner: var(--color-sampark-primary-10, #f8ecec);
+}
+
+.baps-dark baps-page-header {
+  --baps-page-header-banner: var(--color-mybky-dark-surface-card, #2b2f32);
+}
+
+.baps-dark :is(baps-page-header.baps-sampark, .baps-ds-sampark baps-page-header) {
+  --baps-page-header-banner: var(--color-sampark-dark-surface-card, #2c2c2a);
+}
+
+baps-page-header.baps-page-header--divider {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--baps-page-header-border);
+}
+
+baps-page-header .baps-page-header__banner {
+  height: calc(var(--space-16) * 3 + var(--space-12));
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  background-color: var(--baps-page-header-banner);
+  background-position: center;
+  background-size: cover;
+}
+
+baps-page-header .baps-page-header__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+baps-page-header .baps-page-header__heading {
+  display: flex;
+  flex: 1 1 calc(var(--space-16) * 5);
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+baps-page-header .baps-page-header__title {
+  margin: 0;
+  color: var(--baps-page-header-title);
+  font-size: var(--font-size-2xl, 1.5rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--space-8, 2rem);
+}
+
+baps-page-header .baps-page-header__description {
+  margin: 0;
+  color: var(--baps-page-header-text);
+  font-size: var(--font-size-md, 1rem);
+  line-height: var(--space-6, 1.5rem);
+}
+
+baps-page-header .baps-page-header__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+baps-page-header .baps-page-header__end:empty {
+  display: none;
+}
+
+/* Banner + avatar: the avatar rises into the banner and the row aligns on
+   the avatar's foot, as in Untitled. */
+baps-page-header.baps-page-header--banner .baps-page-header__avatar {
+  margin-top: calc(var(--space-10) * -1);
+}
+
+baps-page-header.baps-page-header--banner .baps-page-header__main:has(.baps-page-header__avatar) {
+  align-items: flex-end;
+  padding-inline: var(--space-6);
+}
+
+/* Centred */
+baps-page-header.baps-page-header--centered {
+  align-items: center;
+  text-align: center;
+}
+
+baps-page-header.baps-page-header--centered .baps-page-header__main {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+baps-page-header.baps-page-header--centered .baps-page-header__heading {
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: calc(var(--space-16) * 12);
+}
+
+baps-page-header.baps-page-header--centered .baps-page-header__title {
+  font-size: var(--font-size-4xl, 2.25rem);
+  line-height: calc(var(--space-10) + var(--space-1));
+  letter-spacing: -0.02em;
+}
+
+baps-page-header.baps-page-header--centered .baps-page-header__description {
+  font-size: var(--font-size-xl, 1.25rem);
+  line-height: calc(var(--space-7) + var(--space-0-5));
+}
+
+baps-page-header.baps-page-header--centered .baps-page-header__end {
+  justify-content: center;
+}

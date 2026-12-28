@@ -276,3 +276,26 @@ export const ArrowAlignments: StoryObj<TooltipArgs> = {
     `,
   }),
 };
+
+/**
+ * Untitled UI tooltip variants (zXcpCj6tGToI8RVYKsSZll 1052:489):
+ * `tooltipArrow=false` is "Arrow=None", `tooltipTheme="light"` is the white
+ * tooltip for short text, and a tooltip with a title and supporting text
+ * widens to 320px. Hover or focus a button to see its tooltip.
+ */
+export const UntitledVariants: StoryObj<TooltipArgs> = {
+  render: () => ({
+    template: `
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:2rem; padding:4rem 0">
+        <baps-button severity="secondary" [outlined]="true" label="No arrow"
+          bapsTooltip="Opens the seva roster" [tooltipArrow]="false" />
+        <baps-button severity="secondary" [outlined]="true" label="Light"
+          bapsTooltip="Opens the seva roster" tooltipTheme="light" />
+        <baps-button severity="secondary" [outlined]="true" label="Title and text"
+          tooltipTitle="Parking seva"
+          bapsTooltip="Volunteers meet at the north gate at 4:00 PM. Bring your seva badge and a torch."
+          tooltipPosition="bottom" />
+      </div>
+    `,
+  }),
+};

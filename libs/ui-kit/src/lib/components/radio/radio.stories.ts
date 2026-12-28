@@ -40,6 +40,7 @@ const meta: Meta<BapsRadio> = {
     brand: { control: 'inline-radio', options: [undefined, 'mybky', 'sampark'] },
     disabled: { control: 'boolean' },
     label: { control: 'text' },
+    hint: { control: 'text' },
   },
   parameters: {
     // Design tab — the Figma frame this component implements, node 13197:89044.
@@ -79,6 +80,26 @@ export const Example: StoryObj<BapsRadio> = {
         <baps-radio name="meal" radioValue="full" label="Lunch and dinner" [(ngModel)]="meal"></baps-radio>
         <baps-radio name="meal" radioValue="lunch" label="Lunch only" [(ngModel)]="meal"></baps-radio>
         <baps-radio name="meal" radioValue="none" label="No meals" [(ngModel)]="meal"></baps-radio>
+      </fieldset>
+    `,
+  }),
+};
+
+/**
+ * Label with a hint underneath (Untitled UI "With label and hint"). The hint
+ * is the input's aria-describedby, so a screen reader reads the name, then the
+ * hint.
+ */
+export const WithHint: StoryObj<BapsRadio> = {
+  name: 'With label and hint',
+  render: () => ({
+    props: { shift: 'am' },
+    template: `
+      <fieldset style="border:0; margin:0; padding:0; display:flex; flex-direction:column; gap:1rem; align-items:flex-start">
+        <legend style="padding:0; margin-bottom:0.75rem">Diwali seva shift</legend>
+        <baps-radio name="shift" radioValue="am" label="Morning" hint="Gate 2, 7 to 11 AM. Breakfast is provided." [(ngModel)]="shift"></baps-radio>
+        <baps-radio name="shift" radioValue="pm" size="large" label="Evening" hint="Parking seva, 4 to 8 PM." [(ngModel)]="shift"></baps-radio>
+        <baps-radio name="shift" radioValue="night" label="Night" hint="Full for this year." [disabled]="true" [(ngModel)]="shift"></baps-radio>
       </fieldset>
     `,
   }),

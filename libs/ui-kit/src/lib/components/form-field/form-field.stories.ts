@@ -702,6 +702,77 @@ export const TextareaExample: Story = {
   }),
 };
 
+/* Untitled UI textarea (Figma Inputs, Type=Textarea). md is the kit's default
+   12px / 16px padding, sm is 8px / 12px via pSize="small". The brand follows
+   the toolbar's root class, so one brand renders per docs view. */
+const TA_FIELD = 'display:flex; flex-direction:column; gap:var(--space-1-5); max-width:420px;';
+
+/** Textarea sizes sm and md. Only the padding changes. */
+export const TextareaSizes: Story = {
+  name: 'Textarea sizes',
+  render: () => ({
+    props: { field: TA_FIELD, sm: '', md: '' },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:var(--space-6);">
+        <div [style]="field">
+          <label for="ta-sm">Small</label>
+          <textarea id="ta-sm" bapsTextarea pSize="small" rows="4" placeholder="A note for the sabha coordinator" [(ngModel)]="sm"></textarea>
+        </div>
+        <div [style]="field">
+          <label for="ta-md">Medium</label>
+          <textarea id="ta-md" bapsTextarea rows="4" placeholder="A note for the sabha coordinator" [(ngModel)]="md"></textarea>
+        </div>
+      </div>
+    `,
+  }),
+};
+
+/** Invalid textarea: the error border plus a message that says what to fix. */
+export const TextareaInvalid: Story = {
+  name: 'Textarea invalid',
+  render: () => ({
+    props: { field: TA_FIELD, reason: '' },
+    template: `
+      <div [style]="field">
+        <label for="ta-invalid">Reason for leave</label>
+        <textarea id="ta-invalid" bapsTextarea rows="4" [invalid]="true" aria-invalid="true"
+          aria-describedby="ta-invalid-error" [(ngModel)]="reason"></textarea>
+        <small id="ta-invalid-error" class="input-hint p-error">Add a reason so your sanchalak can plan the seva.</small>
+      </div>
+    `,
+  }),
+};
+
+/** Disabled textarea: inert, and the text it holds stays readable. */
+export const TextareaDisabled: Story = {
+  name: 'Textarea disabled',
+  render: () => ({
+    props: { field: TA_FIELD, note: 'Submitted on 12 January. Edits are closed.' },
+    template: `
+      <div [style]="field">
+        <label for="ta-disabled">Shibir feedback</label>
+        <textarea id="ta-disabled" bapsTextarea rows="4" [disabled]="true" [(ngModel)]="note"></textarea>
+      </div>
+    `,
+  }),
+};
+
+/** [resizable]: Untitled's drag grip, vertical only. Off by default. */
+export const TextareaResizable: Story = {
+  name: 'Textarea resizable',
+  render: () => ({
+    props: { field: TA_FIELD, story: '' },
+    template: `
+      <div [style]="field">
+        <label for="ta-resizable">Your prasang</label>
+        <textarea id="ta-resizable" bapsTextarea [resizable]="true" rows="4"
+          placeholder="Share a moment from the mandir" [(ngModel)]="story"></textarea>
+        <small class="input-hint">Drag the corner to make the field taller.</small>
+      </div>
+    `,
+  }),
+};
+
 /**
  * Sampark Portal textarea states — Figma "Web Input Text Area"
  * (node 13197:87722): placeholder, filled, error and disabled. Skinned by

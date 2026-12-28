@@ -1,0 +1,70 @@
+/* baps-section-header — Untitled UI "Section headers" geometry, BAPS tokens.
+ *
+ *   title 18/28 semibold, description 14/20, 4px apart
+ *   trailing search / actions / dots 12px apart; tabs 20px under the row
+ *   divider: hairline 20px under the content
+ *
+ * Colours read the brand alias tier, which flips under .baps-dark.
+ */
+baps-section-header {
+  --baps-section-header-title: var(--color-mybky-text-primary, #181b1d);
+  --baps-section-header-text: var(--color-mybky-text-secondary, #2b2f32);
+  --baps-section-header-border: var(--color-mybky-border-default, #e4ecf1);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+:is(baps-section-header.baps-sampark, .baps-ds-sampark baps-section-header) {
+  --baps-section-header-title: var(--color-sampark-text-primary, #151414);
+  --baps-section-header-text: var(--color-sampark-text-secondary, #595656);
+  --baps-section-header-border: var(--color-sampark-border-default, #e1e0e0);
+}
+
+baps-section-header.baps-section-header--divider {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--baps-section-header-border);
+}
+
+baps-section-header .baps-section-header__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+baps-section-header .baps-section-header__heading {
+  display: flex;
+  flex: 1 1 calc(var(--space-16) * 4);
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+baps-section-header .baps-section-header__title {
+  margin: 0;
+  color: var(--baps-section-header-title);
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--space-7, 1.75rem);
+}
+
+baps-section-header .baps-section-header__description {
+  margin: 0;
+  color: var(--baps-section-header-text);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--space-5, 1.25rem);
+}
+
+baps-section-header .baps-section-header__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+baps-section-header .baps-section-header__end:empty {
+  display: none;
+}

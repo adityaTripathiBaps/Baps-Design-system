@@ -3,19 +3,24 @@ baps-input-group {
   --baps-ig-surface: var(--color-mybky-mono-0);
   --baps-ig-border: var(--color-mybky-border-default);
   --baps-ig-text: var(--color-mybky-text-primary);
+  --baps-ig-muted: var(--color-mybky-text-muted);
   --baps-ig-border-hover: var(--color-mybky-blue-400);
   /* --input-shadow-focused lives in the global input sheet, not tokens.css;
      the fallback keeps the MyBKY ring when only tokens are loaded. */
   --baps-ig-ring: 0 0 0 var(--input-group-focus-ring-width)
     var(--input-shadow-focused, rgba(95, 120, 184, 0.35));
+  /* Error stroke, the same Error/80 the MyBKY input uses. */
+  --baps-ig-error: var(--color-mybky-error-80);
 }
 
 :is(baps-input-group.baps-sampark, .baps-ds-sampark baps-input-group) {
   --baps-ig-surface: var(--color-sampark-mono-0);
   --baps-ig-border: var(--color-sampark-mono-borders);
   --baps-ig-text: var(--color-sampark-mono-100);
+  --baps-ig-muted: var(--color-sampark-text-secondary);
   --baps-ig-border-hover: var(--color-sampark-border-hover);
   --baps-ig-ring: var(--shadow-sampark-input-focus);
+  --baps-ig-error: var(--color-sampark-error-100);
 }
 
 /* PrimeNG's inputgroup tokens cover addons only, so the root ring, radius,
@@ -90,6 +95,12 @@ baps-input-group .p-inputgroup .p-inputtext {
   background: transparent !important;
   box-shadow: none !important;
   outline: none !important;
+  text-align: start;
+}
+
+/* Numbers between addons (SPM Min | 1, 0 | Day/s) stay centred; text, URL
+   and search fields read from the start, as Untitled's input field. */
+baps-input-group .p-inputgroup .p-inputtext[type='number'] {
   text-align: center;
 }
 
@@ -308,6 +319,197 @@ baps-input-group .p-inputgroup > button[input-group-control]:focus-visible {
   outline-offset: -2px;
 }
 
+/* ── Leading control (input-group-leading-control slot) ─────────────────
+   Untitled UI Input field Type=Leading dropdown (zXcpCj6tGToI8RVYKsSZll
+   1091:63749): a country-code select inside the ring BEFORE the field, with
+   no divider and no tint, 14px start / 12px end padding, and the field left-
+   aligned beside it. Text size and group height stay the kit input's, so the
+   code and the number read at one size. A projected baps-select (Angular) or
+   a native <select> (React, or any markup) both work. */
+baps-input-group .p-inputgroup > [input-group-leading-control] {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  background: transparent;
+  color: var(--baps-ig-text);
+}
+
+baps-input-group .p-inputgroup > [input-group-leading-control] .p-select,
+baps-input-group .p-inputgroup > [input-group-leading-control] select,
+baps-input-group .p-inputgroup > select[input-group-leading-control] {
+  width: auto !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+  font: inherit;
+}
+
+/* Same flat-on-hover reason as the trailing control below the hover rule. */
+baps-input-group
+  .p-inputgroup
+  > [input-group-leading-control]
+  .p-select:is(:hover, :focus, :focus-within, .p-focus, .p-select-open) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+baps-input-group .p-inputgroup > [input-group-leading-control] .p-select-label {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-1) 0 var(--space-3-5) !important;
+  color: var(--baps-ig-text) !important;
+}
+
+/* Untitled pads the dropdown 12px after the chevron and the number 0; here
+   the field keeps its own start padding (it needs it under the Sampark
+   per-part border), so the chevron side carries none. */
+baps-input-group .p-inputgroup > [input-group-leading-control] .p-select-dropdown {
+  width: auto !important;
+}
+
+baps-input-group .p-inputgroup > [input-group-leading-control] select,
+baps-input-group .p-inputgroup > select[input-group-leading-control] {
+  padding: 0 0 0 var(--space-3-5);
+  cursor: pointer;
+}
+
+baps-input-group .p-inputgroup:has(> [input-group-leading-control]) .p-inputtext {
+  text-align: start;
+}
+
+/* ── Trailing control (input-group-trailing-control slot) ────────────────
+   The leading control's mirror after the field, for Untitled UI Input field
+   Type=Trailing dropdown (a currency select after an amount), a "⌘K"
+   shortcut hint, or a decorative glyph. Inside the ring, no divider, no
+   tint; 12px before a select's label and 14px from the end edge, as the
+   leading control's start. */
+baps-input-group .p-inputgroup > [input-group-trailing-control] {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  background: transparent;
+  color: var(--baps-ig-text);
+}
+
+baps-input-group .p-inputgroup > [input-group-trailing-control] .p-select,
+baps-input-group .p-inputgroup > [input-group-trailing-control] select,
+baps-input-group .p-inputgroup > select[input-group-trailing-control] {
+  width: auto !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+  font: inherit;
+}
+
+baps-input-group
+  .p-inputgroup
+  > [input-group-trailing-control]
+  .p-select:is(:hover, :focus, :focus-within, .p-focus, .p-select-open) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+baps-input-group .p-inputgroup > [input-group-trailing-control] .p-select-label {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-1) 0 var(--space-3) !important;
+  color: var(--baps-ig-text) !important;
+}
+
+baps-input-group .p-inputgroup > [input-group-trailing-control] .p-select-dropdown {
+  width: auto !important;
+  padding-inline-end: var(--space-3-5);
+}
+
+baps-input-group .p-inputgroup > [input-group-trailing-control] select,
+baps-input-group .p-inputgroup > select[input-group-trailing-control] {
+  padding: 0 var(--space-3-5) 0 var(--space-3);
+  cursor: pointer;
+}
+
+baps-input-group .p-inputgroup:has(> [input-group-trailing-control]) .p-inputtext {
+  text-align: start;
+}
+
+/* Content that is not a select (an icon, a card glyph, a shortcut) in either
+   control slot: centred, muted, and inset 14px from the ring's edge, as
+   Untitled's 14px field padding. A select brings its own padding. */
+baps-input-group .p-inputgroup > [input-group-leading-control]:not(select):not(:has(select, .p-select)) {
+  align-items: center;
+  padding-inline-start: var(--space-3-5);
+  color: var(--baps-ig-muted);
+}
+
+baps-input-group .p-inputgroup > [input-group-trailing-control]:not(select):not(:has(select, .p-select)) {
+  padding-inline-end: var(--space-3-5);
+  color: var(--baps-ig-muted);
+}
+
+/* A bare baps-icon in a control slot has a fixed width (its size) and is
+   border-box, so the 14px inset above ate the glyph down to 6px. Widen the
+   box by the inset so the glyph keeps its size. */
+baps-input-group .p-inputgroup > baps-icon:is([input-group-leading-control], [input-group-trailing-control]) {
+  width: calc(var(--baps-icon-size, 1.25rem) + var(--space-3-5));
+}
+
+/* Untitled "Shortcut" (⌘K): 12/18 medium in a 1px box, 4px side padding.
+   The radius is the group's own. */
+baps-input-group .baps-input-group__shortcut {
+  box-sizing: border-box;
+  padding: 0 var(--space-1);
+  border: var(--input-group-border-width) solid var(--baps-ig-border);
+  border-radius: var(--input-group-radius);
+  color: var(--baps-ig-muted);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: calc(var(--space-4) + var(--space-0-5));
+  white-space: nowrap;
+}
+
+/* Untitled "Destructive": an invalid field turns the whole ring to the error
+   stroke, and the focus ring to the error shadow. Sampark's own rules above
+   (per-part borders) are more specific and keep winning there. An error
+   glyph in the trailing slot (.baps-input-group__error-icon) takes the same
+   colour instead of the muted one. */
+baps-input-group:has(.p-invalid, .ng-invalid.ng-dirty) .p-inputgroup,
+baps-input-group:has(.p-invalid, .ng-invalid.ng-dirty) .p-inputgroup:hover {
+  border-color: var(--baps-ig-error);
+}
+
+baps-input-group:has(.p-invalid, .ng-invalid.ng-dirty) .p-inputgroup:focus-within {
+  border-color: var(--baps-ig-error);
+  box-shadow: 0 0 0 var(--input-group-focus-ring-width)
+    var(--input-shadow-error, rgba(224, 82, 85, 0.35));
+}
+
+baps-input-group .p-inputgroup > .baps-input-group__error-icon[input-group-trailing-control] {
+  color: var(--baps-ig-error);
+}
+
+/* An autocomplete as the field (Untitled select Type=Search): it fills the
+   ring; its input is a .p-inputtext, so the chromeless rule above applies. */
+baps-input-group .p-inputgroup > baps-autocomplete {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+
+  .p-autocomplete {
+    width: 100%;
+    height: 100%;
+  }
+}
+
 /* A datepicker as the field: chromeless like the other fields. */
 baps-input-group .p-inputgroup > baps-datepicker {
   flex: 1 1 auto;
@@ -356,7 +558,7 @@ $ig-sampark: ':is(baps-input-group.baps-sampark, .baps-ds-sampark baps-input-gro
 // global .p-inputgroup .p-inputtext:hover:not(...) x6 rules set border: none
 // !important at (0,9,0), which a class-only selector here cannot outrank, and
 // a bare pInputText field lost its border on hover.
-$ig-field: '> :not(.p-inputgroupaddon):not([input-group-control]):not(#baps-ig-field)';
+$ig-field: '> :not(.p-inputgroupaddon):not([input-group-control]):not([input-group-leading-control]):not([input-group-trailing-control]):not(#baps-ig-field)';
 // An addon is on screen when it has projected content or a string fallback
 // (empty slots are display:none). Written as two flat :has() each, because
 // :has() cannot nest.
@@ -402,8 +604,30 @@ $ig-suf-shown: '> .baps-input-group__addon--suffix :is(.baps-input-group__addon-
     border: var(--input-group-border-width) solid var(--baps-ig-border);
   }
 
-  // Leading addon: no edge on the field side; its outer corners round.
-  > .baps-input-group__addon--prefix {
+  > [input-group-leading-control] {
+    box-sizing: border-box;
+    height: 100%;
+    border: var(--input-group-border-width) solid var(--baps-ig-border);
+  }
+
+  > [input-group-trailing-control] {
+    box-sizing: border-box;
+    height: 100%;
+    border: var(--input-group-border-width) solid var(--baps-ig-border);
+    border-inline-start: 0;
+    border-radius: 0 var(--input-group-radius) var(--input-group-radius) 0;
+  }
+
+  // The group ring is off in Sampark, so the leading control shows its own
+  // keyboard focus.
+  > [input-group-leading-control]:focus-within {
+    outline: 2px solid var(--baps-ig-border-hover);
+    outline-offset: -2px;
+  }
+
+  // Leading addon or control: no edge on the field side; outer corners round.
+  > .baps-input-group__addon--prefix,
+  > [input-group-leading-control] {
     border-inline-end: 0;
     border-radius: var(--input-group-radius) 0 0 var(--input-group-radius);
   }
@@ -422,12 +646,14 @@ $ig-suf-shown: '> .baps-input-group__addon--suffix :is(.baps-input-group__addon-
 }
 
 // The field squares the corners that meet an addon or control.
-#{$ig-sampark} .p-inputgroup:has(#{$ig-pre-shown}) #{$ig-field} {
+#{$ig-sampark} .p-inputgroup:has(#{$ig-pre-shown}) #{$ig-field},
+#{$ig-sampark} .p-inputgroup:has(> [input-group-leading-control]) #{$ig-field} {
   border-start-start-radius: 0 !important;
   border-end-start-radius: 0 !important;
 }
 #{$ig-sampark} .p-inputgroup:has(#{$ig-suf-shown}) #{$ig-field},
-#{$ig-sampark} .p-inputgroup:has(> [input-group-control]) #{$ig-field} {
+#{$ig-sampark} .p-inputgroup:has(> [input-group-control]) #{$ig-field},
+#{$ig-sampark} .p-inputgroup:has(> [input-group-trailing-control]) #{$ig-field} {
   border-start-end-radius: 0 !important;
   border-end-end-radius: 0 !important;
 }

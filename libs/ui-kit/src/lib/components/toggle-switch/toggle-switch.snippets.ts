@@ -191,8 +191,18 @@ ${sw('On · disabled', { on: true, disabled: true })}
       </span>
     </span>
   </label>
+  <label style="display:flex; flex-direction:column; gap:8px; align-items:center">
+    xl
+    <span class="baps-toggle-switch baps-toggle-switch--xl">
+      <input type="checkbox" role="switch" class="baps-toggle-switch__input" checked />
+      <span class="baps-toggle-switch__track" aria-hidden="true">
+        <span class="baps-toggle-switch__thumb"></span>
+      </span>
+    </span>
+  </label>
 </div>`,
-    primeng: `<baps-toggleswitch toggleSize="sm" ariaLabel="Small" />`,
+    primeng: `<baps-toggleswitch size="sm" label="Small" [(ngModel)]="small" />
+<baps-toggleswitch size="xl" label="Extra large" [(ngModel)]="large" />`,
     ...examples(
       'ToggleSwitchSizes',
       `<>
@@ -200,6 +210,37 @@ ${sw('On · disabled', { on: true, disabled: true })}
       <BapsToggleSwitch aria-label="Small" toggleSize="sm" />
       <BapsToggleSwitch aria-label="Medium" toggleSize="md" />
       <BapsToggleSwitch aria-label="Large" toggleSize="lg" />
+      <BapsToggleSwitch aria-label="Extra large" toggleSize="xl" />
+    </>`,
+    ),
+  },
+  WithHint: {
+    primeng: `<baps-toggleswitch
+  label="Seva reminders"
+  hint="A text message the evening before your shift."
+  [(ngModel)]="reminders"
+/>
+<baps-toggleswitch
+  size="xl"
+  label="Diwali shift swaps"
+  hint="Let your mandal coordinator offer you open shifts."
+  [(ngModel)]="swaps"
+/>`,
+    ...examples(
+      'SevaReminderToggles',
+      `<>
+      <BapsToggleSwitch
+        id="seva-reminders"
+        label="Seva reminders"
+        hint="A text message the evening before your shift."
+        defaultChecked
+      />
+      <BapsToggleSwitch
+        id="shift-swaps"
+        toggleSize="xl"
+        label="Diwali shift swaps"
+        hint="Let your mandal coordinator offer you open shifts."
+      />
     </>`,
     ),
   },

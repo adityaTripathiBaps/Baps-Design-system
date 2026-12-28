@@ -53,3 +53,25 @@
   position: relative;
   z-index: 1;
 }
+
+// Untitled UI "Button group" Current=True (zXcpCj6tGToI8RVYKsSZll, 1046:9312):
+// the selected segment of a bordered group takes a Gray/50 fill and Gray/800
+// ink, hover included. Keyed off aria-pressed="true" on the native button
+// (Angular: [pressed]="true" on baps-button; React: aria-pressed), so the
+// state a screen reader hears is the state on screen. Brand surface and text
+// aliases, which flip in dark on their own. The doubled class and
+// :not(:disabled) outrank the Sampark secondary hover (0,5,0); this partial
+// loads after the button one, so ties go to it.
+.p-buttongroup > baps-button .p-button.p-button[aria-pressed='true']:not(:disabled),
+.baps-button-group > .baps-button.baps-button[aria-pressed='true']:not(:disabled) {
+  background-color: var(--color-mybky-surface-ground, #f8fafb);
+  background-image: none;
+  color: var(--color-mybky-text-primary, #181b1d);
+}
+
+.p-buttongroup > :is(baps-button.baps-sampark, .baps-ds-sampark baps-button) .p-button.p-button[aria-pressed='true']:not(:disabled),
+.baps-button-group > .baps-button.baps-sampark.baps-button[aria-pressed='true']:not(:disabled),
+.baps-ds-sampark .baps-button-group > .baps-button.baps-button[aria-pressed='true']:not(:disabled) {
+  background-color: var(--color-sampark-surface-ground, #f3f2f2);
+  color: var(--color-sampark-text-primary, #151414);
+}

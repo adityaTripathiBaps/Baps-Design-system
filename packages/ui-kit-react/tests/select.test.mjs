@@ -54,3 +54,22 @@ test('BapsSelect toggleOnClick: a click picks the next enabled option and wraps'
   await act(async () => root.unmount());
   cleanup(host);
 });
+
+test('BapsSelect footer renders inside the open panel, under the list', async () => {
+  await import('./dom.mjs');
+  const { act } = await import('react');
+  const { createRoot } = await import('react-dom/client');
+  const { mount, cleanup } = await import('./dom.mjs');
+  const host = mount();
+  const root = createRoot(host);
+  const footer = createElement('div', { className: 'baps-select-footer' }, createElement('button', { type: 'button' }, 'Add volunteer'));
+  await act(async () => root.render(createElement(BapsSelect, { ariaLabel: 'Volunteer', options: SELECTION_OPTIONS, footer })));
+  await act(async () => host.querySelector('[role="combobox"]').click());
+  const panel = document.querySelector('.p-select-overlay');
+  const row = panel.querySelector('.baps-select-footer');
+  assert.ok(row, 'footer is in the panel');
+  assert.equal(row.previousElementSibling.className, 'p-select-list-container');
+  assert.equal(row.textContent, 'Add volunteer');
+  await act(async () => root.unmount());
+  cleanup(host);
+});

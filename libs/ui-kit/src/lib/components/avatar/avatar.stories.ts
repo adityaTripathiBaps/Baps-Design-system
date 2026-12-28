@@ -61,13 +61,20 @@ const meta: Meta<BapsAvatar> = {
         'Image URL: select a sample profile photo or provide an image URL.',
     },
     shape: { control: 'radio', options: ['circle', 'square'] },
-    size: { control: 'select', options: ['xs', 's', 'm', 'l', 'xl', '2xl'] },
+    size: {
+      control: 'select',
+      options: ['xs', 's', 'm', 'l', 'xl', '2xl', 'profile-md', 'profile-lg'],
+    },
     variant: {
       control: 'select',
       options: ['primary', 'secondary', 'success', 'warning', 'error', 'info'],
     },
-    statusDot: { control: 'boolean' },
+    statusDot: { control: 'select', options: [false, true, 'online', 'offline'] },
+    statusLabel: { control: 'text' },
+    companyImage: { control: 'text' },
     iconBadge: { control: 'boolean' },
+    verified: { control: 'boolean' },
+    border: { control: 'boolean' },
     brand: { control: 'select', options: ['mybky', 'sampark'] },
   },
   args: {
@@ -80,6 +87,8 @@ const meta: Meta<BapsAvatar> = {
     variant: 'primary',
     statusDot: false,
     iconBadge: false,
+    verified: false,
+    border: false,
   },
   // `icon` isn't a component @Input (see the class doc) — it's projected
   // content, so the Playground can't offer it as a text control. `label` and
@@ -94,7 +103,11 @@ const meta: Meta<BapsAvatar> = {
       [size]="size"
       [variant]="variant"
       [statusDot]="statusDot"
+      [statusLabel]="statusLabel"
       [iconBadge]="iconBadge"
+      [companyImage]="companyImage"
+      [verified]="verified"
+      [border]="border"
       [brand]="brand"
     />`,
   }),
@@ -520,5 +533,194 @@ export const SamparkGroupSizes: Story = {
       </div>
     `,
     props: { sizes: ['xs', 's', 'm', 'l', 'xl', '2xl'] },
+  }),
+};
+
+/** Untitled UI node links for the parity stories below. */
+const UNTITLED = (node: string) => ({
+  design: {
+    type: 'figma',
+    url: `https://www.figma.com/design/zXcpCj6tGToI8RVYKsSZll/?node-id=${node}`,
+  },
+});
+
+/**
+ * Online indicator, both brands — Untitled "_Avatar online indicator"
+ * (19:1038): bottom-right, 6 / 8 / 10 / 12 / 14 / 16px across xs–2xl, green
+ * when online, grey when offline. `statusDot="online" | "offline"` also says
+ * the status to screen readers.
+ */
+export const OnlineIndicator: Story = {
+  parameters: UNTITLED('19-1038'),
+  render: () => ({
+    template: `
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div style="display:flex; gap:16px; align-items:center">
+          <baps-avatar label="NP" size="xs" statusDot="online" />
+          <baps-avatar label="NP" size="s" statusDot="online" />
+          <baps-avatar label="NP" statusDot="online" />
+          <baps-avatar label="NP" size="l" statusDot="online" />
+          <baps-avatar label="NP" size="xl" statusDot="online" />
+          <baps-avatar label="NP" size="2xl" statusDot="online" />
+        </div>
+        <div style="display:flex; gap:16px; align-items:center">
+          <baps-avatar label="RS" size="xs" statusDot="offline" />
+          <baps-avatar label="RS" size="s" statusDot="offline" />
+          <baps-avatar label="RS" statusDot="offline" />
+          <baps-avatar label="RS" size="l" statusDot="offline" />
+          <baps-avatar label="RS" size="xl" statusDot="offline" />
+          <baps-avatar label="RS" size="2xl" statusDot="offline" />
+        </div>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Company badge — Untitled "_Avatar company icon" (1036:4): the mandal's logo
+ * in a ringed circle, 10–20px across xs–2xl, 2px past the corner.
+ */
+export const CompanyBadge: Story = {
+  parameters: UNTITLED('1036-4'),
+  render: () => ({
+    template: `
+      <div style="display:flex; gap:16px; align-items:center">
+        <baps-avatar label="NP" size="xs" companyImage="/favicon.svg" />
+        <baps-avatar label="NP" size="s" companyImage="/favicon.svg" />
+        <baps-avatar label="NP" companyImage="/favicon.svg" />
+        <baps-avatar label="NP" size="l" companyImage="/favicon.svg" />
+        <baps-avatar label="NP" size="xl" companyImage="/favicon.svg" />
+        <baps-avatar label="NP" size="2xl" companyImage="/favicon.svg" />
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Focused — Untitled State=Focused (1198:101936): a 4px ring, drawn only when
+ * the avatar sits inside something focusable. Tab to the button to see it; a
+ * static avatar never takes focus.
+ */
+export const Focused: Story = {
+  parameters: UNTITLED('1198-101936'),
+  render: () => ({
+    template: `
+      <button type="button" aria-label="Open Nilesh Patel's profile"
+              style="border:0; padding:4px; background:none; border-radius:999px; cursor:pointer">
+        <baps-avatar label="NP" size="l" statusDot="online" />
+      </button>
+    `,
+  }),
+};
+
+/**
+ * Profile photo — Untitled "Avatar profile photo" (1217:108477): 96px and
+ * 160px with a 4px surface ring and a drop shadow, for a profile header.
+ * New size names; the BAPS xs–2xl steps are unchanged.
+ */
+export const ProfilePhoto: Story = {
+  parameters: UNTITLED('1217-108477'),
+  render: () => ({
+    template: `
+      <div style="display:flex; gap:24px; align-items:center">
+        <baps-avatar label="NP" size="profile-md" />
+        <baps-avatar label="NP" size="profile-lg" />
+        <baps-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" size="profile-md" />
+        <baps-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" size="profile-lg" />
+      </div>
+    `,
+  }),
+};
+
+/** A custom placeholder icon: a building, for a mandal with no logo yet. */
+const MANDIR_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V10l7-5 7 5v11" /><path d="M10 21v-5h4v5" /></svg>`;
+
+/**
+ * Placeholder — Untitled "Placeholder=True" (19:1121): with no image, no
+ * initials and no projected icon the avatar shows the BAPS user glyph. Project
+ * an SVG to use a custom placeholder icon instead.
+ */
+export const Placeholder: Story = {
+  parameters: UNTITLED('19-1121'),
+  render: (args) => ({
+    props: { ...args, sizes: ['xs', 's', 'm', 'l', 'xl', '2xl'] },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div style="display:flex; gap:16px; align-items:center">
+          @for (s of sizes; track s) {
+            <baps-avatar [size]="s" [brand]="brand" />
+          }
+        </div>
+        <div style="display:flex; gap:16px; align-items:center">
+          @for (s of sizes; track s) {
+            <baps-avatar [size]="s" [brand]="brand">${MANDIR_ICON_SVG}</baps-avatar>
+          }
+        </div>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Verified — Untitled avatar `verified`: a brand-filled tick at the
+ * bottom-right, 10–20px across xs–2xl, with a hidden "Verified" for screen
+ * readers. A presence status takes the corner first.
+ */
+export const Verified: Story = {
+  parameters: UNTITLED('19-1012'),
+  render: (args) => ({
+    props: { ...args, sizes: ['xs', 's', 'm', 'l', 'xl', '2xl'] },
+    template: `
+      <div style="display:flex; gap:16px; align-items:center">
+        @for (s of sizes; track s) {
+          <baps-avatar label="NP" [size]="s" [verified]="true" [brand]="brand" />
+        }
+        <baps-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" size="2xl" [verified]="true" [brand]="brand" />
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Group with count — Untitled "Avatar group" (1274:1071): every avatar takes
+ * the `border` ring (1.5px, 2px from l) so the overlaps stay separate, and the
+ * last one is a "+5" count avatar on the brand tint.
+ */
+export const GroupWithCount: Story = {
+  parameters: UNTITLED('1274-1071'),
+  render: (args) => ({
+    props: { ...args, sizes: ['xs', 's', 'm'] },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:16px; align-items:flex-start">
+        @for (s of sizes; track s) {
+          <baps-avatargroup [size]="s" [brand]="brand">
+            <baps-avatar [size]="s" shape="circle" [border]="true" [brand]="brand" image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" />
+            <baps-avatar [size]="s" shape="circle" [border]="true" [brand]="brand" image="https://primefaces.org/cdn/primeng/images/demo/avatar/asiyajavayant.png" />
+            <baps-avatar [size]="s" shape="circle" [border]="true" [brand]="brand" image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" />
+            <baps-avatar [size]="s" shape="circle" [border]="true" [brand]="brand" label="HP" />
+            <baps-avatar [size]="s" shape="circle" [border]="true" [brand]="brand" label="+5" />
+          </baps-avatargroup>
+        }
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Profile placeholder and initials — Untitled "Avatar profile photo"
+ * (1217:108477) without a photo: the user glyph or initials at 96 and 160px.
+ */
+export const ProfilePlaceholder: Story = {
+  parameters: UNTITLED('1217-108477'),
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display:flex; gap:24px; align-items:center">
+        <baps-avatar size="profile-md" [brand]="brand" />
+        <baps-avatar size="profile-lg" [brand]="brand" />
+        <baps-avatar label="HP" size="profile-md" [brand]="brand" />
+        <baps-avatar label="HP" size="profile-lg" [brand]="brand" />
+      </div>
+    `,
   }),
 };

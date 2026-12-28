@@ -31,3 +31,49 @@ test('BapsBreadcrumb renders PrimeNG v21 markup with named home link and nav', (
   // No PrimeIcons classes: React does not ship that font.
   assert.doesNotMatch(html, /pi-chevron-right/);
 });
+
+test('BapsBreadcrumb type and divider are host classes', () => {
+  const html = renderToStaticMarkup(
+    createElement(BapsBreadcrumb, { type: 'button', divider: 'slash', model: [{ label: 'Events' }] }),
+  );
+  assert.match(
+    html,
+    /^<baps-breadcrumb class="baps-breadcrumb--untitled baps-breadcrumb--button baps-breadcrumb--slash" data-baps-framework="react">/,
+  );
+});
+
+test('BapsBreadcrumb maxVisibleItems folds the middle into a named ellipsis button', () => {
+  const html = renderToStaticMarkup(
+    createElement(BapsBreadcrumb, {
+      maxVisibleItems: 3,
+      model: [
+        { label: 'Mandirs', url: '/m' },
+        { label: 'Gujarat', url: '/g' },
+        { label: 'Bochasan', url: '/b' },
+        { label: 'Sabha', url: '/s' },
+        { label: 'Attendance' },
+      ],
+    }),
+  );
+  assert.match(
+    html,
+    /<li class="p-breadcrumb-item baps-breadcrumb__ellipsis"><button type="button" class="p-breadcrumb-item-link" aria-label="See all breadcrumb items">/,
+  );
+  assert.ok(html.includes('Mandirs') && html.includes('Sabha') && html.includes('Attendance'));
+  assert.ok(!html.includes('Gujarat') && !html.includes('Bochasan'));
+  assert.equal((html.match(/aria-current="page"/g) ?? []).length, 1);
+});
+
+test('BapsBreadcrumb avatar and account switcher items', () => {
+  const html = renderToStaticMarkup(
+    createElement(BapsBreadcrumb, {
+      model: [
+        { label: 'Sanstha HQ', avatar: '/logo.png', url: '/' },
+        { label: 'Yuva mandal', accounts: [{ label: 'Bal mandal' }] },
+        { label: 'Members' },
+      ],
+    }),
+  );
+  assert.match(html, /<span class="p-breadcrumb-item-icon baps-breadcrumb__avatar" style="background-image:url\(&quot;\/logo.png&quot;\)"><\/span>/);
+  assert.match(html, /<button type="button" class="p-breadcrumb-item-link baps-breadcrumb__switcher" aria-haspopup="menu">/);
+});

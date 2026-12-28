@@ -38,6 +38,8 @@ A single choice from a small set.
 
 <DemoCard centre title="Default" of={RadioStories.Default} controls snippets={radioSnippets.Default} hideCustom />
 
+<DemoCard centre title="With label and hint" of={RadioStories.WithHint} snippets={radioSnippets.WithHint} hideCustom />
+
 <DemoCard centre title="Sizes" of={RadioStories.Sizes} snippets={radioSnippets.Sizes} hideCustom />
 
 <DemoCard centre title="States" of={RadioStories.States} snippets={radioSnippets.States} hideCustom />
@@ -114,6 +116,7 @@ Inputs, outputs and their types, read from the component's own source.
 
 - Each radio is a native radio input with a real label bound to its generated `inputId`, so clicking the label selects it.
 - `name` is what groups them — radios sharing a `name` form one tab stop and one arrow-key ring.
+- `hint` is wired to the input as `aria-describedby`, so it is read after the name, not as part of it.
 - `disabled` propagates to the label, so the dimmed visual and the non-interactive state stay in sync.
 
 ### Keyboard Support

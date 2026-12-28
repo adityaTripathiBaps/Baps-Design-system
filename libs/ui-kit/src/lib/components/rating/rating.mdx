@@ -45,9 +45,31 @@ Clicking the selected star again clears the value to `null`.
 
 <DemoCard title="Read only" of={RatingStories.ReadOnly} snippets={ratingSnippets.ReadOnly} />
 
+<DemoCard title="Read only, half star" of={RatingStories.ReadOnlyHalfStar} snippets={ratingSnippets.ReadOnlyHalfStar} hideCustom>
+
+With `[readonly]="true"` and a fractional value the stars fill to the fraction, as in Untitled's rating stars: 3.5 shows three and a half. The row becomes one image named "Rated 3.5 out of 5". Whole values keep the PrimeNG read-only rating.
+
+</DemoCard>
+
 <DemoCard title="Disabled" of={RatingStories.Disabled} snippets={ratingSnippets.Disabled} />
 
 <DemoCard centre title="Reactive form" of={RatingStories.ReactiveForm} snippets={ratingSnippets.ReactiveForm} />
+
+## Rating badge
+
+`baps-rating-badge` is Untitled's rating badge: laurel wreaths either side of five stars, a heading and a subtitle, for review scores on a landing page. It is static text.
+
+<DemoCard title="Rating badge" of={RatingStories.RatingBadge} snippets={ratingSnippets.RatingBadge} hideCustom>
+
+`heading` is the claim, `subtitle` the supporting line, `rating` (default 5) fills the stars, fractions included. The stars use the warning colour; the text uses the brand's text colours.
+
+</DemoCard>
+
+<DemoCard title="Rating badge themes" of={RatingStories.RatingBadgeThemes} snippets={ratingSnippets.RatingBadgeThemes} hideCustom>
+
+`theme="dark"` (default) is dark ink for a light surface; `theme="light"` is light ink for a dark surface, whatever the page scheme. Under `.baps-dark` the default theme follows the page and turns light too.
+
+</DemoCard>
 
 ## Events
 
@@ -56,5 +78,7 @@ Clicking the selected star again clears the value to `null`.
 ## Accessibility
 
 Each star is a radio input named by its number, so the row works with Tab and the arrow keys. Put a visible label next to it that says what is being rated.
+
+A read-only fractional rating and the rating badge's stars are each one image (`role="img"`) named "Rated 3.5 out of 5"; the wreaths are decorative. The badge heading and subtitle are plain text, read in order.
 
 <PageNav />

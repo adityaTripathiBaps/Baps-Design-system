@@ -35,6 +35,7 @@ import { SAMPARK_RADIO_TOKENS } from '../../theme/sampark.theme';
     <baps-radio
       [formControl]="control"
       [label]="label()"
+      [hint]="hint()"
       [radioValue]="radioValue()"
       [disabled]="disabled()"
       [name]="name()"
@@ -46,6 +47,7 @@ import { SAMPARK_RADIO_TOKENS } from '../../theme/sampark.theme';
 class Host {
   readonly control = new FormControl<string | null>(null);
   readonly label = signal<string | undefined>('Last Week');
+  readonly hint = signal<string | undefined>(undefined);
   readonly radioValue = signal<unknown>('week');
   readonly disabled = signal(false);
   readonly name = signal<string | undefined>('period');
@@ -146,6 +148,25 @@ describe('BapsRadio', () => {
       fixture.componentInstance.label.set(undefined);
       await apply(fixture);
       expect(fixture.nativeElement.querySelector('label')).toBeNull();
+    });
+  });
+
+  describe('hint', () => {
+    it('renders under the label and is wired as aria-describedby', async () => {
+      const fixture = await setup();
+      fixture.componentInstance.hint.set('Arrive by 6 PM for the Diwali assembly.');
+      await apply(fixture);
+      const id = radio(fixture).inputId;
+      const hint = fixture.nativeElement.querySelector('.baps-radio-hint') as HTMLElement;
+      expect(hint.textContent?.trim()).toBe('Arrive by 6 PM for the Diwali assembly.');
+      expect(hint.id).toBe(id + '-hint');
+      expect(fixture.nativeElement.querySelector('.baps-radio-has-hint')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('input').getAttribute('aria-describedby')).toBe(id + '-hint');
+
+      fixture.componentInstance.hint.set(undefined);
+      await apply(fixture);
+      expect(fixture.nativeElement.querySelector('.baps-radio-hint')).toBeNull();
+      expect(fixture.nativeElement.querySelector('input').hasAttribute('aria-describedby')).toBe(false);
     });
   });
 

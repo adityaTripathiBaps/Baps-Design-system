@@ -315,6 +315,56 @@ export default function SamparkInputShell() {
       '<BapsTextarea aria-label="Notes" autoResize rows={4} placeholder="Add notes" />',
     ),
   },
+  TextareaSizes: {
+    primeng: `<label for="ta-sm">Small</label>
+<textarea id="ta-sm" bapsTextarea pSize="small" rows="4" placeholder="A note for the sabha coordinator"></textarea>
+<label for="ta-md">Medium</label>
+<textarea id="ta-md" bapsTextarea rows="4" placeholder="A note for the sabha coordinator"></textarea>`,
+    ...examples(
+      'TextareaSizes',
+      `<>
+      <label htmlFor="ta-sm">Small</label>
+      <BapsTextarea id="ta-sm" pSize="small" rows={4} placeholder="A note for the sabha coordinator" />
+      <label htmlFor="ta-md">Medium</label>
+      <BapsTextarea id="ta-md" rows={4} placeholder="A note for the sabha coordinator" />
+    </>`,
+    ),
+  },
+  TextareaInvalid: {
+    primeng: `<label for="ta-invalid">Reason for leave</label>
+<textarea id="ta-invalid" bapsTextarea rows="4" [invalid]="true" aria-invalid="true" aria-describedby="ta-invalid-error"></textarea>
+<small id="ta-invalid-error" class="input-hint p-error">Add a reason so your sanchalak can plan the seva.</small>`,
+    ...examples(
+      'TextareaInvalid',
+      `<>
+      <label htmlFor="ta-invalid">Reason for leave</label>
+      <BapsTextarea id="ta-invalid" rows={4} invalid aria-describedby="ta-invalid-error" />
+      <small id="ta-invalid-error" className="input-hint p-error">Add a reason so your sanchalak can plan the seva.</small>
+    </>`,
+    ),
+  },
+  TextareaDisabled: {
+    primeng: `<label for="ta-disabled">Shibir feedback</label>
+<textarea id="ta-disabled" bapsTextarea rows="4" [disabled]="true">Submitted on 12 January. Edits are closed.</textarea>`,
+    ...examples(
+      'TextareaDisabled',
+      `<>
+      <label htmlFor="ta-disabled">Shibir feedback</label>
+      <BapsTextarea id="ta-disabled" rows={4} disabled defaultValue="Submitted on 12 January. Edits are closed." />
+    </>`,
+    ),
+  },
+  TextareaResizable: {
+    primeng: `<label for="ta-resizable">Your prasang</label>
+<textarea id="ta-resizable" bapsTextarea [resizable]="true" rows="4" placeholder="Share a moment from the mandir"></textarea>`,
+    ...examples(
+      'TextareaResizable',
+      `<>
+      <label htmlFor="ta-resizable">Your prasang</label>
+      <BapsTextarea id="ta-resizable" resizable rows={4} placeholder="Share a moment from the mandir" />
+    </>`,
+    ),
+  },
   SamparkTextarea: {
     primeng: `<baps-floatlabel brand="sampark"><textarea id="sampark-notes" bapsTextarea></textarea><label for="sampark-notes">Notes</label></baps-floatlabel>`,
     ...examples(

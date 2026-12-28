@@ -1,0 +1,122 @@
+/* baps-pagination-dots — Untitled UI "Pagination dot group"
+ * (zXcpCj6tGToI8RVYKsSZll, 1111:38; marks 1111:1).
+ *
+ *   dot   md 8px / lg 10px discs, 12 / 16px apart
+ *   line  md 40 × 6 / lg 40 × 8 bars, 12 / 16px apart
+ *   framed  8px (md) / 12px (lg) padding on a pill: md dot 64 × 24, lg line 176 × 32
+ *
+ * Colours are BAPS tokens. Unframed: the rest are the border tone, the
+ * current is the brand primary (the carousel's own indicator pair). Framed
+ * (Untitled "Primary", brand-700 pill, brand-500 marks, white current): a
+ * dark brand step, a light brand step and white, so it reads on a photo in
+ * either colour scheme.
+ *
+ * Each mark is a real <button>. A transparent ::before grows its hit area to
+ * 24px tall and one gap wide, tiling the row without overlap and without
+ * changing the drawn size. md dots (centres 20px apart) stay under the 24px
+ * WCAG 2.5.8 spacing at Untitled geometry; lg dots and lines clear it.
+ */
+baps-pagination-dots {
+  --pd-rest: var(--color-mybky-border-default);
+  --pd-current: var(--color-mybky-primary-default);
+  --pd-frame: var(--color-mybky-blue-700);
+  --pd-frame-rest: var(--color-mybky-blue-400);
+  --pd-frame-current: var(--color-mybky-mono-0);
+  --pd-focus: var(--color-mybky-primary-default);
+  --pd-dot: var(--space-2);
+  --pd-line-height: var(--space-1-5);
+  --pd-gap: var(--space-3);
+  --pd-pad: var(--space-2);
+  --pd-radius: var(--radius-mybky-pill);
+
+  display: inline-block;
+}
+
+:is(baps-pagination-dots.baps-sampark, .baps-ds-sampark baps-pagination-dots) {
+  --pd-rest: var(--color-sampark-border-default);
+  --pd-current: var(--color-sampark-primary-default);
+  --pd-frame: var(--color-sampark-primary-100);
+  --pd-frame-rest: var(--color-sampark-primary-40);
+  --pd-frame-current: var(--color-sampark-mono-0);
+  --pd-focus: var(--color-sampark-primary-default);
+  --pd-radius: var(--radius-sampark-pill);
+}
+
+.baps-dark baps-pagination-dots {
+  --pd-rest: var(--color-mybky-dark-border-control);
+  --pd-current: var(--color-mybky-dark-primary-default);
+  --pd-focus: var(--color-mybky-dark-primary-default);
+}
+
+.baps-dark :is(baps-pagination-dots.baps-sampark, .baps-ds-sampark baps-pagination-dots) {
+  --pd-rest: var(--color-sampark-dark-border-control);
+  --pd-current: var(--color-sampark-dark-primary-default);
+  --pd-focus: var(--color-sampark-dark-primary-default);
+}
+
+baps-pagination-dots.baps-pagination-dots--lg {
+  --pd-dot: var(--space-2-5);
+  --pd-line-height: var(--space-2);
+  --pd-gap: var(--space-4);
+  --pd-pad: var(--space-3);
+}
+
+baps-pagination-dots .baps-pagination-dots__track {
+  display: flex;
+  align-items: center;
+  gap: var(--pd-gap);
+}
+
+baps-pagination-dots.baps-pagination-dots--framed .baps-pagination-dots__track {
+  padding: var(--pd-pad);
+  border-radius: var(--pd-radius);
+  background: var(--pd-frame);
+}
+
+baps-pagination-dots .baps-pagination-dots__mark {
+  position: relative;
+  flex: none;
+  width: var(--pd-dot);
+  height: var(--pd-dot);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pd-radius);
+  background: var(--pd-rest);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+baps-pagination-dots.baps-pagination-dots--line .baps-pagination-dots__mark {
+  width: var(--space-10);
+  height: var(--pd-line-height);
+}
+
+baps-pagination-dots .baps-pagination-dots__mark::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: calc(100% + var(--pd-gap));
+  height: var(--space-6);
+  transform: translate(-50%, -50%);
+}
+
+baps-pagination-dots .baps-pagination-dots__mark--current {
+  background: var(--pd-current);
+}
+
+baps-pagination-dots.baps-pagination-dots--framed .baps-pagination-dots__mark {
+  background: var(--pd-frame-rest);
+}
+
+baps-pagination-dots.baps-pagination-dots--framed .baps-pagination-dots__mark--current {
+  background: var(--pd-frame-current);
+}
+
+baps-pagination-dots .baps-pagination-dots__mark:focus-visible {
+  outline: 2px solid var(--pd-focus);
+  outline-offset: 2px;
+}
+
+baps-pagination-dots.baps-pagination-dots--framed .baps-pagination-dots__mark:focus-visible {
+  outline-color: var(--pd-frame-current);
+}

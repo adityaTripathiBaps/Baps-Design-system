@@ -66,6 +66,8 @@ function options(): SetOption {
       [tooltipLinkLabel]="tooltipLinkLabel"
       [tooltipStyleClass]="tooltipStyleClass"
       [tooltipAlign]="tooltipAlign"
+      [tooltipArrow]="tooltipArrow"
+      [tooltipTheme]="tooltipTheme"
       [brand]="brand"
     >
       Trigger
@@ -78,6 +80,8 @@ class Host {
   tooltipLinkLabel?: string;
   tooltipStyleClass?: string;
   tooltipAlign: 'start' | 'center' | 'end' = 'center';
+  tooltipArrow = true;
+  tooltipTheme: 'dark' | 'light' = 'dark';
   brand: 'mybky' | 'sampark' = 'mybky';
 }
 
@@ -199,12 +203,12 @@ describe('BapsTooltip rich-card path (unescaped HTML)', () => {
 describe('BapsTooltip style class', () => {
   it('adds baps-tooltip-sampark only when the card is rich AND the brand is sampark', async () => {
     await render({ tooltipTitle: 'Title', brand: 'sampark' });
-    expect(options().tooltipStyleClass).toBe('baps-tooltip-sampark baps-sampark');
+    expect(options().tooltipStyleClass).toBe('baps-tooltip-sampark baps-sampark baps-tooltip-rich');
   });
 
-  it('adds nothing for a rich card under mybky (no MyBKY card design exists)', async () => {
+  it('adds only the 320px rich width for a rich card under mybky (no MyBKY card design exists)', async () => {
     await render({ tooltipTitle: 'Title', brand: 'mybky' });
-    expect(options().tooltipStyleClass).toBe('');
+    expect(options().tooltipStyleClass).toBe('baps-tooltip-rich');
   });
 
   it('adds only the brand class for plain text under sampark', async () => {
@@ -214,11 +218,11 @@ describe('BapsTooltip style class', () => {
 
   it('keeps a consumer class alongside the sampark card class', async () => {
     await render({ tooltipTitle: 'T', brand: 'sampark', tooltipStyleClass: 'wide' });
-    expect(options().tooltipStyleClass).toBe('wide baps-tooltip-sampark baps-sampark');
+    expect(options().tooltipStyleClass).toBe('wide baps-tooltip-sampark baps-sampark baps-tooltip-rich');
   });
 
   it('passes a consumer class through alone under mybky', async () => {
-    await render({ tooltipTitle: 'T', brand: 'mybky', tooltipStyleClass: 'wide' });
+    await render({ tooltipTitle: 'T', bapsTooltip: undefined, brand: 'mybky', tooltipStyleClass: 'wide' });
     expect(options().tooltipStyleClass).toBe('wide');
   });
 });
@@ -235,6 +239,26 @@ describe('BapsTooltip arrow alignment', () => {
     TestBed.resetTestingModule();
     await render({ tooltipAlign: 'end' });
     expect(options().tooltipStyleClass).toBe('baps-tooltip-align-end');
+  });
+});
+
+describe('BapsTooltip Untitled UI variants (1052:489)', () => {
+  it('hides the arrow with tooltipArrow=false', async () => {
+    await render({ tooltipArrow: false });
+    expect(options().tooltipStyleClass).toBe('baps-tooltip-no-arrow');
+  });
+
+  it('adds the light theme class', async () => {
+    await render({ tooltipTheme: 'light', brand: 'sampark' });
+    expect(options().tooltipStyleClass).toBe('baps-sampark baps-tooltip-light');
+  });
+
+  it('widens only a tooltip with both a title and supporting text', async () => {
+    await render({ tooltipTitle: 'Parking seva', bapsTooltip: 'Bring your seva badge.' });
+    expect(options().tooltipStyleClass).toBe('baps-tooltip-rich');
+    TestBed.resetTestingModule();
+    await render({ tooltipTitle: 'Parking seva', bapsTooltip: undefined });
+    expect(options().tooltipStyleClass).toBe('');
   });
 });
 

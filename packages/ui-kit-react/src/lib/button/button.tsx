@@ -19,19 +19,15 @@ type BapsButtonAppearanceProps =
       variant?: 'solid';
     }
   | {
-      brand?: 'mybky';
-      severity?: 'primary' | 'secondary';
-      variant: 'ghost';
-    }
-  | {
       brand: 'sampark';
       severity?: 'primary' | 'secondary';
-      variant?: 'solid' | 'ghost';
+      variant?: 'solid';
     }
   | {
-      brand: 'sampark';
-      severity?: 'primary';
-      variant: 'link';
+      /** Ghost and link in both brands: primary, secondary (Untitled "Link gray") or danger (destructive). */
+      brand?: BapsButtonBrand;
+      severity?: 'primary' | 'secondary' | 'danger';
+      variant: 'ghost' | 'link';
     };
 
 /**
@@ -77,6 +73,13 @@ export type BapsButtonProps = NativeButtonProps &
     iconPosition?: BapsButtonIconPosition;
     loading?: boolean;
     loadingIndicator?: ReactElement;
+    /**
+     * Untitled UI "Icon=Dot": a status dot before the label (success colour;
+     * the label's ink on a filled button). Decorative: say the status in the
+     * label too. For a toggle, pass aria-pressed; in BapsButtonGroup a pressed
+     * button wears Untitled's "Current" style.
+     */
+    dot?: boolean;
     ref?: Ref<HTMLButtonElement>;
   } & BapsButtonAppearanceProps &
   BapsButtonOutlinedProp;
@@ -102,9 +105,14 @@ const appearanceClass = (
   severity: BapsButtonSeverity,
   variant: BapsButtonVariant,
 ): string => {
-  if (variant === 'link') return 'baps-button--link';
+  if (variant === 'link') {
+    return severity === 'secondary' || severity === 'danger'
+      ? `baps-button--link baps-button--link-${severity}`
+      : 'baps-button--link';
+  }
   if (variant === 'ghost') {
-    const ghostSeverity = severity === 'secondary' ? 'secondary' : 'primary';
+    const ghostSeverity =
+      severity === 'secondary' || severity === 'danger' ? severity : 'primary';
     return `baps-button--ghost-${ghostSeverity}`;
   }
   return `baps-button--${severity}`;
@@ -126,6 +134,7 @@ export function BapsButton({
   iconPosition = 'left',
   loading = false,
   loadingIndicator,
+  dot = false,
   label,
   children,
   disabled = false,
@@ -160,6 +169,7 @@ export function BapsButton({
         outlined && variant === 'solid' && 'baps-button--outlined',
         SIZE_CLASS[size],
         iconOnly && 'baps-button--icon-only',
+        dot && 'baps-button--dot',
         loading && 'baps-button--loading',
         className,
       )}

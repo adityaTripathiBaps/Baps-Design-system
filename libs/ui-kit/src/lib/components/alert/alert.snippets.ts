@@ -1754,3 +1754,122 @@ Object.assign(
     </BapsAlert>`,
   ),
 );
+
+/* ── Untitled UI alerts: baps-alert-floating · baps-alert-full-width ──────
+ *
+ * Inputs become classes on the host:
+ *   color="default|brand|gray|error|warning|success" -> baps-alert-floating--<color>
+ *   actionType="button|link" (full width)            -> baps-alert-full-width--<type>
+ *   brand="sampark"                                  -> baps-sampark
+ * The colour only picks the featured icon (default: grey, modern frame;
+ * brand: primary; the rest their own severity, outline ring). The Custom tab
+ * is Storybook's own source, as for the rest of this page. */
+const UNTITLED_COPY = {
+  default: {
+    title: 'Attendance now works offline',
+    description: 'Mark sabha attendance without a signal. Your list syncs the next time you are online.',
+    confirm: 'View changes',
+  },
+  brand: {
+    title: 'Yuva shibir registration is open',
+    description: 'Register by 3 May to keep a seat for the summer shibir at Robbinsville.',
+    confirm: 'Register now',
+  },
+  gray: {
+    title: 'Weekly report is ready',
+    description: 'The bal mandal attendance report for 5 to 11 May is ready to download.',
+    confirm: 'Open report',
+  },
+  error: {
+    title: 'Receipt could not be sent',
+    description: 'The donation receipt for 12 May bounced. Check the email address and send it again.',
+    confirm: 'Update details',
+  },
+  warning: {
+    title: 'Your session ends in 5 minutes',
+    description: 'Save the attendance you have marked so far, or stay signed in to keep working.',
+    confirm: 'Stay signed in',
+  },
+  success: {
+    title: 'Attendance saved',
+    description: '84 members were marked present for Sunday sabha on 12 May.',
+    confirm: 'View report',
+  },
+} as const;
+
+type UntitledColor = keyof typeof UNTITLED_COPY;
+
+const UNTITLED_SETUP = `${setupFor('alert', false, '@org/ui-kit-react/styles')}
+
+import { BapsAlertFloating, BapsAlertFullWidth } from '@org/ui-kit-react';`;
+
+const untitledSet = (
+  name: string,
+  tag: 'floating' | 'full-width',
+  color: UntitledColor,
+  actionType?: 'button' | 'link',
+): SnippetSet => {
+  const c = UNTITLED_COPY[color];
+  const element = tag === 'floating' ? 'baps-alert-floating' : 'baps-alert-full-width';
+  const component = tag === 'floating' ? 'BapsAlertFloating' : 'BapsAlertFullWidth';
+  const ngType = actionType ? `\n    actionType="${actionType}"` : '';
+  const jsxType = actionType ? `\n      actionType="${actionType}"` : '';
+  const jsx = `<${component}
+      color="${color}"${jsxType}
+      title="${c.title}"
+      description="${c.description}"
+      confirmLabel="${c.confirm}"
+      onDismiss={() => setOpen(false)}
+      onConfirm={() => console.log('confirmed')}
+    />`;
+  const body = `  const [open, setOpen] = useState(true);
+  if (!open) return null;
+  return (
+    ${jsx}
+  );`;
+  return {
+    primeng: `<!-- (dismissed) fires for the close X and the dismiss action; the parent removes the alert. -->
+@if (open) {
+  <${element}
+    color="${color}"${ngType}
+    title="${c.title}"
+    description="${c.description}"
+    confirmLabel="${c.confirm}"
+    (dismissed)="open = false"
+    (confirmed)="onConfirm()"
+  />
+}`,
+    react: `'use client';
+
+import { useState } from 'react';
+${UNTITLED_SETUP}
+
+export function ${name}() {
+${body}
+}`,
+    next: `'use client';
+
+import { useState } from 'react';
+${UNTITLED_SETUP}
+
+export default function ${name}() {
+${body}
+}`,
+  };
+};
+
+export const alertUntitledSnippets: Record<string, SnippetSet> = {
+  FloatingDefault: untitledSet('FloatingDefault', 'floating', 'default'),
+  FloatingBrand: untitledSet('FloatingBrand', 'floating', 'brand'),
+  FloatingGray: untitledSet('FloatingGray', 'floating', 'gray'),
+  FloatingError: untitledSet('FloatingError', 'floating', 'error'),
+  FloatingWarning: untitledSet('FloatingWarning', 'floating', 'warning'),
+  FloatingSuccess: untitledSet('FloatingSuccess', 'floating', 'success'),
+  FullWidthDefault: untitledSet('FullWidthDefault', 'full-width', 'default', 'button'),
+  FullWidthBrand: untitledSet('FullWidthBrand', 'full-width', 'brand', 'button'),
+  FullWidthGray: untitledSet('FullWidthGray', 'full-width', 'gray', 'button'),
+  FullWidthError: untitledSet('FullWidthError', 'full-width', 'error', 'button'),
+  FullWidthWarning: untitledSet('FullWidthWarning', 'full-width', 'warning', 'button'),
+  FullWidthSuccess: untitledSet('FullWidthSuccess', 'full-width', 'success', 'button'),
+  FullWidthLinks: untitledSet('FullWidthLinks', 'full-width', 'brand', 'link'),
+};

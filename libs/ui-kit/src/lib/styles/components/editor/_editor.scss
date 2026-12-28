@@ -221,3 +221,205 @@ baps-editor .p-editor-toolbar button:focus-visible {
   cursor: not-allowed;
   opacity: 0.5;
 }
+
+/* =====================================================================
+   Untitled UI "Text editors", all opt-in; an editor with none of these
+   classes keeps the Figma field above.
+
+     size sm     14px text (20px line), 12px 14px text padding, 32px
+                 toolbar buttons with 16px icons
+     size md     16px text (24px line), 12px 14px padding, 36px buttons
+                 with 20px icons
+     floating    the toolbar as a card above the text: 1px border, md
+                 radius, dropdown shadow, 8px inset; the size and font
+                 selects hidden, as Untitled hides them
+     hint        "n characters left" under the text, the input hint
+                 colour, the input error colour past the limit
+     bubble      a dark bar 8px above the selection, 4px padding, 32px
+                 buttons, the tooltip colours of the brand
+
+   No token: the text box minimum heights, calc(var(--space-16) * 2) =
+   128px (sm) and calc(var(--space-16) * 2.5) = 160px (md).
+   ===================================================================== */
+
+baps-editor.baps-editor--sm,
+baps-editor.baps-editor--md {
+  --baps-editor-button: var(--space-8);
+  --baps-editor-icon: var(--space-4);
+}
+
+baps-editor.baps-editor--md {
+  --baps-editor-button: var(--space-9);
+  --baps-editor-icon: var(--space-5);
+}
+
+baps-editor:is(.baps-editor--sm, .baps-editor--md) .p-editor-content .ql-editor {
+  min-height: calc(var(--space-16) * 2);
+  padding: var(--space-3) var(--space-3-5);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+
+baps-editor.baps-editor--md .p-editor-content .ql-editor {
+  min-height: calc(var(--space-16) * 2.5);
+  font-size: var(--font-size-md);
+  line-height: var(--space-6);
+}
+
+baps-editor:is(.baps-editor--sm, .baps-editor--md) .p-editor-content .ql-editor.ql-blank::before {
+  left: var(--space-3-5);
+  right: var(--space-3-5);
+}
+
+baps-editor:is(.baps-editor--sm, .baps-editor--md) .p-editor-toolbar button,
+baps-editor:is(.baps-editor--sm, .baps-editor--md) .p-editor-toolbar .ql-picker-label {
+  width: var(--baps-editor-button) !important;
+  height: var(--baps-editor-button) !important;
+  padding: calc((var(--baps-editor-button) - var(--baps-editor-icon)) / 2) !important;
+}
+
+baps-editor:is(.baps-editor--sm, .baps-editor--md) .p-editor-toolbar .ql-picker {
+  height: var(--baps-editor-button) !important;
+}
+
+baps-editor .p-editor-toolbar .ql-picker.ql-font {
+  width: auto !important;
+}
+
+baps-editor .p-editor-toolbar .ql-picker.ql-font .ql-picker-label,
+baps-editor:is(.baps-editor--sm, .baps-editor--md) .p-editor-toolbar .ql-picker:is(.ql-size, .ql-font) .ql-picker-label {
+  width: auto !important;
+  padding-inline: var(--space-1-5) var(--space-5) !important;
+}
+
+/* ── Floating toolbar ── */
+baps-editor.baps-editor--floating .p-editor-toolbar {
+  order: 0;
+  align-self: flex-start;
+  max-width: calc(100% - var(--space-4));
+  box-sizing: border-box;
+  margin: var(--space-2) var(--space-2) 0;
+  border: 1px solid var(--input-border-default) !important;
+  border-radius: var(--baps-editor-card-radius) !important;
+  background: var(--input-bg-default) !important;
+  box-shadow: var(--baps-editor-card-shadow);
+}
+
+/* The font group holds only the font select, so it goes whole. */
+baps-editor.baps-editor--floating .p-editor-toolbar .ql-formats:has(> select.ql-font),
+baps-editor.baps-editor--floating .p-editor-toolbar .ql-picker.ql-size {
+  display: none;
+}
+
+baps-editor {
+  --baps-editor-card-radius: var(--radius-mybky-md);
+  --baps-editor-card-shadow: var(--shadow-mybky-dropdown);
+  --baps-editor-bubble-background: var(--color-mybky-mono-600);
+  --baps-editor-bubble-color: var(--color-mybky-mono-0);
+  --baps-editor-bubble-on: var(--color-mybky-mono-500);
+  --baps-editor-bubble-rule: var(--color-mybky-mono-500);
+  --baps-editor-bubble-shadow: var(--shadow-mybky-tooltip);
+  --baps-editor-bubble-button-radius: var(--radius-mybky-sm);
+}
+
+:is(baps-editor.baps-sampark, .baps-ds-sampark baps-editor) {
+  --baps-editor-card-radius: var(--radius-sampark-md);
+  --baps-editor-card-shadow: var(--shadow-sampark-dropdown);
+  --baps-editor-bubble-background: var(--color-sampark-mono-80);
+  --baps-editor-bubble-color: var(--color-sampark-mono-0);
+  --baps-editor-bubble-on: var(--color-sampark-mono-60);
+  --baps-editor-bubble-rule: var(--color-sampark-mono-60);
+  --baps-editor-bubble-shadow: var(--shadow-sampark-overlay);
+  --baps-editor-bubble-button-radius: var(--radius-sampark-sm);
+}
+
+/* The bubble and Snow's link field sit over the field's edge. */
+baps-editor.baps-editor--overlay {
+  position: relative;
+  overflow: visible;
+}
+
+/* ── Character limit hint ── */
+.baps-editor__hint {
+  order: 4;
+  padding: 0 var(--space-3-5) var(--space-2);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+  color: var(--input-hint-color);
+}
+
+.baps-editor__hint--over {
+  color: var(--input-hint-color-error);
+}
+
+/* ── Bubble menu ── */
+.baps-editor__bubble {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  padding: var(--space-1);
+  border-radius: var(--baps-editor-card-radius);
+  background: var(--baps-editor-bubble-background);
+  color: var(--baps-editor-bubble-color);
+  box-shadow: var(--baps-editor-bubble-shadow);
+  transform: translate(-50%, calc(-100% - var(--space-2)));
+  animation: baps-editor-bubble-in var(--motion-duration-fast) var(--motion-easing-calm);
+}
+
+.baps-editor__bubble-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--baps-editor-bubble-button-radius);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.baps-editor__bubble-button svg {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.baps-editor__bubble-button:hover,
+.baps-editor__bubble-button--on {
+  background: var(--baps-editor-bubble-on);
+}
+
+.baps-editor__bubble-rule {
+  width: 1px;
+  height: var(--space-4);
+  background: var(--baps-editor-bubble-rule);
+}
+
+@keyframes baps-editor-bubble-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baps-editor__bubble {
+    animation: none;
+  }
+}
+
+.baps-dark baps-editor {
+  --baps-editor-bubble-background: var(--color-mybky-dark-surface-hover);
+  --baps-editor-bubble-color: var(--color-mybky-dark-text-primary);
+  --baps-editor-bubble-on: var(--color-mybky-dark-border-divider);
+  --baps-editor-bubble-rule: var(--color-mybky-dark-border-divider);
+}
+
+.baps-dark :is(baps-editor.baps-sampark, .baps-ds-sampark baps-editor) {
+  --baps-editor-bubble-background: var(--color-sampark-dark-surface-hover);
+  --baps-editor-bubble-color: var(--color-sampark-dark-text-primary);
+  --baps-editor-bubble-on: var(--color-sampark-dark-border-divider);
+  --baps-editor-bubble-rule: var(--color-sampark-dark-border-divider);
+}

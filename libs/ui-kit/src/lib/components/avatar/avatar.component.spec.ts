@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { SAMPARK_AVATAR_TOKENS } from '../../theme/sampark.theme';
-import { BapsAvatar, BapsAvatarSize } from './avatar.component';
+import { BapsAvatar, BapsAvatarSize, type BapsAvatarStatus } from './avatar.component';
 import { BapsAvatarGroup } from './avatar-group.component';
 
 // brand defaults through inject(), so the group must be built in an injection context.
@@ -91,14 +91,25 @@ describe('BapsAvatar dt token scoping', () => {
 
 @Component({
   imports: [BapsAvatar],
-  template: `<baps-avatar [size]="size" [brand]="brand" [variant]="variant" [statusDot]="statusDot" [iconBadge]="iconBadge" />`,
+  template: `<baps-avatar [size]="size" [brand]="brand" [variant]="variant" [statusDot]="statusDot" [statusLabel]="statusLabel" [iconBadge]="iconBadge" [companyImage]="companyImage" />`,
 })
 class Host {
   size: BapsAvatarSize = 'm';
   brand: 'mybky' | 'sampark' = 'mybky';
   variant: 'primary' | 'secondary' | 'warning' = 'primary';
-  statusDot = false;
+  statusDot: BapsAvatarStatus = false;
+  statusLabel?: string;
   iconBadge = false;
+  companyImage?: string;
+}
+
+async function hostElement(overrides: Partial<Host> = {}): Promise<HTMLElement> {
+  const fixture = TestBed.createComponent(Host);
+  Object.assign(fixture.componentInstance, overrides);
+  await fixture.whenStable();
+  fixture.detectChanges();
+  await fixture.whenStable();
+  return (fixture.nativeElement as HTMLElement).querySelector('baps-avatar')!;
 }
 
 async function hostClasses(overrides: Partial<Host> = {}): Promise<DOMTokenList> {
@@ -153,6 +164,55 @@ describe('BapsAvatar host classes', () => {
     expect((await hostClasses({ statusDot: true })).contains('baps-avatar-dot')).toBe(true);
     expect((await hostClasses()).contains('baps-avatar-icon-badge')).toBe(false);
     expect((await hostClasses({ iconBadge: true })).contains('baps-avatar-icon-badge')).toBe(true);
+  });
+
+  // The CSS keys every Untitled marker size off these classes.
+  it.each([
+    ['l', 'baps-avatar-l'],
+    ['large', 'baps-avatar-l'],
+  ] as const)('emits %s -> .%s for the marker sizes', async (size, expected) => {
+    expect((await hostClasses({ size })).contains(expected)).toBe(true);
+  });
+
+  it.each([
+    ['profile-md', 'baps-avatar-profile-md'],
+    ['profile-lg', 'baps-avatar-profile-lg'],
+  ] as const)('emits profile size %s -> .baps-avatar-profile + .%s, on PrimeNG normal', async (size, expected) => {
+    const classes = await hostClasses({ size });
+    expect(classes.contains('baps-avatar-profile')).toBe(true);
+    expect(classes.contains(expected)).toBe(true);
+    expect(avatar(size).primeSize).toBe('normal');
+  });
+});
+
+describe('BapsAvatar online indicator and company badge', () => {
+  it('keeps statusDot=true on the legacy class only, with no screen-reader text', async () => {
+    const el = await hostElement({ statusDot: true });
+    expect(el.classList.contains('baps-avatar-dot')).toBe(true);
+    expect(el.classList.contains('baps-avatar-online')).toBe(false);
+    expect(el.querySelector('.baps-avatar__sr')).toBeNull();
+  });
+
+  it.each([
+    ['online', 'baps-avatar-online', 'Online'],
+    ['offline', 'baps-avatar-offline', 'Offline'],
+  ] as const)('statusDot="%s" emits .%s and says "%s" to screen readers', async (statusDot, cls, text) => {
+    const el = await hostElement({ statusDot });
+    expect(el.classList.contains(cls)).toBe(true);
+    expect(el.classList.contains('baps-avatar-dot')).toBe(false);
+    expect(el.querySelector('.baps-avatar__sr')?.textContent).toBe(text);
+  });
+
+  it('lets statusLabel replace the spoken status', async () => {
+    const el = await hostElement({ statusDot: 'online', statusLabel: 'Available' });
+    expect(el.querySelector('.baps-avatar__sr')?.textContent).toBe('Available');
+  });
+
+  it('renders the company logo as a decorative image only when given', async () => {
+    expect((await hostElement()).querySelector('.baps-avatar__company')).toBeNull();
+    const img = (await hostElement({ companyImage: '/logo.png' })).querySelector('img.baps-avatar__company');
+    expect(img?.getAttribute('src')).toBe('/logo.png');
+    expect(img?.getAttribute('alt')).toBe('');
   });
 });
 
@@ -223,5 +283,67 @@ describe('BapsAvatarGroup overlap', () => {
 
   it('defaults to the m step', () => {
     expect((newGroup() as unknown as { overlapPx: number }).overlapPx).toBe(10);
+  });
+});
+
+describe('BapsAvatar Untitled additions', () => {
+  function render(set: (a: BapsAvatar) => void, projected = false): HTMLElement {
+    @Component({
+      imports: [BapsAvatar],
+      template: projected
+        ? '<baps-avatar><svg class="custom"></svg></baps-avatar>'
+        : '<baps-avatar />',
+    })
+    class Host {}
+    const fixture = TestBed.createComponent(Host);
+    const avatarDe = fixture.debugElement.children[0];
+    set(avatarDe.componentInstance as BapsAvatar);
+    fixture.detectChanges();
+    return avatarDe.nativeElement as HTMLElement;
+  }
+
+  it('renders the user placeholder when there is no label, image or icon', () => {
+    const el = render(() => undefined);
+    expect(el.querySelector('.p-avatar-icon .baps-avatar__placeholder')).not.toBeNull();
+  });
+
+  it('keeps a projected custom placeholder icon before the default glyph', () => {
+    const el = render(() => undefined, true);
+    const slot = el.querySelector('.p-avatar-icon');
+    expect(slot?.firstElementChild?.classList.contains('custom')).toBe(true);
+  });
+
+  it('draws no placeholder under initials', () => {
+    const el = render((a) => (a.label = 'NP'));
+    expect(el.querySelector('.baps-avatar__placeholder')).toBeNull();
+  });
+
+  it('verified adds the tick and a screen-reader label, and hides the company logo', () => {
+    const el = render((a) => {
+      a.label = 'NP';
+      a.verified = true;
+      a.companyImage = '/logo.svg';
+    });
+    expect(el.querySelector('.baps-avatar__verified')).not.toBeNull();
+    expect(el.querySelector('.baps-avatar__company')).toBeNull();
+    expect(el.querySelector('.baps-avatar__sr')?.textContent?.trim()).toBe('Verified');
+  });
+
+  it('a status wins over verified', () => {
+    const el = render((a) => {
+      a.label = 'NP';
+      a.verified = true;
+      a.statusDot = 'online';
+    });
+    expect(el.querySelector('.baps-avatar__verified')).toBeNull();
+    expect(el.querySelector('.baps-avatar__sr')?.textContent?.trim()).toBe('Online');
+  });
+
+  it('border sets the ring host class', () => {
+    const el = render((a) => {
+      a.label = '+5';
+      a.border = true;
+    });
+    expect(el.classList.contains('baps-avatar-border')).toBe(true);
   });
 });

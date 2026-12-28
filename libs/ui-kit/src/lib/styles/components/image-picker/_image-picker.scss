@@ -1,0 +1,120 @@
+/* baps-image-picker — avatar / logo upload with a live preview.
+ *
+ * Untitled UI "File upload" avatar row: 64px preview (lg 96px), 20px gap
+ * to the drop zone, which fills the row; label 14/20 medium, 6px above;
+ * message 14/20, 6px below. The buttons variant is Untitled's account
+ * settings row: preview, then link buttons with a 12px gap.
+ *
+ * Shape: circle = avatar, square = logo on the brand md radius.
+ * Every colour is a BAPS token alias, so dark mode follows the alias tier.
+ * No token: none; 64 / 96px are --space-16 and calc(--space-12 * 2).
+ */
+@use '../file-upload/file-upload';
+@use '../button/button';
+
+baps-image-picker {
+  --imgpk-label: var(--color-mybky-text-primary);
+  --imgpk-text: var(--color-mybky-text-secondary);
+  --imgpk-error: var(--color-mybky-error-100);
+  --imgpk-preview-bg: var(--color-mybky-surface-ground);
+  --imgpk-preview-icon: var(--color-mybky-text-muted);
+  --imgpk-border: var(--color-mybky-border-default);
+  --imgpk-radius: var(--radius-mybky-md);
+  --imgpk-size: var(--space-16);
+
+  display: block;
+  font-family: var(--font-family-mybky);
+}
+
+:is(baps-image-picker.baps-sampark, .baps-ds-sampark baps-image-picker) {
+  --imgpk-label: var(--color-sampark-text-primary);
+  --imgpk-text: var(--color-sampark-text-secondary);
+  --imgpk-error: var(--color-sampark-error-80);
+  --imgpk-preview-bg: var(--color-sampark-surface-ground);
+  --imgpk-preview-icon: var(--color-sampark-text-muted);
+  --imgpk-border: var(--color-sampark-border-default);
+  --imgpk-radius: var(--radius-sampark-md);
+
+  font-family: var(--font-family-sampark);
+}
+
+baps-image-picker.baps-image-picker--lg {
+  --imgpk-size: calc(var(--space-12) * 2);
+}
+
+baps-image-picker .baps-image-picker__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+baps-image-picker .baps-image-picker__label {
+  color: var(--imgpk-label);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--space-5);
+}
+
+baps-image-picker .baps-image-picker__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+baps-image-picker .baps-image-picker__preview {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: var(--imgpk-size);
+  height: var(--imgpk-size);
+  border: 1px solid var(--imgpk-border);
+  border-radius: var(--radius-mybky-pill);
+  background: var(--imgpk-preview-bg);
+  color: var(--imgpk-preview-icon);
+}
+
+baps-image-picker.baps-image-picker--square .baps-image-picker__preview {
+  border-radius: var(--imgpk-radius);
+}
+
+baps-image-picker .baps-image-picker__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+baps-image-picker .baps-image-picker__preview svg {
+  width: 50%;
+  height: 50%;
+}
+
+baps-image-picker .baps-image-picker__zone {
+  flex: 1;
+  min-width: 0;
+}
+
+baps-image-picker .baps-image-picker__actions {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--space-3);
+}
+
+baps-image-picker .baps-image-picker__message {
+  margin: 0;
+  color: var(--imgpk-text);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+
+
+baps-image-picker .baps-image-picker__message--error {
+  color: var(--imgpk-error);
+}
+
+baps-image-picker .baps-image-picker__remove {
+  align-self: flex-start;
+}

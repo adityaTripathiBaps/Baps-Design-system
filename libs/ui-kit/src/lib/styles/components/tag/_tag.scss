@@ -286,6 +286,34 @@
   font-size: var(--tag-mybky-chevron-size-l, 0.75rem);
 }
 
+/* Untitled "Icon right" (zXcpCj6tGToI8RVYKsSZll, 1046:8445): a decorative
+   glyph after the label, on the chevron's scale, as in tag.component.ts. */
+.baps-tag .baps-tag-icon-right {
+  display: inline-flex;
+  flex: none;
+  color: inherit;
+  font-size: var(--tag-mybky-chevron-size-s, 0.625rem);
+  line-height: 1;
+}
+
+.baps-tag--xs .baps-tag-icon-right {
+  font-size: var(--tag-mybky-chevron-size-xs, 0.5rem);
+}
+
+.baps-tag--l .baps-tag-icon-right {
+  font-size: var(--tag-mybky-chevron-size-l, 0.75rem);
+}
+
+/* Untitled "Icon=Country" (1046:3889): a round flag before the label, 16px
+   beside 14px text, so 8/7 of the label size at every step. */
+.baps-tag .baps-tag-flag {
+  flex: none;
+  width: 1.1429em;
+  height: 1.1429em;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 /* The component says `min-width: var(--baps-tag-height); justify-content:
    center` and leaves the padding alone — a square FLOOR, so an icon plus a
    chevron can still grow past it. What stood here used a fixed `width` and

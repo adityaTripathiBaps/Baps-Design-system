@@ -1,0 +1,220 @@
+/* baps-gradient-picker — a linear gradient editor built on the colour
+ * picker pieces: same 256px card, 16px padding and 12px gaps as
+ * baps-color-picker-panel (Untitled UI "Color pickers"), with a 48px
+ * preview bar, an 8px stop track and 16px stop handles (the slider thumb).
+ *
+ * The embedded baps-color-picker-panel drops its own card chrome here so
+ * the picker reads as one card.
+ *
+ * Every chrome colour is a BAPS token. No token: the monospace stack of
+ * the CSS output (the kit has no mono font token), and the card width,
+ * calc(var(--space-16) * 4) = 256px, shared with the colour panel.
+ * The stop colours and the gradient itself are the user's data.
+ */
+@use '../color-picker/color-swatches';
+baps-gradient-picker {
+  --gradpk-bg: var(--color-mybky-surface-card);
+  --gradpk-border: var(--color-mybky-border-default);
+  --gradpk-text: var(--color-mybky-text-primary);
+  --gradpk-muted: var(--color-mybky-text-secondary);
+  --gradpk-ring: var(--color-mybky-primary-default);
+  --gradpk-hover: var(--color-mybky-mono-alpha4);
+  --gradpk-thumb: var(--color-mybky-mono-0);
+  --gradpk-shadow: var(--shadow-mybky-xs);
+  --gradpk-panel-shadow: var(--shadow-mybky-xl);
+  --gradpk-radius: var(--radius-mybky-md);
+  --gradpk-field-radius: var(--radius-mybky-md);
+  --gradpk-code-bg: var(--color-mybky-surface-ground);
+
+  display: inline-block;
+  vertical-align: top;
+  color: var(--gradpk-text);
+  font-family: var(--font-family-mybky);
+}
+
+:is(baps-gradient-picker.baps-sampark, .baps-ds-sampark baps-gradient-picker) {
+  --gradpk-bg: var(--color-sampark-surface-card);
+  --gradpk-border: var(--color-sampark-border-default);
+  --gradpk-text: var(--color-sampark-text-primary);
+  --gradpk-muted: var(--color-sampark-text-secondary);
+  --gradpk-ring: var(--color-sampark-primary-default);
+  --gradpk-hover: var(--color-sampark-mono-alpha4);
+  --gradpk-thumb: var(--color-sampark-mono-0);
+  --gradpk-shadow: var(--shadow-sampark-xs);
+  --gradpk-panel-shadow: var(--shadow-sampark-xl);
+  --gradpk-radius: var(--radius-sampark-md);
+  --gradpk-field-radius: var(--radius-sampark-default);
+  --gradpk-code-bg: var(--color-sampark-surface-ground);
+
+  font-family: var(--font-family-sampark);
+}
+
+baps-gradient-picker .baps-gradient-picker__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: calc(var(--space-16) * 4);
+  max-width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--gradpk-border);
+  border-radius: var(--gradpk-radius);
+  background: var(--gradpk-bg);
+  box-shadow: var(--gradpk-panel-shadow);
+}
+
+baps-gradient-picker .baps-gradient-picker__preview {
+  height: var(--space-12);
+  border-radius: var(--gradpk-field-radius);
+  box-shadow: inset 0 0 0 1px var(--gradpk-border);
+}
+
+/* The handles overhang the track by half their width at 0% and 100%. */
+baps-gradient-picker .baps-gradient-picker__track-row {
+  padding: var(--space-1) var(--space-2);
+}
+
+baps-gradient-picker .baps-gradient-picker__track {
+  position: relative;
+  height: var(--space-2);
+  border-radius: var(--radius-mybky-pill);
+  box-shadow: inset 0 0 0 1px var(--gradpk-border);
+  cursor: default;
+}
+
+baps-gradient-picker .baps-gradient-picker__stop {
+  position: absolute;
+  top: 50%;
+  box-sizing: border-box;
+  width: var(--space-4);
+  height: var(--space-4);
+  padding: var(--space-0-5);
+  border: 0;
+  border-radius: var(--radius-mybky-pill);
+  background: var(--gradpk-thumb);
+  box-shadow: var(--gradpk-shadow), 0 0 0 1px var(--gradpk-border);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+}
+
+baps-gradient-picker .baps-gradient-picker__stop span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+baps-gradient-picker .baps-gradient-picker__stop--selected {
+  box-shadow: var(--gradpk-shadow), 0 0 0 var(--border-width-2) var(--gradpk-ring);
+}
+
+baps-gradient-picker .baps-gradient-picker__stop:focus-visible {
+  outline: var(--border-width-2) solid var(--gradpk-ring);
+  outline-offset: var(--space-0-5);
+}
+
+baps-gradient-picker .baps-gradient-picker__stop:disabled {
+  cursor: not-allowed;
+}
+
+baps-gradient-picker .baps-gradient-picker__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+baps-gradient-picker .baps-gradient-picker__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--gradpk-muted);
+}
+
+baps-gradient-picker .baps-gradient-picker__range {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--gradpk-ring);
+}
+
+baps-gradient-picker .baps-gradient-picker__field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  height: var(--space-9);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--gradpk-border);
+  border-radius: var(--gradpk-field-radius);
+  background: var(--gradpk-bg);
+  font-size: var(--font-size-sm);
+}
+
+baps-gradient-picker .baps-gradient-picker__field:focus-within {
+  outline: var(--border-width-2) solid var(--gradpk-ring);
+  outline-offset: -1px;
+}
+
+baps-gradient-picker .baps-gradient-picker__angle input {
+  width: var(--space-9);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+baps-gradient-picker .baps-gradient-picker__action {
+  flex: 1;
+  height: var(--space-9);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--gradpk-border);
+  border-radius: var(--gradpk-field-radius);
+  background: var(--gradpk-bg);
+  color: var(--gradpk-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+baps-gradient-picker .baps-gradient-picker__action:hover:not(:disabled) {
+  background: var(--gradpk-hover);
+}
+
+baps-gradient-picker .baps-gradient-picker__action:focus-visible {
+  outline: var(--border-width-2) solid var(--gradpk-ring);
+  outline-offset: var(--space-0-5);
+}
+
+baps-gradient-picker .baps-gradient-picker__action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The colour panel joins the card instead of drawing a second one. */
+baps-gradient-picker baps-color-picker-panel .baps-color-picker-panel__card {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+baps-gradient-picker .baps-gradient-picker__output {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+baps-gradient-picker .baps-gradient-picker__css {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--gradpk-border);
+  border-radius: var(--gradpk-field-radius);
+  background: var(--gradpk-code-bg);
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-normal);
+  overflow-wrap: anywhere;
+  user-select: all;
+}

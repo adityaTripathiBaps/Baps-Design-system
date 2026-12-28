@@ -218,3 +218,31 @@ describe('BapsButton type', () => {
     expect(native().type).toBe('submit');
   });
 });
+
+describe('BapsButton dot and pressed (Untitled UI parity)', () => {
+  it('dot adds the host class the ::before disc keys off', async () => {
+    const fixture = TestBed.createComponent(BapsButton);
+    fixture.componentRef.setInput('label', 'Live');
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.classList).not.toContain('baps-button-dot');
+    fixture.componentRef.setInput('dot', true);
+    fixture.detectChanges();
+    expect(host.classList).toContain('baps-button-dot');
+  });
+
+  it('renders aria-pressed on the native button only when pressed is set', async () => {
+    const fixture = TestBed.createComponent(BapsButton);
+    fixture.componentRef.setInput('label', 'Week');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const native = () => (fixture.nativeElement as HTMLElement).querySelector('button') as HTMLButtonElement;
+    expect(native().hasAttribute('aria-pressed')).toBe(false);
+    fixture.componentRef.setInput('pressed', true);
+    fixture.detectChanges();
+    expect(native().getAttribute('aria-pressed')).toBe('true');
+    fixture.componentRef.setInput('pressed', false);
+    fixture.detectChanges();
+    expect(native().getAttribute('aria-pressed')).toBe('false');
+  });
+});

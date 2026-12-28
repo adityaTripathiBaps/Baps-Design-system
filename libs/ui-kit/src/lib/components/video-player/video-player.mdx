@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as VideoPlayerStories from './video-player.stories';
+import { videoPlayerSnippets } from './video-player.snippets';
+
+<Meta of={VideoPlayerStories} />
+
+<PageHeader title="Video player" copyOf={VideoPlayerStories.Playground}>
+A native video with the kit's own labelled controls, in three sizes.
+</PageHeader>
+
+<DemoCard title="Video player example" of={VideoPlayerStories.Example} snippets={videoPlayerSnippets.Example} hideCustom />
+
+## Overview
+
+Use it for a training clip, a sabha recording or a short message from the mandir. It is the browser's own `<video>`, so any format the browser plays works. The player fills its container's width at 16:9; size the container, not the player.
+
+## Usage
+
+```html
+<baps-video-player src="/media/sabha-highlights.mp4" thumbnail="/media/sabha.jpg" label="Sabha highlights" />
+```
+
+`label` names the player and its big play button ("Play Sabha highlights"). Always set it.
+
+## Examples
+
+<DemoCard controls title="Playground" of={VideoPlayerStories.Playground} snippets={videoPlayerSnippets.Playground} hideCustom />
+
+<DemoCard title="Small" of={VideoPlayerStories.Small} snippets={videoPlayerSnippets.Small} hideCustom>
+
+`size="sm"`: play, mute and full screen. For a card or a narrow column.
+
+</DemoCard>
+
+<DemoCard title="Medium" of={VideoPlayerStories.Medium} snippets={videoPlayerSnippets.Medium} hideCustom>
+
+`size="md"` (the default): adds the time and a progress bar you can drag or step with the arrow keys.
+
+</DemoCard>
+
+<DemoCard title="Large" of={VideoPlayerStories.Large} snippets={videoPlayerSnippets.Large} hideCustom>
+
+`size="lg"`: adds a volume slider and a speed button that steps 1x, 1.25x, 1.5x, 1.75x, 2x and back.
+
+</DemoCard>
+
+<DemoCard title="Thumbnail overlay" of={VideoPlayerStories.ThumbnailOverlay} snippets={videoPlayerSnippets.ThumbnailOverlay} hideCustom>
+
+The thumbnail covers the video with a play button until it starts, and comes back when it ends. `[thumbnailOverlay]="true"` darkens it slightly so the button stands out on a busy picture.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={VideoPlayerStories} />
+
+## When not to use
+
+| Need                                       | Use                         | Not this         |
+| ------------------------------------------ | --------------------------- | ---------------- |
+| A live stream                              | the streaming provider's player | This player  |
+| A looping background clip                  | nothing: the kit has no auto-playing motion | A video player |
+| A gallery of photos                        | `baps-carousel` or `baps-image` | A video player |
+
+## Accessibility
+
+- Every control is a labelled native button or range input: Play / Pause, Seek, Mute / Unmute, Volume, Playback speed, Full screen. The labels change with the state.
+- Keyboard, with focus anywhere in the player: Space or K plays and pauses, M mutes, Left and Right seek 10 seconds, Up and Down change the volume by 10%. On a slider the arrows move that slider, and Space on a button presses that button, as the browser does.
+- The seek slider reads its value as "0:12 of 1:30", not as a number of seconds.
+- Nothing plays until the user asks, and nothing animates except a 120ms hover tint, which stops under reduced motion.
+- Captions: put `<track kind="captions" src="…" srclang="en" label="English" default>` inside the element; it is projected into the `<video>` and the browser draws it. There is no captions button yet, so mark the track you want shown as `default`.
+
+<PageNav />

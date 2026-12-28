@@ -29,8 +29,20 @@ export type BapsFeaturedIconSeverity =
   | 'warning'
   | 'error';
 
-/** light: tinted circle · dark: solid circle · outline: ringed · modern: framed square. */
-export type BapsFeaturedIconTheme = 'light' | 'dark' | 'outline' | 'modern';
+/**
+ * light: tinted circle · dark: solid circle · outline: ringed · modern: framed square.
+ * Untitled additions: gradient (tinted ringed circle around a solid disc),
+ * dark-square (Untitled "dark": solid rounded square with an inner hairline),
+ * modern-neue (framed square with an inset inner frame).
+ */
+export type BapsFeaturedIconTheme =
+  | 'light'
+  | 'gradient'
+  | 'dark'
+  | 'dark-square'
+  | 'outline'
+  | 'modern'
+  | 'modern-neue';
 
 /** sm 32px · md 40px · lg 48px · xl 56px; the glyph is half the box. */
 export type BapsFeaturedIconSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -40,6 +52,14 @@ const GLYPH_PX: Record<BapsFeaturedIconSize, number> = {
   md: 20,
   lg: 24,
   xl: 28,
+};
+
+/** gradient sizes its glyph to the solid disc (Untitled: 16 / 16 / 20 / 20), not half the box. */
+const GRADIENT_GLYPH_PX: Record<BapsFeaturedIconSize, number> = {
+  sm: 16,
+  md: 16,
+  lg: 20,
+  xl: 20,
 };
 
 @Component({
@@ -82,7 +102,7 @@ export class BapsFeaturedIcon {
   @Input() ariaLabel?: string;
 
   get glyphPx(): number {
-    return GLYPH_PX[this.size];
+    return (this.theme === 'gradient' ? GRADIENT_GLYPH_PX : GLYPH_PX)[this.size];
   }
 
   get hostClasses(): string {

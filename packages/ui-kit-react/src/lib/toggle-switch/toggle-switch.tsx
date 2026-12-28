@@ -7,7 +7,8 @@ import {
   type Ref,
 } from 'react';
 
-export type BapsToggleSwitchSize = 'xs' | 'sm' | 'md' | 'lg';
+/** xl is Untitled UI's md toggle: 44x24, 20px thumb, 2px inset. */
+export type BapsToggleSwitchSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type BapsToggleSwitchBrand = 'mybky' | 'sampark';
 
 type BapsToggleSwitchNativeProps = Omit<
@@ -15,7 +16,8 @@ type BapsToggleSwitchNativeProps = Omit<
   'id' | 'readOnly' | 'role' | 'size' | 'type'
 >;
 type BapsToggleSwitchLabelProps =
-  { label: string; id: string } | { label?: undefined; id?: string };
+  | { label: string; id: string; hint?: string }
+  | { label?: undefined; id?: string; hint?: undefined };
 
 export type BapsToggleSwitchProps = BapsToggleSwitchNativeProps &
   BapsToggleSwitchLabelProps & {
@@ -29,6 +31,7 @@ export type BapsToggleSwitchProps = BapsToggleSwitchNativeProps &
 /** Native checkbox switch using the shared BAPS track and thumb skin. */
 export function BapsToggleSwitch({
   label,
+  hint,
   toggleSize = 'md',
   brand = 'mybky',
   readOnly = false,
@@ -39,8 +42,10 @@ export function BapsToggleSwitch({
   onClick,
   onChange,
   ref,
+  'aria-describedby': describedBy,
   ...nativeProps
 }: BapsToggleSwitchProps): ReactElement {
+  const hintId = label && hint ? `${id}-hint` : undefined;
   const handleClick = (event: MouseEvent<HTMLInputElement>) => {
     if (readOnly) {
       event.preventDefault();
@@ -55,9 +60,22 @@ export function BapsToggleSwitch({
   return createElement(
     'baps-toggleswitch',
     {
-      className: rootClassName,
+      // Host classes mirror Angular's, so the shared label and hint rules
+      // in _switch.scss resolve the same brand and size for both.
+      className:
+        [
+          brand === 'sampark' && 'baps-sampark',
+          toggleSize === 'xl' && 'baps-switch-xl',
+          rootClassName,
+        ]
+          .filter(Boolean)
+          .join(' ') || undefined,
     },
-    <span className="baps-switch-wrapper">
+    <span
+      className={
+        hintId ? 'baps-switch-wrapper baps-switch-has-hint' : 'baps-switch-wrapper'
+      }
+    >
       <span
         className={[
           'baps-toggle-switch',
@@ -75,6 +93,9 @@ export function BapsToggleSwitch({
           role="switch"
           disabled={disabled}
           aria-readonly={readOnly || undefined}
+          aria-describedby={
+            [describedBy, hintId].filter(Boolean).join(' ') || undefined
+          }
           className={['baps-toggle-switch__input', className]
             .filter(Boolean)
             .join(' ')}
@@ -96,6 +117,11 @@ export function BapsToggleSwitch({
         >
           {label}
         </label>
+      )}
+      {hintId && (
+        <span className="baps-switch-hint" id={hintId}>
+          {hint}
+        </span>
       )}
     </span>,
   );

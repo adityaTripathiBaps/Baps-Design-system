@@ -1,0 +1,80 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as ImagePickerStories from './image-picker.stories';
+import { imagePickerSnippets } from './image-picker.snippets';
+
+<Meta of={ImagePickerStories} />
+
+<PageHeader title="Image picker" copyOf={ImagePickerStories.Playground}>
+Pick a profile photo or a logo, see it straight away, and replace or remove it.
+</PageHeader>
+
+<DemoCard title="Image picker example" of={ImagePickerStories.Example} snippets={imagePickerSnippets.Example} hideCustom />
+
+## Overview
+
+Use it for one image that stands for a person or a place: a volunteer's photo, a mandir's logo, an event thumbnail. It shows a preview, takes a file from the picker or a drop, checks its type and size, and tells the person in plain words when a file is refused. The current image stays until a good file replaces it.
+
+It does not upload. `fileChange` hands you the `File`; send it to your server and set `src` to the saved URL.
+
+## Usage
+
+```html
+<baps-image-picker label="Profile photo" [(src)]="photo" [maxFileSize]="2097152" (fileChange)="upload($event)" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={ImagePickerStories.Playground} snippets={imagePickerSnippets.Playground} hideCustom />
+
+<DemoCard title="Avatar with drop zone" of={ImagePickerStories.AvatarDropzone} snippets={imagePickerSnippets.AvatarDropzone} hideCustom>
+
+The default: a 64px round preview beside the file upload drop zone. Click the zone or drop a file on it.
+
+</DemoCard>
+
+<DemoCard title="Logo" of={ImagePickerStories.LogoDropzone} snippets={imagePickerSnippets.LogoDropzone} hideCustom>
+
+`shape="square"` draws the preview on the brand radius, for a logo. `accept` narrows the types, and the description names them.
+
+</DemoCard>
+
+<DemoCard title="Buttons" of={ImagePickerStories.Buttons} snippets={imagePickerSnippets.Buttons} hideCustom>
+
+`variant="buttons"`: the account settings row, the preview with **Remove** and **Replace** links instead of a drop zone.
+
+</DemoCard>
+
+<DemoCard title="Large" of={ImagePickerStories.Large} snippets={imagePickerSnippets.Large} hideCustom>
+
+`size="lg"`: a 96px preview, for a profile page.
+
+</DemoCard>
+
+<DemoCard title="Validation" of={ImagePickerStories.Validation} snippets={imagePickerSnippets.Validation} hideCustom>
+
+A file outside `accept` or over `maxFileSize` is refused. The message names the file and says what to do: "seva.jpg is 3 MB. Choose an image under 100 KB." The old image stays, and `rejected` emits the same message.
+
+</DemoCard>
+
+<DemoCard title="Disabled" of={ImagePickerStories.Disabled} snippets={imagePickerSnippets.Disabled} hideCustom />
+
+## API
+
+<PropsTable of={ImagePickerStories} />
+
+## When not to use
+
+| Need                              | Use                     | Not this        |
+| --------------------------------- | ----------------------- | --------------- |
+| Several files or documents        | `baps-file-upload` with `baps-file-upload-item` | An image picker |
+| Showing an avatar, not changing it | `baps-avatar`          | An image picker |
+
+## Accessibility
+
+- The row is a `role="group"` named by the visible label, and described by the message line.
+- The message line is a polite live region, so a refusal is read out when it appears.
+- The drop zone is a keyboard button (Enter or Space opens the file dialog), from `baps-file-upload`.
+- Give `alt` when the image carries meaning ("Your photo"); leave it empty for a decorative preview.
+
+<PageNav />

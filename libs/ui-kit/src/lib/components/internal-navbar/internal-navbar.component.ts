@@ -1,5 +1,6 @@
 import { Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewEncapsulation, inject } from '@angular/core';
 import { BapsIcon } from '../icon/icon.component';
+import { BapsTooltip } from '../tooltip/tooltip.directive';
 import type { BapsIconName } from '../icon/icon-set';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 
@@ -22,6 +23,11 @@ export interface InternalNavItem {
   command?: () => void;
   disabled?: boolean;
   separator?: boolean;
+  /**
+   * A subheading row (Untitled "with subheadings"): the label as small
+   * muted text, not a button. Hidden in the collapsed rails. Additive.
+   */
+  heading?: boolean;
   badge?: string | number;
   /** Small unlabeled status dot, top-right of the icon — Sampark rail mode only (Figma node 13197:89998, "Nav Bar Status Dot"). */
   notification?: boolean;
@@ -67,7 +73,7 @@ export interface InternalNavRow {
  */
 @Component({
   selector: 'baps-internal-navbar',
-  imports: [BapsIcon],
+  imports: [BapsIcon, BapsTooltip],
   template: `
     <nav
       class="baps-internal-nav"
@@ -84,6 +90,10 @@ export interface InternalNavRow {
           @let item = row.item;
           @if (item.separator) {
             <li class="baps-internal-nav__separator"></li>
+          } @else if (item.heading) {
+            @if (!collapsed) {
+              <li class="baps-internal-nav__heading">{{ item.label }}</li>
+            }
           } @else {
             <li class="baps-internal-nav__item"
                 [attr.data-level]="row.level || null"
@@ -100,6 +110,10 @@ export interface InternalNavRow {
                 [attr.aria-expanded]="hasChildren(item) ? (usesFlyout ? isFlyoutOpen(item) : isExpanded(item)) : null"
                 [attr.aria-haspopup]="usesFlyout && hasChildren(item) ? 'menu' : null"
                 type="button"
+                [bapsTooltip]="slimTooltips ? item.label : undefined"
+                tooltipPosition="right"
+                [tooltipDisabled]="!slimTooltips"
+                [brand]="brand"
               >
                 <span class="baps-internal-nav__bar" aria-hidden="true"></span>
                 @if (hasNesting) {
@@ -175,6 +189,7 @@ export interface InternalNavRow {
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
     '[class.baps-internal-navbar-compact]': 'compact',
+    '[class.baps-internal-navbar-drawer]': 'drawer',
     /* title is BOTH this component's @Input and a native global attribute, so
        writing title="Navigation" on the element sets the input AND leaves the
        attribute on the host. The browser then draws its own unstyled tooltip
@@ -202,6 +217,19 @@ export class BapsInternalNavbar {
    * frame. Opt-in; spm-ui's layout offsets content by 80px (spm AT-103).
    */
   @Input() compact = false;
+  /**
+   * Untitled "slim" sidebar: in the generic (MyBKY) icon-only rail, each
+   * item shows its label in a tooltip on hover and focus. Opt-in, so an
+   * existing rail does not gain tooltips; the Sampark rail already shows
+   * labels and ignores it.
+   */
+  @Input() tooltips = false;
+  /**
+   * The rail sits inside a mobile drawer (baps-drawer): it fills the drawer
+   * and keeps its labels below 768px, where a rail on the page otherwise
+   * falls back to icons only. Opt-in.
+   */
+  @Input() drawer = false;
   @Input() ariaLabel?: string;
   @Input() brand: BapsBrand = injectBapsBrand();
 
@@ -214,6 +242,11 @@ export class BapsInternalNavbar {
    * "Settings" child.
    */
   private readonly expanded = new Set<InternalNavItem>();
+
+  /** Tooltips are live: opted in, collapsed, and not the Sampark rail (which labels its tiles). */
+  get slimTooltips(): boolean {
+    return this.tooltips && this.collapsed && this.brand !== 'sampark';
+  }
 
   hasChildren(item: InternalNavItem): boolean {
     return !!item.children?.length;

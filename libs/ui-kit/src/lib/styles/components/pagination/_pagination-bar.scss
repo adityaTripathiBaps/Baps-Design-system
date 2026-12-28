@@ -1,0 +1,409 @@
+/* baps-pagination-bar — Untitled UI "Pagination" (zXcpCj6tGToI8RVYKsSZll,
+ * frame 1115:68622), geometry from the nodes:
+ *
+ *   page numbers   40 × 40, 8px radius (circle: round), 2px apart, 14/20 medium
+ *   page           1px top rule, 20px above the row, gray-link Previous / Next
+ *   page-minimal   same row with bordered Previous / Next (36px, 14px x-pad)
+ *   card / card-*  12px top, 24px sides, 16px bottom
+ *   card-minimal   "Page 1 of 10" 14/20 medium, buttons 12px apart
+ *   button-group   40px segments split by 1px rules, ends 16px x-pad, 8px radius
+ *
+ * Colours are BAPS tokens only. The current page is the brand tint with the
+ * brand's darker ink: the default primary ink on the tint is under 4.5:1 in
+ * both brands (MyBKY blue-600 on blue-50, Sampark primary-60 on primary-10).
+ *
+ * Under 768px wide (Untitled "Mobile") the numbered row gives way to
+ * "Page 1 of 10" and Previous / Next keep only their arrows. The bar is its
+ * own query container, so a narrow card column gets the mobile row too.
+ *
+ * Selectors are anchored to the element, so raw markup (the docs Custom tab,
+ * a React app) is styled by the same rules.
+ */
+baps-pagination-bar {
+  --pb-rule: var(--color-mybky-border-default);
+  --pb-text: var(--color-mybky-text-secondary);
+  --pb-strong: var(--color-mybky-text-primary);
+  --pb-hover: var(--color-mybky-mono-alpha4);
+  --pb-current-bg: var(--color-mybky-blue-50);
+  --pb-current-ink: var(--color-mybky-primary-hover);
+  --pb-segment-current: var(--color-mybky-mono-50);
+  --pb-button-bg: var(--button-mybky-secondary-default);
+  --pb-button-border: var(--button-mybky-secondary-border);
+  --pb-button-ink: var(--button-mybky-secondary-text);
+  --pb-button-hover: var(--color-mybky-mono-50);
+  --pb-disabled: var(--color-mybky-text-disabled);
+  --pb-focus: var(--color-mybky-primary-default);
+  --pb-shadow: var(--shadow-mybky-xs);
+  --pb-radius: var(--radius-mybky-md);
+
+  display: block;
+  container-type: inline-size;
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+
+:is(baps-pagination-bar.baps-sampark, .baps-ds-sampark baps-pagination-bar) {
+  --pb-rule: var(--color-sampark-border-default);
+  --pb-text: var(--color-sampark-text-secondary);
+  --pb-strong: var(--color-sampark-text-primary);
+  --pb-hover: var(--color-sampark-mono-alpha4);
+  --pb-current-bg: var(--color-sampark-primary-10);
+  --pb-current-ink: var(--color-sampark-primary-100);
+  --pb-segment-current: var(--color-sampark-mono-5);
+  --pb-button-bg: var(--button-sampark-secondary-default);
+  --pb-button-border: var(--button-sampark-secondary-border);
+  --pb-button-ink: var(--button-sampark-secondary-text);
+  --pb-button-hover: var(--color-sampark-mono-5);
+  --pb-disabled: var(--color-sampark-text-disabled);
+  --pb-focus: var(--color-sampark-primary-default);
+  --pb-shadow: var(--shadow-sampark-xs);
+  --pb-radius: var(--radius-sampark-md);
+}
+
+.baps-dark baps-pagination-bar {
+  --pb-rule: var(--color-mybky-dark-border-divider);
+  --pb-text: var(--color-mybky-dark-text-secondary);
+  --pb-strong: var(--color-mybky-dark-text-primary);
+  --pb-hover: var(--color-mybky-dark-surface-hover);
+  --pb-current-bg: var(--color-mybky-dark-surface-hover);
+  --pb-current-ink: var(--color-mybky-dark-primary-default);
+  --pb-segment-current: var(--color-mybky-dark-surface-hover);
+  --pb-button-bg: var(--color-mybky-dark-surface-card);
+  --pb-button-border: var(--color-mybky-dark-border-control);
+  --pb-button-ink: var(--color-mybky-dark-text-primary);
+  --pb-button-hover: var(--color-mybky-dark-surface-hover);
+  --pb-disabled: var(--color-mybky-dark-text-disabled);
+  --pb-focus: var(--color-mybky-dark-primary-default);
+}
+
+.baps-dark :is(baps-pagination-bar.baps-sampark, .baps-ds-sampark baps-pagination-bar) {
+  --pb-rule: var(--color-sampark-dark-border-divider);
+  --pb-text: var(--color-sampark-dark-text-secondary);
+  --pb-strong: var(--color-sampark-dark-text-primary);
+  --pb-hover: var(--color-sampark-dark-surface-hover);
+  --pb-current-bg: var(--color-sampark-dark-surface-hover);
+  --pb-current-ink: var(--color-sampark-dark-primary-default);
+  --pb-segment-current: var(--color-sampark-dark-surface-hover);
+  --pb-button-bg: var(--color-sampark-dark-surface-card);
+  --pb-button-border: var(--color-sampark-dark-border-control);
+  --pb-button-ink: var(--color-sampark-dark-text-primary);
+  --pb-button-hover: var(--color-sampark-dark-surface-hover);
+  --pb-disabled: var(--color-sampark-dark-text-disabled);
+  --pb-focus: var(--color-sampark-dark-primary-default);
+}
+
+/* ── Row ─────────────────────────────────────────────────────────────── */
+baps-pagination-bar .baps-pagination-bar__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-top: 1px solid var(--pb-rule);
+  padding-top: var(--space-5);
+  color: var(--pb-text);
+}
+
+:is(
+    baps-pagination-bar.baps-pagination-bar--card,
+    baps-pagination-bar.baps-pagination-bar--card-minimal,
+    baps-pagination-bar.baps-pagination-bar--button-group,
+    baps-pagination-bar.baps-pagination-bar--card-advanced
+  )
+  .baps-pagination-bar__nav {
+  padding: var(--space-3) var(--space-6) var(--space-4);
+}
+
+baps-pagination-bar .baps-pagination-bar__side {
+  display: flex;
+  flex: 1 1 0;
+}
+
+baps-pagination-bar .baps-pagination-bar__side--end {
+  justify-content: flex-end;
+}
+
+baps-pagination-bar .baps-pagination-bar__pages {
+  display: flex;
+  gap: var(--space-0-5);
+}
+
+baps-pagination-bar .baps-pagination-bar__report {
+  color: var(--pb-button-ink);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+baps-pagination-bar .baps-pagination-bar__report--mobile {
+  display: none;
+}
+
+/* ── Page number ─────────────────────────────────────────────────────── */
+baps-pagination-bar .baps-pagination-bar__page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--space-10);
+  height: var(--space-10);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pb-radius);
+  background: transparent;
+  color: var(--pb-text);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-base) var(--motion-easing-standard),
+    color var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+baps-pagination-bar.baps-pagination-bar--circle .baps-pagination-bar__page:not(.baps-pagination-bar__segment) {
+  border-radius: 50%;
+}
+
+baps-pagination-bar button.baps-pagination-bar__page:hover {
+  background: var(--pb-hover);
+  color: var(--pb-strong);
+}
+
+baps-pagination-bar .baps-pagination-bar__page.baps-pagination-bar__page--current {
+  background: var(--pb-current-bg);
+  color: var(--pb-current-ink);
+}
+
+baps-pagination-bar .baps-pagination-bar__gap {
+  cursor: default;
+  user-select: none;
+}
+
+/* ── Previous / Next ─────────────────────────────────────────────────── */
+baps-pagination-bar .baps-pagination-bar__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  height: var(--space-9);
+  padding: var(--space-2) var(--space-3-5);
+  border: 1px solid var(--pb-button-border);
+  border-radius: var(--pb-radius);
+  background: var(--pb-button-bg);
+  box-shadow: var(--pb-shadow);
+  color: var(--pb-button-ink);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-base) var(--motion-easing-standard),
+    color var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+baps-pagination-bar .baps-pagination-bar__button:hover:not(:disabled) {
+  background: var(--pb-button-hover);
+}
+
+/* Untitled "Link gray": no box, secondary ink, primary ink on hover. */
+baps-pagination-bar.baps-pagination-bar--page .baps-pagination-bar__button {
+  height: auto;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--pb-text);
+}
+
+baps-pagination-bar.baps-pagination-bar--page .baps-pagination-bar__button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--pb-strong);
+}
+
+baps-pagination-bar :is(.baps-pagination-bar__button, .baps-pagination-bar__segment):disabled {
+  color: var(--pb-disabled);
+  cursor: default;
+}
+
+baps-pagination-bar
+  :is(
+    .baps-pagination-bar__page,
+    .baps-pagination-bar__button,
+    .baps-pagination-bar__segment,
+    .baps-pagination-bar__select,
+    .baps-pagination-bar__input
+  ):focus-visible {
+  outline: 2px solid var(--pb-focus);
+  outline-offset: 2px;
+}
+
+/* ── Card minimal ────────────────────────────────────────────────────── */
+baps-pagination-bar .baps-pagination-bar__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* left: the buttons lead and the report trails. */
+baps-pagination-bar.baps-pagination-bar--card-minimal.baps-pagination-bar--align-left
+  .baps-pagination-bar__report {
+  order: 1;
+}
+
+/* center: Previous, report, Next. The group dissolves into the row. */
+baps-pagination-bar.baps-pagination-bar--card-minimal.baps-pagination-bar--align-center
+  .baps-pagination-bar__actions {
+  display: contents;
+}
+
+baps-pagination-bar.baps-pagination-bar--card-minimal.baps-pagination-bar--align-center
+  .baps-pagination-bar__prev {
+  order: -1;
+}
+
+/* ── Button group ────────────────────────────────────────────────────── */
+baps-pagination-bar.baps-pagination-bar--button-group .baps-pagination-bar__nav {
+  justify-content: flex-end;
+}
+
+baps-pagination-bar.baps-pagination-bar--button-group.baps-pagination-bar--align-left
+  .baps-pagination-bar__nav {
+  justify-content: flex-start;
+}
+
+baps-pagination-bar.baps-pagination-bar--button-group.baps-pagination-bar--align-center
+  .baps-pagination-bar__nav {
+  justify-content: center;
+}
+
+baps-pagination-bar .baps-pagination-bar__group {
+  display: inline-flex;
+  border: 1px solid var(--pb-button-border);
+  border-radius: var(--pb-radius);
+  box-shadow: var(--pb-shadow);
+  overflow: hidden;
+}
+
+baps-pagination-bar .baps-pagination-bar__segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-width: var(--space-10);
+  height: calc(var(--space-10) - 2px);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-inline-start: 1px solid var(--pb-button-border);
+  border-radius: 0;
+  background: var(--pb-button-bg);
+  color: var(--pb-button-ink);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+baps-pagination-bar .baps-pagination-bar__segment:first-child {
+  border-inline-start: 0;
+}
+
+baps-pagination-bar :is(.baps-pagination-bar__segment.baps-pagination-bar__prev, .baps-pagination-bar__segment.baps-pagination-bar__next) {
+  padding: 0 var(--space-4);
+  color: var(--pb-strong);
+  font-weight: var(--font-weight-semibold);
+}
+
+baps-pagination-bar button.baps-pagination-bar__segment:hover:not(:disabled),
+baps-pagination-bar .baps-pagination-bar__segment.baps-pagination-bar__page--current {
+  background: var(--pb-segment-current);
+  color: var(--pb-strong);
+}
+
+/* The 2px focus ring sits inside the clipped group. */
+baps-pagination-bar .baps-pagination-bar__segment:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ── Card advanced ───────────────────────────────────────────────────── */
+baps-pagination-bar .baps-pagination-bar__rows,
+baps-pagination-bar .baps-pagination-bar__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--pb-text);
+  white-space: nowrap;
+}
+
+baps-pagination-bar .baps-pagination-bar__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+baps-pagination-bar :is(.baps-pagination-bar__select, .baps-pagination-bar__input) {
+  box-sizing: border-box;
+  height: var(--space-9);
+  border: 1px solid var(--pb-button-border);
+  border-radius: var(--pb-radius);
+  background: var(--pb-button-bg);
+  box-shadow: var(--pb-shadow);
+  color: var(--pb-strong);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+}
+
+baps-pagination-bar .baps-pagination-bar__select {
+  padding: 0 var(--space-2) 0 var(--space-3);
+}
+
+baps-pagination-bar .baps-pagination-bar__input {
+  width: var(--space-12);
+  padding: 0 var(--space-2);
+  text-align: center;
+}
+
+baps-pagination-bar .baps-pagination-bar__icon-button {
+  width: var(--space-9);
+  padding: 0;
+}
+
+/* center: rows per page left, controls centred, an empty column right. */
+baps-pagination-bar.baps-pagination-bar--card-advanced.baps-pagination-bar--align-center
+  .baps-pagination-bar__nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+baps-pagination-bar.baps-pagination-bar--card-advanced.baps-pagination-bar--align-left
+  .baps-pagination-bar__rows {
+  order: 1;
+}
+
+/* ── Mobile (Untitled Breakpoint=Mobile, under 768px) ────────────────── */
+@container (max-width: 767px) {
+  baps-pagination-bar .baps-pagination-bar__pages {
+    display: none;
+  }
+
+  baps-pagination-bar .baps-pagination-bar__report--mobile {
+    display: inline;
+  }
+
+  baps-pagination-bar :is(.baps-pagination-bar__prev, .baps-pagination-bar__next) .baps-pagination-bar__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  baps-pagination-bar:not(.baps-pagination-bar--page)
+    .baps-pagination-bar__side
+    .baps-pagination-bar__button {
+    width: var(--space-9);
+    padding: 0;
+  }
+
+  baps-pagination-bar.baps-pagination-bar--card-advanced .baps-pagination-bar__nav {
+    flex-wrap: wrap;
+  }
+}

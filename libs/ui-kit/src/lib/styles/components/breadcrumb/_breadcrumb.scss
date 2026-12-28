@@ -168,3 +168,196 @@ baps-breadcrumb:not(.baps-dark *) {
 .baps-dark :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-separator {
   color: var(--color-mybky-mono-500, #6f777d);
 }
+
+/* ── 4. Untitled UI types (type="text" | "text-line" | "button") ─────────
+   Untitled UI "Breadcrumbs" (application components; the page is PRO-only in
+   the free Figma file zXcpCj6tGToI8RVYKsSZll, so geometry follows the
+   Untitled UI React component): 14/20 semibold links, a 16px divider, 20px
+   home icon. text: 8px gap, current page in the brand colour. button: 4px
+   gap, items padded 4px 8px with a 6px radius and a hover fill; the current
+   page is filled. text-line: text with a rule above and below.
+   Colours are BAPS tokens. The current page and the ancestors use the
+   AA-safe steps (primary-hover, text-muted / Sampark text-secondary): the
+   lighter brand steps fall under 4.5:1 at 14px.
+   Opt-in: with no type the sections above are unchanged. The class is
+   doubled so these rules outrank the Sampark skin's (0,4,1) chains. */
+baps-breadcrumb.baps-breadcrumb--untitled {
+  --baps-breadcrumb-ink: var(--color-mybky-text-muted, #6f777d);
+  --baps-breadcrumb-ink-hover: var(--color-mybky-text-secondary, #2b2f32);
+  --baps-breadcrumb-current: var(--color-mybky-primary-hover, #4c6095);
+  --baps-breadcrumb-current-button: var(--color-mybky-text-secondary, #2b2f32);
+  --baps-breadcrumb-divider: var(--color-mybky-mono-400, #b6b6af);
+  --baps-breadcrumb-fill: var(--color-mybky-surface-ground, #f8fafb);
+  --baps-breadcrumb-rule: var(--color-mybky-border-default, #e4ecf1);
+  --baps-breadcrumb-radius: var(--radius-mybky-sm, 0.375rem);
+  --baps-breadcrumb-focus: var(--color-mybky-primary-default, #5f78b8);
+  display: block;
+}
+
+:is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb).baps-breadcrumb--untitled {
+  --baps-breadcrumb-ink: var(--color-sampark-text-secondary, #595656);
+  --baps-breadcrumb-ink-hover: var(--color-sampark-text-primary, #151414);
+  --baps-breadcrumb-current: var(--color-sampark-primary-hover, #b44141);
+  --baps-breadcrumb-current-button: var(--color-sampark-text-primary, #151414);
+  --baps-breadcrumb-divider: var(--color-sampark-text-disabled, #bcb9b9);
+  --baps-breadcrumb-fill: var(--color-sampark-surface-ground, #f3f2f2);
+  --baps-breadcrumb-rule: var(--color-sampark-border-default, #e1e0e0);
+  --baps-breadcrumb-radius: var(--radius-sampark-lg, 6px);
+  --baps-breadcrumb-focus: var(--color-sampark-primary-default, #c96868);
+}
+
+.baps-dark baps-breadcrumb.baps-breadcrumb--untitled {
+  --baps-breadcrumb-ink: var(--color-mybky-dark-text-muted, #b6b6af);
+  --baps-breadcrumb-ink-hover: var(--color-mybky-dark-text-primary, #f8fafb);
+  --baps-breadcrumb-current: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-breadcrumb-current-button: var(--color-mybky-dark-text-primary, #f8fafb);
+  --baps-breadcrumb-divider: var(--color-mybky-dark-border-control, #6f777d);
+  --baps-breadcrumb-fill: var(--color-mybky-dark-surface-hover, #3d4144);
+  --baps-breadcrumb-rule: var(--color-mybky-dark-border-divider, #3d4144);
+  --baps-breadcrumb-focus: var(--color-mybky-dark-primary-default, #9fadd9);
+}
+
+.baps-dark :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb).baps-breadcrumb--untitled {
+  --baps-breadcrumb-ink: var(--color-sampark-dark-text-muted, #b7b6b3);
+  --baps-breadcrumb-ink-hover: var(--color-sampark-dark-text-primary, #f8f7f7);
+  --baps-breadcrumb-current: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-breadcrumb-current-button: var(--color-sampark-dark-text-primary, #f8f7f7);
+  --baps-breadcrumb-divider: var(--color-sampark-dark-border-control, #94928f);
+  --baps-breadcrumb-fill: var(--color-sampark-dark-surface-hover, #4a4947);
+  --baps-breadcrumb-rule: var(--color-sampark-dark-border-divider, #4a4947);
+  --baps-breadcrumb-focus: var(--color-sampark-dark-primary-default, #d48787);
+}
+
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--space-5, 1.25rem);
+}
+
+baps-breadcrumb.baps-breadcrumb--text-line.baps-breadcrumb--text-line .p-breadcrumb {
+  padding-block: var(--space-3, 0.75rem);
+  border-block: 1px solid var(--baps-breadcrumb-rule);
+}
+
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb-list {
+  gap: var(--space-2, 0.5rem);
+}
+
+baps-breadcrumb.baps-breadcrumb--button.baps-breadcrumb--button .p-breadcrumb-list {
+  gap: var(--space-1, 0.25rem);
+}
+
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  color: var(--baps-breadcrumb-ink);
+  font: inherit;
+  font-weight: var(--font-weight-semibold, 600);
+  text-decoration: none;
+  border-radius: var(--baps-breadcrumb-radius);
+  transition: color var(--motion-duration-base, 150ms) ease, background-color var(--motion-duration-base, 150ms) ease;
+}
+
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb-item-link:hover {
+  color: var(--baps-breadcrumb-ink-hover);
+  text-decoration: none;
+}
+
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb-item-link:focus-visible {
+  outline: 2px solid var(--baps-breadcrumb-focus);
+  outline-offset: 2px;
+}
+
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb-item:last-child .p-breadcrumb-item-link {
+  color: var(--baps-breadcrumb-current);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+baps-breadcrumb.baps-breadcrumb--button.baps-breadcrumb--button .p-breadcrumb-item-link {
+  padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
+}
+
+baps-breadcrumb.baps-breadcrumb--button.baps-breadcrumb--button .p-breadcrumb-item-link:hover,
+baps-breadcrumb.baps-breadcrumb--button.baps-breadcrumb--button .p-breadcrumb-item:last-child .p-breadcrumb-item-link {
+  background: var(--baps-breadcrumb-fill);
+}
+
+baps-breadcrumb.baps-breadcrumb--button.baps-breadcrumb--button .p-breadcrumb-item:last-child .p-breadcrumb-item-link {
+  color: var(--baps-breadcrumb-current-button);
+}
+
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb-item-icon {
+  color: inherit;
+  font-size: var(--space-5, 1.25rem);
+}
+
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb-home-item svg.p-breadcrumb-item-icon,
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb-home-item baps-icon {
+  width: var(--space-5, 1.25rem);
+  height: var(--space-5, 1.25rem);
+}
+
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb-separator {
+  margin: 0;
+  color: var(--baps-breadcrumb-divider);
+}
+
+baps-breadcrumb.baps-breadcrumb--untitled.baps-breadcrumb--untitled .p-breadcrumb-separator svg {
+  width: var(--space-4, 1rem);
+  height: var(--space-4, 1rem);
+}
+
+/* divider="slash": the chevron stays in the DOM (PrimeNG draws it) and a
+   "/" replaces it visually. Works without a type too. */
+baps-breadcrumb.baps-breadcrumb--slash .p-breadcrumb-separator svg {
+  display: none;
+}
+
+baps-breadcrumb.baps-breadcrumb--slash .p-breadcrumb-separator::before {
+  content: '/';
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--space-5, 1.25rem);
+}
+
+/* Collapsed trail: the ellipsis is a button (Angular: <a role="button">,
+   React: <button>) styled as a crumb. */
+baps-breadcrumb .baps-breadcrumb__ellipsis .p-breadcrumb-item-link {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* Workspace avatar: the item's image as a round 20px background. */
+baps-breadcrumb .baps-breadcrumb__avatar {
+  flex: none;
+  width: var(--space-5, 1.25rem);
+  height: var(--space-5, 1.25rem);
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Account switcher: a chevron-selector after the label, drawn with a mask so
+   it takes the link colour. Angular <a role="button">, React <button>. */
+baps-breadcrumb .baps-breadcrumb__switcher {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+baps-breadcrumb .baps-breadcrumb__switcher::after {
+  content: '';
+  flex: none;
+  width: var(--space-4, 1rem);
+  height: var(--space-4, 1rem);
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}

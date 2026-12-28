@@ -1,0 +1,71 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as QrCodeStories from './qr-code.stories';
+import { qrCodeSnippets } from './qr-code.snippets';
+
+<Meta of={QrCodeStories} />
+
+<PageHeader title="QR code" copyOf={QrCodeStories.Playground}>
+A scannable code for a link or a pass, drawn as SVG inside a corner frame.
+</PageHeader>
+
+<DemoCard title="QR code example" of={QrCodeStories.Example} snippets={qrCodeSnippets.Example} hideCustom />
+
+## Overview
+
+Use it for a check-in pass, a seva sign-up link on a poster, or a donation page on a screen at the mandir. The kit encodes the value itself: byte mode, error correction M, versions 1 to 10. That holds up to 213 bytes, plenty for a URL; a longer value throws an error rather than drawing a code that will not scan.
+
+## Usage
+
+```html
+<baps-qr-code value="https://www.baps.org/sabha" ariaLabel="QR code for the sabha page" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={QrCodeStories.Playground} snippets={qrCodeSnippets.Playground} hideCustom />
+
+<DemoCard centre title="Default" of={QrCodeStories.Default} snippets={qrCodeSnippets.Default} hideCustom>
+
+`size="md"` (the default): a 96px code in an 8px frame.
+
+</DemoCard>
+
+<DemoCard centre title="Large" of={QrCodeStories.Large} snippets={qrCodeSnippets.Large} hideCustom>
+
+`size="lg"`: a 128px code in a 12px frame.
+
+</DemoCard>
+
+<DemoCard title="With gradient scan" of={QrCodeStories.GradientScan} snippets={qrCodeSnippets.GradientScan} hideCustom>
+
+`[scan]="true"` lays a static brand band over the bottom half, as if a scanner were reading it. It does not move: the kit has no auto-playing animation.
+
+</DemoCard>
+
+<DemoCard title="With custom options" of={QrCodeStories.CustomOptions} snippets={qrCodeSnippets.CustomOptions} hideCustom>
+
+`color="primary"` draws the modules in the brand's darkest primary. Anything projected inside the element sits on a white tile in the centre, a fifth of the code's width. Error correction M recovers about 15% of the modules, so keep the logo that small.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={QrCodeStories} />
+
+## When not to use
+
+| Need                                 | Use                    | Not this       |
+| ------------------------------------ | ---------------------- | -------------- |
+| A link the reader is already on      | `baps-link`            | A QR code      |
+| More than 213 bytes                  | a short URL to the data | A QR code     |
+| A barcode for a till                 | a barcode library      | A QR code      |
+
+## Accessibility
+
+- Give `ariaLabel` saying where the code goes; it becomes `role="img"` with that name. Without it the code is decorative (`aria-hidden`), so put the same link in text nearby.
+- A code is not a substitute for the link: always offer the URL or a button too.
+- The tile stays white and the modules dark in dark mode and in Windows high contrast (`forced-color-adjust: none`), because scanners need dark on light. Only the frame follows the scheme.
+- The scan band and the corner handles are decorative (`aria-hidden`).
+
+<PageNav />

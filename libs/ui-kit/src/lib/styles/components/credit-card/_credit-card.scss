@@ -1,0 +1,377 @@
+/* baps-credit-card — a payment card face.
+ *
+ * Untitled UI "Credit card" geometry:
+ *   Face 316x190, radius 16, padding 16, column, space-between.
+ *   Header: 4px inset top and sides; company 16px semibold, line-height
+ *   normal; contactless mark top right.
+ *   Footer: row, 12px gap before the network tile. Details column 8px gap.
+ *   Holder 12px semibold caps, 0.6px tracking (= 0.05em), line-height 1.375;
+ *   expiry 12px semibold, same tracking, tabular, pushed right (4px gap).
+ *   Number 16px semibold, 1px tracking, tabular.
+ *   Network tile 46x32, 4px radius.
+ *   Horizontal strip: bottom half. Vertical strip: full height, left edge to
+ *   88px from the right.
+ *   Ring: 1px inset, faded along 135deg to 20%.
+ *   width: the host takes the scaled size; the face stays 316x190 and is
+ *   scaled from its top-left corner.
+ *
+ * Colours: BAPS tokens. Untitled brand = the brand primary ramp, neutral =
+ * the brand mono ramp, pink/orange/blue/green = the BAPS accent and status
+ * ramps, gradient = accent indigo-200 to clay-200, salmon = accent clay-100.
+ * Not copied: the transparent types' backdrop blur (design language: no
+ * frosted glass).
+ *
+ * Dark mode: a card is a picture of an object, so its faces do not flip.
+ */
+baps-credit-card,
+baps-credit-card:where(.baps-credit-card--brand-dark) {
+  --baps-credit-card-fill: linear-gradient(
+    to top right,
+    var(--color-mybky-blue-900, #252f4a),
+    var(--color-mybky-blue-700, #4c6095)
+  );
+  --baps-credit-card-company: var(--color-mybky-mono-0, #ffffff);
+  --baps-credit-card-ink: var(--color-mybky-mono-0, #ffffff);
+  --baps-credit-card-contactless: var(--color-mybky-mono-0, #ffffff);
+  --baps-credit-card-ring: rgb(from var(--color-mybky-mono-0, #ffffff) r g b / 0.3);
+  --baps-credit-card-tile: rgb(from var(--color-mybky-mono-0, #ffffff) r g b / 0.1);
+  --baps-credit-card-mark: var(--color-mybky-mono-0, #ffffff);
+  --baps-credit-card-stripe: var(--color-mybky-mono-800, #2b2f32);
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  vertical-align: top;
+  font-family: var(--font-family-mybky, 'Inter Variable', 'Inter', sans-serif);
+}
+
+baps-credit-card .baps-credit-card__face {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  /* 316 x 190 */
+  width: calc(var(--space-16, 4rem) * 5 - var(--space-1, 0.25rem));
+  height: calc(var(--space-12, 3rem) * 4 - var(--space-0-5, 0.125rem));
+  padding: var(--space-4, 1rem);
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--baps-credit-card-fill);
+  transform-origin: top left;
+}
+
+/* The ring, faded diagonally. */
+baps-credit-card .baps-credit-card__face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--baps-credit-card-ring);
+  mask-image: linear-gradient(135deg, black 0%, transparent 125%);
+  pointer-events: none;
+}
+
+baps-credit-card .baps-credit-card__stripe {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--baps-credit-card-stripe);
+}
+
+baps-credit-card .baps-credit-card__header,
+baps-credit-card .baps-credit-card__footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
+
+baps-credit-card .baps-credit-card__header {
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-1, 0.25rem) var(--space-1, 0.25rem) 0;
+}
+
+baps-credit-card .baps-credit-card__company {
+  color: var(--baps-credit-card-company);
+  font-size: var(--font-size-md, 1rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: normal;
+}
+
+baps-credit-card .baps-credit-card__contactless {
+  flex: none;
+  width: var(--space-5, 1.25rem);
+  height: var(--space-6, 1.5rem);
+  color: var(--baps-credit-card-contactless);
+}
+
+baps-credit-card .baps-credit-card__footer {
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+}
+
+baps-credit-card .baps-credit-card__details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  min-width: 0;
+  color: var(--baps-credit-card-ink);
+}
+
+baps-credit-card .baps-credit-card__meta {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1, 0.25rem);
+}
+
+baps-credit-card .baps-credit-card__holder,
+baps-credit-card .baps-credit-card__expiration {
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+  letter-spacing: var(--font-letter-spacing-caps, 0.05em);
+}
+
+baps-credit-card .baps-credit-card__holder {
+  min-width: 0;
+  overflow-wrap: break-word;
+  line-height: 1.375;
+  text-transform: uppercase;
+}
+
+baps-credit-card .baps-credit-card__expiration {
+  flex: none;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  line-height: normal;
+}
+
+baps-credit-card .baps-credit-card__number {
+  font-size: var(--font-size-md, 1rem);
+  font-weight: var(--font-weight-semibold, 600);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  line-height: normal;
+}
+
+/* Keeps the number line's height when the number is empty. */
+baps-credit-card .baps-credit-card__strut {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+}
+
+baps-credit-card .baps-credit-card__network {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(var(--space-12, 3rem) - var(--space-0-5, 0.125rem));
+  height: var(--space-8, 2rem);
+  border-radius: 0.25rem;
+  background: var(--baps-credit-card-tile);
+  color: var(--baps-credit-card-mark);
+}
+baps-credit-card .baps-credit-card__network svg {
+  width: var(--space-7, 1.75rem);
+  height: var(--space-5, 1.25rem);
+}
+
+/* transparent-gradient: four blurred quarter-discs behind the face text. */
+baps-credit-card .baps-credit-card__diffuser {
+  position: absolute;
+  top: calc(var(--space-10, 2.5rem) * -1);
+  left: calc(var(--space-10, 2.5rem) * -1);
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--space-10, 2.5rem) * 2));
+  grid-template-rows: repeat(2, calc(var(--space-10, 2.5rem) * 2));
+  filter: blur(var(--space-16, 4rem));
+  pointer-events: none;
+}
+baps-credit-card .baps-credit-card__diffuser > span:nth-child(1) {
+  border-top-left-radius: 100%;
+  background: var(--color-accent-clay-500, #ae715f);
+  opacity: 0.5;
+}
+baps-credit-card .baps-credit-card__diffuser > span:nth-child(2) {
+  border-top-right-radius: 100%;
+  background: var(--color-mybky-warning-60, #e0a652);
+  opacity: 0.5;
+}
+baps-credit-card .baps-credit-card__diffuser > span:nth-child(3) {
+  border-bottom-left-radius: 100%;
+  background: var(--color-mybky-info-60, #528de0);
+  opacity: 0.3;
+}
+baps-credit-card .baps-credit-card__diffuser > span:nth-child(4) {
+  border-bottom-right-radius: 100%;
+  background: var(--color-accent-sage-500, #6d8675);
+  opacity: 0.3;
+}
+
+/* ── MyBKY faces ── */
+baps-credit-card.baps-credit-card--brand-light {
+  --baps-credit-card-fill: var(--color-mybky-blue-100, #d5dbee);
+  --baps-credit-card-company: var(--color-mybky-mono-700, #3d4144);
+  --baps-credit-card-ink: var(--color-mybky-mono-700, #3d4144);
+  --baps-credit-card-ring: rgb(from var(--color-mybky-mono-950, #0f0f0e) r g b / 0.1);
+  --baps-credit-card-tile: var(--color-mybky-mono-0, #ffffff);
+  --baps-credit-card-mark: var(--color-mybky-primary-default, #5f78b8);
+}
+baps-credit-card.baps-credit-card--gray-dark {
+  --baps-credit-card-fill: linear-gradient(
+    to top right,
+    var(--color-mybky-mono-900, #181b1d),
+    var(--color-mybky-mono-700, #3d4144)
+  );
+}
+baps-credit-card.baps-credit-card--gray-light {
+  --baps-credit-card-fill: var(--color-mybky-mono-100, #eff1f3);
+  --baps-credit-card-company: var(--color-mybky-mono-700, #3d4144);
+  --baps-credit-card-ink: var(--color-mybky-mono-700, #3d4144);
+  --baps-credit-card-contactless: var(--color-mybky-mono-450, #8d9ba5);
+  --baps-credit-card-ring: rgb(from var(--color-mybky-mono-950, #0f0f0e) r g b / 0.1);
+  --baps-credit-card-tile: var(--color-mybky-mono-0, #ffffff);
+  --baps-credit-card-mark: var(--color-mybky-mono-700, #3d4144);
+}
+baps-credit-card:is(.baps-credit-card--transparent, .baps-credit-card--transparent-gradient) {
+  --baps-credit-card-fill: linear-gradient(
+      to bottom right,
+      rgb(from var(--color-mybky-mono-0, #ffffff) r g b / 0.3),
+      transparent
+    ),
+    rgb(from var(--color-mybky-mono-950, #0f0f0e) r g b / 0.1);
+}
+baps-credit-card.baps-credit-card--transparent-strip {
+  --baps-credit-card-fill: linear-gradient(
+    to bottom right,
+    rgb(from var(--color-mybky-mono-0, #ffffff) r g b / 0.3),
+    transparent
+  );
+}
+baps-credit-card:is(.baps-credit-card--gray-strip, .baps-credit-card--gray-strip-vertical) {
+  --baps-credit-card-fill: var(--color-mybky-mono-100, #eff1f3);
+}
+baps-credit-card:is(.baps-credit-card--gradient-strip, .baps-credit-card--gradient-strip-vertical) {
+  --baps-credit-card-fill: linear-gradient(
+    to bottom,
+    var(--color-accent-indigo-200, #c0c3d1),
+    var(--color-accent-clay-200, #dfc6bf)
+  );
+}
+baps-credit-card:is(.baps-credit-card--salmon-strip, .baps-credit-card--salmon-strip-vertical) {
+  --baps-credit-card-fill: var(--color-accent-clay-100, #eddfdb);
+}
+/* Horizontal strips: the company sits on the light top half, so it takes the
+   dark ink (Untitled keeps gradient-strip's company white: 1.75:1 on indigo-200, not kept). */
+baps-credit-card:is(.baps-credit-card--gray-strip, .baps-credit-card--gradient-strip, .baps-credit-card--salmon-strip) {
+  --baps-credit-card-company: var(--color-mybky-mono-700, #3d4144);
+  --baps-credit-card-contactless: var(--color-mybky-mono-700, #3d4144);
+}
+
+/* Vertical strip: full height, left edge to 88px from the right. */
+baps-credit-card[class*='-strip-vertical'] .baps-credit-card__stripe {
+  top: 0;
+  right: calc(var(--space-12, 3rem) * 2 - var(--space-2, 0.5rem));
+  width: auto;
+  height: 100%;
+}
+
+/* ── Sampark faces: same structure, Sampark ramps ── */
+:is(baps-credit-card.baps-sampark, .baps-ds-sampark baps-credit-card) {
+  --baps-credit-card-fill: linear-gradient(
+    to top right,
+    var(--color-sampark-primary-100, #873030),
+    var(--color-sampark-primary-80, #b44141)
+  );
+  --baps-credit-card-company: var(--color-sampark-mono-0, #ffffff);
+  --baps-credit-card-ink: var(--color-sampark-mono-0, #ffffff);
+  --baps-credit-card-contactless: var(--color-sampark-mono-0, #ffffff);
+  --baps-credit-card-ring: var(--color-sampark-mono-alpha-white25, rgba(255, 255, 255, 0.25));
+  --baps-credit-card-tile: rgb(from var(--color-sampark-mono-0, #ffffff) r g b / 0.1);
+  --baps-credit-card-mark: var(--color-sampark-mono-0, #ffffff);
+  --baps-credit-card-stripe: var(--color-sampark-secondary-80, #2c2c2a);
+
+  font-family: var(--font-family-sampark, 'Inter', 'Roboto', sans-serif);
+}
+:is(baps-credit-card.baps-sampark, .baps-ds-sampark baps-credit-card).baps-credit-card--brand-light {
+  --baps-credit-card-fill: var(--color-sampark-primary-10, #f8ecec);
+  --baps-credit-card-company: var(--color-sampark-mono-80, #595656);
+  --baps-credit-card-ink: var(--color-sampark-mono-80, #595656);
+  --baps-credit-card-ring: var(--color-sampark-secondary-alpha10, rgba(74, 73, 71, 0.1));
+  --baps-credit-card-tile: var(--color-sampark-mono-0, #ffffff);
+  --baps-credit-card-mark: var(--color-sampark-primary-80, #b44141);
+}
+:is(baps-credit-card.baps-sampark, .baps-ds-sampark baps-credit-card).baps-credit-card--gray-dark {
+  --baps-credit-card-fill: linear-gradient(
+    to top right,
+    var(--color-sampark-secondary-100, #1d1c1b),
+    var(--color-sampark-secondary-60, #4a4947)
+  );
+}
+:is(baps-credit-card.baps-sampark, .baps-ds-sampark baps-credit-card).baps-credit-card--gray-light {
+  --baps-credit-card-fill: var(--color-sampark-mono-20, #f3f2f2);
+  --baps-credit-card-company: var(--color-sampark-mono-80, #595656);
+  --baps-credit-card-ink: var(--color-sampark-mono-80, #595656);
+  --baps-credit-card-contactless: var(--color-sampark-mono-60, #9f9c9c);
+  --baps-credit-card-ring: var(--color-sampark-secondary-alpha10, rgba(74, 73, 71, 0.1));
+  --baps-credit-card-tile: var(--color-sampark-mono-0, #ffffff);
+  --baps-credit-card-mark: var(--color-sampark-mono-80, #595656);
+}
+:is(baps-credit-card.baps-sampark, .baps-ds-sampark baps-credit-card):is(
+    .baps-credit-card--transparent,
+    .baps-credit-card--transparent-gradient
+  ) {
+  --baps-credit-card-fill: linear-gradient(
+      to bottom right,
+      var(--color-sampark-mono-alpha-white25, rgba(255, 255, 255, 0.25)),
+      transparent
+    ),
+    var(--color-sampark-secondary-alpha10, rgba(74, 73, 71, 0.1));
+}
+:is(baps-credit-card.baps-sampark, .baps-ds-sampark baps-credit-card).baps-credit-card--transparent-strip {
+  --baps-credit-card-fill: linear-gradient(
+    to bottom right,
+    var(--color-sampark-mono-alpha-white25, rgba(255, 255, 255, 0.25)),
+    transparent
+  );
+}
+:is(baps-credit-card.baps-sampark, .baps-ds-sampark baps-credit-card):is(
+    .baps-credit-card--gray-strip,
+    .baps-credit-card--gray-strip-vertical
+  ) {
+  --baps-credit-card-fill: var(--color-sampark-mono-20, #f3f2f2);
+}
+:is(baps-credit-card.baps-sampark, .baps-ds-sampark baps-credit-card):is(
+    .baps-credit-card--gradient-strip,
+    .baps-credit-card--gradient-strip-vertical
+  ) {
+  --baps-credit-card-fill: linear-gradient(
+    to bottom,
+    var(--color-accent-indigo-200, #c0c3d1),
+    var(--color-accent-clay-200, #dfc6bf)
+  );
+}
+:is(baps-credit-card.baps-sampark, .baps-ds-sampark baps-credit-card):is(
+    .baps-credit-card--salmon-strip,
+    .baps-credit-card--salmon-strip-vertical
+  ) {
+  --baps-credit-card-fill: var(--color-accent-clay-100, #eddfdb);
+}
+:is(baps-credit-card.baps-sampark, .baps-ds-sampark baps-credit-card):is(
+    .baps-credit-card--gray-strip,
+    .baps-credit-card--gradient-strip,
+    .baps-credit-card--salmon-strip
+  ) {
+  --baps-credit-card-company: var(--color-sampark-mono-80, #595656);
+  --baps-credit-card-contactless: var(--color-sampark-mono-80, #595656);
+}

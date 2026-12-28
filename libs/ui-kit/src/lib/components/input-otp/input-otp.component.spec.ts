@@ -11,13 +11,14 @@ import { BapsInputOtp } from './input-otp.component';
  */
 @Component({
   imports: [BapsInputOtp, ReactiveFormsModule],
-  template: `<baps-input-otp [formControl]="control" [length]="length()" [separator]="separator()" [invalid]="invalid()" inputId="code" />`,
+  template: `<baps-input-otp [formControl]="control" [length]="length()" [separator]="separator()" [invalid]="invalid()" [size]="size()" inputId="code" />`,
 })
 class Host {
   readonly control = new FormControl<string | null>(null);
   readonly length = signal(6);
   readonly separator = signal<boolean | undefined>(undefined);
   readonly invalid = signal(false);
+  readonly size = signal<'sm' | 'md' | 'lg' | undefined>(undefined);
 }
 
 async function setup(init: (h: Host) => void = () => undefined): Promise<ComponentFixture<Host>> {
@@ -76,6 +77,16 @@ describe('BapsInputOtp', () => {
   it('marks every box invalid', async () => {
     const f = await setup((h) => h.invalid.set(true));
     expect(boxes(f).every((b) => b.classList.contains('p-invalid'))).toBe(true);
+  });
+
+  it('adds a size class only when a size is set', async () => {
+    const plain = await setup();
+    const host = plain.nativeElement.querySelector('baps-input-otp') as HTMLElement;
+    expect(host.className).not.toMatch(/baps-input-otp--/);
+    TestBed.resetTestingModule();
+
+    const lg = await setup((h) => h.size.set('lg'));
+    expect((lg.nativeElement.querySelector('baps-input-otp') as HTMLElement).classList).toContain('baps-input-otp--lg');
   });
 
   it('names each box for assistive tech', async () => {

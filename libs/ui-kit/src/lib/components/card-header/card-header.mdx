@@ -1,0 +1,76 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as CardHeaderStories from './card-header.stories';
+import { cardHeaderSnippets } from './card-header.snippets';
+
+<Meta of={CardHeaderStories} />
+
+<PageHeader title="Card header" copyOf={CardHeaderStories.Playground}>
+The heading strip of a card: title, badge, supporting text, avatar, actions and a dots menu.
+</PageHeader>
+
+<DemoCard title="Card header example" of={CardHeaderStories.WithActions} snippets={cardHeaderSnippets.WithActions} hideCustom />
+
+## Overview
+
+Put it first inside a `baps-card padding="none"`. It brings its own 20px by 24px padding and a hairline under it, so the card body below starts clean.
+
+## Usage
+
+```html
+<baps-card padding="none">
+  <baps-card-header title="Sabha attendance" description="Last 7 days, all mandirs.">
+    <baps-tag cardHeaderBadge [rounded]="true" severity="success" value="Live" />
+  </baps-card-header>
+</baps-card>
+```
+
+Slots: `cardHeaderBadge` beside the title, `cardHeaderActions` on the right.
+
+## Examples
+
+<DemoCard controls title="Playground" of={CardHeaderStories.Playground} hideCustom />
+
+<DemoCard title="Title and badge" of={CardHeaderStories.TitleAndBadge} snippets={cardHeaderSnippets.TitleAndBadge} hideCustom>
+
+Title 18/28 semibold, a rounded `baps-tag` 8px after it, supporting text 14/20 under.
+
+</DemoCard>
+
+<DemoCard title="With avatar" of={CardHeaderStories.WithAvatar} snippets={cardHeaderSnippets.WithAvatar} hideCustom>
+
+A 48px avatar, 16px before the text. Untitled draws 56px; the kit's avatar steps are 48 and 60.
+
+</DemoCard>
+
+<DemoCard title="Actions and dots menu" of={CardHeaderStories.WithActions} snippets={cardHeaderSnippets.WithActions} hideCustom>
+
+Actions on the right, 12px apart, then the dots button. It emits `menuClick`; open a `baps-menu` from it.
+
+</DemoCard>
+
+<DemoCard title="Title only" of={CardHeaderStories.TitleOnly} snippets={cardHeaderSnippets.TitleOnly} hideCustom>
+
+`[divider]="false"` drops the hairline when the body needs no separation.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={CardHeaderStories} />
+
+## When not to use
+
+| Need                                 | Use                         | Not this         |
+| ------------------------------------ | --------------------------- | ---------------- |
+| A table in a card, with its header   | `baps-table-card`           | A card header above a table |
+| A short card with a title only       | `baps-card` with `card-title` | A card header  |
+| A heading inside a page              | `baps-section-header`       | A card header    |
+
+## Accessibility
+
+- The title is an `h3`; set `headingLevel` to match the page outline.
+- The avatar is decorative beside the name in the title.
+- The dots button is named "More actions" (`menuLabel`).
+
+<PageNav />

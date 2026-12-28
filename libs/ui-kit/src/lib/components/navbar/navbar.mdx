@@ -79,6 +79,28 @@ The two brands render genuinely different bars, not two tints of one component:
 
 </BrandOnly>
 
+## Header navigation
+
+Untitled UI header navigation, on the same bar: top-tier links, a second tier, and a mobile menu. `links` and `subLinks` are additive; a bar without them renders as before.
+
+<DemoCard title="Header links" of={NavbarStories.HeaderLinks} snippets={navbarSnippets.HeaderLinks} hideCustom>
+
+`[links]` puts the top-tier links beside the title. The current one (`activeLink`) carries `aria-current="page"` and the item fill. A link with `href` is an `<a>`; without one it is a button, and `(linkClick)` tells you which.
+
+</DemoCard>
+
+<DemoCard title="Dual-tier header" of={NavbarStories.DualTierHeader} snippets={navbarSnippets.DualTierHeader} hideCustom>
+
+`[subLinks]` adds a second row under the bar for the pages of the current section. It is its own `<nav>`, named by `subnavLabel`.
+
+</DemoCard>
+
+<DemoCard title="Mobile menu" of={NavbarStories.HeaderMobileMenu} snippets={navbarSnippets.HeaderMobileMenu} hideCustom>
+
+Below 768px the links fold behind the menu button with the actions, one per row; the second tier scrolls sideways. Shown open; pick a phone in the viewport toolbar to see the folded layout.
+
+</DemoCard>
+
 ## API
 
 Inputs, outputs and their types, read from the component's own source.
@@ -100,6 +122,8 @@ Inputs, outputs and their types, read from the component's own source.
 
 - Renders as a `<nav>` landmark with `aria-label` (defaults to `"Main navigation"`, overridable via `ariaLabel`).
 - Both the menu-toggle and mobile-toggle buttons are native `<button>`s with `aria-label` (reflecting open/closed: "Expand/Collapse menu", "Open/Close menu") and `aria-expanded` bound to their respective open state — correctly announced by assistive tech.
+- With `subLinks` the page has two `<nav>` landmarks; `subnavLabel` names the second ("Sabha pages").
+- Header links are real links or buttons with `aria-current="page"` on the current one, so the current section is announced, not only shown.
 - Decorative SVG icons (chevron, hamburger dots, logo wrapper) carry `aria-hidden="true"`.
 - The logo `<img>` uses `title` (or the literal string `'Logo'` if no title is set) as its `alt` text — if a real product name isn't passed via `title`, screen readers will announce the generic word "Logo" rather than anything meaningful.
 

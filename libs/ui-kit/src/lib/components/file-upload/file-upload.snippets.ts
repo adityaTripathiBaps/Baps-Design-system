@@ -200,3 +200,137 @@ export function Example() {
 <baps-file-upload [disabled]="true" />`,
   },
 };
+
+/* ── Untitled UI: list items and constraints ──────────────────────────────
+ *
+ * baps-file-upload-item inputs become host classes:
+ *   variant="bar|fill" -> baps-file-upload-item--<variant>
+ *   [failed]="true"    -> baps-file-upload-item--failed
+ *   progress 100       -> baps-file-upload-item--complete
+ * The host is role="listitem"; put items in a role="list" element with the
+ * baps-file-upload-list class. No Custom tab for the list items: they compose
+ * baps-progressbar and baps-icon, whose markup Angular builds. */
+const ITEM_SETUP = `${setupFor('file-upload', false, '@org/ui-kit-react/styles')}
+
+import { BapsFileUploadItem } from '@org/ui-kit-react';`;
+
+const itemsSet = (name: string, variant: 'bar' | 'fill'): SnippetSet => {
+  const ngVariant = variant === 'fill' ? ' variant="fill"' : '';
+  const jsxVariant = variant === 'fill' ? ' variant="fill"' : '';
+  const jsx = `    <div role="list" className="baps-file-upload-list" style={{ maxWidth: '32rem' }}>
+      {files.map((file) => (
+        <BapsFileUploadItem
+          key={file.name}${jsxVariant}
+          name={file.name}
+          size={file.size}
+          progress={file.progress}
+          failed={file.failed}
+          onDelete={() => setFiles((all) => all.filter((f) => f !== file))}
+          onRetry={() => console.log('retry', file.name)}
+        />
+      ))}
+    </div>`;
+  const body = `  const [files, setFiles] = useState([
+    { name: 'Shibir-schedule.pdf', size: 204800, progress: 40, failed: false },
+    { name: 'Annakut-photo.jpg', size: 720896, progress: 100, failed: false },
+    { name: 'Volunteer-roster.xlsx', size: 1258291, progress: 0, failed: true },
+  ]);
+  return (
+${jsx}
+  );`;
+  return {
+    primeng: `<div role="list" class="baps-file-upload-list" style="max-width:32rem">
+  @for (file of files; track file.name) {
+    <baps-file-upload-item${ngVariant}
+      [name]="file.name"
+      [size]="file.size"
+      [progress]="file.progress"
+      [failed]="file.failed"
+      (deleted)="remove(file)"
+      (retried)="retry(file)"
+    />
+  }
+</div>`,
+    react: `'use client';
+
+import { useState } from 'react';
+${ITEM_SETUP}
+
+export function ${name}() {
+${body}
+}`,
+    next: `'use client';
+
+import { useState } from 'react';
+${ITEM_SETUP}
+
+export default function ${name}() {
+${body}
+}`,
+  };
+};
+
+const zoneSet = (name: string, ngAttrs: string, jsxProps: string): SnippetSet => {
+  const source = `${SETUP}
+
+export function ${name}() {
+  return (
+    <div style={{ maxWidth: 518 }}>
+      <BapsFileUpload
+${jsxProps}
+      />
+    </div>
+  );
+}`;
+  return {
+    primeng: `<div style="max-width:518px;">
+  <baps-file-upload
+${ngAttrs}
+  />
+</div>`,
+    react: source,
+    next: `'use client';\n\n${source.replace(`export function ${name}()`, `export default function ${name}()`)}`,
+  };
+};
+
+export const fileUploadUntitledSnippets: Record<string, SnippetSet> = {
+  ListItemProgressBar: itemsSet('ListItemProgressBar', 'bar'),
+  ListItemProgressFill: itemsSet('ListItemProgressFill', 'fill'),
+  AcceptImagesOnly: zoneSet(
+    'AcceptImagesOnly',
+    `    accept="image/*"
+    buttonLabel="Upload photo"
+    description="PNG, JPG or GIF images only"
+    (filesSelected)="onFiles($event)"
+    (filesRejected)="onRejected($event)"`,
+    `        accept="image/*"
+        buttonLabel="Upload photo"
+        description="PNG, JPG or GIF images only"
+        onFilesSelected={(files) => console.log(files)}
+        onFilesRejected={(files) => console.log('rejected', files)}`,
+  ),
+  MaxSizeLimit: zoneSet(
+    'MaxSizeLimit',
+    `    accept="image/png, image/jpeg"
+    buttonLabel="Upload poster"
+    description="PNG or JPG, max. 1 MB"
+    [maxFileSize]="1048576"
+    (filesSelected)="onFiles($event)"
+    (filesRejected)="onRejected($event)"`,
+    `        accept="image/png, image/jpeg"
+        buttonLabel="Upload poster"
+        description="PNG or JPG, max. 1 MB"
+        maxFileSize={1048576}
+        onFilesSelected={(files) => console.log(files)}
+        onFilesRejected={(files) => console.log('too big', files)}`,
+  ),
+  DisabledDropZone: zoneSet(
+    'DisabledDropZone',
+    `    [disabled]="true"
+    buttonLabel="Upload poster"
+    description="Uploads open after the event is approved"`,
+    `        disabled
+        buttonLabel="Upload poster"
+        description="Uploads open after the event is approved"`,
+  ),
+};

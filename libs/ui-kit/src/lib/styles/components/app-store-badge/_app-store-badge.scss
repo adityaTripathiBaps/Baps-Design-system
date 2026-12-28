@@ -1,0 +1,57 @@
+/* baps-app-store-badge — a link to an app's store listing.
+ *
+ * Untitled UI "Mobile app store badge" (zXcpCj6tGToI8RVYKsSZll, node
+ * 1303:2162): md 40px / lg 44px tall, the width follows each store's artwork
+ * (Google Play 135, App Store 120, Galaxy Store 147, AppGallery 133, F-Droid
+ * 112 at md; lg is the same art at 1.1x, as Untitled draws it).
+ *
+ * Token exception (third-party art): every colour inside the badge is the
+ * store's own and lives in the SVG in app-store-badges.ts; nothing here may
+ * recolour it, and it does not follow the BAPS brand or dark mode. The only
+ * kit colour is the keyboard focus outline, which is the BAPS primary.
+ */
+baps-app-store-badge {
+  --baps-app-store-badge-height: 2.5rem;
+  --baps-app-store-badge-focus: var(--color-mybky-primary-default, #5f78b8);
+
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+baps-app-store-badge.baps-app-store-badge--lg {
+  --baps-app-store-badge-height: 2.75rem;
+}
+
+:is(baps-app-store-badge.baps-sampark, .baps-ds-sampark baps-app-store-badge) {
+  --baps-app-store-badge-focus: var(--color-sampark-primary-default, #c96868);
+}
+
+.baps-dark baps-app-store-badge {
+  --baps-app-store-badge-focus: var(--color-mybky-dark-primary-default, #9fadd9);
+}
+
+.baps-dark :is(baps-app-store-badge.baps-sampark, .baps-ds-sampark baps-app-store-badge) {
+  --baps-app-store-badge-focus: var(--color-sampark-dark-primary-default, #d48787);
+}
+
+baps-app-store-badge .baps-app-store-badge__link {
+  display: inline-flex;
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  line-height: 0;
+}
+
+baps-app-store-badge .baps-app-store-badge__link:focus-visible {
+  outline: 2px solid var(--baps-app-store-badge-focus);
+  outline-offset: 2px;
+}
+
+baps-app-store-badge .baps-app-store-badge__art {
+  display: inline-flex;
+}
+
+/* The art keeps its own aspect ratio: height is the size step, width auto. */
+baps-app-store-badge .baps-app-store-badge__art svg {
+  display: block;
+  width: auto;
+  height: var(--baps-app-store-badge-height);
+}

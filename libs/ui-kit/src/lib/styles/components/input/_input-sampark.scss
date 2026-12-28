@@ -534,6 +534,11 @@
   padding: 0.75rem 1rem !important;
 }
 
+/* Size sm (Untitled textarea sm), restated for the same specificity reason. */
+:is(.baps-ds-sampark textarea.p-textarea, .baps-sampark textarea.p-textarea, textarea.p-textarea.baps-sampark):is(.p-textarea-sm, .p-inputtext-sm) {
+  padding: var(--space-2) var(--space-3) !important;
+}
+
 /* Textarea state rules stay 1px like the input (base thickens to 1.5px) */
 :is(.baps-ds-sampark textarea.p-textarea, .baps-sampark textarea.p-textarea, textarea.p-textarea.baps-sampark):hover#{input.$input-enabled}#{input.$input-valid}:not(
     .p-inputtext-warning

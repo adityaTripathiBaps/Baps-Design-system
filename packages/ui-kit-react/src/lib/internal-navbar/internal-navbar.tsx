@@ -11,6 +11,7 @@ import {
   useState,
 } from 'react';
 import { BapsIcon, type BapsIconName } from '../icon/icon.js';
+import { BapsTooltip } from '../tooltip/tooltip.js';
 
 export interface InternalNavItem {
   label: string;
@@ -20,6 +21,8 @@ export interface InternalNavItem {
   command?: () => void;
   disabled?: boolean;
   separator?: boolean;
+  /** A subheading row: the label as small muted text, not a button. Hidden in collapsed rails. */
+  heading?: boolean;
   badge?: ReactNode;
   notification?: boolean;
   children?: InternalNavItem[];
@@ -40,6 +43,10 @@ export type BapsInternalNavbarProps = Omit<HTMLAttributes<HTMLElement>, 'title'>
   /** Sampark rail only: the live SPM Portal geometry, an 80px rail (72px
    *  tile, 4px padding) that fills its column, instead of Figma's 104px frame. */
   compact?: boolean;
+  /** Slim rail: label tooltips on the generic (MyBKY) icon-only rail. Opt-in. */
+  tooltips?: boolean;
+  /** Inside a mobile drawer: fill it and keep labels below 768px. Opt-in. */
+  drawer?: boolean;
   ariaLabel?: string;
   brand?: BapsInternalNavbarBrand;
   onItemClick?: (item: InternalNavItem) => void;
@@ -57,6 +64,8 @@ export function BapsInternalNavbar({
   title,
   collapsed = false,
   compact = false,
+  tooltips = false,
+  drawer = false,
   ariaLabel,
   brand = 'mybky',
   onItemClick,
@@ -152,6 +161,16 @@ export function BapsInternalNavbar({
     if (onItemClick) onItemClick(item);
   };
 
+  const slimTooltips = tooltips && collapsed && brand !== 'sampark';
+  const withTooltip = (label: string, button: ReactElement): ReactElement =>
+    slimTooltips ? (
+      <BapsTooltip content={label} tooltipPosition="right" brand={brand}>
+        {button}
+      </BapsTooltip>
+    ) : (
+      button
+    );
+
   const content = (
     <nav
       className={joinClassNames(
@@ -174,6 +193,13 @@ export function BapsInternalNavbar({
           if (item.separator) {
             return <li key={`sep-${index}`} className="baps-internal-nav__separator" />;
           }
+          if (item.heading) {
+            return collapsed ? null : (
+              <li key={`heading-${index}`} className="baps-internal-nav__heading">
+                {item.label}
+              </li>
+            );
+          }
 
           const key = item.label ? `${item.label}-${index}` : `item-${index}`;
 
@@ -189,6 +215,7 @@ export function BapsInternalNavbar({
               data-level={row.level || undefined}
               aria-level={hasNesting ? row.level + 1 : undefined}
             >
+              {withTooltip(item.label,
               <button
                 className="baps-internal-nav__link"
                 disabled={item.disabled}
@@ -248,7 +275,7 @@ export function BapsInternalNavbar({
                 {item.notification && collapsed && (
                   <span className="baps-internal-nav__status-dot" aria-hidden="true" />
                 )}
-              </button>
+              </button>)}
               {flyoutItem === item && (
                 <ul className="baps-internal-nav__flyout" role="menu" aria-label={item.label}>
                   {item.children?.map((child, ci) => (
@@ -294,6 +321,7 @@ export function BapsInternalNavbar({
       className: joinClassNames(
         brand === 'sampark' && 'baps-sampark',
         compact && 'baps-internal-navbar-compact',
+        drawer && 'baps-internal-navbar-drawer',
       ),
     },
     content

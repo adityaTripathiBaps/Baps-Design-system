@@ -9,6 +9,12 @@ import {
 export type BapsNavbarBrand = 'mybky' | 'sampark';
 export type BapsNavbarTopbarTheme = 'indigo' | 'light';
 
+/** A header link: with href an <a>, without a <button> you handle in onLinkClick. */
+export interface BapsNavbarLink {
+  label: string;
+  href?: string;
+}
+
 export type BapsNavbarProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   logo?: string;
   title?: ReactNode;
@@ -25,6 +31,14 @@ export type BapsNavbarProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   onMenuToggle?: (open: boolean) => void;
   mobileMenuOpen?: boolean;
   onMobileMenuToggle?: (open: boolean) => void;
+  /** Top-tier links beside the logo; stacked in the mobile menu. */
+  links?: BapsNavbarLink[];
+  activeLink?: string;
+  /** Second-tier links: a row under the bar, its own <nav>. */
+  subLinks?: BapsNavbarLink[];
+  activeSubLink?: string;
+  subnavLabel?: string;
+  onLinkClick?: (link: BapsNavbarLink) => void;
   start?: ReactNode;
   center?: ReactNode;
   end?: ReactNode;
@@ -49,6 +63,12 @@ export function BapsNavbar({
   onMenuToggle,
   mobileMenuOpen = false,
   onMobileMenuToggle,
+  links = [],
+  activeLink,
+  subLinks = [],
+  activeSubLink,
+  subnavLabel = 'Section navigation',
+  onLinkClick,
   start,
   center,
   end,
@@ -57,7 +77,34 @@ export function BapsNavbar({
   ref,
   ...nativeProps
 }: BapsNavbarProps): ReactElement {
+  const linkList = (list: BapsNavbarLink[], active?: string) => (
+    <ul className="baps-navbar__links">
+      {list.map((link) => {
+        const current = link.label === active;
+        const props = {
+          className: joinClassNames('baps-navbar__link', current && 'baps-navbar__link--current'),
+          'aria-current': current ? ('page' as const) : undefined,
+          onClick: () => onLinkClick?.(link),
+        };
+        return (
+          <li key={link.label}>
+            {link.href ? (
+              <a href={link.href} {...props}>
+                {link.label}
+              </a>
+            ) : (
+              <button type="button" {...props}>
+                {link.label}
+              </button>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+
   const content = (
+    <>
     <nav
       className={joinClassNames(
         'baps-navbar',
@@ -100,7 +147,10 @@ export function BapsNavbar({
         )}
       </div>
 
-      <div className="baps-navbar__center">{center}</div>
+      <div className="baps-navbar__center">
+        {links.length > 0 && linkList(links, activeLink)}
+        {center}
+      </div>
 
       <div className="baps-navbar__end">
         {end}
@@ -132,6 +182,12 @@ export function BapsNavbar({
         </svg>
       </button>
     </nav>
+    {subLinks.length > 0 && (
+      <nav className="baps-navbar__subnav" aria-label={subnavLabel}>
+        {linkList(subLinks, activeSubLink)}
+      </nav>
+    )}
+    </>
   );
 
   return createElement(
@@ -146,6 +202,7 @@ export function BapsNavbar({
         mobileMenuOpen && 'baps-navbar-mobile-open',
         fixed && 'baps-navbar-fixed',
         menuButton === 'mobile' && 'baps-navbar-menu-mobile-only',
+        links.length > 0 && 'baps-navbar-has-links',
       ),
     },
     content

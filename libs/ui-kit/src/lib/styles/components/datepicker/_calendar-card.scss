@@ -1,0 +1,270 @@
+/* baps-calendar-card — a BAPS calendar in a card with a Cancel / Apply footer.
+ *
+ * Shell geometry after Untitled UI "Calendar card" / "Range calendar card"
+ * (untitleduico/react date-picker sources): 16px radius, 1px ring, shadow-xl;
+ * body 20px 24px; footer 16px with a 1px top rule and 12px gaps; range months
+ * split by a 1px rule; presets sidebar 152px wide, 12px padding, 2px gaps,
+ * items 8px 12px, 6px radius, 14px medium. Every colour is a BAPS token.
+ *
+ * The calendar grid inside is baps-datepicker's own skin, untouched (BAPS
+ * cell sizes do not change); only its inline-panel frame is removed so the
+ * card is the one frame.
+ *
+ * No token: 16px radius (calc of the brand md radius), 152px preset column
+ * (calc of space-1), the 768px breakpoint (Untitled md) (a media query cannot
+ * read a custom property).
+ */
+baps-calendar-card {
+  --calcard-bg: var(--color-mybky-surface-card);
+  --calcard-border: var(--color-mybky-border-default);
+  --calcard-shadow: var(--shadow-mybky-xl);
+  --calcard-radius: calc(var(--radius-mybky-md) * 2);
+  --calcard-field-radius: var(--radius-mybky-md);
+  --calcard-text: var(--color-mybky-text-primary);
+  --calcard-text-secondary: var(--color-mybky-text-secondary);
+  --calcard-muted: var(--color-mybky-text-muted);
+  --calcard-hover: var(--color-mybky-mono-100);
+  --calcard-active: var(--color-mybky-blue-50);
+  --calcard-focus: var(--color-mybky-primary-default);
+
+  display: inline-block;
+  max-width: 100%;
+  color: var(--calcard-text);
+}
+
+:is(baps-calendar-card.baps-sampark, .baps-ds-sampark baps-calendar-card) {
+  --calcard-bg: var(--color-sampark-surface-card);
+  --calcard-border: var(--color-sampark-border-default);
+  --calcard-shadow: var(--shadow-sampark-xl);
+  --calcard-radius: calc(var(--radius-sampark-md) * 2);
+  --calcard-field-radius: var(--radius-sampark-default);
+  --calcard-text: var(--color-sampark-text-primary);
+  --calcard-text-secondary: var(--color-sampark-text-secondary);
+  --calcard-muted: var(--color-sampark-text-muted);
+  --calcard-hover: var(--color-sampark-mono-20);
+  --calcard-active: var(--color-sampark-primary-10);
+  --calcard-focus: var(--color-sampark-primary-default);
+}
+
+baps-calendar-card .baps-calendar-card__panel {
+  display: flex;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--calcard-border);
+  border-radius: var(--calcard-radius);
+  background: var(--calcard-bg);
+  box-shadow: var(--calcard-shadow);
+}
+
+baps-calendar-card .baps-calendar-card__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+baps-calendar-card .baps-calendar-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+}
+
+/* ── Presets: a sidebar from 768px, a wrapping row above the calendar below ── */
+baps-calendar-card.baps-calendar-card--range .baps-calendar-card__panel {
+  flex-direction: column;
+}
+
+baps-calendar-card .baps-calendar-card__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5);
+  flex: none;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--calcard-border);
+}
+
+@media (min-width: 48rem) {
+  baps-calendar-card.baps-calendar-card--range .baps-calendar-card__panel {
+    flex-direction: row;
+  }
+
+  baps-calendar-card .baps-calendar-card__presets {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: calc(var(--space-1) * 38);
+    border-right: 1px solid var(--calcard-border);
+    border-bottom: 0;
+  }
+}
+
+baps-calendar-card .baps-calendar-card__preset {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-mybky-sm);
+  background: transparent;
+  color: var(--calcard-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+baps-calendar-card .baps-calendar-card__preset:hover {
+  background: var(--calcard-hover);
+  color: var(--calcard-text);
+}
+
+baps-calendar-card .baps-calendar-card__preset--active,
+baps-calendar-card .baps-calendar-card__preset--active:hover {
+  background: var(--calcard-active);
+  color: var(--calcard-text);
+}
+
+baps-calendar-card .baps-calendar-card__preset:focus-visible,
+baps-calendar-card .baps-calendar-card__input:focus-visible {
+  outline: 2px solid var(--calcard-focus);
+  outline-offset: 2px;
+}
+
+/* ── Date / time fields ── */
+baps-calendar-card .baps-calendar-card__fields {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+baps-calendar-card .baps-calendar-card__fields--range {
+  display: none;
+  gap: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  baps-calendar-card .baps-calendar-card__fields--range {
+    display: flex;
+  }
+}
+
+baps-calendar-card .baps-calendar-card__input {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  height: var(--space-10);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--calcard-border);
+  border-radius: var(--calcard-field-radius);
+  background: var(--calcard-bg);
+  color: var(--calcard-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
+baps-calendar-card .baps-calendar-card__fields--range .baps-calendar-card__input {
+  flex: none;
+  width: calc(var(--space-16) * 2);
+}
+
+baps-calendar-card .baps-calendar-card__dash {
+  color: var(--calcard-muted);
+  font-size: var(--font-size-md);
+}
+
+/* ── Footer ── */
+baps-calendar-card .baps-calendar-card__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-top: 1px solid var(--calcard-border);
+}
+
+/* Single: Cancel and Apply split the footer. Range: side by side at the end
+   from 768px, split below it. */
+baps-calendar-card .baps-calendar-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+baps-calendar-card .baps-calendar-card__actions baps-button,
+baps-calendar-card .baps-calendar-card__actions .p-button {
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  baps-calendar-card.baps-calendar-card--range .baps-calendar-card__actions {
+    display: flex;
+    width: auto;
+  }
+}
+
+/* ── The calendar: one frame, the card's ──
+   The kit skin frames an inline panel with !important (_select.scss
+   "p-datepicker .p-datepicker-panel-inline", the Sampark padding rule), so
+   removing that frame needs !important too, one class deeper. */
+baps-calendar-card .baps-calendar-card__calendar .p-datepicker-panel-inline {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+/* Range: Untitled splits the two months with a rule, 24px each side. */
+baps-calendar-card .baps-calendar-card__calendar .p-datepicker-calendar-container {
+  gap: var(--space-6) !important;
+}
+
+baps-calendar-card .baps-calendar-card__calendar .p-datepicker-calendar-container > * + * {
+  padding-left: var(--space-6) !important;
+  border-left: 1px solid var(--calcard-border) !important;
+}
+
+/* ── In a popover (the dropdown pickers): the card is the panel ── */
+.p-popover.baps-calendar-card-popover {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.p-popover.baps-calendar-card-popover .p-popover-content {
+  padding: 0;
+}
+
+.p-popover.baps-calendar-card-popover::before,
+.p-popover.baps-calendar-card-popover::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  baps-calendar-card .baps-calendar-card__preset {
+    transition: none;
+  }
+}
+
+/* ── Dark ── */
+.baps-dark baps-calendar-card {
+  --calcard-bg: var(--color-mybky-dark-surface-card);
+  --calcard-border: var(--color-mybky-dark-border-divider);
+  --calcard-text: var(--color-mybky-dark-text-primary);
+  --calcard-text-secondary: var(--color-mybky-dark-text-secondary);
+  --calcard-muted: var(--color-mybky-dark-text-muted);
+  --calcard-hover: var(--color-mybky-dark-surface-hover);
+  --calcard-active: var(--color-mybky-dark-surface-hover);
+  --calcard-focus: var(--color-mybky-dark-primary-default);
+
+  color-scheme: dark;
+}
+
+.baps-dark :is(baps-calendar-card.baps-sampark, .baps-ds-sampark baps-calendar-card) {
+  --calcard-bg: var(--color-sampark-dark-surface-card);
+  --calcard-border: var(--color-sampark-dark-border-divider);
+  --calcard-text: var(--color-sampark-dark-text-primary);
+  --calcard-text-secondary: var(--color-sampark-dark-text-secondary);
+  --calcard-muted: var(--color-sampark-dark-text-muted);
+  --calcard-hover: var(--color-sampark-dark-surface-hover);
+  --calcard-active: var(--color-sampark-dark-surface-hover);
+  --calcard-focus: var(--color-sampark-dark-primary-default);
+}

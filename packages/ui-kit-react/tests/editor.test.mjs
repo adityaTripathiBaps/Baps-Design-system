@@ -22,3 +22,17 @@ test('BapsEditor renders PrimeNG Editor structure with the kit toolbar and count
   assert.ok(!compact.includes('Strikethrough'));
   assert.ok(!compact.includes('baps-editor__count'), 'no count without maxLength');
 });
+
+test('BapsEditor Untitled options: size, floating, advanced bar and limit hint', async () => {
+  const { editorLimitHint, bubbleButtonOn, BAPS_EDITOR_BUBBLE_BUTTONS } = await import('../dist/index.js');
+  const html = renderToStaticMarkup(
+    h(BapsEditor, { ariaLabel: 'Sabha notes', size: 'md', floatingToolbar: true, toolbar: 'advanced', characterLimit: 120 }),
+  );
+  assert.match(html, /^<baps-editor class="baps-editor baps-editor--md baps-editor--floating baps-editor--overlay">/);
+  assert.match(html, /<select class="ql-font" aria-label="Font"><\/select>/);
+  assert.ok(html.indexOf('aria-label="Link"') < html.indexOf('aria-label="Attach file"'));
+  assert.ok(html.includes('aria-label="Insert image"'));
+  assert.match(html, /<span class="baps-editor__hint" aria-live="polite">120 characters left<\/span>/);
+  assert.equal(editorLimitHint(10, 16), '6 characters over the limit');
+  assert.equal(bubbleButtonOn(BAPS_EDITOR_BUBBLE_BUTTONS[3], {}), true, 'align left = no align format');
+});

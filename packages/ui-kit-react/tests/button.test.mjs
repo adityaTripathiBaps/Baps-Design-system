@@ -77,3 +77,20 @@ test('BapsButton ignores outlined on ghost and link, which have no fill', () => 
     assert.doesNotMatch(html, /baps-button--outlined/);
   }
 });
+
+test('BapsButton link and ghost take secondary ("Link gray") and danger', () => {
+  const cls = (props) => BapsButton({ label: 'Remove', ...props }).props.className;
+  assert.match(cls({ variant: 'link' }), /\bbaps-button--link\b/);
+  assert.doesNotMatch(cls({ variant: 'link' }), /baps-button--link-/);
+  assert.match(cls({ variant: 'link', severity: 'secondary' }), /\bbaps-button--link baps-button--link-secondary\b/);
+  assert.match(cls({ variant: 'link', severity: 'danger', brand: 'sampark' }), /\bbaps-button--link-danger\b/);
+  assert.match(cls({ variant: 'ghost', severity: 'danger' }), /\bbaps-button--ghost-danger\b/);
+  assert.match(cls({ variant: 'ghost', severity: 'secondary' }), /\bbaps-button--ghost-secondary\b/);
+});
+
+test('BapsButton dot adds the dot class and passes aria-pressed through', () => {
+  const element = BapsButton({ label: 'Live', dot: true, 'aria-pressed': true });
+  assert.match(element.props.className, /\bbaps-button--dot\b/);
+  assert.equal(element.props['aria-pressed'], true);
+  assert.doesNotMatch(BapsButton({ label: 'Live' }).props.className, /baps-button--dot/);
+});

@@ -4,6 +4,9 @@ import { moduleMetadata } from '@storybook/angular';
 import { FormsModule } from '@angular/forms';
 import { BapsDatepicker } from './datepicker.component';
 import { SharedModule } from 'primeng/api';
+import { BapsCalendarCard } from './calendar-card.component';
+import { BapsPopover } from '../popover/popover.component';
+import { BapsButton } from '../button/button.component';
 
 /**
  * DatePicker — Figma file xc0L2xnREMgjyb5XcKyLIz:
@@ -330,6 +333,110 @@ export const CustomInputIcon: StoryObj<BapsDatepicker> = {
           <i class="pi pi-calendar-plus" style="cursor: pointer" (click)="clickCallBack($event)"></i>
         </ng-template>
       </baps-datepicker>
+    `,
+  }),
+};
+
+/* ══════════════════════════════════════════════════════════════════════
+   Untitled UI date pickers (untitleduico/react application/date-picker).
+   Calendar and Range calendar map to Default and Range above; the rest use
+   baps-calendar-card, alone or in a baps-popover for the dropdown pickers.
+   ══════════════════════════════════════════════════════════════════════ */
+
+const cardModules = moduleMetadata({ imports: [BapsCalendarCard, BapsPopover, BapsButton] });
+const fmt = (d: Date | null | undefined) =>
+  d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const fmtTime = (d: Date | null | undefined) =>
+  d ? `${fmt(d)}, ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}` : '';
+const fmtRange = (r: [Date | null, Date | null] | null) =>
+  r && r[0] ? `${fmt(r[0])} – ${fmt(r[1]) || '…'}` : '';
+
+/**
+ * Untitled "Date picker": a secondary button opens the calendar card; the
+ * pick is a draft until Apply, which sets the button label.
+ */
+export const DatePicker: StoryObj<BapsDatepicker> = {
+  decorators: [cardModules],
+  render: (args) => ({
+    props: { brand: args.brand, value: new Date(2026, 10, 8), fmt },
+    template: `
+      <div style="min-height:34rem">
+        <baps-button [brand]="brand" severity="secondary" [outlined]="true" icon="pi pi-calendar"
+          [label]="fmt(value) || 'Select date'" (click)="pop.toggle($event)" />
+        <baps-popover #pop [brand]="brand" styleClass="baps-calendar-card-popover" ariaLabel="Date picker">
+          <baps-calendar-card [brand]="brand" ariaLabel="Shibir date" [value]="value"
+            (apply)="value = $event; pop.hide()" (cancel)="pop.hide()" />
+        </baps-popover>
+      </div>
+    `,
+  }),
+};
+
+/** Untitled "Date time picker": the same card with a time field; Apply carries the time. */
+export const DateTimePicker: StoryObj<BapsDatepicker> = {
+  decorators: [cardModules],
+  render: (args) => ({
+    props: { brand: args.brand, value: new Date(2026, 10, 8, 18, 30), fmtTime },
+    template: `
+      <div style="min-height:34rem">
+        <baps-button [brand]="brand" severity="secondary" [outlined]="true" icon="pi pi-calendar"
+          [label]="fmtTime(value) || 'Select date and time'" (click)="pop.toggle($event)" />
+        <baps-popover #pop [brand]="brand" styleClass="baps-calendar-card-popover" ariaLabel="Date and time picker">
+          <baps-calendar-card [brand]="brand" ariaLabel="Sabha start" [showTime]="true" [value]="value"
+            (apply)="value = $event; pop.hide()" (cancel)="pop.hide()" />
+        </baps-popover>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Untitled "Date range picker with presets": two months from 768px, the
+ * nine presets (a sidebar from 768px, a row below), start and end fields in the footer.
+ */
+export const DateRangePicker: StoryObj<BapsDatepicker> = {
+  decorators: [cardModules],
+  render: (args) => ({
+    props: { brand: args.brand, value: [new Date(2026, 9, 20), new Date(2026, 10, 3)], fmtRange, today: new Date(2026, 10, 8) },
+    template: `
+      <div style="min-height:36rem">
+        <baps-button [brand]="brand" severity="secondary" [outlined]="true" icon="pi pi-calendar"
+          [label]="fmtRange(value) || 'Select dates'" (click)="pop.toggle($event)" />
+        <baps-popover #pop [brand]="brand" styleClass="baps-calendar-card-popover" ariaLabel="Date range picker">
+          <baps-calendar-card [brand]="brand" selectionMode="range" [showPresets]="true" [today]="today"
+            ariaLabel="Report period" [value]="value" (apply)="value = $event; pop.hide()" (cancel)="pop.hide()" />
+        </baps-popover>
+      </div>
+    `,
+  }),
+};
+
+/** Untitled "Calendar card": the single card on the page. */
+export const CalendarCard: StoryObj<BapsDatepicker> = {
+  decorators: [cardModules],
+  render: (args) => ({
+    props: { brand: args.brand, value: new Date(2026, 10, 8), applied: '', fmt },
+    template: `
+      <div style="display:grid; gap:var(--space-3); justify-items:start">
+        <baps-calendar-card [brand]="brand" ariaLabel="Mandir visit" [value]="value"
+          (apply)="applied = 'Applied ' + fmt($event)" (cancel)="applied = 'Cancelled'" />
+        <span aria-live="polite">{{ applied }}</span>
+      </div>
+    `,
+  }),
+};
+
+/** Untitled "Range calendar card": two months from 768px, one below. */
+export const RangeCalendarCard: StoryObj<BapsDatepicker> = {
+  decorators: [cardModules],
+  render: (args) => ({
+    props: { brand: args.brand, value: [new Date(2026, 9, 20), new Date(2026, 10, 3)], applied: '', fmtRange },
+    template: `
+      <div style="display:grid; gap:var(--space-3); justify-items:start">
+        <baps-calendar-card [brand]="brand" selectionMode="range" ariaLabel="Shibir dates" [value]="value"
+          (apply)="applied = 'Applied ' + fmtRange($event)" (cancel)="applied = 'Cancelled'" />
+        <span aria-live="polite">{{ applied }}</span>
+      </div>
     `,
   }),
 };

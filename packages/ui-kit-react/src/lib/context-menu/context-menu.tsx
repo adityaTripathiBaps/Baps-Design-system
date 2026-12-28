@@ -4,6 +4,7 @@ import {
   createElement,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
   type CSSProperties,
   type ReactElement,
@@ -17,10 +18,62 @@ import {
   useMenuPopup,
   useMenuTree,
   type BapsMenuTreeItem,
+  type MenuItemAttrs,
 } from '../internal/menu-tree.js';
+import { hasRichMenuRows, menuRowClass, MenuRowParts, type BapsMenuRowFields } from '../menu/menu-row.js';
 import { useBreakpoint } from '../tiered-menu/tiered-menu.js';
 
-type PointerLike = { pageX: number; pageY: number; preventDefault?: () => void; stopPropagation?: () => void };
+/**
+ * A context-menu item: the tiered-menu item plus the Untitled fields.
+ * `checked` (true or false) makes the row selectable; it is then announced
+ * as menuitemcheckbox, or menuitemradio with `selectionIndicator: 'radio'`.
+ * Toggle `checked` in `command`. `sectionHeader` is a heading row that focus
+ * skips.
+ */
+export interface BapsContextMenuItem extends Omit<BapsMenuTreeItem, 'items'>, BapsMenuRowFields {
+  items?: BapsContextMenuItem[];
+}
+
+/** Header rows become disabled so the keyboard model skips them, as in Angular. */
+export function markHeaders(items: BapsContextMenuItem[]): BapsContextMenuItem[] {
+  let changed = false;
+  const out = items.map((item) => {
+    if (item.sectionHeader && !item.disabled) {
+      changed = true;
+      return { ...item, disabled: true };
+    }
+    if (item.items) {
+      const kids = markHeaders(item.items);
+      if (kids !== item.items) {
+        changed = true;
+        return { ...item, items: kids };
+      }
+    }
+    return item;
+  });
+  return changed ? out : items;
+}
+
+/** The checkable roles and the presentational heading Angular sets through pt. */
+export function contextMenuItemAttrs(item: BapsContextMenuItem): MenuItemAttrs {
+  if (item.sectionHeader) {
+    return { role: 'presentation', 'aria-label': undefined, 'aria-disabled': undefined };
+  }
+  if (item.checked === undefined) return {};
+  return {
+    role: item.selectionIndicator === 'radio' ? 'menuitemradio' : 'menuitemcheckbox',
+    'aria-checked': item.checked ? 'true' : 'false',
+  };
+}
+
+type PointerLike = {
+  pageX: number;
+  pageY: number;
+  preventDefault?: () => void;
+  stopPropagation?: () => void;
+  /** Where focus returns on Escape (the keyboard-opened target). */
+  currentTarget?: EventTarget | null;
+};
 
 export interface BapsContextMenuRef {
   /** Open at the pointer of `event` (for example a table row's contextmenu). */
@@ -30,7 +83,12 @@ export interface BapsContextMenuRef {
 }
 
 export interface BapsContextMenuProps {
-  model?: BapsMenuTreeItem[];
+  /**
+   * Menu items; an item with `items` opens a submenu. Items with `shortcut`,
+   * `checked` + `selectionIndicator`, `description`, `avatarUrl` / `imageUrl`
+   * or `sectionHeader` are drawn with the kit's rich row (Untitled "Advanced").
+   */
+  model?: BapsContextMenuItem[];
   /** The element whose right-click opens the menu. */
   target?: RefObject<HTMLElement | null> | HTMLElement | null;
   /** Open on right-click anywhere in the document instead of on `target`. */
@@ -82,9 +140,12 @@ export function BapsContextMenu({
   ref,
 }: BapsContextMenuProps): ReactElement {
   const mobile = useBreakpoint(breakpoint);
+  const rich = hasRichMenuRows(model);
+  // Memoised: useMenuTree resets its state whenever the model identity changes.
+  const items = useMemo(() => markHeaders(model), [model]);
   let pop: ReturnType<typeof useMenuPopup> | null = null;
   const tree = useMenuTree({
-    model,
+    model: items,
     stacked: mobile,
     onHide: (restoreFocus) => pop?.close(restoreFocus),
   });
@@ -117,12 +178,23 @@ export function BapsContextMenu({
       timer = setTimeout(() => openRef.current({ pageX: t.pageX, pageY: t.pageY }), pressDelay);
     };
     const cancel = () => clearTimeout(timer);
+    // Untitled keyboard open, as baps-context-menu: Shift+F10 or Ctrl+Enter
+    // on a focusable target opens the menu at its bottom-left corner.
+    const onKeyDown = (e: Event) => {
+      const k = e as KeyboardEvent;
+      if (global || !(el instanceof HTMLElement)) return;
+      if (!((k.shiftKey && k.key === 'F10') || (k.ctrlKey && k.key === 'Enter'))) return;
+      const rect = el.getBoundingClientRect();
+      openRef.current({ pageX: rect.left + window.scrollX, pageY: rect.bottom + window.scrollY, preventDefault: () => k.preventDefault(), currentTarget: el });
+    };
+    el.addEventListener('keydown', onKeyDown);
     el.addEventListener(triggerEvent, onTrigger);
     el.addEventListener('touchstart', onTouchStart, { passive: true });
     el.addEventListener('touchend', cancel);
     el.addEventListener('touchmove', cancel);
     return () => {
       cancel();
+      el.removeEventListener('keydown', onKeyDown);
       el.removeEventListener(triggerEvent, onTrigger);
       el.removeEventListener('touchstart', onTouchStart);
       el.removeEventListener('touchend', cancel);
@@ -151,11 +223,21 @@ export function BapsContextMenu({
         root
         ariaLabel={ariaLabel}
         ariaLabelledBy={ariaLabelledBy}
-        renderItem={item}
+        renderItem={item ?? (rich ? renderRichRow : undefined)}
         submenuIcon={submenuIcon}
+        itemAttrs={rich ? contextMenuItemAttrs : undefined}
       />
     </div>
   ) : null;
 
   return createElement('baps-context-menu', null, menu && portal ? createPortal(menu, portal) : null);
+}
+
+/** The rich row, the same link markup as Angular's a[bapsMenuRow]. */
+function renderRichRow(item: BapsContextMenuItem, { hasSubmenu }: { hasSubmenu: boolean }): ReactNode {
+  return (
+    <a href={item.url} target={item.target} className={menuRowClass(item, 'p-contextmenu')} tabIndex={-1}>
+      <MenuRowParts item={item} prefix="p-contextmenu" hasSubmenu={hasSubmenu} />
+    </a>
+  );
 }

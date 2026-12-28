@@ -96,9 +96,26 @@ export const progressBarSnippets: Record<string, SnippetSet> = {
       '<BapsProgressBar value={82} aria-label="82 percent complete" />',
     ),
   },
-  // Angular only: the React BapsProgressBar has no labelLayout yet.
   LabelLayouts: {
     primeng: `<baps-progressbar labelLayout="compact" [value]="40" ariaLabel="Profile completion" />
 <baps-progressbar labelLayout="detailed" [value]="40" label="40% uploaded..." ariaLabel="Upload progress" />`,
+    ...examples(
+      'ProgressLabelLayouts',
+      `<>
+      <BapsProgressBar labelLayout="compact" value={40} aria-label="Profile completion" />
+      <BapsProgressBar labelLayout="detailed" value={40} label="40% uploaded..." aria-label="Upload progress" />
+    </>`,
+    ),
+  },
+  FloatingLabels: {
+    primeng: `<baps-progressbar labelLayout="top-floating" [value]="40" ariaLabel="Diwali registrations" />
+<baps-progressbar labelLayout="bottom-floating" [value]="40" ariaLabel="Diwali registrations" />`,
+    ...examples(
+      'FloatingProgressLabels',
+      `<>
+      <BapsProgressBar labelLayout="top-floating" value={40} aria-label="Diwali registrations" />
+      <BapsProgressBar labelLayout="bottom-floating" value={40} aria-label="Diwali registrations" />
+    </>`,
+    ),
   },
 };

@@ -395,7 +395,19 @@ export interface MenuSubProps {
   rootSubmenuIcon?: string | undefined;
   renderItem?: ((item: BapsMenuTreeItem, ctx: { hasSubmenu: boolean }) => ReactNode) | undefined;
   submenuIcon?: ReactNode | undefined;
+  /**
+   * Per-item attribute overrides for the li, applied last (ContextMenu's
+   * checkable roles and heading rows). An undefined value removes one.
+   */
+  itemAttrs?: ((item: BapsMenuTreeItem) => MenuItemAttrs) | undefined;
 }
+
+export type MenuItemAttrs = {
+  role?: string | undefined;
+  'aria-checked'?: 'true' | 'false' | undefined;
+  'aria-label'?: string | undefined;
+  'aria-disabled'?: boolean | undefined;
+};
 
 /** One list level, with PrimeNG's markup: ul[role=menu] > li[role=menuitem] > div.item-content > a.item-link. */
 export function MenuSub({
@@ -413,6 +425,7 @@ export function MenuSub({
   rootSubmenuIcon,
   renderItem,
   submenuIcon,
+  itemAttrs,
 }: MenuSubProps): ReactElement {
   const subRef = useRef<HTMLUListElement>(null);
   // nestedPosition: open to the side, flip to the other side when it would
@@ -475,6 +488,7 @@ export function MenuSub({
             aria-setsize={setSize}
             aria-posinset={index + 1 - items.slice(0, index).filter((q) => q.item.visible !== false && q.item.separator).length}
             style={p.item.style}
+            {...itemAttrs?.(p.item)}
             className={[
               c('item'),
               active && c('item-active'),
@@ -516,6 +530,7 @@ export function MenuSub({
                 parentLabelId={prefix === 'menubar' ? `${tree.itemId(p)}_label` : undefined}
                 renderItem={renderItem}
                 submenuIcon={submenuIcon}
+                itemAttrs={itemAttrs}
               />
             )}
           </li>

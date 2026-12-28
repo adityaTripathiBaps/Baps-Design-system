@@ -16,6 +16,9 @@ const meta: Meta<BapsBreadcrumb> = {
   argTypes: {
     brand: { control: 'inline-radio', options: [undefined, 'mybky', 'sampark'] },
     styleClass: { control: 'text' },
+    type: { control: 'inline-radio', options: [undefined, 'text', 'text-line', 'button'] },
+    divider: { control: 'inline-radio', options: ['chevron', 'slash'] },
+    maxVisibleItems: { control: 'number' },
   },
   component: BapsBreadcrumb,
   parameters: {
@@ -57,5 +60,124 @@ export const Example: StoryObj<BapsBreadcrumb> = {
       model: [{ label: 'Events', url: '#' }, { label: 'Yuva shibir 2026', url: '#' }, { label: 'Registrations' }],
     },
     template: `<baps-breadcrumb [home]="home" [model]="model"></baps-breadcrumb>`,
+  }),
+};
+
+/* ── Untitled UI breadcrumbs ──────────────────────────────────────────────
+   One story per Untitled example. Each binds [brand] from the toolbar arg,
+   so the page shows one brand at a time. */
+
+const TRAIL = [
+  { label: 'Mandirs', url: '#' },
+  { label: 'Bochasan', url: '#' },
+  { label: 'Ravi sabha' },
+];
+const HOME = { url: '#' };
+
+const untitled = (attrs: string): StoryObj<BapsBreadcrumb>['render'] =>
+  (args) => ({
+    props: { ...args, trail: TRAIL, homeItem: HOME },
+    template: `<baps-breadcrumb [brand]="brand" [home]="homeItem" [model]="trail" ${attrs}></baps-breadcrumb>`,
+  });
+
+/** type="text": 14px semibold links, the current page in the brand colour. */
+export const TypeText: StoryObj<BapsBreadcrumb> = {
+  name: 'Type: text',
+  render: untitled('type="text"'),
+};
+
+/** type="text-line": the text trail between a rule above and below. */
+export const TypeTextLine: StoryObj<BapsBreadcrumb> = {
+  name: 'Type: text with line',
+  render: untitled('type="text-line"'),
+};
+
+/** type="button": padded items with a hover fill; the current page is filled. */
+export const TypeButton: StoryObj<BapsBreadcrumb> = {
+  name: 'Type: button',
+  render: untitled('type="button"'),
+};
+
+/** divider="chevron" (default) and divider="slash". */
+export const Dividers: StoryObj<BapsBreadcrumb> = {
+  render: (args) => ({
+    props: { ...args, trail: TRAIL, homeItem: HOME },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:1rem">
+        <baps-breadcrumb [brand]="brand" [home]="homeItem" [model]="trail" type="text" divider="chevron"></baps-breadcrumb>
+        <baps-breadcrumb [brand]="brand" [home]="homeItem" [model]="trail" type="text" divider="slash"></baps-breadcrumb>
+        <baps-breadcrumb [brand]="brand" [home]="homeItem" [model]="trail" type="button" divider="slash"></baps-breadcrumb>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * maxVisibleItems: a deep trail folds its middle into an ellipsis button,
+ * "See all breadcrumb items". Activating it shows every crumb.
+ */
+export const Collapsed: StoryObj<BapsBreadcrumb> = {
+  render: (args) => ({
+    props: {
+      ...args,
+      homeItem: HOME,
+      trail: [
+        { label: 'Mandirs', url: '#' },
+        { label: 'Gujarat', url: '#' },
+        { label: 'Bochasan', url: '#' },
+        { label: 'Yuva mandal', url: '#' },
+        { label: 'Attendance' },
+      ],
+    },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:1rem">
+        <baps-breadcrumb [brand]="brand" [home]="homeItem" [model]="trail" type="text" [maxVisibleItems]="3"></baps-breadcrumb>
+        <baps-breadcrumb [brand]="brand" [home]="homeItem" [model]="trail" type="button" [maxVisibleItems]="3"></baps-breadcrumb>
+      </div>
+    `,
+  }),
+};
+
+/** The home crumb as an icon only, named "Home" for screen readers. */
+export const HomeIcon: StoryObj<BapsBreadcrumb> = {
+  name: 'Icon-only home',
+  render: untitled('type="button" homeAriaLabel="Home"'),
+};
+
+/** A workspace crumb led by its avatar (decorative: the label names it). */
+export const AvatarItem: StoryObj<BapsBreadcrumb> = {
+  name: 'Avatar workspace',
+  render: (args) => ({
+    props: {
+      ...args,
+      trail: [
+        { label: 'Bochasan mandir', avatar: 'https://picsum.photos/id/64/80/80', url: '#' },
+        { label: 'Volunteers', url: '#' },
+        { label: 'Seva roster' },
+      ],
+    },
+    template: `<baps-breadcrumb [brand]="brand" [model]="trail" type="button"></baps-breadcrumb>`,
+  }),
+};
+
+/**
+ * Account switcher: a crumb with `accounts` becomes a button that opens a
+ * baps-menu of the other accounts.
+ */
+export const AccountSwitcher: StoryObj<BapsBreadcrumb> = {
+  render: (args) => ({
+    props: {
+      ...args,
+      trail: [
+        {
+          label: 'Yuva mandal',
+          avatar: 'https://picsum.photos/id/64/80/80',
+          accounts: [{ label: 'Bal mandal' }, { label: 'Kishore mandal' }, { label: 'Mahila mandal' }],
+        },
+        { label: 'Members', url: '#' },
+        { label: 'Attendance' },
+      ],
+    },
+    template: `<baps-breadcrumb [brand]="brand" [model]="trail" type="button"></baps-breadcrumb>`,
   }),
 };

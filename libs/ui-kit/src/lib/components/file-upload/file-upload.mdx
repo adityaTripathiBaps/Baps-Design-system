@@ -7,7 +7,7 @@ import {
   PageNav,
 } from '@baps/docs-blocks';
 import * as FileUploadStories from './file-upload.stories';
-import { fileUploadSnippets } from './file-upload.snippets';
+import { fileUploadSnippets, fileUploadUntitledSnippets } from './file-upload.snippets';
 
 <Meta of={FileUploadStories} />
 
@@ -42,6 +42,40 @@ Deliberately **not** a PrimeNG `p-fileupload` wrap: the Figma spec is a plain dr
 
 <DemoCard title="States" of={FileUploadStories.States} snippets={fileUploadSnippets.States} />
 
+<DemoCard title="Accept images only" of={FileUploadStories.AcceptImagesOnly} snippets={fileUploadUntitledSnippets.AcceptImagesOnly}>
+
+`accept="image/*"` filters the picker. A drop ignores `accept` in the browser, so the component checks it: a dropped PDF goes to `(filesRejected)` and the description turns to the error colour.
+
+</DemoCard>
+
+<DemoCard title="Max size limit" of={FileUploadStories.MaxSizeLimit} snippets={fileUploadUntitledSnippets.MaxSizeLimit}>
+
+`maxFileSize` is in bytes. Bigger files go to `(filesRejected)`, the rest to `(filesSelected)`, and the description stays red until an accepted pick. Say the limit in the description so the red text explains itself.
+
+</DemoCard>
+
+<DemoCard title="Disabled drop zone" of={FileUploadStories.DisabledDropZone} snippets={fileUploadUntitledSnippets.DisabledDropZone}>
+
+No tab stop, no picker, no drop. Say in the description why uploads are closed.
+
+</DemoCard>
+
+### Upload list items
+
+`baps-file-upload-item` is one file in an upload list (Untitled UI file list items). The parent owns the upload and passes `progress` and `failed`; the item shows them and emits `(deleted)` and `(retried)`. Put items in a `role="list"` element with the `baps-file-upload-list` class.
+
+<DemoCard title="List item with progress bar" of={FileUploadStories.ListItemProgressBar} snippets={fileUploadUntitledSnippets.ListItemProgressBar}>
+
+A bar under the name while the file uploads, "Complete" at 100, and "Failed" with a Try again action.
+
+</DemoCard>
+
+<DemoCard title="List item with progress fill" of={FileUploadStories.ListItemProgressFill} snippets={fileUploadUntitledSnippets.ListItemProgressFill}>
+
+`variant="fill"`: the item's background fills as the file uploads, a check replaces the cloud at 100, and a failure replaces the size with a message.
+
+</DemoCard>
+
 ## API
 
 Inputs, outputs and their types, read from the component's own source.
@@ -53,7 +87,7 @@ Inputs, outputs and their types, read from the component's own source.
 | Need                                                           | Use                                                  | Not this                                                                  |
 | -------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
 | Upload progress, a file list, auto-upload, or a cancel control | PrimeNG `p-fileupload` directly                      | `baps-file-upload` — it has no list, no progress and issues no request    |
-| Showing progress after the drop                                | `baps-progressbar` beside the zone                   | The zone — it has no busy state                                           |
+| Showing progress after the drop                                | `baps-file-upload-item` under the zone               | The zone — it has no busy state                                           |
 | Explaining _why_ a file was rejected                           | `baps-message` inline, or `baps-alert` for a summary | `invalid` on its own — it only paints the border red                      |
 | A compact "choose file" control in a dense form row            | `baps-button` driving your own hidden input          | The dropzone — it is roughly 200px tall and does not compact              |
 | A one-off action that happens to involve a file                | `baps-button`                                        | A dropzone, which reads as a drop surface whether or not one is supported |
@@ -64,5 +98,7 @@ Inputs, outputs and their types, read from the component's own source.
 - `keydown.enter` and `keydown.space` both trigger `open()`; the Space handler calls `preventDefault()` first so the page doesn't scroll.
 - The projected `baps-button` is marked `inert` deliberately — without it, the button is a second tab stop whose own Enter/Space both activates itself _and_ bubbles to the dropzone, opening the native picker twice. `inert` keeps the visual affordance but removes it from the tab order and lets clicks fall through to the zone (see the source comment in `file-upload.component.ts`).
 - `aria-disabled` is set alongside the native `disabled` on the hidden input, so both the control's accessible state and its actual interactivity move together.
+- A refused file (size or type) turns the description red. Colour is not the only cue: the description states the limit, and `(filesRejected)` hands the files to the page, which should say what happened in text.
+- `baps-file-upload-item` is a `listitem`. Its delete button is named "Delete" plus the file name (`deleteLabel` changes the verb), its progress bar is named by the file name, and Try again is a real button.
 
 <PageNav />

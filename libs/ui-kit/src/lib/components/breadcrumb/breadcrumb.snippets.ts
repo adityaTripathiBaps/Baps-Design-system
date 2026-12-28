@@ -16,6 +16,64 @@ export type { SnippetSet };
 
 const SETUP = setupFor('breadcrumb', true);
 
+const sets = (name: string, props: string, primeng: string): SnippetSet => ({
+  react: `${SETUP}
+
+import { BapsBreadcrumb } from '@org/ui-kit-react';
+
+export function ${name}() {
+  return (
+    <BapsBreadcrumb
+${props}
+    />
+  );
+}`,
+  next: `'use client';
+
+${SETUP}
+
+import { BapsBreadcrumb } from '@org/ui-kit-react';
+
+export default function ${name}() {
+  return (
+    <BapsBreadcrumb
+${props}
+    />
+  );
+}`,
+  primeng,
+});
+
+const TRAIL_TSX = `      home={{ url: '/' }}
+      model={[
+        { label: 'Mandirs', url: '/mandirs' },
+        { label: 'Bochasan', url: '/mandirs/bochasan' },
+        { label: 'Ravi sabha' },
+      ]}`;
+const TRAIL_NG = `[home]="{ routerLink: '/' }"
+  [model]="[
+    { label: 'Mandirs', routerLink: '/mandirs' },
+    { label: 'Bochasan', routerLink: '/mandirs/bochasan' },
+    { label: 'Ravi sabha' }
+  ]"`;
+const LONG_TSX = `      home={{ url: '/' }}
+      model={[
+        { label: 'Mandirs', url: '/mandirs' },
+        { label: 'Gujarat', url: '/mandirs/gujarat' },
+        { label: 'Bochasan', url: '/mandirs/gujarat/bochasan' },
+        { label: 'Yuva mandal', url: '/mandirs/gujarat/bochasan/yuva' },
+        { label: 'Attendance' },
+      ]}`;
+const LONG_NG = `[home]="{ routerLink: '/' }"
+  [model]="[
+    { label: 'Mandirs', routerLink: '/mandirs' },
+    { label: 'Gujarat', routerLink: '/mandirs/gujarat' },
+    { label: 'Bochasan', routerLink: '/mandirs/gujarat/bochasan' },
+    { label: 'Yuva mandal', routerLink: '/mandirs/gujarat/bochasan/yuva' },
+    { label: 'Attendance' }
+  ]"`;
+
+
 export const breadcrumbSnippets: Record<string, SnippetSet> = {
   // The page's opening example: the trail on an event's registrations page.
   Example: {
@@ -109,4 +167,77 @@ export default function Default() {
   ]"
 ></baps-breadcrumb>`,
   },
+  TypeText: sets('TextBreadcrumb', `      type="text"
+${TRAIL_TSX}`, `<baps-breadcrumb
+  type="text"
+  ${TRAIL_NG}
+></baps-breadcrumb>`),
+  TypeTextLine: sets('TextLineBreadcrumb', `      type="text-line"
+${TRAIL_TSX}`, `<baps-breadcrumb
+  type="text-line"
+  ${TRAIL_NG}
+></baps-breadcrumb>`),
+  TypeButton: sets('ButtonBreadcrumb', `      type="button"
+${TRAIL_TSX}`, `<baps-breadcrumb
+  type="button"
+  ${TRAIL_NG}
+></baps-breadcrumb>`),
+  Dividers: sets('SlashBreadcrumb', `      type="text"
+      divider="slash"
+${TRAIL_TSX}`, `<baps-breadcrumb type="text" divider="chevron" ${TRAIL_NG}></baps-breadcrumb>
+<baps-breadcrumb type="text" divider="slash" ${TRAIL_NG}></baps-breadcrumb>`),
+  Collapsed: sets('CollapsedBreadcrumb', `      type="text"
+      maxVisibleItems={3}
+${LONG_TSX}`, `<baps-breadcrumb
+  type="text"
+  [maxVisibleItems]="3"
+  ${LONG_NG}
+></baps-breadcrumb>`),
+  HomeIcon: sets('HomeBreadcrumb', `      type="button"
+      homeAriaLabel="Home"
+${TRAIL_TSX}`, `<baps-breadcrumb
+  type="button"
+  homeAriaLabel="Home"
+  ${TRAIL_NG}
+></baps-breadcrumb>`),
+  AvatarItem: sets('WorkspaceBreadcrumb', `      type="button"
+      model={[
+        { label: 'Bochasan mandir', avatar: '/img/bochasan.png', url: '/mandir' },
+        { label: 'Volunteers', url: '/mandir/volunteers' },
+        { label: 'Seva roster' },
+      ]}`, `<baps-breadcrumb
+  type="button"
+  [model]="[
+    { label: 'Bochasan mandir', avatar: '/img/bochasan.png', routerLink: '/mandir' },
+    { label: 'Volunteers', routerLink: '/mandir/volunteers' },
+    { label: 'Seva roster' }
+  ]"
+></baps-breadcrumb>`),
+  AccountSwitcher: sets('AccountBreadcrumb', `      type="button"
+      model={[
+        {
+          label: 'Yuva mandal',
+          avatar: '/img/yuva.png',
+          accounts: [
+            { label: 'Bal mandal', command: () => window.location.assign('/teams/bal') },
+            { label: 'Kishore mandal', command: () => window.location.assign('/teams/kishore') },
+          ],
+        },
+        { label: 'Members', url: '/members' },
+        { label: 'Attendance' },
+      ]}`, `<baps-breadcrumb
+  type="button"
+  [model]="[
+    {
+      label: 'Yuva mandal',
+      avatar: '/img/yuva.png',
+      accounts: [
+        { label: 'Bal mandal', command: switchToBal },
+        { label: 'Kishore mandal', command: switchToKishore }
+      ]
+    },
+    { label: 'Members', routerLink: '/members' },
+    { label: 'Attendance' }
+  ]"
+></baps-breadcrumb>`),
 };

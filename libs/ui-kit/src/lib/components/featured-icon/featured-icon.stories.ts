@@ -20,7 +20,10 @@ const meta: Meta<BapsFeaturedIcon> = {
       control: 'select',
       options: ['primary', 'grey', 'info', 'success', 'warning', 'error'],
     },
-    theme: { control: 'radio', options: ['light', 'dark', 'outline', 'modern'] },
+    theme: {
+      control: 'radio',
+      options: ['light', 'gradient', 'dark', 'dark-square', 'outline', 'modern', 'modern-neue'],
+    },
     size: { control: 'radio', options: ['sm', 'md', 'lg', 'xl'] },
     ariaLabel: { control: 'text' },
   },
@@ -63,7 +66,7 @@ export const Example: Story = {
   }),
 };
 
-/** The four shape treatments, one colour. */
+/** The seven shape treatments, one colour. gradient, dark-square and modern-neue are Untitled's gradient, dark and modern-neue. */
 export const Themes: Story = {
   render: () => ({
     template: `
@@ -72,6 +75,9 @@ export const Themes: Story = {
         <baps-featured-icon icon="notification" theme="dark" size="lg" />
         <baps-featured-icon icon="notification" theme="outline" size="lg" />
         <baps-featured-icon icon="notification" theme="modern" size="lg" />
+        <baps-featured-icon icon="notification" theme="gradient" size="lg" />
+        <baps-featured-icon icon="notification" theme="dark-square" size="lg" />
+        <baps-featured-icon icon="notification" theme="modern-neue" size="lg" />
       </div>
     `,
   }),
@@ -123,6 +129,22 @@ export const CustomGlyph: Story = {
           <path d="M20 6 9 17l-5-5" />
         </svg>
       </baps-featured-icon>
+    `,
+  }),
+};
+
+/** Untitled's grid: every theme in brand, gray, success, warning and error (rows), at lg. */
+export const ThemeMatrix: Story = {
+  render: () => ({
+    props: { themes: ['light','gradient','dark','dark-square','outline','modern','modern-neue'] },
+    template: `
+      <div style="display:grid; grid-template-columns:repeat(7, max-content); gap:1.5rem 2rem; align-items:center">
+        @for (theme of themes; track theme) { <baps-featured-icon icon="notification" severity="primary" [theme]="theme" size="lg" /> }
+        @for (theme of themes; track theme) { <baps-featured-icon icon="inbox" severity="grey" [theme]="theme" size="lg" /> }
+        @for (theme of themes; track theme) { <baps-featured-icon icon="check-circle" severity="success" [theme]="theme" size="lg" /> }
+        @for (theme of themes; track theme) { <baps-featured-icon icon="alert-triangle" severity="warning" [theme]="theme" size="lg" /> }
+        @for (theme of themes; track theme) { <baps-featured-icon icon="alert-circle" severity="error" [theme]="theme" size="lg" /> }
+      </div>
     `,
   }),
 };

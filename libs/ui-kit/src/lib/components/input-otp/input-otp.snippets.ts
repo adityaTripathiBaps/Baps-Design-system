@@ -54,6 +54,25 @@ export function Example() {
   <baps-input-otp inputId="otp-example" [length]="4" [(ngModel)]="code" />
 </div>`,
   ),
+  Sizes: set(
+    `${SETUP}
+
+export function Example() {
+  const [code, setCode] = useState('');
+  return (
+    <>
+      <label htmlFor="otp-md">Enter the code sent to +91 98765 43210</label>
+      <BapsInputOtp inputId="otp-md" size="md" length={4} value={code} onValueChange={setCode} />
+    </>
+  );
+}`,
+    `<label for="otp-sm">Small, for the seva check-in kiosk</label>
+<baps-input-otp inputId="otp-sm" size="sm" [length]="4" [(ngModel)]="sm" />
+<label for="otp-md">Medium</label>
+<baps-input-otp inputId="otp-md" size="md" [length]="4" [(ngModel)]="md" />
+<label for="otp-lg">Large</label>
+<baps-input-otp inputId="otp-lg" size="lg" [length]="4" [(ngModel)]="lg" />`,
+  ),
   SamparkStates: set(
     `${SETUP}
 
@@ -83,5 +102,56 @@ export function Example({ codeRejected = false }: { codeRejected?: boolean }) {
     <small class="input-hint">This is a hint text to help user.</small>
   </div>
 </div>`,
+  ),
+  FourDigits: set(
+    `${SETUP}
+
+export function Example() {
+  const [code, setCode] = useState('');
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1-5)' }}>
+      <label htmlFor="otp-fourdigits">Check-in code</label>
+      <BapsInputOtp inputId="otp-fourdigits" size="md" length={4} value={code} onValueChange={setCode} />
+      <small className="input-hint">The 4-digit code on your sabha pass.</small>
+    </div>
+  );
+}`,
+    `<label for="otp-fourdigits">Check-in code</label>
+<baps-input-otp inputId="otp-fourdigits" size="md" [length]="4" [(ngModel)]="code" />
+<small class="input-hint">The 4-digit code on your sabha pass.</small>`,
+  ),
+  Disabled: set(
+    `${SETUP}
+
+export function Example() {
+  const [code, setCode] = useState('2468');
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1-5)' }}>
+      <label htmlFor="otp-disabled">Check-in code</label>
+      <BapsInputOtp inputId="otp-disabled" size="md" length={4} disabled value={code} onValueChange={setCode} />
+      <small className="input-hint">Check-in has closed for this sabha.</small>
+    </div>
+  );
+}`,
+    `<label for="otp-disabled">Check-in code</label>
+<baps-input-otp inputId="otp-disabled" size="md" [length]="4" [disabled]="true" [(ngModel)]="code" />
+<small class="input-hint">Check-in has closed for this sabha.</small>`,
+  ),
+  Invalid: set(
+    `${SETUP}
+
+export function Example() {
+  const [code, setCode] = useState('1357');
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1-5)' }}>
+      <label htmlFor="otp-invalid">Check-in code</label>
+      <BapsInputOtp inputId="otp-invalid" size="md" length={4} invalid value={code} onValueChange={setCode} />
+      <small className="input-hint p-error">This code does not match your sabha pass.</small>
+    </div>
+  );
+}`,
+    `<label for="otp-invalid">Check-in code</label>
+<baps-input-otp inputId="otp-invalid" size="md" [length]="4" [invalid]="true" [(ngModel)]="code" />
+<small class="input-hint p-error">This code does not match your sabha pass.</small>`,
   ),
 };

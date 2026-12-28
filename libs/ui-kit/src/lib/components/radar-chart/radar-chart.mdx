@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as RadarChartStories from './radar-chart.stories';
+import { radarChartSnippets } from './radar-chart.snippets';
+
+<Meta of={RadarChartStories} />
+
+<PageHeader title="Radar chart" copyOf={RadarChartStories.Playground}>
+A few series scored across the same set of measures, on spokes from one centre. Pure SVG, no chart library.
+</PageHeader>
+
+<DemoCard title="Mandir readiness, week on week" of={RadarChartStories.Compare} snippets={radarChartSnippets.Compare} hideCustom />
+
+## Overview
+
+Use it to compare the shape of a profile: readiness by area, skills across a team. It works best with three to eight measures on the same scale and no more than three series.
+
+## Usage
+
+```html
+<baps-radar-chart ariaLabel="Mandir readiness, out of 10" [labels]="areas" [series]="[{ name: 'Readiness', data: scores }]" [max]="10" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={RadarChartStories.Playground} snippets={radarChartSnippets.Playground} hideCustom />
+
+<DemoCard title="One series" of={RadarChartStories.Single} snippets={radarChartSnippets.Single} hideCustom>
+
+Set `max` when the scale has a fixed top, such as a score out of 10. Unset, it rounds up from the largest value. `levels` sets the number of rings.
+
+</DemoCard>
+
+<DemoCard title="Two series compared" of={RadarChartStories.Compare} snippets={radarChartSnippets.Compare} hideCustom>
+
+Each series is a 2px outline over a light wash of its colour, so overlaps stay readable. Two or more series show a legend.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={RadarChartStories} />
+
+## When not to use
+
+| Need | Use | Not this |
+| --- | --- | --- |
+| Measures on different scales | Separate bar charts | One radar with mixed units |
+| Exact comparison of values | `baps-bar-chart` | Reading values off spokes |
+| A trend over time | `baps-line-chart` | A radar per month |
+
+## Accessibility
+
+- One tab stop, `role="group"`, named by `ariaLabel`. Arrow keys move between measures; the active label turns bold and the tooltip and live region read every series on it.
+- A visually hidden table holds every value.
+
+<PageNav />

@@ -59,12 +59,64 @@ It wraps PrimeNG's `p-colorpicker` ([primeng.dev/colorpicker](https://primeng.de
 
 </DemoCard>
 
+## Swatches, sliders and panels
+
+Pure code, no PrimeNG and no new dependency. `baps-color-swatches` is a radio group of colour swatches, `baps-color-slider` a native range input on a painted track, and `baps-color-picker-panel` composes them. Pass colours as token references, `var(--color-…)`, so they follow the brand and the dark scheme; the value you get back is the string you passed. The examples below pick the ramp of the brand in the toolbar.
+
+<DemoCard title="Swatch picker" of={ColorPickerStories.SwatchPicker} snippets={colorPickerSnippets.SwatchPicker}>
+
+`mode="swatch"`: a grid of colours, a preview and a hex field. Typing a hex sets a plain `#rrggbb` value.
+
+</DemoCard>
+
+<DemoCard title="Saved swatches, small" of={ColorPickerStories.SavedSwatchesSmall} snippets={colorPickerSnippets.SavedSwatchesSmall}>
+
+`size="sm"` draws 24px swatches. `[addable]="true"` adds the Add button, which emits `add`; saving the colour is the app's job.
+
+</DemoCard>
+
+<DemoCard title="Saved swatches, medium" of={ColorPickerStories.SavedSwatchesMedium} snippets={colorPickerSnippets.SavedSwatchesMedium}>
+
+`size="md"`, the default, draws 32px swatches.
+
+</DemoCard>
+
+<DemoCard title="Brand swatches" of={ColorPickerStories.BrandSwatches} snippets={colorPickerSnippets.BrandSwatches}>
+
+The brand ramp: MyBKY blue, or Sampark primary.
+
+</DemoCard>
+
+<DemoCard title="Gray swatches" of={ColorPickerStories.GraySwatches} snippets={colorPickerSnippets.GraySwatches} />
+
+<DemoCard title="Minimal picker" of={ColorPickerStories.MinimalPicker} snippets={colorPickerSnippets.MinimalPicker}>
+
+`mode="minimal"`: a preview, hue and transparency sliders, a format select (Hex, RGB, HSL), the value field and opacity. The eye dropper button shows only where the browser has the EyeDropper API (Chromium); elsewhere it is left out rather than shown disabled. Opacity is separate from the colour, 0 to 100, through `[(alpha)]`.
+
+</DemoCard>
+
+<DemoCard title="Hue slider" of={ColorPickerStories.HueSlider} snippets={colorPickerSnippets.HueSlider}>
+
+0 to 360 degrees. The spectrum on the track is the colour space itself, so it is the one paint here that is not a token.
+
+</DemoCard>
+
+<DemoCard title="Transparency slider" of={ColorPickerStories.TransparencySlider} snippets={colorPickerSnippets.TransparencySlider}>
+
+0 to 100 percent, from transparent to `color` over a checkerboard.
+
+</DemoCard>
+
 ## Events
 
 `changed`, `shown`, `hidden`. The form gets the value itself.
 
+The pure-code pieces emit `valueChange` and work with `ngModel` and reactive forms. The swatches also emit `add`, and the panel `alphaChange`.
+
 ## Accessibility
 
 Name the swatch with a `<label for>` and `inputId`; without one PrimeNG reads it as "Select a color". On the swatch, Space opens the picker and Escape or Tab closes it, but choosing the colour itself needs a pointer: give keyboard users a text field for the hex value next to it where they must be able to set a colour.
+
+The pure-code pieces need no pointer. Swatches are a radio group: Tab reaches the selected swatch, arrow keys move and select, Home and End jump. The sliders are native range inputs (role `slider`), so arrow keys, Page Up and Page Down, Home and End and the spoken value come from the browser; the value reads as "220 degrees" or "60% opacity". Name each swatch with `labels` when the token name is not a good spoken name.
 
 <PageNav />

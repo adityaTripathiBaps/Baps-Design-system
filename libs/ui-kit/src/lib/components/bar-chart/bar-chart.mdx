@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as BarChartStories from './bar-chart.stories';
+import { barChartSnippets } from './bar-chart.snippets';
+
+<Meta of={BarChartStories} />
+
+<PageHeader title="Bar chart" copyOf={BarChartStories.Playground}>
+Amounts compared across categories, as columns or bars, grouped or stacked. Pure SVG, no chart library.
+</PageHeader>
+
+<DemoCard title="Seva hours by team" of={BarChartStories.Stacked} snippets={barChartSnippets.Stacked} hideCustom />
+
+## Overview
+
+Use it to compare amounts between categories: hours per team, volunteers per seva, registrations per centre. Bars grow from one baseline with a rounded data end; touching marks are split by a 2px gap in the surface colour.
+
+## Usage
+
+```html
+<baps-bar-chart ariaLabel="Seva hours by month" [labels]="months" [series]="[{ name: 'Seva hours', data: hours }]" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={BarChartStories.Playground} snippets={barChartSnippets.Playground} hideCustom />
+
+<DemoCard title="Vertical" of={BarChartStories.Vertical} snippets={barChartSnippets.Vertical} hideCustom>
+
+Columns for each series sit side by side in their month. A bar is never thicker than 24px; the rest of the slot stays empty.
+
+</DemoCard>
+
+<DemoCard title="Stacked" of={BarChartStories.Stacked} snippets={barChartSnippets.Stacked} hideCustom>
+
+`[stacked]="true"` puts the series in one column per category. Only the top segment is rounded. Negative values are drawn as zero when stacked.
+
+</DemoCard>
+
+<DemoCard title="Horizontal" of={BarChartStories.Horizontal} snippets={barChartSnippets.Horizontal} hideCustom>
+
+`orientation="horizontal"` suits long category names, which then read on the left.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={BarChartStories} />
+
+## When not to use
+
+| Need | Use | Not this |
+| --- | --- | --- |
+| A trend over time | `baps-line-chart` | Many thin columns |
+| Shares of one whole | `baps-pie-chart` | A stacked column with one category |
+| One figure | `baps-metric` | A single bar |
+
+## Accessibility
+
+- The plot is one tab stop, `role="group"`, named by `ariaLabel`. Arrow keys move between categories, Home and End jump, Escape clears.
+- The active category is read by the tooltip and a polite live region, and the other categories dim.
+- A visually hidden table holds every value. Two or more series always show a legend.
+- Colours follow the shared chart palette; see the line chart page for the validated order.
+
+<PageNav />

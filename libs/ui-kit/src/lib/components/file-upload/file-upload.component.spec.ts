@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import { BapsFileUpload } from './file-upload.component';
+import { BapsFileUpload, bapsFileMatchesAccept } from './file-upload.component';
 
 /**
  * `baps-file-upload` renders no PrimeNG. It is a drop zone built out of a
@@ -298,5 +298,84 @@ describe('BapsFileUpload', () => {
       await apply(fixture);
       expect(host.classList).toContain('baps-sampark');
     });
+  });
+});
+
+/* ── maxFileSize and the accept check on drop (Untitled UI constraints) ── */
+
+@Component({
+  imports: [BapsFileUpload],
+  template: `
+    <baps-file-upload
+      [accept]="accept"
+      [multiple]="true"
+      [maxFileSize]="maxFileSize"
+      description="PNG or JPG, max. 1 KB"
+      (filesSelected)="picked = $event"
+      (filesRejected)="refused = $event"
+    />
+  `,
+})
+class LimitHost {
+  accept?: string;
+  maxFileSize?: number = 1024;
+  picked: File[] | null = null;
+  refused: File[] | null = null;
+}
+
+describe('BapsFileUpload constraints', () => {
+  const sized = (name: string, bytes: number, type = 'image/png') =>
+    new File([new Uint8Array(bytes)], name, { type });
+
+  async function limit(overrides: Partial<LimitHost> = {}) {
+    const fixture = TestBed.createComponent(LimitHost);
+    Object.assign(fixture.componentInstance, overrides);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return fixture;
+  }
+
+  const hint = (fixture: { nativeElement: HTMLElement }) =>
+    fixture.nativeElement.querySelectorAll('.baps-file-upload-hint')[1] as HTMLElement;
+
+  it('splits a pick into accepted and refused by size, and turns the hint red', async () => {
+    const fixture = await limit();
+    const el = input(fixture);
+    const small = sized('small.png', 10);
+    const big = sized('big.png', 4096);
+    setFiles(el, [small, big]);
+    el.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(fixture.componentInstance.picked).toEqual([small]);
+    expect(fixture.componentInstance.refused).toEqual([big]);
+    expect(hint(fixture).classList).toContain('baps-file-upload-hint--error');
+    expect(zone(fixture).classList).toContain('baps-file-upload-invalid');
+  });
+
+  it('clears the error after an accepted pick', async () => {
+    const fixture = await limit();
+    const el = input(fixture);
+    setFiles(el, [sized('big.png', 4096)]);
+    el.dispatchEvent(new Event('change'));
+    setFiles(el, [sized('small.png', 10)]);
+    el.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(hint(fixture).classList).not.toContain('baps-file-upload-hint--error');
+  });
+
+  it('refuses a dropped file that does not match accept', async () => {
+    const fixture = await limit({ accept: 'image/*', maxFileSize: undefined });
+    const pdf = sized('roster.pdf', 10, 'application/pdf');
+    const png = sized('photo.png', 10);
+    zone(fixture).dispatchEvent(drag('drop', [pdf, png]));
+    fixture.detectChanges();
+    expect(fixture.componentInstance.picked).toEqual([png]);
+    expect(fixture.componentInstance.refused).toEqual([pdf]);
+  });
+
+  it('matches extensions and exact types the way the native picker does', () => {
+    expect(bapsFileMatchesAccept(sized('a.PNG', 1, ''), '.png, .jpg')).toBe(true);
+    expect(bapsFileMatchesAccept(sized('a.png', 1, 'image/png'), 'image/jpeg')).toBe(false);
+    expect(bapsFileMatchesAccept(sized('a.png', 1), undefined)).toBe(true);
   });
 });

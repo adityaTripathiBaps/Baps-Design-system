@@ -1,0 +1,218 @@
+/* baps-video-player — native video, kit controls.
+ *
+ * Untitled UI "Video player": full width of the container at 16:9, rounded,
+ * overflow hidden; the thumbnail and its play button cover the video until
+ * it starts and again when it ends; sm/md/lg add controls (see the
+ * component). Untitled does not publish control geometry, so the bar uses
+ * kit steps: 32px buttons with 20px icons, 12px bar padding (8px at sm),
+ * 4px track with a 12px thumb, 56px cover button (40px at sm).
+ *
+ * The bar sits on a dark scrim, so its ink is white and the progress fill is
+ * the brand's dark-scheme primary, which keeps 3:1 on the scrim. Nothing
+ * animates except a 120ms hover tint, and that stops under reduced motion.
+ */
+baps-video-player,
+baps-video-player:where(.baps-video-player--md) {
+  --baps-video-player-radius: var(--radius-mybky-md, 0.5rem);
+  --baps-video-player-ground: var(--color-mybky-mono-950, #0f0f0e);
+  --baps-video-player-ink: var(--color-mybky-mono-0, #ffffff);
+  --baps-video-player-scrim: rgb(from var(--color-mybky-mono-950, #0f0f0e) r g b / 0.6);
+  --baps-video-player-cover-scrim: rgb(from var(--color-mybky-mono-950, #0f0f0e) r g b / 0.2);
+  --baps-video-player-hover: rgb(from var(--color-mybky-mono-0, #ffffff) r g b / 0.2);
+  --baps-video-player-track: rgb(from var(--color-mybky-mono-0, #ffffff) r g b / 0.3);
+  --baps-video-player-accent: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-video-player-play-bg: var(--color-mybky-surface-card, #ffffff);
+  --baps-video-player-play-ink: var(--color-mybky-primary-active, #384871);
+  --baps-video-player-play-shadow: var(--shadow-mybky-tooltip, 0 6px 12px rgba(16, 24, 40, 0.12));
+  --baps-video-player-play-size: calc(var(--space-7, 1.75rem) * 2);
+  --baps-video-player-pad: var(--space-3, 0.75rem);
+
+  display: block;
+  width: 100%;
+}
+
+baps-video-player.baps-video-player--sm {
+  --baps-video-player-play-size: var(--space-10, 2.5rem);
+  --baps-video-player-pad: var(--space-2, 0.5rem);
+}
+
+baps-video-player .baps-video-player__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--baps-video-player-radius);
+  background: var(--baps-video-player-ground);
+}
+baps-video-player .baps-video-player__frame:focus-visible {
+  outline: 2px solid var(--baps-video-player-accent);
+  outline-offset: 2px;
+}
+baps-video-player .baps-video-player__frame:fullscreen {
+  border-radius: 0;
+}
+
+baps-video-player .baps-video-player__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Thumbnail cover with the big play button. */
+baps-video-player .baps-video-player__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+baps-video-player .baps-video-player__thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+baps-video-player .baps-video-player__cover--overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--baps-video-player-cover-scrim);
+  pointer-events: none;
+}
+baps-video-player .baps-video-player__big-play {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--baps-video-player-play-size);
+  height: var(--baps-video-player-play-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--baps-video-player-play-bg);
+  box-shadow: var(--baps-video-player-play-shadow);
+  color: var(--baps-video-player-play-ink);
+  cursor: pointer;
+}
+baps-video-player .baps-video-player__big-play:focus-visible {
+  outline: 2px solid var(--baps-video-player-ink);
+  outline-offset: 2px;
+}
+
+/* The bar. Hidden while the cover is up: the cover's button starts playback. */
+baps-video-player .baps-video-player__controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  padding: var(--baps-video-player-pad);
+  background: linear-gradient(to top, var(--baps-video-player-scrim), transparent);
+  color: var(--baps-video-player-ink);
+}
+baps-video-player .baps-video-player__cover ~ .baps-video-player__controls {
+  display: none;
+}
+
+baps-video-player .baps-video-player__button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-8, 2rem);
+  height: var(--space-8, 2rem);
+  padding: 0 var(--space-1-5, 0.375rem);
+  border: 0;
+  border-radius: var(--baps-video-player-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast, 120ms) var(--motion-easing-calm, cubic-bezier(0.16, 1, 0.3, 1));
+}
+baps-video-player .baps-video-player__button:hover {
+  background: var(--baps-video-player-hover);
+}
+baps-video-player .baps-video-player__button:focus-visible,
+baps-video-player .baps-video-player__range:focus-visible {
+  outline: 2px solid var(--baps-video-player-ink);
+  outline-offset: 2px;
+}
+
+baps-video-player .baps-video-player__speed {
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+  font-variant-numeric: tabular-nums;
+}
+
+baps-video-player .baps-video-player__time {
+  flex: none;
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+baps-video-player .baps-video-player__spacer {
+  flex: 1;
+}
+
+baps-video-player .baps-video-player__range {
+  --baps-video-player-fill: 0%;
+  flex: 1;
+  min-width: 0;
+  height: var(--space-1, 0.25rem);
+  margin: 0;
+  border-radius: var(--space-0-5, 0.125rem);
+  background: linear-gradient(
+    to right,
+    var(--baps-video-player-accent) var(--baps-video-player-fill),
+    var(--baps-video-player-track) var(--baps-video-player-fill)
+  );
+  appearance: none;
+  cursor: pointer;
+}
+baps-video-player .baps-video-player__range::-webkit-slider-thumb {
+  width: var(--space-3, 0.75rem);
+  height: var(--space-3, 0.75rem);
+  border: 0;
+  border-radius: 50%;
+  background: var(--baps-video-player-ink);
+  appearance: none;
+}
+baps-video-player .baps-video-player__range::-moz-range-thumb {
+  width: var(--space-3, 0.75rem);
+  height: var(--space-3, 0.75rem);
+  border: 0;
+  border-radius: 50%;
+  background: var(--baps-video-player-ink);
+}
+baps-video-player .baps-video-player__volume {
+  flex: none;
+  width: var(--space-16, 4rem);
+}
+
+/* ── Sampark ── */
+:is(baps-video-player.baps-sampark, .baps-ds-sampark baps-video-player) {
+  --baps-video-player-radius: var(--radius-sampark-md, 0.5rem);
+  --baps-video-player-ground: var(--color-sampark-secondary-100, #1d1c1b);
+  --baps-video-player-ink: var(--color-sampark-mono-0, #ffffff);
+  --baps-video-player-scrim: var(--color-sampark-mono-alpha-black50, rgba(21, 20, 20, 0.5));
+  --baps-video-player-cover-scrim: rgb(from var(--color-sampark-mono-100, #151414) r g b / 0.2);
+  --baps-video-player-hover: var(--color-sampark-mono-alpha-white25, rgba(255, 255, 255, 0.25));
+  --baps-video-player-track: var(--color-sampark-mono-alpha-white25, rgba(255, 255, 255, 0.25));
+  --baps-video-player-accent: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-video-player-play-bg: var(--color-sampark-surface-card, #ffffff);
+  --baps-video-player-play-ink: var(--color-sampark-primary-100, #873030);
+  --baps-video-player-play-shadow: var(--shadow-sampark-s, 0 2px 4px rgba(16, 24, 40, 0.06), 0 1px 4px rgba(16, 24, 40, 0.12));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  baps-video-player .baps-video-player__button {
+    transition: none;
+  }
+}

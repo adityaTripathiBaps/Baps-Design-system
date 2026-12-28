@@ -25,6 +25,20 @@ const one = (props: string) =>
 
 const set = (react: string, primeng: string): SnippetSet => ({ react, next: next(react), primeng });
 
+const badgeExample = (body: string) => `${setupFor('rating', false, '@org/ui-kit-react/styles')}
+
+import { BapsRatingBadge } from '@org/ui-kit-react';
+
+export function Example() {
+${body}
+}`;
+
+const setBadge = (react: string, primeng: string): SnippetSet => ({
+  react,
+  next: react.replace('export function Example()', 'export default function Example()'),
+  primeng,
+});
+
 export const ratingSnippets: Record<string, SnippetSet> = {
   Playground: set(
     example(
@@ -82,5 +96,33 @@ export const ratingSnippets: Record<string, SnippetSet> = {
 import { BapsButton } from '@org/ui-kit-react';`,
     ),
     `<baps-rating [formControl]="control" />`,
+  ),
+  ReadOnlyHalfStar: set(
+    one('value={3.5} readOnly'),
+    `<baps-rating [readonly]="true" [ngModel]="3.5" />`,
+  ),
+  RatingBadge: setBadge(
+    badgeExample(`  return (
+    <>
+      <BapsRatingBadge heading="Best seva app" subtitle="2,000+ reviews" />
+      <BapsRatingBadge heading="Loved by volunteers" subtitle="4.5 average" rating={4.5} />
+    </>
+  );`),
+    `<baps-rating-badge heading="Best seva app" subtitle="2,000+ reviews" />
+<baps-rating-badge heading="Loved by volunteers" subtitle="4.5 average" [rating]="4.5" />`,
+  ),
+  RatingBadgeThemes: setBadge(
+    badgeExample(`  return (
+    <>
+      <BapsRatingBadge theme="dark" heading="Best seva app" subtitle="2,000+ reviews" />
+      <div style={{ background: 'var(--color-mybky-dark-surface-card)' }}>
+        <BapsRatingBadge theme="light" heading="Best seva app" subtitle="2,000+ reviews" />
+      </div>
+    </>
+  );`),
+    `<baps-rating-badge theme="dark" heading="Best seva app" subtitle="2,000+ reviews" />
+<div style="background: var(--color-mybky-dark-surface-card)">
+  <baps-rating-badge theme="light" heading="Best seva app" subtitle="2,000+ reviews" />
+</div>`,
   ),
 };

@@ -70,8 +70,30 @@ export const radioSnippets: Record<string, SnippetSet> = {
       true,
     ),
   },
+  WithHint: {
+    primeng: `<baps-radio
+  name="shift"
+  radioValue="am"
+  label="Morning"
+  hint="Gate 2, 7 to 11 AM. Breakfast is provided."
+  [(ngModel)]="shift"
+/>`,
+    ...examples(
+      'SevaShiftRadio',
+      `<BapsRadio
+      id="shift-am"
+      name="shift"
+      value="am"
+      label="Morning"
+      hint="Gate 2, 7 to 11 AM. Breakfast is provided."
+      defaultChecked
+    />`,
+      true,
+    ),
+  },
   Sizes: {
-    primeng: `<baps-radio name="size" radioValue="small" label="Small" radioSize="small" />`,
+    primeng: `<baps-radio name="size" radioValue="small" label="Small" size="small" [(ngModel)]="size" />
+<baps-radio name="size" radioValue="large" label="Large" size="large" [(ngModel)]="size" />`,
     ...examples(
       'RadioSizes',
       `<>

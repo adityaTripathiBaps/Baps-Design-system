@@ -205,6 +205,72 @@ export function Example() {
   );
 }`;
 
+const UNTITLED_NODES = `const nodes: BapsTreeItem[] = [
+  {
+    key: 'na',
+    label: 'North America',
+    expanded: true,
+    children: [
+      {
+        key: 'ne',
+        label: 'Northeast',
+        expanded: true,
+        children: [
+          { key: 'rb', label: 'Robbinsville' },
+          { key: 'ed', label: 'Edison' },
+        ],
+      },
+      { key: 'se', label: 'Southeast', expanded: true, children: [{ key: 'at', label: 'Atlanta' }] },
+    ],
+  },
+];`;
+
+const CONNECTORS_REACT = `${SETUP}
+
+${UNTITLED_NODES}
+
+export function Example() {
+  return <BapsTree value={nodes} className="baps-tree--connectors baps-tree--sm" ariaLabel="Centres" />;
+}`;
+
+const CASCADE_REACT = `${SETUP}
+import { useState } from 'react';
+
+${UNTITLED_NODES}
+
+const northeast = nodes[0].children![0];
+
+export function Example() {
+  // Northeast and its centres start checked, so North America is half checked.
+  const [checked, setChecked] = useState<BapsTreeItem | BapsTreeItem[] | null>([
+    northeast,
+    ...northeast.children!,
+  ]);
+  return (
+    <BapsTree
+      value={nodes}
+      selectionMode="checkbox"
+      selection={checked}
+      onSelectionChange={setChecked}
+      className="baps-tree--connectors baps-tree--sm"
+      ariaLabel="Centres to notify"
+    />
+  );
+}`;
+
+const SIZES_REACT = `${SETUP}
+
+${UNTITLED_NODES}
+
+export function Example() {
+  return (
+    <>
+      <BapsTree value={nodes} className="baps-tree--sm baps-tree--connectors" ariaLabel="Centres, small" />
+      <BapsTree value={nodes} className="baps-tree--md baps-tree--connectors" ariaLabel="Centres, medium" />
+    </>
+  );
+}`;
+
 export const treeSnippets: Record<string, SnippetSet> = {
   Playground: {
     react: PLAYGROUND_REACT,
@@ -285,5 +351,31 @@ expandAll(nodes: TreeNode[], open: boolean): TreeNode[] {
   draggableScope="self"
   droppableScope="self"
 />`,
+  },
+  Connectors: {
+    react: CONNECTORS_REACT,
+    next: next(CONNECTORS_REACT),
+    primeng: `<baps-tree [value]="nodes" styleClass="baps-tree--connectors baps-tree--sm" ariaLabel="Centres" />`,
+  },
+  CheckboxCascade: {
+    react: CASCADE_REACT,
+    next: next(CASCADE_REACT),
+    primeng: `<baps-tree
+  [value]="nodes"
+  selectionMode="checkbox"
+  [(selection)]="checked"
+  styleClass="baps-tree--connectors baps-tree--sm"
+  ariaLabel="Centres to notify"
+/>
+
+<!-- In the component: Northeast and its centres start checked, and
+     North America carries partialSelected: true, so it shows the
+     indeterminate mark until a click recomputes it. -->`,
+  },
+  Sizes: {
+    react: SIZES_REACT,
+    next: next(SIZES_REACT),
+    primeng: `<baps-tree [value]="nodes" styleClass="baps-tree--sm baps-tree--connectors" ariaLabel="Centres, small" />
+<baps-tree [value]="nodes" styleClass="baps-tree--md baps-tree--connectors" ariaLabel="Centres, medium" />`,
   },
 };

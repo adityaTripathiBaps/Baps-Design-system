@@ -33,6 +33,10 @@ const meta: Meta<BapsProgressBar> = {
     severity: { control: 'select', options: [undefined, 'success', 'info', 'warning', 'error'] },
     brand: { control: 'inline-radio', options: [undefined, 'mybky', 'sampark'] },
     showValue: { control: 'boolean' },
+    labelLayout: {
+      control: 'select',
+      options: [undefined, 'compact', 'detailed', 'top-floating', 'bottom-floating'],
+    },
     value: { control: 'number' },
     styleClass: { control: 'text' },
   },
@@ -46,6 +50,7 @@ const meta: Meta<BapsProgressBar> = {
         [mode]="mode"
         [severity]="severity"
         [showValue]="showValue"
+        [labelLayout]="labelLayout"
         [styleClass]="styleClass"
         [ariaLabel]="ariaLabel">
       </baps-progressbar>
@@ -171,6 +176,23 @@ export const LabelLayouts: StoryObj<BapsProgressBar> = {
           <baps-progressbar severity="success" labelLayout="compact" [value]="v" ariaLabel="Profile completion"></baps-progressbar>
           <baps-progressbar severity="success" labelLayout="detailed" [value]="v" [label]="v + '% uploaded...'" ariaLabel="Upload progress"></baps-progressbar>
         }
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Untitled UI "Label=Top floating / Bottom floating" (zXcpCj6tGToI8RVYKsSZll
+ * 1085:57382): the default 8px bar with a bubble that follows the end of the
+ * fill. The host reserves the bubble's height, so nothing overlaps it.
+ */
+export const FloatingLabels: StoryObj<BapsProgressBar> = {
+  args: {},
+  render: () => ({
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 20rem">
+        <baps-progressbar labelLayout="top-floating" [value]="40" ariaLabel="Diwali registrations"></baps-progressbar>
+        <baps-progressbar labelLayout="bottom-floating" [value]="40" ariaLabel="Diwali registrations"></baps-progressbar>
       </div>
     `,
   }),

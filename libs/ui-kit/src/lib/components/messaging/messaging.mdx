@@ -1,0 +1,144 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav, KeyboardTable } from '@baps/docs-blocks';
+import * as MessagingStories from './messaging.stories';
+import { messagingSnippets } from './messaging.snippets';
+
+<Meta of={MessagingStories} />
+
+<PageHeader title="Messaging" copyOf={MessagingStories.Playground}>
+A conversation thread and the field under it, for seva coordination, sabha notices and volunteer chats.
+</PageHeader>
+
+<DemoCard title="Messaging example" of={MessagingStories.Example} snippets={messagingSnippets.Example} hideCustom />
+
+## Overview
+
+Two components. `baps-message-thread` draws a conversation from an array of messages: incoming on the left with avatar and presence, the user's own on the right in the brand colour, grouped by author, with date dividers. `baps-message-composer` is the field under it. The thread only draws: sending, storing reactions and scrolling belong to the app.
+
+## Usage
+
+```html
+<baps-message-thread [messages]="messages" currentUserId="u-nilesh" [typing]="typingAuthor" (reactionToggle)="toggle($event)" />
+<baps-message-composer variant="toolbar" [(value)]="draft" (send)="post($event)" (attach)="pickFile()" />
+```
+
+A message is `{ id, author, sentAt, text?, attachment?, replyTo?, reactions?, status? }`. An attachment is a `file`, an `image`, an `audio` voice message or a `link` preview.
+
+## Examples
+
+<DemoCard controls title="Playground" of={MessagingStories.Playground} snippets={messagingSnippets.Playground} hideCustom />
+
+<DemoCard title="Incoming and outgoing" of={MessagingStories.IncomingAndOutgoing} snippets={messagingSnippets.IncomingAndOutgoing} hideCustom>
+
+Messages whose author id matches `currentUserId` sit on the right in the brand colour, named `youLabel` ("You"). Others show their avatar, name, time and, with `author.status`, an online or offline dot.
+
+</DemoCard>
+
+<DemoCard title="Grouped messages" of={MessagingStories.GroupedMessages} snippets={messagingSnippets.GroupedMessages} hideCustom>
+
+Messages from one person within five minutes of each other share one avatar and name. Each still carries its author and time for a screen reader.
+
+</DemoCard>
+
+<DemoCard title="Date divider" of={MessagingStories.DateDivider} snippets={messagingSnippets.DateDivider} hideCustom>
+
+A divider names the day before its first message: "Today", "Yesterday", or the full date, day first. `today` decides which is which.
+
+</DemoCard>
+
+<DemoCard title="Reactions" of={MessagingStories.Reactions} snippets={messagingSnippets.Reactions} hideCustom>
+
+Each reaction is a toggle button with `aria-pressed`; the pressed one is the user's own. Clicking emits `reactionToggle` and the app updates the counts. Pass `label` ("Folded hands, 12 people including you"), because a screen reader's name for an emoji varies.
+
+</DemoCard>
+
+<DemoCard title="Reply" of={MessagingStories.Reply} snippets={messagingSnippets.Reply} hideCustom>
+
+`replyTo` quotes the message being answered above the bubble, cut to two lines.
+
+</DemoCard>
+
+<DemoCard title="File attachment" of={MessagingStories.FileAttachment} snippets={messagingSnippets.FileAttachment} hideCustom>
+
+The kit's file icon with the type, the name and the size. With `url` the tile is a download link.
+
+</DemoCard>
+
+<DemoCard title="Voice message" of={MessagingStories.VoiceMessage} snippets={messagingSnippets.VoiceMessage} hideCustom>
+
+A play button, a waveform and the length. The player is a native `audio` element; the bars fill as it plays. Without `waveform`, a fixed calm shape is drawn.
+
+</DemoCard>
+
+<DemoCard title="Image message" of={MessagingStories.ImageMessage} snippets={messagingSnippets.ImageMessage} hideCustom>
+
+An image keeps its proportions, up to 320px wide. `alt` is required: say what the photo shows.
+
+</DemoCard>
+
+<DemoCard title="Link preview" of={MessagingStories.LinkPreview} snippets={messagingSnippets.LinkPreview} hideCustom>
+
+Site, title and description in a card that opens the link in a new tab. Fetching the preview data is the app's job.
+
+</DemoCard>
+
+<DemoCard title="Read receipts" of={MessagingStories.ReadReceipts} snippets={messagingSnippets.ReadReceipts} hideCustom>
+
+Outgoing messages show their status: "Sending" as text, one tick for sent, two for delivered, two in the brand colour for read. Each tick carries its word for a screen reader.
+
+</DemoCard>
+
+<DemoCard title="Typing indicator" of={MessagingStories.TypingIndicator} snippets={messagingSnippets.TypingIndicator} hideCustom>
+
+`typing` shows who is writing. The three dots fade in turn; with reduced motion they hold still. It sits outside the log as a `role="status"`, so it is announced once and not kept in the history.
+
+</DemoCard>
+
+<DemoCard title="Composer" of={MessagingStories.ComposerSimple} snippets={messagingSnippets.ComposerSimple} hideCustom>
+
+Text and Send. Send stays disabled while the text is blank, and the field clears after sending.
+
+</DemoCard>
+
+<DemoCard title="Composer with toolbar" of={MessagingStories.ComposerWithToolbar} snippets={messagingSnippets.ComposerWithToolbar} hideCustom>
+
+`variant="toolbar"` adds attach, emoji and mention buttons. They emit `attach`, `emoji` and `mention`; the picker is the app's.
+
+</DemoCard>
+
+<DemoCard title="Composer with formatting" of={MessagingStories.ComposerWithFormatting} snippets={messagingSnippets.ComposerWithFormatting} hideCustom>
+
+`variant="formatting"` adds bold, italic, link and list buttons above the text. They write Markdown around the selection (`**bold**`, `_italic_`, `- item`), so the message stays plain text.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={MessagingStories} />
+
+## When not to use
+
+| Need                                 | Use                       | Not this       |
+| ------------------------------------ | ------------------------- | -------------- |
+| A feed of what happened, not a chat  | an activity feed          | A thread       |
+| One-way announcements to many people | `baps-alert` or a notice  | A thread       |
+| A long form answer                   | `bapsTextarea` in a form  | A composer     |
+
+## Accessibility
+
+- The thread is a `role="log"` with `aria-live="polite"`, named "Conversation" (`ariaLabel`). A new message is announced without moving focus.
+- Avatars are decorative: the visible name says who wrote. Presence is spoken as "Online" or "Offline" next to the name.
+- The composer's text area is named "Message"; the tool and format buttons are named ("Attach a file", "Bold") and sit in labelled groups.
+- Outgoing bubbles use the brand primary hover step: white text is 6.15:1 on MyBKY and 5.57:1 on Sampark (computed from the token values). The default step would be 4.32:1 and 3.71:1.
+- Reactions carry emoji because they are what people chose. The kit itself draws no emoji: the composer's emoji button is an icon.
+
+<KeyboardTable
+  rows={[
+    { key: 'Enter', action: 'Send the message' },
+    { key: 'Shift + Enter', action: 'New line' },
+    { key: 'Tab', action: 'Reactions, attachments and links in reading order' },
+    { key: 'Space', action: 'Toggle a reaction, play or pause a voice message' },
+  ]}
+/>
+
+<PageNav />

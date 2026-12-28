@@ -1,0 +1,127 @@
+/* baps-sidebar-card — the featured card in a sidebar footer.
+ *
+ * Untitled UI sidebar navigation featured cards: 16px padding, 12px gap,
+ * title 14/20 semibold, supporting text 14/20, 8px progress bar, 136px
+ * image, a 28px dismiss X 8px from the top-right corner, actions as a row
+ * of link buttons 12px apart. layout="row" is the account card: 12px
+ * padding, one line, content filling the middle.
+ *
+ * Colours are BAPS alias tokens (they flip under .baps-dark) or alpha
+ * tints (which read on both schemes). No token: Untitled's 12px card
+ * radius, mapped to the brand md radius (8px); the 136px image height,
+ * written calc(var(--space-16) * 2 + var(--space-2)).
+ */
+@use '../progress-bar/progress-bar';
+@use '../utility-button/utility-button';
+
+baps-sidebar-card {
+  --sbcard-bg: var(--color-mybky-surface-ground);
+  --sbcard-border: transparent;
+  --sbcard-title: var(--color-mybky-text-primary);
+  --sbcard-text: var(--color-mybky-text-secondary);
+  --sbcard-radius: var(--radius-mybky-md);
+  --sbcard-image-radius: var(--radius-mybky-sm);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  padding: var(--space-4);
+  border: 1px solid var(--sbcard-border);
+  border-radius: var(--sbcard-radius);
+  background: var(--sbcard-bg);
+  font-family: var(--font-family-mybky);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+
+:is(baps-sidebar-card.baps-sampark, .baps-ds-sampark baps-sidebar-card) {
+  --sbcard-bg: var(--color-sampark-surface-ground);
+  --sbcard-title: var(--color-sampark-text-primary);
+  --sbcard-text: var(--color-sampark-text-secondary);
+  --sbcard-radius: var(--radius-sampark-md);
+  --sbcard-image-radius: var(--radius-sampark-default);
+
+  font-family: var(--font-family-sampark);
+}
+
+baps-sidebar-card.baps-sidebar-card--brand {
+  --sbcard-bg: var(--color-mybky-blue-alpha10);
+}
+
+:is(baps-sidebar-card.baps-sampark, .baps-ds-sampark baps-sidebar-card).baps-sidebar-card--brand {
+  --sbcard-bg: var(--color-sampark-primary-alpha10);
+}
+
+baps-sidebar-card.baps-sidebar-card--outline {
+  --sbcard-bg: var(--color-mybky-surface-card);
+  --sbcard-border: var(--color-mybky-border-default);
+}
+
+:is(baps-sidebar-card.baps-sampark, .baps-ds-sampark baps-sidebar-card).baps-sidebar-card--outline {
+  --sbcard-bg: var(--color-sampark-surface-card);
+  --sbcard-border: var(--color-sampark-border-default);
+}
+
+baps-sidebar-card.baps-sidebar-card--row {
+  flex-direction: row;
+  align-items: center;
+  padding: var(--space-3);
+}
+
+baps-sidebar-card .baps-sidebar-card__media:empty,
+baps-sidebar-card .baps-sidebar-card__content:empty,
+baps-sidebar-card .baps-sidebar-card__actions:empty {
+  display: none;
+}
+
+baps-sidebar-card.baps-sidebar-card--row .baps-sidebar-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+baps-sidebar-card .baps-sidebar-card__image {
+  display: block;
+  width: 100%;
+  height: calc(var(--space-16) * 2 + var(--space-2));
+  border-radius: var(--sbcard-image-radius);
+  object-fit: cover;
+}
+
+baps-sidebar-card .baps-sidebar-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+baps-sidebar-card.baps-sidebar-card--dismissible .baps-sidebar-card__text {
+  padding-right: var(--space-6);
+}
+
+baps-sidebar-card .baps-sidebar-card__heading,
+baps-sidebar-card .baps-sidebar-card__supporting {
+  margin: 0;
+}
+
+baps-sidebar-card .baps-sidebar-card__heading {
+  color: var(--sbcard-title);
+  font-weight: var(--font-weight-semibold);
+}
+
+baps-sidebar-card .baps-sidebar-card__supporting {
+  color: var(--sbcard-text);
+}
+
+baps-sidebar-card .baps-sidebar-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+baps-sidebar-card .baps-sidebar-card__dismiss {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}

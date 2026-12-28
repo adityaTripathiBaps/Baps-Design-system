@@ -56,6 +56,12 @@ The two Figma types: a 4px bar with its label outside. With `labelLayout="compac
 
 </DemoCard>
 
+<DemoCard centre title="Floating labels" of={ProgressBarStories.FloatingLabels} snippets={progressBarSnippets.FloatingLabels} hideCustom>
+
+The Untitled UI floating labels: the default 8px bar with a small bubble that follows the end of the fill. Use `labelLayout="top-floating"` for a bubble above the bar or `labelLayout="bottom-floating"` for one below it. The bar keeps room for the bubble, so it does not cover the text around it. There is no bubble in indeterminate mode, because there is no position to follow.
+
+</DemoCard>
+
 ## API
 
 Inputs, outputs and their types, read from the component's own source.
@@ -78,6 +84,7 @@ Also avoid `showValue` at the shipped track height — see Responsive Behavior; 
 - PrimeNG renders the host with `role="progressbar"` and `aria-valuemin="0"` / `aria-valuemax="100"` / `aria-valuenow` bound to `value`.
 - In `indeterminate` mode, PrimeNG still binds `aria-valuenow` to `value` unconditionally (there's no mode-based omission in the underlying component) — screen readers may announce a numeric value (typically `0`, the input's default) for a bar that has no actual numeric progress. This is a PrimeNG-level quirk, not something this wrapper corrects.
 - `showValue` renders a visible percentage but doesn't substitute for the ARIA value — both are wired to the same `value` input, so they stay in sync automatically.
+- The outside caption and the floating bubble are hidden from screen readers. The value is already read from `aria-valuenow`, so it is not read twice.
 - Don't rely on `severity` color alone to convey status (see Do's and Don'ts) — colorblind users can't reliably distinguish the four fills.
 
 <PageNav />

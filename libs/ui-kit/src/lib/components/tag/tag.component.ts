@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewEncapsulation, inject } from '@angular/core';
 import { Tag } from 'primeng/tag';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
+import { BapsTagGroup } from './tag-group.component';
 
 /**
  * MyBKY tag/chip — Figma "Badge" component set (node 22465:95582), rendered
@@ -25,19 +26,43 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [style]="style"
       [styleClass]="styleClass"
     >
+      @if (selectable) {
+        <input
+          class="baps-tag-check__input"
+          [type]="group?.selectionMode === 'single' ? 'radio' : 'checkbox'"
+          [attr.name]="group?.name"
+          [checked]="selected"
+          [disabled]="disabled"
+          [attr.aria-label]="accessibleName"
+          (change)="onSelectChange($event)"
+        />
+        <span class="baps-tag-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+        </span>
+      }
+      @if (flag) {
+        <img class="baps-tag-flag" [src]="flag" alt="" />
+      }
       <ng-content></ng-content>
+      @if (count !== undefined) {
+        <span class="baps-tag-count">{{ count }}</span>
+      }
+      @if (iconRight) {
+        <span class="baps-tag-icon-right {{ iconRight }}" aria-hidden="true"></span>
+      }
       @if (chevron) {
         <span class="baps-tag-chevron pi pi-chevron-down" aria-hidden="true"></span>
       }
-      @if (action) {
+      @if (action || removable) {
         <button
           type="button"
           class="baps-tag-action"
-          [attr.aria-label]="actionLabel"
+          [attr.aria-label]="removable ? 'Remove ' + (value ?? key) : actionLabel"
           [disabled]="disabled"
-          (click)="actionClick.emit($event)"
+          (click)="onActionClick($event)"
         >
-          <span [class]="actionIcon" aria-hidden="true"></span>
+          <span [class]="removable ? 'pi pi-times' : actionIcon" aria-hidden="true"></span>
         </button>
       }
     </p-tag>
@@ -46,6 +71,8 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   // element; every selector is anchored to the baps-tag host tag, so nothing
   // leaks to raw p-tag usage.
   encapsulation: ViewEncapsulation.None,
+  // Count, checkbox and group rules, shared with the React port.
+  styleUrls: ['../../styles/components/tag/_tag-select.scss'],
   styles: `
     /* Base = Figma S (22px). Height is explicit — PrimeNG derives it from
        padding, which drifts once the border is added. */
@@ -137,6 +164,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     /* Chevron (decorative) and trailing action both sit AFTER the label.
        PrimeNG projects ng-content before its own icon and label spans, so
        order is the only way to place them last. */
+    baps-tag .baps-tag-icon-right,
     baps-tag .baps-tag-chevron,
     baps-tag .baps-tag-action {
       order: 1;
@@ -147,6 +175,27 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     baps-tag .baps-tag-chevron {
       font-size: var(--baps-tag-chevron-size);
       line-height: 1;
+    }
+
+    /* Untitled "Icon right" (zXcpCj6tGToI8RVYKsSZll, 1046:8445): a
+       decorative glyph after the label, on the chevron's scale (Untitled draws
+       12px beside 14px text). The selector outranks PrimeIcons' own
+       .pi { font-size: 1rem }. */
+    baps-tag .baps-tag-icon-right {
+      flex: none;
+      color: inherit;
+      font-size: var(--baps-tag-chevron-size);
+      line-height: 1;
+    }
+
+    /* Untitled "Icon=Country" (1046:3889): a round flag before the label,
+       16px beside 14px text, so 8/7 of the label size at every step. */
+    baps-tag .baps-tag-flag {
+      flex: none;
+      width: 1.1429em;
+      height: 1.1429em;
+      border-radius: 50%;
+      object-fit: cover;
     }
 
     /* The trailing glyph, sized on the same scale as the chevron.
@@ -225,9 +274,9 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     }
   `,
   host: {
-    '[class.baps-tag-xs]': "size === 'xs'",
-    '[class.baps-tag-m]': "size === 'm'",
-    '[class.baps-tag-l]': "size === 'l'",
+    '[class.baps-tag-xs]': "resolvedSize === 'xs'",
+    '[class.baps-tag-m]': "resolvedSize === 'm'",
+    '[class.baps-tag-l]': "resolvedSize === 'l'",
     '[class.baps-tag-disabled]': 'disabled',
     '[class.baps-tag-icon-only]': '!value',
     '[class.baps-sampark]': "brand === 'sampark'",
@@ -248,6 +297,16 @@ export class BapsTag {
   }
   @Input() rounded = false;
   @Input() icon?: string;
+  /**
+   * Untitled "Icon right": a decorative icon class (e.g. 'pi pi-arrow-right')
+   * after the label. For a clickable trailing glyph use `action`.
+   */
+  @Input() iconRight?: string;
+  /**
+   * Untitled "Icon=Country": URL of a flag image, drawn round before the
+   * label. Decorative (alt=""), so the label must name the country.
+   */
+  @Input() flag?: string;
   /** Figma "Chevron=True" — decorative disclosure caret after the label. */
   @Input() chevron = false;
   /**
@@ -281,4 +340,48 @@ export class BapsTag {
   @Input() brand: BapsBrand = injectBapsBrand();
   @Input() style?: Record<string, string | number>;
   @Input() styleClass?: string;
+  /** Untitled "Count": a number after the label, e.g. volunteers on a seva. */
+  @Input() count?: number;
+  /**
+   * The key a baps-tag-group selects and removes by. Unset: the value.
+   */
+  @Input() tagKey?: string;
+
+  /** The enclosing baps-tag-group, if any. */
+  protected readonly group = inject(BapsTagGroup, { optional: true });
+
+  protected get key(): string {
+    return this.tagKey ?? this.value ?? '';
+  }
+
+  protected get resolvedSize(): 'xs' | 's' | 'm' | 'l' {
+    return this.group?.size ?? this.size;
+  }
+
+  protected get selectable(): boolean {
+    return !!this.group && this.group.selectionMode !== 'none';
+  }
+
+  protected get selected(): boolean {
+    return !!this.group?.isSelected(this.key);
+  }
+
+  protected get removable(): boolean {
+    return !!this.group?.removable;
+  }
+
+  /** The checkbox's name: the label, plus the count when there is one. */
+  protected get accessibleName(): string {
+    const label = this.value ?? this.key;
+    return this.count === undefined ? label : `${label}, ${this.count}`;
+  }
+
+  protected onSelectChange(event: Event): void {
+    this.group?.setSelected(this.key, (event.target as HTMLInputElement).checked);
+  }
+
+  protected onActionClick(event: MouseEvent): void {
+    if (this.removable) this.group?.tagRemove.emit(this.key);
+    else this.actionClick.emit(event);
+  }
 }

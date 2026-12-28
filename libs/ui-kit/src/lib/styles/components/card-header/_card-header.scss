@@ -1,0 +1,71 @@
+/* baps-card-header — Untitled UI "Card headers" geometry, BAPS tokens.
+ *
+ *   padding 20px 24px, hairline under (opt out with [divider]="false")
+ *   avatar 48px (Untitled 56: no kit avatar step), 16px to the text
+ *   title 18/28 semibold, badge 8px after it; supporting text 14/20, 4px under
+ *   trailing actions / dots 12px apart
+ *
+ * Colours read the brand alias tier, which flips under .baps-dark.
+ */
+baps-card-header {
+  --baps-card-header-title: var(--color-mybky-text-primary, #181b1d);
+  --baps-card-header-text: var(--color-mybky-text-secondary, #2b2f32);
+  --baps-card-header-border: var(--color-mybky-border-default, #e4ecf1);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--baps-card-header-border);
+}
+
+:is(baps-card-header.baps-sampark, .baps-ds-sampark baps-card-header) {
+  --baps-card-header-title: var(--color-sampark-text-primary, #151414);
+  --baps-card-header-text: var(--color-sampark-text-secondary, #595656);
+  --baps-card-header-border: var(--color-sampark-border-default, #e1e0e0);
+}
+
+baps-card-header.baps-card-header--plain {
+  border-bottom: 0;
+}
+
+baps-card-header .baps-card-header__heading {
+  display: flex;
+  flex: 1 1 calc(var(--space-16) * 3);
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+baps-card-header .baps-card-header__title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+baps-card-header .baps-card-header__title {
+  margin: 0;
+  color: var(--baps-card-header-title);
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--space-7, 1.75rem);
+}
+
+baps-card-header .baps-card-header__description {
+  margin: 0;
+  color: var(--baps-card-header-text);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--space-5, 1.25rem);
+}
+
+baps-card-header .baps-card-header__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+baps-card-header .baps-card-header__end:empty {
+  display: none;
+}

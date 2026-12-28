@@ -1176,3 +1176,195 @@ export default function WithColumnConfig() {
 />`,
   },
 };
+
+/* ── Untitled UI table card, states and row variants: baps-table-card /
+   BapsTableCard and baps-table-state / BapsTableState. Same data as the
+   stories. ── */
+const CARD_SETUP = `${SETUP}
+
+import { useState } from 'react';
+import {
+  BapsButton,
+  BapsPaginationBar,
+  BapsTable,
+  BapsTableCard,
+  BapsTableState,
+  BapsTag,
+} from '@org/ui-kit-react';
+
+const COLUMNS = [
+  { field: 'name', header: 'Name' },
+  { field: 'role', header: 'Seva' },
+  { field: 'mandir', header: 'Mandir' },
+  {
+    field: 'status',
+    header: 'Status',
+    body: (row) => <BapsTag value={row.status} severity={row.status === 'Active' ? 'success' : 'secondary'} rounded />,
+  },
+];
+
+const VOLUNTEERS = [
+  { name: 'Hiren Patel', role: 'Parking seva lead', mandir: 'Robbinsville', status: 'Active' },
+  { name: 'Anjali Shah', role: 'Kitchen seva', mandir: 'Toronto', status: 'Active' },
+  { name: 'Rakesh Desai', role: 'Sabha setup', mandir: 'Houston', status: 'On leave' },
+];`;
+
+const nextOf = (source: string) =>
+  `'use client';\n\n${source.replace('export function Example()', 'export default function Example()')}`;
+
+const NG_HEADER = `  <ng-template pTemplate="header">
+    <tr><th>Name</th><th>Seva</th><th>Mandir</th><th>Status</th></tr>
+  </ng-template>`;
+
+const NG_BODY = `  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.name }}</td>
+      <td>{{ row.role }}</td>
+      <td>{{ row.mandir }}</td>
+      <td><baps-tag [value]="row.status" [severity]="row.status === 'Active' ? 'success' : 'secondary'" [rounded]="true" /></td>
+    </tr>
+  </ng-template>`;
+
+const NG_ACTIONS = `  <baps-button bapsTableCardActions label="Export" icon="cloud-download" severity="secondary" [outlined]="true" />
+  <baps-button bapsTableCardActions label="Add volunteer" icon="plus" severity="primary" />`;
+const NG_DOTS = `  <baps-button bapsTableCardActions icon="more" severity="secondary" [text]="true" ariaLabel="More actions" />`;
+const RX_ACTIONS = `
+        <>
+          <BapsButton label="Export" icon="cloud-download" severity="secondary" outlined />
+          <BapsButton label="Add volunteer" icon="plus" severity="primary" />
+        </>`;
+const RX_DOTS = `<BapsButton icon="more" variant="ghost" severity="secondary" aria-label="More actions" />`;
+
+const card = (
+  o: { cardAttr?: string; tableAttr?: string; dots?: boolean; cardProp?: string; tableProp?: string },
+): SnippetSet => {
+  const source = `${CARD_SETUP}
+
+export function Example() {
+  const [page, setPage] = useState(1);
+  return (
+    <BapsTableCard
+      title="Volunteers"
+      description="Everyone on seva for the Diwali sabha."${o.cardProp ?? ''}
+      badge={<BapsTag value="86 volunteers" severity="primary" rounded />}
+      actions={${o.dots ? RX_DOTS : RX_ACTIONS}}
+      footer={<BapsPaginationBar type="card" page={page} total={10} onPageChange={setPage} />}
+    >
+      <BapsTable columns={COLUMNS} value={VOLUNTEERS}${o.tableProp ?? ''} />
+    </BapsTableCard>
+  );
+}`;
+  return {
+    primeng: `<baps-table-card title="Volunteers" description="Everyone on seva for the Diwali sabha."${o.cardAttr ?? ''}>
+  <baps-tag bapsTableCardBadge value="86 volunteers" severity="primary" [rounded]="true" />
+${o.dots ? NG_DOTS : NG_ACTIONS}
+  <baps-table [value]="volunteers"${o.tableAttr ?? ''}>
+${NG_HEADER}
+${NG_BODY}
+  </baps-table>
+  <baps-pagination-bar bapsTableCardFooter type="card" [(page)]="page" [total]="10" />
+</baps-table-card>`,
+    react: source,
+    next: nextOf(source),
+  };
+};
+
+type StateSpec = { icon: string; severity?: string; title: string; description: string; actions: [string, string][] };
+
+const state = (s: StateSpec): SnippetSet => {
+  const sev = s.severity ? ` severity="${s.severity}"` : '';
+  const ngButtons = s.actions
+    .map(([label, attrs]) => `          <baps-button label="${label}" ${attrs} />`)
+    .join('\n');
+  const rxButtons = s.actions
+    .map(([label, attrs]) => `            <BapsButton label="${label}" ${attrs.replace('[outlined]="true"', 'outlined')} />`)
+    .join('\n');
+  const source = `${CARD_SETUP}
+
+export function Example() {
+  return (
+    <BapsTableCard title="Volunteers" description="Everyone on seva for the Diwali sabha.">
+      <BapsTable
+        columns={COLUMNS}
+        value={[]}
+        emptyMessage={
+          <BapsTableState
+            icon="${s.icon}"${sev}
+            title="${s.title}"
+            description="${s.description}"
+          >
+${rxButtons}
+          </BapsTableState>
+        }
+      />
+    </BapsTableCard>
+  );
+}`;
+  return {
+    primeng: `<baps-table-card title="Volunteers" description="Everyone on seva for the Diwali sabha.">
+  <baps-table [value]="[]">
+${NG_HEADER}
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="4">
+        <baps-table-state icon="${s.icon}"${sev} title="${s.title}"
+          description="${s.description}">
+${ngButtons}
+        </baps-table-state>
+      </td></tr>
+    </ng-template>
+  </baps-table>
+</baps-table-card>`,
+    react: source,
+    next: nextOf(source),
+  };
+};
+
+const SECONDARY = 'severity="secondary" [outlined]="true"';
+
+export const tableCardSnippets: Record<string, SnippetSet> = {
+  TableCard: card({}),
+  TableCardDotsMenu: card({ dots: true }),
+  TableCardSmall: card({ cardAttr: ' size="sm"', tableAttr: ' size="small"', cardProp: '\n      size="sm"', tableProp: ' size="small"' }),
+  DividerLines: card({ tableAttr: ' [showGridlines]="true"', tableProp: ' showGridlines' }),
+  AlternatingFills: card({ tableAttr: ' [stripedRows]="true"', tableProp: ' striped' }),
+  NoResultsFound: state({
+    icon: 'search-2',
+    title: 'No results found',
+    description: 'No volunteers match “Ramesh”. Check the spelling or try another name.',
+    actions: [['Clear search', SECONDARY], ['Add volunteer', 'icon="plus" severity="primary"']],
+  }),
+  SomethingWentWrong: state({
+    icon: 'info-circle',
+    severity: 'error',
+    title: 'Something went wrong',
+    description: 'We could not load the volunteers. Try again in a moment.',
+    actions: [['Try again', `icon="refresh" ${SECONDARY}`]],
+  }),
+  NoUsersFound: state({
+    icon: 'users-2',
+    title: 'No volunteers found',
+    description: 'No one has signed up for seva at this mandir yet.',
+    actions: [['Share sign-up link', SECONDARY]],
+  }),
+  AddFirstItem: state({
+    icon: 'document-add',
+    severity: 'primary',
+    title: 'Add your first sabha',
+    description: 'Sabhas you create appear here with their date, mandir and attendance.',
+    actions: [['Add sabha', 'icon="plus" severity="primary"']],
+  }),
+  InviteFirstUser: state({
+    icon: 'user-plus',
+    severity: 'primary',
+    title: 'Invite your first volunteer',
+    description: 'Volunteers you invite can sign up for seva shifts and see the sabha schedule.',
+    actions: [['Invite volunteer', 'icon="user-plus" severity="primary"']],
+  }),
+  Offline: state({
+    icon: 'link-broken',
+    severity: 'warning',
+    title: 'You are offline',
+    description: 'Check your connection. The volunteer list refreshes when you are back online.',
+    actions: [['Try again', `icon="refresh" ${SECONDARY}`]],
+  }),
+};

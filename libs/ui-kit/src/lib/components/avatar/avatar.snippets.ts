@@ -61,6 +61,25 @@ const SETUP = `${setupFor('avatar', false, '@org/ui-kit-react/styles')}
 
 import { BapsAvatar, BapsAvatarGroup } from '@org/ui-kit-react';`;
 
+
+const avatarBoth = (body: string) => ({
+  react: `${SETUP}
+
+export function Example() {
+  return (
+${body}
+  );
+}`,
+  next: `${SETUP}
+
+/* No 'use client': an avatar is markup. */
+export default function Example() {
+  return (
+${body}
+  );
+}`,
+});
+
 export const avatarSnippets: Record<string, SnippetSet> = {
   // The stack at each step. The overlap scales with the avatars, so the group
   // reads the same at every size. baps-avatargroup takes the size too: it is
@@ -947,5 +966,151 @@ export default function Example() {
     </BapsAvatarGroup>
   );
 }`,
+  },
+
+  // Untitled UI parity (zXcpCj6tGToI8RVYKsSZll). Geometry from Untitled,
+  // colours from the brand. Online/offline say the status to screen readers.
+  OnlineIndicator: {
+    primeng: `<div style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; gap:16px; align-items:center">
+    <baps-avatar label="NP" size="xs" statusDot="online" />
+    <baps-avatar label="NP" size="s" statusDot="online" />
+    <baps-avatar label="NP" statusDot="online" />
+    <baps-avatar label="NP" size="l" statusDot="online" />
+    <baps-avatar label="NP" size="xl" statusDot="online" />
+    <baps-avatar label="NP" size="2xl" statusDot="online" />
+  </div>
+  <div style="display:flex; gap:16px; align-items:center">
+    <baps-avatar label="RS" size="xs" statusDot="offline" />
+    <baps-avatar label="RS" size="s" statusDot="offline" />
+    <baps-avatar label="RS" statusDot="offline" />
+    <baps-avatar label="RS" size="l" statusDot="offline" />
+    <baps-avatar label="RS" size="xl" statusDot="offline" />
+    <baps-avatar label="RS" size="2xl" statusDot="offline" />
+  </div>
+</div>`,
+    ...avatarBoth(`    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      {(['online', 'offline'] as const).map((status) => (
+        <div key={status} style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+          {(['xs', 's', 'm', 'l', 'xl', '2xl'] as const).map((size) => (
+            <BapsAvatar key={size} label={status === 'online' ? 'NP' : 'RS'} size={size} statusDot={status} />
+          ))}
+        </div>
+      ))}
+    </div>`),
+  },
+
+  CompanyBadge: {
+    primeng: `<!-- companyImage is your mandal's logo; the story uses the BAPS mark. -->
+<div style="display:flex; gap:16px; align-items:center">
+  <baps-avatar label="NP" size="xs" companyImage="/favicon.svg" />
+  <baps-avatar label="NP" size="s" companyImage="/favicon.svg" />
+  <baps-avatar label="NP" companyImage="/favicon.svg" />
+  <baps-avatar label="NP" size="l" companyImage="/favicon.svg" />
+  <baps-avatar label="NP" size="xl" companyImage="/favicon.svg" />
+  <baps-avatar label="NP" size="2xl" companyImage="/favicon.svg" />
+</div>`,
+    ...avatarBoth(`    <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+      {(['xs', 's', 'm', 'l', 'xl', '2xl'] as const).map((size) => (
+        <BapsAvatar key={size} label="NP" size={size} companyImage="/favicon.svg" />
+      ))}
+    </div>`),
+  },
+
+  Focused: {
+    primeng: `<!-- The ring appears only inside something focusable. -->
+<button type="button" aria-label="Open Nilesh Patel's profile"
+        style="border:0; padding:4px; background:none; border-radius:999px; cursor:pointer">
+  <baps-avatar label="NP" size="l" statusDot="online" />
+</button>`,
+    ...avatarBoth(`    <button
+      type="button"
+      aria-label="Open Nilesh Patel's profile"
+      style={{ border: 0, padding: '4px', background: 'none', borderRadius: '999px', cursor: 'pointer' }}
+    >
+      <BapsAvatar label="NP" size="l" statusDot="online" aria-hidden />
+    </button>`),
+  },
+
+  ProfilePhoto: {
+    primeng: `<div style="display:flex; gap:24px; align-items:center">
+  <baps-avatar label="NP" size="profile-md" />
+  <baps-avatar label="NP" size="profile-lg" />
+  <baps-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" size="profile-md" />
+  <baps-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" size="profile-lg" />
+</div>`,
+    ...avatarBoth(`    <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
+      <BapsAvatar label="NP" size="profile-md" />
+      <BapsAvatar label="NP" size="profile-lg" />
+      <BapsAvatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" imageAlt="Amy Elsner" size="profile-md" />
+      <BapsAvatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" imageAlt="Amy Elsner" size="profile-lg" />
+    </div>`),
+  },
+
+  Placeholder: {
+    primeng: `<!-- No image, no label, nothing projected: the BAPS user glyph. -->
+<baps-avatar />
+<baps-avatar size="l" />
+
+<!-- A custom placeholder icon: project your own SVG. -->
+<baps-avatar size="l">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 21h18" /><path d="M5 21V10l7-5 7 5v11" /><path d="M10 21v-5h4v5" />
+  </svg>
+</baps-avatar>`,
+    ...avatarBoth(`    <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+      <BapsAvatar aria-label="Guest" />
+      <BapsAvatar size="l" aria-label="Guest" />
+      <BapsAvatar size="l" aria-label="Mandal with no logo yet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 21h18" />
+          <path d="M5 21V10l7-5 7 5v11" />
+          <path d="M10 21v-5h4v5" />
+        </svg>
+      </BapsAvatar>
+    </div>`),
+  },
+
+  Verified: {
+    primeng: `<!-- A presence status takes the corner first; the tick wins over companyImage. -->
+<baps-avatar label="NP" [verified]="true" />
+<baps-avatar label="NP" size="2xl" [verified]="true" />
+<baps-avatar image="/photos/nilesh-patel.jpg" size="2xl" [verified]="true" />`,
+    ...avatarBoth(`    <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+      {(['xs', 's', 'm', 'l', 'xl', '2xl'] as const).map((size) => (
+        <BapsAvatar key={size} label="NP" size={size} verified />
+      ))}
+    </div>`),
+  },
+
+  GroupWithCount: {
+    primeng: `<baps-avatargroup size="m">
+  <baps-avatar shape="circle" [border]="true" image="/photos/amy.jpg" />
+  <baps-avatar shape="circle" [border]="true" image="/photos/asiya.jpg" />
+  <baps-avatar shape="circle" [border]="true" image="/photos/onyama.jpg" />
+  <baps-avatar shape="circle" [border]="true" label="HP" />
+  <baps-avatar shape="circle" [border]="true" label="+5" />
+</baps-avatargroup>`,
+    ...avatarBoth(`    <BapsAvatarGroup size="m" aria-label="Sabha volunteers">
+      <BapsAvatar shape="circle" border image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" imageAlt="Amy Elsner" />
+      <BapsAvatar shape="circle" border image="https://primefaces.org/cdn/primeng/images/demo/avatar/asiyajavayant.png" imageAlt="Asiya Javayant" />
+      <BapsAvatar shape="circle" border image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" imageAlt="Onyama Limba" />
+      <BapsAvatar shape="circle" border label="HP" />
+      <BapsAvatar shape="circle" border label="+5" aria-label="5 more volunteers" />
+    </BapsAvatarGroup>`),
+  },
+
+  ProfilePlaceholder: {
+    primeng: `<baps-avatar size="profile-md" />
+<baps-avatar size="profile-lg" />
+<baps-avatar label="HP" size="profile-md" />
+<baps-avatar label="HP" size="profile-lg" />`,
+    ...avatarBoth(`    <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
+      <BapsAvatar size="profile-md" aria-label="No photo yet" />
+      <BapsAvatar size="profile-lg" aria-label="No photo yet" />
+      <BapsAvatar label="HP" size="profile-md" />
+      <BapsAvatar label="HP" size="profile-lg" />
+    </div>`),
   },
 };

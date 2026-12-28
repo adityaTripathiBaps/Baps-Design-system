@@ -55,6 +55,26 @@ const ADDON_TOKENS = {
  *     <baps-select input-group-control [options]="units" formControlName="unit" brand="sampark" />
  *   </baps-input-group>
  *
+ * A control BEFORE the field (Untitled UI "Leading dropdown": a country code
+ * in front of a phone number) goes in the input-group-leading-control slot.
+ * It sits inside the ring with no divider and no tint, as in Untitled, and
+ * the field beside it reads left-aligned:
+ *
+ *   <baps-input-group>
+ *     <baps-select input-group-leading-control [options]="codes" [(ngModel)]="code" ariaLabel="Country code" />
+ *     <input pInputText type="tel" [(ngModel)]="phone" aria-label="Phone number" />
+ *   </baps-input-group>
+ *
+ * Its mirror after the field is input-group-trailing-control (Untitled
+ * "Trailing dropdown", a "⌘K" shortcut hint, a card or error glyph): inside
+ * the ring, no divider, no tint. A decorative glyph there takes
+ * aria-hidden="true"; a control there takes its own accessible name.
+ *
+ *   <baps-input-group>
+ *     <input pInputText type="search" aria-label="Search sevas" />
+ *     <kbd input-group-trailing-control class="baps-input-group__shortcut">⌘K</kbd>
+ *   </baps-input-group>
+ *
  * Projected content takes precedence over the matching string input,
  * so adding a richer addon never renders duplicate text.
  *
@@ -90,7 +110,9 @@ const ADDON_TOKENS = {
           <span class="baps-input-group__addon-fallback">{{ prefix }}</span>
         }
       </p-inputgroup-addon>
+      <ng-content select="[input-group-leading-control]"></ng-content>
       <ng-content></ng-content>
+      <ng-content select="[input-group-trailing-control]"></ng-content>
       <ng-content select="[input-group-control]"></ng-content>
       <p-inputgroup-addon
         class="baps-input-group__addon baps-input-group__addon--suffix"

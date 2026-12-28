@@ -1,0 +1,67 @@
+/* baps-pie-chart — Untitled UI pie / donut anatomy on the shared chart
+ * chrome in ../chart/_chart.scss.
+ *
+ * Sizes xxs 64 / xs 160 / sm 200 / md 240 / lg 280px are set in the
+ * component (the svg is drawn in px). 160–280 have no sizing token, the same
+ * open decision as baps-progress-circle; xxs is --space-16. */
+@use '../chart/chart';
+
+baps-pie-chart {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6, 1.5rem);
+}
+baps-pie-chart.baps-pie-chart--legend-bottom {
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+}
+baps-pie-chart.baps-pie-chart--legend-right .baps-pie-chart__legend {
+  flex-direction: column;
+}
+baps-pie-chart.baps-pie-chart--legend-bottom .baps-pie-chart__legend {
+  justify-content: center;
+}
+
+baps-pie-chart .baps-pie-chart__plot {
+  flex: none;
+  border-radius: 50%;
+}
+
+/* The 2px surface gap between slices: a surface-coloured edge, not a border. */
+baps-pie-chart .baps-pie-chart__slice {
+  stroke: var(--baps-chart-surface);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+baps-pie-chart.baps-pie-chart--xxs .baps-pie-chart__slice {
+  stroke-width: 1;
+}
+
+/* Figure in the donut hole: caption over value, Untitled's centre stack. */
+baps-pie-chart .baps-pie-chart__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+baps-pie-chart .baps-pie-chart__center-label {
+  color: var(--baps-chart-text-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+}
+baps-pie-chart .baps-pie-chart__center-value {
+  color: var(--baps-chart-text);
+  font-size: var(--font-size-xl, 1.25rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-tight, 1.2);
+}
+baps-pie-chart:is(.baps-pie-chart--md, .baps-pie-chart--lg) .baps-pie-chart__center-value {
+  font-size: var(--font-size-3xl, 1.75rem);
+}
+baps-pie-chart:is(.baps-pie-chart--md, .baps-pie-chart--lg) .baps-pie-chart__center-label {
+  font-size: var(--font-size-sm, 0.875rem);
+}

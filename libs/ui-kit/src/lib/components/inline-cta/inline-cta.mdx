@@ -1,0 +1,93 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as InlineCtaStories from './inline-cta.stories';
+import { inlineCtaSnippets } from './inline-cta.snippets';
+
+<Meta of={InlineCtaStories} />
+
+<PageHeader title="Inline CTA" copyOf={InlineCtaStories.Playground}>
+A small bordered call to action inside a page: media, a short message and one or two actions.
+</PageHeader>
+
+<DemoCard title="Inline CTA example" of={InlineCtaStories.WithImage} snippets={inlineCtaSnippets.WithImage} hideCustom />
+
+## Overview
+
+Use it to point at one next step in context: a seva sign-up, a changed sabha time, a saved card, a receipt. Keep it to one message; a page with three of them has none.
+
+## Usage
+
+```html
+<baps-inline-cta icon="calendar" title="Yuva sabha moves to Saturday" description="From 3 May, 4:00 PM.">
+  <baps-button inlineCtaActions label="View details" size="small" />
+</baps-inline-cta>
+```
+
+The variants are content. Pick the media (`image`, `icon`, or anything in the `inlineCtaMedia` slot), put extra content in the default slot and buttons in `inlineCtaActions`.
+
+## Examples
+
+<DemoCard controls title="Playground" of={InlineCtaStories.Playground} hideCustom />
+
+<DemoCard title="With image" of={InlineCtaStories.WithImage} snippets={inlineCtaSnippets.WithImage} hideCustom>
+
+`layout="column"` puts the image on top at 16:9. `dismissible` adds an X that emits `dismissed`; removing the CTA is yours.
+
+</DemoCard>
+
+<DemoCard title="With actions" of={InlineCtaStories.WithActions} snippets={inlineCtaSnippets.WithActions} hideCustom>
+
+A 40px featured icon, 16px to the text: title and description 14/20, actions 16px under.
+
+</DemoCard>
+
+<DemoCard title="Email capture" of={InlineCtaStories.EmailCapture} snippets={inlineCtaSnippets.EmailCapture} hideCustom>
+
+Wrap the field and button in `.baps-inline-cta__field`: the input grows, the button keeps its width, and the pair wraps on a narrow screen.
+
+</DemoCard>
+
+<DemoCard title="Change plan" of={InlineCtaStories.ChangePlan} snippets={inlineCtaSnippets.ChangePlan} hideCustom>
+
+`tinted` swaps the white card for the ground surface. Name the actual fund and amount.
+
+</DemoCard>
+
+<DemoCard title="Upgrade" of={InlineCtaStories.Upgrade} snippets={inlineCtaSnippets.Upgrade} hideCustom>
+
+The solid featured icon (`iconTheme="dark"`) draws the eye to a limit that has been reached.
+
+</DemoCard>
+
+<DemoCard title="Payment method" of={InlineCtaStories.PaymentMethod} snippets={inlineCtaSnippets.PaymentMethod} hideCustom>
+
+Untitled shows a card-brand logo here. The kit ships no card-brand logos, so this uses a framed BAPS icon; put a logo in the `inlineCtaMedia` slot if you have one.
+
+</DemoCard>
+
+<DemoCard title="Receipt" of={InlineCtaStories.Receipt} snippets={inlineCtaSnippets.Receipt} hideCustom>
+
+The receipt number, amount, fund and date, and a download.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={InlineCtaStories} />
+
+## When not to use
+
+| Need                                 | Use             | Not this        |
+| ------------------------------------ | --------------- | --------------- |
+| A status message about the page      | `baps-alert`    | An inline CTA   |
+| A message that comes and goes        | `baps-toast`    | An inline CTA   |
+| A page with nothing in it yet        | `baps-empty-state` | An inline CTA |
+
+## Accessibility
+
+- The title is a paragraph, not a heading: the CTA sits inside a page section.
+- `image` needs `imageAlt` when the picture says something the text does not; leave it empty when decorative.
+- The X is named "Dismiss" (`dismissLabel`). Move focus somewhere sensible after you remove the CTA.
+- The email field needs its own accessible name.
+
+<PageNav />

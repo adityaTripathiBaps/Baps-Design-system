@@ -69,7 +69,69 @@ A parent tile opens its children in a 240px panel beside the rail on click. The 
 
 </BrandOnly>
 
-<DemoCard centre title="Nested" of={InternalNavbarStories.Nested} />
+## Sidebar patterns
+
+The Untitled UI sidebar navigation use cases, built from this component, `baps-sidebar-card` and `baps-drawer`.
+
+<DemoCard title="Simple" of={InternalNavbarStories.Simple} snippets={internalNavbarSnippets.Simple} hideCustom>
+
+One list of destinations. The current page carries `aria-current="page"` and the accent bar.
+
+</DemoCard>
+
+<DemoCard title="Section dividers" of={InternalNavbarStories.SectionDividers} snippets={internalNavbarSnippets.SectionDividers} hideCustom>
+
+A `{ separator: true }` row splits the list into groups.
+
+</DemoCard>
+
+<DemoCard title="Subheadings" of={InternalNavbarStories.Subheadings} snippets={internalNavbarSnippets.Subheadings} hideCustom>
+
+A `{ heading: true }` row names a group. It is text, not a button, and the collapsed rails leave it out.
+
+</DemoCard>
+
+<DemoCard title="Nested collapsible items" of={InternalNavbarStories.Nested} snippets={internalNavbarSnippets.Nested} hideCustom>
+
+Give an item `children` and its row becomes a disclosure button with `aria-expanded`.
+
+</DemoCard>
+
+<DemoCard title="Badges" of={InternalNavbarStories.Badges} snippets={internalNavbarSnippets.Badges} hideCustom>
+
+`badge` puts a count on a row: registrations waiting, unread messages.
+
+</DemoCard>
+
+<DemoCard title="Slim" of={InternalNavbarStories.Slim} snippets={internalNavbarSnippets.Slim} hideCustom>
+
+`[collapsed]="true"` with `[tooltips]="true"`: icons only, each with its label as the button name and in a tooltip on hover and focus. `tooltips` is opt-in and does nothing on the Sampark rail, which labels its tiles.
+
+</DemoCard>
+
+<DemoCard title="Dual-tier" of={InternalNavbarStories.DualTier} snippets={internalNavbarSnippets.DualTier} hideCustom>
+
+Two rails side by side: a slim rail picks the section, a panel lists that section's pages. Each `<nav>` gets its own `ariaLabel` so a screen reader can tell the two landmarks apart.
+
+</DemoCard>
+
+<DemoCard title="Account card footer" of={InternalNavbarStories.AccountFooter} snippets={internalNavbarSnippets.AccountFooter} hideCustom>
+
+The footer slot holds a `baps-sidebar-card` with `layout="row"`: the signed-in person and sign out.
+
+</DemoCard>
+
+<DemoCard title="Featured card footer" of={InternalNavbarStories.FeaturedCardFooter} snippets={internalNavbarSnippets.FeaturedCardFooter} hideCustom>
+
+A featured card above the account card. Dismiss removes it. Every featured card kind (usage, upgrade, new feature, survey, cookies, referral, image, app download, onboarding, message, event) is on the Sidebar card page.
+
+</DemoCard>
+
+<DemoCard title="Mobile drawer" of={InternalNavbarStories.MobileDrawer} snippets={internalNavbarSnippets.MobileDrawer} hideCustom>
+
+On a phone, put the rail in a left `baps-drawer` and open it from a menu button. `[drawer]="true"` makes the rail fill the drawer and keep its labels; a rail on the page itself falls back to icons only below 768px. Close the drawer when an item is picked.
+
+</DemoCard>
 
 ## API
 
@@ -93,6 +155,8 @@ Inputs, outputs and their types, read from the component's own source.
 - Renders as a `<nav>` landmark with `aria-label` (defaults to `"Section navigation"`, overridable via the `ariaLabel` input).
 - Each item is a native `<button>` — focusable and keyboard-activatable by default; `aria-current="page"` is set on the active item's button.
 - Icons carry `aria-hidden="true"` — they are decorative alongside the text label.
-- **Known gap**: when `collapsed` is true and `brand` is **not** `'sampark'`, the label `<span>` is removed from the DOM outright (`@if (!collapsed || brand === 'sampark')`), not just visually hidden — the icon itself is `aria-hidden`, so a collapsed MyBKY item button has **no accessible name** at all. There's no per-item `ariaLabel`/tooltip override in the current `InternalNavItem` API to compensate. Worth fixing (e.g. keep the label in the DOM as visually-hidden text, or add an `ariaLabel` field to `InternalNavItem`) before shipping a collapsed MyBKY rail in a real app.
+- A collapsed MyBKY rail drops the visible label, so each button carries the label as its `aria-label`. `[tooltips]="true"` also shows it on hover and focus (Escape dismisses).
+- Subheading rows are plain text in the list, not buttons, so they are not tab stops.
+- Two rails on one page (dual-tier) are two `<nav>` landmarks: give each its own `ariaLabel`.
 
 <PageNav />

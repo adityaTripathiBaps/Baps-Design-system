@@ -551,3 +551,58 @@ describe('BapsInternalNavbar Sampark rail flyout (SPM slim-plus menu)', () => {
     expect(el(fixture).querySelector('.baps-internal-nav__flyout')).toBeNull();
   });
 });
+
+describe('BapsInternalNavbar — Untitled sidebar additions (heading, tooltips, drawer)', () => {
+  @Component({
+    imports: [BapsInternalNavbar],
+    template: `<baps-internal-navbar [items]="items" [collapsed]="collapsed()" [tooltips]="tooltips()" [drawer]="true" [brand]="brand()" />`,
+  })
+  class SlimHost {
+    items: InternalNavItem[] = [
+      { label: 'Seva', heading: true },
+      { label: 'Volunteers', iconName: 'users-2' },
+      { label: 'Sabha', iconName: 'calendar' },
+    ];
+    collapsed = signal(false);
+    tooltips = signal(false);
+    brand = signal<'mybky' | 'sampark'>('mybky');
+  }
+
+  const setup = () => {
+    const fixture = TestBed.createComponent(SlimHost);
+    fixture.detectChanges();
+    return fixture;
+  };
+  const root = (f: { nativeElement: HTMLElement }) => f.nativeElement as HTMLElement;
+
+  it('renders a heading row as text, not a button, and hides it when collapsed', () => {
+    const fixture = setup();
+    const heading = root(fixture).querySelector('.baps-internal-nav__heading') as HTMLElement;
+    expect(heading.textContent?.trim()).toBe('Seva');
+    expect(heading.querySelector('button')).toBeNull();
+    expect(root(fixture).querySelectorAll('.baps-internal-nav__link').length).toBe(2);
+    fixture.componentInstance.collapsed.set(true);
+    fixture.detectChanges();
+    expect(root(fixture).querySelector('.baps-internal-nav__heading')).toBeNull();
+  });
+
+  it('tooltips only go live on the collapsed generic rail', () => {
+    const fixture = setup();
+    const nav = fixture.debugElement.query(By.directive(BapsInternalNavbar)).componentInstance as BapsInternalNavbar;
+    fixture.componentInstance.tooltips.set(true);
+    fixture.detectChanges();
+    expect(nav.slimTooltips).toBe(false);
+    fixture.componentInstance.collapsed.set(true);
+    fixture.detectChanges();
+    expect(nav.slimTooltips).toBe(true);
+    expect(root(fixture).querySelector('.baps-internal-nav__link')?.getAttribute('aria-label')).toBe('Volunteers');
+    fixture.componentInstance.brand.set('sampark');
+    fixture.detectChanges();
+    expect(nav.slimTooltips).toBe(false);
+  });
+
+  it('drawer adds the host class that opts out of the mobile icon-only fallback', () => {
+    const fixture = setup();
+    expect(root(fixture).querySelector('baps-internal-navbar')?.classList.contains('baps-internal-navbar-drawer')).toBe(true);
+  });
+});

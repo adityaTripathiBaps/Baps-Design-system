@@ -1,0 +1,137 @@
+/* baps-code-snippet — Untitled UI "Code snippets" geometry, BAPS tokens.
+ *
+ *   1px border, 8px radius (Untitled 12: no radius token)
+ *   code 14/20 monospace, 16px 20px padding, copy button top-right 8px in
+ *   line-number gutter: right-aligned, muted, 16px to the code
+ *   collapsed: maxLines x 20px plus padding, fading into the surface
+ *   tabs: the kit's p-tabs strip, flush with the frame
+ *
+ * Colours read the brand alias tier. theme="dark" puts .baps-dark on the host,
+ * which flips that tier (and the copy button, and the tabs) inside it, so
+ * one set of rules serves both themes and the page's own dark scheme.
+ * No token: the monospace family stack (the kit has no mono font token;
+ * design-language.md lists JetBrains Mono as target, not installed).
+ */
+baps-code-snippet {
+  --baps-code-snippet-surface: var(--color-mybky-surface-card, #ffffff);
+  --baps-code-snippet-ink: var(--color-mybky-text-primary, #181b1d);
+  --baps-code-snippet-gutter: var(--color-mybky-text-muted, #6f777d);
+  --baps-code-snippet-border: var(--color-mybky-border-default, #e4ecf1);
+
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--baps-code-snippet-border);
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  background: var(--baps-code-snippet-surface);
+  color: var(--baps-code-snippet-ink);
+}
+
+:is(baps-code-snippet.baps-sampark, .baps-ds-sampark baps-code-snippet) {
+  --baps-code-snippet-surface: var(--color-sampark-surface-card, #ffffff);
+  --baps-code-snippet-ink: var(--color-sampark-text-primary, #151414);
+  --baps-code-snippet-gutter: var(--color-sampark-text-muted, #858282);
+  --baps-code-snippet-border: var(--color-sampark-border-default, #e1e0e0);
+  border-radius: var(--radius-sampark-md, 0.5rem);
+}
+
+/* Dark theme sits on the ground, a step darker than a dark card. */
+baps-code-snippet.baps-code-snippet--dark {
+  --baps-code-snippet-surface: var(--color-mybky-surface-ground);
+}
+
+:is(baps-code-snippet.baps-sampark, .baps-ds-sampark baps-code-snippet).baps-code-snippet--dark {
+  --baps-code-snippet-surface: var(--color-sampark-surface-ground);
+}
+
+baps-code-snippet .baps-code-snippet__body {
+  position: relative;
+}
+
+baps-code-snippet .baps-code-snippet__pre {
+  margin: 0;
+  padding: var(--space-4) var(--space-12) var(--space-4) var(--space-5);
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--space-5, 1.25rem);
+  white-space: pre;
+  tab-size: 2;
+  counter-reset: baps-code-snippet-line;
+}
+
+baps-code-snippet .baps-code-snippet__pre:focus-visible {
+  outline: var(--border-width-2, 2px) solid var(--p-focus-ring-color, var(--color-mybky-blue-600, #5f78b8));
+  outline-offset: calc(var(--border-width-2, 2px) * -1);
+}
+
+baps-code-snippet .baps-code-snippet__code {
+  font: inherit;
+}
+
+baps-code-snippet .baps-code-snippet__line {
+  display: block;
+  min-height: var(--space-5, 1.25rem);
+}
+
+/* Gutter numbers are generated content: not selectable, not copied, not read. */
+baps-code-snippet:not(.baps-code-snippet--plain) .baps-code-snippet__line::before {
+  content: counter(baps-code-snippet-line);
+  counter-increment: baps-code-snippet-line;
+  display: inline-block;
+  min-width: 2ch;
+  margin-right: var(--space-4);
+  color: var(--baps-code-snippet-gutter);
+  text-align: right;
+  user-select: none;
+}
+
+baps-code-snippet .baps-code-snippet__copy {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+/* ── Show more ── */
+baps-code-snippet.baps-code-snippet--collapsed .baps-code-snippet__pre {
+  max-height: calc(var(--baps-code-snippet-max-lines) * var(--space-5) + var(--space-8));
+  overflow-y: hidden;
+}
+
+baps-code-snippet.baps-code-snippet--collapsed .baps-code-snippet__body::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--space-12);
+  background: linear-gradient(to bottom, transparent, var(--baps-code-snippet-surface));
+  pointer-events: none;
+}
+
+baps-code-snippet .baps-code-snippet__toggle {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-1) var(--space-4) var(--space-2);
+}
+
+/* ── Tabs: flush with the frame, no panel padding. ── */
+baps-code-snippet .p-tablist {
+  padding-inline: var(--space-3);
+  background: transparent;
+}
+
+baps-code-snippet .p-tabpanels {
+  padding: 0;
+  background: transparent;
+}
+
+/* Copy announcement, visually hidden. */
+baps-code-snippet .baps-code-snippet__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

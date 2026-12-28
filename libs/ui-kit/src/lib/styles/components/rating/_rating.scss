@@ -89,3 +89,18 @@ baps-rating .p-hidden-accessible {
 baps-rating .p-hidden-accessible input {
   transform: scale(0);
 }
+
+/* Read-only display with a fraction (rating 3.5): the kit draws the stars
+   itself, as Untitled's RatingStars does, because p-rating only knows whole
+   stars. The part-filled star is the empty star with the filled one laid over
+   it and clipped to the fraction (inline clip-path). */
+baps-rating .baps-rating__display .p-rating-option {
+  position: relative;
+}
+
+baps-rating .baps-rating__display .baps-rating__partial {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  color: var(--p-rating-icon-active-color, var(--baps-rating-on));
+}

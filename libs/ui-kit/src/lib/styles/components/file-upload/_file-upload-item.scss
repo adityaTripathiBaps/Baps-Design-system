@@ -1,0 +1,255 @@
+/* baps-file-upload-item — one file in an upload list.
+ *
+ * Geometry after Untitled UI FileListItemProgressBar / ProgressFill
+ * (zXcpCj6tGToI8RVYKsSZll): 16px padding, 12px icon gap, 40px file icon,
+ * 14/20 text, 2px under the name, 8px around the 12px divider, 4px between
+ * status icon and label, 28px delete button pulled 8px into the corner,
+ * 1px ring (2px error ring when failed), 12px radius, 12px between items.
+ * Colours are BAPS tokens only.
+ *
+ * No-token values (built from tokens with calc): radius 12px =
+ * radius-*-md + space-1. The bar variant reuses baps-progressbar's compact
+ * layout (BAPS 4px bar) rather than Untitled's 8px bar.
+ */
+baps-file-upload-item,
+.baps-file-upload-list {
+  --baps-fui-surface: var(--color-mybky-surface-card);
+  --baps-fui-fill: var(--color-mybky-surface-ground);
+  --baps-fui-ring: var(--color-mybky-border-default);
+  --baps-fui-name: var(--color-mybky-text-primary);
+  --baps-fui-text: var(--color-mybky-text-secondary);
+  --baps-fui-accent: var(--color-mybky-primary-default);
+  --baps-fui-on-accent: var(--color-mybky-text-inverse);
+  --baps-fui-hover: var(--color-mybky-mono-alpha4);
+  --baps-fui-success: var(--color-mybky-success-text);
+  --baps-fui-error: var(--color-mybky-error-100);
+  --baps-fui-error-ring: var(--color-mybky-error-80);
+  --baps-fui-radius: calc(var(--radius-mybky-md) + var(--space-1));
+}
+
+:is(baps-file-upload-item, .baps-file-upload-list):is(.baps-sampark, .baps-ds-sampark *) {
+  --baps-fui-surface: var(--color-sampark-surface-card);
+  --baps-fui-fill: var(--color-sampark-surface-ground);
+  --baps-fui-ring: var(--color-sampark-border-default);
+  --baps-fui-name: var(--color-sampark-text-primary);
+  --baps-fui-text: var(--color-sampark-text-secondary);
+  --baps-fui-accent: var(--color-sampark-primary-default);
+  --baps-fui-on-accent: var(--color-sampark-text-inverse);
+  --baps-fui-hover: var(--color-sampark-mono-alpha4);
+  --baps-fui-success: var(--color-sampark-success-text);
+  --baps-fui-error: var(--color-sampark-error-100);
+  --baps-fui-error-ring: var(--color-sampark-error-80);
+  --baps-fui-radius: calc(var(--radius-sampark-md) + var(--space-1));
+}
+
+.baps-dark :is(baps-file-upload-item, .baps-file-upload-list) {
+  --baps-fui-surface: var(--color-mybky-dark-surface-card);
+  --baps-fui-fill: var(--color-mybky-dark-surface-hover);
+  --baps-fui-ring: var(--color-mybky-dark-border-divider);
+  --baps-fui-name: var(--color-mybky-dark-text-primary);
+  --baps-fui-text: var(--color-mybky-dark-text-secondary);
+  --baps-fui-accent: var(--color-mybky-dark-primary-default);
+  --baps-fui-on-accent: var(--color-mybky-dark-text-inverse);
+  --baps-fui-hover: var(--color-mybky-dark-surface-hover);
+  --baps-fui-success: var(--color-mybky-success-400);
+  --baps-fui-error: var(--color-mybky-error-80);
+}
+
+.baps-dark :is(baps-file-upload-item, .baps-file-upload-list):is(.baps-sampark, .baps-ds-sampark *) {
+  --baps-fui-surface: var(--color-sampark-dark-surface-card);
+  --baps-fui-fill: var(--color-sampark-dark-surface-hover);
+  --baps-fui-ring: var(--color-sampark-dark-border-divider);
+  --baps-fui-name: var(--color-sampark-dark-text-primary);
+  --baps-fui-text: var(--color-sampark-dark-text-secondary);
+  --baps-fui-accent: var(--color-sampark-dark-primary-default);
+  --baps-fui-on-accent: var(--color-sampark-dark-text-inverse);
+  --baps-fui-hover: var(--color-sampark-dark-surface-hover);
+  --baps-fui-success: var(--color-sampark-success-40);
+  --baps-fui-error: var(--color-sampark-error-40);
+}
+
+.baps-file-upload-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+baps-file-upload-item {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: var(--space-4);
+  border-radius: var(--baps-fui-radius);
+  background: var(--baps-fui-surface);
+  box-shadow: inset 0 0 0 1px var(--baps-fui-ring);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+
+baps-file-upload-item.baps-file-upload-item--failed {
+  box-shadow: inset 0 0 0 2px var(--baps-fui-error-ring);
+}
+
+/* Fill variant: the background slides in from the left as progress grows. */
+baps-file-upload-item .baps-file-upload-item__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--baps-fui-fill);
+  transition:
+    transform var(--motion-duration-moderate) var(--motion-easing-standard),
+    opacity var(--motion-duration-moderate) var(--motion-easing-standard);
+}
+
+baps-file-upload-item.baps-file-upload-item--complete .baps-file-upload-item__fill {
+  opacity: 0;
+}
+
+baps-file-upload-item .baps-file-upload-item__file {
+  position: relative;
+  flex: none;
+  width: var(--space-10);
+  height: var(--space-10);
+}
+
+baps-file-upload-item .baps-file-upload-item__file svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+baps-file-upload-item .baps-file-upload-item__page {
+  fill: var(--baps-fui-surface);
+  stroke: var(--baps-fui-ring);
+  stroke-width: 1.5;
+}
+
+baps-file-upload-item .baps-file-upload-item__badge {
+  fill: var(--baps-fui-accent);
+}
+
+baps-file-upload-item .baps-file-upload-item__ext {
+  fill: var(--baps-fui-on-accent);
+  font-family: inherit;
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+}
+
+baps-file-upload-item .baps-file-upload-item__body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+baps-file-upload-item .baps-file-upload-item__row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+baps-file-upload-item .baps-file-upload-item__info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+baps-file-upload-item .baps-file-upload-item__name {
+  overflow: hidden;
+  margin: 0;
+  color: var(--baps-fui-name);
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+baps-file-upload-item .baps-file-upload-item__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-0-5);
+  color: var(--baps-fui-text);
+}
+
+baps-file-upload-item .baps-file-upload-item__size {
+  white-space: nowrap;
+}
+
+baps-file-upload-item .baps-file-upload-item__divider {
+  width: 1px;
+  height: var(--space-3);
+  background: var(--baps-fui-ring);
+}
+
+baps-file-upload-item .baps-file-upload-item__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: var(--font-weight-medium);
+}
+
+baps-file-upload-item .baps-file-upload-item__status--success,
+baps-file-upload-item .baps-file-upload-item__ok {
+  color: var(--baps-fui-success);
+}
+
+baps-file-upload-item .baps-file-upload-item__status--error {
+  color: var(--baps-fui-error);
+}
+
+baps-file-upload-item .baps-file-upload-item__delete {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: var(--space-7);
+  height: var(--space-7);
+  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-mybky-sm);
+  background: none;
+  color: var(--baps-fui-text);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+baps-file-upload-item .baps-file-upload-item__delete:hover {
+  background: var(--baps-fui-hover);
+}
+
+baps-file-upload-item .baps-file-upload-item__bar {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-1);
+}
+
+/* Untitled "link-error" sm button. */
+baps-file-upload-item .baps-file-upload-item__retry {
+  margin-top: var(--space-1-5);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--baps-fui-error);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+baps-file-upload-item :is(.baps-file-upload-item__delete, .baps-file-upload-item__retry):focus-visible {
+  outline: 2px solid var(--baps-fui-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  baps-file-upload-item :is(.baps-file-upload-item__fill, .baps-file-upload-item__delete) {
+    transition: none;
+  }
+}

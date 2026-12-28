@@ -1,0 +1,103 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as SidebarCardStories from './sidebar-card.stories';
+import { sidebarCardSnippets } from './sidebar-card.snippets';
+
+<Meta of={SidebarCardStories} />
+
+<PageHeader title="Sidebar card" copyOf={SidebarCardStories.Playground}>
+A small card at the foot of a sidebar: a quota, a notice, an invitation, or the signed-in account.
+</PageHeader>
+
+<DemoCard title="Sidebar card example" of={SidebarCardStories.Usage} snippets={sidebarCardSnippets.Usage} hideCustom />
+
+## Overview
+
+Put it in the footer of `baps-internal-navbar`, under the links. It is the Untitled UI sidebar "featured card", and one component builds every kind: a title and text, an optional progress bar, image, dismiss button, and three slots for media, extra content and actions. Show one card at a time, and only when it helps the person now.
+
+## Usage
+
+```html
+<baps-internal-navbar [items]="items">
+  <baps-sidebar-card heading="Seva hours used" text="Your team has used 80% of this month's volunteer hours." [progress]="80" [dismissible]="true" (dismissed)="hideCard()" />
+</baps-internal-navbar>
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={SidebarCardStories.Playground} snippets={sidebarCardSnippets.Playground} hideCustom />
+
+<DemoCard title="Upgrade" of={SidebarCardStories.Upgrade} snippets={sidebarCardSnippets.Upgrade} hideCustom>
+
+`tone="brand"` puts a call to action on the brand tint.
+
+</DemoCard>
+
+<DemoCard title="New feature" of={SidebarCardStories.NewFeature} snippets={sidebarCardSnippets.NewFeature} hideCustom>
+
+`image` sits above the text. Leave `imageAlt` empty when the picture only decorates.
+
+</DemoCard>
+
+<DemoCard title="Survey" of={SidebarCardStories.Survey} snippets={sidebarCardSnippets.Survey} hideCustom>
+
+A featured icon in the `bapsSidebarCardMedia` slot, and one action.
+
+</DemoCard>
+
+<DemoCard title="Cookie notice" of={SidebarCardStories.Cookies} snippets={sidebarCardSnippets.Cookies} hideCustom>
+
+`tone="outline"` and two actions. No dismiss X, because the person has to choose.
+
+</DemoCard>
+
+<DemoCard title="Referral" of={SidebarCardStories.Referral} snippets={sidebarCardSnippets.Referral} hideCustom />
+
+<DemoCard title="Image" of={SidebarCardStories.ImageCard} snippets={sidebarCardSnippets.ImageCard} hideCustom />
+
+<DemoCard title="App download" of={SidebarCardStories.AppDownload} snippets={sidebarCardSnippets.AppDownload} hideCustom>
+
+`baps-qr-code` in the media slot.
+
+</DemoCard>
+
+<DemoCard title="Onboarding steps" of={SidebarCardStories.Onboarding} snippets={sidebarCardSnippets.Onboarding} hideCustom>
+
+A progress bar plus a checklist in the default slot. Name the bar with `progressLabel` when the heading does not say what it counts.
+
+</DemoCard>
+
+<DemoCard title="Message" of={SidebarCardStories.Message} snippets={sidebarCardSnippets.Message} hideCustom>
+
+`baps-avatar-label-group` says who wrote; the text is the message.
+
+</DemoCard>
+
+<DemoCard title="Event" of={SidebarCardStories.Event} snippets={sidebarCardSnippets.Event} hideCustom />
+
+<DemoCard title="Account" of={SidebarCardStories.Account} snippets={sidebarCardSnippets.Account} hideCustom>
+
+`layout="row"` with `tone="outline"`: the signed-in person and a sign-out button, the account card at the foot of a sidebar.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={SidebarCardStories} />
+
+## When not to use
+
+| Need                               | Use                    | Not this         |
+| ---------------------------------- | ---------------------- | ---------------- |
+| A message about the whole page     | `baps-alert`           | A sidebar card   |
+| Something that needs an answer now | `baps-confirm-dialog`  | A sidebar card   |
+| A card in page content             | `baps-card`            | A sidebar card   |
+
+## Accessibility
+
+- The dismiss X is a native button named "Dismiss" (`dismissLabel` to change it). Remove the card from the page when `dismissed` fires.
+- The progress bar is named by `progressLabel`, else the heading.
+- Actions are kit link buttons; give each a label that makes sense on its own ("View report", not "Click here").
+- The title is a paragraph, not a heading, so it does not break the page outline.
+
+<PageNav />

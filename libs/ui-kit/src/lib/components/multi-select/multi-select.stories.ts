@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { SharedModule } from 'primeng/api';
 import { BapsMultiSelect } from './multi-select.component';
 import { BapsButton } from '../button/button.component';
+import { BapsIcon } from '../icon/icon.component';
 
 /**
  * MultiSelect — multi-value dropdown, wrapping PrimeNG MultiSelect.
@@ -407,6 +408,69 @@ export const SamparkFilterSelectAllFooter: Story = {
         <div style="width:256px">
           <baps-multi-select brand="sampark" ariaLabel="Locked field" optionLabel="name" placeholder="Select field(s)" [options]="options" [disabled]="true"></baps-multi-select>
         </div>
+      </div>
+    `,
+  }),
+};
+
+/* ---------------------------------------------------------------------------
+ * Untitled UI multi-select parity (Figma zXcpCj6tGToI8RVYKsSZll, Dropdowns 18:0).
+ * Anatomy follows Untitled; colours stay on BAPS tokens.
+ * ------------------------------------------------------------------------- */
+
+const SEVAS = [
+  { name: 'Kitchen seva', code: 'kitchen', icon: 'home' },
+  { name: 'Parking seva', code: 'parking', icon: 'map-pin' },
+  { name: 'Sabha setup', code: 'sabha', icon: 'calendar' },
+  { name: 'Welcome desk', code: 'welcome', icon: 'user' },
+];
+
+/** Icon leading (Untitled Type=Icon leading): a 20px icon before each option's label. */
+export const IconLeading: Story = {
+  decorators: [moduleMetadata({ imports: [FormsModule, SharedModule, BapsIcon] })],
+  render: (args) => ({
+    props: { brand: args.brand, sevas: SEVAS, value: ['kitchen'] },
+    template: `
+      <div style="max-width:20rem">
+        <baps-multi-select [brand]="brand" ariaLabel="Seva areas" appendTo="body" placeholder="Select sevas"
+          [options]="sevas" optionLabel="name" optionValue="code" [(ngModel)]="value">
+          <ng-template pTemplate="item" let-option>
+            <span style="display:flex; align-items:center; gap:var(--space-2)"><baps-icon [name]="option.icon" size="md" aria-hidden="true" />{{ option.name }}</span>
+          </ng-template>
+        </baps-multi-select>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Footer (Untitled multi-select footer): Reset and Select all in a
+ * .baps-select-footer row, then the same row with a custom action.
+ * The footer is a pTemplate="footer" (React: footer), so either is yours.
+ */
+export const CustomFooter: Story = {
+  decorators: [moduleMetadata({ imports: [FormsModule, SharedModule, BapsButton] })],
+  render: (args) => ({
+    props: { brand: args.brand, sevas: SEVAS, all: SEVAS.map((s) => s.code), value: ['kitchen'], other: [] as string[] },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:var(--space-4); max-width:20rem">
+        <baps-multi-select [brand]="brand" ariaLabel="Seva areas" appendTo="body" placeholder="Select sevas" [showHeader]="false"
+          [options]="sevas" optionLabel="name" optionValue="code" [(ngModel)]="value">
+          <ng-template pTemplate="footer">
+            <div class="baps-select-footer">
+              <baps-button [brand]="brand" label="Reset" [link]="true" severity="secondary" size="small" (click)="value = []" />
+              <baps-button [brand]="brand" label="Select all" severity="secondary" [outlined]="true" size="small" (click)="value = all" />
+            </div>
+          </ng-template>
+        </baps-multi-select>
+        <baps-multi-select [brand]="brand" ariaLabel="Backup seva areas" appendTo="body" placeholder="Select backup sevas"
+          [options]="sevas" optionLabel="name" optionValue="code" [(ngModel)]="other">
+          <ng-template pTemplate="footer">
+            <div class="baps-select-footer">
+              <baps-button [brand]="brand" label="Add a seva area" [link]="true" size="small" />
+            </div>
+          </ng-template>
+        </baps-multi-select>
       </div>
     `,
   }),

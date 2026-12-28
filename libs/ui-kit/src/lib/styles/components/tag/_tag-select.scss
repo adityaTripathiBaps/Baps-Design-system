@@ -1,0 +1,173 @@
+/* baps-tag count, selection checkbox and baps-tag-group.
+ *
+ * Untitled UI Tag (count, checkbox) and TagGroup (label, selectionMode).
+ * Untitled's Tags page (4622:165175) is PRO-only, so the anatomy follows the
+ * free Untitled React tag: a count pill after the label, a 14px checkbox
+ * (16px at m and l) before it, a group label above a wrapping row 6px apart.
+ * Colours are BAPS tokens; the checked box stays white with a coloured
+ * border and tick, as baps-checkbox.
+ *
+ * One file for both renders: Angular draws `baps-tag .p-tag`, React a plain
+ * `.baps-tag`, and every rule below is written against both.
+ */
+$tag: ':is(baps-tag .p-tag, .baps-tag)';
+
+:is(baps-tag, .baps-tag, baps-tag-group, .baps-tag-group) {
+  --tag-check-border: var(--color-mybky-mono-500);
+  --tag-check-accent: var(--color-mybky-primary-default);
+  --tag-check-surface: var(--color-mybky-surface-card);
+  --tag-check-disabled: var(--color-mybky-text-disabled);
+  --tag-check-radius: var(--radius-mybky-sm);
+  --tag-count-surface: var(--color-mybky-mono-alpha4);
+  /* MyBKY tags are pills, so the count is a pill too. */
+  --tag-count-radius: var(--radius-mybky-pill);
+  --tag-group-label: var(--color-mybky-text-secondary);
+}
+
+:is(
+    baps-tag.baps-sampark,
+    .baps-ds-sampark baps-tag,
+    .baps-tag.baps-sampark,
+    .baps-ds-sampark .baps-tag,
+    baps-tag-group.baps-sampark,
+    .baps-ds-sampark baps-tag-group,
+    .baps-tag-group.baps-sampark
+  ) {
+  --tag-check-border: var(--color-sampark-mono-60);
+  --tag-check-accent: var(--color-sampark-primary-default);
+  --tag-check-surface: var(--color-sampark-surface-card);
+  --tag-check-disabled: var(--color-sampark-text-disabled);
+  --tag-check-radius: var(--radius-sampark-sm);
+  --tag-count-surface: var(--color-sampark-mono-alpha4);
+  /* Sampark tags are 4px boxes; Untitled's count is 3px. */
+  --tag-count-radius: var(--radius-sampark-sm);
+  --tag-group-label: var(--color-sampark-text-secondary);
+}
+
+.baps-dark :is(baps-tag, .baps-tag, baps-tag-group, .baps-tag-group) {
+  --tag-check-border: var(--color-mybky-dark-border-control);
+  --tag-check-accent: var(--color-mybky-dark-primary-default);
+  --tag-check-surface: var(--color-mybky-dark-surface-card);
+  --tag-check-disabled: var(--color-mybky-dark-text-disabled);
+  --tag-count-surface: var(--color-mybky-dark-surface-hover);
+}
+
+.baps-dark
+  :is(
+    baps-tag.baps-sampark,
+    .baps-ds-sampark baps-tag,
+    .baps-tag.baps-sampark,
+    .baps-ds-sampark .baps-tag
+  ) {
+  --tag-check-border: var(--color-sampark-dark-border-control);
+  --tag-check-accent: var(--color-sampark-dark-primary-default);
+  --tag-check-surface: var(--color-sampark-dark-surface-card);
+  --tag-check-disabled: var(--color-sampark-dark-text-disabled);
+  --tag-count-surface: var(--color-sampark-dark-surface-hover);
+}
+
+/* ── Count: a number after the label ── */
+#{$tag} .baps-tag-count {
+  order: 1;
+  flex: none;
+  padding: 0 var(--space-1);
+  border-radius: var(--tag-count-radius);
+  background: var(--tag-count-surface);
+  color: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--space-4);
+}
+
+:is(baps-tag.baps-tag-m, baps-tag.baps-tag-l) .p-tag .baps-tag-count,
+:is(.baps-tag--m, .baps-tag--l) .baps-tag-count {
+  padding: 0 var(--space-1-5);
+}
+
+/* ── Selection: a native input covers the whole tag ── */
+#{$tag}:has(> .baps-tag-check__input) {
+  position: relative;
+  cursor: pointer;
+}
+
+#{$tag} > .baps-tag-check__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+#{$tag} > .baps-tag-check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--space-3-5);
+  height: var(--space-3-5);
+  margin-inline-end: var(--space-0-5);
+  border: 1px solid var(--tag-check-border);
+  border-radius: var(--tag-check-radius);
+  background: var(--tag-check-surface);
+  color: var(--tag-check-accent);
+}
+
+:is(baps-tag.baps-tag-m, baps-tag.baps-tag-l) .p-tag > .baps-tag-check,
+:is(.baps-tag--m, .baps-tag--l) > .baps-tag-check {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+#{$tag} > .baps-tag-check svg {
+  display: none;
+  width: 75%;
+  height: 75%;
+}
+
+#{$tag} > .baps-tag-check__input:checked + .baps-tag-check {
+  border-width: 1.5px;
+  border-color: var(--tag-check-accent);
+}
+
+#{$tag} > .baps-tag-check__input:checked + .baps-tag-check svg {
+  display: block;
+}
+
+#{$tag} > .baps-tag-check__input:disabled + .baps-tag-check {
+  border-color: var(--tag-check-disabled);
+  color: var(--tag-check-disabled);
+}
+
+#{$tag}:has(> .baps-tag-check__input:focus-visible) {
+  outline: 2px solid var(--tag-check-accent);
+  outline-offset: 2px;
+}
+
+/* The remove button sits above the covering input. */
+#{$tag}:has(> .baps-tag-check__input) .baps-tag-action {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Group: a label over a wrapping row ── */
+:is(baps-tag-group, .baps-tag-group) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+:is(baps-tag-group, .baps-tag-group) .baps-tag-group__label {
+  color: var(--tag-group-label);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+:is(baps-tag-group, .baps-tag-group) .baps-tag-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5);
+}

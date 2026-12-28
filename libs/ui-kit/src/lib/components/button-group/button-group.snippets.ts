@@ -66,6 +66,50 @@ const EXAMPLE_REACT = react(`    <div style={{ display: 'flex', gap: 12, alignIt
       </BapsButtonGroup>
     </div>`);
 
+
+const seg = (label: string, pressed: boolean, icon?: string) => `  <button type="button" class="baps-button baps-button--secondary baps-button--outlined" aria-pressed="${pressed}">${icon ? `
+    <baps-icon style="--baps-icon-size: 18px"><span class="baps-icon__glyph" aria-hidden="true"><!-- BAPS_ICONS['${icon}'] --></span></baps-icon>` : ''}
+    <span class="baps-button__label">${label}</span>
+  </button>`;
+
+/** A segment with extra state: dot, disabled. Same markup the React button renders. */
+const segWith = (label: string, pressed: boolean, opts: { dot?: boolean; disabled?: boolean } = {}) =>
+  `  <button type="button" class="baps-button baps-button--secondary baps-button--outlined${opts.dot ? ' baps-button--dot' : ''}" aria-pressed="${pressed}"${opts.disabled ? ' disabled' : ''}>
+    <span class="baps-button__label">${label}</span>
+  </button>`;
+
+const STATEFUL = (body: string) => `${SETUP.replace("import { BapsButton", "import { useState } from 'react';\nimport { BapsButton")}
+
+export function Example() {
+${body}
+}`;
+
+const SINGLE_REACT = STATEFUL(`  const [view, setView] = useState<'day' | 'week' | 'month'>('week');
+  return (
+    <BapsButtonGroup aria-label="Calendar view">
+      {(['day', 'week', 'month'] as const).map((v) => (
+        <BapsButton
+          key={v}
+          label={v[0].toUpperCase() + v.slice(1)}
+          severity="secondary"
+          outlined
+          aria-pressed={view === v}
+          onClick={() => setView(v)}
+        />
+      ))}
+    </BapsButtonGroup>
+  );`);
+
+const MULTIPLE_REACT = STATEFUL(`  const [on, setOn] = useState({ bold: true, italic: false, underline: false });
+  const toggle = (key: keyof typeof on) => setOn((s) => ({ ...s, [key]: !s[key] }));
+  return (
+    <BapsButtonGroup aria-label="Text formatting">
+      <BapsButton icon="bold" aria-label="Bold" severity="secondary" outlined aria-pressed={on.bold} onClick={() => toggle('bold')} />
+      <BapsButton icon="italic" aria-label="Italic" severity="secondary" outlined aria-pressed={on.italic} onClick={() => toggle('italic')} />
+      <BapsButton icon="underline" aria-label="Underline" severity="secondary" outlined aria-pressed={on.underline} onClick={() => toggle('underline')} />
+    </BapsButtonGroup>
+  );`);
+
 export const buttonGroupSnippets: Record<string, SnippetSet> = {
   // The page's opening example: a bulk-action bar. No `custom`.
   Example: {
@@ -198,4 +242,136 @@ ${outlined('x', 'Cancel')}
   </button>
 </div>`,
   ),
+  // Untitled Current=True. aria-pressed carries the state; the style keys off it.
+  Current: set(
+    `    <BapsButtonGroup aria-label="Calendar view">
+      <BapsButton label="Day" severity="secondary" outlined aria-pressed={false} />
+      <BapsButton label="Week" severity="secondary" outlined aria-pressed={true} />
+      <BapsButton label="Month" severity="secondary" outlined aria-pressed={false} />
+    </BapsButtonGroup>`,
+    `<baps-button-group ariaLabel="Calendar view">
+  <baps-button label="Day" severity="secondary" [outlined]="true" [pressed]="false" />
+  <baps-button label="Week" severity="secondary" [outlined]="true" [pressed]="true" />
+  <baps-button label="Month" severity="secondary" [outlined]="true" [pressed]="false" />
+</baps-button-group>`,
+    `<div role="group" aria-label="Calendar view" class="baps-button-group">
+${seg('Day', false)}
+${seg('Week', true)}
+${seg('Month', false)}
+</div>`,
+  ),
+  // Untitled Icon=Leading / Icon=Only, one icon per item.
+  Icons: set(
+    `    <>
+      <BapsButtonGroup aria-label="Layout">
+        <BapsButton label="List" icon="list-2" severity="secondary" outlined aria-pressed={true} />
+        <BapsButton label="Grid" icon="widget" severity="secondary" outlined aria-pressed={false} />
+        <BapsButton label="Map" icon="map" severity="secondary" outlined aria-pressed={false} />
+      </BapsButtonGroup>
+      <BapsButtonGroup aria-label="Text alignment">
+        <BapsButton icon="text-align-left" aria-label="Align left" severity="secondary" outlined aria-pressed={true} />
+        <BapsButton icon="text-align-center" aria-label="Align centre" severity="secondary" outlined aria-pressed={false} />
+        <BapsButton icon="text-align-right" aria-label="Align right" severity="secondary" outlined aria-pressed={false} />
+      </BapsButtonGroup>
+    </>`,
+    `<baps-button-group ariaLabel="Layout">
+  <baps-button label="List" icon="list-2" severity="secondary" [outlined]="true" [pressed]="true" />
+  <baps-button label="Grid" icon="widget" severity="secondary" [outlined]="true" [pressed]="false" />
+  <baps-button label="Map" icon="map" severity="secondary" [outlined]="true" [pressed]="false" />
+</baps-button-group>
+<baps-button-group ariaLabel="Text alignment">
+  <baps-button icon="text-align-left" ariaLabel="Align left" severity="secondary" [outlined]="true" [pressed]="true" />
+  <baps-button icon="text-align-center" ariaLabel="Align centre" severity="secondary" [outlined]="true" [pressed]="false" />
+  <baps-button icon="text-align-right" ariaLabel="Align right" severity="secondary" [outlined]="true" [pressed]="false" />
+</baps-button-group>`,
+    `<div role="group" aria-label="Layout" class="baps-button-group">
+${seg('List', true, 'list-2')}
+${seg('Grid', false, 'widget')}
+${seg('Map', false, 'map')}
+</div>`,
+  ),
+  // Untitled Icon=Dot: baps-button's own dot on each segment.
+  Dots: set(
+    `    <BapsButtonGroup aria-label="Seva status">
+      <BapsButton label="Open" severity="secondary" outlined dot aria-pressed={true} />
+      <BapsButton label="Filling up" severity="secondary" outlined dot aria-pressed={false} />
+      <BapsButton label="Closed" severity="secondary" outlined dot aria-pressed={false} />
+    </BapsButtonGroup>`,
+    `<baps-button-group ariaLabel="Seva status">
+  <baps-button label="Open" severity="secondary" [outlined]="true" [dot]="true" [pressed]="true" />
+  <baps-button label="Filling up" severity="secondary" [outlined]="true" [dot]="true" [pressed]="false" />
+  <baps-button label="Closed" severity="secondary" [outlined]="true" [dot]="true" [pressed]="false" />
+</baps-button-group>`,
+    `<div role="group" aria-label="Seva status" class="baps-button-group">
+${segWith('Open', true, { dot: true })}
+${segWith('Filling up', false, { dot: true })}
+${segWith('Closed', false, { dot: true })}
+</div>`,
+  ),
+  // Untitled State=Disabled: the whole group, then one item.
+  Disabled: set(
+    `    <>
+      <BapsButtonGroup aria-label="Calendar view">
+        <BapsButton label="Day" severity="secondary" outlined aria-pressed={false} disabled />
+        <BapsButton label="Week" severity="secondary" outlined aria-pressed={true} disabled />
+        <BapsButton label="Month" severity="secondary" outlined aria-pressed={false} disabled />
+      </BapsButtonGroup>
+      <BapsButtonGroup aria-label="Calendar view">
+        <BapsButton label="Day" severity="secondary" outlined aria-pressed={false} />
+        <BapsButton label="Week" severity="secondary" outlined aria-pressed={true} />
+        <BapsButton label="Month" severity="secondary" outlined aria-pressed={false} disabled />
+      </BapsButtonGroup>
+    </>`,
+    `<!-- The whole group: every item takes [disabled]. -->
+<baps-button-group ariaLabel="Calendar view">
+  <baps-button label="Day" severity="secondary" [outlined]="true" [pressed]="false" [disabled]="true" />
+  <baps-button label="Week" severity="secondary" [outlined]="true" [pressed]="true" [disabled]="true" />
+  <baps-button label="Month" severity="secondary" [outlined]="true" [pressed]="false" [disabled]="true" />
+</baps-button-group>
+
+<!-- One item. -->
+<baps-button-group ariaLabel="Calendar view">
+  <baps-button label="Day" severity="secondary" [outlined]="true" [pressed]="false" />
+  <baps-button label="Week" severity="secondary" [outlined]="true" [pressed]="true" />
+  <baps-button label="Month" severity="secondary" [outlined]="true" [pressed]="false" [disabled]="true" />
+</baps-button-group>`,
+    `<div role="group" aria-label="Calendar view" class="baps-button-group">
+${segWith('Day', false, { disabled: true })}
+${segWith('Week', true, { disabled: true })}
+${segWith('Month', false, { disabled: true })}
+</div>
+<div role="group" aria-label="Calendar view" class="baps-button-group">
+${segWith('Day', false)}
+${segWith('Week', true)}
+${segWith('Month', false, { disabled: true })}
+</div>`,
+  ),
+  // One pressed at a time; the app moves the state.
+  SingleSelection: {
+    react: SINGLE_REACT,
+    next: next(SINGLE_REACT),
+    primeng: `<!-- view is a field on your component: 'day' | 'week' | 'month'. -->
+<baps-button-group ariaLabel="Calendar view">
+  <baps-button label="Day" severity="secondary" [outlined]="true" [pressed]="view === 'day'" (click)="view = 'day'" />
+  <baps-button label="Week" severity="secondary" [outlined]="true" [pressed]="view === 'week'" (click)="view = 'week'" />
+  <baps-button label="Month" severity="secondary" [outlined]="true" [pressed]="view === 'month'" (click)="view = 'month'" />
+</baps-button-group>`,
+    custom: `<!-- Your script flips aria-pressed: true on the clicked segment, false on the rest. -->
+<div role="group" aria-label="Calendar view" class="baps-button-group">
+${seg('Day', false)}
+${seg('Week', true)}
+${seg('Month', false)}
+</div>`,
+  },
+  // Independent toggles, any number pressed.
+  MultipleSelection: {
+    react: MULTIPLE_REACT,
+    next: next(MULTIPLE_REACT),
+    primeng: `<!-- bold, italic, underline are boolean fields on your component. -->
+<baps-button-group ariaLabel="Text formatting">
+  <baps-button icon="bold" ariaLabel="Bold" severity="secondary" [outlined]="true" [pressed]="bold" (click)="bold = !bold" />
+  <baps-button icon="italic" ariaLabel="Italic" severity="secondary" [outlined]="true" [pressed]="italic" (click)="italic = !italic" />
+  <baps-button icon="underline" ariaLabel="Underline" severity="secondary" [outlined]="true" [pressed]="underline" (click)="underline = !underline" />
+</baps-button-group>`,
+  },
 };

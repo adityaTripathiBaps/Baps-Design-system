@@ -198,3 +198,161 @@ baps-slider .baps-slider-tooltip::after {
 .baps-dark :is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider) {
   --baps-slider-track: var(--color-mybky-mono-700);
 }
+
+/* ── Value labels under the handle: labelLayout="bottom" | "bottom-floating"
+   Untitled UI Slider (zXcpCj6tGToI8RVYKsSZll 1086:534):
+     Label=Bottom           16/24 medium text, 8px under the handle
+     Label=Bottom floating  bubble 4px under the handle: 8px 12px padding,
+                            8px radius, 12/18 semibold, 16 x 6 arrow up,
+                            Shadow/lg
+   Labels are placed from the track's centre (the host's content box is the
+   track), so they follow whichever handle size is in force. The host keeps
+   the room with margin, not padding, so the containing block stays the
+   track. Colours: card surface and text aliases, which the dark scheme
+   flips. Shadow/lg -> --shadow-mybky-card / --shadow-sampark-toast, the
+   closest tokens (same two-layer lg shape). */
+baps-slider {
+  --baps-slider-handle-size: var(--font-size-lg);
+  --baps-slider-bubble-height: calc(
+    var(--space-2) * 2 + var(--font-size-xs) * var(--font-line-height-normal) + var(--space-1-5)
+  );
+}
+
+:is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider) {
+  --baps-slider-handle-size: var(--space-5);
+}
+
+baps-slider:is(.baps-slider--label-bottom, .baps-slider--label-bottom-floating) {
+  position: relative;
+}
+
+baps-slider.baps-slider--label-bottom {
+  margin-bottom: calc(
+    var(--baps-slider-handle-size) / 2 + var(--space-2) + var(--font-size-md) * var(--font-line-height-normal)
+  );
+}
+
+baps-slider.baps-slider--label-bottom-floating {
+  margin-bottom: calc(var(--baps-slider-handle-size) / 2 + var(--space-1) + var(--baps-slider-bubble-height));
+}
+
+baps-slider .baps-slider-label {
+  position: absolute;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+baps-slider.baps-slider--label-bottom .baps-slider-label {
+  top: calc(50% + var(--baps-slider-handle-size) / 2 + var(--space-2));
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-normal);
+  color: var(--color-mybky-text-primary);
+}
+
+baps-slider.baps-slider--label-bottom-floating .baps-slider-label {
+  top: calc(50% + var(--baps-slider-handle-size) / 2 + var(--space-1) + var(--space-1-5));
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-mybky-md);
+  background: var(--color-mybky-surface-card);
+  color: var(--color-mybky-text-secondary);
+  box-shadow: var(--shadow-mybky-card);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-normal);
+}
+
+baps-slider.baps-slider--label-bottom-floating .baps-slider-label::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-inline: var(--space-2) solid transparent;
+  border-bottom: var(--space-1-5) solid var(--color-mybky-surface-card);
+}
+
+:is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider).baps-slider--label-bottom .baps-slider-label {
+  color: var(--color-sampark-text-primary);
+}
+
+:is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider).baps-slider--label-bottom-floating
+  .baps-slider-label {
+  border-radius: var(--radius-sampark-md);
+  background: var(--color-sampark-surface-card);
+  color: var(--color-sampark-text-secondary);
+  box-shadow: var(--shadow-sampark-toast);
+}
+
+:is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider).baps-slider--label-bottom-floating
+  .baps-slider-label::before {
+  border-bottom-color: var(--color-sampark-surface-card);
+}
+
+/* ── size="lg": Untitled UI geometry, opt-in ─────────────────────────────
+   8px track, 24px handle: white fill, 1px accent border, Shadow/md. The
+   accent and track stay the brand's slider colours. Shadow/md has no exact
+   token: --shadow-mybky-xs / --shadow-sampark-s are the nearest small
+   two-layer lifts. Last in the file so it wins the equal-specificity
+   Sampark track and handle rules above. */
+baps-slider.baps-slider--lg {
+  --baps-slider-handle-size: var(--space-6);
+}
+
+baps-slider.baps-slider--lg .p-slider-horizontal {
+  height: var(--space-2);
+}
+
+baps-slider.baps-slider--lg .p-slider-vertical {
+  width: var(--space-2);
+}
+
+baps-slider.baps-slider--lg .p-slider-handle,
+baps-slider.baps-slider--lg .p-slider-handle:hover {
+  width: var(--space-6);
+  height: var(--space-6);
+  border: 1px solid var(--baps-slider-handle);
+  background: var(--color-mybky-surface-card);
+  box-shadow: var(--shadow-mybky-xs);
+}
+
+baps-slider.baps-slider--lg .p-slider-handle:hover {
+  border-color: var(--baps-slider-handle-hover);
+}
+
+baps-slider.baps-slider--lg .p-slider-handle:focus-visible {
+  box-shadow:
+    var(--shadow-mybky-xs),
+    0 0 0 var(--space-1) var(--baps-slider-focus);
+}
+
+:is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider).baps-slider--lg .p-slider-horizontal {
+  height: var(--space-2);
+}
+
+:is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider).baps-slider--lg .p-slider-vertical {
+  width: var(--space-2);
+}
+
+:is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider).baps-slider--lg .p-slider-handle,
+:is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider).baps-slider--lg .p-slider-handle:hover {
+  width: var(--space-6);
+  height: var(--space-6);
+  border: 1px solid var(--baps-slider-handle);
+  background: var(--color-sampark-surface-card);
+  box-shadow: var(--shadow-sampark-s);
+}
+
+/* The Sampark knob draws its white disc in ::before; the lg handle is one
+   disc, so the extra one goes. */
+:is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider).baps-slider--lg .p-slider-handle::before {
+  content: none;
+}
+
+:is(baps-slider.baps-sampark, .baps-ds-sampark baps-slider).baps-slider--lg .p-slider-handle:focus-visible {
+  box-shadow:
+    0 0 0 var(--space-0-5) var(--color-sampark-mono-0, #ffffff),
+    0 0 0 var(--space-1) var(--color-sampark-primary-default, #c96868);
+}

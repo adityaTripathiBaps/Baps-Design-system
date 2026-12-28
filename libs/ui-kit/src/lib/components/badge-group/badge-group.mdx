@@ -1,0 +1,80 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as BadgeGroupStories from './badge-group.stories';
+import { badgeGroupSnippets } from './badge-group.snippets';
+
+<Meta of={BadgeGroupStories} />
+
+<PageHeader title="Badge group" copyOf={BadgeGroupStories.Playground}>
+A tinted pill with a small badge and a short message, for news and status announcements.
+</PageHeader>
+
+<DemoCard title="Badge group example" of={BadgeGroupStories.Example} snippets={badgeGroupSnippets.Example} hideCustom />
+
+## Overview
+
+Use it above a page heading or in a banner to point at something new: "New · Seat passes are now in the Shibir app". The colours are the BAPS tag colours, so it follows the brand toolbar and dark mode.
+
+## Usage
+
+```html
+<baps-badge-group badge="New" message="Volunteer sign-up is open for the Diwali shibir" />
+```
+
+It is static text. To make it a link, wrap it in an `<a>`, as the example does.
+
+## Examples
+
+<DemoCard controls title="Playground" of={BadgeGroupStories.Playground} snippets={badgeGroupSnippets.Playground} />
+
+<DemoCard title="Leading" of={BadgeGroupStories.Leading} snippets={badgeGroupSnippets.Leading} hideCustom>
+
+`badgePosition="leading"` (the default) puts the badge first. `[arrow]="true"` adds an arrow after the message.
+
+</DemoCard>
+
+<DemoCard title="Trailing" of={BadgeGroupStories.Trailing} snippets={badgeGroupSnippets.Trailing}>
+
+`badgePosition="trailing"` puts the message first; the arrow then sits inside the badge.
+
+</DemoCard>
+
+<DemoCard title="Colors" of={BadgeGroupStories.Colors} snippets={badgeGroupSnippets.Colors} hideCustom>
+
+`primary` follows the brand. `gray`, `error`, `warning` and `success` use the tag colours of the same name.
+
+</DemoCard>
+
+<DemoCard title="Sizes" of={BadgeGroupStories.Sizes} snippets={badgeGroupSnippets.Sizes} hideCustom>
+
+`size="md"` (12px text, 30px tall) and `size="lg"` (14px text, 32px tall).
+
+</DemoCard>
+
+<DemoCard title="Modern" of={BadgeGroupStories.Modern} snippets={badgeGroupSnippets.Modern} hideCustom>
+
+`theme="modern"` is a white pill with a grey ring and a small shadow. The colour moves into a dot inside the badge, so the text stays neutral in every colour. It works with `leading` and `trailing`, all five colours and both sizes.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={BadgeGroupStories} />
+
+## When not to use
+
+| Need                                   | Use          | Not this       |
+| -------------------------------------- | ------------ | -------------- |
+| A status on a row or a card            | `baps-tag`   | A badge group  |
+| A message the user must act on         | `baps-alert` | A badge group  |
+| A count on an icon or a tab            | `baps-badge` | A badge group  |
+
+## Accessibility
+
+- It is text: the badge and the message are read in the order they appear on screen.
+- The arrow is decorative (`aria-hidden`). If the group is a link, the link's name is the badge and the message together.
+- In `theme="modern"` the dot is decorative (`aria-hidden`); the badge text carries the meaning.
+- Colour is never the only signal: the badge text says what kind of message it is.
+- Text contrast is at least 4.5:1 in both brands and both colour schemes. Warning, and Sampark success, use the darker text token, because the tag's own ink is too light at 12px.
+
+<PageNav />

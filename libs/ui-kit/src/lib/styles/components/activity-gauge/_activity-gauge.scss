@@ -1,0 +1,73 @@
+/* baps-activity-gauge — Untitled UI "Activity gauge": concentric rings on a
+ * neutral track around a caption and value. Ring colours come from the shared
+ * chart palette (../chart/_chart.scss), outermost ring first.
+ *
+ * No-token values, set in the component: diameters 160 / 200 / 240 / 280px,
+ * ring thickness 12 / 14 / 16 / 20px, 4px between rings (Untitled values; the
+ * kit has no sizing tokens, same open decision as baps-progress-circle). */
+@use '../chart/chart';
+
+baps-activity-gauge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5, 1.25rem);
+}
+baps-activity-gauge.baps-activity-gauge--legend-right {
+  flex-direction: row;
+  gap: var(--space-6, 1.5rem);
+}
+baps-activity-gauge.baps-activity-gauge--legend-right .baps-activity-gauge__legend {
+  flex-direction: column;
+}
+baps-activity-gauge.baps-activity-gauge--legend-bottom .baps-activity-gauge__legend {
+  justify-content: center;
+}
+
+baps-activity-gauge .baps-activity-gauge__figure {
+  position: relative;
+  flex: none;
+}
+
+baps-activity-gauge .baps-activity-gauge__track,
+baps-activity-gauge .baps-activity-gauge__fill {
+  fill: none;
+}
+baps-activity-gauge .baps-activity-gauge__track {
+  stroke: var(--baps-chart-track);
+}
+baps-activity-gauge .baps-activity-gauge__fill {
+  stroke: var(--baps-chart-c);
+  stroke-linecap: round;
+}
+
+baps-activity-gauge .baps-activity-gauge__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1, 0.25rem);
+  text-align: center;
+}
+baps-activity-gauge .baps-activity-gauge__label {
+  color: var(--baps-chart-text-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+}
+baps-activity-gauge .baps-activity-gauge__value {
+  color: var(--baps-chart-text);
+  font-size: var(--font-size-xl, 1.25rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-tight, 1.2);
+}
+baps-activity-gauge.baps-activity-gauge--md .baps-activity-gauge__value {
+  font-size: var(--font-size-2xl, 1.5rem);
+}
+baps-activity-gauge.baps-activity-gauge--lg .baps-activity-gauge__value {
+  font-size: var(--font-size-4xl, 2.25rem);
+}
+baps-activity-gauge:is(.baps-activity-gauge--md, .baps-activity-gauge--lg) .baps-activity-gauge__label {
+  font-size: var(--font-size-sm, 0.875rem);
+}

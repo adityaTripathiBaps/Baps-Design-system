@@ -3,6 +3,7 @@ import { action } from '@storybook/addon-actions';
 import { expect, fn, userEvent, within } from '@storybook/test';
 import { moduleMetadata } from '@storybook/angular';
 import { BapsFileUpload } from './file-upload.component';
+import { BapsFileUploadItem } from './file-upload-item.component';
 
 /**
  * FileUpload — click-or-drag dropzone from the Sampark Portal spec
@@ -22,6 +23,7 @@ interface FileUploadArgs {
   description: string;
   brand: 'mybky' | 'sampark';
   onSelected?: (files: File[]) => void;
+  maxFileSize?: number;
 }
 
 const meta: Meta<FileUploadArgs> = {
@@ -185,4 +187,118 @@ export const KeyboardInteraction: Story = {
     zone.focus();
     await expect(zone).toHaveFocus();
   },
+};
+
+/* ── Untitled UI file upload: list items and constraints ───────────────── */
+
+const items = moduleMetadata({ imports: [BapsFileUploadItem] });
+
+/**
+ * Untitled FileListItemProgressBar: a bar under the name while the file
+ * uploads, "Complete" at 100, and "Failed" with a Try again action.
+ */
+export const ListItemProgressBar: Story = {
+  decorators: [items],
+  parameters: { controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: { ...args, onDeleted: action('deleted'), onRetried: action('retried') },
+    template: `
+      <div role="list" class="baps-file-upload-list" style="max-width:32rem">
+        <baps-file-upload-item name="Shibir-schedule.pdf" [size]="204800" [progress]="40" [brand]="brand"
+          (deleted)="onDeleted()" />
+        <baps-file-upload-item name="Annakut-photo.jpg" [size]="720896" [progress]="100" [brand]="brand"
+          (deleted)="onDeleted()" />
+        <baps-file-upload-item name="Volunteer-roster.xlsx" [size]="1258291" [failed]="true" [brand]="brand"
+          (deleted)="onDeleted()" (retried)="onRetried()" />
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Untitled FileListItemProgressFill: the item's background fills as the file
+ * uploads; a check replaces the cloud at 100, and a failure replaces the size
+ * with a message.
+ */
+export const ListItemProgressFill: Story = {
+  decorators: [items],
+  parameters: { controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: { ...args, onDeleted: action('deleted'), onRetried: action('retried') },
+    template: `
+      <div role="list" class="baps-file-upload-list" style="max-width:32rem">
+        <baps-file-upload-item variant="fill" name="Shibir-schedule.pdf" [size]="204800" [progress]="40" [brand]="brand"
+          (deleted)="onDeleted()" />
+        <baps-file-upload-item variant="fill" name="Annakut-photo.jpg" [size]="720896" [progress]="100" [brand]="brand"
+          (deleted)="onDeleted()" />
+        <baps-file-upload-item variant="fill" name="Volunteer-roster.xlsx" [size]="1258291" [failed]="true" [brand]="brand"
+          (deleted)="onDeleted()" (retried)="onRetried()" />
+      </div>
+    `,
+  }),
+};
+
+/**
+ * `accept="image/*"`: the picker lists only images, and a dropped PDF goes to
+ * (filesRejected) instead of (filesSelected), turning the hint red.
+ */
+export const AcceptImagesOnly: Story = {
+  parameters: { controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: { ...args, onSelected: action('filesSelected'), onRejected: action('filesRejected') },
+    template: `
+      <div style="max-width:518px;">
+        <baps-file-upload
+          accept="image/*"
+          buttonLabel="Upload photo"
+          description="PNG, JPG or GIF images only"
+          [brand]="brand"
+          (filesSelected)="onSelected($event)"
+          (filesRejected)="onRejected($event)"
+        />
+      </div>
+    `,
+  }),
+};
+
+/**
+ * `maxFileSize` in bytes. A bigger file goes to (filesRejected) and the hint
+ * turns to the error colour until an accepted pick.
+ */
+export const MaxSizeLimit: Story = {
+  parameters: { controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: { ...args, onSelected: action('filesSelected'), onRejected: action('filesRejected') },
+    template: `
+      <div style="max-width:518px;">
+        <baps-file-upload
+          accept="image/png, image/jpeg"
+          buttonLabel="Upload poster"
+          description="PNG or JPG, max. 1 MB"
+          [maxFileSize]="1048576"
+          [brand]="brand"
+          (filesSelected)="onSelected($event)"
+          (filesRejected)="onRejected($event)"
+        />
+      </div>
+    `,
+  }),
+};
+
+/** A disabled drop zone: no tab stop, no picker, no drop. */
+export const DisabledDropZone: Story = {
+  parameters: { controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="max-width:518px;">
+        <baps-file-upload
+          [disabled]="true"
+          buttonLabel="Upload poster"
+          description="Uploads open after the event is approved"
+          [brand]="brand"
+        />
+      </div>
+    `,
+  }),
 };

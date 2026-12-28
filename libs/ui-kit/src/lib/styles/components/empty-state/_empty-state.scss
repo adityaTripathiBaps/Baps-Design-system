@@ -1,0 +1,235 @@
+/* baps-empty-state — Untitled UI "Empty states" geometry, BAPS tokens.
+ *
+ *            media   title     description  media→text  text→actions  text width
+ *   sm       40px    16/24     14/20        16px        24px          352px
+ *   md       48px    18/28     14/20        20px        24px          352px
+ *   lg       56px    20/30     16/24        24px        32px          512px
+ *
+ *   actions 12px apart; pattern 480px square, fading out from the centre
+ *
+ * Text and pattern colours read the brand alias tier, which flips under
+ * .baps-dark. The file icon's label is the brand accent with inverse text.
+ * No token: 30px line height (space arithmetic), 480px pattern (space
+ * arithmetic), 352 / 512px text widths (space arithmetic).
+ */
+baps-empty-state {
+  --baps-empty-state-title: var(--color-mybky-text-primary, #181b1d);
+  --baps-empty-state-text: var(--color-mybky-text-secondary, #2b2f32);
+  --baps-empty-state-line: var(--color-mybky-border-default, #e4ecf1);
+  --baps-empty-state-surface: var(--color-mybky-surface-card, #ffffff);
+  --baps-empty-state-accent: var(--color-mybky-blue-600, #5f78b8);
+  --baps-empty-state-on-accent: var(--color-mybky-mono-0, #ffffff);
+  --baps-empty-state-media: var(--space-12, 3rem);
+  --baps-empty-state-width: calc(var(--space-16) * 5 + var(--space-8));
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+
+:is(baps-empty-state.baps-sampark, .baps-ds-sampark baps-empty-state) {
+  --baps-empty-state-title: var(--color-sampark-text-primary, #151414);
+  --baps-empty-state-text: var(--color-sampark-text-secondary, #595656);
+  --baps-empty-state-line: var(--color-sampark-border-default, #e1e0e0);
+  --baps-empty-state-surface: var(--color-sampark-surface-card, #ffffff);
+  --baps-empty-state-accent: var(--color-sampark-primary-80, #b44141);
+  --baps-empty-state-on-accent: var(--color-sampark-mono-0, #ffffff);
+}
+
+/* Dark: the label turns to the dark-scheme accent with inverse ink. */
+.baps-dark baps-empty-state {
+  --baps-empty-state-accent: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-empty-state-on-accent: var(--color-mybky-dark-text-inverse, #181b1d);
+}
+
+.baps-dark :is(baps-empty-state.baps-sampark, .baps-ds-sampark baps-empty-state) {
+  --baps-empty-state-accent: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-empty-state-on-accent: var(--color-sampark-dark-text-inverse, #1d1c1b);
+}
+
+baps-empty-state.baps-empty-state--sm {
+  --baps-empty-state-media: var(--space-10, 2.5rem);
+  gap: var(--space-4);
+}
+
+baps-empty-state.baps-empty-state--lg {
+  --baps-empty-state-media: 3.5rem;
+  --baps-empty-state-width: calc(var(--space-16) * 8);
+  gap: var(--space-6);
+}
+
+baps-empty-state .baps-empty-state__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+baps-empty-state .baps-empty-state__media:empty {
+  display: none;
+}
+
+/* ── Background patterns: decorative, so pseudo-elements nobody reads. ── */
+baps-empty-state:not(.baps-empty-state--pattern-none) .baps-empty-state__media::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--space-16) * 7.5);
+  height: calc(var(--space-16) * 7.5);
+  transform: translate(-50%, -50%);
+  mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+  pointer-events: none;
+}
+
+baps-empty-state.baps-empty-state--pattern-grid .baps-empty-state__media::before {
+  background-image:
+    linear-gradient(to right, var(--baps-empty-state-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--baps-empty-state-line) 1px, transparent 1px);
+  background-position: center;
+  background-size: var(--space-12) var(--space-12);
+}
+
+baps-empty-state.baps-empty-state--pattern-circles .baps-empty-state__media::before {
+  background-image: repeating-radial-gradient(
+    circle at center,
+    transparent 0,
+    transparent calc(var(--space-12) - 1px),
+    var(--baps-empty-state-line) calc(var(--space-12) - 1px),
+    var(--baps-empty-state-line) var(--space-12)
+  );
+}
+
+/* ── File icon: a page with a folded corner and a label over its left edge. ── */
+baps-empty-state .baps-empty-state__file {
+  position: relative;
+  display: block;
+  width: var(--baps-empty-state-media);
+  height: var(--baps-empty-state-media);
+}
+
+baps-empty-state .baps-empty-state__file > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+baps-empty-state .baps-empty-state__file-page {
+  fill: var(--baps-empty-state-surface);
+  stroke: var(--baps-empty-state-line);
+  stroke-width: 1.5;
+}
+
+baps-empty-state .baps-empty-state__file-fold {
+  stroke: var(--baps-empty-state-line);
+  stroke-width: 1.5;
+}
+
+baps-empty-state .baps-empty-state__file-label {
+  position: absolute;
+  bottom: 22%;
+  left: 0;
+  padding: var(--space-0-5) var(--space-1);
+  border-radius: var(--radius-sampark-xs, 0.125rem);
+  background: var(--baps-empty-state-accent);
+  color: var(--baps-empty-state-on-accent);
+  font-size: var(--font-size-2xs, 0.625rem);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: var(--font-line-height-snug, 1.3);
+  white-space: nowrap;
+}
+
+/* ── Avatar media helpers for the [emptyStateMedia] slot ──
+   __avatar-grid: a 3-column grid · __avatar-ring: the first avatar in the
+   centre, up to six more on a ring around it. A row is baps-avatar-group. */
+baps-empty-state .baps-empty-state__avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: var(--space-2);
+}
+
+baps-empty-state .baps-empty-state__avatar-ring {
+  --baps-empty-state-ring: var(--space-12, 3rem);
+  display: grid;
+  place-items: center;
+  width: calc(var(--baps-empty-state-ring) * 2 + var(--space-10));
+  height: calc(var(--baps-empty-state-ring) * 2 + var(--space-10));
+}
+
+baps-empty-state .baps-empty-state__avatar-ring > * {
+  grid-area: 1 / 1;
+}
+
+baps-empty-state .baps-empty-state__avatar-ring > :not(:first-child) {
+  transform: rotate(var(--baps-empty-state-angle)) translateX(var(--baps-empty-state-ring)) rotate(calc(var(--baps-empty-state-angle) * -1));
+}
+
+baps-empty-state .baps-empty-state__avatar-ring > :nth-child(2) { --baps-empty-state-angle: -90deg; }
+baps-empty-state .baps-empty-state__avatar-ring > :nth-child(3) { --baps-empty-state-angle: -30deg; }
+baps-empty-state .baps-empty-state__avatar-ring > :nth-child(4) { --baps-empty-state-angle: 30deg; }
+baps-empty-state .baps-empty-state__avatar-ring > :nth-child(5) { --baps-empty-state-angle: 90deg; }
+baps-empty-state .baps-empty-state__avatar-ring > :nth-child(6) { --baps-empty-state-angle: 150deg; }
+baps-empty-state .baps-empty-state__avatar-ring > :nth-child(7) { --baps-empty-state-angle: 210deg; }
+
+/* ── Text ── */
+baps-empty-state .baps-empty-state__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: var(--baps-empty-state-width);
+}
+
+baps-empty-state .baps-empty-state__title {
+  margin: 0;
+  color: var(--baps-empty-state-title);
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--space-7, 1.75rem);
+}
+
+baps-empty-state .baps-empty-state__description {
+  margin: 0;
+  color: var(--baps-empty-state-text);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--space-5, 1.25rem);
+}
+
+baps-empty-state.baps-empty-state--sm .baps-empty-state__text {
+  gap: var(--space-1);
+}
+
+baps-empty-state.baps-empty-state--sm .baps-empty-state__title {
+  font-size: var(--font-size-md, 1rem);
+  line-height: var(--space-6, 1.5rem);
+}
+
+baps-empty-state.baps-empty-state--lg .baps-empty-state__title {
+  font-size: var(--font-size-xl, 1.25rem);
+  line-height: calc(var(--space-7) + var(--space-0-5));
+}
+
+baps-empty-state.baps-empty-state--lg .baps-empty-state__description {
+  font-size: var(--font-size-md, 1rem);
+  line-height: var(--space-6, 1.5rem);
+}
+
+/* ── Actions: 24px under the text (32px at lg); host gap + this margin. ── */
+baps-empty-state .baps-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+baps-empty-state:is(.baps-empty-state--sm, .baps-empty-state--lg) .baps-empty-state__actions {
+  margin-top: var(--space-2);
+}
+
+baps-empty-state .baps-empty-state__actions:empty {
+  display: none;
+}

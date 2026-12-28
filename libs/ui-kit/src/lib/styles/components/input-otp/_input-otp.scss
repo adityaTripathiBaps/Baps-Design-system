@@ -50,3 +50,59 @@ baps-input-otp .p-inputotp-input.p-inputtext {
   /* The input skins' own placeholder alias, so each brand gets its grey. */
   color: var(--input-text-placeholder);
 }
+
+/* ── size: Untitled UI "Verification code input field" (zXcpCj6tGToI8RVYKsSZll
+   1106:66757) on "_Mega input field base" (1106:66560): square cells
+   sm 64 / md 80 / lg 96px, 8px radius, digits 48/60 (sm, md) and 60/72 (lg)
+   medium, gap 8 (sm) and 12 (md, lg). Unset keeps the 36px cell above.
+   None of 80, 96, 48, 60 or 72 has a token, so each is a sum or multiple of
+   existing ones. Colours stay the brand input skin's. !important for the
+   same reason as the cell rule above: the Sampark skin pins geometry with it. */
+baps-input-otp:is(.baps-input-otp--sm, .baps-input-otp--md, .baps-input-otp--lg) {
+  --otp-cell: var(--space-16);
+  --otp-digit: calc(var(--font-size-2xl) * 2);
+  --otp-line: calc(var(--space-12) + var(--space-3));
+  --otp-gap: var(--space-2);
+}
+
+baps-input-otp.baps-input-otp--md {
+  --otp-cell: calc(var(--space-16) + var(--space-4));
+  --otp-gap: var(--space-3);
+}
+
+baps-input-otp.baps-input-otp--lg {
+  --otp-cell: calc(var(--space-16) + var(--space-8));
+  --otp-digit: calc(var(--font-size-xl) * 3);
+  --otp-line: calc(var(--space-16) + var(--space-2));
+  --otp-gap: var(--space-3);
+}
+
+baps-input-otp:is(.baps-input-otp--sm, .baps-input-otp--md, .baps-input-otp--lg) .p-inputotp {
+  gap: var(--otp-gap);
+}
+
+baps-input-otp:is(.baps-input-otp--sm, .baps-input-otp--md, .baps-input-otp--lg)
+  .p-inputotp-input.p-inputtext {
+  width: var(--otp-cell) !important;
+  height: var(--otp-cell) !important;
+  min-height: var(--otp-cell) !important;
+  border-radius: var(--radius-mybky-md) !important;
+  font-size: var(--otp-digit) !important;
+  font-weight: var(--font-weight-medium);
+  line-height: var(--otp-line) !important;
+}
+
+:is(baps-input-otp.baps-sampark, .baps-ds-sampark baps-input-otp):is(
+    .baps-input-otp--sm,
+    .baps-input-otp--md,
+    .baps-input-otp--lg
+  )
+  .p-inputotp-input.p-inputtext {
+  border-radius: var(--radius-sampark-md) !important;
+}
+
+baps-input-otp:is(.baps-input-otp--sm, .baps-input-otp--md, .baps-input-otp--lg)
+  .baps-input-otp__separator {
+  font-size: var(--otp-digit);
+  line-height: var(--otp-line);
+}

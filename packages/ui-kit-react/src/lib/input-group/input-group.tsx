@@ -21,6 +21,17 @@ export type BapsInputGroupProps = BapsInputGroupNativeProps & {
   prefixContent?: ReactNode;
   /** Rich trailing addon content. Takes precedence over suffix when supplied. */
   suffixContent?: ReactNode;
+  /**
+   * A control before the field inside the ring (Untitled UI "Leading
+   * dropdown"), e.g. a country-code <select> labelled on its own.
+   */
+  leadingControl?: ReactNode;
+  /**
+   * Content after the field inside the ring (Untitled UI "Trailing dropdown",
+   * a "⌘K" shortcut, a glyph). A control here takes its own accessible name;
+   * a decorative glyph takes aria-hidden.
+   */
+  trailingControl?: ReactNode;
   brand?: BapsInputGroupBrand;
   inputGroupClassName?: string;
   ref?: Ref<HTMLElement>;
@@ -33,6 +44,8 @@ export function BapsInputGroup({
   suffix,
   prefixContent,
   suffixContent,
+  leadingControl,
+  trailingControl,
   brand = 'mybky',
   inputGroupClassName,
   className,
@@ -59,7 +72,13 @@ export function BapsInputGroup({
       {resolvedPrefix !== undefined && resolvedPrefix !== null && (
         <span className="p-inputgroupaddon p-component">{resolvedPrefix}</span>
       )}
+      {leadingControl !== undefined && leadingControl !== null && (
+        <span input-group-leading-control="">{leadingControl}</span>
+      )}
       {children}
+      {trailingControl !== undefined && trailingControl !== null && (
+        <span input-group-trailing-control="">{trailingControl}</span>
+      )}
       {resolvedSuffix !== undefined && resolvedSuffix !== null && (
         <span className="p-inputgroupaddon p-component">{resolvedSuffix}</span>
       )}

@@ -1,0 +1,102 @@
+// avatar-label-group — an avatar beside a name and a supporting line.
+//
+// Untitled UI "Avatar label group" (zXcpCj6tGToI8RVYKsSZll, node 82:2793).
+// Geometry is Untitled's; colours are BAPS tokens. Untitled's avatar steps
+// are 32 / 40 / 48 / 56px; the BAPS avatar keeps its own s 32 / m 36 / l 48 /
+// xl 60, so md and xl sit 4px off Untitled's box (BAPS avatar sizes are fixed).
+//
+//   size   avatar  gap   title          supporting
+//   sm     s 32    10px  14/20 semibold 12/18 regular
+//   md     m 36    12px  14/20 semibold 14/20 regular
+//   lg     l 48    12px  16/24 semibold 16/24 regular
+//   xl     xl 60   16px  18/28 semibold 16/24 regular
+//
+// Line heights in px (20 / 24 / 28) reuse the spacing steps of the same
+// value; 18 on 12px is the 1.5 ratio token.
+
+// Self-contained for the React stylesheet, which renders the shared avatar.
+@use '../avatar/avatar';
+
+baps-avatar-label-group {
+  --alg-gap: var(--space-3, 0.75rem);
+  --alg-title-size: var(--font-size-sm, 0.875rem);
+  --alg-title-line: var(--space-5, 1.25rem);
+  --alg-supporting-size: var(--font-size-sm, 0.875rem);
+  --alg-supporting-line: var(--space-5, 1.25rem);
+  /* Untitled Gray/700 and Gray/600. */
+  --alg-title-color: var(--color-mybky-text-secondary, #2b2f32);
+  --alg-supporting-color: var(--color-mybky-text-muted, #6f777d);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--alg-gap);
+  min-width: 0;
+  max-width: 100%;
+}
+
+baps-avatar-label-group.baps-avatar-label-group--sm {
+  --alg-gap: var(--space-2-5, 0.625rem);
+  --alg-supporting-size: var(--font-size-xs, 0.75rem);
+  --alg-supporting-line: calc(var(--font-size-xs, 0.75rem) * var(--font-line-height-normal, 1.5));
+}
+
+baps-avatar-label-group.baps-avatar-label-group--lg {
+  --alg-title-size: var(--font-size-md, 1rem);
+  --alg-title-line: var(--space-6, 1.5rem);
+  --alg-supporting-size: var(--font-size-md, 1rem);
+  --alg-supporting-line: var(--space-6, 1.5rem);
+}
+
+baps-avatar-label-group.baps-avatar-label-group--xl {
+  --alg-gap: var(--space-4, 1rem);
+  --alg-title-size: var(--font-size-lg, 1.125rem);
+  --alg-title-line: var(--space-7, 1.75rem);
+  --alg-supporting-size: var(--font-size-md, 1rem);
+  --alg-supporting-line: var(--space-6, 1.5rem);
+}
+
+/* Sampark's muted step (mono-60) is 2.7:1 on white, under AA for text, so the
+   supporting line takes the secondary ink and the title the primary. */
+:is(baps-avatar-label-group.baps-sampark, .baps-ds-sampark baps-avatar-label-group) {
+  --alg-title-color: var(--color-sampark-text-primary, #151414);
+  --alg-supporting-color: var(--color-sampark-text-secondary, #595656);
+}
+
+baps-avatar-label-group .baps-avatar-label-group__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+baps-avatar-label-group .baps-avatar-label-group__title,
+baps-avatar-label-group .baps-avatar-label-group__supporting {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+baps-avatar-label-group .baps-avatar-label-group__title {
+  color: var(--alg-title-color);
+  font-size: var(--alg-title-size);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--alg-title-line);
+}
+
+baps-avatar-label-group .baps-avatar-label-group__supporting {
+  color: var(--alg-supporting-color);
+  font-size: var(--alg-supporting-size);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--alg-supporting-line);
+}
+
+baps-avatar-label-group .baps-avatar-label-group__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

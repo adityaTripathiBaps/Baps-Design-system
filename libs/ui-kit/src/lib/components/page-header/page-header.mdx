@@ -1,0 +1,87 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as PageHeaderStories from './page-header.stories';
+import { pageHeaderSnippets } from './page-header.snippets';
+
+<Meta of={PageHeaderStories} />
+
+<PageHeader title="Page header" copyOf={PageHeaderStories.Playground}>
+The title block at the top of a page: title, supporting text, actions, and optional breadcrumbs, search, tabs, avatar or banner.
+</PageHeader>
+
+<DemoCard title="Page header example" of={PageHeaderStories.WithSlots} snippets={pageHeaderSnippets.WithSlots} hideCustom />
+
+## Overview
+
+Use one per page, first in the content area. It names the page with an `h1` and holds the page-level actions, so the rest of the page can stay about its content.
+
+## Usage
+
+```html
+<baps-page-header title="Volunteers" description="Everyone on seva for Diwali.">
+  <baps-button pageHeaderActions label="Add volunteer" icon="plus" />
+</baps-page-header>
+```
+
+Slots are bare attributes on the projected element: `pageHeaderBreadcrumbs`, `pageHeaderSearch`, `pageHeaderActions` and `pageHeaderTabs`. Anything else goes under the description.
+
+## Examples
+
+<DemoCard controls title="Playground" of={PageHeaderStories.Playground} hideCustom />
+
+<DemoCard title="Simple" of={PageHeaderStories.Simple} snippets={pageHeaderSnippets.Simple} hideCustom>
+
+Title 24/32 semibold, supporting text 16/24, actions on the right 12px apart.
+
+</DemoCard>
+
+<DemoCard title="With avatar" of={PageHeaderStories.WithAvatar} snippets={pageHeaderSnippets.WithAvatar} hideCustom>
+
+A 60px avatar beside the title. Untitled draws 64px; the kit's avatar steps are 48 and 60.
+
+</DemoCard>
+
+<DemoCard title="Banner" of={PageHeaderStories.Banner} snippets={pageHeaderSnippets.Banner} hideCustom>
+
+A 240px band above the title in the brand tint. Pass `bannerImage` for a photo; it is decorative, so the title must still say what the page is.
+
+</DemoCard>
+
+<DemoCard title="Banner with avatar" of={PageHeaderStories.BannerWithAvatar} snippets={pageHeaderSnippets.BannerWithAvatar} hideCustom>
+
+The avatar grows to 96px and rises 40px into the banner, ringed in the page surface colour.
+
+</DemoCard>
+
+<DemoCard title="Centered" of={PageHeaderStories.Centered} snippets={pageHeaderSnippets.Centered} hideCustom>
+
+Title 36/44, supporting text 20/30, actions under the text. For landing and campaign pages, not for admin screens.
+
+</DemoCard>
+
+<DemoCard title="Breadcrumbs, search and tabs" of={PageHeaderStories.WithSlots} snippets={pageHeaderSnippets.WithSlots} hideCustom>
+
+Breadcrumbs sit above the title, search before the actions, tabs below, each 20px apart. `divider` draws a hairline 20px under the last row.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={PageHeaderStories} />
+
+## When not to use
+
+| Need                               | Use                    | Not this              |
+| ---------------------------------- | ---------------------- | --------------------- |
+| A heading inside a page section    | `baps-section-header`  | A second page header  |
+| The heading strip of a card        | `baps-card-header`     | A page header in a card |
+| The app's top bar and navigation   | `baps-navbar`          | A page header         |
+
+## Accessibility
+
+- The title is an `h1`. If the page already has one, set `headingLevel` and it announces that level instead.
+- The banner image is a CSS background, so screen readers skip it. Put what matters in the title or description.
+- The avatar is decorative beside the name in the title.
+- Search needs its own accessible name (`aria-label` or a label), as in the example.
+
+<PageNav />

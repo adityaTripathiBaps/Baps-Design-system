@@ -100,6 +100,105 @@ export const Outlined: Story = {
   }),
 };
 
+/**
+ * Untitled UI "Current=True": a calendar view switch where Week is the
+ * current view. [pressed] renders aria-pressed on every button, so the
+ * selected segment is announced, not only shaded.
+ */
+export const Current: Story = {
+  render: () => ({
+    template: `<baps-button-group ariaLabel="Calendar view">
+        <baps-button label="Day" severity="secondary" [outlined]="true" [pressed]="false" />
+        <baps-button label="Week" severity="secondary" [outlined]="true" [pressed]="true" />
+        <baps-button label="Month" severity="secondary" [outlined]="true" [pressed]="false" />
+      </baps-button-group>`,
+  }),
+};
+
+/** Untitled "Icon=Leading" and "Icon=Only": icons per item. Icon-only items need ariaLabel. */
+export const Icons: Story = {
+  render: () => ({
+    template: `<div style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start">
+        <baps-button-group ariaLabel="Layout">
+          <baps-button label="List" icon="list-2" severity="secondary" [outlined]="true" [pressed]="true" />
+          <baps-button label="Grid" icon="widget" severity="secondary" [outlined]="true" [pressed]="false" />
+          <baps-button label="Map" icon="map" severity="secondary" [outlined]="true" [pressed]="false" />
+        </baps-button-group>
+        <baps-button-group ariaLabel="Text alignment">
+          <baps-button icon="text-align-left" ariaLabel="Align left" severity="secondary" [outlined]="true" [pressed]="true" />
+          <baps-button icon="text-align-center" ariaLabel="Align centre" severity="secondary" [outlined]="true" [pressed]="false" />
+          <baps-button icon="text-align-right" ariaLabel="Align right" severity="secondary" [outlined]="true" [pressed]="false" />
+        </baps-button-group>
+      </div>`,
+  }),
+};
+
+/**
+ * Untitled "Icon=Dot" (1046:10661): a status dot before each label. The dot is
+ * baps-button's own [dot]; it greys out with a disabled item.
+ */
+export const Dots: Story = {
+  render: () => ({
+    template: `<baps-button-group ariaLabel="Seva status">
+        <baps-button label="Open" severity="secondary" [outlined]="true" [dot]="true" [pressed]="true" />
+        <baps-button label="Filling up" severity="secondary" [outlined]="true" [dot]="true" [pressed]="false" />
+        <baps-button label="Closed" severity="secondary" [outlined]="true" [dot]="true" [pressed]="false" />
+      </baps-button-group>`,
+  }),
+};
+
+/**
+ * Untitled "State=Disabled" (1046:9580): the whole group disabled (every item
+ * takes [disabled]), then one unavailable item in a live group.
+ */
+export const Disabled: Story = {
+  render: () => ({
+    template: `<div style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start">
+        <baps-button-group ariaLabel="Calendar view">
+          <baps-button label="Day" severity="secondary" [outlined]="true" [pressed]="false" [disabled]="true" />
+          <baps-button label="Week" severity="secondary" [outlined]="true" [pressed]="true" [disabled]="true" />
+          <baps-button label="Month" severity="secondary" [outlined]="true" [pressed]="false" [disabled]="true" />
+        </baps-button-group>
+        <baps-button-group ariaLabel="Calendar view">
+          <baps-button label="Day" severity="secondary" [outlined]="true" [pressed]="false" />
+          <baps-button label="Week" severity="secondary" [outlined]="true" [pressed]="true" />
+          <baps-button label="Month" severity="secondary" [outlined]="true" [pressed]="false" [disabled]="true" />
+        </baps-button-group>
+      </div>`,
+  }),
+};
+
+/**
+ * Single selection: one segment pressed at a time, the app moves the state on
+ * click. Each item is a toggle button (aria-pressed), the same pattern
+ * baps-segmented uses.
+ */
+export const SingleSelection: Story = {
+  render: () => ({
+    props: { view: 'week' },
+    template: `<baps-button-group ariaLabel="Calendar view">
+        <baps-button label="Day" severity="secondary" [outlined]="true" [pressed]="view === 'day'" (click)="view = 'day'" />
+        <baps-button label="Week" severity="secondary" [outlined]="true" [pressed]="view === 'week'" (click)="view = 'week'" />
+        <baps-button label="Month" severity="secondary" [outlined]="true" [pressed]="view === 'month'" (click)="view = 'month'" />
+      </baps-button-group>`,
+  }),
+};
+
+/**
+ * Multiple selection: independent toggles in one bar, any number pressed.
+ * Text formatting for a sabha announcement.
+ */
+export const MultipleSelection: Story = {
+  render: () => ({
+    props: { bold: true, italic: false, underline: false },
+    template: `<baps-button-group ariaLabel="Text formatting">
+        <baps-button icon="bold" ariaLabel="Bold" severity="secondary" [outlined]="true" [pressed]="bold" (click)="bold = !bold" />
+        <baps-button icon="italic" ariaLabel="Italic" severity="secondary" [outlined]="true" [pressed]="italic" (click)="italic = !italic" />
+        <baps-button icon="underline" ariaLabel="Underline" severity="secondary" [outlined]="true" [pressed]="underline" (click)="underline = !underline" />
+      </baps-button-group>`,
+  }),
+};
+
 /** MyBKY skin: the group with primary buttons, then secondary outlined. */
 export const MyBKYSkin: Story = {
   name: 'MyBKY skin',

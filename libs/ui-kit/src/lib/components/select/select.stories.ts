@@ -4,6 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { SharedModule } from 'primeng/api';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { BapsSelect } from './select.component';
+import { BapsAvatar } from '../avatar/avatar.component';
+import { BapsIcon } from '../icon/icon.component';
+import { BapsIndicator } from '../indicator/indicator.component';
+import { BapsAutocomplete } from '../autocomplete/autocomplete.component';
+import { BapsButton } from '../button/button.component';
+import { BapsInputGroup } from '../input-group/input-group.component';
+import { BapsMultiSelect } from '../multi-select/multi-select.component';
 
 /**
  * appendTo="body" on the examples is deliberate, and it is the usage the docs
@@ -212,6 +219,226 @@ export const Loading: StoryObj<BapsSelect> = {
     template: `
       <div style="max-width:15rem">
         <baps-select brand="sampark" ariaLabel="Role" placeholder="Loading roles" [options]="roles" optionLabel="name" [loading]="true" />
+      </div>
+    `,
+  }),
+};
+
+/* ---------------------------------------------------------------------------
+ * Untitled UI select parity (Figma zXcpCj6tGToI8RVYKsSZll, 1096:3407).
+ * Sizes and anatomy follow Untitled; colours stay on BAPS tokens.
+ * ------------------------------------------------------------------------- */
+
+const VOLUNTEERS = [
+  { name: 'Hari Patel', handle: '@hari', code: 'hp', online: true },
+  { name: 'Meera Shah', handle: '@meera', code: 'ms', online: false },
+  { name: 'Anil Desai', handle: '@anil', code: 'ad', online: true },
+  { name: 'Kavita Joshi', handle: '@kavita', code: 'kj', online: false },
+];
+
+const SEVAS = [
+  { name: 'Kitchen seva', code: 'kitchen', icon: 'home' },
+  { name: 'Parking seva', code: 'parking', icon: 'map-pin' },
+  { name: 'Sabha setup', code: 'sabha', icon: 'calendar' },
+  { name: 'Welcome desk', code: 'welcome', icon: 'user' },
+];
+
+const ROW = 'display:flex; align-items:center; gap:var(--space-2); min-width:0';
+const MUTED = (brand: string) => (brand === 'sampark' ? 'var(--color-sampark-text-secondary)' : 'var(--color-mybky-text-muted)');
+
+/** `checkmark`: a 20px check at the end of the selected option (Untitled Check=True). */
+export const Checkmark: StoryObj<BapsSelect> = {
+  decorators: [moduleMetadata({ imports: [FormsModule] })],
+  render: (args) => ({
+    props: { brand: args.brand, volunteers: VOLUNTEERS, value: 'hp' },
+    template: `
+      <div style="display:flex; gap:1rem; max-width:30rem">
+        <baps-select [brand]="brand" ariaLabel="Mandal lead" appendTo="body" [options]="volunteers" optionLabel="name" optionValue="code" [checkmark]="true" [(ngModel)]="value" />
+      </div>
+    `,
+  }),
+};
+
+/** Leading icon (Untitled Type=Icon leading): one template for the option and the trigger. */
+export const LeadingIcon: StoryObj<BapsSelect> = {
+  decorators: [moduleMetadata({ imports: [FormsModule, SharedModule, BapsIcon] })],
+  render: (args) => ({
+    props: { brand: args.brand, sevas: SEVAS, value: 'kitchen', row: ROW },
+    template: `
+      <div style="display:flex; gap:1rem; max-width:30rem">
+        <baps-select [brand]="brand" ariaLabel="Seva" appendTo="body" [options]="sevas" optionLabel="name" optionValue="code" [checkmark]="true" [(ngModel)]="value">
+          <ng-template pTemplate="selectedItem" let-option>
+            @if (option) { <span [style]="row"><baps-icon [name]="option.icon" [size]="20" />{{ option.name }}</span> }
+          </ng-template>
+          <ng-template pTemplate="item" let-option>
+            <span [style]="row"><baps-icon [name]="option.icon" [size]="20" />{{ option.name }}</span>
+          </ng-template>
+        </baps-select>
+      </div>
+    `,
+  }),
+};
+
+/** Avatar leading (Untitled Type=Avatar leading): 24px avatar, name and a muted handle. */
+export const AvatarOption: StoryObj<BapsSelect> = {
+  decorators: [moduleMetadata({ imports: [FormsModule, SharedModule, BapsAvatar] })],
+  render: (args) => ({
+    props: { brand: args.brand, volunteers: VOLUNTEERS, value: 'hp', row: ROW, muted: MUTED },
+    template: `
+      <div style="display:flex; gap:1rem; max-width:34rem">
+        <baps-select [brand]="brand" ariaLabel="Volunteer" appendTo="body" [options]="volunteers" optionLabel="name" optionValue="code" [checkmark]="true" [(ngModel)]="value">
+          <ng-template pTemplate="selectedItem" let-option>
+            @if (option) {
+              <span [style]="row"><baps-avatar size="xs" [brand]="brand" [label]="option.code.toUpperCase()" aria-hidden="true" />{{ option.name }} <span [style.color]="muted(brand)">{{ option.handle }}</span></span>
+            }
+          </ng-template>
+          <ng-template pTemplate="item" let-option>
+            <span [style]="row"><baps-avatar size="xs" [brand]="brand" [label]="option.code.toUpperCase()" aria-hidden="true" />{{ option.name }} <span [style.color]="muted(brand)">{{ option.handle }}</span></span>
+          </ng-template>
+        </baps-select>
+      </div>
+    `,
+  }),
+};
+
+/** Dot leading (Untitled Type=Dot leading): online is the success dot, offline grey, with text for screen readers. */
+export const DotOption: StoryObj<BapsSelect> = {
+  decorators: [moduleMetadata({ imports: [FormsModule, SharedModule, BapsIndicator] })],
+  render: (args) => ({
+    props: { brand: args.brand, volunteers: VOLUNTEERS, value: 'hp', row: ROW },
+    template: `
+      <div style="display:flex; gap:1rem; max-width:30rem">
+        <baps-select [brand]="brand" ariaLabel="Volunteer" appendTo="body" [options]="volunteers" optionLabel="name" optionValue="code" [checkmark]="true" [(ngModel)]="value">
+          <ng-template pTemplate="selectedItem" let-option>
+            @if (option) { <span [style]="row"><baps-indicator size="s" [severity]="option.online ? 'success' : 'grey'" [ariaLabel]="option.online ? 'Online' : 'Offline'" />{{ option.name }}</span> }
+          </ng-template>
+          <ng-template pTemplate="item" let-option>
+            <span [style]="row"><baps-indicator size="s" [severity]="option.online ? 'success' : 'grey'" [ariaLabel]="option.online ? 'Online' : 'Offline'" />{{ option.name }}</span>
+          </ng-template>
+        </baps-select>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Label and supporting text (Untitled field anatomy): a 14px medium label
+ * above, 14px hint below, 6px apart. The select has no aria-describedby
+ * input, so the hint id joins ariaLabelledBy to reach screen readers.
+ */
+export const LabelAndHint: StoryObj<BapsSelect> = {
+  decorators: [moduleMetadata({ imports: [FormsModule] })],
+  render: (args) => ({
+    props: { brand: args.brand, volunteers: VOLUNTEERS, value: null, muted: MUTED },
+    template: `
+      <div style="display:flex; gap:2rem; max-width:40rem">
+        <div style="display:flex; flex-direction:column; gap:var(--space-1-5); flex:1">
+          <span [id]="'lead-label-' + brand" style="font-size:var(--font-size-sm); font-weight:var(--font-weight-medium)">Mandal lead</span>
+          <baps-select [brand]="brand" [ariaLabelledBy]="'lead-label-' + brand + ' lead-hint-' + brand" appendTo="body" [options]="volunteers" optionLabel="name" optionValue="code" placeholder="Select a volunteer" [checkmark]="true" [(ngModel)]="value" />
+          <span [id]="'lead-hint-' + brand" style="font-size:var(--font-size-sm)" [style.color]="muted(brand)">They get the weekly sabha reminders.</span>
+        </div>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Search (Untitled Type=Search): a searchable combobox. The field is a
+ * baps-autocomplete inside baps-input-group, with the search glyph in the
+ * leading slot and the "⌘K" hint in the trailing slot. Typing filters the
+ * list. The kbd is only the hint; bind the key in the app.
+ */
+export const Search: StoryObj<BapsSelect> = {
+  decorators: [moduleMetadata({ imports: [FormsModule, SharedModule, BapsAutocomplete, BapsInputGroup, BapsIcon] })],
+  render: (args) => ({
+    props: {
+      brand: args.brand,
+      value: null,
+      items: [] as typeof VOLUNTEERS,
+      muted: MUTED,
+      find: (q: string) => VOLUNTEERS.filter((v) => v.name.toLowerCase().includes((q ?? '').toLowerCase())),
+    },
+    template: `
+      <div style="max-width:20rem">
+        <baps-input-group [brand]="brand">
+          <baps-icon input-group-leading-control name="search" size="md" aria-hidden="true" />
+          <baps-autocomplete [brand]="brand" ariaLabel="Search volunteers" placeholder="Search" optionLabel="name"
+            [suggestions]="items" (completeMethod)="items = find($event.query)" [(ngModel)]="value">
+            <ng-template pTemplate="item" let-option>
+              <span>{{ option.name }} <span [style.color]="muted(brand)">{{ option.handle }}</span></span>
+            </ng-template>
+          </baps-autocomplete>
+          <kbd input-group-trailing-control class="baps-input-group__shortcut">⌘K</kbd>
+        </baps-input-group>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Tags (Untitled Type=Tags): several values, each shown as a removable tag in
+ * the field. That is baps-multi-select with display="chip".
+ */
+export const Tags: StoryObj<BapsSelect> = {
+  decorators: [moduleMetadata({ imports: [FormsModule, BapsMultiSelect] })],
+  render: (args) => ({
+    props: { brand: args.brand, sevas: SEVAS, value: ['kitchen', 'sabha'] },
+    template: `
+      <div style="max-width:24rem">
+        <baps-multi-select [brand]="brand" ariaLabel="Seva areas" appendTo="body" display="chip" placeholder="Select sevas"
+          [options]="sevas" optionLabel="name" optionValue="code" [(ngModel)]="value" />
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Custom footer: a pTemplate="footer" under the list, inside the panel. The
+ * .baps-select-footer row draws Untitled's footer: a hairline and 12px padding.
+ */
+export const CustomFooter: StoryObj<BapsSelect> = {
+  decorators: [moduleMetadata({ imports: [FormsModule, SharedModule, BapsButton] })],
+  render: (args) => ({
+    props: { brand: args.brand, volunteers: VOLUNTEERS, value: null },
+    template: `
+      <div style="max-width:20rem">
+        <baps-select [brand]="brand" ariaLabel="Mandal lead" appendTo="body" placeholder="Select a volunteer"
+          [options]="volunteers" optionLabel="name" optionValue="code" [checkmark]="true" [(ngModel)]="value">
+          <ng-template pTemplate="footer">
+            <div class="baps-select-footer">
+              <baps-button [brand]="brand" label="Add a volunteer" [link]="true" size="small" />
+            </div>
+          </ng-template>
+        </baps-select>
+      </div>
+    `,
+  }),
+};
+
+/** Sizes: size="small", the default and size="large". */
+export const Sizes: StoryObj<BapsSelect> = {
+  decorators: [moduleMetadata({ imports: [FormsModule] })],
+  render: (args) => ({
+    props: { brand: args.brand, volunteers: VOLUNTEERS, sm: 'hp', md: 'hp', lg: 'hp' },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:var(--space-4); max-width:20rem">
+        <baps-select [brand]="brand" size="small" ariaLabel="Small" appendTo="body" [options]="volunteers" optionLabel="name" optionValue="code" [(ngModel)]="sm" />
+        <baps-select [brand]="brand" ariaLabel="Default" appendTo="body" [options]="volunteers" optionLabel="name" optionValue="code" [(ngModel)]="md" />
+        <baps-select [brand]="brand" size="large" ariaLabel="Large" appendTo="body" [options]="volunteers" optionLabel="name" optionValue="code" [(ngModel)]="lg" />
+      </div>
+    `,
+  }),
+};
+
+/** Disabled: the field cannot open; one empty and one with a value. */
+export const Disabled: StoryObj<BapsSelect> = {
+  decorators: [moduleMetadata({ imports: [FormsModule] })],
+  render: (args) => ({
+    props: { brand: args.brand, volunteers: VOLUNTEERS, empty: null, set: 'ms' },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:var(--space-4); max-width:20rem">
+        <baps-select [brand]="brand" [disabled]="true" ariaLabel="Mandal lead" placeholder="Select a volunteer" [options]="volunteers" optionLabel="name" optionValue="code" [(ngModel)]="empty" />
+        <baps-select [brand]="brand" [disabled]="true" ariaLabel="Sabha coordinator" [options]="volunteers" optionLabel="name" optionValue="code" [(ngModel)]="set" />
       </div>
     `,
   }),

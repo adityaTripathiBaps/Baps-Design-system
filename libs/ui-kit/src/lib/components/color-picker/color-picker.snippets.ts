@@ -83,6 +83,31 @@ const exampleReact = react(`    <div style={{ display: 'grid', gap: 'var(--space
       <span>Used for every Yuva Sabha event on the calendar.</span>
     </div>`);
 
+
+/* ── Pure-code pieces: swatches, sliders, panels ─────────────────────── */
+
+const pure = (names: string, body: string, state: string) => {
+  const src = `${setupFor('color-picker', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { ${names} } from '@org/ui-kit-react';
+
+/* Token references follow the brand and the dark scheme. */
+const tok = (name) => \`var(--color-\${name})\`;
+
+export function Example() {
+  ${state}
+  return (
+${body}
+  );
+}`;
+  return { react: src, next: `'use client';\n\n${src.replace('export function Example()', 'export default function Example()')}` };
+};
+
+const MYBKY_RAMP = `['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'].map((s) => tok('mybky-blue-' + s))`;
+const MYBKY_GRAYS = `['0', '50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'].map((s) => tok('mybky-mono-' + s))`;
+const MYBKY_GRID = `['blue-100', 'blue-300', 'blue-500', 'blue-600', 'blue-800', 'blue-900', 'success-400', 'success-600', 'warning-60', 'warning-80', 'error-80', 'error-100', 'info-60', 'info-80', 'mono-500', 'mono-900'].map((s) => tok('mybky-' + s))`;
+
 export const colorPickerSnippets: Record<string, SnippetSet> = {
   // The page's opening example: one event category's calendar colour.
   Example: {
@@ -152,4 +177,83 @@ ${swatch()}`),
     custom(`<!-- No value yet: your script paints the swatch with defaultColor. -->
 ${swatch()}`),
   ),
+  // Sampark: swap the mybky-* names for sampark-primary-* / sampark-mono-* and the Sampark status steps.
+  SwatchPicker: {
+    ...pure(
+      'BapsColorPickerPanel',
+      `    <BapsColorPickerPanel mode="swatch" ariaLabel="Category colour" swatches={swatches} value={color} onChange={setColor} />`,
+      `const swatches = ${MYBKY_GRID};
+  const [color, setColor] = useState(swatches[3]);`,
+    ),
+    primeng: `<!-- swatches: var(--color-…) token references; color: one of them -->
+<baps-color-picker-panel mode="swatch" ariaLabel="Category colour" [swatches]="swatches" [(ngModel)]="color" />`,
+  },
+  SavedSwatchesSmall: {
+    ...pure(
+      'BapsColorSwatches',
+      `    <BapsColorSwatches size="sm" colors={saved} value={color} onChange={setColor} addable addLabel="Save current colour"
+      ariaLabel="Saved colours" onAdd={() => setSaved((list) => [...list, tok('mybky-info-60')])} />`,
+      `const [saved, setSaved] = useState(${MYBKY_GRID}.slice(0, 5));
+  const [color, setColor] = useState(saved[0]);`,
+    ),
+    primeng: `<baps-color-swatches size="sm" [colors]="saved" [addable]="true" addLabel="Save current colour"
+  ariaLabel="Saved colours" [(ngModel)]="color" (add)="saveCurrent()" />`,
+  },
+  SavedSwatchesMedium: {
+    ...pure(
+      'BapsColorSwatches',
+      `    <BapsColorSwatches size="md" colors={saved} value={color} onChange={setColor} addable addLabel="Save current colour"
+      ariaLabel="Saved colours" onAdd={() => setSaved((list) => [...list, tok('mybky-info-60')])} />`,
+      `const [saved, setSaved] = useState(${MYBKY_GRID}.slice(0, 5));
+  const [color, setColor] = useState(saved[0]);`,
+    ),
+    primeng: `<baps-color-swatches size="md" [colors]="saved" [addable]="true" addLabel="Save current colour"
+  ariaLabel="Saved colours" [(ngModel)]="color" (add)="saveCurrent()" />`,
+  },
+  BrandSwatches: {
+    ...pure(
+      'BapsColorSwatches',
+      `    <BapsColorSwatches colors={colors} value={color} onChange={setColor} ariaLabel="Brand colours" />`,
+      `const colors = ${MYBKY_RAMP};
+  const [color, setColor] = useState(colors[4]);`,
+    ),
+    primeng: `<!-- colors: the brand ramp, var(--color-mybky-blue-50) … var(--color-mybky-blue-950) -->
+<baps-color-swatches [colors]="colors" ariaLabel="Brand colours" [(ngModel)]="color" />`,
+  },
+  GraySwatches: {
+    ...pure(
+      'BapsColorSwatches',
+      `    <BapsColorSwatches colors={colors} value={color} onChange={setColor} ariaLabel="Gray colours" />`,
+      `const colors = ${MYBKY_GRAYS};
+  const [color, setColor] = useState(colors[2]);`,
+    ),
+    primeng: `<!-- colors: the neutral ramp, var(--color-mybky-mono-0) … var(--color-mybky-mono-950) -->
+<baps-color-swatches [colors]="colors" ariaLabel="Gray colours" [(ngModel)]="color" />`,
+  },
+  MinimalPicker: {
+    ...pure(
+      'BapsColorPickerPanel',
+      `    <BapsColorPickerPanel mode="minimal" ariaLabel="Banner colour" value={color} onChange={setColor}
+      alpha={alpha} onAlphaChange={setAlpha} />`,
+      `const [color, setColor] = useState(tok('mybky-blue-500'));
+  const [alpha, setAlpha] = useState(100);`,
+    ),
+    primeng: `<baps-color-picker-panel mode="minimal" ariaLabel="Banner colour" [(ngModel)]="color" [(alpha)]="alpha" />`,
+  },
+  HueSlider: {
+    ...pure(
+      'BapsColorSlider',
+      `    <BapsColorSlider channel="hue" value={hue} onChange={setHue} />`,
+      `const [hue, setHue] = useState(220);`,
+    ),
+    primeng: `<baps-color-slider channel="hue" [(ngModel)]="hue" />`,
+  },
+  TransparencySlider: {
+    ...pure(
+      'BapsColorSlider',
+      `    <BapsColorSlider channel="alpha" color={tok('mybky-blue-500')} value={alpha} onChange={setAlpha} />`,
+      `const [alpha, setAlpha] = useState(60);`,
+    ),
+    primeng: `<baps-color-slider channel="alpha" color="var(--color-mybky-blue-500)" [(ngModel)]="alpha" />`,
+  },
 };

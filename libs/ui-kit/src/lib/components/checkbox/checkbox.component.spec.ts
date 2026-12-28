@@ -46,6 +46,16 @@ describe('BapsCheckbox', () => {
     expect(host.querySelector('input')!.hasAttribute('aria-describedby')).toBe(false);
   });
 
+  it('marks the host for the check circle shape only when asked', () => {
+    const fixture = TestBed.createComponent(BapsCheckbox);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.classList).not.toContain('baps-checkbox-circle');
+    fixture.componentRef.setInput('shape', 'circle');
+    fixture.detectChanges();
+    expect(host.classList).toContain('baps-checkbox-circle');
+  });
+
   it('exposes indeterminate as the native mixed state', async () => {
     const fixture = TestBed.createComponent(BapsCheckbox);
     fixture.componentRef.setInput('indeterminate', true);

@@ -1,0 +1,73 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as SectionFooterStories from './section-footer.stories';
+import { sectionFooterSnippets } from './section-footer.snippets';
+
+<Meta of={SectionFooterStories} />
+
+<PageHeader title="Section footer" copyOf={SectionFooterStories.Playground}>
+The action row that closes a section or a card: a hairline, then the buttons.
+</PageHeader>
+
+<DemoCard title="Section footer example" of={SectionFooterStories.CardFooter} snippets={sectionFooterSnippets.CardFooter} hideCustom />
+
+## Overview
+
+Use it under a form section or at the foot of a card, so the actions sit in one predictable place. Put the primary action last when the buttons are on the right.
+
+## Usage
+
+```html
+<baps-section-footer>
+  <baps-button label="Cancel" severity="secondary" [outlined]="true" />
+  <baps-button label="Save changes" />
+</baps-section-footer>
+```
+
+The default slot holds the buttons. `sectionFooterStart` holds anything that goes opposite them.
+
+## Examples
+
+<DemoCard controls title="Playground" of={SectionFooterStories.Playground} hideCustom />
+
+<DemoCard title="Section" of={SectionFooterStories.Section} snippets={sectionFooterSnippets.Section} hideCustom>
+
+A hairline, 16px, then the buttons on the right, 12px apart.
+
+</DemoCard>
+
+<DemoCard title="Card footer" of={SectionFooterStories.CardFooter} snippets={sectionFooterSnippets.CardFooter} hideCustom>
+
+`variant="card"` pads the row 16px by 24px to sit flush in a `baps-card padding="none"`.
+
+</DemoCard>
+
+<DemoCard title="With button group" of={SectionFooterStories.WithButtonGroup} snippets={sectionFooterSnippets.WithButtonGroup} hideCustom>
+
+A `baps-button-group` in the start slot, the primary action on the right.
+
+</DemoCard>
+
+<DemoCard title="Left aligned" of={SectionFooterStories.AlignStart} snippets={sectionFooterSnippets.AlignStart} hideCustom>
+
+`align="start"` puts the buttons on the left. Put the primary action first then.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={SectionFooterStories} />
+
+## When not to use
+
+| Need                         | Use                         | Not this           |
+| ---------------------------- | --------------------------- | ------------------ |
+| A dialog's buttons           | the `baps-dialog` footer    | A section footer   |
+| Paging through a table       | `baps-pagination-bar`       | Previous and Next buttons here |
+
+## Accessibility
+
+- The footer adds no landmark or role; the buttons carry their own names.
+- Name a button group with `ariaLabel` when its purpose is not clear from the labels.
+
+<PageNav />

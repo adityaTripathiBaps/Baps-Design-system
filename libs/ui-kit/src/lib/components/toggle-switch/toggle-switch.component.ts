@@ -5,7 +5,10 @@ import {
   Output,
   forwardRef,
   ChangeDetectorRef,
+  ElementRef,
   inject,
+  AfterViewInit,
+  OnChanges,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { ToggleSwitch } from 'primeng/toggleswitch';
@@ -20,7 +23,7 @@ let nextSwitchId = 0;
   selector: 'baps-toggleswitch',
   imports: [ToggleSwitch, FormsModule],
   template: `
-    <div class="baps-switch-wrapper">
+    <div class="baps-switch-wrapper" [class.baps-switch-has-hint]="label && hint">
       <p-toggleswitch
         [(ngModel)]="value"
         [disabled]="disabled"
@@ -30,6 +33,9 @@ let nextSwitchId = 0;
       ></p-toggleswitch>
       @if (label) {
         <label [for]="inputId" class="p-toggleswitch-label" [class.p-disabled]="disabled">{{ label }}</label>
+        @if (hint) {
+          <span class="baps-switch-hint" [id]="inputId + '-hint'">{{ hint }}</span>
+        }
       }
     </div>
   `,
@@ -46,12 +52,14 @@ let nextSwitchId = 0;
     '[class.baps-switch-xs]': "size === 'xs'",
     '[class.baps-switch-sm]': "size === 'sm'",
     '[class.baps-switch-lg]': "size === 'lg'",
+    '[class.baps-switch-xl]': "size === 'xl'",
     '[class.baps-sampark]': "brand === 'sampark'",
   },
 })
-export class BapsToggleSwitch implements ControlValueAccessor {
+export class BapsToggleSwitch implements ControlValueAccessor, AfterViewInit, OnChanges {
   /** A value written from code has no template event behind it to schedule a render. */
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   /**
    * Trailing text. Every variant in Figma node 13197:89115 "Switch" is
    * `track + "Placeholder Text"`, so the label is the norm, not the
@@ -60,6 +68,12 @@ export class BapsToggleSwitch implements ControlValueAccessor {
    * name. Omit it and the DOM is a bare switch as before.
    */
   @Input() label?: string;
+  /**
+   * Supporting text under the label (Untitled UI Toggle, Supporting text=True).
+   * Needs a label; wired to the input as aria-describedby. With a hint the
+   * label takes the medium weight, as in Figma.
+   */
+  @Input() hint?: string;
   @Input() disabled = false;
   @Input() readonly = false;
   @Input() inputId = `baps-switch-${nextSwitchId++}`;
@@ -67,8 +81,13 @@ export class BapsToggleSwitch implements ControlValueAccessor {
    * MyBKY (events-ui --switch-*): sm 28×16 / md 36×20 (default) / lg 40×24;
    * xs renders the sm box. Sampark (spm-ui switchsize): xs 28×16 / sm 32×20 /
    * md 36×22 (default) / lg 40×24.
+   *
+   * xl is Untitled UI's md toggle, 44×24 with a 20px thumb and 2px inset,
+   * in both brands (Sampark keeps its square radius). Untitled's sm (36×20)
+   * is the BAPS MyBKY md. A hint next to xl uses the 16/24 text step and a
+   * 12px gap; every other size uses 14/20 and 8px.
    */
-  @Input() size: 'xs' | 'sm' | 'md' | 'lg' = 'md';
+  @Input() size: 'xs' | 'sm' | 'md' | 'lg' | 'xl' = 'md';
   /**
    * Sampark renders spm-ui's square switch (_switch-sampark.scss): 3–4px track
    * radius, inset track shadow. Also applied page-wide by .baps-ds-sampark.
@@ -85,6 +104,22 @@ export class BapsToggleSwitch implements ControlValueAccessor {
 
   onModelChange: any = () => { /* empty */ };
   onModelTouched: any = () => { /* empty */ };
+
+  ngAfterViewInit(): void {
+    this.syncHint();
+  }
+
+  ngOnChanges(): void {
+    this.syncHint();
+  }
+
+  /** PrimeNG's ToggleSwitch has no aria-describedby input, so it is set here. */
+  private syncHint(): void {
+    const input = this.host.nativeElement.querySelector('input');
+    if (!input) return;
+    if (this.label && this.hint) input.setAttribute('aria-describedby', `${this.inputId}-hint`);
+    else input.removeAttribute('aria-describedby');
+  }
 
   onUserChange(checked: boolean): void {
     this.onModelChange(checked);

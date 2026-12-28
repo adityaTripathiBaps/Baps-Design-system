@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from '@storybook/test';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import type { MenuItem } from 'primeng/api';
-import { BapsContextMenu } from './context-menu.component';
+import { BapsContextMenu, type BapsContextMenuItem } from './context-menu.component';
 
 const IMG = 'https://primefaces.org/cdn/primeng/images/galleria/galleria10.jpg';
 
@@ -53,7 +53,7 @@ export const Example: Story = {
         { label: 'Delete task', icon: 'pi pi-trash' },
       ],
     },
-    template: `<div #task style="width:18rem;padding:0.75rem 1rem;border:1px solid var(--p-content-border-color);border-radius:0.5rem">
+    template: `<div #task style="width:18rem;padding:var(--space-3) var(--space-4);border:1px solid var(--p-content-border-color);border-radius:0.5rem">
         <div style="font-weight:var(--font-weight-bold)">Book the shibir hall</div>
         <div>Due 20 April · Logistics</div>
       </div>
@@ -121,6 +121,56 @@ export const Rows: Story = {
           }
         </ul>
         <baps-context-menu #menu [model]="items" ariaLabel="Row actions" />`,
+    };
+  },
+};
+
+/**
+ * Untitled "Advanced" context menu: section headers, shortcuts, a checkmark,
+ * a toggle and a radio submenu. Tab to the card and press Shift+F10 to open
+ * it from the keyboard.
+ */
+export const Advanced: Story = {
+  render: () => {
+    const state = { pinned: true, compact: false, sort: 'date' };
+    const build = (): BapsContextMenuItem[] => [
+      { label: 'Share', sectionHeader: true },
+      { label: 'Copy link', icon: 'pi pi-link', shortcut: '⌘C' },
+      { label: 'Send to team', icon: 'pi pi-send', shortcut: '⌘⇧S' },
+      { separator: true },
+      { label: 'View', sectionHeader: true },
+      { label: 'Pin to top', checked: state.pinned, command: () => toggle('pinned') },
+      {
+        label: 'Compact view',
+        checked: state.compact,
+        selectionIndicator: 'toggle',
+        command: () => toggle('compact'),
+      },
+      {
+        label: 'Sort by',
+        items: (['date', 'name'] as const).map((key) => ({
+          label: key === 'date' ? 'Due date' : 'Name',
+          checked: state.sort === key,
+          selectionIndicator: 'radio' as const,
+          command: () => {
+            state.sort = key;
+            props.taskMenu.set(build());
+          },
+        })),
+      },
+    ];
+    const toggle = (key: 'pinned' | 'compact') => {
+      state[key] = !state[key];
+      props.taskMenu.set(build());
+    };
+    const props = { taskMenu: signal(build()) };
+    return {
+      props,
+      template: `<div #card tabindex="0" style="width:18rem;padding:var(--space-3) var(--space-4);border:1px solid var(--p-content-border-color);border-radius:0.5rem">
+          <div style="font-weight:var(--font-weight-bold)">Book the shibir hall</div>
+          <div>Due 20 April · Logistics</div>
+        </div>
+        <baps-context-menu [target]="card" [model]="taskMenu()" ariaLabel="Task actions" />`,
     };
   },
 };

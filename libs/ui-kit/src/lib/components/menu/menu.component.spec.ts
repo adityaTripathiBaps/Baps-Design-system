@@ -2,7 +2,7 @@ import { Component, ViewChild, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Menu } from 'primeng/menu';
 
-import { BapsMenu, type BapsMenuModelItem } from './menu.component';
+import { BapsMenu, filterMenuItems, type BapsMenuModelItem } from './menu.component';
 
 /**
  * `baps-menu` wraps `p-menu`. It owns three things that break silently:
@@ -169,5 +169,127 @@ describe('BapsMenu', () => {
       const fixture = await setup();
       expect(prime(fixture).ariaLabel).toBe('Menu');
     });
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [BapsMenu],
+  template: `
+    <baps-menu id="plain" [model]="model" [popup]="false" header="Account menu" />
+    <baps-menu id="projected" [model]="model" [popup]="false">
+      <span bapsMenuHeader class="projected-header">Nilesh Patel</span>
+    </baps-menu>
+    <baps-menu id="none" [model]="model" [popup]="false" />
+  `,
+})
+class HeaderHost {
+  readonly model: BapsMenuModelItem[] = [{ label: 'View profile' }];
+}
+
+describe('BapsMenu header', () => {
+  async function render(): Promise<HTMLElement> {
+    const fixture = TestBed.createComponent(HeaderHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('renders the header string above the role="menu" list', async () => {
+    const el = await render();
+    const start = el.querySelector('#plain .p-menu-start')!;
+    expect(start.querySelector('.baps-menu-header')!.textContent).toBe('Account menu');
+    // Outside the list, so it is not a stray child of role="menu".
+    expect(start.closest('[role="menu"]')).toBeNull();
+  });
+
+  it('projects [bapsMenuHeader] content into the same area', async () => {
+    const el = await render();
+    expect(el.querySelector('#projected .p-menu-start .projected-header')!.textContent).toBe(
+      'Nilesh Patel',
+    );
+  });
+
+  it('leaves the start area empty without a header', async () => {
+    const el = await render();
+    expect(el.querySelector('#none .p-menu-start')!.children.length).toBe(0);
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [BapsMenu],
+  template: `
+    <baps-menu id="rich" [model]="rich" [popup]="false" />
+    <baps-menu id="plainrows" [model]="plain" [popup]="false" />
+    <baps-menu id="search" [model]="grouped" [popup]="false" [filter]="true" filterPlaceholder="Search volunteers" />
+  `,
+})
+class RichHost {
+  readonly rich: BapsMenuModelItem[] = [
+    { label: 'View profile', icon: 'pi pi-user', shortcut: '⌘K P' },
+    { label: 'Google Calendar', imageUrl: 'logo.svg', description: 'Sync sabha dates' },
+    { separator: true },
+    { label: 'Nilesh Patel', avatarUrl: 'np.jpg' },
+  ];
+  readonly plain: BapsMenuModelItem[] = [{ label: 'Settings', icon: 'pi pi-cog' }];
+  readonly grouped: BapsMenuModelItem[] = [
+    { label: 'Mandal', items: [{ label: 'Bal mandal' }, { label: 'Yuvak mandal' }] },
+    { label: 'Seva', items: [{ label: 'Kitchen seva' }, { label: 'Parking seva' }] },
+  ];
+}
+
+describe('BapsMenu Untitled rows', () => {
+  async function render() {
+    const fixture = TestBed.createComponent(RichHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  it('draws shortcut, description, logo and avatar with the kit row template', async () => {
+    const el = (await render()).nativeElement as HTMLElement;
+    const links = el.querySelectorAll('#rich a.p-menu-item-link.baps-menu-row');
+    expect(links.length).toBe(3);
+    expect(links[0].querySelector('kbd.baps-menu-row__shortcut')!.textContent).toBe('⌘K P');
+    expect(links[0].querySelector('.p-menu-item-icon.pi-user')).not.toBeNull();
+    expect(links[1].querySelector('img.baps-menu-row__image')!.getAttribute('alt')).toBe('');
+    expect(links[1].querySelector('.baps-menu-row__description')!.textContent).toBe('Sync sabha dates');
+    expect(links[2].querySelector('img.baps-menu-row__avatar')).not.toBeNull();
+    expect(el.querySelectorAll('#rich [role="separator"]').length).toBe(1);
+  });
+
+  it("keeps PrimeNG's own row when no Untitled field is used", async () => {
+    const el = (await render()).nativeElement as HTMLElement;
+    expect(el.querySelector('#plainrows .baps-menu-row')).toBeNull();
+    expect(el.querySelector('#plainrows .p-menu-item-link')).not.toBeNull();
+  });
+
+  it('filters rows by label and keeps only groups with a match', async () => {
+    const fixture = await render();
+    const el = fixture.nativeElement as HTMLElement;
+    const input = el.querySelector<HTMLInputElement>('#search input[type="search"]')!;
+    expect(input.getAttribute('aria-label')).toBe('Search volunteers');
+    expect(input.closest('[role="menu"]')).toBeNull();
+    input.value = 'SEVA';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const labels = Array.from(el.querySelectorAll('#search .p-menu-item-label')).map((n) => n.textContent?.trim());
+    expect(labels).toEqual(['Kitchen seva', 'Parking seva']);
+    expect(el.querySelectorAll('#search .p-menu-submenu-label').length).toBe(1);
+  });
+});
+
+describe('filterMenuItems', () => {
+  it('drops separators and empty groups', () => {
+    expect(
+      filterMenuItems(
+        [{ label: 'Sabha' }, { separator: true }, { label: 'G', items: [{ label: 'Mandir' }] }],
+        'sab',
+      ),
+    ).toEqual([{ label: 'Sabha' }]);
   });
 });

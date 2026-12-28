@@ -12,6 +12,8 @@ export interface BapsTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaEl
   variant?: BapsInputVariant;
   invalid?: boolean;
   fluid?: boolean;
+  /** Untitled UI textarea grip: drag the field taller (vertical only). */
+  resizable?: boolean;
   ref?: Ref<HTMLTextAreaElement>;
 }
 
@@ -22,6 +24,7 @@ export function BapsTextarea({
   variant = 'outlined',
   invalid = false,
   fluid = false,
+  resizable = false,
   className,
   ref,
   onInput,
@@ -51,6 +54,7 @@ export function BapsTextarea({
         invalid && 'p-invalid',
         fluid && 'p-fluid',
         autoResize && 'p-textarea-auto-resize',
+        resizable && 'baps-textarea-resizable',
         className,
       ]
         .filter(Boolean)

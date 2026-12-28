@@ -39,7 +39,15 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
         class="baps-slider-tooltip"
         [style.left.%]="percent(v)"
         aria-hidden="true"
-        >{{ v }}</span
+        >{{ format(v) }}</span
+      >
+    }
+    @for (v of labelValues; track $index) {
+      <span
+        class="baps-slider-label"
+        [style.left.%]="percent(v)"
+        aria-hidden="true"
+        >{{ format(v) }}</span
       >
     }
   `,
@@ -55,6 +63,10 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
     '[class.baps-slider-has-tooltip]': 'tooltipValues.length > 0',
+    '[class.baps-slider--label-bottom]': "labelValues.length > 0 && labelLayout === 'bottom'",
+    '[class.baps-slider--label-bottom-floating]':
+      "labelValues.length > 0 && labelLayout === 'bottom-floating'",
+    '[class.baps-slider--lg]': "size === 'lg'",
   },
 })
 export class BapsSlider implements ControlValueAccessor {
@@ -72,12 +84,43 @@ export class BapsSlider implements ControlValueAccessor {
   @Input() ariaLabel?: string;
   @Input() ariaLabelledBy?: string;
   @Input() showValueTooltip = false;
+  /**
+   * Value text under each handle, from Untitled UI Slider
+   * (zXcpCj6tGToI8RVYKsSZll 1086:534):
+   * - `bottom`: plain 16px text 8px under the handle (Label=Bottom).
+   * - `bottom-floating`: a small bubble 4px under the handle, its arrow
+   *   pointing up (Label=Bottom floating).
+   * The host reserves the label's height below the track. Horizontal only.
+   * `showValueTooltip` is the bubble above the handle and is unchanged.
+   */
+  @Input() labelLayout?: 'bottom' | 'bottom-floating';
+  /**
+   * Turns a value into the text the tooltip and labels show, e.g.
+   * `(v) => v + '%'`. Unset shows the number. Visual only: screen readers
+   * still hear the number from aria-valuenow.
+   */
+  @Input() valueFormatter?: (value: number) => string;
+  /**
+   * `lg` is Untitled UI's geometry: an 8px track and a 24px white handle with
+   * a 1px accent border. Unset keeps the BAPS slider (MyBKY 4px track and
+   * 18px handle, Sampark 3px track and 20px handle).
+   */
+  @Input() size?: 'md' | 'lg';
 
   value: any = 0;
 
   get tooltipValues(): number[] {
     if (!this.showValueTooltip || this.orientation !== 'horizontal') return [];
     return this.range ? (this.value ?? []) : [this.value ?? this.min];
+  }
+
+  get labelValues(): number[] {
+    if (!this.labelLayout || this.orientation !== 'horizontal') return [];
+    return this.range ? (this.value ?? []) : [this.value ?? this.min];
+  }
+
+  format(value: number): string {
+    return this.valueFormatter ? this.valueFormatter(value) : String(value);
   }
 
   percent(value: number): number {

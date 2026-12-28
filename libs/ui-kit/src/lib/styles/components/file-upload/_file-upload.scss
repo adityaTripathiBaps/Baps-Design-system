@@ -113,3 +113,9 @@ baps-file-upload .baps-file-upload-hint {
 baps-file-upload .baps-file-upload-hint:first-of-type {
   margin-top: var(--space-1);
 }
+
+/* maxFileSize / accept refusal: the constraint hint turns to the error colour
+   (Untitled UI FileUpload "hint turns error"). */
+baps-file-upload .baps-file-upload-hint.baps-file-upload-hint--error {
+  color: var(--input-hint-color-error);
+}

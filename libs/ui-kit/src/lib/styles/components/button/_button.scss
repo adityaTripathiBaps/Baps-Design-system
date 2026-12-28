@@ -554,3 +554,126 @@
 .baps-ds-sampark .baps-button.baps-button--icon-only.baps-button--xl {
   width: var(--button-sampark-height-xl, 2.625rem);
 }
+
+/* ── Untitled UI parity: link gray, destructive ghost and link, dot ────────
+   Untitled "Button" set (zXcpCj6tGToI8RVYKsSZll, 1038:34411). Colours are
+   BAPS tokens; heights, padding and gaps stay the BAPS ones above.
+
+   MyBKY link. The Angular component has always rendered a MyBKY link
+   (PrimeNG's .p-button-link in the preset's primary ink); this file had no
+   rule for it, so the React port could only offer Sampark links. */
+.baps-button--link {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--button-mybky-primary-ghost-text, #5f78b8);
+}
+
+.baps-button--link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+/* "Link gray": Untitled Gray/600, Gray/700 on hover. The brand text aliases
+   flip in dark on their own. :not(:disabled) leaves the disabled ink above
+   in charge. */
+.baps-button.baps-button--link-secondary:not(:disabled) {
+  color: var(--color-mybky-text-secondary, #2b2f32);
+}
+
+.baps-button.baps-button--link-secondary:hover:not(:disabled) {
+  color: var(--color-mybky-text-primary, #181b1d);
+}
+
+.baps-button.baps-sampark.baps-button--link-secondary:not(:disabled),
+.baps-ds-sampark .baps-button.baps-button--link-secondary:not(:disabled) {
+  color: var(--color-sampark-text-secondary, #595656);
+}
+
+.baps-button.baps-sampark.baps-button--link-secondary:hover:not(:disabled),
+.baps-ds-sampark .baps-button.baps-button--link-secondary:hover:not(:disabled) {
+  color: var(--color-sampark-text-primary, #151414);
+}
+
+/* Destructive link and ghost: the error ink, a pale error wash on ghost
+   hover. Untitled Error/700 ink, Error/50 hover. */
+.baps-button.baps-button--link-danger:not(:disabled),
+.baps-button.baps-button--ghost-danger:not(:disabled) {
+  color: var(--color-mybky-error-100, #c32226);
+}
+
+.baps-button.baps-button--ghost-danger {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.baps-button.baps-button--ghost-danger:hover:not(:disabled) {
+  background-color: var(--color-mybky-error-surface, #ffebeb);
+}
+
+.baps-button.baps-sampark.baps-button--link-danger:not(:disabled),
+.baps-ds-sampark .baps-button.baps-button--link-danger:not(:disabled),
+.baps-button.baps-sampark.baps-button--ghost-danger:not(:disabled),
+.baps-ds-sampark .baps-button.baps-button--ghost-danger:not(:disabled) {
+  color: var(--color-sampark-error-100, #cc0005);
+}
+
+.baps-button.baps-sampark.baps-button--ghost-danger:hover:not(:disabled),
+.baps-ds-sampark .baps-button.baps-button--ghost-danger:hover:not(:disabled) {
+  background-color: var(--color-sampark-error-10, #ffefef);
+}
+
+.baps-button.baps-sampark.baps-button--ghost-danger:disabled,
+.baps-ds-sampark .baps-button.baps-button--ghost-danger:disabled {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* Dark: the error ink steps up to its tint, the wash becomes a 16% tint. */
+.baps-dark .baps-button.baps-button--link-danger:not(:disabled),
+.baps-dark .baps-button.baps-button--ghost-danger:not(:disabled) {
+  color: var(--color-mybky-error-tint, #ec9394);
+}
+
+.baps-dark .baps-button.baps-button--ghost-danger:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-mybky-error-80, #e05255), transparent 84%);
+}
+
+.baps-dark .baps-button.baps-sampark.baps-button--link-danger:not(:disabled),
+.baps-dark .baps-ds-sampark .baps-button.baps-button--link-danger:not(:disabled),
+.baps-dark .baps-button.baps-sampark.baps-button--ghost-danger:not(:disabled),
+.baps-dark .baps-ds-sampark .baps-button.baps-button--ghost-danger:not(:disabled) {
+  color: var(--color-sampark-error-40, #f9b9ba);
+}
+
+.baps-dark .baps-button.baps-sampark.baps-button--ghost-danger:hover:not(:disabled),
+.baps-dark .baps-ds-sampark .baps-button.baps-button--ghost-danger:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-sampark-error-60, #f27376), transparent 84%);
+}
+
+/* Untitled "Icon=Dot": a 10px box with an 8px disc (1px inset) before the
+   label, the same at every size. Success colour on outlined, ghost and link
+   buttons; the label's own ink on a filled severity. Mirrors the rule in
+   button.component.ts. */
+.baps-button--dot::before {
+  content: '';
+  flex: none;
+  order: -1;
+  box-sizing: content-box;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 1px;
+  border-radius: 50%;
+  background: var(--color-mybky-success-400, #40bf84);
+}
+
+.baps-button.baps-sampark.baps-button--dot::before,
+.baps-ds-sampark .baps-button.baps-button--dot::before {
+  background: var(--color-sampark-success-60, #17b56c);
+}
+
+.baps-button.baps-button--dot:is(.baps-button--primary, .baps-button--danger, .baps-button--warn):not(.baps-button--outlined, :disabled)::before {
+  background: currentColor;
+}
+
+.baps-button.baps-button--dot:disabled::before {
+  opacity: 0.5;
+}

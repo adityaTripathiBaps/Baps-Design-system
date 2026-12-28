@@ -1145,6 +1145,19 @@ textarea.p-textarea:focus#{$input-enabled}#{$input-valid}:not(
   outline: none !important;
 }
 
+/* Untitled UI textarea size sm: 8px / 12px padding. pSize="small" writes
+   p-textarea-sm (PrimeNG directive) or p-inputtext-sm (React). The default
+   stays the kit's 12px / 16px; nothing else changes with the size. */
+textarea.p-textarea:is(.p-textarea-sm, .p-inputtext-sm) {
+  padding: var(--space-2) var(--space-3) !important;
+}
+
+/* [resizable]: Untitled's drag grip, vertical only so the field keeps its
+   column. Beats the resize: none !important above. */
+textarea.p-textarea.baps-textarea-resizable {
+  resize: vertical !important;
+}
+
 /* ── Textarea — Warning state ──────────────────────────────────────────── */
 textarea.p-textarea.p-inputtext-warning {
   @include input-state(

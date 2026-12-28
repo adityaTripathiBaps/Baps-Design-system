@@ -61,3 +61,11 @@ test('BapsRating disabled ignores clicks', async (t) => {
   assert.match(host.querySelector('.p-rating').className, /p-disabled/);
   assert.deepEqual(seen, []);
 });
+
+test('BapsRating read-only 3.5 fills three and a half stars as one image', () => {
+  const html = renderToStaticMarkup(createElement(BapsRating, { value: 3.5, readOnly: true }));
+  assert.match(html, /class="p-rating p-readonly baps-rating__display" role="img" aria-label="Rated 3.5 out of 5"/);
+  assert.equal(html.match(/p-rating-option-active/g).length, 3);
+  assert.match(html, /baps-rating__partial[^>]*clip-path:inset\(0 50% 0 0\)|clip-path:inset\(0 50% 0 0\)[^>]*baps-rating__partial/);
+  assert.doesNotMatch(html, /type="radio"/);
+});

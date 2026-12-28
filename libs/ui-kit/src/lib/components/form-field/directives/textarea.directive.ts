@@ -12,6 +12,7 @@ import { BapsBrand, injectBapsBrand } from '../../../theme/brand';
   ],
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
+    '[class.baps-textarea-resizable]': 'resizable',
   },
 })
 export class BapsTextarea {
@@ -21,4 +22,10 @@ export class BapsTextarea {
    * root class, so a bare [bapsInputText] there rendered the MyBKY pill).
    */
   @Input() brand: BapsBrand = injectBapsBrand();
+  /**
+   * Untitled UI textarea grip: the reader can drag the field taller. Vertical
+   * only, so the field keeps its column width. Off by default, as the kit
+   * textarea has always been fixed.
+   */
+  @Input() resizable = false;
 }

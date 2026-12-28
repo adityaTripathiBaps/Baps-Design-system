@@ -24,6 +24,10 @@ export interface BapsTooltipProps extends HTMLAttributes<HTMLDivElement> {
   tooltipPosition?: 'top' | 'bottom' | 'left' | 'right';
   /** Where the arrow sits on its edge, as bapsTooltip's tooltipAlign. */
   tooltipAlign?: 'start' | 'center' | 'end';
+  /** false hides the arrow (Untitled Arrow=None), as bapsTooltip's tooltipArrow. */
+  tooltipArrow?: boolean;
+  /** 'light': Untitled's white tooltip for short text, as bapsTooltip's tooltipTheme. */
+  tooltipTheme?: 'dark' | 'light';
   brand?: 'mybky' | 'sampark';
   children: ReactNode;
 }
@@ -63,6 +67,8 @@ export const BapsTooltip = forwardRef<HTMLDivElement, BapsTooltipProps>(
       tooltipLinkLabel,
       tooltipPosition = 'top',
       tooltipAlign = 'center',
+      tooltipArrow = true,
+      tooltipTheme = 'dark',
       brand = 'mybky',
       className,
       id,
@@ -179,6 +185,9 @@ export const BapsTooltip = forwardRef<HTMLDivElement, BapsTooltipProps>(
           isRich && brand === 'sampark' && 'baps-tooltip-sampark',
           brand === 'sampark' && 'baps-sampark',
           tooltipAlign !== 'center' && `baps-tooltip-align-${tooltipAlign}`,
+          !tooltipArrow && 'baps-tooltip-no-arrow',
+          tooltipTheme === 'light' && 'baps-tooltip-light',
+          isRich && content && 'baps-tooltip-rich',
           className
         )}
         style={{ ...nativeProps.style, left: coords.left, top: coords.top, zIndex: 1100 }}

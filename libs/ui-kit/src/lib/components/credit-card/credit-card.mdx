@@ -1,0 +1,137 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as CreditCardStories from './credit-card.stories';
+import { creditCardSnippets } from './credit-card.snippets';
+
+<Meta of={CreditCardStories} />
+
+<PageHeader title="Credit card" copyOf={CreditCardStories.Playground}>
+A picture of a payment card, for saved payment methods and donation checkouts.
+</PageHeader>
+
+<DemoCard title="Credit card example" of={CreditCardStories.Example} snippets={creditCardSnippets.Example} hideCustom />
+
+## Overview
+
+Show it where a donor picks or confirms a saved card: "Annadan Seva, monthly, ₹ 2,100". It is a picture, not a form: it never collects card details. The network mark is a neutral BAPS drawing, not a card-scheme logo.
+
+## Usage
+
+```html
+<baps-credit-card company="BAPS Charities" cardNumber="•••• •••• •••• 2100" cardHolder="Nilesh Patel" cardExpiration="08/29" />
+```
+
+Mask the number yourself. The component prints exactly what it is given.
+
+## Examples
+
+<DemoCard controls title="Playground" of={CreditCardStories.Playground} snippets={creditCardSnippets.Playground} hideCustom />
+
+<DemoCard title="Brand dark" of={CreditCardStories.BrandDark} snippets={creditCardSnippets.BrandDark} hideCustom>
+
+`type="brand-dark"` (the default): the brand primary, from its darkest step to a lighter one.
+
+</DemoCard>
+
+<DemoCard title="Brand light" of={CreditCardStories.BrandLight} snippets={creditCardSnippets.BrandLight} hideCustom>
+
+`type="brand-light"`: the palest brand step, with dark ink.
+
+</DemoCard>
+
+<DemoCard title="Gray dark" of={CreditCardStories.GrayDark} snippets={creditCardSnippets.GrayDark} hideCustom>
+
+`type="gray-dark"`: the brand's darkest neutrals.
+
+</DemoCard>
+
+<DemoCard title="Gray light" of={CreditCardStories.GrayLight} snippets={creditCardSnippets.GrayLight} hideCustom>
+
+`type="gray-light"`: a pale neutral with dark ink.
+
+</DemoCard>
+
+<DemoCard title="Transparent" of={CreditCardStories.Transparent} snippets={creditCardSnippets.Transparent} hideCustom>
+
+`type="transparent"`: a light wash with white text, for a photo or a dark panel. On a light page the text disappears, so only use it over a dark ground.
+
+</DemoCard>
+
+<DemoCard title="Transparent gradient" of={CreditCardStories.TransparentGradient} snippets={creditCardSnippets.TransparentGradient} hideCustom>
+
+`type="transparent-gradient"`: the wash with four soft colour discs behind the top-left corner.
+
+</DemoCard>
+
+<DemoCard title="Transparent strip" of={CreditCardStories.TransparentStrip} snippets={creditCardSnippets.TransparentStrip} hideCustom>
+
+`type="transparent-strip"`: the wash without its grey tint, and a dark band across the bottom half.
+
+</DemoCard>
+
+<DemoCard title="Transparent variants" of={CreditCardStories.TransparentVariants} snippets={creditCardSnippets.TransparentVariants} hideCustom>
+
+The three transparent faces over one backdrop, to compare them.
+
+</DemoCard>
+
+<DemoCard title="Gray strip" of={CreditCardStories.GrayStrip} snippets={creditCardSnippets.GrayStrip} hideCustom>
+
+`type="gray-strip"`: a pale neutral, with the holder, number and mark on a dark band across the bottom half.
+
+</DemoCard>
+
+<DemoCard title="Gradient strip" of={CreditCardStories.GradientStrip} snippets={creditCardSnippets.GradientStrip} hideCustom>
+
+`type="gradient-strip"`: the BAPS accent indigo-to-clay gradient. The company name takes dark ink on this face, because white is 1.75:1 on the light top half (computed from the token values).
+
+</DemoCard>
+
+<DemoCard title="Salmon strip" of={CreditCardStories.SalmonStrip} snippets={creditCardSnippets.SalmonStrip} hideCustom>
+
+`type="salmon-strip"`: the BAPS accent clay, the closest kit colour to Untitled's salmon.
+
+</DemoCard>
+
+<DemoCard title="Gray strip vertical" of={CreditCardStories.GrayStripVertical} snippets={creditCardSnippets.GrayStripVertical} hideCustom>
+
+`type="gray-strip-vertical"`: the dark band runs down the left, stopping 88px from the right edge.
+
+</DemoCard>
+
+<DemoCard title="Gradient strip vertical" of={CreditCardStories.GradientStripVertical} snippets={creditCardSnippets.GradientStripVertical} hideCustom />
+
+<DemoCard title="Salmon strip vertical" of={CreditCardStories.SalmonStripVertical} snippets={creditCardSnippets.SalmonStripVertical} hideCustom />
+
+<DemoCard title="Sizes" of={CreditCardStories.Sizes} snippets={creditCardSnippets.Sizes} hideCustom>
+
+The face is designed at 316 x 190. `width` scales all of it, text included, so every size keeps the proportions: 240, 316 and 400 here.
+
+</DemoCard>
+
+<DemoCard title="Customization" of={CreditCardStories.Customization} snippets={creditCardSnippets.Customization} hideCustom>
+
+Every text field is an input. A long holder name wraps; an empty number keeps its line. `ariaLabel` replaces the generated name.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={CreditCardStories} />
+
+## When not to use
+
+| Need                                | Use                         | Not this          |
+| ----------------------------------- | --------------------------- | ----------------- |
+| Collecting card details             | the payment provider's form | A credit card     |
+| A list of several saved methods     | `baps-checkbox-card` (Payment) | A row of cards |
+| A donation receipt                  | text, with the fund named   | A credit card     |
+
+## Accessibility
+
+- The card is one `role="img"`. Its name is built from the company, number, holder and expiry, so a screen reader hears it once instead of five fragments. Pass `ariaLabel` to replace it.
+- The holder is shown in capitals by CSS only; the name keeps the original case, so it is not spelled out letter by letter.
+- The contactless and network marks are decorative (`aria-hidden`).
+- Computed from the token values: white text is 5.57:1 or better on the brand-dark, gray-dark and strip bands; dark ink is 5.87:1 or better on the light faces. Two known gaps, kept from Untitled: on the vertical strips the expiry date runs past the band onto the light face, and the transparent faces depend on what is behind them, so use those over a dark ground.
+
+<PageNav />

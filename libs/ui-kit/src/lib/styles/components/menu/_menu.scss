@@ -13,6 +13,7 @@
 // a plain PrimeNG p-menu elsewhere on the page is left alone.
 
 @use '../../components/overlay-list/overlay-list';
+@use 'menu-row';
 
 /* ── Panel container ─────────────────────────────────────────────────── */
 
@@ -112,4 +113,175 @@
   --baps-menu-bg: var(--color-sampark-dark-surface-card, #2c2c2a);
   --baps-menu-border: var(--color-sampark-dark-border-divider, #4a4947);
   --baps-menu-text: var(--color-sampark-dark-text-primary, #f8f7f7);
+}
+
+/* ── List header ─────────────────────────────────────────────────────────
+   Untitled UI "_Dropdown list header" (zXcpCj6tGToI8RVYKsSZll 1050:40224):
+   Type=Header is a 14/20 semibold heading; Type=Avatar group is an avatar
+   label group (md). Both sit in 12px / 16px padding above a hairline.
+   PrimeNG's start area is always rendered by baps-menu, so the padding and
+   the line key off it having content. */
+
+.baps-menu-panel {
+  --baps-menu-header-text: var(--color-mybky-text-secondary, #2b2f32);
+}
+
+:is(.baps-ds-sampark, .baps-menu-sampark).baps-menu-panel,
+.baps-ds-sampark .baps-menu-panel {
+  --baps-menu-header-text: var(--color-sampark-text-primary, #151414);
+  /* The Sampark select overlays' thumb (_select-sampark.scss §12). */
+  --baps-menu-scrollbar: var(--color-sampark-border-default, #e1e0e0);
+}
+
+.baps-menu-panel .p-menu-start:has(> *) {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--baps-menu-border);
+}
+
+.baps-menu-panel .baps-menu-header {
+  color: var(--baps-menu-header-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  /* 20px on 14px: the spacing step of the same value. */
+  line-height: var(--space-5);
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────
+   A height-capped menu scrolls; same thin bar as the select overlays. */
+
+.baps-menu-panel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--baps-menu-scrollbar, var(--baps-menu-border)) transparent;
+}
+
+.baps-menu-panel ::-webkit-scrollbar,
+.baps-menu-panel::-webkit-scrollbar {
+  width: var(--space-1-5, 0.375rem);
+}
+
+.baps-menu-panel ::-webkit-scrollbar-thumb,
+.baps-menu-panel::-webkit-scrollbar-thumb {
+  background: var(--baps-menu-scrollbar, var(--baps-menu-border));
+  border-radius: var(--radius-mybky-pill, 99px);
+}
+
+/* ── Search field (`filter`) ─────────────────────────────────────────────
+   Untitled "Search" dropdown: a kit input above the list with a leading
+   20px search icon 14px from the field's edge (Untitled input sm). The
+   input keeps the kit's own height, border, radius and focus ring; only
+   its inline-start padding makes room, by the kit icon field's 2.5rem. */
+
+.baps-menu-panel {
+  --baps-menu-search-icon: var(--color-mybky-text-muted, #6f777d);
+}
+
+:is(.baps-ds-sampark, .baps-menu-sampark).baps-menu-panel,
+.baps-ds-sampark .baps-menu-panel {
+  --baps-menu-search-icon: var(--color-sampark-text-muted, #595656);
+}
+
+.baps-menu-panel .baps-menu-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.baps-menu-panel .baps-menu-search__icon {
+  position: absolute;
+  inset-inline-start: var(--space-3-5);
+  width: var(--space-5);
+  height: var(--space-5);
+  color: var(--baps-menu-search-icon);
+  pointer-events: none;
+}
+
+/* The kit input pins its padding with !important in both brands
+   (_input.scss step 2, _input-sampark.scss); a left icon field reserves
+   2.5rem the same way (§8c). Same value here, at (0,3,0). */
+.baps-menu-panel .baps-menu-search__input.p-inputtext {
+  width: 100%;
+  padding-inline-start: var(--space-10) !important;
+}
+
+/* A header above the field keeps its gap. */
+.baps-menu-panel .baps-menu-header + .baps-menu-search {
+  margin-top: var(--space-2);
+}
+
+/* ── Account triggers ────────────────────────────────────────────────────
+   Untitled dropdown triggers "Account button", "Account card" and
+   "Account breadcrumb": a native button around a baps-avatar-label-group
+   and a chevron. The avatar draws its own focus ring inside a focused
+   button (_avatar.scss); the card draws a ring of its own. Card sizes
+   follow the label group's size; the card padding is one 12px step. */
+
+.baps-menu-account {
+  --baps-menu-account-border: var(--color-mybky-border-default, #e4ecf1);
+  --baps-menu-account-bg: var(--color-mybky-surface-card, #ffffff);
+  --baps-menu-account-hover: var(--color-mybky-blue-50, #eef0f8);
+  --baps-menu-account-muted: var(--color-mybky-text-muted, #6f777d);
+  --baps-menu-account-accent: var(--color-mybky-primary-default, #5f78b8);
+  --baps-menu-account-radius: var(--radius-mybky-md, 0.5rem);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--baps-menu-account-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.baps-ds-sampark .baps-menu-account,
+.baps-menu-account.baps-sampark {
+  --baps-menu-account-border: var(--color-sampark-border-default, #e1e0e0);
+  --baps-menu-account-bg: var(--color-sampark-surface-card, #ffffff);
+  --baps-menu-account-hover: var(--overlay-list-sampark-hover-background, #f6f5f5);
+  --baps-menu-account-muted: var(--color-sampark-text-muted, #595656);
+  --baps-menu-account-accent: var(--color-sampark-primary-default, #c96868);
+  --baps-menu-account-radius: var(--radius-sampark-default, 0.25rem);
+}
+
+/* Text, surface and border aliases flip on their own; the primitives do not. */
+.baps-dark .baps-menu-account {
+  --baps-menu-account-hover: var(--color-mybky-dark-surface-hover, #3d4144);
+  --baps-menu-account-accent: var(--color-mybky-dark-primary-default, #9fadd9);
+}
+
+.baps-menu-account__chevron {
+  flex: none;
+  color: var(--baps-menu-account-muted);
+}
+
+.baps-menu-account--card {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  border: 1px solid var(--baps-menu-account-border);
+  background: var(--baps-menu-account-bg);
+}
+
+.baps-menu-account--card .baps-menu-account__chevron {
+  margin-inline-start: auto;
+}
+
+.baps-menu-account--card:hover {
+  background: var(--baps-menu-account-hover);
+}
+
+.baps-menu-account--card:focus-visible {
+  outline: var(--space-0-5) solid var(--baps-menu-account-accent);
+  outline-offset: var(--space-0-5);
+}
+
+.baps-menu-account:not(.baps-menu-account--card):focus-visible {
+  outline: none;
 }

@@ -293,6 +293,42 @@ export const IconOnly: Story = {
 };
 
 /**
+ * Untitled UI "Icon=Dot" (zXcpCj6tGToI8RVYKsSZll, 1038:34411): a status dot
+ * before the label. Success colour on outlined, ghost and link buttons; the
+ * label's own ink on a filled one.
+ */
+export const Dot: Story = {
+  render: () => ({
+    template: `
+      <div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <baps-button label="Live now" [dot]="true" />
+        <baps-button label="Live now" severity="secondary" [outlined]="true" [dot]="true" />
+        <baps-button label="Live now" severity="secondary" [text]="true" [dot]="true" />
+        <baps-button label="Live now" size="small" severity="secondary" [outlined]="true" [dot]="true" />
+        <baps-button label="Live now" size="xlarge" severity="secondary" [outlined]="true" [dot]="true" />
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Untitled "Link color", "Link gray" and the destructive link:
+ * [link]="true" with severity primary, secondary or danger.
+ */
+export const Links: Story = {
+  render: () => ({
+    template: `
+      <div style="display:flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+        <baps-button label="View schedule" [link]="true" />
+        <baps-button label="Skip for now" severity="secondary" [link]="true" />
+        <baps-button label="Remove volunteer" severity="danger" [link]="true" />
+        <baps-button label="Skip for now" severity="secondary" [link]="true" [disabled]="true" />
+      </div>
+    `,
+  }),
+};
+
+/**
  * Sampark Portal button set — Figma node 13197:91897
  * (https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/🟢-Sampark-Portal?node-id=13197-91897).
  * Flat visual language: 4px radius, flat #c96868 primary fill (no gradient),

@@ -286,6 +286,51 @@ describe('BapsSlider', () => {
     });
   });
 
+  describe('value labels, formatter and lg size (Untitled UI 1086:534)', () => {
+    it('renders a formatted bottom label per handle and the layout class', async () => {
+      const fixture = TestBed.createComponent(BapsSlider);
+      const component = fixture.componentInstance;
+      component.labelLayout = 'bottom-floating';
+      component.valueFormatter = (v) => `${v}%`;
+      component.range = true;
+      component.value = [25, 50];
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      const labels = [...host.querySelectorAll<HTMLElement>('.baps-slider-label')];
+      expect(labels.map((l) => l.textContent!.trim())).toEqual(['25%', '50%']);
+      expect(labels[0].style.left).toBe('25%');
+      expect(labels[0].getAttribute('aria-hidden')).toBe('true');
+      expect(host.classList).toContain('baps-slider--label-bottom-floating');
+      expect(host.classList).not.toContain('baps-slider--label-bottom');
+    });
+
+    it('formats the existing tooltip too, and shows the number without a formatter', () => {
+      const component = TestBed.createComponent(BapsSlider).componentInstance;
+      expect(component.format(40)).toBe('40');
+      component.valueFormatter = (v) => `${v} hours`;
+      expect(component.format(40)).toBe('40 hours');
+    });
+
+    it('draws no labels on a vertical slider', () => {
+      const component = TestBed.createComponent(BapsSlider).componentInstance;
+      component.labelLayout = 'bottom';
+      component.orientation = 'vertical';
+      expect(component.labelValues).toEqual([]);
+    });
+
+    it('adds baps-slider--lg only when size is lg, so the default geometry is untouched', async () => {
+      const fixture = TestBed.createComponent(BapsSlider);
+      const host = fixture.nativeElement as HTMLElement;
+      fixture.detectChanges();
+      expect(host.classList).not.toContain('baps-slider--lg');
+      fixture.componentInstance.size = 'lg';
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      expect(host.classList).toContain('baps-slider--lg');
+    });
+  });
+
   describe('brand host class (§40 — both brands)', () => {
     it('is absent for mybky and present for sampark', async () => {
       const fixture = await setup();

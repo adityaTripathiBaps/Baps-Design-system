@@ -69,6 +69,43 @@ export type { SnippetSet };
 
 const SETUP = setupFor('internal-navbar');
 
+/* ── Untitled sidebar use cases (Simple … MobileDrawer) ─────────────────── */
+
+const SIDEBAR_PHOTO = 'https://primefaces.org/cdn/primeng/images/demo/avatar/asiyajavayant.png';
+
+const SIMPLE_ITEMS_TS = `[
+  { label: 'Home', iconName: 'home' },
+  { label: 'Sabha', iconName: 'calendar' },
+  { label: 'Seva', iconName: 'hand-heart' },
+  { label: 'Volunteers', iconName: 'users-2' },
+  { label: 'Reports', iconName: 'bar-chart' },
+  { label: 'Settings', iconName: 'settings' },
+]`;
+
+/** React + Next for one sidebar story: `names` imported, `body` returned, `state` above it. */
+const sidebarSet = (name: string, names: string, body: string, state: string, items: string, primeng: string): SnippetSet => {
+  const src = `${setupFor('internal-navbar', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { ${names} } from '@org/ui-kit-react';
+
+const items = ${items};
+
+export function ${name}() {
+  ${state}
+  return (
+${body}
+  );
+}`;
+  return {
+    react: src,
+    next: `'use client';\n\n${src.replace(`export function ${name}()`, `export default function ${name}()`)}`,
+    primeng,
+    interactive: true,
+  };
+};
+
+
 export const internalNavbarSnippets: Record<string, SnippetSet> = {
   // Nesting is not a mode you switch on: it activates because some item has
   // `children`. That one fact changes every row, including the flat ones —
@@ -609,4 +646,203 @@ export default function FlyoutRail() {
   );
 }`,
   },
+  Simple: sidebarSet(
+    'SimpleSidebar',
+    'BapsInternalNavbar',
+    `    <BapsInternalNavbar items={items} activeItem={active} onItemClick={(item) => setActive(item.label)} />`,
+    `const [active, setActive] = useState('Sabha');`,
+    SIMPLE_ITEMS_TS,
+    `<baps-internal-navbar [items]="items" activeItem="Sabha" (itemClick)="onNav($event)" />
+
+<!-- items: InternalNavItem[] = ${SIMPLE_ITEMS_TS} -->`,
+  ),
+  SectionDividers: sidebarSet(
+    'DividedSidebar',
+    'BapsInternalNavbar',
+    `    <BapsInternalNavbar items={items} activeItem={active} onItemClick={(item) => setActive(item.label)} />`,
+    `const [active, setActive] = useState('Home');`,
+    `[
+  { label: 'Home', iconName: 'home' },
+  { label: 'Sabha', iconName: 'calendar' },
+  { label: 'Seva', iconName: 'hand-heart' },
+  { separator: true, label: 'sep-1' },
+  { label: 'Volunteers', iconName: 'users-2' },
+  { label: 'Reports', iconName: 'bar-chart' },
+  { separator: true, label: 'sep-2' },
+  { label: 'Settings', iconName: 'settings' },
+  { label: 'Help', iconName: 'help' },
+]`,
+    `<baps-internal-navbar [items]="items" activeItem="Home" (itemClick)="onNav($event)" />
+
+<!-- A divider is a row: { separator: true, label: 'sep-1' } -->`,
+  ),
+  Subheadings: sidebarSet(
+    'GroupedSidebar',
+    'BapsInternalNavbar',
+    `    <BapsInternalNavbar items={items} activeItem={active} onItemClick={(item) => setActive(item.label)} />`,
+    `const [active, setActive] = useState('Rota');`,
+    `[
+  { label: 'Mandir', heading: true },
+  { label: 'Home', iconName: 'home' },
+  { label: 'Sabha', iconName: 'calendar' },
+  { label: 'Events', iconName: 'confetti' },
+  { label: 'Seva', heading: true },
+  { label: 'Volunteers', iconName: 'users-2', badge: 4 },
+  { label: 'Rota', iconName: 'clipboard-list' },
+  { label: 'Account', heading: true },
+  { label: 'Settings', iconName: 'settings' },
+]`,
+    `<baps-internal-navbar [items]="items" activeItem="Rota" (itemClick)="onNav($event)" />
+
+<!-- A subheading is a row: { label: 'Seva', heading: true } -->`,
+  ),
+  Badges: sidebarSet(
+    'CountsSidebar',
+    'BapsInternalNavbar',
+    `    <BapsInternalNavbar items={items} activeItem={active} onItemClick={(item) => setActive(item.label)} />`,
+    `const [active, setActive] = useState('Registrations');`,
+    `[
+  { label: 'Home', iconName: 'home' },
+  { label: 'Registrations', iconName: 'clipboard-list', badge: 12 },
+  { label: 'Messages', iconName: 'chat', badge: 3 },
+  { label: 'Volunteers', iconName: 'users-2' },
+]`,
+    `<baps-internal-navbar [items]="items" activeItem="Registrations" (itemClick)="onNav($event)" />
+
+<!-- A count is item.badge: { label: 'Messages', iconName: 'chat', badge: 3 } -->`,
+  ),
+  Slim: sidebarSet(
+    'SlimSidebar',
+    'BapsInternalNavbar',
+    `    <BapsInternalNavbar items={items} activeItem={active} collapsed tooltips onItemClick={(item) => setActive(item.label)} />`,
+    `const [active, setActive] = useState('Seva');`,
+    SIMPLE_ITEMS_TS,
+    `<baps-internal-navbar [items]="items" activeItem="Seva" [collapsed]="true" [tooltips]="true" (itemClick)="onNav($event)" />`,
+  ),
+  DualTier: sidebarSet(
+    'DualTierSidebar',
+    'BapsInternalNavbar',
+    `    <div style={{ display: 'flex', height: '24rem' }}>
+      <BapsInternalNavbar
+        ariaLabel="Sections"
+        items={items}
+        activeItem={section}
+        collapsed
+        tooltips
+        onItemClick={(item) => {
+          setSection(item.label);
+          setPage(panels[item.label][0].label);
+        }}
+      />
+      <BapsInternalNavbar
+        ariaLabel={section + ' pages'}
+        title={section}
+        items={panels[section]}
+        activeItem={page}
+        onItemClick={(item) => setPage(item.label)}
+      />
+    </div>`,
+    `const panels = {
+    Sabha: [{ label: 'This week' }, { label: 'Attendance' }, { label: 'Speakers' }],
+    Seva: [{ label: 'Rota' }, { label: 'Volunteers', badge: 4 }, { label: 'Hours' }],
+    Reports: [{ label: 'Monthly' }, { label: 'Annual' }],
+  };
+  const [section, setSection] = useState('Seva');
+  const [page, setPage] = useState('Rota');`,
+    `[
+  { label: 'Sabha', iconName: 'calendar' },
+  { label: 'Seva', iconName: 'hand-heart' },
+  { label: 'Reports', iconName: 'bar-chart' },
+]`,
+    `<div style="display:flex; height:24rem">
+  <baps-internal-navbar ariaLabel="Sections" [items]="rail" [activeItem]="section" [collapsed]="true" [tooltips]="true"
+    (itemClick)="section = $event.label; page = panels[$event.label][0].label" />
+  <baps-internal-navbar [ariaLabel]="section + ' pages'" [title]="section" [items]="panels[section]" [activeItem]="page"
+    (itemClick)="page = $event.label" />
+</div>`,
+  ),
+  AccountFooter: sidebarSet(
+    'AccountSidebar',
+    'BapsAvatarLabelGroup, BapsInternalNavbar, BapsSidebarCard, BapsUtilityButton',
+    `    <BapsInternalNavbar items={items} activeItem={active} onItemClick={(item) => setActive(item.label)}>
+      <BapsSidebarCard layout="row" tone="outline" actions={<BapsUtilityButton icon="logout" tooltip="Sign out" />}>
+        <BapsAvatarLabelGroup size="sm" name="Nilesh Patel" supportingText="nilesh@example.org" image="${SIDEBAR_PHOTO}" />
+      </BapsSidebarCard>
+    </BapsInternalNavbar>`,
+    `const [active, setActive] = useState('Home');`,
+    SIMPLE_ITEMS_TS,
+    `<baps-internal-navbar [items]="items" activeItem="Home" (itemClick)="onNav($event)">
+  <baps-sidebar-card layout="row" tone="outline">
+    <baps-avatar-label-group size="sm" name="Nilesh Patel" supportingText="nilesh@example.org" image="${SIDEBAR_PHOTO}" />
+    <baps-utility-button bapsSidebarCardActions icon="logout" tooltip="Sign out" (click)="signOut()" />
+  </baps-sidebar-card>
+</baps-internal-navbar>`,
+  ),
+  FeaturedCardFooter: sidebarSet(
+    'FeaturedCardSidebar',
+    'BapsAvatarLabelGroup, BapsButton, BapsInternalNavbar, BapsSidebarCard, BapsUtilityButton',
+    `    <BapsInternalNavbar items={items} activeItem={active} onItemClick={(item) => setActive(item.label)}>
+      <div style={{ display: 'grid', gap: 'var(--space-3)' }}>
+        {show && (
+          <BapsSidebarCard
+            heading="Seva hours used"
+            text="Your team has used 80% of this month's volunteer hours."
+            progress={80}
+            onDismiss={() => setShow(false)}
+            actions={<>
+              <BapsButton variant="link" severity="secondary" label="Dismiss" onClick={() => setShow(false)} />
+              <BapsButton variant="link" label="View report" />
+            </>}
+          />
+        )}
+        <BapsSidebarCard layout="row" tone="outline" actions={<BapsUtilityButton icon="logout" tooltip="Sign out" />}>
+          <BapsAvatarLabelGroup size="sm" name="Nilesh Patel" supportingText="nilesh@example.org" image="${SIDEBAR_PHOTO}" />
+        </BapsSidebarCard>
+      </div>
+    </BapsInternalNavbar>`,
+    `const [active, setActive] = useState('Volunteers');
+  const [show, setShow] = useState(true);`,
+    SIMPLE_ITEMS_TS,
+    `<baps-internal-navbar [items]="items" activeItem="Volunteers" (itemClick)="onNav($event)">
+  <div style="display:grid; gap:var(--space-3)">
+    @if (showUsage) {
+      <baps-sidebar-card heading="Seva hours used" text="Your team has used 80% of this month's volunteer hours." [progress]="80" [dismissible]="true" (dismissed)="showUsage = false">
+        <div bapsSidebarCardActions>
+          <baps-button [link]="true" severity="secondary" label="Dismiss" (click)="showUsage = false" />
+          <baps-button [link]="true" label="View report" />
+        </div>
+      </baps-sidebar-card>
+    }
+    <baps-sidebar-card layout="row" tone="outline">
+      <baps-avatar-label-group size="sm" name="Nilesh Patel" supportingText="nilesh@example.org" image="${SIDEBAR_PHOTO}" />
+      <baps-utility-button bapsSidebarCardActions icon="logout" tooltip="Sign out" (click)="signOut()" />
+    </baps-sidebar-card>
+  </div>
+</baps-internal-navbar>`,
+  ),
+  MobileDrawer: sidebarSet(
+    'MobileSidebar',
+    'BapsButton, BapsDrawer, BapsInternalNavbar',
+    `    <>
+      <BapsButton label="Open menu" icon="hamburger-menu" severity="secondary" outlined onClick={() => setOpen(true)} />
+      <BapsDrawer header="Menu" position="left" visible={open} onVisibleChange={setOpen}>
+        <BapsInternalNavbar
+          items={items}
+          activeItem={page}
+          drawer
+          onItemClick={(item) => {
+            setPage(item.label);
+            setOpen(false);
+          }}
+        />
+      </BapsDrawer>
+    </>`,
+    `const [open, setOpen] = useState(false);
+  const [page, setPage] = useState('Home');`,
+    SIMPLE_ITEMS_TS,
+    `<baps-button label="Open menu" icon="hamburger-menu" severity="secondary" [outlined]="true" (click)="menuOpen = true" />
+<baps-drawer header="Menu" position="left" width="18rem" [(visible)]="menuOpen">
+  <baps-internal-navbar [items]="items" [activeItem]="page" [drawer]="true" (itemClick)="page = $event.label; menuOpen = false" />
+</baps-drawer>`,
+  ),
 };

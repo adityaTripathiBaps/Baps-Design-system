@@ -1,10 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata } from '@storybook/angular';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { action } from '@storybook/addon-actions';
 import {
   BapsInternalNavbar,
   InternalNavItem,
 } from './internal-navbar.component';
+import { BapsAvatarLabelGroup } from '../avatar-label-group/avatar-label-group.component';
+import { BapsButton } from '../button/button.component';
+import { BapsDrawer } from '../drawer/drawer.component';
+import { BapsSidebarCard } from '../sidebar-card/sidebar-card.component';
+import { BapsUtilityButton } from '../utility-button/utility-button.component';
 
 const meta: Meta<BapsInternalNavbar> = {
   title: 'Components/Organisms/Internal Navbar',
@@ -192,6 +198,187 @@ export const Nested: StoryObj<BapsInternalNavbar> = {
     template: `
       <baps-internal-navbar [items]="items" activeItem="Dashboard" title="Navigation">
       </baps-internal-navbar>
+    `,
+  }),
+};
+
+/* ══════════════════════════════════════════════════════════════════════
+   Untitled UI "Sidebar navigations": the use cases, composed from this
+   component, baps-sidebar-card, baps-drawer and kit atoms. No story pins
+   a brand; the toolbar drives it.
+   ══════════════════════════════════════════════════════════════════════ */
+
+const SIMPLE_ITEMS: InternalNavItem[] = [
+  { label: 'Home', iconName: 'home' },
+  { label: 'Sabha', iconName: 'calendar' },
+  { label: 'Seva', iconName: 'hand-heart' },
+  { label: 'Volunteers', iconName: 'users-2' },
+  { label: 'Reports', iconName: 'bar-chart' },
+  { label: 'Settings', iconName: 'settings' },
+];
+
+const sidebarModules = moduleMetadata({
+  imports: [BapsInternalNavbar, BapsSidebarCard, BapsAvatarLabelGroup, BapsUtilityButton, BapsButton, BapsDrawer],
+});
+
+const SIDEBAR_PHOTO = 'https://primefaces.org/cdn/primeng/images/demo/avatar/asiyajavayant.png';
+
+/** Simple: one list of destinations, the current page marked. */
+export const Simple: StoryObj<BapsInternalNavbar> = {
+  render: () => ({
+    props: { items: SIMPLE_ITEMS, onItemClick: action('itemClick') },
+    template: `<div style="height:28rem"><baps-internal-navbar [items]="items" activeItem="Sabha" (itemClick)="onItemClick($event)" /></div>`,
+  }),
+};
+
+/** Section dividers: { separator: true } rows split the list into groups. */
+export const SectionDividers: StoryObj<BapsInternalNavbar> = {
+  render: () => ({
+    props: {
+      items: [
+        { label: 'Home', iconName: 'home' },
+        { label: 'Sabha', iconName: 'calendar' },
+        { label: 'Seva', iconName: 'hand-heart' },
+        { separator: true, label: 'sep-1' },
+        { label: 'Volunteers', iconName: 'users-2' },
+        { label: 'Reports', iconName: 'bar-chart' },
+        { separator: true, label: 'sep-2' },
+        { label: 'Settings', iconName: 'settings' },
+        { label: 'Help', iconName: 'help' },
+      ] as InternalNavItem[],
+    },
+    template: `<div style="height:28rem"><baps-internal-navbar [items]="items" activeItem="Home" /></div>`,
+  }),
+};
+
+/** Subheadings: { heading: true } rows name each group. They are text, not buttons. */
+export const Subheadings: StoryObj<BapsInternalNavbar> = {
+  render: () => ({
+    props: {
+      items: [
+        { label: 'Mandir', heading: true },
+        { label: 'Home', iconName: 'home' },
+        { label: 'Sabha', iconName: 'calendar' },
+        { label: 'Events', iconName: 'confetti' },
+        { label: 'Seva', heading: true },
+        { label: 'Volunteers', iconName: 'users-2', badge: 4 },
+        { label: 'Rota', iconName: 'clipboard-list' },
+        { label: 'Account', heading: true },
+        { label: 'Settings', iconName: 'settings' },
+      ] as InternalNavItem[],
+    },
+    template: `<div style="height:30rem"><baps-internal-navbar [items]="items" activeItem="Rota" /></div>`,
+  }),
+};
+
+/** Badges: a count on an item, e.g. registrations waiting for review. */
+export const Badges: StoryObj<BapsInternalNavbar> = {
+  render: () => ({
+    props: {
+      items: [
+        { label: 'Home', iconName: 'home' },
+        { label: 'Registrations', iconName: 'clipboard-list', badge: 12 },
+        { label: 'Messages', iconName: 'chat', badge: 3 },
+        { label: 'Volunteers', iconName: 'users-2' },
+      ] as InternalNavItem[],
+    },
+    template: `<div style="height:20rem"><baps-internal-navbar [items]="items" activeItem="Registrations" /></div>`,
+  }),
+};
+
+/** Slim: [collapsed]="true" with [tooltips]="true", icons only; hover or focus an icon to read its label. */
+export const Slim: StoryObj<BapsInternalNavbar> = {
+  render: () => ({
+    props: { items: SIMPLE_ITEMS },
+    template: `<div style="height:24rem"><baps-internal-navbar [items]="items" activeItem="Seva" [collapsed]="true" [tooltips]="true" /></div>`,
+  }),
+};
+
+/** Dual-tier: an icon rail picks the section; a panel beside it lists that section's pages. */
+export const DualTier: StoryObj<BapsInternalNavbar> = {
+  decorators: [sidebarModules],
+  render: () => ({
+    props: {
+      rail: [
+        { label: 'Sabha', iconName: 'calendar' },
+        { label: 'Seva', iconName: 'hand-heart' },
+        { label: 'Reports', iconName: 'bar-chart' },
+      ] as InternalNavItem[],
+      panels: {
+        Sabha: [{ label: 'This week' }, { label: 'Attendance' }, { label: 'Speakers' }],
+        Seva: [{ label: 'Rota' }, { label: 'Volunteers', badge: 4 }, { label: 'Hours' }],
+        Reports: [{ label: 'Monthly' }, { label: 'Annual' }],
+      } as Record<string, InternalNavItem[]>,
+      section: 'Seva',
+      page: 'Rota',
+    },
+    template: `
+      <div style="display:flex; height:24rem">
+        <baps-internal-navbar ariaLabel="Sections" [items]="rail" [activeItem]="section" [collapsed]="true" [tooltips]="true"
+          (itemClick)="section = $event.label; page = panels[$event.label][0].label" />
+        <baps-internal-navbar [ariaLabel]="section + ' pages'" [title]="section" [items]="panels[section]" [activeItem]="page"
+          (itemClick)="page = $event.label" />
+      </div>
+    `,
+  }),
+};
+
+/** Account card footer: the signed-in person and sign out, in the footer slot. */
+export const AccountFooter: StoryObj<BapsInternalNavbar> = {
+  decorators: [sidebarModules],
+  render: () => ({
+    props: { items: SIMPLE_ITEMS },
+    template: `
+      <div style="height:30rem">
+        <baps-internal-navbar [items]="items" activeItem="Home">
+          <baps-sidebar-card layout="row" tone="outline">
+            <baps-avatar-label-group size="sm" name="Nilesh Patel" supportingText="nilesh@example.org" image="${SIDEBAR_PHOTO}" />
+            <baps-utility-button bapsSidebarCardActions icon="logout" tooltip="Sign out" />
+          </baps-sidebar-card>
+        </baps-internal-navbar>
+      </div>
+    `,
+  }),
+};
+
+/** Featured card footer: a baps-sidebar-card above the account card. Every card kind is on the Sidebar card page. */
+export const FeaturedCardFooter: StoryObj<BapsInternalNavbar> = {
+  decorators: [sidebarModules],
+  render: () => ({
+    props: { items: SIMPLE_ITEMS, show: true },
+    template: `
+      <div style="height:36rem">
+        <baps-internal-navbar [items]="items" activeItem="Volunteers">
+          <div style="display:grid; gap:var(--space-3)">
+            @if (show) {
+              <baps-sidebar-card heading="Seva hours used" text="Your team has used 80% of this month's volunteer hours." [progress]="80" [dismissible]="true" (dismissed)="show = false">
+                <div bapsSidebarCardActions>
+                  <baps-button [link]="true" severity="secondary" label="Dismiss" (click)="show = false" />
+                  <baps-button [link]="true" label="View report" />
+                </div>
+              </baps-sidebar-card>
+            }
+            <baps-sidebar-card layout="row" tone="outline">
+              <baps-avatar-label-group size="sm" name="Nilesh Patel" supportingText="nilesh@example.org" image="${SIDEBAR_PHOTO}" />
+              <baps-utility-button bapsSidebarCardActions icon="logout" tooltip="Sign out" />
+            </baps-sidebar-card>
+          </div>
+        </baps-internal-navbar>
+      </div>
+    `,
+  }),
+};
+
+/** Mobile: the same rail inside a left baps-drawer, opened from a menu button. [drawer]="true" keeps its labels on a phone. */
+export const MobileDrawer: StoryObj<BapsInternalNavbar> = {
+  decorators: [sidebarModules],
+  render: () => ({
+    props: { items: SIMPLE_ITEMS, open: false, page: 'Home' },
+    template: `
+      <baps-button label="Open menu" icon="hamburger-menu" severity="secondary" [outlined]="true" (click)="open = true" />
+      <baps-drawer header="Menu" position="left" width="18rem" [(visible)]="open">
+        <baps-internal-navbar [items]="items" [activeItem]="page" [drawer]="true" (itemClick)="page = $event.label; open = false" />
+      </baps-drawer>
     `,
   }),
 };

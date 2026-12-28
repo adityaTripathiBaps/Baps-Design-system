@@ -100,7 +100,7 @@ export class BapsAvatarGroup {
    * The legacy PrimeNG names ('normal' | 'large' | 'xlarge') are accepted for
    * symmetry with baps-avatar and mapped onto the Figma steps.
    */
-  @Input() size: BapsAvatarSize = 'm';
+  @Input() size: Exclude<BapsAvatarSize, 'profile-md' | 'profile-lg'> = 'm';
 
   /**
    * Host-class only. Group chrome is identical across brands — what differs is

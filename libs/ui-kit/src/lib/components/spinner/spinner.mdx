@@ -28,6 +28,24 @@ A loading indicator, indeterminate or determinate. `baps-spinner` wraps PrimeNGâ
 
 <DemoCard title="Indeterminate" of={SpinnerStories.Indeterminate} controls snippets={spinnerSnippets.Indeterminate} />
 
+<DemoCard title="Types" of={SpinnerStories.Types} snippets={spinnerSnippets.Types} hideCustom>
+
+Untitled's three loading indicators. `type="line-simple"` (default) is the arc over a track, `type="line-spinner"` a longer arc with no track, `type="dot-circle"` a ring of dots fading from the head. Each only rotates, and stops under reduced motion. `type` applies only while there is no `value`.
+
+</DemoCard>
+
+<DemoCard title="Untitled sizes" of={SpinnerStories.UntitledSizes} snippets={spinnerSnippets.UntitledSizes} hideCustom>
+
+`size="sm"` 32, `"md"` 48, `"lg"` 56 and `"xl"` 64px. `small` (24) and `large` (32, the default) are unchanged.
+
+</DemoCard>
+
+<DemoCard title="With label" of={SpinnerStories.WithLabel} snippets={spinnerSnippets.WithLabel} hideCustom>
+
+`label` puts text under the ring: 14px at sm and md, 18px at lg and xl. It is also the accessible name, so the screen-reader announcement matches what is on screen.
+
+</DemoCard>
+
 <DemoCard title="Determinate" of={SpinnerStories.Determinate} snippets={spinnerSnippets.Determinate} />
 
 <DemoCard title="Determinate Steps" of={SpinnerStories.DeterminateSteps} snippets={spinnerSnippets.DeterminateSteps} />
@@ -56,6 +74,7 @@ Inputs, outputs and their types, read from the component's own source.
 
 ### Screen Reader
 
+- An indeterminate spinner is itself the `role="status"` wrapper Untitled asks for: the host carries the role and the accessible name (`label`, else `ariaLabel`). Do not wrap it in a second `role="status"` or `aria-live` region, or the name is announced twice. A determinate spinner is `role="progressbar"` instead.
 - A spinner takes no focus. It must be announced by the region it is loading, not by itself â€” put `aria-busy` on that region.
 - `ariaLabel` should say what is loading, not that something is: "Loading projects", not "Loading".
 - A determinate spinner announces its `value`; an indeterminate one cannot say how long is left, so do not imply it can.

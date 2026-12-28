@@ -69,6 +69,28 @@ describe('BapsFeaturedIcon', () => {
     expect(icon.style.getPropertyValue('--baps-icon-size')).toBe('28px');
   });
 
+  it('gradient sizes the glyph to the disc (16 / 16 / 20 / 20), not half the box', async () => {
+    const { fixture, host } = await setup();
+    fixture.componentInstance.theme.set('gradient');
+    const px = (size: BapsFeaturedIconSize) => {
+      fixture.componentInstance.size.set(size);
+      fixture.detectChanges();
+      return (host.querySelector('baps-icon') as HTMLElement).style.getPropertyValue('--baps-icon-size');
+    };
+    expect([px('sm'), px('md'), px('lg'), px('xl')]).toEqual(['16px', '16px', '20px', '20px']);
+    expect(host.classList).toContain('baps-featured-icon--gradient');
+  });
+
+  it('dark-square and modern-neue are new classes and keep the half-box glyph', async () => {
+    const { fixture, host } = await setup();
+    for (const theme of ['dark-square', 'modern-neue'] as const) {
+      fixture.componentInstance.theme.set(theme);
+      fixture.detectChanges();
+      expect(host.classList).toContain(`baps-featured-icon--${theme}`);
+      expect((host.querySelector('baps-icon') as HTMLElement).style.getPropertyValue('--baps-icon-size')).toBe('20px');
+    }
+  });
+
   it('is decorative without a label', async () => {
     const { host } = await setup();
     expect(host.getAttribute('role')).toBeNull();

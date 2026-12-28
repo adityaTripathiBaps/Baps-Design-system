@@ -89,6 +89,17 @@ export const checkboxSnippets: Record<string, SnippetSet> = {
     />`,
     ),
   },
+  CheckCircle: {
+    primeng: `<baps-checkbox shape="circle" label="Evening seva" [(ngModel)]="evening" />
+<baps-checkbox shape="circle" size="large" label="Diwali assembly" [(ngModel)]="assembly" />`,
+    ...examples(
+      'SevaCheckCircles',
+      `<>
+      <BapsCheckbox id="evening" shape="circle" label="Evening seva" defaultChecked />
+      <BapsCheckbox id="assembly" shape="circle" checkboxSize="large" label="Diwali assembly" />
+    </>`,
+    ),
+  },
   Sizes: {
     primeng: `<baps-checkbox label="Small" size="small" [(ngModel)]="small" />
 <baps-checkbox label="Large" size="large" [(ngModel)]="large" />`,

@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
+import { moduleMetadata } from '@storybook/angular';
 import { BapsPaginator } from './pagination.component';
+import { BapsPaginationBar } from './pagination-bar.component';
+import { BapsPaginationDots } from './pagination-dots.component';
 
 /**
  * Pagination — Sampark Portal, Figma node 17512:73228.
@@ -27,6 +30,7 @@ const meta: Meta<BapsPaginator> = {
     design: { type: 'figma', url: 'https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/?node-id=17512-73228' },
   },
   component: BapsPaginator,
+  decorators: [moduleMetadata({ imports: [BapsPaginationBar, BapsPaginationDots] })],
   args: {
     showCurrentPageReport: false,
     showFirstLastIcon: true,
@@ -86,7 +90,7 @@ export const Example: StoryObj<BapsPaginator> = {
       <baps-paginator
         [totalRecords]="86"
         [rows]="10"
-        [rowsPerPageOptions]="[10, 25, 50]"
+        [rowsPerPageOptions]="[10, 25, 50, 100]"
         [showCurrentPageReport]="true"
         currentPageReportTemplate="Showing {first}-{last} of {totalRecords} volunteers"
         [showFirstLastIcon]="false"
@@ -183,5 +187,107 @@ export const PageChangeInteraction: StoryObj<BapsPaginator> = {
     // before. This is the house baps-paginator, not PrimeNG's p-paginator, and
     // that windowing is its own logic rather than something inherited.
     await expect(canvas.getByRole('button', { name: 'Page 3' })).toBeInTheDocument();
+  },
+};
+
+/* ── Untitled UI pagination (baps-pagination-bar, baps-pagination-dots) ──
+   One story per Untitled example (zXcpCj6tGToI8RVYKsSZll, 1115:68622 and
+   1111:38). `page` is 1-based and two-way; every story starts on page 1 of
+   10 as the Figma frames do. */
+
+const bar = (attrs: string) => ({
+  render: (args: Record<string, unknown>) => ({
+    props: { ...args, page: 1 },
+    template: `<baps-pagination-bar [brand]="brand" [(page)]="page" [total]="10" ${attrs} />`,
+  }),
+});
+
+/** Gray-link Previous / Next with the numbered pages between; under 768px the numbers become "Page 1 of 10". */
+export const PageDefault: StoryObj<BapsPaginator> = bar('type="page"');
+
+/** The same row with round page numbers. */
+export const PageDefaultCircle: StoryObj<BapsPaginator> = bar('type="page" shape="circle"');
+
+/** Bordered Previous / Next buttons, numbers centred. */
+export const PageMinimalCenter: StoryObj<BapsPaginator> = bar('type="page-minimal"');
+
+/** For the foot of a card: 12px above, 24px sides, 16px below. */
+export const CardDefault: StoryObj<BapsPaginator> = bar('type="card"');
+
+/** "Page 1 of 10" on the right, Previous / Next on the left. */
+export const CardMinimalLeft: StoryObj<BapsPaginator> = bar('type="card-minimal" align="left"');
+
+/** Previous, "Page 1 of 10", Next. */
+export const CardMinimalCenter: StoryObj<BapsPaginator> = bar('type="card-minimal" align="center"');
+
+/** "Page 1 of 10" on the left, Previous / Next on the right. */
+export const CardMinimalRight: StoryObj<BapsPaginator> = bar('type="card-minimal" align="right"');
+
+/** One segmented group, left-aligned. */
+export const ButtonGroupLeft: StoryObj<BapsPaginator> = bar('type="button-group" align="left"');
+
+/** One segmented group, centred. */
+export const ButtonGroupCenter: StoryObj<BapsPaginator> = bar('type="button-group" align="center"');
+
+/** One segmented group, right-aligned. */
+export const ButtonGroupRight: StoryObj<BapsPaginator> = bar('type="button-group" align="right"');
+
+/**
+ * Rows per page, first / previous, a page field and next / last, for a long
+ * karyakar list. The field commits on Enter or when it loses focus.
+ */
+export const CardAdvanced: StoryObj<BapsPaginator> = {
+  render: (args) => ({
+    props: { ...args, page: 1, rows: 10 },
+    template: `<baps-pagination-bar [brand]="brand" type="card-advanced" [(page)]="page" [(rows)]="rows" [total]="10" [rowsPerPageOptions]="[10, 25, 50, 100]" />`,
+  }),
+};
+
+/** The same controls centred, rows per page kept on the left. */
+export const CardAdvancedCenter: StoryObj<BapsPaginator> = {
+  render: (args) => ({
+    props: { ...args, page: 1, rows: 10 },
+    template: `<baps-pagination-bar [brand]="brand" type="card-advanced" align="center" [(page)]="page" [(rows)]="rows" [total]="10" [rowsPerPageOptions]="[10, 25, 50, 100]" />`,
+  }),
+};
+
+const dots = (type: 'dot' | 'line', size: 'md' | 'lg') => ({
+  render: (args: Record<string, unknown>) => ({
+    props: { ...args, page: 1 },
+    template: `
+      <div style="display:flex; align-items:center; gap:2rem">
+        <baps-pagination-dots [brand]="brand" type="${type}" size="${size}" [(page)]="page" [total]="3" ariaLabel="Shibir photos" />
+        <baps-pagination-dots [brand]="brand" type="${type}" size="${size}" [framed]="true" [(page)]="page" [total]="3" ariaLabel="Shibir photos, framed" />
+      </div>
+    `,
+  }),
+});
+
+/** 8px dots, 12px apart; framed on the right, for use over a photo. */
+export const DotIndicatorsMd: StoryObj<BapsPaginator> = dots('dot', 'md');
+
+/** 10px dots, 16px apart; framed on the right. */
+export const DotIndicatorsLg: StoryObj<BapsPaginator> = dots('dot', 'lg');
+
+/** 40 × 6 lines, 12px apart; framed on the right. */
+export const LineIndicatorsMd: StoryObj<BapsPaginator> = dots('line', 'md');
+
+/** 40 × 8 lines, 16px apart; framed on the right. */
+export const LineIndicatorsLg: StoryObj<BapsPaginator> = dots('line', 'lg');
+
+/** Clicking a page number moves aria-current; Next steps one page on. */
+export const PaginationBarInteraction: StoryObj<BapsPaginator> = {
+  name: 'Interaction — pagination bar',
+  ...bar('type="card"'),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page3 = canvas.getByRole('button', { name: 'Page 3' });
+    await userEvent.click(page3);
+    await waitFor(() => expect(page3).toHaveAttribute('aria-current', 'page'));
+    await userEvent.click(canvas.getByRole('button', { name: 'Next' }));
+    await waitFor(() =>
+      expect(canvas.getByRole('button', { name: 'Page 4' })).toHaveAttribute('aria-current', 'page'),
+    );
+    await expect(canvas.getByRole('button', { name: 'Previous' })).toBeEnabled();
   },
 };

@@ -42,6 +42,7 @@ const meta: Meta<BapsCheckbox> = {
   argTypes: {
     variant: { control: 'inline-radio', options: [undefined, 'outlined', 'filled'] },
     size: { control: 'inline-radio', options: [undefined, 'small', 'large'] },
+    shape: { control: 'inline-radio', options: ['square', 'circle'] },
     brand: { control: 'inline-radio', options: [undefined, 'mybky', 'sampark'] },
     binary: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -69,6 +70,7 @@ const meta: Meta<BapsCheckbox> = {
         [readonly]="readonly"
         [indeterminate]="indeterminate"
         [size]="size"
+        [shape]="shape"
         [variant]="variant"
         [(ngModel)]="model">
       </baps-checkbox>
@@ -128,6 +130,28 @@ export const WithHint: StoryObj<BapsCheckbox> = {
         <baps-checkbox label="Remember me" hint="Save my login details for next time." [(ngModel)]="a"></baps-checkbox>
         <baps-checkbox size="large" label="Email me event updates" hint="One email a week, unsubscribe any time." [(ngModel)]="b"></baps-checkbox>
         <baps-checkbox label="Share my seva hours" hint="Only your mandal coordinator can see them." [disabled]="true" [(ngModel)]="b"></baps-checkbox>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Untitled UI "Check circle" (_Checkbox base, Type=Check circle): a round box
+ * that fills with the brand accent and shows a white tick when checked. Both
+ * sizes and the disabled pair. Hover and focus keep the BAPS 2px ring.
+ */
+export const CheckCircle: StoryObj<BapsCheckbox> = {
+  name: 'Check circle',
+  render: () => ({
+    props: { off: false, on: true, lgOff: false, lgOn: true, dOff: false, dOn: true },
+    template: `
+      <div style="display:grid; grid-template-columns:repeat(2, auto); gap:1rem 2rem; align-items:center">
+        <baps-checkbox shape="circle" label="Morning seva" [(ngModel)]="off"></baps-checkbox>
+        <baps-checkbox shape="circle" label="Evening seva" [(ngModel)]="on"></baps-checkbox>
+        <baps-checkbox shape="circle" size="large" label="Mandal sabha" [(ngModel)]="lgOff"></baps-checkbox>
+        <baps-checkbox shape="circle" size="large" label="Diwali assembly" [(ngModel)]="lgOn"></baps-checkbox>
+        <baps-checkbox shape="circle" label="Kitchen seva (full)" [disabled]="true" [(ngModel)]="dOff"></baps-checkbox>
+        <baps-checkbox shape="circle" label="Registration desk" [disabled]="true" [(ngModel)]="dOn"></baps-checkbox>
       </div>
     `,
   }),

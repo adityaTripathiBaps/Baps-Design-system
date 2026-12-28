@@ -49,6 +49,16 @@ The BAPS wrapper component (`baps-toggleswitch`) wraps PrimeNG's `p-toggleswitch
 
 <DemoCard title="Sizes" of={ToggleSwitchStories.Sizes} snippets={toggleSwitchSnippets.Sizes} />
 
+`xl` is Untitled UI's md toggle (44 × 24, 20px thumb, 2px inset) in both brands;
+Sampark keeps its square radius. Untitled's sm (36 × 20) is the MyBKY `md`, so
+it needs no step of its own. The existing `xs`, `sm`, `md` and `lg` keep
+their BAPS geometry.
+
+| Untitled UI | BAPS `size` | Track |
+| --- | --- | --- |
+| sm | `md` (MyBKY) | 36 × 20 |
+| md | `xl` | 44 × 24 |
+
 <BrandOnly brand="sampark">
 
 <DemoCard title="Sampark States" of={ToggleSwitchStories.SamparkStates} snippets={toggleSwitchSnippets.SamparkStates} />
@@ -58,6 +68,11 @@ The BAPS wrapper component (`baps-toggleswitch`) wraps PrimeNG's `p-toggleswitch
 </BrandOnly>
 
 <DemoCard centre title="With Label" of={ToggleSwitchStories.WithLabel} snippets={toggleSwitchSnippets.WithLabel} />
+
+<DemoCard centre title="With label and hint" of={ToggleSwitchStories.WithHint} snippets={toggleSwitchSnippets.WithHint} hideCustom />
+
+`hint` needs a `label` and is wired to the input as `aria-describedby`, so a
+screen reader reads it after the name.
 
 ## Forms
 

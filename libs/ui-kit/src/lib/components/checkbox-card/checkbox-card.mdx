@@ -48,9 +48,45 @@ The default `type="checkbox"`: any number of cards can be on. Each card binds it
 
 </DemoCard>
 
+<DemoCard title="Icon simple" of={CheckboxCardStories.IconSimple} snippets={checkboxCardSnippets.IconSimple} hideCustom>
+
+Untitled's "Icon simple" radio group: `icon` puts a small featured icon before the title, and `indicator="trailing"` draws the check circle after the text.
+
+</DemoCard>
+
+<DemoCard title="Avatar option" of={CheckboxCardStories.AvatarOption} snippets={checkboxCardSnippets.AvatarOption} hideCustom>
+
+An avatar in `bapsCardMedia` (React: `media`), the name as `label` and the username as `labelMeta`. The avatar is decorative; the name is what a screen reader reads.
+
+</DemoCard>
+
+<DemoCard title="Checkbox indicator" of={CheckboxCardStories.CheckboxIndicator} snippets={checkboxCardSnippets.CheckboxIndicator}>
+
+`control="checkbox"` draws a leading radio as the checkbox's box and check. It is still a radio: one choice, one model, arrow keys move between cards.
+
+</DemoCard>
+
 <DemoCard title="With content" of={CheckboxCardStories.WithContent} snippets={checkboxCardSnippets.WithContent} hideCustom>
 
 Anything in the default slot sits under the hint: a tag, a price, a short list.
+
+</DemoCard>
+
+<DemoCard title="Icon card" of={CheckboxCardStories.IconCard} snippets={checkboxCardSnippets.IconCard} hideCustom>
+
+Untitled UI's Icon card, built from the default slot rather than a variant. Wrap the price row and description in `baps-checkbox-card__offer` / `__offer-text`, the figure in `__price` and `__amount`, and put a tag beside them. In a card narrower than 480px the block stacks and the tag moves above the price (Untitled Breakpoint=Mobile).
+
+</DemoCard>
+
+<DemoCard title="Payment icon" of={CheckboxCardStories.PaymentIcon} snippets={checkboxCardSnippets.PaymentIcon} hideCustom>
+
+A 46 × 32 `baps-checkbox-card__payment` tile in the `bapsCardMedia` slot (React: `media`), holding a BAPS icon. Card-brand logos are not part of the kit. Untitled's "Set as default" and "Edit" links are left out: a button inside the card's label would nest one control in another, so put such actions outside the card.
+
+</DemoCard>
+
+<DemoCard title="Mobile" of={CheckboxCardStories.Mobile} snippets={checkboxCardSnippets.Mobile} hideCustom>
+
+Untitled's Mobile breakpoint keeps the same anatomy at 343px: the text wraps, and an Icon card offer stacks with its badge first. There is no input for it; the card follows its container.
 
 </DemoCard>
 

@@ -1,0 +1,76 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as CodeSnippetStories from './code-snippet.stories';
+import { codeSnippetSnippets } from './code-snippet.snippets';
+
+<Meta of={CodeSnippetStories} />
+
+<PageHeader title="Code snippet" copyOf={CodeSnippetStories.Playground}>
+A block of code to read and copy: line numbers, a copy button, show more, tabs, light and dark.
+</PageHeader>
+
+<DemoCard title="Code snippet example" of={CodeSnippetStories.Tabs} snippets={codeSnippetSnippets.Tabs} hideCustom />
+
+## Overview
+
+Use it in developer docs, setup steps and integration pages. It shows plain monospace text: there is no syntax colouring, so no highlighter is bundled.
+
+## Usage
+
+```html
+<baps-code-snippet [code]="code" [maxLines]="8" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={CodeSnippetStories.Playground} hideCustom />
+
+<DemoCard title="Default" of={CodeSnippetStories.Default} snippets={codeSnippetSnippets.Default} hideCustom>
+
+Code 14/20 monospace with a numbered gutter. Copy writes the text to the clipboard, swaps to a tick and says "Copied" to screen readers. It emits `copied`.
+
+</DemoCard>
+
+<DemoCard title="Show more" of={CodeSnippetStories.ShowMore} snippets={codeSnippetSnippets.ShowMore} hideCustom>
+
+`maxLines` collapses longer code behind a Show more button. Copy always copies the whole file.
+
+</DemoCard>
+
+<DemoCard title="Tabs" of={CodeSnippetStories.Tabs} snippets={codeSnippetSnippets.Tabs} hideCustom>
+
+Two or more `files` become tabs. Copy copies the active tab.
+
+</DemoCard>
+
+<DemoCard title="Dark" of={CodeSnippetStories.Dark} snippets={codeSnippetSnippets.Dark} hideCustom>
+
+`theme="dark"` puts the kit's dark scheme on the snippet alone, so it stays dark on a light page.
+
+</DemoCard>
+
+<DemoCard title="No line numbers" of={CodeSnippetStories.NoLineNumbers} snippets={codeSnippetSnippets.NoLineNumbers} hideCustom>
+
+For a single command, drop the gutter with `[lineNumbers]="false"`.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={CodeSnippetStories} />
+
+## When not to use
+
+| Need                                  | Use               | Not this        |
+| ------------------------------------- | ----------------- | --------------- |
+| An interactive console                | `baps-terminal`   | A code snippet  |
+| A receipt number or ID in a sentence  | inline `<code>`   | A code snippet  |
+
+## Accessibility
+
+- The code is a focusable region named after the file (or `ariaLabel`), so a keyboard can scroll long lines.
+- Line numbers are CSS counters: they are not selected, copied or read out.
+- The copy button is named "Copy code" (`copyLabel`), then "Copied", and a polite live region announces the copy.
+- Show more is a button whose label says what it will do.
+
+<PageNav />

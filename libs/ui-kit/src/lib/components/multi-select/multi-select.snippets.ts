@@ -49,6 +49,23 @@ const cities = [
   { label: 'Toronto', value: 'TOR' },
 ];`;
 
+/* Untitled parity: the seva list, one useState per example. */
+const sevaful = (name: string, imports: string, body: string): Pick<SnippetSet, 'react' | 'next'> => {
+  const setup = `${setupFor('select', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { ${imports} } from '@org/ui-kit-react';
+
+const sevas = [
+  { label: 'Kitchen seva', value: 'kitchen', icon: 'home' },
+  { label: 'Parking seva', value: 'parking', icon: 'map-pin' },
+  { label: 'Sabha setup', value: 'sabha', icon: 'calendar' },
+  { label: 'Welcome desk', value: 'welcome', icon: 'user' },
+] as const;`;
+  const src = `${setup}\n\nexport function ${name}() {\n${body}\n}`;
+  return { react: src, next: next(src.replace(`export function ${name}()`, 'export function Example()')) };
+};
+
 const stateful = (name: string, body: string, extra = '') => {
   const src = `${STATE_SETUP(extra)}
 
@@ -283,5 +300,57 @@ export function Example() {
 </baps-multi-select>
 
 <baps-multi-select brand="sampark" ariaLabel="Locked field" optionLabel="name" placeholder="Select field(s)" [options]="options" [disabled]="true" />`,
+  },
+  IconLeading: {
+    ...sevaful('IconLeading', 'BapsIcon, BapsMultiSelect', `  const [value, setValue] = useState<readonly string[]>(['kitchen']);
+  return (
+    <BapsMultiSelect
+      ariaLabel="Seva areas"
+      placeholder="Select sevas"
+      options={sevas}
+      value={value}
+      onValueChange={setValue}
+      renderOption={(option) => (
+        <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+          <BapsIcon name={option.icon} size="md" aria-hidden />
+          {option.label}
+        </span>
+      )}
+    />
+  );`),
+    primeng: `<baps-multi-select ariaLabel="Seva areas" appendTo="body" placeholder="Select sevas"
+  [options]="sevas" optionLabel="name" optionValue="code" [(ngModel)]="value">
+  <ng-template pTemplate="item" let-option>
+    <span class="seva-row"><baps-icon [name]="option.icon" size="md" aria-hidden="true" />{{ option.name }}</span>
+  </ng-template>
+</baps-multi-select>`,
+  },
+  CustomFooter: {
+    ...sevaful('SevaAreas', 'BapsButton, BapsMultiSelect', `  const [value, setValue] = useState<readonly string[]>(['kitchen']);
+  return (
+    <BapsMultiSelect
+      ariaLabel="Seva areas"
+      placeholder="Select sevas"
+      showHeader={false}
+      options={sevas}
+      value={value}
+      onValueChange={setValue}
+      footer={
+        <div className="baps-select-footer">
+          <BapsButton label="Reset" variant="link" severity="secondary" size="small" onClick={() => setValue([])} />
+          <BapsButton label="Select all" severity="secondary" outlined size="small" onClick={() => setValue(sevas.map((s) => s.value))} />
+        </div>
+      }
+    />
+  );`),
+    primeng: `<baps-multi-select ariaLabel="Seva areas" appendTo="body" placeholder="Select sevas" [showHeader]="false"
+  [options]="sevas" optionLabel="name" optionValue="code" [(ngModel)]="value">
+  <ng-template pTemplate="footer">
+    <div class="baps-select-footer">
+      <baps-button label="Reset" [link]="true" severity="secondary" size="small" (click)="value = []" />
+      <baps-button label="Select all" severity="secondary" [outlined]="true" size="small" (click)="value = allSevaCodes" />
+    </div>
+  </ng-template>
+</baps-multi-select>`,
   },
 };

@@ -35,6 +35,22 @@ ${body}
   };
 };
 
+/* ── Untitled UI text editors ───────────────────────────────────────── */
+
+const SABHA = `'<p>Bal sabha meets in the mandir hall on Sunday at <strong>10:00 AM</strong>. Bring your seva diary.</p>'`;
+
+const untitled = (id: string, label: string, reactProps: string, ngInputs: string): SnippetSet => ({
+  ...tsx(
+    `  const [html, setHtml] = useState<string | null>(${SABHA});`,
+    `    <>
+      <label id="${id}">${label}</label>
+      <BapsEditor ariaLabelledBy="${id}" value={html} onChange={setHtml} ${reactProps} />
+    </>`,
+  ),
+  primeng: `<label id="${id}">${label}</label>
+<baps-editor ariaLabelledBy="${id}" [(ngModel)]="html" ${ngInputs} />`,
+});
+
 export const editorSnippets: Record<string, SnippetSet> = {
   Example: {
     ...tsx(
@@ -102,4 +118,10 @@ export const editorSnippets: Record<string, SnippetSet> = {
   </div>
 </div>`,
   },
+  SizeSmall: untitled('sabha-notes', 'Sabha notes', 'size="sm"', 'size="sm"'),
+  SizeMedium: untitled('sabha-notes', 'Sabha notes', 'size="md"', 'size="md"'),
+  FloatingToolbar: untitled('seva-update', 'Seva update', 'size="sm" floatingToolbar', 'size="sm" [floatingToolbar]="true"'),
+  BubbleMenu: untitled('mandir-announcement', 'Mandir announcement', 'size="sm" bubbleMenu', 'size="sm" [bubbleMenu]="true"'),
+  CharacterLimit: untitled('sabha-summary', 'Sabha summary', 'size="sm" characterLimit={120}', 'size="sm" [characterLimit]="120"'),
+  AdvancedToolbar: untitled('shibir-details', 'Shibir details', 'size="md" toolbar="advanced"', 'size="md" toolbar="advanced"'),
 };

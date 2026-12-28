@@ -88,6 +88,9 @@ let nextOtpId = 0;
   ],
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
+    '[class.baps-input-otp--sm]': "size === 'sm'",
+    '[class.baps-input-otp--md]': "size === 'md'",
+    '[class.baps-input-otp--lg]': "size === 'lg'",
   },
 })
 export class BapsInputOtp implements ControlValueAccessor {
@@ -107,6 +110,12 @@ export class BapsInputOtp implements ControlValueAccessor {
   /** Lands on the first box, so a `<label for>` focuses the field. */
   @Input() inputId = `baps-input-otp-${nextOtpId++}`;
   @Input() brand: BapsBrand = injectBapsBrand();
+  /**
+   * Untitled UI "Verification code input field" cells (_Mega input field
+   * base): sm 64, md 80, lg 96px square with 48 / 48 / 60px digits. Unset
+   * keeps the 36px BAPS cell.
+   */
+  @Input() size?: 'sm' | 'md' | 'lg';
   /** The code, emitted only when the user types or pastes. */
   @Output() valueChange = new EventEmitter<string>();
 

@@ -160,6 +160,46 @@ export const Disabled: StoryObj<BapsSlider> = {
   }),
 };
 
+/**
+ * Untitled UI "Label=Bottom" and "Label=Bottom floating" (node 1086:534):
+ * the value under each handle, as plain text or a bubble. `valueFormatter`
+ * adds the "%" here; it also formats `showValueTooltip`. The host keeps the
+ * room under the track, so nothing below is covered.
+ */
+export const ValueLabels: StoryObj<BapsSlider> = {
+  render: () => ({
+    props: { pair: [25, 50], single: 40, toPercent: (v: number) => `${v}%` },
+    template: `
+      <div style="max-width: 20rem; display: grid; gap: 1.5rem">
+        <baps-slider
+          ariaLabel="Share of seva slots" [range]="true" labelLayout="bottom"
+          [valueFormatter]="toPercent" [(ngModel)]="pair"></baps-slider>
+        <baps-slider
+          ariaLabel="Share of seva slots" labelLayout="bottom-floating"
+          [valueFormatter]="toPercent" [(ngModel)]="single"></baps-slider>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * `size="lg"` opts in to Untitled UI's geometry: an 8px track and a 24px
+ * white handle with a 1px accent border. Without it the BAPS slider keeps
+ * its own track and handle.
+ */
+export const LargeSize: StoryObj<BapsSlider> = {
+  render: () => ({
+    props: { pair: [25, 50], toPercent: (v: number) => `${v}%` },
+    template: `
+      <div style="max-width: 20rem">
+        <baps-slider
+          ariaLabel="Mandal age range" size="lg" [range]="true" labelLayout="bottom"
+          [valueFormatter]="toPercent" [(ngModel)]="pair"></baps-slider>
+      </div>
+    `,
+  }),
+};
+
 /* ── Interactions ──────────────────────────────────────────────────────── */
 
 /**

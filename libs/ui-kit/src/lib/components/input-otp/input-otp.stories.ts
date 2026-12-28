@@ -27,6 +27,7 @@ const meta: Meta<BapsInputOtp> = {
     length: { control: 'inline-radio', options: [4, 6] },
     separator: { control: 'boolean' },
     brand: { control: 'inline-radio', options: [undefined, 'mybky', 'sampark'] },
+    size: { control: 'inline-radio', options: [undefined, 'sm', 'md', 'lg'] },
   },
   render: (args) => ({
     props: { ...args, code: '' },
@@ -40,6 +41,7 @@ const meta: Meta<BapsInputOtp> = {
         [readonly]="readonly"
         [invalid]="invalid"
         [brand]="brand"
+        [size]="size"
       />
     `,
   }),
@@ -58,6 +60,77 @@ export const Example: Story = {
       <div style="display:flex; flex-direction:column; gap:8px;">
         <label for="otp-example">Enter the code sent to +91 98765 43210</label>
         <baps-input-otp inputId="otp-example" [length]="4" [(ngModel)]="code" />
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Untitled UI "Verification code input field" sizes: sm 64, md 80, lg 96px
+ * cells with 48 / 48 / 60px digits. Unset keeps the 36px BAPS cell.
+ */
+export const Sizes: Story = {
+  render: () => ({
+    props: { sm: '', md: '', lg: '' },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label for="otp-sm">Small, for the seva check-in kiosk</label>
+          <baps-input-otp inputId="otp-sm" size="sm" [length]="4" [(ngModel)]="sm" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label for="otp-md">Medium</label>
+          <baps-input-otp inputId="otp-md" size="md" [length]="4" [(ngModel)]="md" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label for="otp-lg">Large</label>
+          <baps-input-otp inputId="otp-lg" size="lg" [length]="4" [(ngModel)]="lg" />
+        </div>
+      </div>
+    `,
+  }),
+};
+
+/* Untitled UI "Verification code input field" examples, md cells. The brand
+   follows the toolbar. */
+
+/** Four digits (Untitled Digits=4), with the label and hint around the field. */
+export const FourDigits: Story = {
+  render: (args) => ({
+    props: { brand: args.brand, code: '' },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:var(--space-1-5);">
+        <label for="otp-four">Check-in code</label>
+        <baps-input-otp inputId="otp-four" size="md" [length]="4" [brand]="brand" [(ngModel)]="code" />
+        <small class="input-hint">The 4-digit code on your sabha pass.</small>
+      </div>
+    `,
+  }),
+};
+
+/** Disabled: every cell is inert and keeps the code it holds. */
+export const Disabled: Story = {
+  render: (args) => ({
+    props: { brand: args.brand, code: '2468' },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:var(--space-1-5);">
+        <label for="otp-disabled">Check-in code</label>
+        <baps-input-otp inputId="otp-disabled" size="md" [length]="4" [disabled]="true" [brand]="brand" [(ngModel)]="code" />
+        <small class="input-hint">Check-in has closed for this sabha.</small>
+      </div>
+    `,
+  }),
+};
+
+/** Invalid: error borders on every cell and a concrete error message under them. */
+export const Invalid: Story = {
+  render: (args) => ({
+    props: { brand: args.brand, code: '1357' },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:var(--space-1-5);">
+        <label for="otp-invalid">Check-in code</label>
+        <baps-input-otp inputId="otp-invalid" size="md" [length]="4" [invalid]="true" [brand]="brand" [(ngModel)]="code" />
+        <small class="input-hint p-error">This code does not match your sabha pass.</small>
       </div>
     `,
   }),

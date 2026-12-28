@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as AvatarLabelGroupStories from './avatar-label-group.stories';
+import { avatarLabelGroupSnippets } from './avatar-label-group.snippets';
+
+<Meta of={AvatarLabelGroupStories} />
+
+<PageHeader title="Avatar label group" copyOf={AvatarLabelGroupStories.Playground}>
+An avatar beside a name and a supporting line.
+</PageHeader>
+
+<DemoCard title="Avatar label group example" of={AvatarLabelGroupStories.Example} snippets={avatarLabelGroupSnippets.Example} hideCustom />
+
+## Overview
+
+Use it wherever a person is listed: a volunteer roster, an assignee, the account header of a menu. The second line holds an email, a role or a mandal.
+
+## Usage
+
+```html
+<baps-avatar-label-group name="Nilesh Patel" supportingText="Parking lead" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={AvatarLabelGroupStories.Playground} snippets={avatarLabelGroupSnippets.Playground} hideCustom />
+
+<DemoCard title="Sizes" of={AvatarLabelGroupStories.Sizes} snippets={avatarLabelGroupSnippets.Sizes} hideCustom>
+
+`sm`, `md`, `lg` and `xl` use the 32, 36, 48 and 60px avatars. The name is 14, 14, 16 and 18px. Untitled's md and xl avatars are 40 and 56px; the BAPS avatar sizes stay as they are.
+
+</DemoCard>
+
+<DemoCard title="Status" of={AvatarLabelGroupStories.Status} snippets={avatarLabelGroupSnippets.Status} hideCustom>
+
+`statusDot="online"` or `"offline"` adds the online dot. `companyImage` adds a logo badge. Both sit on the avatar's corner, so use only one of them.
+
+</DemoCard>
+
+<DemoCard title="Interactive" of={AvatarLabelGroupStories.Interactive} snippets={avatarLabelGroupSnippets.Interactive} hideCustom>
+
+Put it inside a link or a button to make it clickable. The avatar shows its focus ring when that element has keyboard focus.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={AvatarLabelGroupStories} />
+
+## When not to use
+
+| Need                                 | Use                   | Not this                  |
+| ------------------------------------ | --------------------- | ------------------------- |
+| A face with no name next to it       | `baps-avatar`         | A label group with no name |
+| Several people in a small space      | `baps-avatargroup`    | A column of label groups  |
+| The signed-in user's menu            | `baps-users-dropdown` | A label group on its own  |
+
+## Accessibility
+
+- The avatar is hidden from screen readers, because the name beside it says who it is.
+- An online or offline status is read after the name. Set `statusLabel` to translate it.
+- It takes no focus on its own. Wrap it in a link or a button, and give that element a clear name if the visible text is not enough.
+- Long names and supporting lines are cut off with an ellipsis. Make sure the full text is available somewhere else if it matters.
+
+<PageNav />

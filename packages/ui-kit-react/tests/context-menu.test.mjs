@@ -68,3 +68,57 @@ test('BapsContextMenu global and ref.show; Escape closes', async () => {
   await act(async () => root.unmount());
   host.remove();
 });
+
+test('BapsContextMenu rich rows: section header, shortcut, checkable roles and indicators', async () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const ref = createRef();
+  await act(async () =>
+    root.render(
+      createElement(BapsContextMenu, {
+        ref,
+        ariaLabel: 'Task actions',
+        model: [
+          { label: 'Share', sectionHeader: true },
+          { label: 'Copy link', icon: 'pi pi-link', shortcut: '⌘C' },
+          { label: 'Pin to top', checked: true },
+          { label: 'Compact view', checked: false, selectionIndicator: 'toggle' },
+          { label: 'Due date', checked: true, selectionIndicator: 'radio' },
+          { label: 'Show done', checked: false, selectionIndicator: 'checkbox' },
+        ],
+      }),
+    ),
+  );
+  await act(async () => ref.current.show({ pageX: 10, pageY: 10 }));
+  const panel = document.querySelector('.p-contextmenu');
+  const rows = [...panel.querySelectorAll('ul.p-contextmenu-root-list > li')];
+
+  assert.equal(rows[0].getAttribute('role'), 'presentation');
+  assert.equal(rows[0].getAttribute('aria-label'), null);
+  assert.equal(rows[0].getAttribute('aria-disabled'), null);
+  assert.ok(rows[0].querySelector('a.p-contextmenu-item-link.baps-menu-row.baps-menu-row--header'));
+
+  assert.equal(rows[1].getAttribute('role'), 'menuitem');
+  assert.equal(rows[1].querySelector('kbd.baps-menu-row__shortcut').textContent, '⌘C');
+
+  assert.equal(rows[2].getAttribute('role'), 'menuitemcheckbox');
+  assert.equal(rows[2].getAttribute('aria-checked'), 'true');
+  assert.ok(rows[2].querySelector('svg.baps-menu-row__checkmark'));
+
+  assert.equal(rows[3].getAttribute('aria-checked'), 'false');
+  assert.ok(rows[3].querySelector('.baps-menu-row__toggle:not(.is-checked)'));
+
+  assert.equal(rows[4].getAttribute('role'), 'menuitemradio');
+  assert.ok(rows[4].querySelector('.baps-menu-row__control--radio.is-checked'));
+
+  assert.ok(rows[5].querySelector('.baps-menu-row__control--checkbox:not(.is-checked) svg'));
+
+  // The heading is skipped: the first arrow press lands on "Copy link".
+  const list = panel.querySelector('ul.p-contextmenu-root-list');
+  await act(async () => list.dispatchEvent(new window.KeyboardEvent('keydown', { code: 'ArrowDown', key: 'ArrowDown', bubbles: true })));
+  assert.equal(list.getAttribute('aria-activedescendant'), rows[1].id);
+
+  await act(async () => root.unmount());
+  host.remove();
+});

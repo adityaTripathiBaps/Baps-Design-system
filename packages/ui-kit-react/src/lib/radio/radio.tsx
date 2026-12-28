@@ -14,7 +14,8 @@ type BapsRadioNativeProps = Omit<
   'id' | 'size' | 'type'
 >;
 type BapsRadioLabelProps =
-  { label: string; id: string } | { label?: undefined; id?: string };
+  | { label: string; id: string; hint?: string }
+  | { label?: undefined; id?: string; hint?: undefined };
 
 export type BapsRadioProps = BapsRadioNativeProps &
   BapsRadioLabelProps & {
@@ -28,6 +29,7 @@ export type BapsRadioProps = BapsRadioNativeProps &
 /** Native radio input that preserves browser grouping and keyboard behavior. */
 export function BapsRadio({
   label,
+  hint,
   radioSize = 'small',
   brand = 'mybky',
   variant,
@@ -38,11 +40,17 @@ export function BapsRadio({
   defaultChecked,
   disabled = false,
   ref,
+  'aria-describedby': describedBy,
   ...nativeProps
 }: BapsRadioProps): ReactElement {
+  const hintId = label && hint ? `${id}-hint` : undefined;
   const initiallyChecked = checked ?? defaultChecked ?? false;
   const content = (
-    <span className="baps-radio-wrapper">
+    <span
+      className={
+        hintId ? 'baps-radio-wrapper baps-radio-has-hint' : 'baps-radio-wrapper'
+      }
+    >
       <span
         className={[
           'p-radiobutton',
@@ -62,6 +70,9 @@ export function BapsRadio({
           checked={checked}
           defaultChecked={defaultChecked}
           disabled={disabled}
+          aria-describedby={
+            [describedBy, hintId].filter(Boolean).join(' ') || undefined
+          }
           className={['p-radiobutton-input', className]
             .filter(Boolean)
             .join(' ')}
@@ -79,6 +90,11 @@ export function BapsRadio({
         >
           {label}
         </label>
+      )}
+      {hintId && (
+        <span className="baps-radio-hint" id={hintId}>
+          {hint}
+        </span>
       )}
     </span>
   );

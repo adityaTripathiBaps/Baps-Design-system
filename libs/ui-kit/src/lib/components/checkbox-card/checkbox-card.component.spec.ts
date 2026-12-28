@@ -8,7 +8,7 @@ import { BapsCheckboxCard } from './checkbox-card.component';
   imports: [BapsCheckboxCard, FormsModule],
   template: `
     <baps-checkbox-card id="cb" label="Parking" hint="North lot" labelMeta="4 PM" [(ngModel)]="on" />
-    <baps-checkbox-card id="r1" type="radio" name="shift" value="am" label="Morning" [(ngModel)]="shift" />
+    <baps-checkbox-card id="r1" type="radio" control="checkbox" name="shift" value="am" label="Morning" [(ngModel)]="shift" />
     <baps-checkbox-card id="r2" type="radio" name="shift" value="pm" label="Evening" indicator="trailing"
       icon="clock" size="md" [(ngModel)]="shift" />
     <baps-checkbox-card id="off" label="Closed" [disabled]="true" />
@@ -41,6 +41,13 @@ describe('BapsCheckboxCard', () => {
     expect(el('#r2').className).toContain('baps-checkbox-card--trailing');
     expect(el('#r2').className).toContain('baps-checkbox-card--md');
     expect(el('#r2 baps-featured-icon')).toBeTruthy();
+  });
+
+  it('control="checkbox" marks the host with --box and keeps a real radio', () => {
+    expect(el('#r1').className).toContain('baps-checkbox-card--box');
+    expect(el('#r1').className).toContain('baps-checkbox-card--radio');
+    expect(input('r1').type).toBe('radio');
+    expect(el('#r2').className).not.toContain('baps-checkbox-card--box');
   });
 
   it('names the input by its title and describes it by the hint', () => {

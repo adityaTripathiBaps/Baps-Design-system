@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { BapsTag } from './tag.component';
+import { BapsTagGroup } from './tag-group.component';
 
 /**
  * A tag renders fine no matter which of these bindings breaks — that is the
@@ -266,5 +267,124 @@ describe('BapsTag brand scoping', () => {
     fixture.componentInstance.brand.set('mybky');
     await fixture.whenStable();
     expect(host.classList.contains('baps-sampark')).toBe(false);
+  });
+});
+
+describe('BapsTag Untitled UI parity: icon right, flag, X close', () => {
+  @Component({
+    imports: [BapsTag],
+    template: `
+      <baps-tag id="r" value="Next step" iconRight="pi pi-arrow-right" />
+      <baps-tag id="f" value="India" flag="/assets/flags/in.svg" />
+      <baps-tag id="x" value="Ahmedabad" [action]="true" actionIcon="pi pi-times" actionLabel="Remove Ahmedabad" (actionClick)="removed = removed + 1" />
+    `,
+  })
+  class ParityHost {
+    removed = 0;
+  }
+
+  const setup = async () => {
+    const fixture = TestBed.createComponent(ParityHost);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    return { fixture, q: (sel: string) => root.querySelector(sel) as HTMLElement };
+  };
+
+  it('iconRight renders a decorative glyph with the given classes', async () => {
+    const { q } = await setup();
+    const icon = q('#r .baps-tag-icon-right');
+    expect(icon.className).toContain('pi-arrow-right');
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
+    expect(q('#f .baps-tag-icon-right')).toBeNull();
+  });
+
+  it('flag renders a decorative image before the label', async () => {
+    const { q } = await setup();
+    const img = q('#f img.baps-tag-flag') as HTMLImageElement;
+    expect(img.getAttribute('src')).toBe('/assets/flags/in.svg');
+    expect(img.getAttribute('alt')).toBe('');
+    const tag = q('#f .p-tag');
+    expect(tag.firstElementChild).toBe(img);
+  });
+
+  it('X close is the trailing action with a cross and a removal name', async () => {
+    const { fixture, q } = await setup();
+    const button = q('#x .baps-tag-action') as HTMLButtonElement;
+    expect(button.getAttribute('aria-label')).toBe('Remove Ahmedabad');
+    expect(button.querySelector('.pi-times')).toBeTruthy();
+    button.click();
+    expect(fixture.componentInstance.removed).toBe(1);
+  });
+});
+
+@Component({
+  imports: [BapsTag, BapsTagGroup],
+  template: `
+    <baps-tag-group label="Seva areas" [selectionMode]="mode()" [removable]="true" [(selectedKeys)]="keys" (tagRemove)="removed.push($event)">
+      <baps-tag tagKey="kitchen" value="Kitchen" [count]="12" />
+      <baps-tag tagKey="parking" value="Parking" />
+    </baps-tag-group>
+  `,
+})
+class TagGroupHost {
+  readonly mode = signal<'none' | 'single' | 'multiple'>('multiple');
+  keys: string[] = ['kitchen'];
+  removed: string[] = [];
+}
+
+describe('BapsTagGroup (Untitled TagGroup)', () => {
+  async function render() {
+    const fixture = TestBed.createComponent(TagGroupHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return { fixture, el: fixture.nativeElement as HTMLElement };
+  }
+
+  it('renders the count after the label and names the row by its label', async () => {
+    const { el } = await render();
+    expect(el.querySelector('.baps-tag-count')?.textContent).toBe('12');
+    const list = el.querySelector('.baps-tag-group__list')!;
+    expect(list.getAttribute('role')).toBe('group');
+    expect(list.getAttribute('aria-labelledby')).toBe(el.querySelector('.baps-tag-group__label')!.id);
+  });
+
+  it('multiple: native checkboxes, the count in the name, and toggling updates selectedKeys', async () => {
+    const { fixture, el } = await render();
+    const boxes = el.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    expect(boxes.length).toBe(2);
+    expect(boxes[0].checked).toBe(true);
+    expect(boxes[0].getAttribute('aria-label')).toBe('Kitchen, 12');
+    boxes[1].click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.keys).toEqual(['kitchen', 'parking']);
+  });
+
+  it('single: radios sharing one name in a radiogroup, one key at a time', async () => {
+    const { fixture, el } = await render();
+    fixture.componentInstance.mode.set('single');
+    fixture.detectChanges();
+    const radios = el.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+    expect(radios.length).toBe(2);
+    expect(radios[0].name).toBe(radios[1].name);
+    expect(el.querySelector('.baps-tag-group__list')!.getAttribute('role')).toBe('radiogroup');
+    radios[1].click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.keys).toEqual(['parking']);
+  });
+
+  it('removable: an X per tag named for the tag, emitting its key', async () => {
+    const { fixture, el } = await render();
+    const remove = el.querySelector<HTMLButtonElement>('button[aria-label="Remove Parking"]')!;
+    remove.click();
+    expect(fixture.componentInstance.removed).toEqual(['parking']);
+  });
+
+  it('none: no inputs', async () => {
+    const { fixture, el } = await render();
+    fixture.componentInstance.mode.set('none');
+    fixture.detectChanges();
+    expect(el.querySelectorAll('input').length).toBe(0);
   });
 });

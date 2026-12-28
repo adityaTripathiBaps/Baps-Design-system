@@ -61,6 +61,36 @@ A `pTemplate="inputicon"` (and `date`, `header`, `footer`, `decade`, `disabledDa
 
 </DemoCard>
 
+## Calendar card and dropdown pickers
+
+`baps-calendar-card` puts the calendar in a card with a Cancel and Apply footer. What you pick stays a draft until Apply, which emits it through `apply`. Cancel emits only `cancel`. For a dropdown picker, put the card in a `baps-popover` with `styleClass="baps-calendar-card-popover"`. The card is then the whole panel. The plain calendar is Default above, and the two-month calendar is Range.
+
+<DemoCard title="Date picker" of={DatePickerStories.DatePicker} snippets={datepickerSnippets.DatePicker}>
+
+A secondary button opens the card, and Apply writes the date back to the button.
+
+</DemoCard>
+
+<DemoCard title="Date time picker" of={DatePickerStories.DateTimePicker} snippets={datepickerSnippets.DateTimePicker}>
+
+`[showTime]="true"` adds a time field beside the date. Apply gives back one `Date` with that time on it.
+
+</DemoCard>
+
+<DemoCard title="Date range picker with presets" of={DatePickerStories.DateRangePicker} snippets={datepickerSnippets.DateRangePicker}>
+
+`selectionMode="range"` shows two months from 768px wide and one month below that. Start and end date fields sit in the footer. `[showPresets]="true"` adds the presets, a sidebar from 768px and a wrapping row above the calendar below that: Today, Yesterday, This week, Last week, This month, Last month, This year, Last year and All time, all counted from `today`.
+
+</DemoCard>
+
+<DemoCard title="Calendar card" of={DatePickerStories.CalendarCard} snippets={datepickerSnippets.CalendarCard}>
+
+The single card on the page. Type a date in the field, press Today or pick a day.
+
+</DemoCard>
+
+<DemoCard title="Range calendar card" of={DatePickerStories.RangeCalendarCard} snippets={datepickerSnippets.RangeCalendarCard} />
+
 ## Forms
 
 A full `ControlValueAccessor`, including `setDisabledState`, so it behaves like a

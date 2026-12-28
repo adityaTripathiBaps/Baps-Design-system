@@ -62,6 +62,65 @@ export function Example() {
   );
 }`;
 
+
+const CARD_SETUP = `${setupFor('datepicker', false, '@org/ui-kit-react/styles')}
+
+import { BapsCalendarCard } from '@org/ui-kit-react';`;
+
+const DROPDOWN_SETUP = `${setupFor('datepicker', false, '@org/ui-kit-react/styles')}
+
+import { useRef, useState } from 'react';
+import { BapsButton, BapsCalendarCard, BapsPopover, type BapsPopoverRef } from '@org/ui-kit-react';`;
+
+const fmtLine = `const fmt = (d) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');`;
+
+const dropdown = (state: string, label: string, card: string) => `${DROPDOWN_SETUP}
+
+${fmtLine}
+
+export function Example() {
+  const pop = useRef<BapsPopoverRef>(null);
+  const [value, setValue] = useState(${state});
+  return (
+    <>
+      <BapsButton severity="secondary" outlined icon="calendar" label={${label}} onClick={(e) => pop.current?.toggle(e)} />
+      <BapsPopover ref={pop} className="baps-calendar-card-popover" ariaLabel="Date picker">
+        <BapsCalendarCard
+${card}
+          defaultValue={value}
+          onApply={(next) => { setValue(next); pop.current?.hide(); }}
+          onCancel={() => pop.current?.hide()}
+        />
+      </BapsPopover>
+    </>
+  );
+}`;
+
+const card = (props: string) => `${CARD_SETUP}
+
+export function Example() {
+  return (
+    <BapsCalendarCard
+${props}
+      onApply={(value) => console.log('Applied', value)}
+      onCancel={() => console.log('Cancelled')}
+    />
+  );
+}`;
+
+const ngDropdown = (label: string, card: string) => `<baps-button severity="secondary" [outlined]="true" icon="pi pi-calendar"
+  [label]="${label}" (click)="pop.toggle($event)" />
+<baps-popover #pop styleClass="baps-calendar-card-popover" ariaLabel="Date picker">
+  <baps-calendar-card ${card} [value]="value"
+    (apply)="value = $event; pop.hide()" (cancel)="pop.hide()" />
+</baps-popover>`;
+
+const DATE_PICKER = dropdown('new Date(2026, 10, 8)', "fmt(value) || 'Select date'", '          ariaLabel="Shibir date"');
+const DATE_TIME_PICKER = dropdown('new Date(2026, 10, 8, 18, 30)', "value ? fmt(value) + ', ' + value.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : 'Select date and time'", '          ariaLabel="Sabha start"\n          showTime');
+const DATE_RANGE_PICKER = dropdown('[new Date(2026, 9, 20), new Date(2026, 10, 3)]', "value?.[0] ? fmt(value[0]) + ' – ' + fmt(value[1]) : 'Select dates'", '          ariaLabel="Report period"\n          selectionMode="range"\n          showPresets');
+const CALENDAR_CARD = card('      ariaLabel="Mandir visit"\n      defaultValue={new Date(2026, 10, 8)}');
+const RANGE_CALENDAR_CARD = card('      ariaLabel="Shibir dates"\n      selectionMode="range"\n      defaultValue={[new Date(2026, 9, 20), new Date(2026, 10, 3)]}');
+
 export const datepickerSnippets: Record<string, SnippetSet> = {
   Example: {
     react: EXAMPLE,
@@ -143,5 +202,30 @@ export function Example() {
     primeng: `<baps-datepicker brand="sampark" ariaLabel="Today marker" [inline]="true" [(ngModel)]="value" />`,
     react: example('brand="sampark" inline'),
     next: next(example('brand="sampark" inline')),
+  },
+  DatePicker: {
+    react: DATE_PICKER,
+    next: next(DATE_PICKER),
+    primeng: ngDropdown("fmt(value) || 'Select date'", 'ariaLabel="Shibir date"'),
+  },
+  DateTimePicker: {
+    react: DATE_TIME_PICKER,
+    next: next(DATE_TIME_PICKER),
+    primeng: ngDropdown("fmtTime(value) || 'Select date and time'", 'ariaLabel="Sabha start" [showTime]="true"'),
+  },
+  DateRangePicker: {
+    react: DATE_RANGE_PICKER,
+    next: next(DATE_RANGE_PICKER),
+    primeng: ngDropdown("fmtRange(value) || 'Select dates'", 'ariaLabel="Report period" selectionMode="range" [showPresets]="true"'),
+  },
+  CalendarCard: {
+    react: CALENDAR_CARD,
+    next: next(CALENDAR_CARD),
+    primeng: `<baps-calendar-card ariaLabel="Mandir visit" [value]="value" (apply)="save($event)" (cancel)="close()" />`,
+  },
+  RangeCalendarCard: {
+    react: RANGE_CALENDAR_CARD,
+    next: next(RANGE_CALENDAR_CARD),
+    primeng: `<baps-calendar-card ariaLabel="Shibir dates" selectionMode="range" [value]="range" (apply)="save($event)" (cancel)="close()" />`,
   },
 };

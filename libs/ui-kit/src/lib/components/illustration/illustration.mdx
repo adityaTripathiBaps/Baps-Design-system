@@ -1,0 +1,108 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as IllustrationStories from './illustration.stories';
+import { illustrationSnippets } from './illustration.snippets';
+
+<Meta of={IllustrationStories} />
+
+<PageHeader title="Illustration" copyOf={IllustrationStories.Playground}>
+Quiet line art with a round icon badge, to lead an empty state or an upload area.
+</PageHeader>
+
+<DemoCard title="Illustration example" of={IllustrationStories.Example} snippets={illustrationSnippets.Example} hideCustom />
+
+## Overview
+
+Four pictures in three sizes. Put one above the heading of an empty list, an empty search or a first upload, so the block has a centre. The sizes and badge positions are Untitled UI's; the drawings are the kit's own, in the brand's neutrals with a touch of primary.
+
+## Usage
+
+```html
+<baps-illustration type="cloud" size="md" />
+```
+
+Each type brings a badge glyph: upload for `box` and `documents`, search for `cloud`, alert for `credit-card`.
+
+## Examples
+
+<DemoCard controls title="Playground" of={IllustrationStories.Playground} snippets={illustrationSnippets.Playground} hideCustom />
+
+<DemoCard centre title="Box, small" of={IllustrationStories.BoxSm} snippets={illustrationSnippets.BoxSm} hideCustom>
+
+`size="sm"`: 152 x 126 with a 48px badge and a 24px glyph. Use it in a card or a narrow panel.
+
+</DemoCard>
+
+<DemoCard centre title="Box, medium" of={IllustrationStories.BoxMd} snippets={illustrationSnippets.BoxMd} hideCustom>
+
+`size="md"`: 172 x 148 with a 56px badge. The usual size for an empty table.
+
+</DemoCard>
+
+<DemoCard centre title="Box, large" of={IllustrationStories.BoxLg} snippets={illustrationSnippets.BoxLg} hideCustom>
+
+`size="lg"` (the default): 220 x 181 with a 56px badge, for a full-page empty state.
+
+</DemoCard>
+
+<DemoCard centre title="Cloud, small" of={IllustrationStories.CloudSm} snippets={illustrationSnippets.CloudSm} hideCustom>
+
+`type="cloud"`: for "nothing found". The default glyph is search.
+
+</DemoCard>
+
+<DemoCard centre title="Cloud, medium" of={IllustrationStories.CloudMd} snippets={illustrationSnippets.CloudMd} hideCustom />
+
+<DemoCard centre title="Cloud, large" of={IllustrationStories.CloudLg} snippets={illustrationSnippets.CloudLg} hideCustom />
+
+<DemoCard centre title="Documents, small" of={IllustrationStories.DocumentsSm} snippets={illustrationSnippets.DocumentsSm} hideCustom>
+
+`type="documents"`: for "no files yet". The default glyph is upload.
+
+</DemoCard>
+
+<DemoCard centre title="Documents, medium" of={IllustrationStories.DocumentsMd} snippets={illustrationSnippets.DocumentsMd} hideCustom />
+
+<DemoCard centre title="Documents, large" of={IllustrationStories.DocumentsLg} snippets={illustrationSnippets.DocumentsLg} hideCustom />
+
+<DemoCard centre title="Credit card, small" of={IllustrationStories.CreditCardSm} snippets={illustrationSnippets.CreditCardSm} hideCustom>
+
+`type="credit-card"`: for "no saved payment method". The default glyph is alert.
+
+</DemoCard>
+
+<DemoCard centre title="Credit card, medium" of={IllustrationStories.CreditCardMd} snippets={illustrationSnippets.CreditCardMd} hideCustom />
+
+<DemoCard centre title="Credit card, large" of={IllustrationStories.CreditCardLg} snippets={illustrationSnippets.CreditCardLg} hideCustom />
+
+<DemoCard title="Badge override" of={IllustrationStories.BadgeOverride} snippets={illustrationSnippets.BadgeOverride} hideCustom>
+
+`icon` swaps the glyph by name. Anything projected inside the element replaces the glyph instead.
+
+</DemoCard>
+
+<DemoCard title="No badge" of={IllustrationStories.NoBadge} snippets={illustrationSnippets.NoBadge} hideCustom>
+
+`icon="none"` removes the badge.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={IllustrationStories} />
+
+## When not to use
+
+| Need                                   | Use                    | Not this         |
+| -------------------------------------- | ---------------------- | ---------------- |
+| An icon beside a heading               | `baps-featured-icon`   | An illustration  |
+| A drop zone for files                  | `baps-file-upload`     | An illustration alone |
+| A photo of a mandir or an event        | `baps-image`           | An illustration  |
+
+## Accessibility
+
+- Decorative by default: the host is `aria-hidden`, because the heading beside it says what is empty.
+- Set `ariaLabel` only when the picture carries the message on its own; the host then becomes `role="img"` with that name.
+- The badge has no blur behind it (the kit does not use frosted glass); its white glyph sits on black at 20%.
+
+<PageNav />

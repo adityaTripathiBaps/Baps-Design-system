@@ -50,6 +50,60 @@ export type { SnippetSet };
 
 const SETUP = setupFor('navbar');
 
+/* ── Untitled header navigation (HeaderLinks, DualTierHeader, HeaderMobileMenu) ── */
+
+const HEADER_LINKS_TS = `[{ label: 'Home' }, { label: 'Sabha' }, { label: 'Seva' }, { label: 'Events' }, { label: 'Reports' }]`;
+const HEADER_SUBS_TS = `{
+    Home: [{ label: 'Overview' }, { label: 'Announcements' }],
+    Sabha: [{ label: 'This week' }, { label: 'Attendance' }, { label: 'Speakers' }, { label: 'Archive' }],
+    Seva: [{ label: 'Rota' }, { label: 'Volunteers' }, { label: 'Hours' }],
+    Events: [{ label: 'Upcoming' }, { label: 'Registrations' }, { label: 'Past events' }],
+    Reports: [{ label: 'Monthly' }, { label: 'Annual' }],
+  }`;
+const HEADER_END_NG = `
+  <baps-iconfield navbar-end>
+    <baps-inputicon><baps-icon name="search-2" [size]="16" /></baps-inputicon>
+    <input bapsInputText type="search" placeholder="Search" aria-label="Search" />
+  </baps-iconfield>
+  <button navbar-end type="button" aria-label="Notifications" style="border:none; background:transparent; color:inherit; cursor:pointer">
+    <baps-icon name="notification" />
+  </button>
+  <baps-avatar navbar-end size="m" label="NP" />`;
+
+/** React + Next for one header story. */
+const headerSet = (name: string, state: string, body: string, primeng: string): SnippetSet => {
+  const src = `${setupFor('navbar', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsAvatar, BapsIcon, BapsInputText, BapsNavbar } from '@org/ui-kit-react';
+
+const links = ${HEADER_LINKS_TS};
+
+const end = (
+  <>
+    <BapsInputText type="search" placeholder="Search" aria-label="Search" />
+    <button type="button" aria-label="Notifications" style={{ border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer' }}>
+      <BapsIcon name="notification" />
+    </button>
+    <BapsAvatar size="m" label="NP" />
+  </>
+);
+
+export function ${name}() {
+  ${state}
+  return (
+${body}
+  );
+}`;
+  return {
+    react: src,
+    next: `'use client';\n\n${src.replace(`export function ${name}()`, `export default function ${name}()`)}`,
+    primeng,
+    interactive: true,
+  };
+};
+
+
 export const navbarSnippets: Record<string, SnippetSet> = {
   // The page's opening example: an app title, a notifications button and the
   // signed-in user's avatar, in whichever brand the app runs.
@@ -668,4 +722,66 @@ export default function AppTopbar() {
   );
 }`,
   },
+  HeaderLinks: headerSet(
+    'MandirHeader',
+    `const [active, setActive] = useState('Sabha');`,
+    `    <BapsNavbar title="Mandir" links={links} activeLink={active} onLinkClick={(link) => setActive(link.label)} end={end} />`,
+    `<baps-navbar title="Mandir" [links]="links" [activeLink]="active" (linkClick)="active = $event.label">${HEADER_END_NG}
+</baps-navbar>
+
+<!-- links: BapsNavbarLink[] = ${HEADER_LINKS_TS}; give a link an href to render an <a> -->`,
+  ),
+  DualTierHeader: headerSet(
+    'DualTierHeader',
+    `const subs = ${HEADER_SUBS_TS};
+  const [active, setActive] = useState('Sabha');
+  const [page, setPage] = useState('Attendance');`,
+    `    <BapsNavbar
+      title="Mandir"
+      links={links}
+      activeLink={active}
+      subLinks={subs[active]}
+      activeSubLink={page}
+      subnavLabel={active + ' pages'}
+      onLinkClick={(link) => {
+        if (subs[link.label]) {
+          setActive(link.label);
+          setPage(subs[link.label][0].label);
+        } else {
+          setPage(link.label);
+        }
+      }}
+      end={end}
+    />`,
+    `<baps-navbar
+  title="Mandir"
+  [links]="links"
+  [activeLink]="active"
+  [subLinks]="subs[active]"
+  [activeSubLink]="page"
+  [subnavLabel]="active + ' pages'"
+  (linkClick)="pick($event.label)">${HEADER_END_NG}
+</baps-navbar>
+
+<!-- subs: Record<string, BapsNavbarLink[]> = ${HEADER_SUBS_TS};
+     pick(label) { if (this.subs[label]) { this.active = label; this.page = this.subs[label][0].label; } else { this.page = label; } } -->`,
+  ),
+  HeaderMobileMenu: headerSet(
+    'MobileHeader',
+    `const [open, setOpen] = useState(false);`,
+    `    <BapsNavbar
+      title="Mandir"
+      links={links}
+      activeLink="Seva"
+      subLinks={[{ label: 'Rota' }, { label: 'Volunteers' }, { label: 'Hours' }]}
+      activeSubLink="Rota"
+      subnavLabel="Seva pages"
+      mobileMenuOpen={open}
+      onMobileMenuToggle={setOpen}
+      end={end}
+    />`,
+    `<baps-navbar title="Mandir" [links]="links" activeLink="Seva" [subLinks]="sevaPages" activeSubLink="Rota" subnavLabel="Seva pages"
+  [mobileMenuOpen]="menuOpen" (mobileMenuToggle)="menuOpen = $event">${HEADER_END_NG}
+</baps-navbar>`,
+  ),
 };

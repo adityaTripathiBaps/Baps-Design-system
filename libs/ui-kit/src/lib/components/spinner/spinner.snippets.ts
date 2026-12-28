@@ -136,4 +136,53 @@ export const spinnerSnippets: Record<string, SnippetSet> = {
     </>`,
     ),
   },
+  Types: {
+    primeng: `<baps-spinner type="line-simple" size="md" ariaLabel="Loading sevas" />
+<baps-spinner type="line-spinner" size="md" ariaLabel="Loading sevas" />
+<baps-spinner type="dot-circle" size="md" ariaLabel="Loading sevas" />`,
+    ...examples(
+      'SpinnerTypes',
+      `(
+    <>
+      <BapsSpinner type="line-simple" size="md" ariaLabel="Loading sevas" />
+      <BapsSpinner type="line-spinner" size="md" ariaLabel="Loading sevas" />
+      <BapsSpinner type="dot-circle" size="md" ariaLabel="Loading sevas" />
+    </>
+  )`,
+    ),
+  },
+  UntitledSizes: {
+    primeng: `<baps-spinner size="sm" ariaLabel="Loading" />
+<baps-spinner size="md" ariaLabel="Loading" />
+<baps-spinner size="lg" ariaLabel="Loading" />
+<baps-spinner size="xl" ariaLabel="Loading" />`,
+    ...examples(
+      'SpinnerUntitledSizes',
+      `(
+    <>
+      <BapsSpinner size="sm" ariaLabel="Loading" />
+      <BapsSpinner size="md" ariaLabel="Loading" />
+      <BapsSpinner size="lg" ariaLabel="Loading" />
+      <BapsSpinner size="xl" ariaLabel="Loading" />
+    </>
+  )`,
+    ),
+  },
+  WithLabel: {
+    primeng: `<baps-spinner size="sm" label="Loading sabha list" />
+<baps-spinner size="md" type="line-spinner" label="Loading sabha list" />
+<baps-spinner size="lg" type="dot-circle" label="Loading sabha list" />
+<baps-spinner size="xl" label="Loading sabha list" />`,
+    ...examples(
+      'SpinnerWithLabel',
+      `(
+    <>
+      <BapsSpinner size="sm" label="Loading sabha list" />
+      <BapsSpinner size="md" type="line-spinner" label="Loading sabha list" />
+      <BapsSpinner size="lg" type="dot-circle" label="Loading sabha list" />
+      <BapsSpinner size="xl" label="Loading sabha list" />
+    </>
+  )`,
+    ),
+  },
 };

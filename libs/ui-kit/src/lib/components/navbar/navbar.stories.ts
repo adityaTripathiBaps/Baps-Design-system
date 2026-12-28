@@ -4,6 +4,9 @@ import { moduleMetadata } from '@storybook/angular';
 import { BapsNavbar } from './navbar.component';
 import { BapsAvatar } from '../avatar/avatar.component';
 import { BapsIcon } from '../icon/icon.component';
+import { BapsIconField } from '../form-field/icon-field.component';
+import { BapsInputIcon } from '../form-field/input-icon.component';
+import { BapsInputText } from '../form-field/directives/input-text.directive';
 
 /**
  * Navbar — the top application bar.
@@ -278,6 +281,104 @@ export const MyBky: Story = {
                 style="border:none;background:transparent;cursor:pointer;">
           <baps-icon name="notification"></baps-icon>
         </button>
+      </baps-navbar>
+    `,
+  }),
+};
+
+/* ══════════════════════════════════════════════════════════════════════
+   Untitled UI "Header navigations": top-tier links, a second tier and the
+   mobile menu. Additive inputs: [links], [subLinks], (linkClick). No story
+   pins a brand; the toolbar drives it.
+   ══════════════════════════════════════════════════════════════════════ */
+
+const HEADER_LINKS = [
+  { label: 'Home' },
+  { label: 'Sabha' },
+  { label: 'Seva' },
+  { label: 'Events' },
+  { label: 'Reports' },
+];
+
+const SUB_LINKS: Record<string, { label: string }[]> = {
+  Home: [{ label: 'Overview' }, { label: 'Announcements' }],
+  Sabha: [{ label: 'This week' }, { label: 'Attendance' }, { label: 'Speakers' }, { label: 'Archive' }],
+  Seva: [{ label: 'Rota' }, { label: 'Volunteers' }, { label: 'Hours' }],
+  Events: [{ label: 'Upcoming' }, { label: 'Registrations' }, { label: 'Past events' }],
+  Reports: [{ label: 'Monthly' }, { label: 'Annual' }],
+};
+
+const headerModules = moduleMetadata({ imports: [BapsNavbar, BapsAvatar, BapsIcon, BapsIconField, BapsInputIcon, BapsInputText] });
+
+const HEADER_END = `
+        <baps-iconfield navbar-end>
+          <baps-inputicon><baps-icon name="search-2" [size]="16" /></baps-inputicon>
+          <input bapsInputText type="search" placeholder="Search" aria-label="Search" />
+        </baps-iconfield>
+        <button navbar-end type="button" aria-label="Notifications" style="border:none; background:transparent; color:inherit; cursor:pointer">
+          <baps-icon name="notification" />
+        </button>
+        <baps-avatar navbar-end size="m" label="NP" />`;
+
+/** Header links: logo and title, top-tier links, search, an action and the avatar. */
+export const HeaderLinks: Story = {
+  decorators: [headerModules],
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { links: HEADER_LINKS, active: 'Sabha' },
+    template: `
+      <baps-navbar title="Mandir" [links]="links" [activeLink]="active" (linkClick)="active = $event.label">${HEADER_END}
+      </baps-navbar>
+    `,
+  }),
+};
+
+/** Dual-tier: the top link picks a section; the second tier lists its pages. */
+export const DualTierHeader: Story = {
+  decorators: [headerModules],
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: {
+      links: HEADER_LINKS,
+      subs: SUB_LINKS,
+      active: 'Sabha',
+      page: 'Attendance',
+      /* A top link switches the section; a second-tier link picks the page. */
+      pick(this: { subs: Record<string, { label: string }[]>; active: string; page: string }, label: string) {
+        if (this.subs[label]) {
+          this.active = label;
+          this.page = this.subs[label][0].label;
+        } else {
+          this.page = label;
+        }
+      },
+    },
+    template: `
+      <baps-navbar
+        title="Mandir"
+        [links]="links"
+        [activeLink]="active"
+        [subLinks]="subs[active]"
+        [activeSubLink]="page"
+        [subnavLabel]="active + ' pages'"
+        (linkClick)="pick($event.label)">${HEADER_END}
+      </baps-navbar>
+    `,
+  }),
+};
+
+/**
+ * Mobile menu: below 768px the links and actions fold behind the menu
+ * button. Shown open; set the viewport toolbar to a phone to see it.
+ */
+export const HeaderMobileMenu: Story = {
+  decorators: [headerModules],
+  parameters: { controls: { disable: true }, viewport: { defaultViewport: 'mobile1' } },
+  render: () => ({
+    props: { links: HEADER_LINKS, subs: SUB_LINKS, open: true },
+    template: `
+      <baps-navbar title="Mandir" [links]="links" activeLink="Seva" [subLinks]="subs['Seva']" activeSubLink="Rota" subnavLabel="Seva pages"
+        [mobileMenuOpen]="open" (mobileMenuToggle)="open = $event">${HEADER_END}
       </baps-navbar>
     `,
   }),

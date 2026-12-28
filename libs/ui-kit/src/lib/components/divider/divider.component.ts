@@ -2,6 +2,10 @@ import { Component, Input, ViewEncapsulation } from '@angular/core';
 import { Divider } from 'primeng/divider';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 
+/** Untitled content divider styles. */
+export type BapsDividerVariant =
+  'single-line' | 'dual-line' | 'background-fill';
+
 /**
  * baps-divider — visual separator between content sections.
  *
@@ -16,13 +20,15 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     <p-divider
       [layout]="layout"
       [type]="type"
-      [align]="align"
+      [align]="align ?? (variant ? 'center' : undefined)"
       [styleClass]="styleClass"
     >
       <ng-content></ng-content>
     </p-divider>
   `,
   encapsulation: ViewEncapsulation.None,
+  // Untitled content dividers (variant). Shared with React via divider.css.
+  styleUrls: ['../../styles/components/divider/_divider-content.scss'],
   styles: `
     /* ── Compact (size="compact") ──
        The toolbar separator from the Sampark Portal frames: a 1x16px rule with
@@ -65,15 +71,18 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     /* ── Sampark scope ──
        Width and colour only. A border shorthand also sets the style, so it
        turned every Sampark dashed or dotted divider back into a solid one. */
-    :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider) .p-divider-horizontal::before {
+    :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider)
+      .p-divider-horizontal::before {
       border-top-width: 1px;
       border-top-color: var(--color-sampark-border-default, #e1e0e0);
     }
-    :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider) .p-divider-vertical::before {
+    :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider)
+      .p-divider-vertical::before {
       border-left-width: 1px;
       border-left-color: var(--color-sampark-border-default, #e1e0e0);
     }
-    :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider) .p-divider-content {
+    :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider)
+      .p-divider-content {
       background: var(--color-sampark-surface-card, #ffffff);
       color: var(--color-sampark-text-muted, #9f9c9c);
       font-size: 0.75rem;
@@ -83,21 +92,28 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     }
 
     /* ── Dark mode ── */
-    .baps-dark :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider) .p-divider-horizontal::before {
+    .baps-dark
+      :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider)
+      .p-divider-horizontal::before {
       border-top-color: var(--color-mybky-mono-700, #3d4144);
     }
-    .baps-dark :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider) .p-divider-vertical::before {
+    .baps-dark
+      :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider)
+      .p-divider-vertical::before {
       border-left-color: var(--color-mybky-mono-700, #3d4144);
     }
-    .baps-dark :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider) .p-divider-content {
+    .baps-dark
+      :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider)
+      .p-divider-content {
       background: var(--color-mybky-mono-900, #181b1d);
       color: var(--color-mybky-mono-400, #b6b6af);
     }
   `,
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
-    '[attr.data-size]': "size",
+    '[attr.data-size]': 'size',
     '[attr.data-layout]': 'layout',
+    '[attr.data-variant]': "layout === 'horizontal' ? variant ?? null : null",
   },
 })
 export class BapsDivider {
@@ -116,6 +132,14 @@ export class BapsDivider {
    * 'default' when separating stacked content.
    */
   @Input() size: 'default' | 'compact' = 'default';
+  /**
+   * Untitled "Content dividers", horizontal only. 'single-line': a rule each
+   * side of the content; 'dual-line': the content between a top and a bottom
+   * rule; 'background-fill': the content on a filled, rounded bar. Content is
+   * centred unless `align` says otherwise, and takes Untitled's 14px medium
+   * label. Put text, a baps-button or a baps-button-group inside.
+   */
+  @Input() variant?: BapsDividerVariant;
 
   /** Visual skin: 'mybky' (default) or 'sampark'. */
   @Input() brand: BapsBrand = injectBapsBrand();

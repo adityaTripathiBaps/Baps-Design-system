@@ -37,6 +37,23 @@ export default function ${name}() {
 }`,
 });
 
+const SETUP_BUTTONS = `${setupFor('divider', false, '@org/ui-kit-react/styles')}
+
+import { BapsButton, BapsButtonGroup, BapsDivider } from '@org/ui-kit-react';`;
+
+const buttonExamples = (name: string, jsx: string): Pick<SnippetSet, 'react' | 'next'> => ({
+  react: `${SETUP_BUTTONS}
+
+export function ${name}() {
+  return ${jsx};
+}`,
+  next: `${SETUP_BUTTONS}
+
+export default function ${name}() {
+  return ${jsx};
+}`,
+});
+
 export const dividerSnippets: Record<string, SnippetSet> = {
   Example: {
     primeng: `<div style="display:flex; flex-direction:column; gap:0.25rem; width:20rem">
@@ -92,6 +109,52 @@ export const dividerSnippets: Record<string, SnippetSet> = {
       <BapsDivider brand="sampark" />
       <span>Turn this on to auto-create the project.</span>
     </div>
+  )`,
+    ),
+  },
+  SingleLine: {
+    primeng: `<baps-divider variant="single-line">Today</baps-divider>`,
+    ...examples('SingleLineDivider', '<BapsDivider variant="single-line">Today</BapsDivider>'),
+  },
+  DualLine: {
+    primeng: `<baps-divider variant="dual-line">Today</baps-divider>`,
+    ...examples('DualLineDivider', '<BapsDivider variant="dual-line">Today</BapsDivider>'),
+  },
+  BackgroundFill: {
+    primeng: `<baps-divider variant="background-fill">Today</baps-divider>`,
+    ...examples('BackgroundFillDivider', '<BapsDivider variant="background-fill">Today</BapsDivider>'),
+  },
+  WithButton: {
+    primeng: `<baps-divider variant="single-line">
+  <baps-button label="Show earlier sabhas" icon="arrow-down" severity="secondary" [outlined]="true" size="small" />
+</baps-divider>`,
+    ...buttonExamples(
+      'ShowEarlierSabhas',
+      `(
+    <BapsDivider variant="single-line">
+      <BapsButton label="Show earlier sabhas" icon="arrow-down" severity="secondary" outlined size="small" />
+    </BapsDivider>
+  )`,
+    ),
+  },
+  WithButtonGroup: {
+    primeng: `<baps-divider variant="single-line">
+  <baps-button-group ariaLabel="Sabha actions">
+    <baps-button label="Add sabha" icon="plus" severity="secondary" [outlined]="true" size="small" />
+    <baps-button label="Filter" icon="filter" severity="secondary" [outlined]="true" size="small" />
+    <baps-button label="Calendar" icon="calendar" severity="secondary" [outlined]="true" size="small" />
+  </baps-button-group>
+</baps-divider>`,
+    ...buttonExamples(
+      'SabhaActionsDivider',
+      `(
+    <BapsDivider variant="single-line">
+      <BapsButtonGroup aria-label="Sabha actions">
+        <BapsButton label="Add sabha" icon="plus" severity="secondary" outlined size="small" />
+        <BapsButton label="Filter" icon="filter" severity="secondary" outlined size="small" />
+        <BapsButton label="Calendar" icon="calendar" severity="secondary" outlined size="small" />
+      </BapsButtonGroup>
+    </BapsDivider>
   )`,
     ),
   },

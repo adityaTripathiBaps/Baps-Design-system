@@ -6,6 +6,12 @@ import { ProgressBar } from 'primeng/progressbar';
 import { SAMPARK_PROGRESSBAR_TOKENS } from '../../theme/sampark.theme';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 
+export type BapsProgressBarLabelLayout =
+  | 'compact'
+  | 'detailed'
+  | 'top-floating'
+  | 'bottom-floating';
+
 /**
  * baps-progressbar — determinate or indeterminate progress indicator.
  *
@@ -25,7 +31,11 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [dt]="dt"
       [attr.aria-label]="ariaLabel || null"
     ></p-progressbar>
-    @if (labelLayout) {
+    @if (isFloating) {
+      @if (mode === 'determinate') {
+        <span class="baps-progressbar__bubble" [style.left.%]="clampedValue" aria-hidden="true">{{ caption }}</span>
+      }
+    } @else if (labelLayout) {
       <span class="baps-progressbar__caption" aria-hidden="true">{{ caption }}</span>
     }
   `,
@@ -145,6 +155,8 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     '[class.baps-progressbar-has-value]': 'showValue',
     '[class.baps-progressbar--compact]': "labelLayout === 'compact'",
     '[class.baps-progressbar--detailed]': "labelLayout === 'detailed'",
+    '[class.baps-progressbar--top-floating]': "labelLayout === 'top-floating'",
+    '[class.baps-progressbar--bottom-floating]': "labelLayout === 'bottom-floating'",
     '[class.baps-progressbar-success]': "severity === 'success'",
     '[class.baps-progressbar-info]': "severity === 'info'",
     '[class.baps-progressbar-warning]': "severity === 'warning'",
@@ -172,9 +184,14 @@ export class BapsProgressBar {
    * ("🟢 Component Library" Progress bar 754:10530):
    * - `compact`: the label sits to the right of the bar, in a 40px column.
    * - `detailed`: the label sits under the bar, right-aligned.
+   * - `top-floating` / `bottom-floating`: Untitled UI "Label=Top floating /
+   *   Bottom floating" (zXcpCj6tGToI8RVYKsSZll 1085:57382). The default 8px
+   *   bar with a small bubble that follows the end of the fill, above or
+   *   below it. The host reserves the bubble's height so it does not overlap
+   *   what is around it. Determinate mode only.
    * Unset keeps the plain bar, which is unchanged.
    */
-  @Input() labelLayout?: 'compact' | 'detailed';
+  @Input() labelLayout?: BapsProgressBarLabelLayout;
   /**
    * Text for the outside label. Defaults to the rounded value, e.g. "40%".
    * Figma's detailed example reads "40% uploaded...".
@@ -183,6 +200,16 @@ export class BapsProgressBar {
 
   get caption(): string {
     return this.label ?? `${Math.round(this.value)}%`;
+  }
+
+  get isFloating(): boolean {
+    return this.labelLayout === 'top-floating' || this.labelLayout === 'bottom-floating';
+  }
+
+  /** Where the floating bubble sits: the end of the fill, kept on the track. */
+  get clampedValue(): number {
+    const n = Number(this.value);
+    return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0;
   }
   /** Semantic colour for the fill bar. */
   @Input() severity?: 'success' | 'info' | 'warning' | 'error';

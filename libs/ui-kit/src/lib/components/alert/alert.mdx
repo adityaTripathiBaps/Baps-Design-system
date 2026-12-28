@@ -10,7 +10,7 @@ import {
   PageNav,
 } from '@baps/docs-blocks';
 import * as AlertStories from './alert.stories';
-import { alertSnippets } from './alert.snippets';
+import { alertSnippets, alertUntitledSnippets } from './alert.snippets';
 
 <Meta of={AlertStories} />
 
@@ -97,6 +97,101 @@ An inline notification banner: a coloured accent bar, a severity icon, text, and
   description="Each card part is optional — progress, actions and timestamp can all be dropped."
   of={AlertStories.CardParts}
   snippets={alertSnippets.CardParts}
+/>
+
+### Floating and full-width alerts
+
+Untitled UI alerts: `baps-alert-floating` is a bordered card, `baps-alert-full-width` an edge-to-edge banner. Both carry a featured icon, a title, a description, a dismiss and a confirm action, and a close X. The colour changes only the icon; the surface stays neutral in every colour and both brands.
+
+<DemoCard
+  title="Floating alert: default"
+  description="A neutral card with the framed grey icon, for news that needs no colour."
+  of={AlertStories.FloatingDefault}
+  snippets={alertUntitledSnippets.FloatingDefault}
+/>
+
+<DemoCard
+  title="Floating alert: brand"
+  description="The brand primary icon, for announcements from the app itself."
+  of={AlertStories.FloatingBrand}
+  snippets={alertUntitledSnippets.FloatingBrand}
+/>
+
+<DemoCard
+  title="Floating alert: gray"
+  description="The ringed grey icon, for routine updates."
+  of={AlertStories.FloatingGray}
+  snippets={alertUntitledSnippets.FloatingGray}
+/>
+
+<DemoCard
+  title="Floating alert: error"
+  description="Something failed and needs action. Announced at once (role=alert)."
+  of={AlertStories.FloatingError}
+  snippets={alertUntitledSnippets.FloatingError}
+/>
+
+<DemoCard
+  title="Floating alert: warning"
+  description="Something will go wrong soon unless the person acts."
+  of={AlertStories.FloatingWarning}
+  snippets={alertUntitledSnippets.FloatingWarning}
+/>
+
+<DemoCard
+  title="Floating alert: success"
+  description="An action finished."
+  of={AlertStories.FloatingSuccess}
+  snippets={alertUntitledSnippets.FloatingSuccess}
+/>
+
+<DemoCard
+  title="Full-width alert: default"
+  description="An edge-to-edge banner at the top of a page, with secondary and primary buttons."
+  of={AlertStories.FullWidthDefault}
+  snippets={alertUntitledSnippets.FullWidthDefault}
+/>
+
+<DemoCard
+  title="Full-width alert: brand"
+  description="From md the title and description share a row and the description truncates to one line."
+  of={AlertStories.FullWidthBrand}
+  snippets={alertUntitledSnippets.FullWidthBrand}
+/>
+
+<DemoCard
+  title="Full-width alert: gray"
+  description="Routine, page-wide news."
+  of={AlertStories.FullWidthGray}
+  snippets={alertUntitledSnippets.FullWidthGray}
+/>
+
+<DemoCard
+  title="Full-width alert: error"
+  description="A page-wide failure, announced at once."
+  of={AlertStories.FullWidthError}
+  snippets={alertUntitledSnippets.FullWidthError}
+/>
+
+<DemoCard
+  title="Full-width alert: warning"
+  description="A page-wide warning."
+  of={AlertStories.FullWidthWarning}
+  snippets={alertUntitledSnippets.FullWidthWarning}
+/>
+
+<DemoCard
+  title="Full-width alert: success"
+  description="A page-wide confirmation."
+  of={AlertStories.FullWidthSuccess}
+  snippets={alertUntitledSnippets.FullWidthSuccess}
+/>
+
+<DemoCard
+  title="Full-width alert: link actions"
+  description="Set actionType to link to swap the buttons for grey and colour text links."
+  of={AlertStories.FullWidthLinks}
+  snippets={alertUntitledSnippets.FullWidthLinks}
 />
 
 <BrandOnly brand="sampark">
@@ -191,6 +286,8 @@ Fixing this means editing the component's own stylesheet, which is outside a doc
     { key: 'Space', action: 'Activate the focused button' },
   ]}
 />
+
+Floating and full-width alerts: an error is `role="alert"` and announces at once; every other colour is `role="status"`, which waits for a pause. The close X is named by `closeLabel` (default "Close") and fires the same `(dismissed)` as the dismiss action. The featured icon is decorative; the title carries the meaning.
 
 An alert with no close button and no actions has nothing focusable, which is correct — it is content, not a control.
 

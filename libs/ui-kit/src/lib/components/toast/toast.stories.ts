@@ -5,6 +5,8 @@ import { expect, userEvent, within } from '@storybook/test';
 import { MessageService } from 'primeng/api';
 import { BapsToast } from './toast.component';
 import { BapsButton } from '../button/button.component';
+import { action } from '@storybook/addon-actions';
+import { BapsNotification, type BapsNotificationColor } from './notification.component';
 
 /**
  * A host that INJECTS MessageService, because a story template cannot.
@@ -222,4 +224,139 @@ export const BottomCenter: Story = {
  */
 export const NoDuplicates: Story = {
   args: { preventOpenDuplicates: true },
+};
+
+/* ── Untitled UI notifications: the baps-notification card ─────────────── */
+
+const notification = moduleMetadata({ imports: [BapsNotification] });
+const IMAGE = 'https://primefaces.org/cdn/primeng/images/demo/galleria/galleria5.jpg';
+const AVATAR = 'https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png';
+
+/** BAPS copy for each Untitled colour. */
+const NOTIFICATION_COPY: Record<BapsNotificationColor, { title: string; description: string; confirm: string }> = {
+  default: {
+    title: 'Sabha starts in 15 minutes',
+    description: 'Sunday sabha begins at 4:00 PM in the main hall. Seating opens at 3:45 PM.',
+    confirm: 'View details',
+  },
+  brand: {
+    title: 'New event published',
+    description: 'Diwali annakut, 8 November, is now open for volunteer sign-up.',
+    confirm: 'Sign up',
+  },
+  gray: {
+    title: 'Roster updated',
+    description: 'The parking seva roster for this weekend changed. Check your shift.',
+    confirm: 'View roster',
+  },
+  error: {
+    title: 'Could not save attendance',
+    description: 'The server did not respond. Your marks are kept on this device; try again.',
+    confirm: 'Try again',
+  },
+  warning: {
+    title: 'Storage almost full',
+    description: 'The centre photo library is 90% full. Archive old albums to free space.',
+    confirm: 'Manage storage',
+  },
+  success: {
+    title: 'Registration confirmed',
+    description: 'Nilesh is on the parking team for Diwali, 8 November at 4:00 PM.',
+    confirm: 'View details',
+  },
+};
+
+const iconNotification = (color: BapsNotificationColor): Story => ({
+  decorators: [notification],
+  args: { brand: undefined },
+  parameters: { controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: { ...args, copy: NOTIFICATION_COPY[color], onDismissed: action('dismissed'), onConfirmed: action('confirmed') },
+    template: `
+      <baps-notification
+        color="${color}"
+        [brand]="brand"
+        [title]="copy.title"
+        [description]="copy.description"
+        [confirmLabel]="copy.confirm"
+        (dismissed)="onDismissed()"
+        (confirmed)="onConfirmed()"
+      />
+    `,
+  }),
+});
+
+/** Untitled IconNotification, colour default: framed grey icon, 400px card. */
+export const IconNotificationDefault = iconNotification('default');
+/** Colour brand: the brand primary icon. */
+export const IconNotificationBrand = iconNotification('brand');
+export const IconNotificationGray = iconNotification('gray');
+/** Colour error. role="alert"; every other colour is role="status". */
+export const IconNotificationError = iconNotification('error');
+export const IconNotificationWarning = iconNotification('warning');
+export const IconNotificationSuccess = iconNotification('success');
+
+/** The icon card with a progress bar: an upload in flight. */
+export const ProgressNotification: Story = {
+  decorators: [notification],
+  args: { brand: undefined },
+  parameters: { controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: args,
+    template: `
+      <baps-notification
+        color="brand"
+        icon="cloud-upload"
+        [brand]="brand"
+        title="Uploading shibir photos"
+        description="12 of 30 photos from the Yuva shibir are uploaded to the centre album."
+        [progress]="40"
+        progressLabel="40% uploaded..."
+        dismissLabel="Cancel"
+        confirmLabel="Upload more"
+      />
+    `,
+  }),
+};
+
+/** A 160px thumbnail on the left; the card widens to 496px. */
+export const ImageNotification: Story = {
+  decorators: [notification],
+  args: { brand: undefined },
+  parameters: { controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: { ...args, image: IMAGE },
+    template: `
+      <baps-notification
+        [brand]="brand"
+        [imageSrc]="image"
+        imageAlt=""
+        title="Festival album is live"
+        timestamp="2 mins ago"
+        description="Photos from the Janmashtami celebration are ready to view and share."
+        confirmLabel="View album"
+      />
+    `,
+  }),
+};
+
+/** An avatar, a name and a timestamp: a message from a person. */
+export const AvatarNotification: Story = {
+  decorators: [notification],
+  args: { brand: undefined },
+  parameters: { controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: { ...args, avatar: AVATAR },
+    template: `
+      <baps-notification
+        [brand]="brand"
+        [avatarImage]="avatar"
+        title="Amita Patel"
+        timestamp="2 mins ago"
+        description="Shared the bal mandal lesson plan for 18 May with you."
+        dismissLabel="Dismiss"
+        confirmLabel="Open plan"
+      />
+    `,
+  }),
 };

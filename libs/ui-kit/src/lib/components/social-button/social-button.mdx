@@ -1,0 +1,122 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as SocialButtonStories from './social-button.stories';
+import { socialButtonSnippets } from './social-button.snippets';
+
+<Meta of={SocialButtonStories} />
+
+<PageHeader title="Social button" copyOf={SocialButtonStories.Playground}>
+A "Sign in with…" button for a Google, Facebook, Apple, Twitter, Figma or Dribbble account.
+</PageHeader>
+
+<DemoCard title="Social button example" of={SocialButtonStories.Example} snippets={socialButtonSnippets.Example} hideCustom />
+
+## Overview
+
+Use it on sign-in and sign-up screens. Each button wears the provider's own colours and logo, so it looks the same in MyBKY and Sampark and does not follow the brand toolbar.
+
+## Usage
+
+```html
+<baps-social-button social="google" (click)="signIn('google')" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={SocialButtonStories.Playground} snippets={socialButtonSnippets.Playground} />
+
+<DemoCard title="Brand" of={SocialButtonStories.Brand} snippets={socialButtonSnippets.Brand}>
+
+`theme="brand"` (the default) fills the button with the provider's colour. Google's button stays white, as Google's own rules ask.
+
+</DemoCard>
+
+<DemoCard title="Color with brand" of={SocialButtonStories.ColorBrand} snippets={socialButtonSnippets.ColorBrand}>
+
+`theme="color-brand"`: a white button with the colour logo.
+
+</DemoCard>
+
+<DemoCard title="Color" of={SocialButtonStories.Color} snippets={socialButtonSnippets.Color}>
+
+`theme="color"`: a white button with a grey logo, for a quieter page.
+
+</DemoCard>
+
+<DemoCard title="Gray" of={SocialButtonStories.Gray} snippets={socialButtonSnippets.Gray}>
+
+`theme="gray"` is Untitled's name for `color` and looks the same, so code copied from Untitled works unchanged. Untitled's `color` is our `color-brand`.
+
+</DemoCard>
+
+<DemoCard title="Sizes" of={SocialButtonStories.Sizes} snippets={socialButtonSnippets.Sizes} hideCustom>
+
+`size="lg"` (the default) is 44px with 16px text and a 24px logo. `size="md"` is 40px with 14px text and a 16px logo; icon-only is a 40px square.
+
+</DemoCard>
+
+<DemoCard title="Link" of={SocialButtonStories.Link} snippets={socialButtonSnippets.Link} hideCustom>
+
+Set `href` and the button renders as a link, for a sign-in route your server handles. A disabled link drops its `href` and sets `aria-disabled="true"`.
+
+</DemoCard>
+
+<DemoCard title="Icon only" of={SocialButtonStories.IconOnly} snippets={socialButtonSnippets.IconOnly} hideCustom>
+
+`[iconOnly]="true"` shows a 44px square with the logo alone. The label is kept as its accessible name.
+
+</DemoCard>
+
+## Groups
+
+<DemoCard title="Brand group" of={SocialButtonStories.BrandGroup} snippets={socialButtonSnippets.BrandGroup} hideCustom>
+
+Untitled "brand" group: full-width buttons, stacked, in the providers' fills.
+
+</DemoCard>
+
+<DemoCard title="Icon brand group" of={SocialButtonStories.IconBrandGroup} snippets={socialButtonSnippets.IconBrandGroup} hideCustom>
+
+Untitled "icon brand" group: a row of icon-only buttons in the providers' fills.
+
+</DemoCard>
+
+<DemoCard title="Color group" of={SocialButtonStories.ColorGroup} snippets={socialButtonSnippets.ColorGroup} hideCustom>
+
+Untitled "color" group (`theme="color-brand"`): white buttons with colour logos, stacked.
+
+</DemoCard>
+
+<DemoCard title="Icon color group" of={SocialButtonStories.IconColorGroup} snippets={socialButtonSnippets.IconColorGroup} hideCustom>
+
+Untitled "icon color" group: a row of white icon-only buttons with colour logos.
+
+</DemoCard>
+
+<DemoCard title="Gray group" of={SocialButtonStories.GrayGroup} snippets={socialButtonSnippets.GrayGroup} hideCustom>
+
+Untitled "gray" group (`theme="gray"`): white buttons with grey logos, stacked.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={SocialButtonStories} />
+
+## When not to use
+
+| Need                                   | Use                     | Not this              |
+| -------------------------------------- | ----------------------- | --------------------- |
+| A sign-in with a BAPS account          | `baps-button`           | A social button       |
+| A link to a social profile             | `baps-link` with an icon | A "Sign in with" button |
+| Any other action                       | `baps-button`           | A social button       |
+
+## Accessibility
+
+- It is a real `<button type="button">`; Enter and Space press it. With `href` it is a real link, which Enter follows.
+- The label is the name: "Sign in with Google" by default, or your `label`. Icon-only buttons keep it as `aria-label`, so they never go unnamed.
+- The logo is decorative (`aria-hidden`).
+- Untitled's 4px grey focus ring is nearly invisible on white, so keyboard focus also draws a 2px dark outline outside it.
+- Brand fills, white text (16px semibold, so 4.5:1 is the bar): Facebook 4.23:1, Twitter 2.83:1, Dribbble 3.56:1. Apple and Figma (black) are 21:1, and the white buttons are 9.46:1. The fills are the providers' own and cannot change; use `color-brand` where the label has to clear 4.5:1.
+
+<PageNav />

@@ -1,0 +1,261 @@
+/* baps-badge-group — a tinted pill holding a badge and a message.
+ *
+ * Untitled UI "Badge group" (zXcpCj6tGToI8RVYKsSZll, node 1046:8088), geometry
+ * value for value:
+ *   md  Inter 12/18 medium, 8px gap, 4px block padding, 16px radius.
+ *       Leading: 4px start / 10px end, badge 8px sides, arrow 16 after the
+ *       message (4px gap). Trailing: 12px start / 4px end, badge 8px / 6px
+ *       sides with a 12px arrow inside (4px gap).
+ *   lg  Inter 14/20 medium, 12px gap. Leading: 4 / 10, badge 10px sides.
+ *       Trailing: 14 / 4, badge 10px / 8px sides.
+ *   Inner badge: white fill, 1px border, 2px block padding, 16px radius.
+ *
+ * Colours: Untitled's Brand/Gray/Error/Warning/Success ramps map to the BAPS
+ * tag tokens of the same severity (fill and border). The ink is the tag ink,
+ * except warning (both brands) and Sampark success, whose tag ink is under
+ * 4.5:1 on its own fill at 12px; those read the semantic *-text token
+ * instead. Dark follows the tag's dark scheme (baps.theme.ts): a 16% wash of
+ * the hue, ink on the tint step. Untitled's mix-blend-mode: multiply is not
+ * copied: it would turn the pill black on a dark ground.
+ */
+// Defaults (primary, md, leading) live on the bare element; :where() names the classes at zero specificity.
+baps-badge-group,
+baps-badge-group:where(.baps-badge-group--primary, .baps-badge-group--md, .baps-badge-group--leading) {
+  --baps-badge-group-fill: var(--tag-mybky-primary-background, #eef0f8);
+  --baps-badge-group-border: var(--tag-mybky-primary-border, rgba(159, 173, 217, 0.2));
+  --baps-badge-group-ink: var(--tag-mybky-primary-text, #384871);
+  --baps-badge-group-badge-fill: var(--color-mybky-surface-card, #ffffff);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--space-1, 0.25rem) var(--space-2-5, 0.625rem) var(--space-1, 0.25rem) var(--space-1, 0.25rem);
+  border-radius: 1rem;
+  background: var(--baps-badge-group-fill);
+  color: var(--baps-badge-group-ink);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: 1.125rem;
+  white-space: nowrap;
+}
+
+baps-badge-group .baps-badge-group__badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1, 0.25rem);
+  padding: var(--space-0-5, 0.125rem) var(--space-2, 0.5rem);
+  border: 1px solid var(--baps-badge-group-border);
+  border-radius: 1rem;
+  background: var(--baps-badge-group-badge-fill);
+}
+
+baps-badge-group .baps-badge-group__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 0.25rem);
+  min-width: 0;
+}
+
+baps-badge-group .baps-badge-group__message {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+baps-badge-group .baps-badge-group__arrow {
+  flex: none;
+}
+
+/* Trailing: the message leads, the badge (with its arrow) closes the pill. */
+baps-badge-group.baps-badge-group--trailing {
+  padding-inline: var(--space-3, 0.75rem) var(--space-1, 0.25rem);
+}
+baps-badge-group.baps-badge-group--trailing .baps-badge-group__badge {
+  padding-inline: var(--space-2, 0.5rem) var(--space-1-5, 0.375rem);
+}
+
+/* lg */
+baps-badge-group.baps-badge-group--lg {
+  gap: var(--space-3, 0.75rem);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: 1.25rem;
+}
+baps-badge-group.baps-badge-group--lg .baps-badge-group__badge {
+  padding-inline: var(--space-2-5, 0.625rem);
+}
+baps-badge-group.baps-badge-group--lg.baps-badge-group--trailing {
+  padding-inline: var(--space-3-5, 0.875rem) var(--space-1, 0.25rem);
+}
+baps-badge-group.baps-badge-group--lg.baps-badge-group--trailing .baps-badge-group__badge {
+  padding-inline: var(--space-2-5, 0.625rem) var(--space-2, 0.5rem);
+}
+
+/* ── MyBKY colours ── */
+baps-badge-group.baps-badge-group--gray {
+  --baps-badge-group-fill: var(--tag-mybky-secondary-background, #f8fafb);
+  --baps-badge-group-border: var(--tag-mybky-grey-border, #e4ecf1);
+  --baps-badge-group-ink: var(--tag-mybky-grey-text, #2b2f32);
+}
+baps-badge-group.baps-badge-group--error {
+  --baps-badge-group-fill: var(--tag-mybky-error-background, #fdd8d8);
+  --baps-badge-group-border: var(--tag-mybky-error-border, #b8474a33);
+  --baps-badge-group-ink: var(--tag-mybky-error-text, #c32226);
+}
+baps-badge-group.baps-badge-group--warning {
+  --baps-badge-group-fill: var(--tag-mybky-warning-background, #fdedd8);
+  --baps-badge-group-border: var(--tag-mybky-warning-border, #e0a65233);
+  --baps-badge-group-ink: var(--color-mybky-warning-text, #9e691c);
+}
+baps-badge-group.baps-badge-group--success {
+  --baps-badge-group-fill: var(--tag-mybky-success-background, #d8fdeb);
+  --baps-badge-group-border: var(--tag-mybky-success-border, #40bf8433);
+  --baps-badge-group-ink: var(--tag-mybky-success-text, #178251);
+}
+
+/* ── Sampark colours ── */
+:is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group) {
+  --baps-badge-group-fill: var(--tag-sampark-primary-background, rgba(135, 48, 48, 0.1));
+  --baps-badge-group-border: var(--tag-sampark-primary-border, rgba(135, 48, 48, 0.2));
+  --baps-badge-group-ink: var(--tag-sampark-primary-text, #b44141);
+  --baps-badge-group-badge-fill: var(--color-sampark-surface-card, #ffffff);
+}
+:is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--gray {
+  --baps-badge-group-fill: var(--tag-sampark-grey-background, #1514140a);
+  --baps-badge-group-border: var(--tag-sampark-grey-border, #e1e0e0);
+  --baps-badge-group-ink: var(--tag-sampark-grey-text, #595656);
+}
+:is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--error {
+  --baps-badge-group-fill: var(--tag-sampark-error-background, #fde8e8);
+  --baps-badge-group-border: var(--tag-sampark-error-border, #ea151a33);
+  --baps-badge-group-ink: var(--tag-sampark-error-text, #cc0005);
+}
+:is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--warning {
+  --baps-badge-group-fill: var(--tag-sampark-warning-background, #fef4e6);
+  --baps-badge-group-border: var(--tag-sampark-warning-border, #faab3833);
+  --baps-badge-group-ink: var(--color-sampark-warning-text, #a76404);
+}
+:is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--success {
+  --baps-badge-group-fill: var(--tag-sampark-success-background, #e8fcf0);
+  --baps-badge-group-border: var(--tag-sampark-success-border, #17b56c33);
+  --baps-badge-group-ink: var(--color-sampark-success-text, #07854b);
+}
+
+/* ── Dark: the tag's dark scheme, a 16% wash of the hue and ink on its tint.
+   Selector chains mirror the light ones so each brand keeps its own. ── */
+.baps-dark baps-badge-group {
+  --baps-badge-group-hue: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-badge-group-ink: var(--color-mybky-dark-primary-hover, #bdc6e4);
+}
+.baps-dark baps-badge-group.baps-badge-group--gray {
+  --baps-badge-group-hue: var(--color-mybky-mono-0, #ffffff);
+  --baps-badge-group-ink: var(--color-mybky-dark-text-secondary, #e4ecf1);
+}
+.baps-dark baps-badge-group.baps-badge-group--error {
+  --baps-badge-group-hue: var(--color-mybky-error-80, #e05255);
+  --baps-badge-group-ink: var(--color-mybky-error-tint, #ec9394);
+}
+.baps-dark baps-badge-group.baps-badge-group--warning {
+  --baps-badge-group-hue: var(--color-mybky-warning-60, #e0a652);
+  --baps-badge-group-ink: var(--color-mybky-warning-tint, #ecc893);
+}
+.baps-dark baps-badge-group.baps-badge-group--success {
+  --baps-badge-group-hue: var(--color-mybky-success-400, #40bf84);
+  --baps-badge-group-ink: var(--color-mybky-success-tint, #93ecbb);
+}
+.baps-dark :is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group) {
+  --baps-badge-group-hue: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-badge-group-ink: var(--color-sampark-dark-primary-default, #d48787);
+}
+.baps-dark :is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--gray {
+  --baps-badge-group-hue: var(--color-sampark-mono-0, #ffffff);
+  --baps-badge-group-ink: var(--color-sampark-dark-text-secondary, #e6e6e5);
+}
+.baps-dark :is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--error {
+  --baps-badge-group-hue: var(--color-sampark-error-60, #f27376);
+  --baps-badge-group-ink: var(--color-sampark-error-40, #f9b9ba);
+}
+.baps-dark :is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--warning {
+  --baps-badge-group-hue: var(--color-sampark-warning-60, #faab38);
+  --baps-badge-group-ink: var(--color-sampark-warning-40, #fcca83);
+}
+.baps-dark :is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--success {
+  --baps-badge-group-hue: var(--color-sampark-success-60, #17b56c);
+  --baps-badge-group-ink: var(--color-sampark-success-40, #82e3af);
+}
+/* One fill/border rule for both brands, read from the per-colour hue. */
+.baps-dark baps-badge-group {
+  --baps-badge-group-fill: color-mix(in srgb, var(--baps-badge-group-hue), transparent 84%);
+  --baps-badge-group-border: color-mix(in srgb, var(--baps-badge-group-hue), transparent 70%);
+}
+
+/* ── theme="modern" ─────────────────────────────────────────────────────────
+ * Untitled UI React BadgeGroup theme "modern" (not in the free Figma file;
+ * geometry from the Untitled React source): a neutral card pill with a 1px
+ * inset ring and the xs shadow, radius 10px (md) / 12px (lg); the badge is a
+ * 6px-radius card chip with its own ring and shadow, holding an 8px dot in
+ * the colour, 6px before the text. Paddings and gaps stay the light theme's.
+ * The colour lives only in the dot, so text is the neutral secondary ink in
+ * every colour. Properties are written directly (not through the colour
+ * custom properties) so no colour rule can reach them. */
+baps-badge-group {
+  --baps-badge-group-dot: var(--color-mybky-primary-default, #5f78b8);
+  --baps-badge-group-modern-fill: var(--color-mybky-surface-card, #ffffff);
+  --baps-badge-group-modern-ring: var(--color-mybky-border-default, #e4ecf1);
+  --baps-badge-group-modern-ink: var(--color-mybky-text-secondary, #2b2f32);
+  --baps-badge-group-modern-shadow: var(--shadow-mybky-xs, 0 2px 4px rgba(16, 24, 40, 0.12));
+  --baps-badge-group-modern-badge-radius: var(--radius-mybky-sm, 0.375rem);
+}
+baps-badge-group.baps-badge-group--gray { --baps-badge-group-dot: var(--color-mybky-mono-500, #6f777d); }
+baps-badge-group.baps-badge-group--error { --baps-badge-group-dot: var(--color-mybky-error-80, #e05255); }
+baps-badge-group.baps-badge-group--warning { --baps-badge-group-dot: var(--color-mybky-warning-60, #e0a652); }
+baps-badge-group.baps-badge-group--success { --baps-badge-group-dot: var(--color-mybky-success-400, #40bf84); }
+
+:is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group) {
+  --baps-badge-group-dot: var(--color-sampark-primary-default, #c96868);
+  --baps-badge-group-modern-fill: var(--color-sampark-surface-card, #ffffff);
+  --baps-badge-group-modern-ring: var(--color-sampark-border-default, #e1e0e0);
+  --baps-badge-group-modern-ink: var(--color-sampark-text-secondary, #595656);
+  --baps-badge-group-modern-shadow: var(--shadow-sampark-xs, 0 1px 2px rgba(16, 24, 40, 0.15));
+  --baps-badge-group-modern-badge-radius: var(--radius-sampark-lg, 6px);
+}
+:is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--gray { --baps-badge-group-dot: var(--color-sampark-mono-60, #9f9c9c); }
+:is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--error { --baps-badge-group-dot: var(--color-sampark-error-60, #f27376); }
+:is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--warning { --baps-badge-group-dot: var(--color-sampark-warning-60, #faab38); }
+:is(baps-badge-group.baps-sampark, .baps-ds-sampark baps-badge-group).baps-badge-group--success { --baps-badge-group-dot: var(--color-sampark-success-60, #17b56c); }
+
+/* Dark: the dot takes the colour's dark hue (set above); card, ring and ink
+   take the dark surface roles. Sampark has no dark palette (ruling), so the
+   MyBKY dark roles serve both, as the light-theme dark block does. */
+.baps-dark baps-badge-group {
+  --baps-badge-group-dot: var(--baps-badge-group-hue);
+  --baps-badge-group-modern-fill: var(--color-mybky-dark-surface-card, #2b2f32);
+  --baps-badge-group-modern-ring: var(--color-mybky-dark-border-divider, #3d4144);
+  --baps-badge-group-modern-ink: var(--color-mybky-dark-text-secondary, #e4ecf1);
+}
+
+baps-badge-group.baps-badge-group--modern {
+  border-radius: 0.625rem;
+  background: var(--baps-badge-group-modern-fill);
+  color: var(--baps-badge-group-modern-ink);
+  box-shadow: inset 0 0 0 1px var(--baps-badge-group-modern-ring), var(--baps-badge-group-modern-shadow);
+}
+baps-badge-group.baps-badge-group--modern.baps-badge-group--lg {
+  border-radius: 0.75rem;
+}
+baps-badge-group.baps-badge-group--modern .baps-badge-group__badge {
+  gap: var(--space-1-5, 0.375rem);
+  border-color: var(--baps-badge-group-modern-ring);
+  border-radius: var(--baps-badge-group-modern-badge-radius);
+  background: var(--baps-badge-group-modern-fill);
+  box-shadow: var(--baps-badge-group-modern-shadow);
+}
+baps-badge-group .baps-badge-group__dot {
+  flex: none;
+  width: var(--space-2, 0.5rem);
+  height: var(--space-2, 0.5rem);
+  border-radius: 50%;
+  background: var(--baps-badge-group-dot);
+}

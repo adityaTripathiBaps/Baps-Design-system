@@ -11,6 +11,8 @@ import { BapsIcon } from '../icon/icon.js';
 export type BapsCheckboxSize = 'small' | 'large';
 export type BapsCheckboxBrand = 'mybky' | 'sampark';
 export type BapsCheckboxVariant = 'outlined' | 'filled';
+/** circle: Untitled UI "Check circle", filled accent with a white tick when checked. */
+export type BapsCheckboxShape = 'square' | 'circle';
 
 type BapsCheckboxNativeProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -24,6 +26,7 @@ type BapsCheckboxLabelProps =
 export type BapsCheckboxProps = BapsCheckboxNativeProps &
   BapsCheckboxLabelProps & {
     checkboxSize?: BapsCheckboxSize;
+    shape?: BapsCheckboxShape;
     brand?: BapsCheckboxBrand;
     variant?: BapsCheckboxVariant;
     indeterminate?: boolean;
@@ -37,6 +40,7 @@ export function BapsCheckbox({
   label,
   hint,
   checkboxSize = 'small',
+  shape = 'square',
   brand = 'mybky',
   variant,
   indeterminate = false,
@@ -141,6 +145,7 @@ export function BapsCheckbox({
       className: [
         brand === 'sampark' && 'baps-sampark',
         checkboxSize === 'large' && 'baps-checkbox-lg',
+        shape === 'circle' && 'baps-checkbox-circle',
         rootClassName,
       ]
         .filter(Boolean)

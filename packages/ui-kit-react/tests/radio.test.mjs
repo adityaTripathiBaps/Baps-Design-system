@@ -32,3 +32,25 @@ test('BapsRadio renders a native grouped input with label and ref', () => {
   assert.match(element.props.className, /\bbaps-sampark\b/);
   assert.match(control.props.className, /\bp-radiobutton-checked\b/);
 });
+
+test('BapsRadio renders a hint as aria-describedby, keeping a caller describedby', () => {
+  const element = BapsRadio({
+    id: 'shift-am',
+    name: 'shift',
+    label: 'Morning seva',
+    hint: 'Gate 2, 7 to 11 AM.',
+    'aria-describedby': 'policy',
+  });
+  const wrapper = element.props.children;
+  const input = wrapper.props.children[0].props.children[0];
+  const hint = wrapper.props.children[2];
+  assert.match(wrapper.props.className, /\bbaps-radio-has-hint\b/);
+  assert.equal(hint.props.id, 'shift-am-hint');
+  assert.equal(hint.props.className, 'baps-radio-hint');
+  assert.equal(input.props['aria-describedby'], 'policy shift-am-hint');
+
+  const bare = BapsRadio({ 'aria-label': 'Evening' });
+  const bareInput = bare.props.children.props.children[0].props.children[0];
+  assert.equal(bareInput.props['aria-describedby'], undefined);
+  assert.equal(bare.props.children.props.children[2], undefined);
+});

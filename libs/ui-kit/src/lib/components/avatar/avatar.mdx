@@ -152,6 +152,60 @@ rather than beside it.
 
 </BrandOnly>
 
+### Online, company, focus and profile
+
+Anatomy from Untitled UI's avatar set; colours follow the brand toolbar.
+
+<DemoCard title="Online indicator" of={AvatarStories.OnlineIndicator} snippets={avatarSnippets.OnlineIndicator} hideCustom>
+
+`statusDot="online"` or `"offline"` puts a green or grey dot at the bottom-right, 6 to 16px from xs to 2xl, in both brands. It also adds a hidden "Online" or "Offline" for screen readers; `statusLabel` replaces that text. `[statusDot]="true"` is the older dot: Sampark keeps it top-right, and MyBKY now shows the online dot where it used to show nothing.
+
+</DemoCard>
+
+<DemoCard title="Company badge" of={AvatarStories.CompanyBadge} snippets={avatarSnippets.CompanyBadge} hideCustom>
+
+`companyImage` shows a logo in a small ringed circle at the bottom-right, 10 to 20px from xs to 2xl. It is decorative unless you set `companyAlt`. It uses the same corner as the online dot and the icon badge, so use only one of them.
+
+</DemoCard>
+
+<DemoCard title="Focused" of={AvatarStories.Focused} snippets={avatarSnippets.Focused} hideCustom>
+
+The 4px focus ring appears only when the avatar is inside a link or a button. A plain avatar never takes focus. Tab to the example to see the ring. The button keeps its own focus outline as well, because the pale ring is hard to see on its own.
+
+</DemoCard>
+
+<DemoCard title="Profile photo" of={AvatarStories.ProfilePhoto} snippets={avatarSnippets.ProfilePhoto} hideCustom>
+
+`size="profile-md"` (96px) and `"profile-lg"` (160px) are for a profile header. They have a 4px ring in the page colour and a drop shadow. Sampark keeps its rounded square. The xs to 2xl sizes have not changed.
+
+</DemoCard>
+
+### Placeholder, verified and group ring
+
+<DemoCard title="Placeholder" of={AvatarStories.Placeholder} snippets={avatarSnippets.Placeholder} hideCustom>
+
+With no `image`, no `label` and nothing projected, the avatar shows the BAPS user icon. To use a different placeholder icon, project your own SVG (second row). In React, leave out `label`, `image` and `children`, and give the avatar an `aria-label` or `aria-hidden`.
+
+</DemoCard>
+
+<DemoCard title="Verified" of={AvatarStories.Verified} snippets={avatarSnippets.Verified} hideCustom>
+
+`[verified]="true"` adds a tick in the brand colour at the bottom-right, 10 to 20px from xs to 2xl. Screen readers hear "Verified", or the text in `verifiedLabel`. The tick shares its corner with the other markers: an online or offline status replaces it, and it replaces `companyImage`.
+
+</DemoCard>
+
+<DemoCard title="Group with count" of={AvatarStories.GroupWithCount} snippets={avatarSnippets.GroupWithCount} hideCustom>
+
+`[border]="true"` draws a ring in the page colour inside the avatar, 1.5px up to m and 2px from l, so overlapping avatars stay apart. The last avatar is a count: `label="+5"` on the brand tint. Give the count an accessible name such as "5 more volunteers" where the number alone is unclear.
+
+</DemoCard>
+
+<DemoCard title="Profile placeholder and initials" of={AvatarStories.ProfilePlaceholder} snippets={avatarSnippets.ProfilePlaceholder} hideCustom>
+
+The profile sizes without a photo: the user icon, or initials, inside the same 4px ring.
+
+</DemoCard>
+
 ## API
 
 Inputs, outputs and their types, read from the component's own source.
@@ -164,14 +218,17 @@ Inputs, outputs and their types, read from the component's own source.
 | ------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | A count or status chip anchored to an icon/button | `baps-overlaybadge`                                           | Avatar — it has no value slot                                                      |
 | A status expressed in words ("Active", "Pending") | `baps-tag`                                                    | Avatar with initials                                                               |
-| A presence dot under the MyBKY brand              | `baps-overlaybadge`                                           | `statusDot` / `iconBadge` — both are Sampark-only and inert under `brand="mybky"`  |
+| A count anchored to an avatar                     | `baps-overlaybadge`                                           | `iconBadge` — Sampark-only and inert under `brand="mybky"`                         |
 | A logo or decorative illustration                 | a plain `<img>`                                               | Avatar — it forces a fixed square/circle box and, under MyBKY, stretches the image |
-| A clickable user-menu trigger                     | `baps-users-dropdown`, or a `baps-button` wrapping the avatar | Avatar alone — it renders no button, has no focus state and no click handling      |
+| A clickable user-menu trigger                     | `baps-users-dropdown`, or a `baps-button` wrapping the avatar | Avatar alone — it renders no button and no click handling; it shows its focus ring only inside one      |
 
 ## Accessibility
 
 - An `image` avatar should carry meaningful alt text via the surrounding context or an `ariaLabel`; PrimeNG renders the image without an inherent `alt` describing the person.
 - Initials alone are ambiguous to screen-reader users — ensure the full name is available nearby (a tooltip, adjacent label, or `ariaLabel`).
+- `statusDot="online" | "offline"` adds the status as hidden text, so a colour-only dot is not the only cue. Put a translated word in `statusLabel` if the app is not in English. The older `[statusDot]="true"` adds no text.
+- `verified` adds hidden "Verified" text (`verifiedLabel` to translate it), so the tick is not a colour-only cue. The placeholder icon is decorative: name the avatar from the text next to it.
+- The focus ring belongs to the link or button around the avatar. Give that element the name, for example "Open Nilesh Patel's profile".
 - Decorative-only avatars (e.g. a generic icon avatar next to an already-labeled name) should not add redundant announcements.
 
 <PageNav />

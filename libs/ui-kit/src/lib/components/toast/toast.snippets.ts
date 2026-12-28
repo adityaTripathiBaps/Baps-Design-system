@@ -192,3 +192,127 @@ export default function ToastRoot({ children }) {
 }`,
   },
 };
+
+/* ── Untitled UI notifications: baps-notification ─────────────────────────
+ *
+ * The card a toast shows. Which Untitled example it is follows from the
+ * inputs that are set:
+ *   color="default|brand|gray|error|warning|success" -> baps-notification--<color>
+ *   (no avatar or image)                            -> baps-notification--icon
+ *   avatarImage / avatarLabel                       -> baps-notification--avatar
+ *   imageSrc                                        -> baps-notification--image (496px)
+ *   progress                                        -> a baps-progressbar under the text
+ * It is presentational: it does not time out. The parent removes it on
+ * (dismissed). No Custom tab: it composes baps-featured-icon, baps-avatar and
+ * baps-progressbar, whose markup Angular builds. */
+const NOTIFICATION_SETUP = `${setupFor('toast', false, '@org/ui-kit-react/styles')}
+
+import { BapsNotification } from '@org/ui-kit-react';`;
+
+const notificationSet = (name: string, ngAttrs: string, jsxProps: string): SnippetSet => {
+  const body = `  const [open, setOpen] = useState(true);
+  if (!open) return null;
+  return (
+    <BapsNotification
+${jsxProps}
+      onDismiss={() => setOpen(false)}
+      onConfirm={() => console.log('confirmed')}
+    />
+  );`;
+  return {
+    primeng: `<!-- (dismissed) fires for the close X and the dismiss action; the parent removes the card. -->
+@if (open) {
+  <baps-notification
+${ngAttrs}
+    (dismissed)="open = false"
+    (confirmed)="onConfirm()"
+  />
+}`,
+    react: `'use client';
+
+import { useState } from 'react';
+${NOTIFICATION_SETUP}
+
+export function ${name}() {
+${body}
+}`,
+    next: `'use client';
+
+import { useState } from 'react';
+${NOTIFICATION_SETUP}
+
+export default function ${name}() {
+${body}
+}`,
+  };
+};
+
+const iconSet = (name: string, color: string, title: string, description: string, confirm: string) =>
+  notificationSet(
+    name,
+    `    color="${color}"
+    title="${title}"
+    description="${description}"
+    confirmLabel="${confirm}"`,
+    `      color="${color}"
+      title="${title}"
+      description="${description}"
+      confirmLabel="${confirm}"`,
+  );
+
+export const notificationSnippets: Record<string, SnippetSet> = {
+  IconNotificationDefault: iconSet('IconNotificationDefault', 'default', 'Sabha starts in 15 minutes', 'Sunday sabha begins at 4:00 PM in the main hall. Seating opens at 3:45 PM.', 'View details'),
+  IconNotificationBrand: iconSet('IconNotificationBrand', 'brand', 'New event published', 'Diwali annakut, 8 November, is now open for volunteer sign-up.', 'Sign up'),
+  IconNotificationGray: iconSet('IconNotificationGray', 'gray', 'Roster updated', 'The parking seva roster for this weekend changed. Check your shift.', 'View roster'),
+  IconNotificationError: iconSet('IconNotificationError', 'error', 'Could not save attendance', 'The server did not respond. Your marks are kept on this device; try again.', 'Try again'),
+  IconNotificationWarning: iconSet('IconNotificationWarning', 'warning', 'Storage almost full', 'The centre photo library is 90% full. Archive old albums to free space.', 'Manage storage'),
+  IconNotificationSuccess: iconSet('IconNotificationSuccess', 'success', 'Registration confirmed', 'Nilesh is on the parking team for Diwali, 8 November at 4:00 PM.', 'View details'),
+  ProgressNotification: notificationSet(
+    'ProgressNotification',
+    `    color="brand"
+    icon="cloud-upload"
+    title="Uploading shibir photos"
+    description="12 of 30 photos from the Yuva shibir are uploaded to the centre album."
+    [progress]="40"
+    progressLabel="40% uploaded..."
+    dismissLabel="Cancel"
+    confirmLabel="Upload more"`,
+    `      color="brand"
+      icon="cloud-upload"
+      title="Uploading shibir photos"
+      description="12 of 30 photos from the Yuva shibir are uploaded to the centre album."
+      progress={40}
+      progressLabel="40% uploaded..."
+      dismissLabel="Cancel"
+      confirmLabel="Upload more"`,
+  ),
+  ImageNotification: notificationSet(
+    'ImageNotification',
+    `    imageSrc="/images/janmashtami.jpg"
+    imageAlt=""
+    title="Festival album is live"
+    timestamp="2 mins ago"
+    description="Photos from the Janmashtami celebration are ready to view and share."
+    confirmLabel="View album"`,
+    `      imageSrc="/images/janmashtami.jpg"
+      imageAlt=""
+      title="Festival album is live"
+      timestamp="2 mins ago"
+      description="Photos from the Janmashtami celebration are ready to view and share."
+      confirmLabel="View album"`,
+  ),
+  AvatarNotification: notificationSet(
+    'AvatarNotification',
+    `    avatarImage="/images/amita.jpg"
+    title="Amita Patel"
+    timestamp="2 mins ago"
+    description="Shared the bal mandal lesson plan for 18 May with you."
+    confirmLabel="Open plan"`,
+    `      avatarImage="/images/amita.jpg"
+      avatarAlt="Amita Patel"
+      title="Amita Patel"
+      timestamp="2 mins ago"
+      description="Shared the bal mandal lesson plan for 18 May with you."
+      confirmLabel="Open plan"`,
+  ),
+};

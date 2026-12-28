@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { expect } from '@storybook/test';
+import { moduleMetadata } from '@storybook/angular';
+import { BapsButton } from '../button/button.component';
+import { BapsButtonGroup } from '../button-group/button-group.component';
 import { BapsDivider } from './divider.component';
 
 const meta: Meta<BapsDivider> = {
@@ -18,16 +21,18 @@ const meta: Meta<BapsDivider> = {
     type: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] },
     align: { control: 'select', options: [undefined, 'left', 'center', 'right', 'top', 'bottom'] },
     size: { control: 'inline-radio', options: [undefined, 'default', 'compact'] },
+    variant: { control: 'inline-radio', options: [undefined, 'single-line', 'dual-line', 'background-fill'] },
     brand: { control: 'inline-radio', options: [undefined, 'mybky', 'sampark'] },
     styleClass: { control: 'text' },
   },
   component: BapsDivider,
+  decorators: [moduleMetadata({ imports: [BapsButton, BapsButtonGroup] })],
   render: (args) => ({
     props: args,
     template: `
       <div>
         <p>Section 1</p>
-        <baps-divider [layout]="layout" [align]="align" [type]="type" [size]="size" [brand]="brand">
+        <baps-divider [layout]="layout" [align]="align" [type]="type" [size]="size" [variant]="variant" [brand]="brand">
           <b>Divider text</b>
         </baps-divider>
         <p>Section 2</p>
@@ -180,6 +185,102 @@ export const SamparkHorizontalInColumn: StoryObj<BapsDivider> = {
         <span>Default project creation</span>
         <baps-divider brand="sampark"></baps-divider>
         <span>Turn this on to auto-create the project.</span>
+      </div>
+    `,
+  }),
+};
+
+/* ── Untitled "Content dividers" (variant) ─────────────────────────────── */
+
+/** variant="single-line": a rule each side of a centred label. */
+export const SingleLine: StoryObj<BapsDivider> = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display:flex; flex-direction:column; gap:0.5rem; width:28rem">
+        <span>Satsang sabha, Saturday 6:00 PM</span>
+        <baps-divider variant="single-line" [brand]="brand">Today</baps-divider>
+        <span>Bal sabha, Sunday 10:00 AM</span>
+      </div>
+    `,
+  }),
+};
+
+/** variant="dual-line": the label sits between a top and a bottom rule. */
+export const DualLine: StoryObj<BapsDivider> = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display:flex; flex-direction:column; gap:0.5rem; width:28rem">
+        <span>Satsang sabha, Saturday 6:00 PM</span>
+        <baps-divider variant="dual-line" [brand]="brand">Today</baps-divider>
+        <span>Bal sabha, Sunday 10:00 AM</span>
+      </div>
+    `,
+  }),
+};
+
+/** variant="background-fill": the label sits on a filled, rounded bar. */
+export const BackgroundFill: StoryObj<BapsDivider> = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display:flex; flex-direction:column; gap:0.5rem; width:28rem">
+        <span>Satsang sabha, Saturday 6:00 PM</span>
+        <baps-divider variant="background-fill" [brand]="brand">Today</baps-divider>
+        <span>Bal sabha, Sunday 10:00 AM</span>
+      </div>
+    `,
+  }),
+};
+
+/** A button in the divider, in each variant: load the earlier sabhas. */
+export const WithButton: StoryObj<BapsDivider> = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display:flex; flex-direction:column; gap:1.5rem; width:28rem">
+        <baps-divider variant="single-line" [brand]="brand">
+          <baps-button label="Show earlier sabhas" icon="arrow-down" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+        </baps-divider>
+        <baps-divider variant="dual-line" [brand]="brand">
+          <baps-button label="Show earlier sabhas" icon="arrow-down" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+        </baps-divider>
+        <baps-divider variant="background-fill" [brand]="brand">
+          <baps-button label="Show earlier sabhas" icon="arrow-down" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+        </baps-divider>
+      </div>
+    `,
+  }),
+};
+
+/** A button group in the divider, in each variant: change how the list below is shown. */
+export const WithButtonGroup: StoryObj<BapsDivider> = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display:flex; flex-direction:column; gap:1.5rem; width:28rem">
+        <baps-divider variant="single-line" [brand]="brand">
+          <baps-button-group ariaLabel="Sabha actions">
+            <baps-button label="Add sabha" icon="plus" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+            <baps-button label="Filter" icon="filter" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+            <baps-button label="Calendar" icon="calendar" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+          </baps-button-group>
+        </baps-divider>
+        <baps-divider variant="dual-line" [brand]="brand">
+          <baps-button-group ariaLabel="Sabha actions">
+            <baps-button label="Add sabha" icon="plus" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+            <baps-button label="Filter" icon="filter" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+            <baps-button label="Calendar" icon="calendar" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+          </baps-button-group>
+        </baps-divider>
+        <baps-divider variant="background-fill" [brand]="brand">
+          <baps-button-group ariaLabel="Sabha actions">
+            <baps-button label="Add sabha" icon="plus" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+            <baps-button label="Filter" icon="filter" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+            <baps-button label="Calendar" icon="calendar" severity="secondary" [outlined]="true" size="small" [brand]="brand" />
+          </baps-button-group>
+        </baps-divider>
       </div>
     `,
   }),

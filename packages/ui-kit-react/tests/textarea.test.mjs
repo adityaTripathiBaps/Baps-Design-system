@@ -20,3 +20,12 @@ test('BapsTextarea auto-resizes and preserves the consumer input handler', () =>
   assert.equal(element.props['aria-invalid'], true);
   assert.match(element.props.className, /\bp-textarea-auto-resize\b/);
 });
+
+test('BapsTextarea resizable adds the grip class and pSize small the sm class', () => {
+  const plain = BapsTextarea({});
+  assert.doesNotMatch(plain.props.className, /\bbaps-textarea-resizable\b/);
+  const element = BapsTextarea({ resizable: true, pSize: 'small' });
+  assert.match(element.props.className, /\bbaps-textarea-resizable\b/);
+  assert.match(element.props.className, /\bp-inputtext-sm\b/);
+});
+

@@ -24,7 +24,7 @@ A rich-text field with a formatting bar.
 - **Install:** `quill` (`^2.0.3`) is an optional peer. An app that renders a `baps-editor` must install it; other apps don't need it.
 - **Layout:** the field shows the text, then the "n / max" count when `maxLength` is set, then the formatting bar, all inside one bordered field.
 - **States:** border, hover, focus ring, error and disabled come from the brand input skin, so the editor matches a text field.
-- **Toolbars:** `toolbar="default"` is the full bar. `toolbar="compact"` puts alignment in a dropdown and keeps a single list button.
+- **Toolbars:** `toolbar="default"` is the full bar. `toolbar="compact"` puts alignment in a dropdown and keeps a single list button. `toolbar="advanced"` adds font, link and image.
 - **Attach:** the attach button emits `attach`, and your app decides what attaching does.
 - **Value:** the form gets the HTML. The count counts characters of text, not HTML.
 - **Label:** the editable area is a `contenteditable` element, which `<label for>` cannot reach. Name it with `ariaLabelledBy` or `ariaLabel`.
@@ -32,6 +32,46 @@ A rich-text field with a formatting bar.
 ## Examples
 
 <DemoCard title="Playground" of={EditorStories.Playground} controls snippets={editorSnippets.Playground} />
+
+## Sizes, floating toolbar, bubble menu and limit
+
+These follow Untitled UI's text editors. Every one is opt-in: an editor without them keeps the Figma field above.
+
+<DemoCard title="Small" of={EditorStories.SizeSmall} snippets={editorSnippets.SizeSmall}>
+
+`size="sm"`: 14px text and 32px toolbar buttons.
+
+</DemoCard>
+
+<DemoCard title="Medium" of={EditorStories.SizeMedium} snippets={editorSnippets.SizeMedium}>
+
+`size="md"`: 16px text and 36px toolbar buttons.
+
+</DemoCard>
+
+<DemoCard title="Floating toolbar" of={EditorStories.FloatingToolbar} snippets={editorSnippets.FloatingToolbar}>
+
+`[floatingToolbar]="true"` moves the bar above the text as a card and hides the font size select, as Untitled does.
+
+</DemoCard>
+
+<DemoCard title="Bubble menu" of={EditorStories.BubbleMenu} snippets={editorSnippets.BubbleMenu}>
+
+`[bubbleMenu]="true"` shows bold, italic, underline, alignment and link beside selected text. It is a pointer shortcut: the toolbar stays, and keyboard and screen-reader users format from it, because Tab inside the editor types a tab and could never reach the bubble. The bubble is hidden from assistive technology for that reason.
+
+</DemoCard>
+
+<DemoCard title="Character limit" of={EditorStories.CharacterLimit} snippets={editorSnippets.CharacterLimit}>
+
+`[characterLimit]="120"` shows how many characters are left under the text, and turns to the error colour past the limit. It is a hint: typing past the limit is allowed, so pair it with a validator if the limit is a rule. `maxLength` is the older "n / max" count and still works.
+
+</DemoCard>
+
+<DemoCard title="Advanced toolbar" of={EditorStories.AdvancedToolbar} snippets={editorSnippets.AdvancedToolbar}>
+
+`toolbar="advanced"` adds a font select before the default bar and link and image buttons after it. Link and image use Quill's own Snow handlers: link opens Quill's link field, image embeds the picked file in the HTML as a data URL, so upload large images yourself and insert the URL instead.
+
+</DemoCard>
 
 <BrandOnly brand="sampark">
 

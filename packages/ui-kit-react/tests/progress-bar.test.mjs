@@ -47,3 +47,40 @@ test('BapsProgressBar indeterminate mode omits numeric aria values', () => {
   assert.equal(element.props['aria-label'], 'Loading members');
   assert.equal(progress.props['aria-hidden'], 'true');
 });
+
+test('BapsProgressBar labelLayout matches the Angular classes and caption', () => {
+  const element = BapsProgressBar({
+    value: 40.4,
+    labelLayout: 'detailed',
+    'aria-label': 'Photo upload',
+  });
+  const [, caption] = element.props.children;
+
+  assert.match(element.props.className, /\bbaps-progressbar--detailed\b/);
+  assert.equal(caption.props.className, 'baps-progressbar__caption');
+  assert.equal(caption.props['aria-hidden'], 'true');
+  assert.equal(caption.props.children, '40%');
+});
+
+test('BapsProgressBar floating bubble follows the fill and skips indeterminate', () => {
+  const element = BapsProgressBar({
+    value: 64,
+    labelLayout: 'bottom-floating',
+    label: '64 seva hours',
+    'aria-label': 'Seva hours',
+  });
+  const [, bubble] = element.props.children;
+
+  assert.match(element.props.className, /\bbaps-progressbar--bottom-floating\b/);
+  assert.equal(bubble.props.className, 'baps-progressbar__bubble');
+  assert.equal(bubble.props.style.left, '64%');
+  assert.equal(bubble.props.children, '64 seva hours');
+
+  const loading = BapsProgressBar({
+    mode: 'indeterminate',
+    labelLayout: 'top-floating',
+    'aria-label': 'Loading',
+  });
+  // A bubble with no position to follow is not rendered.
+  assert.equal(loading.props.children.props.className.includes('p-progressbar'), true);
+});

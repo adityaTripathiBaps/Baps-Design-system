@@ -72,6 +72,40 @@ centred and content-sized.
 
 </BrandOnly>
 
+### Content dividers
+
+Untitled's content dividers, set with `variant`. The content is centred and takes a 14px medium label; put text, a `baps-button` or a `baps-button-group` inside. Horizontal only.
+
+<DemoCard title="Single line" of={DividerStories.SingleLine} snippets={dividerSnippets.SingleLine} hideCustom>
+
+`variant="single-line"`: a rule each side of the label.
+
+</DemoCard>
+
+<DemoCard title="Dual line" of={DividerStories.DualLine} snippets={dividerSnippets.DualLine} hideCustom>
+
+`variant="dual-line"`: the label sits between a rule above and a rule below.
+
+</DemoCard>
+
+<DemoCard title="Background fill" of={DividerStories.BackgroundFill} snippets={dividerSnippets.BackgroundFill} hideCustom>
+
+`variant="background-fill"`: the label sits on a filled, rounded bar.
+
+</DemoCard>
+
+<DemoCard title="With a button" of={DividerStories.WithButton} snippets={dividerSnippets.WithButton} hideCustom>
+
+A button in the divider, for an action on the list it splits, such as loading earlier items.
+
+</DemoCard>
+
+<DemoCard title="With a button group" of={DividerStories.WithButtonGroup} snippets={dividerSnippets.WithButtonGroup} hideCustom>
+
+A button group in the divider. Give the group an `ariaLabel` that says what its buttons act on.
+
+</DemoCard>
+
 ## API
 
 Inputs, outputs and their types, read from the component's own source.

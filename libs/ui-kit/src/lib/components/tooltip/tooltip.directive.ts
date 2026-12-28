@@ -99,6 +99,18 @@ export class BapsTooltip implements OnChanges {
    * (_tooltip-sampark.scss), so it works with any tooltip width.
    */
   @Input() tooltipAlign: 'start' | 'center' | 'end' = 'center';
+  /**
+   * `false` hides the arrow: Untitled UI "Arrow=None" (Figma
+   * zXcpCj6tGToI8RVYKsSZll 1052:489). The tooltip keeps its position and gap.
+   */
+  @Input() tooltipArrow = true;
+  /**
+   * `light` is Untitled UI's light tooltip for short plain text: a white card
+   * with 12/18 semibold secondary text, 8px radius and a large drop shadow.
+   * `dark` (default) is the kit's existing bubble. The Sampark rich card
+   * (tooltipTitle + brand="sampark") is already light and ignores this.
+   */
+  @Input() tooltipTheme: 'dark' | 'light' = 'dark';
 
   private get isRich(): boolean {
     return !!this.tooltipTitle;
@@ -139,6 +151,10 @@ export class BapsTooltip implements OnChanges {
       // for _tooltip.scss to key the bubble colours on.
       this.brand === 'sampark' ? 'baps-sampark' : '',
       this.tooltipAlign !== 'center' ? `baps-tooltip-align-${this.tooltipAlign}` : '',
+      this.tooltipArrow ? '' : 'baps-tooltip-no-arrow',
+      this.tooltipTheme === 'light' ? 'baps-tooltip-light' : '',
+      // Title + supporting text: Untitled widens the tooltip to 320px.
+      this.isRich && this.bapsTooltip ? 'baps-tooltip-rich' : '',
     ];
     return classes.filter(Boolean).join(' ');
   }

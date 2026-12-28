@@ -31,7 +31,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     <div
       class="baps-file-upload-zone"
       [class.baps-file-upload-dragover]="dragOver"
-      [class.baps-file-upload-invalid]="invalid"
+      [class.baps-file-upload-invalid]="invalid || rejected"
       [class.baps-file-upload-disabled]="disabled"
       role="button"
       [attr.aria-label]="hint"
@@ -88,7 +88,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       ></baps-button>
       <p class="baps-file-upload-hint">{{ hint }}</p>
       @if (description) {
-        <p class="baps-file-upload-hint">{{ description }}</p>
+        <p class="baps-file-upload-hint" [class.baps-file-upload-hint--error]="rejected">{{ description }}</p>
       }
     </div>
   `,
@@ -113,8 +113,24 @@ export class BapsFileUpload {
   @Input() description = 'SVG, PNG, JPG or GIF (max. 800×400px)';
   @Input() brand: BapsBrand = injectBapsBrand();
 
+  /**
+   * Largest accepted file in bytes. Bigger files go to (filesRejected)
+   * instead of (filesSelected), and the description turns to the error
+   * colour until an accepted pick. Unset: no limit.
+   */
+  @Input() maxFileSize?: number;
+
   /** Emits the chosen files on picker selection or drop. */
   @Output() filesSelected = new EventEmitter<File[]>();
+
+  /**
+   * Files refused by maxFileSize, or dropped files that do not match
+   * `accept` (the picker already filters those).
+   */
+  @Output() filesRejected = new EventEmitter<File[]>();
+
+  /** The last pick or drop had a refused file. */
+  rejected = false;
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
@@ -137,7 +153,7 @@ export class BapsFileUpload {
     if (this.disabled) return;
     const files = Array.from(event.dataTransfer?.files ?? []);
     if (files.length) {
-      this.filesSelected.emit(this.multiple ? files : files.slice(0, 1));
+      this.emit(this.multiple ? files : files.slice(0, 1), true);
     }
   }
 
@@ -145,8 +161,38 @@ export class BapsFileUpload {
     const input = event.target as HTMLInputElement;
     const files = Array.from(input.files ?? []);
     if (files.length) {
-      this.filesSelected.emit(files);
+      this.emit(files, false);
     }
     input.value = '';
   }
+
+  private emit(files: File[], dropped: boolean): void {
+    const refused = files.filter(
+      (f) =>
+        (this.maxFileSize !== undefined && f.size > this.maxFileSize) ||
+        (dropped && !bapsFileMatchesAccept(f, this.accept)),
+    );
+    this.rejected = refused.length > 0;
+    if (refused.length) this.filesRejected.emit(refused);
+    const accepted = files.filter((f) => !refused.includes(f));
+    if (accepted.length) this.filesSelected.emit(accepted);
+  }
+}
+
+/** Native `accept` semantics: ".png", "image/*" or "image/png", comma-separated. */
+export function bapsFileMatchesAccept(file: File, accept?: string): boolean {
+  if (!accept?.trim()) return true;
+  const name = file.name.toLowerCase();
+  const type = (file.type || '').toLowerCase();
+  return accept
+    .split(',')
+    .map((t) => t.trim().toLowerCase())
+    .filter(Boolean)
+    .some((t) =>
+      t.startsWith('.')
+        ? name.endsWith(t)
+        : t.endsWith('/*')
+          ? type.startsWith(t.slice(0, -1))
+          : type === t,
+    );
 }

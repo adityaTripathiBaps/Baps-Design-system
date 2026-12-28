@@ -30,7 +30,8 @@ const meta: Meta<BapsToggleSwitch> = {
     label: { control: 'text' },
     disabled: { control: 'boolean' },
     readonly: { control: 'boolean' },
-    size: { control: 'select', options: ['xs', 'sm', 'md', 'lg'] },
+    size: { control: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    hint: { control: 'text' },
     brand: { control: 'select', options: ['mybky', 'sampark'] },
   },
   args: {
@@ -103,10 +104,11 @@ export const States: Story = {
 /**
  * MyBKY sizes (events-ui --switch-*): sm 28×16 / md 36×20 (default) / lg 40×24
  * with 13/17/21px thumbs at a 1.5px inset. The pill radius is constant.
+ * xl is Untitled UI's md toggle: 44×24, 20px thumb, 2px inset.
  */
 export const Sizes: Story = {
   render: () => ({
-    props: { a: true, b: true, c: true },
+    props: { a: true, b: true, c: true, d: true },
     template: `
       <div style="display:flex; gap: 24px; align-items: center;">
         <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
@@ -117,6 +119,9 @@ export const Sizes: Story = {
         </label>
         <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
           lg<baps-toggleswitch size="lg" [(ngModel)]="c" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+          xl<baps-toggleswitch size="xl" [(ngModel)]="d" />
         </label>
       </div>
     `,
@@ -195,6 +200,24 @@ export const WithLabel: Story = {
         <baps-toggleswitch [(ngModel)]="notifications" label="Email notifications" />
         <baps-toggleswitch [(ngModel)]="sms" label="SMS notifications" />
         <baps-toggleswitch [(ngModel)]="locked" label="Managed by your admin" [disabled]="true" />
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Untitled UI Toggle with supporting text (Supporting text=True). The hint is
+ * the input's aria-describedby. At xl (Untitled md) the text steps up to
+ * 16/24 with a 12px gap; every other size uses 14/20 and 8px.
+ */
+export const WithHint: Story = {
+  name: 'With label and hint',
+  render: () => ({
+    props: { reminders: true, shifts: false },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:16px; align-items:flex-start; max-width:22rem">
+        <baps-toggleswitch [(ngModel)]="reminders" label="Seva reminders" hint="A text message the evening before your shift." />
+        <baps-toggleswitch size="xl" [(ngModel)]="shifts" label="Diwali shift swaps" hint="Let your mandal coordinator offer you open shifts." />
       </div>
     `,
   }),

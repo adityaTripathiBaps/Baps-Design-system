@@ -258,3 +258,52 @@ describe('BapsInputGroup control addon (AT-080)', () => {
     expect(order).toEqual(['prefix', 'field', 'control', 'suffix']);
   });
 });
+
+@Component({
+  imports: [BapsInputGroup, InputText],
+  template: `
+    <baps-input-group>
+      <input pInputText aria-label="Phone number" />
+      <select input-group-leading-control aria-label="Country code"><option>+91</option></select>
+    </baps-input-group>
+  `,
+})
+class LeadingControlHost {}
+
+describe('BapsInputGroup leading control (Untitled UI leading dropdown)', () => {
+  it('places an input-group-leading-control element before the field, whatever its source order', async () => {
+    const fixture = TestBed.createComponent(LeadingControlHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const group = (fixture.nativeElement as HTMLElement).querySelector('.p-inputgroup')!;
+    const order = [...group.children].map((e) =>
+      e.matches('[input-group-leading-control]') ? 'leading' : e.tagName === 'INPUT' ? 'field' : e.classList.contains('baps-input-group__addon--suffix') ? 'suffix' : e.classList.contains('baps-input-group__addon--prefix') ? 'prefix' : e.tagName.toLowerCase(),
+    );
+    expect(order).toEqual(['prefix', 'leading', 'field', 'suffix']);
+  });
+});
+
+@Component({
+  imports: [BapsInputGroup],
+  template: `
+    <baps-input-group>
+      <kbd input-group-trailing-control class="baps-input-group__shortcut">⌘K</kbd>
+      <select input-group-control aria-label="Unit"><option>day/s</option></select>
+      <input type="search" aria-label="Search sevas" />
+    </baps-input-group>
+  `,
+})
+class TrailingControlHost {}
+
+describe('BapsInputGroup trailing control (Untitled UI trailing dropdown, shortcut)', () => {
+  it('places an input-group-trailing-control element after the field and before a control addon', async () => {
+    const fixture = TestBed.createComponent(TrailingControlHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const group = (fixture.nativeElement as HTMLElement).querySelector('.p-inputgroup')!;
+    const order = [...group.children].map((e) =>
+      e.matches('[input-group-trailing-control]') ? 'trailing' : e.matches('[input-group-control]') ? 'control' : e.tagName === 'INPUT' ? 'field' : e.classList.contains('baps-input-group__addon--suffix') ? 'suffix' : e.classList.contains('baps-input-group__addon--prefix') ? 'prefix' : e.tagName.toLowerCase(),
+    );
+    expect(order).toEqual(['prefix', 'field', 'trailing', 'control', 'suffix']);
+  });
+});

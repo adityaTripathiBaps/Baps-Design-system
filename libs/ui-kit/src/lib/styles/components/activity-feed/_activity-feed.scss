@@ -1,0 +1,236 @@
+/* baps-activity-feed — Untitled UI "Activity feeds": divided, connected
+ * (timeline) and spaced layouts, plus the messages variant.
+ *
+ * Geometry from Untitled: 40px lead column (BAPS avatar m is 36px, featured
+ * icon md 40px, centred in it), 12px lead-to-content gap, 14px semibold name,
+ * 12px time, 14px text, 16px item padding when divided, 24px gap when spaced,
+ * a 2px timeline 4px clear of each avatar when connected, bubbles with an
+ * 8px corner squared at the speaker's side. Colours are brand tokens. */
+@use '../avatar/avatar';
+@use '../featured-icon/featured-icon';
+@use '../icon/icon';
+@use '../tag/tag';
+@use '../tag/tag-sampark';
+@use '../button/button';
+
+baps-activity-feed {
+  --baps-activity-feed-text: var(--color-mybky-text-primary, #181b1d);
+  --baps-activity-feed-muted: var(--color-mybky-text-muted, #6f777d);
+  --baps-activity-feed-line: var(--color-mybky-border-default, #e4ecf1);
+  --baps-activity-feed-bubble: var(--color-mybky-surface-ground, #f8fafb);
+  --baps-activity-feed-self: var(--color-mybky-blue-50, #eef0f8);
+  --baps-activity-feed-accent: var(--color-mybky-blue-600, #5f78b8);
+  --baps-activity-feed-radius: var(--radius-mybky-md, 0.5rem);
+
+  display: block;
+  color: var(--baps-activity-feed-text);
+  font-family: var(--font-family-mybky, 'Inter Variable', 'Inter', sans-serif);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--font-line-height-normal, 1.5);
+}
+
+baps-activity-feed .baps-activity-feed__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+baps-activity-feed .baps-activity-feed__item {
+  position: relative;
+  display: flex;
+  gap: var(--space-3, 0.75rem);
+}
+
+baps-activity-feed .baps-activity-feed__lead {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  width: var(--space-10, 2.5rem);
+}
+
+baps-activity-feed .baps-activity-feed__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1, 0.25rem);
+  min-width: 0;
+}
+
+baps-activity-feed .baps-activity-feed__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2, 0.5rem);
+  width: 100%;
+}
+baps-activity-feed .baps-activity-feed__name {
+  font-weight: var(--font-weight-semibold, 600);
+}
+baps-activity-feed .baps-activity-feed__time {
+  color: var(--baps-activity-feed-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+}
+baps-activity-feed .baps-activity-feed__unread {
+  align-self: center;
+  width: var(--space-2, 0.5rem);
+  height: var(--space-2, 0.5rem);
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--baps-activity-feed-accent);
+}
+baps-activity-feed .baps-activity-feed__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+baps-activity-feed .baps-activity-feed__text {
+  margin: 0;
+  color: var(--baps-activity-feed-muted);
+}
+baps-activity-feed .baps-activity-feed__target {
+  color: var(--baps-activity-feed-text);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+baps-activity-feed .baps-activity-feed__bubble {
+  margin: var(--space-1, 0.25rem) 0 0;
+  padding: var(--space-2-5, 0.625rem) var(--space-3-5, 0.875rem);
+  border: 1px solid var(--baps-activity-feed-line);
+  border-radius: var(--baps-activity-feed-radius);
+  background: var(--baps-activity-feed-bubble);
+  color: var(--baps-activity-feed-text);
+}
+
+baps-activity-feed .baps-activity-feed__file {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+  margin-top: var(--space-1, 0.25rem);
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  border: 1px solid var(--baps-activity-feed-line);
+  border-radius: var(--baps-activity-feed-radius);
+  color: inherit;
+  text-decoration: none;
+}
+baps-activity-feed a.baps-activity-feed__file:hover {
+  background: var(--baps-activity-feed-bubble);
+}
+baps-activity-feed a.baps-activity-feed__file:focus-visible {
+  outline: 2px solid var(--baps-activity-feed-accent);
+  outline-offset: 2px;
+}
+baps-activity-feed .baps-activity-feed__file-icon {
+  display: inline-flex;
+  color: var(--baps-activity-feed-accent);
+}
+baps-activity-feed .baps-activity-feed__file-text {
+  display: flex;
+  flex-direction: column;
+}
+baps-activity-feed .baps-activity-feed__file-name {
+  font-weight: var(--font-weight-medium, 500);
+}
+baps-activity-feed .baps-activity-feed__file-size {
+  color: var(--baps-activity-feed-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+}
+
+baps-activity-feed .baps-activity-feed__tags,
+baps-activity-feed .baps-activity-feed__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem);
+  margin-top: var(--space-1, 0.25rem);
+}
+baps-activity-feed .baps-activity-feed__actions {
+  margin-top: var(--space-2, 0.5rem);
+}
+
+/* ── divided: a hairline between items ── */
+baps-activity-feed.baps-activity-feed--divided .baps-activity-feed__item {
+  padding: var(--space-4, 1rem) 0;
+}
+baps-activity-feed.baps-activity-feed--divided .baps-activity-feed__item + .baps-activity-feed__item {
+  border-top: 1px solid var(--baps-activity-feed-line);
+}
+
+/* ── spaced: air, no lines ── */
+baps-activity-feed.baps-activity-feed--spaced .baps-activity-feed__list {
+  gap: var(--space-6, 1.5rem);
+}
+
+/* ── connected: a timeline joins each lead to the next, 4px clear of both ── */
+baps-activity-feed.baps-activity-feed--connected .baps-activity-feed__item {
+  padding-bottom: var(--space-6, 1.5rem);
+}
+baps-activity-feed.baps-activity-feed--connected .baps-activity-feed__item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-10, 2.5rem) + var(--space-1, 0.25rem));
+  bottom: var(--space-1, 0.25rem);
+  left: calc(var(--space-5, 1.25rem) - 1px);
+  width: var(--border-width-2, 2px);
+  border-radius: var(--border-width-2, 2px);
+  background: var(--baps-activity-feed-line);
+}
+baps-activity-feed.baps-activity-feed--connected .baps-activity-feed__item:last-child {
+  padding-bottom: 0;
+}
+
+/* ── messages: the comment is the message; corner squared at the speaker ── */
+baps-activity-feed.baps-activity-feed--messages .baps-activity-feed__bubble {
+  border-top-left-radius: 0;
+}
+baps-activity-feed.baps-activity-feed--messages .baps-activity-feed__item--self {
+  flex-direction: row-reverse;
+}
+baps-activity-feed.baps-activity-feed--messages .baps-activity-feed__item--self .baps-activity-feed__content {
+  align-items: flex-end;
+}
+baps-activity-feed.baps-activity-feed--messages .baps-activity-feed__item--self .baps-activity-feed__header {
+  justify-content: flex-end;
+}
+baps-activity-feed.baps-activity-feed--messages .baps-activity-feed__item--self .baps-activity-feed__bubble {
+  border-color: transparent;
+  border-top-left-radius: var(--baps-activity-feed-radius);
+  border-top-right-radius: 0;
+  background: var(--baps-activity-feed-self);
+}
+
+/* ── Sampark ── */
+:is(baps-activity-feed.baps-sampark, .baps-ds-sampark baps-activity-feed) {
+  --baps-activity-feed-text: var(--color-sampark-text-primary, #151414);
+  --baps-activity-feed-muted: var(--color-sampark-text-secondary, #595656);
+  --baps-activity-feed-line: var(--color-sampark-border-default, #e1e0e0);
+  --baps-activity-feed-bubble: var(--color-sampark-mono-10, #f8f7f7);
+  --baps-activity-feed-self: var(--color-sampark-primary-10, #f8ecec);
+  --baps-activity-feed-accent: var(--color-sampark-primary-80, #b44141);
+  --baps-activity-feed-radius: var(--radius-sampark-md, 0.5rem);
+
+  font-family: var(--font-family-sampark, 'Inter', 'Roboto', sans-serif);
+}
+
+/* ── Dark: primitives above cannot flip, so name the dark steps ── */
+.baps-dark baps-activity-feed {
+  --baps-activity-feed-text: var(--color-mybky-dark-text-primary, #f8fafb);
+  --baps-activity-feed-muted: var(--color-mybky-dark-text-muted, #b6b6af);
+  --baps-activity-feed-line: var(--color-mybky-dark-border-divider, #3d4144);
+  --baps-activity-feed-bubble: var(--color-mybky-dark-surface-card, #2b2f32);
+  --baps-activity-feed-self: var(--color-mybky-blue-900, #252f4a);
+  --baps-activity-feed-accent: var(--color-mybky-dark-primary-default, #9fadd9);
+}
+.baps-dark :is(baps-activity-feed.baps-sampark, .baps-ds-sampark baps-activity-feed) {
+  --baps-activity-feed-text: var(--color-sampark-dark-text-primary, #f8f7f7);
+  --baps-activity-feed-muted: var(--color-sampark-dark-text-muted, #b7b6b3);
+  --baps-activity-feed-line: var(--color-sampark-dark-border-divider, #4a4947);
+  --baps-activity-feed-bubble: var(--color-sampark-dark-surface-card, #2c2c2a);
+  --baps-activity-feed-self: var(--color-sampark-secondary-60, #4a4947);
+  --baps-activity-feed-accent: var(--color-sampark-dark-primary-default, #d48787);
+}

@@ -68,6 +68,8 @@ export type BapsTableProps<T> = NativeProps & {
   loading?: boolean;
   emptyMessage?: ReactNode;
   striped?: boolean;
+  /** Hairlines between columns as well as rows (Untitled "Divider lines"); Angular's showGridlines. */
+  showGridlines?: boolean;
   size?: 'small';
   scrollable?: boolean;
   scrollHeight?: string;
@@ -113,6 +115,7 @@ export function BapsTable<T>({
   loading = false,
   emptyMessage = 'No results found',
   striped = false,
+  showGridlines = false,
   size,
   scrollable = false,
   scrollHeight,
@@ -231,6 +234,7 @@ export function BapsTable<T>({
           'p-datatable',
           'p-component',
           striped && 'p-datatable-striped',
+          showGridlines && 'p-datatable-gridlines',
           size === 'small' && 'p-datatable-sm',
           scrollable && 'p-datatable-scrollable',
           styleClass,

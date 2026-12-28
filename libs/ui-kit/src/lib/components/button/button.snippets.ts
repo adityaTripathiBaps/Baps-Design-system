@@ -35,7 +35,11 @@
  *   severity="warn"           -> class="baps-button--warn"
  *   severity="primary"   + [text]="true"     -> "baps-button--ghost-primary"
  *   severity="secondary" + [text]="true"     -> "baps-button--ghost-secondary"
- *   [link]="true"             -> class="baps-button--link"   (Sampark only)
+ *   [link]="true"             -> class="baps-button--link"
+ *   severity="secondary" + [link]="true"   -> "baps-button--link baps-button--link-secondary" (Untitled Link gray)
+ *   severity="danger"    + [link]="true"   -> "baps-button--link baps-button--link-danger"
+ *   severity="danger"    + [text]="true"   -> "baps-button--ghost-danger" (React and raw markup)
+ *   [dot]="true"              -> class="baps-button--dot"
  *   size="small"              -> class="baps-button--s"
  *   size="large"              -> class="baps-button--l"
  *   size="xlarge"             -> class="baps-button--xl"
@@ -208,6 +212,94 @@ export default function WithIcons() {
   <baps-button label="PrimeIcon" icon="pi pi-check" iconPos="right" severity="info" />
   <baps-button label="Top icon" icon="settings" iconPos="top" severity="secondary" [outlined]="true" />
   <baps-button label="Bottom icon" icon="download" iconPos="bottom" severity="secondary" [outlined]="true" />
+</div>`,
+  },
+
+  Dot: {
+    custom: `<!-- Untitled "Icon=Dot": .baps-button--dot draws the disc with ::before. -->
+<div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
+  <button type="button" class="baps-button baps-button--primary baps-button--dot">
+    <span class="baps-button__label">Live now</span>
+  </button>
+  <button type="button" class="baps-button baps-button--secondary baps-button--outlined baps-button--dot">
+    <span class="baps-button__label">Live now</span>
+  </button>
+  <button type="button" class="baps-button baps-button--ghost-secondary baps-button--dot">
+    <span class="baps-button__label">Live now</span>
+  </button>
+</div>`,
+    react: `${SETUP}
+
+export function LiveButtons() {
+  return (
+    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+      <BapsButton label="Live now" dot />
+      <BapsButton label="Live now" severity="secondary" outlined dot />
+      <BapsButton label="Live now" severity="secondary" variant="ghost" dot />
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+export default function LiveButtons() {
+  return (
+    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+      <BapsButton label="Live now" dot />
+      <BapsButton label="Live now" severity="secondary" outlined dot />
+      <BapsButton label="Live now" severity="secondary" variant="ghost" dot />
+    </div>
+  );
+}`,
+    primeng: `<div style="display:flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+  <baps-button label="Live now" [dot]="true" />
+  <baps-button label="Live now" severity="secondary" [outlined]="true" [dot]="true" />
+  <baps-button label="Live now" severity="secondary" [text]="true" [dot]="true" />
+</div>`,
+  },
+
+  Links: {
+    custom: `<!-- Link color, link gray and destructive link. Still <button>s: use an <a> for a URL. -->
+<div style="display:flex; gap:24px; flex-wrap:wrap; align-items:center">
+  <button type="button" class="baps-button baps-button--link">
+    <span class="baps-button__label">View schedule</span>
+  </button>
+  <button type="button" class="baps-button baps-button--link baps-button--link-secondary">
+    <span class="baps-button__label">Skip for now</span>
+  </button>
+  <button type="button" class="baps-button baps-button--link baps-button--link-danger">
+    <span class="baps-button__label">Remove volunteer</span>
+  </button>
+</div>`,
+    react: `${SETUP}
+
+export function LinkButtons() {
+  return (
+    <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'center' }}>
+      <BapsButton label="View schedule" variant="link" />
+      <BapsButton label="Skip for now" variant="link" severity="secondary" />
+      <BapsButton label="Remove volunteer" variant="link" severity="danger" />
+    </div>
+  );
+}`,
+    next: `'use client';
+
+${SETUP}
+
+export default function LinkButtons() {
+  return (
+    <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'center' }}>
+      <BapsButton label="View schedule" variant="link" />
+      <BapsButton label="Skip for now" variant="link" severity="secondary" />
+      <BapsButton label="Remove volunteer" variant="link" severity="danger" />
+    </div>
+  );
+}`,
+    primeng: `<div style="display:flex; gap: 24px; flex-wrap: wrap; align-items: center;">
+  <baps-button label="View schedule" [link]="true" />
+  <baps-button label="Skip for now" severity="secondary" [link]="true" />
+  <baps-button label="Remove volunteer" severity="danger" [link]="true" />
 </div>`,
   },
 

@@ -54,6 +54,18 @@ Templates: `item` (context: the item), `header`, `footer`, `previousicon`, `next
 
 <DemoCard title="Vertical" of={CarouselStories.Vertical} snippets={carouselSnippets.Vertical} />
 
+<DemoCard title="Framed dots, md" of={CarouselStories.FramedDotsMd} snippets={carouselSnippets.FramedDotsMd}>
+
+Untitled UI carousel pagination: turn PrimeNG's dots off with `[showIndicators]="false"` and put a framed `baps-pagination-dots` under the slides, bound to the carousel's page. Its `page` is 1-based and the carousel's is 0-based, hence the `+ 1` and `- 1`.
+
+</DemoCard>
+
+<DemoCard title="Framed dots, lg" of={CarouselStories.FramedDotsLg} snippets={carouselSnippets.FramedDotsLg}>
+
+10px dots, 16px apart, on a 12px frame.
+
+</DemoCard>
+
 ## Inputs and outputs
 
 `value`, `page` (two-way, `pageChange`), `numVisible`, `numScroll`, `responsiveOptions`, `orientation`, `verticalViewPortHeight`, `circular`, `autoplayInterval`, `showIndicators`, `showNavigators`, `prevButtonProps` / `nextButtonProps` (default: secondary, text, rounded), `contentClass`, `indicatorsContentClass`, `indicatorStyleClass`, `styleClass`, `brand`.

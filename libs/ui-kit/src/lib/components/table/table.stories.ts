@@ -8,6 +8,9 @@ import { SharedModule } from 'primeng/api';
 import { TableModule } from 'primeng/table';
 import { BapsTable, type BapsTableColumn } from './table.component';
 import { BapsSortIcon } from './sort-icon.component';
+import { BapsTableCard } from './table-card.component';
+import { BapsTableState } from './table-state.component';
+import { BapsPaginationBar } from '../pagination/pagination-bar.component';
 import { BapsTag } from '../tag/tag.component';
 import { BapsProgressBar } from '../progress-bar/progress-bar.component';
 import { BapsAvatar } from '../avatar/avatar.component';
@@ -353,6 +356,9 @@ const meta: Meta<BapsTable> = {
       imports: [
         BapsTable,
         BapsSortIcon,
+        BapsTableCard,
+        BapsTableState,
+        BapsPaginationBar,
         BapsTag,
         BapsProgressBar,
         BapsAvatar,
@@ -2014,4 +2020,140 @@ export const DeclarativeCollapsibleGroups: StoryObj<BapsTable> = {
       `,
     };
   },
+};
+
+/* ── Untitled UI table card, states and row variants ─────────────────────
+   baps-table-card (header: title, badge, description, trailing actions) and
+   baps-table-state (the message a table shows instead of rows), after the
+   Untitled UI Tables page (zXcpCj6tGToI8RVYKsSZll, 214:0). */
+
+const volunteers = [
+  { name: 'Hiren Patel', role: 'Parking seva lead', mandir: 'Robbinsville', status: 'Active' },
+  { name: 'Anjali Shah', role: 'Kitchen seva', mandir: 'Toronto', status: 'Active' },
+  { name: 'Rakesh Desai', role: 'Sabha setup', mandir: 'Houston', status: 'On leave' },
+  { name: 'Meera Joshi', role: 'Registration desk', mandir: 'Edison', status: 'Active' },
+  { name: 'Nilesh Amin', role: 'Shoe stand seva', mandir: 'Chicago', status: 'Active' },
+];
+
+const volunteerHeader = `
+  <ng-template pTemplate="header">
+    <tr><th>Name</th><th>Seva</th><th>Mandir</th><th>Status</th></tr>
+  </ng-template>`;
+
+const volunteerBody = `
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.name }}</td>
+      <td>{{ row.role }}</td>
+      <td>{{ row.mandir }}</td>
+      <td><baps-tag [brand]="brand" [value]="row.status" [severity]="row.status === 'Active' ? 'success' : 'secondary'" [rounded]="true" /></td>
+    </tr>
+  </ng-template>`;
+
+const cardRender = (cardAttrs: string, actions: string, tableAttrs = '', footer = true) => (args: Record<string, unknown>) => ({
+  props: { ...args, value: volunteers, page: 1 },
+  template: `
+    <baps-table-card [brand]="brand" title="Volunteers" description="Everyone on seva for the Diwali sabha." ${cardAttrs}>
+      <baps-tag bapsTableCardBadge [brand]="brand" value="86 volunteers" severity="primary" [rounded]="true" />
+      ${actions}
+      <baps-table [value]="value" [brand]="brand" ${tableAttrs}>${volunteerHeader}${volunteerBody}
+      </baps-table>
+      ${footer ? '<baps-pagination-bar bapsTableCardFooter [brand]="brand" type="card" [(page)]="page" [total]="10" />' : ''}
+    </baps-table-card>
+  `,
+});
+
+const cardActions = `
+      <baps-button bapsTableCardActions [brand]="brand" label="Export" icon="cloud-download" severity="secondary" [outlined]="true" />
+      <baps-button bapsTableCardActions [brand]="brand" label="Add volunteer" icon="plus" severity="primary" />`;
+
+const dotsMenu = `
+      <baps-button bapsTableCardActions [brand]="brand" icon="more" severity="secondary" [text]="true" ariaLabel="More actions" />`;
+
+/**
+ * Untitled "Table card": title with a count badge, a supporting line and
+ * trailing actions over the table, card pagination underneath.
+ */
+export const TableCard: StoryObj<BapsTable> = { render: cardRender('', cardActions) };
+
+/** The header's trailing slot holding a single dots menu button. */
+export const TableCardDotsMenu: StoryObj<BapsTable> = { render: cardRender('', dotsMenu) };
+
+/** size sm: 16px / 20px header padding and a 16px title, over the small table. */
+export const TableCardSmall: StoryObj<BapsTable> = { render: cardRender('size="sm"', cardActions, 'size="small"') };
+
+/**
+ * Divider lines: hairlines between columns as well as rows, from the
+ * existing `showGridlines` input.
+ */
+export const DividerLines: StoryObj<BapsTable> = { render: cardRender('', cardActions, '[showGridlines]="true"') };
+
+/** Alternating fills: every even row on the brand's subtle surface, from `stripedRows`. */
+export const AlternatingFills: StoryObj<BapsTable> = { render: cardRender('', cardActions, '[stripedRows]="true"') };
+
+const stateRender = (state: string, actions: string) => (args: Record<string, unknown>) => ({
+  props: { ...args, value: [] },
+  template: `
+    <baps-table-card [brand]="brand" title="Volunteers" description="Everyone on seva for the Diwali sabha.">
+      <baps-table [value]="value" [brand]="brand">${volunteerHeader}
+        <ng-template pTemplate="emptymessage">
+          <tr><td colspan="4">
+            <baps-table-state [brand]="brand" ${state}>${actions}
+            </baps-table-state>
+          </td></tr>
+        </ng-template>
+      </baps-table>
+    </baps-table-card>
+  `,
+});
+
+const btn = (label: string, attrs: string) => `
+              <baps-button [brand]="brand" label="${label}" ${attrs} />`;
+
+/** A search or filter that matched nothing. */
+export const NoResultsFound: StoryObj<BapsTable> = {
+  render: stateRender(
+    'icon="search-2" title="No results found" description="No volunteers match “Ramesh”. Check the spelling or try another name."',
+    btn('Clear search', 'severity="secondary" [outlined]="true"') + btn('Add volunteer', 'icon="plus" severity="primary"'),
+  ),
+};
+
+/** The rows failed to load. */
+export const SomethingWentWrong: StoryObj<BapsTable> = {
+  render: stateRender(
+    'icon="info-circle" severity="error" title="Something went wrong" description="We could not load the volunteers. Try again in a moment."',
+    btn('Try again', 'icon="refresh" severity="secondary" [outlined]="true"'),
+  ),
+};
+
+/** A list that is empty because nobody has joined yet. */
+export const NoUsersFound: StoryObj<BapsTable> = {
+  render: stateRender(
+    'icon="users-2" title="No volunteers found" description="No one has signed up for seva at this mandir yet."',
+    btn('Share sign-up link', 'severity="secondary" [outlined]="true"'),
+  ),
+};
+
+/** The first-run state, with one call to action. */
+export const AddFirstItem: StoryObj<BapsTable> = {
+  render: stateRender(
+    'icon="document-add" severity="primary" title="Add your first sabha" description="Sabhas you create appear here with their date, mandir and attendance."',
+    btn('Add sabha', 'icon="plus" severity="primary"'),
+  ),
+};
+
+/** The first-run state for a team list. */
+export const InviteFirstUser: StoryObj<BapsTable> = {
+  render: stateRender(
+    'icon="user-plus" severity="primary" title="Invite your first volunteer" description="Volunteers you invite can sign up for seva shifts and see the sabha schedule."',
+    btn('Invite volunteer', 'icon="user-plus" severity="primary"'),
+  ),
+};
+
+/** No connection: the last rows cannot be refreshed. */
+export const Offline: StoryObj<BapsTable> = {
+  render: stateRender(
+    'icon="link-broken" severity="warning" title="You are offline" description="Check your connection. The volunteer list refreshes when you are back online."',
+    btn('Try again', 'icon="refresh" severity="secondary" [outlined]="true"'),
+  ),
 };

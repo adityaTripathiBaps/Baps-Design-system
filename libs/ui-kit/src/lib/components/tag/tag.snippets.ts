@@ -249,4 +249,34 @@ export default function TrailingActionAxis({ onAction }) {
       ),
     ),
   },
+  XClose: {
+    primeng: `<baps-tag value="Ahmedabad" [action]="true" actionIcon="pi pi-times" actionLabel="Remove Ahmedabad" (actionClick)="removeFilter('Ahmedabad')" />`,
+    custom: `<span class="baps-tag baps-tag--grey"><span class="baps-tag__label">Ahmedabad</span><button type="button" class="baps-tag-action" aria-label="Remove Ahmedabad"><span class="baps-tag-action__icon pi pi-times" aria-hidden="true"></span></button></span>`,
+    ...frameworkExamples(
+      'FilterTags',
+      layout(
+        `  <BapsTag value="Ahmedabad" action actionIcon="x" actionLabel="Remove Ahmedabad" onAction={() => removeFilter('Ahmedabad')} />
+  <BapsTag value="Volunteers" severity="info" action actionIcon="x" actionLabel="Remove Volunteers" onAction={() => removeFilter('Volunteers')} />`,
+      ),
+      true,
+    ),
+  },
+  IconRight: {
+    primeng: `<baps-tag value="Next step" iconRight="pi pi-arrow-right" />
+<baps-tag value="Trending" severity="success" iconRight="pi pi-arrow-up-right" size="m" />`,
+    custom: `<span class="baps-tag baps-tag--grey"><span class="baps-tag__label">Next step</span><span class="baps-tag-icon-right pi pi-arrow-right" aria-hidden="true"></span></span>`,
+    ...frameworkExamples(
+      'IconRightTags',
+      layout(
+        `  <BapsTag value="Next step" iconRight="arrow-right" />
+  <BapsTag value="Trending" severity="success" iconRight="arrow-right-up" size="m" />`,
+      ),
+    ),
+  },
+  CountryFlag: {
+    primeng: `<!-- flag takes any image URL; the label names the country. -->
+<baps-tag value="India" flag="/assets/flags/in.svg" />`,
+    custom: `<span class="baps-tag baps-tag--grey"><img class="baps-tag-flag" src="/assets/flags/in.svg" alt="" /><span class="baps-tag__label">India</span></span>`,
+    ...frameworkExamples('CountryTag', `<BapsTag value="India" flag="/assets/flags/in.svg" />`),
+  },
 };

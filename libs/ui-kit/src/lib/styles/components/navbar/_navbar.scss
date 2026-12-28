@@ -431,3 +431,127 @@ baps-navbar.baps-navbar-fixed .baps-navbar {
   :is(.baps-navbar__title, .baps-navbar__version) {
   align-self: baseline;
 }
+
+/* ── Header links and the second tier (opt-in: [links], [subLinks]) ──────
+   Untitled UI "Header navigation" dual-tier: links 14/20 semibold, 8px 12px
+   padding, 6px radius (MyBKY sm; Sampark its 4px default), 2px apart,
+   24px from the logo block; current and hover take the bar's item fill.
+   The second tier is its own row and landmark on the brand card surface,
+   12px block padding, under a 1px border. Colours are kit aliases (they
+   flip under .baps-dark) or the bar's own --navbar-* variables.
+   No token: none. */
+baps-navbar {
+  --navbar-link-radius: var(--radius-mybky-sm);
+  --navbar-link-focus: var(--color-mybky-primary-default);
+  --navbar-subnav-bg: var(--color-mybky-surface-card);
+  --navbar-subnav-border: var(--color-mybky-border-default);
+  --navbar-subnav-text: var(--color-mybky-text-secondary);
+  --navbar-subnav-current-text: var(--color-mybky-text-primary);
+  --navbar-subnav-hover-bg: var(--color-mybky-mono-alpha4);
+}
+
+:is(baps-navbar.baps-sampark, .baps-ds-sampark baps-navbar) {
+  --navbar-link-radius: var(--radius-sampark-default);
+  --navbar-link-focus: var(--navbar-menu-button-bg);
+  --navbar-subnav-bg: var(--color-sampark-surface-card);
+  --navbar-subnav-border: var(--color-sampark-border-default);
+  --navbar-subnav-text: var(--color-sampark-text-secondary);
+  --navbar-subnav-current-text: var(--color-sampark-text-primary);
+  --navbar-subnav-hover-bg: var(--color-sampark-mono-alpha4);
+}
+
+baps-navbar.baps-navbar-has-links .baps-navbar__center {
+  justify-content: flex-start;
+  min-width: 0;
+  margin-inline-start: var(--space-6);
+}
+
+baps-navbar .baps-navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+baps-navbar .baps-navbar__link {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--navbar-link-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--space-5);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+baps-navbar .baps-navbar .baps-navbar__link:is(:hover, .baps-navbar__link--current) {
+  background: var(--navbar-item-hover-bg);
+}
+
+baps-navbar .baps-navbar__link:focus-visible {
+  outline: var(--border-width-2) solid var(--navbar-link-focus);
+  outline-offset: var(--space-0-5);
+}
+
+baps-navbar .baps-navbar__subnav {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--navbar-subnav-border);
+  background: var(--navbar-subnav-bg);
+  color: var(--navbar-subnav-text);
+  overflow-x: auto;
+}
+
+baps-navbar .baps-navbar__subnav .baps-navbar__link:hover {
+  background: var(--navbar-subnav-hover-bg);
+}
+
+baps-navbar .baps-navbar__subnav .baps-navbar__link--current {
+  background: var(--navbar-subnav-hover-bg);
+  color: var(--navbar-subnav-current-text);
+}
+
+baps-navbar .baps-navbar__subnav .baps-navbar__link:focus-visible {
+  outline-color: var(--color-mybky-primary-default);
+}
+
+:is(baps-navbar.baps-sampark, .baps-ds-sampark baps-navbar) .baps-navbar__subnav .baps-navbar__link:focus-visible {
+  outline-color: var(--color-sampark-primary-default);
+}
+
+/* Mobile: the links move into the opened menu, one per row; the actions
+   row follows them in the flow instead of floating over them. */
+@media (max-width: 767px) {
+  baps-navbar.baps-navbar-has-links.baps-navbar-mobile-open .baps-navbar__center {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    margin-inline-start: 0;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  baps-navbar.baps-navbar-has-links .baps-navbar__center .baps-navbar__links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  baps-navbar.baps-navbar-has-links.baps-navbar-mobile-open .baps-navbar__end {
+    position: static;
+    flex-direction: row;
+    padding: var(--space-2) var(--space-4) var(--space-4);
+  }
+
+  baps-navbar .baps-navbar__subnav {
+    padding: var(--space-2) var(--space-4);
+  }
+}

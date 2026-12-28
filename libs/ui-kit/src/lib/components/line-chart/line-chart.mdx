@@ -1,0 +1,78 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as LineChartStories from './line-chart.stories';
+import { lineChartSnippets } from './line-chart.snippets';
+
+<Meta of={LineChartStories} />
+
+<PageHeader title="Line chart" copyOf={LineChartStories.Playground}>
+How a figure changes over time, for one series or a few. Pure SVG, no chart library.
+</PageHeader>
+
+<DemoCard title="Attendance through the year" of={LineChartStories.Area} snippets={lineChartSnippets.Area} hideCustom />
+
+## Overview
+
+Use it for a trend across ordered categories: months, weeks, sabha dates. The plot is one keyboard stop; arrow keys move between points and the tooltip reads each one.
+
+## Usage
+
+```html
+<baps-line-chart ariaLabel="Sunday sabha attendance, 2026" [labels]="months" [series]="[{ name: 'Attendance', data: attendance }]" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={LineChartStories.Playground} snippets={lineChartSnippets.Playground} hideCustom />
+
+<DemoCard title="Single line" of={LineChartStories.SingleLine} snippets={lineChartSnippets.SingleLine} hideCustom>
+
+One series needs no legend: the heading above the chart says what is plotted.
+
+</DemoCard>
+
+<DemoCard title="Several lines with a legend" of={LineChartStories.MultiLine} snippets={lineChartSnippets.MultiLine} hideCustom>
+
+Two or more series show a legend top-right. Keep it to five; the sixth series and beyond share a neutral grey, so fold them into an "Other" series instead.
+
+</DemoCard>
+
+<DemoCard title="Area" of={LineChartStories.Area} snippets={lineChartSnippets.Area} hideCustom>
+
+`type="area"` lays each line over a light wash of its own colour.
+
+</DemoCard>
+
+<DemoCard title="Axis titles and grid" of={LineChartStories.AxisTitles} snippets={lineChartSnippets.AxisTitles} hideCustom>
+
+`xAxisTitle` and `yAxisTitle` name the axes; `[curved]="false"` draws straight segments, and `legendPosition="bottom"` moves the legend under the plot.
+
+</DemoCard>
+
+## Colours
+
+Series take the shared chart palette in a fixed order, never cycled. MyBKY: brand blue-600, warning-80, success-600, info-60, error-80. Sampark: primary-80, tertiary-60, warning-80, success-80, info-60. Each order was checked for colour-blind separation on the light and the dark card. Untitled UI uses shades of one brand hue instead; those were too close to tell apart, so they were not taken.
+
+Labels, ticks and legend text always use the brand text colours. The coloured swatch beside a name carries the identity.
+
+## API
+
+<PropsTable of={LineChartStories} />
+
+## When not to use
+
+| Need | Use | Not this |
+| --- | --- | --- |
+| Comparing amounts between categories | `baps-bar-chart` | A line between unrelated categories |
+| Parts of one whole | `baps-pie-chart` | A line per part |
+| One headline figure with its trend | `baps-metric` | A full chart for one number |
+
+## Accessibility
+
+- The plot is `role="group"`, named by `ariaLabel`, and is one tab stop. Arrow keys move between points, Home and End jump to the ends, Escape clears.
+- The tooltip and a polite live region read the active point, for example "Mar: Attendance 470, Volunteers 205".
+- Every value is also in a visually hidden table, captioned with `ariaLabel`, so nothing depends on the pointer or on colour.
+- Two or more series always show a legend, so identity is never colour alone.
+- The tooltip fades in over 120ms and does not animate at all under `prefers-reduced-motion`.
+
+<PageNav />

@@ -13,6 +13,7 @@ baps-radio {
   --sel-dot-lg: 11px;
   --sel-label: var(--color-mybky-text-primary);
   --sel-label-disabled: var(--color-mybky-mono-450);
+  --sel-hint: var(--color-mybky-text-secondary);
 }
 
 :is(baps-radio.baps-sampark, .baps-ds-sampark baps-radio) {
@@ -28,6 +29,7 @@ baps-radio {
   --sel-dot-lg: 10px;
   --sel-label: var(--color-sampark-text-primary);
   --sel-label-disabled: var(--color-sampark-text-disabled);
+  --sel-hint: var(--color-sampark-text-secondary);
 }
 
 baps-radio .baps-radio-wrapper {
@@ -136,6 +138,33 @@ baps-radio .p-radiobutton.p-disabled + .p-radiobutton-label {
   cursor: not-allowed;
 }
 
+/* Label + hint, as baps-checkbox (Untitled UI "With label and hint"):
+   the control and label share the first row; the hint sits under the label.
+   A grid keeps the label adjacent to .p-radiobutton, so the disabled-label
+   rule above still matches. */
+baps-radio .baps-radio-wrapper.baps-radio-has-hint {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+baps-radio .baps-radio-hint {
+  grid-column: 2;
+  margin-inline-start: var(--space-2);
+  color: var(--sel-hint);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-snug);
+}
+
+baps-radio .p-radiobutton.p-disabled ~ .baps-radio-hint {
+  color: var(--sel-label-disabled);
+}
+
+baps-radio.baps-radio-lg .baps-radio-hint {
+  margin-inline-start: var(--space-2-5);
+  font-size: var(--font-size-md);
+}
+
 baps-radio.baps-radio-lg .p-radiobutton {
   width: var(--space-5-5);
   height: var(--space-5-5);
@@ -158,6 +187,7 @@ baps-radio.baps-radio-lg .p-radiobutton-label {
   --sel-ring: 0 0 0 2px var(--color-mybky-mono-700);
   --sel-label: var(--color-mybky-dark-text-primary);
   --sel-label-disabled: var(--color-mybky-dark-text-disabled);
+  --sel-hint: var(--color-mybky-dark-text-secondary);
   --sel-disabled-background: var(--color-mybky-dark-surface-hover);
   --sel-disabled-checked-bg: var(--color-mybky-dark-surface-hover);
   --sel-disabled-checked-dot: var(--color-mybky-dark-text-disabled);
@@ -170,4 +200,5 @@ baps-radio.baps-radio-lg .p-radiobutton-label {
   --sel-border-checked: var(--color-sampark-dark-primary-default);
   --sel-label: var(--color-sampark-dark-text-primary);
   --sel-label-disabled: var(--color-sampark-dark-text-disabled);
+  --sel-hint: var(--color-sampark-dark-text-secondary);
 }

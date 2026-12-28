@@ -166,7 +166,9 @@ baps-progressbar .p-progressbar-indeterminate .p-progressbar-value::after {
      compact   label to the right, 40px column, right-aligned
      detailed  label under the bar, right-aligned
    The selector is (0,2,2) so it beats the brand track-height rules,
-   which are at most (0,2,1), whatever order the stylesheets load in. */
+   which are at most (0,2,1), whatever order the stylesheets load in.
+   React renders the track as a div.p-progressbar straight under the host
+   rather than a <p-progressbar> element, so each rule names both. */
 baps-progressbar.baps-progressbar--compact {
   display: flex;
   align-items: center;
@@ -180,12 +182,12 @@ baps-progressbar.baps-progressbar--detailed {
   gap: var(--space-2);
 }
 
-baps-progressbar.baps-progressbar--compact > p-progressbar {
+baps-progressbar.baps-progressbar--compact > :is(p-progressbar, .p-progressbar) {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-baps-progressbar.baps-progressbar--detailed > p-progressbar {
+baps-progressbar.baps-progressbar--detailed > :is(p-progressbar, .p-progressbar) {
   align-self: stretch;
 }
 
@@ -193,7 +195,7 @@ baps-progressbar.baps-progressbar--detailed > p-progressbar {
     baps-progressbar.baps-progressbar--compact,
     baps-progressbar.baps-progressbar--detailed
   )
-  p-progressbar.p-progressbar {
+  :is(p-progressbar, div).p-progressbar {
   height: var(--space-1);
 }
 
@@ -213,4 +215,104 @@ baps-progressbar.baps-progressbar--compact .baps-progressbar__caption {
 :is(baps-progressbar.baps-sampark, .baps-ds-sampark baps-progressbar)
   .baps-progressbar__caption {
   color: var(--color-sampark-text-secondary);
+}
+
+/* ── Floating label: labelLayout="top-floating" | "bottom-floating" ─────
+   Untitled UI Progress bar (zXcpCj6tGToI8RVYKsSZll 1085:57382), Label=Top
+   floating / Bottom floating. The bar keeps the default 8px track; a bubble
+   centred on the end of the fill sits 2px above it (top) or 4px below it
+   (bottom), as Untitled draws them. Bubble: 8px 12px padding, 8px radius,
+   12/18 semibold, a 16 x 6 arrow, Shadow/lg.
+
+   The bubble is outside p-progressbar because the track is overflow:hidden.
+   The host reserves the bubble's height (padding), so it never covers the
+   line above or below; the bubble is placed from the track edge, which is
+   the host's content box.
+
+   Colours: the bubble is the surface card with secondary text, which the
+   dark aliases flip. Shadow/lg maps to --shadow-mybky-card /
+   --shadow-sampark-toast, the same two-layer lg shape (their second layer
+   is 16% where Untitled's is 3%; there is no closer token). */
+baps-progressbar:is(.baps-progressbar--top-floating, .baps-progressbar--bottom-floating) {
+  --baps-progressbar-bubble-height: calc(
+    var(--space-2) * 2 + var(--font-size-xs) * var(--font-line-height-normal) + var(--space-1-5)
+  );
+  --baps-progressbar-track: var(--progress-bar-mybky-track-height);
+  position: relative;
+}
+
+:is(baps-progressbar.baps-sampark, .baps-ds-sampark baps-progressbar):is(
+    .baps-progressbar--top-floating,
+    .baps-progressbar--bottom-floating
+  ) {
+  --baps-progressbar-track: var(--progress-bar-sampark-track-height);
+}
+
+baps-progressbar.baps-progressbar--top-floating {
+  padding-top: calc(var(--baps-progressbar-bubble-height) + var(--space-0-5));
+}
+
+baps-progressbar.baps-progressbar--bottom-floating {
+  padding-bottom: calc(var(--baps-progressbar-bubble-height) + var(--space-1));
+}
+
+baps-progressbar .baps-progressbar__bubble {
+  position: absolute;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-mybky-md);
+  background: var(--color-mybky-surface-card);
+  color: var(--color-mybky-text-secondary);
+  box-shadow: var(--shadow-mybky-card);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-normal);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: left var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+baps-progressbar .baps-progressbar__bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-inline: var(--space-2) solid transparent;
+}
+
+baps-progressbar.baps-progressbar--top-floating .baps-progressbar__bubble {
+  bottom: calc(var(--baps-progressbar-track) + var(--space-0-5));
+}
+
+baps-progressbar.baps-progressbar--top-floating .baps-progressbar__bubble::after {
+  top: 100%;
+  border-top: var(--space-1-5) solid var(--color-mybky-surface-card);
+}
+
+baps-progressbar.baps-progressbar--bottom-floating .baps-progressbar__bubble {
+  top: calc(var(--baps-progressbar-track) + var(--space-1));
+}
+
+baps-progressbar.baps-progressbar--bottom-floating .baps-progressbar__bubble::after {
+  bottom: 100%;
+  border-bottom: var(--space-1-5) solid var(--color-mybky-surface-card);
+}
+
+:is(baps-progressbar.baps-sampark, .baps-ds-sampark baps-progressbar) .baps-progressbar__bubble {
+  border-radius: var(--radius-sampark-md);
+  background: var(--color-sampark-surface-card);
+  color: var(--color-sampark-text-secondary);
+  box-shadow: var(--shadow-sampark-toast);
+}
+
+:is(baps-progressbar.baps-sampark, .baps-ds-sampark baps-progressbar) .baps-progressbar__bubble::after {
+  border-top-color: var(--color-sampark-surface-card);
+  border-bottom-color: var(--color-sampark-surface-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  baps-progressbar .baps-progressbar__bubble {
+    transition: none;
+  }
 }

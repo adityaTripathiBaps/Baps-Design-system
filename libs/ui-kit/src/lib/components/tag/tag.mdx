@@ -75,6 +75,31 @@ without one it is announced as nothing.
 
 </DemoCard>
 
+<DemoCard title="X close" of={TagStories.XClose} snippets={tagSnippets.XClose}>
+
+Untitled's always-visible remove button, for filter chips. It is the trailing
+action with a cross: `[action]="true" actionIcon="pi pi-times"` and an
+`actionLabel` that names what it removes, such as "Remove Ahmedabad". Remove
+the tag in your `(actionClick)` handler and move focus to the next tag or
+the filter field.
+
+</DemoCard>
+
+<DemoCard title="Icon right" of={TagStories.IconRight} snippets={tagSnippets.IconRight}>
+
+`iconRight` draws a decorative icon after the label, on the chevron's scale.
+It is not announced and not clickable; use the trailing action for that.
+
+</DemoCard>
+
+<DemoCard title="Country flag" of={TagStories.CountryFlag} snippets={tagSnippets.CountryFlag}>
+
+`flag` takes the URL of a flag image and draws it round before the label. It
+is decorative (`alt=""`), so the label must name the country. Bring your
+own flag images; the kit ships none.
+
+</DemoCard>
+
 <DemoCard title="Icon Only" of={TagStories.IconOnlyAxis} snippets={tagSnippets.IconOnlyAxis}>
 
 Figma's `Text=False` column: a square icon box (20 / 22 / 28), not a chip

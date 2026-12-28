@@ -16,6 +16,8 @@ import {
 } from 'react';
 
 export type BapsInputOtpBrand = 'mybky' | 'sampark';
+/** Untitled UI verification code cells: sm 64, md 80, lg 96px. Unset: the 36px BAPS cell. */
+export type BapsInputOtpSize = 'sm' | 'md' | 'lg';
 
 type NativeProps = Omit<HTMLAttributes<HTMLElement>, 'defaultValue' | 'onChange' | 'onFocus' | 'onBlur'>;
 
@@ -36,6 +38,8 @@ export type BapsInputOtpProps = NativeProps & {
   inputId?: string;
   autoFocus?: boolean;
   brand?: BapsInputOtpBrand;
+  /** Untitled UI "Verification code" cell size; unset keeps the 36px cell. */
+  size?: BapsInputOtpSize;
   onFocus?: (event: FocusEvent<HTMLInputElement>) => void;
   onBlur?: (event: FocusEvent<HTMLInputElement>) => void;
   ref?: Ref<HTMLElement>;
@@ -62,6 +66,7 @@ export function BapsInputOtp({
   inputId,
   autoFocus,
   brand = 'mybky',
+  size,
   onFocus,
   onBlur,
   className,
@@ -157,7 +162,7 @@ export function BapsInputOtp({
 
   return createElement(
     'baps-input-otp',
-    { ...nativeProps, ref, className: join(brand === 'sampark' && 'baps-sampark', className) },
+    { ...nativeProps, ref, className: join(brand === 'sampark' && 'baps-sampark', size && `baps-input-otp--${size}`, className) },
     <div className="p-component p-inputotp">
       {Array.from({ length }, (_, index) => (
         <Fragment key={index}>

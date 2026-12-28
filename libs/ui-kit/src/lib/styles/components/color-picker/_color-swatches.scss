@@ -1,0 +1,361 @@
+/* baps-color-swatches, baps-color-slider, baps-color-picker-panel — the
+ * pure-code colour pieces after Untitled UI "Color pickers": swatches
+ * (sm 24 / md 32, circles, a 2px ring 2px off the selected one), hue and
+ * transparency sliders (12px track, 16px white thumb) and the panel that
+ * composes them (16px padding, 12px gaps).
+ *
+ * Every chrome colour is a BAPS token. No token, recorded in the report:
+ *   - the hue spectrum stops (the colour space itself, not a design colour);
+ *   - the panel width, calc(var(--space-16) * 4) = 256px;
+ *   - the checkerboard cell, var(--space-2).
+ */
+baps-color-swatches,
+baps-color-slider,
+baps-color-picker-panel {
+  --colorpk-bg: var(--color-mybky-surface-card);
+  --colorpk-border: var(--color-mybky-border-default);
+  --colorpk-text: var(--color-mybky-text-primary);
+  --colorpk-muted: var(--color-mybky-text-muted);
+  --colorpk-ring: var(--color-mybky-primary-default);
+  --colorpk-hover: var(--color-mybky-mono-100);
+  --colorpk-check: var(--color-mybky-mono-200);
+  --colorpk-thumb: var(--color-mybky-mono-0);
+  --colorpk-shadow: var(--shadow-mybky-xs);
+  --colorpk-panel-shadow: var(--shadow-mybky-xl);
+  --colorpk-radius: var(--radius-mybky-md);
+  --colorpk-field-radius: var(--radius-mybky-md);
+}
+
+:is(baps-color-swatches, baps-color-slider, baps-color-picker-panel):is(.baps-sampark, .baps-ds-sampark *) {
+  --colorpk-bg: var(--color-sampark-surface-card);
+  --colorpk-border: var(--color-sampark-border-default);
+  --colorpk-text: var(--color-sampark-text-primary);
+  --colorpk-muted: var(--color-sampark-text-muted);
+  --colorpk-ring: var(--color-sampark-primary-default);
+  --colorpk-hover: var(--color-sampark-mono-20);
+  --colorpk-check: var(--color-sampark-mono-20);
+  --colorpk-thumb: var(--color-sampark-mono-0);
+  --colorpk-shadow: var(--shadow-sampark-xs);
+  --colorpk-panel-shadow: var(--shadow-sampark-xl);
+  --colorpk-radius: var(--radius-sampark-md);
+  --colorpk-field-radius: var(--radius-sampark-default);
+}
+
+/* ── Swatches ── */
+baps-color-swatches {
+  --colorpk-swatch: var(--space-8);
+  display: block;
+}
+
+baps-color-swatches.baps-color-swatches--sm {
+  --colorpk-swatch: var(--space-6);
+}
+
+baps-color-swatches .baps-color-swatches__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+baps-color-swatches .baps-color-swatches__swatch,
+baps-color-swatches .baps-color-swatches__add {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--colorpk-swatch);
+  height: var(--colorpk-swatch);
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* The inset hairline keeps a white swatch visible on a white card. */
+baps-color-swatches .baps-color-swatches__swatch {
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--colorpk-border);
+  transition: box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+baps-color-swatches .baps-color-swatches__swatch--selected {
+  box-shadow:
+    inset 0 0 0 1px var(--colorpk-border),
+    0 0 0 2px var(--colorpk-bg),
+    0 0 0 4px var(--colorpk-ring);
+}
+
+baps-color-swatches .baps-color-swatches__add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--colorpk-border);
+  background: transparent;
+  color: var(--colorpk-muted);
+}
+
+baps-color-swatches .baps-color-swatches__add:hover:not(:disabled) {
+  background: var(--colorpk-hover);
+}
+
+baps-color-swatches .baps-color-swatches__add svg {
+  width: 50%;
+  height: 50%;
+}
+
+baps-color-swatches :is(.baps-color-swatches__swatch, .baps-color-swatches__add):focus-visible {
+  outline: 2px solid var(--colorpk-ring);
+  outline-offset: 2px;
+}
+
+baps-color-swatches :is(.baps-color-swatches__swatch, .baps-color-swatches__add):disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ── Sliders: a native range input on a painted track ── */
+baps-color-slider {
+  --colorpk-track: var(--space-3);
+  --colorpk-knob: var(--space-4);
+  display: block;
+}
+
+baps-color-slider .baps-color-slider__input {
+  display: block;
+  width: 100%;
+  height: var(--colorpk-knob);
+  margin: 0;
+  border-radius: var(--colorpk-track);
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+baps-color-slider .baps-color-slider__input::-webkit-slider-runnable-track {
+  height: var(--colorpk-track);
+  border-radius: var(--colorpk-track);
+  background: var(--colorpk-track-paint);
+}
+baps-color-slider .baps-color-slider__input::-moz-range-track {
+  height: var(--colorpk-track);
+  border-radius: var(--colorpk-track);
+  background: var(--colorpk-track-paint);
+}
+
+baps-color-slider .baps-color-slider__input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--colorpk-knob);
+  height: var(--colorpk-knob);
+  margin-top: calc((var(--colorpk-track) - var(--colorpk-knob)) / 2);
+  border: 1px solid var(--colorpk-border);
+  border-radius: 50%;
+  background: var(--colorpk-thumb);
+  box-shadow: var(--colorpk-shadow);
+  appearance: none;
+}
+baps-color-slider .baps-color-slider__input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--colorpk-knob);
+  height: var(--colorpk-knob);
+  border: 1px solid var(--colorpk-border);
+  border-radius: 50%;
+  background: var(--colorpk-thumb);
+  box-shadow: var(--colorpk-shadow);
+}
+
+baps-color-slider .baps-color-slider__input:focus-visible {
+  outline: 2px solid var(--colorpk-ring);
+  outline-offset: 2px;
+}
+
+baps-color-slider .baps-color-slider__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* The hue spectrum is the colour space itself: no token can stand in. */
+baps-color-slider.baps-color-slider--hue {
+  --colorpk-track-paint: linear-gradient(
+    to right,
+    hsl(0 100% 50%),
+    hsl(60 100% 50%),
+    hsl(120 100% 50%),
+    hsl(180 100% 50%),
+    hsl(240 100% 50%),
+    hsl(300 100% 50%),
+    hsl(360 100% 50%)
+  );
+}
+
+/* Transparent to the colour, over a checkerboard of two tokens. */
+baps-color-slider.baps-color-slider--alpha {
+  --colorpk-track-paint:
+    linear-gradient(to right, transparent, var(--baps-color-slider-color, var(--colorpk-ring))),
+    repeating-conic-gradient(var(--colorpk-check) 0 25%, var(--colorpk-thumb) 0 50%) 0 0 / var(--space-2) var(--space-2);
+}
+
+/* ── Panel ── */
+baps-color-picker-panel {
+  display: inline-block;
+  color: var(--colorpk-text);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: calc(var(--space-16) * 4);
+  max-width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--colorpk-border);
+  border-radius: var(--colorpk-radius);
+  background: var(--colorpk-bg);
+  box-shadow: var(--colorpk-panel-shadow);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__preview {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--space-10);
+  height: var(--space-10);
+  overflow: hidden;
+  border-radius: var(--colorpk-field-radius);
+  background: repeating-conic-gradient(var(--colorpk-check) 0 25%, var(--colorpk-thumb) 0 50%) 0 0 / var(--space-2) var(--space-2);
+  box-shadow: inset 0 0 0 1px var(--colorpk-border);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__preview > span {
+  position: absolute;
+  inset: 0;
+}
+
+baps-color-picker-panel .baps-color-picker-panel__preview--lg {
+  flex: 1 1 auto;
+  width: auto;
+  height: var(--space-12);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__dropper {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-10);
+  height: var(--space-10);
+  padding: 0;
+  border: 1px solid var(--colorpk-border);
+  border-radius: var(--colorpk-field-radius);
+  background: var(--colorpk-bg);
+  color: var(--colorpk-muted);
+  box-shadow: var(--colorpk-shadow);
+  cursor: pointer;
+}
+
+baps-color-picker-panel .baps-color-picker-panel__dropper:hover:not(:disabled) {
+  background: var(--colorpk-hover);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__dropper svg {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__field {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--space-10);
+  min-width: 0;
+  border: 1px solid var(--colorpk-border);
+  border-radius: var(--colorpk-field-radius);
+  background: var(--colorpk-bg);
+  box-shadow: var(--colorpk-shadow);
+  color: var(--colorpk-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__format {
+  flex: none;
+  padding: 0 var(--space-2);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__text {
+  flex: 1 1 auto;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__alpha {
+  flex: none;
+  width: calc(var(--space-16) + var(--space-2));
+  gap: var(--space-0-5);
+  padding: 0 var(--space-2);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__field input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+baps-color-picker-panel .baps-color-picker-panel__prefix,
+baps-color-picker-panel .baps-color-picker-panel__suffix {
+  color: var(--colorpk-muted);
+}
+
+baps-color-picker-panel .baps-color-picker-panel__field:focus-within,
+baps-color-picker-panel .baps-color-picker-panel__dropper:focus-visible {
+  outline: 2px solid var(--colorpk-ring);
+  outline-offset: 2px;
+}
+
+baps-color-picker-panel .baps-color-picker-panel__text:has(input[aria-invalid='true']) {
+  border-color: var(--colorpk-error);
+}
+
+baps-color-picker-panel {
+  --colorpk-error: var(--color-mybky-error-100);
+}
+baps-color-picker-panel:is(.baps-sampark, .baps-ds-sampark *) {
+  --colorpk-error: var(--color-sampark-error-80);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  baps-color-swatches .baps-color-swatches__swatch {
+    transition: none;
+  }
+}
+
+/* ── Dark ── */
+.baps-dark :is(baps-color-swatches, baps-color-slider, baps-color-picker-panel) {
+  --colorpk-bg: var(--color-mybky-dark-surface-card);
+  --colorpk-border: var(--color-mybky-dark-border-divider);
+  --colorpk-text: var(--color-mybky-dark-text-primary);
+  --colorpk-muted: var(--color-mybky-dark-text-muted);
+  --colorpk-ring: var(--color-mybky-dark-primary-default);
+  --colorpk-hover: var(--color-mybky-dark-surface-hover);
+  --colorpk-check: var(--color-mybky-dark-surface-hover);
+
+  color-scheme: dark;
+}
+
+.baps-dark :is(baps-color-swatches, baps-color-slider, baps-color-picker-panel):is(.baps-sampark, .baps-ds-sampark *) {
+  --colorpk-bg: var(--color-sampark-dark-surface-card);
+  --colorpk-border: var(--color-sampark-dark-border-divider);
+  --colorpk-text: var(--color-sampark-dark-text-primary);
+  --colorpk-muted: var(--color-sampark-dark-text-muted);
+  --colorpk-ring: var(--color-sampark-dark-primary-default);
+  --colorpk-hover: var(--color-sampark-dark-surface-hover);
+  --colorpk-check: var(--color-sampark-dark-surface-hover);
+}

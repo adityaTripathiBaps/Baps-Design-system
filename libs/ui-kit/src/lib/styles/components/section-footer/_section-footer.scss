@@ -1,0 +1,47 @@
+/* baps-section-footer — Untitled UI "Section footers" geometry, BAPS tokens.
+ *
+ *   section: hairline above, 16px to the buttons, buttons 12px apart
+ *   card:    hairline above, 16px 24px padding inside the card
+ *   start slot opposite the buttons; align="start" puts the buttons left
+ *
+ * The border reads the brand alias tier, which flips under .baps-dark.
+ */
+baps-section-footer {
+  --baps-section-footer-border: var(--color-mybky-border-default, #e4ecf1);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--baps-section-footer-border);
+}
+
+:is(baps-section-footer.baps-sampark, .baps-ds-sampark baps-section-footer) {
+  --baps-section-footer-border: var(--color-sampark-border-default, #e1e0e0);
+}
+
+baps-section-footer.baps-section-footer--plain {
+  border-top: 0;
+}
+
+baps-section-footer.baps-section-footer--card {
+  padding: var(--space-4) var(--space-6);
+}
+
+baps-section-footer .baps-section-footer__start,
+baps-section-footer .baps-section-footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+baps-section-footer .baps-section-footer__start:empty {
+  display: none;
+}
+
+baps-section-footer:not(.baps-section-footer--start) .baps-section-footer__end {
+  margin-left: auto;
+}

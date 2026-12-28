@@ -1,0 +1,77 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as ActivityFeedStories from './activity-feed.stories';
+import { activityFeedSnippets } from './activity-feed.snippets';
+
+<Meta of={ActivityFeedStories} />
+
+<PageHeader title="Activity feed" copyOf={ActivityFeedStories.Playground}>
+A list of recent activity: who did what, and when, with an optional comment, file, tags or actions.
+</PageHeader>
+
+<DemoCard title="Seva and event activity" of={ActivityFeedStories.Connected} snippets={activityFeedSnippets.Connected} hideCustom />
+
+## Overview
+
+Use it in a side panel or dashboard card to show what changed: sign-ups for seva, comments on a sabha plan, files added to an event. Newest first. Each item is a list item, so screen readers announce the count.
+
+## Usage
+
+```html
+<baps-activity-feed ariaLabel="Recent activity" [items]="items" layout="connected" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={ActivityFeedStories.Playground} snippets={activityFeedSnippets.Playground} hideCustom />
+
+<DemoCard title="Divided" of={ActivityFeedStories.Divided} snippets={activityFeedSnippets.Divided} hideCustom>
+
+Hairlines between items. One item can carry a comment bubble, a file, or tags; system events use a featured icon in place of an avatar.
+
+</DemoCard>
+
+<DemoCard title="Connected" of={ActivityFeedStories.Connected} snippets={activityFeedSnippets.Connected} hideCustom>
+
+A line joins the avatars into a timeline. Use it when the order of events matters.
+
+</DemoCard>
+
+<DemoCard title="Spaced" of={ActivityFeedStories.Spaced} snippets={activityFeedSnippets.Spaced} hideCustom>
+
+Space between items and no lines, for a roomy panel.
+
+</DemoCard>
+
+<DemoCard title="With actions" of={ActivityFeedStories.WithActions} snippets={activityFeedSnippets.WithActions} hideCustom>
+
+Requests that need a decision carry buttons. `actionClick` sends the item, its index and the action's `key`. An unread item shows a brand dot, and screen readers hear "Unread".
+
+</DemoCard>
+
+<DemoCard title="Messages" of={ActivityFeedStories.Messages} snippets={activityFeedSnippets.Messages} hideCustom>
+
+`variant="messages"` draws each comment in a bubble. Items with `self: true` sit on the right.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={ActivityFeedStories} />
+
+## When not to use
+
+| Need | Use | Not this |
+| --- | --- | --- |
+| A message that needs attention now | `baps-toast` or `baps-alert` | A feed item |
+| Steps in a fixed process | `baps-steps` | A connected feed |
+| Rows to sort and filter | `baps-table` | A long feed |
+
+## Accessibility
+
+- The feed is an ordered list named by `ariaLabel`; each item is a list item.
+- The avatar or icon is hidden from assistive technology; the name is read as text.
+- Times use a `<time>` element; pass `datetime` for a machine-readable value.
+- Action buttons are named by their label. Keep labels distinct within one item.
+
+<PageNav />

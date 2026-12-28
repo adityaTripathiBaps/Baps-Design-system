@@ -1,0 +1,77 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as MetricStories from './metric.stories';
+import { metricSnippets } from './metric.snippets';
+
+<Meta of={MetricStories} />
+
+<PageHeader title="Metric" copyOf={MetricStories.Playground}>
+One key figure on a card, with its change since the last period and an optional icon, sparkline or action.
+</PageHeader>
+
+<DemoCard title="Volunteer and sabha figures" of={MetricStories.ChartLayouts} snippets={metricSnippets.ChartLayouts} hideCustom />
+
+## Overview
+
+Use a row of metrics at the top of a dashboard: active volunteers, sabha attendance, seva hours. Keep the label short and put the period in `changeLabel`.
+
+## Usage
+
+```html
+<baps-metric label="Active volunteers" value="2,420" change="12%" trend="up" changeLabel="vs last month" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={MetricStories.Playground} snippets={metricSnippets.Playground} hideCustom />
+
+<DemoCard title="Simple" of={MetricStories.Simple} snippets={metricSnippets.Simple} hideCustom>
+
+`trend` colours the change: success for up, error for down, neutral for no change. Screen readers hear the direction as a word, so colour is never the only signal.
+
+</DemoCard>
+
+<DemoCard title="Icon layouts" of={MetricStories.IconLayouts} snippets={metricSnippets.IconLayouts} hideCustom>
+
+Icon 01 puts a large featured icon above the label, icon 02 beside the figure, icon 03 before the label and icon 04 after it.
+
+</DemoCard>
+
+<DemoCard title="Chart layouts" of={MetricStories.ChartLayouts} snippets={metricSnippets.ChartLayouts} hideCustom>
+
+Chart 01 is an area sparkline beside the figure, chart 02 a wide area below it, chart 03 a line and chart 04 mini columns. The line takes the trend colour. The chart is decorative; the figure and change carry the meaning.
+
+</DemoCard>
+
+<DemoCard title="With a menu" of={MetricStories.WithMenu} snippets={metricSnippets.WithMenu} hideCustom>
+
+`[menu]="true"` adds a dots button. Its accessible name joins `menuLabel` and the label, such as "More options, Active volunteers", so a row of cards stays distinct.
+
+</DemoCard>
+
+<DemoCard title="With a footer action" of={MetricStories.WithAction} snippets={metricSnippets.WithAction} hideCustom>
+
+`actionLabel` adds a small secondary button below the figures.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={MetricStories} />
+
+## When not to use
+
+| Need | Use | Not this |
+| --- | --- | --- |
+| A trend someone reads values from | `baps-line-chart` | A sparkline with no axes |
+| Progress toward a target | `baps-activity-gauge` | A percentage figure alone |
+| Several figures in one row of a table | `baps-table` | A card per cell |
+
+## Accessibility
+
+- The label, figure and change are plain text in reading order.
+- The change carries a visually hidden "Up", "Down" or "Change" before the figure.
+- The sparkline is hidden from assistive technology.
+- The menu and footer buttons are real buttons with visible focus.
+
+<PageNav />

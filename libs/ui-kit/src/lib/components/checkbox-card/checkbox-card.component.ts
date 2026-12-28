@@ -45,6 +45,11 @@ export type BapsCheckboxCardType = 'checkbox' | 'radio';
 export type BapsCheckboxCardIndicator = 'leading' | 'trailing';
 /** sm 14px text, 16px control · md 16px text, 22px control (BAPS checkbox sizes). */
 export type BapsCheckboxCardSize = 'sm' | 'md';
+/**
+ * auto: the type's own mark (box for checkbox, dot for radio) · checkbox: a
+ * radio drawn with the checked box, Untitled's single-select checkbox group.
+ */
+export type BapsCheckboxCardControl = 'auto' | 'checkbox';
 
 let nextCheckboxCardId = 0;
 
@@ -112,6 +117,8 @@ export class BapsCheckboxCard implements ControlValueAccessor {
   @Input() icon?: BapsIconName;
   @Input() indicator: BapsCheckboxCardIndicator = 'leading';
   @Input() size: BapsCheckboxCardSize = 'sm';
+  /** checkbox: a leading radio drawn as a box with a check. Still one choice, still a radio. */
+  @Input() control: BapsCheckboxCardControl = 'auto';
   /** Radio only: the value the shared model takes when this card is chosen. */
   @Input() value?: unknown;
   /** Radio cards in one group share a name, so the browser keeps one checked. */
@@ -135,7 +142,10 @@ export class BapsCheckboxCard implements ControlValueAccessor {
       `baps-checkbox-card--${this.type}`,
       `baps-checkbox-card--${this.indicator}`,
       `baps-checkbox-card--${this.size}`,
-    ].join(' ');
+      this.control === 'checkbox' ? 'baps-checkbox-card--box' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
 
   onInputChange(): void {

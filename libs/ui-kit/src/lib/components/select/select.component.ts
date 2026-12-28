@@ -47,6 +47,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [resetFilterOnHide]="resetFilterOnHide"
       [autofocusFilter]="autofocusFilter"
       [showClear]="showClear"
+      [checkmark]="checkmark"
       [editable]="editable"
       [appendTo]="appendTo"
       [autoOptionFocus]="autoOptionFocus ?? brand === 'sampark'"
@@ -173,6 +174,12 @@ export class BapsSelect implements ControlValueAccessor {
   /** Focuses the search when the panel opens. PrimeNG default (on). */
   @Input() autofocusFilter = true;
   @Input() showClear = false;
+  /**
+   * A check at the end of the selected option (Untitled "_Select menu item",
+   * Check=True). PrimeNG then drops its selected class; the kit styles the row
+   * from data-p-selected, so it still reads as selected.
+   */
+  @Input() checkmark = false;
   @Input() editable = false;
   @Input() appendTo?: any;
   /**

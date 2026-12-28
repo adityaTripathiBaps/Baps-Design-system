@@ -35,6 +35,30 @@ Label and hint are not part of the component. Compose them around it like any ot
 
 <DemoCard title="Playground" of={InputOtpStories.Playground} controls snippets={inputOtpSnippets.Playground} />
 
+<DemoCard title="Sizes" of={InputOtpStories.Sizes} snippets={inputOtpSnippets.Sizes}>
+
+`size` takes Untitled UI's verification code cells: `sm` 64, `md` 80 and `lg` 96px, with 48, 48 and 60px digits and an 8px radius. Leave it unset for the 36px cell the rest of the kit's forms use.
+
+</DemoCard>
+
+<DemoCard title="Four digits" of={InputOtpStories.FourDigits} snippets={inputOtpSnippets.FourDigits}>
+
+Untitled's four-digit code at `md`, with a label above and a hint below. Six digits keep the 3-3 split with a "-".
+
+</DemoCard>
+
+<DemoCard title="Disabled" of={InputOtpStories.Disabled} snippets={inputOtpSnippets.Disabled}>
+
+`disabled` makes every cell inert. The code it holds stays readable.
+
+</DemoCard>
+
+<DemoCard title="Invalid" of={InputOtpStories.Invalid} snippets={inputOtpSnippets.Invalid}>
+
+`invalid` draws the error border on every cell. Say what is wrong in the text under the field, not only with colour.
+
+</DemoCard>
+
 <BrandOnly brand="sampark">
 
 <DemoCard title="Sampark states" of={InputOtpStories.SamparkStates} snippets={inputOtpSnippets.SamparkStates}>

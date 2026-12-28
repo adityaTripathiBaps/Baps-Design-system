@@ -1,0 +1,106 @@
+/* baps-message-composer — the field under a message thread.
+ *
+ * Untitled UI "Message input" geometry: one frame, 1px ring, 8px radius,
+ * xs shadow, a 2px focus ring on the frame when the text area has focus.
+ * Text area 12px 14px, 16px / 24px text, no border of its own, vertical
+ * resize. Action row 0 12px 12px: tools left (32px icon buttons, 2px gap),
+ * Send right. Formatting row 8px 12px above the text, 1px hairline under it.
+ *
+ * Colours: BAPS tokens only; the alias tier flips for dark by itself.
+ */
+@use '../button/button';
+@use '../icon/icon';
+
+baps-message-composer {
+  --baps-composer-surface: var(--color-mybky-surface-card, #ffffff);
+  --baps-composer-line: var(--color-mybky-border-default, #e4ecf1);
+  --baps-composer-text: var(--color-mybky-text-primary, #181b1d);
+  --baps-composer-placeholder: var(--color-mybky-text-muted, #6f777d);
+  --baps-composer-focus: var(--color-mybky-primary-default, #5f78b8);
+  --baps-composer-radius: var(--radius-mybky-md, 0.5rem);
+  --baps-composer-shadow: var(--shadow-mybky-xs);
+  --baps-composer-font: var(--font-family-mybky, 'Inter Variable', 'Inter', sans-serif);
+
+  display: block;
+  font-family: var(--baps-composer-font);
+}
+
+:is(baps-message-composer.baps-sampark, .baps-ds-sampark baps-message-composer) {
+  --baps-composer-surface: var(--color-sampark-surface-card, #ffffff);
+  --baps-composer-line: var(--color-sampark-border-default, #e1e0e0);
+  --baps-composer-text: var(--color-sampark-text-primary, #151414);
+  --baps-composer-placeholder: var(--color-sampark-text-placeholder, #979493);
+  --baps-composer-focus: var(--color-sampark-primary-default, #c96868);
+  --baps-composer-radius: var(--radius-sampark-md, 0.5rem);
+  --baps-composer-shadow: var(--shadow-sampark-xs);
+  --baps-composer-font: var(--font-family-sampark, 'Inter', 'Roboto', sans-serif);
+}
+
+.baps-dark baps-message-composer {
+  --baps-composer-line: var(--color-mybky-dark-border-control, #6f777d);
+  --baps-composer-focus: var(--color-mybky-dark-primary-default, #9fadd9);
+}
+
+.baps-dark :is(baps-message-composer.baps-sampark, .baps-ds-sampark baps-message-composer) {
+  --baps-composer-line: var(--color-sampark-dark-border-control, #94928f);
+  --baps-composer-placeholder: var(--color-sampark-dark-text-muted, #b7b6b3);
+  --baps-composer-focus: var(--color-sampark-dark-primary-default, #d48787);
+}
+
+baps-message-composer .baps-message-composer__field {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 1px solid var(--baps-composer-line);
+  border-radius: var(--baps-composer-radius);
+  background: var(--baps-composer-surface);
+  box-shadow: var(--baps-composer-shadow);
+}
+
+baps-message-composer .baps-message-composer__field:focus-within {
+  border-color: var(--baps-composer-focus);
+  box-shadow: 0 0 0 2px rgb(from var(--baps-composer-focus) r g b / 0.3);
+}
+
+baps-message-composer .baps-message-composer__formats {
+  display: flex;
+  gap: var(--space-0-5, 0.125rem);
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  border-bottom: 1px solid var(--baps-composer-line);
+}
+
+baps-message-composer .baps-message-composer__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--space-6, 1.5rem) * 2 + var(--space-6, 1.5rem));
+  max-height: calc(var(--space-6, 1.5rem) * 6 + var(--space-6, 1.5rem));
+  margin: 0;
+  padding: var(--space-3, 0.75rem) var(--space-3-5, 0.875rem);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--baps-composer-text);
+  font: inherit;
+  font-size: var(--font-size-md, 1rem);
+  line-height: var(--font-line-height-normal, 1.5);
+  resize: vertical;
+}
+
+baps-message-composer .baps-message-composer__input::placeholder {
+  color: var(--baps-composer-placeholder);
+  opacity: 1;
+}
+
+baps-message-composer .baps-message-composer__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2, 0.5rem);
+  padding: 0 var(--space-3, 0.75rem) var(--space-3, 0.75rem);
+}
+
+baps-message-composer .baps-message-composer__tools {
+  display: flex;
+  gap: var(--space-0-5, 0.125rem);
+  margin-right: auto;
+}

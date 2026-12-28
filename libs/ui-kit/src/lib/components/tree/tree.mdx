@@ -1,4 +1,9 @@
-import { FrameworkTabs } from '@baps/docs-blocks';
+import {
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import { Meta, Canvas, Controls } from '@storybook/blocks';
 
 import * as TreeStories from './tree.stories';
@@ -6,9 +11,15 @@ import { treeSnippets } from './tree.snippets';
 
 <Meta of={TreeStories} />
 
-# Tree
+<PageHeader title="Tree" copyOf={TreeStories.Playground}>
+Tree shows a nested list that opens branch by branch: regions, zones and centres.
+</PageHeader>
 
-Tree shows a nested list that opens branch by branch: regions, zones and centres. `baps-tree` wraps PrimeNG's `p-tree` ([primeng.dev/tree](https://primeng.dev/tree)). Node text takes the brand text colour (MyBKY `#181b1d`, Sampark `#151414`), toggles and icons the secondary text colour, hover the brand's light grey, and a selected node the brand primary tint.
+<DemoCard centre title="Tree example" of={TreeStories.Basic} snippets={treeSnippets.Basic} />
+
+## Overview
+
+`baps-tree` wraps PrimeNG's `p-tree` ([primeng.dev/tree](https://primeng.dev/tree)). Node text takes the brand text colour (MyBKY `#181b1d`, Sampark `#151414`), toggles and icons the secondary text colour, hover the brand's light grey, and a selected node the brand primary tint.
 
 To pick one or more nodes in a form field, use `baps-tree-select`; for a tree with columns, `baps-tree-table`.
 
@@ -22,55 +33,47 @@ To pick one or more nodes in a form field, use `baps-tree-select`; for a tree wi
 
 ## Examples
 
-### Playground
+<DemoCard controls title="Playground" of={TreeStories.Playground} snippets={treeSnippets.Playground} />
 
-<Canvas of={TreeStories.Playground} sourceState="none" />
-
-<FrameworkTabs of={TreeStories.Playground} snippets={treeSnippets.Playground} />
-
-<Controls of={TreeStories.Playground} />
-
-### Basic
-
-<Canvas of={TreeStories.Basic} />
-
-<FrameworkTabs of={TreeStories.Basic} snippets={treeSnippets.Basic} />
-
-### Controlled
+<DemoCard title="Controlled" of={TreeStories.Controlled} snippets={treeSnippets.Controlled}>
 
 Set `expanded` on the nodes to open or close branches from outside.
 
-<Canvas of={TreeStories.Controlled} />
+</DemoCard>
 
-<FrameworkTabs of={TreeStories.Controlled} snippets={treeSnippets.Controlled} />
-
-### Selection
+<DemoCard title="Selection" of={TreeStories.Selection} snippets={treeSnippets.Selection}>
 
 `selectionMode` is `single`, `multiple` or `checkbox`; checkbox selection includes the parents of a fully checked branch.
 
-<Canvas of={TreeStories.Selection} />
+</DemoCard>
 
-<FrameworkTabs of={TreeStories.Selection} snippets={treeSnippets.Selection} />
+<DemoCard title="Filter" of={TreeStories.Filter} snippets={treeSnippets.Filter} />
 
-### Filter
-
-<Canvas of={TreeStories.Filter} />
-
-<FrameworkTabs of={TreeStories.Filter} snippets={treeSnippets.Filter} />
-
-### Template
+<DemoCard centre title="Template" of={TreeStories.Template} snippets={treeSnippets.Template}>
 
 A node's `type` picks its `pTemplate`; `default` covers the rest.
 
-<Canvas of={TreeStories.Template} />
+</DemoCard>
 
-<FrameworkTabs of={TreeStories.Template} snippets={treeSnippets.Template} />
+<DemoCard centre title="Drag and drop" of={TreeStories.DragDrop} snippets={treeSnippets.DragDrop} />
 
-### Drag and drop
+<DemoCard title="Connectors" of={TreeStories.Connectors} snippets={treeSnippets.Connectors} hideCustom>
 
-<Canvas of={TreeStories.DragDrop} />
+`styleClass="baps-tree--connectors"` (React `className`) draws a guide line down each branch and an elbow to every row, as in the Untitled UI tree view. The lines are decorative: the tree roles carry the structure.
 
-<FrameworkTabs of={TreeStories.DragDrop} snippets={treeSnippets.DragDrop} />
+</DemoCard>
+
+<DemoCard title="Checkbox cascade" of={TreeStories.CheckboxCascade} snippets={treeSnippets.CheckboxCascade} hideCustom>
+
+In `selectionMode="checkbox"`, checking a branch checks everything under it, and a parent with only some children checked shows the indeterminate mark. In Angular, preset data states that half state with `partialSelected: true`; PrimeNG recomputes it on the next click. React works it out from the selection.
+
+</DemoCard>
+
+<DemoCard title="Sizes" of={TreeStories.Sizes} snippets={treeSnippets.Sizes} hideCustom>
+
+`baps-tree--sm`: 14px text, 20px toggle, 32px rows. `baps-tree--md`: 16px text, 24px toggle, 40px rows. Without either class the tree keeps its existing size.
+
+</DemoCard>
 
 ## Events
 
@@ -79,3 +82,5 @@ A node's `type` picks its `pTemplate`; `default` covers the rest.
 ## Accessibility
 
 PrimeNG renders a `tree` with `treeitem` rows and `aria-expanded` / `aria-selected`; the arrow keys move and open branches and Space selects. Give the tree an `ariaLabel` or label it with `ariaLabelledBy`.
+
+<PageNav />

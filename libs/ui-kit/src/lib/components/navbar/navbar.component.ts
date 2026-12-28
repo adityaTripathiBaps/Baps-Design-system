@@ -9,6 +9,15 @@ import { Ripple } from 'primeng/ripple';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 
 /**
+ * A header link (Untitled "Header navigation"). With `href` it renders an
+ * <a>; without, a <button> whose (linkClick) you handle (router navigation).
+ */
+export interface BapsNavbarLink {
+  label: string;
+  href?: string;
+}
+
+/**
  * baps-navbar — top application navigation bar.
  *
  * Custom component (PrimeNG has no toolbar with this layout).
@@ -108,6 +117,34 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       </div>
 
       <div class="baps-navbar__center">
+        @if (links.length) {
+          <ul class="baps-navbar__links">
+          @for (link of links; track link.label) {
+            <li>
+              @if (link.href) {
+                <a
+                  class="baps-navbar__link"
+                  [href]="link.href"
+                  [class.baps-navbar__link--current]="link.label === activeLink"
+                  [attr.aria-current]="link.label === activeLink ? 'page' : null"
+                  (click)="linkClick.emit(link)"
+                  >{{ link.label }}</a
+                >
+              } @else {
+                <button
+                  type="button"
+                  class="baps-navbar__link"
+                  [class.baps-navbar__link--current]="link.label === activeLink"
+                  [attr.aria-current]="link.label === activeLink ? 'page' : null"
+                  (click)="linkClick.emit(link)"
+                >
+                  {{ link.label }}
+                </button>
+              }
+            </li>
+          }
+          </ul>
+        }
         <ng-content select="[navbar-center]"></ng-content>
       </div>
 
@@ -143,6 +180,36 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
         </svg>
       </button>
     </nav>
+    @if (subLinks.length) {
+      <nav class="baps-navbar__subnav" [attr.aria-label]="subnavLabel">
+        <ul class="baps-navbar__links">
+          @for (link of subLinks; track link.label) {
+            <li>
+              @if (link.href) {
+                <a
+                  class="baps-navbar__link"
+                  [href]="link.href"
+                  [class.baps-navbar__link--current]="link.label === activeSubLink"
+                  [attr.aria-current]="link.label === activeSubLink ? 'page' : null"
+                  (click)="linkClick.emit(link)"
+                  >{{ link.label }}</a
+                >
+              } @else {
+                <button
+                  type="button"
+                  class="baps-navbar__link"
+                  [class.baps-navbar__link--current]="link.label === activeSubLink"
+                  [attr.aria-current]="link.label === activeSubLink ? 'page' : null"
+                  (click)="linkClick.emit(link)"
+                >
+                  {{ link.label }}
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      </nav>
+    }
   `,
   encapsulation: ViewEncapsulation.None,
   // CSS lives in ../../styles/components/navbar/_navbar.scss so the same rules
@@ -157,6 +224,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     '[class.baps-navbar-mobile-open]': 'mobileMenuOpen',
     '[class.baps-navbar-fixed]': 'fixed',
     '[class.baps-navbar-menu-mobile-only]': "menuButton === 'mobile'",
+    '[class.baps-navbar-has-links]': 'links.length > 0',
   },
 })
 export class BapsNavbar {
@@ -204,4 +272,24 @@ export class BapsNavbar {
   @Input() mobileMenuOpen = false;
   /** Emits the requested next `mobileMenuOpen` value. */
   @Output() mobileMenuToggle = new EventEmitter<boolean>();
+
+  /**
+   * Top-tier links beside the logo (Untitled "Header navigation"). Below
+   * 768px they move into the mobile menu, stacked. Additive: empty renders
+   * the bar exactly as before.
+   */
+  @Input() links: BapsNavbarLink[] = [];
+  /** Label of the current top-tier link: aria-current="page" and the current fill. */
+  @Input() activeLink?: string;
+  /**
+   * Second-tier links (Untitled "dual-tier"): a row under the bar, its own
+   * <nav> landmark named by `subnavLabel`. Empty: no second row.
+   */
+  @Input() subLinks: BapsNavbarLink[] = [];
+  /** Label of the current second-tier link. */
+  @Input() activeSubLink?: string;
+  /** Accessible name of the second-tier <nav>. */
+  @Input() subnavLabel = 'Section navigation';
+  /** A top- or second-tier link was activated. Links with href still navigate. */
+  @Output() linkClick = new EventEmitter<BapsNavbarLink>();
 }

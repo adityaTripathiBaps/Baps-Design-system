@@ -323,6 +323,7 @@ let nextCheckboxId = 0;
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
     '[class.baps-checkbox-lg]': "size === 'large'",
+    '[class.baps-checkbox-circle]': "shape === 'circle'",
     '[class.baps-checkbox-label-muted]': "labelTone === 'muted'",
   },
 })
@@ -376,6 +377,13 @@ export class BapsCheckbox implements ControlValueAccessor, AfterViewInit, OnChan
    * "L (24) (Mob)" but draws a 22px box. Default is S.
    */
   @Input() size?: 'small' | 'large';
+  /**
+   * 'circle' is Untitled UI's "Check circle": a round box that fills with the
+   * accent and shows a white tick when checked (the square box stays white).
+   * Use it where a choice reads as "selected", e.g. a plan or a seva shift
+   * picked from cards. It has no indeterminate look in Figma.
+   */
+  @Input() shape: 'square' | 'circle' = 'square';
   /** Visual skin. */
   @Input() brand: BapsBrand = injectBapsBrand();
 

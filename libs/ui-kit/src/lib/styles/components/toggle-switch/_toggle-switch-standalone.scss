@@ -433,3 +433,28 @@
     1.25rem
   );
 }
+
+/* ── xl — Untitled UI Toggle Size=md (zXcpCj6tGToI8RVYKsSZll 1101:105382) ──
+   44×24 track, 20px thumb, 2px inset, both brands (Sampark keeps its square
+   radius and colours). Sums of spacing tokens: no switch token holds 44 or
+   the 2px inset. The :is() names both brand scopes so these rules outrank
+   the Sampark default-size block above. */
+:is(.baps-toggle-switch, .baps-ds-sampark .baps-toggle-switch).baps-toggle-switch--xl
+  .baps-toggle-switch__track {
+  width: calc(var(--space-10) + var(--space-1));
+  height: var(--space-6);
+}
+
+:is(.baps-toggle-switch, .baps-ds-sampark .baps-toggle-switch).baps-toggle-switch--xl
+  .baps-toggle-switch__thumb {
+  left: var(--space-0-5);
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+:is(.baps-toggle-switch, .baps-ds-sampark .baps-toggle-switch).baps-toggle-switch--xl
+  .baps-toggle-switch__input:checked
+  ~ .baps-toggle-switch__track
+  .baps-toggle-switch__thumb {
+  left: calc(100% - var(--space-5) - var(--space-0-5));
+}

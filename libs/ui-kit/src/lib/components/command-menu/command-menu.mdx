@@ -1,0 +1,106 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as CommandMenuStories from './command-menu.stories';
+import { commandMenuSnippets } from './command-menu.snippets';
+
+<Meta of={CommandMenuStories} />
+
+<PageHeader title="Command menu" copyOf={CommandMenuStories.Playground}>
+A search field over grouped commands. People open it with ⌘K or Ctrl+K and type to find what to do next.
+</PageHeader>
+
+<DemoCard title="Command menu example" of={CommandMenuStories.Example} snippets={commandMenuSnippets.Example} />
+
+## Overview
+
+Use it when an app has more pages and actions than its navigation can show at once. Keep the same actions in the page too, because not everyone knows the shortcut.
+
+## Usage
+
+```html
+<baps-command-menu [(visible)]="open" [sections]="sections" (selectionChange)="run($event)" />
+```
+
+In React, `<BapsCommandMenu visible={open} onVisibleChange={setOpen} sections={sections} onSelectionChange={run} />`.
+
+## Examples
+
+<DemoCard controls title="Playground" of={CommandMenuStories.Playground} snippets={commandMenuSnippets.Playground} />
+
+<DemoCard title="Actions" of={CommandMenuStories.Actions} snippets={commandMenuSnippets.Actions}>
+
+Each item can take a kit `icon` and `shortcutKeys`, drawn one key per box. The keys only show. Your app handles them. A `disabled` item is skipped by the arrow keys.
+
+</DemoCard>
+
+<DemoCard title="Actions stacked" of={CommandMenuStories.ActionsStacked} snippets={commandMenuSnippets.ActionsStacked}>
+
+With `stacked`, each row puts its `description` under the label.
+
+</DemoCard>
+
+<DemoCard title="Users" of={CommandMenuStories.Users} snippets={commandMenuSnippets.Users}>
+
+`avatarUrl` or `avatarLabel` leads the row with a small avatar. `description` follows the label.
+
+</DemoCard>
+
+<DemoCard title="Users stacked" of={CommandMenuStories.UsersStacked} snippets={commandMenuSnippets.UsersStacked}>
+
+`stacked` puts the description under the label. Set it on one item to stack only that row.
+
+</DemoCard>
+
+<DemoCard title="Users menu" of={CommandMenuStories.UsersMenu} snippets={commandMenuSnippets.UsersMenu}>
+
+People in groups, with a shortcut on the ones used most and an action at the end.
+
+</DemoCard>
+
+<DemoCard title="Users menu stacked" of={CommandMenuStories.UsersMenuStacked} snippets={commandMenuSnippets.UsersMenuStacked}>
+
+The same menu with each person's email under the name.
+
+</DemoCard>
+
+<DemoCard title="Integrations menu" of={CommandMenuStories.IntegrationsMenu} snippets={commandMenuSnippets.IntegrationsMenu}>
+
+`imageUrl` leads the row with a square logo.
+
+</DemoCard>
+
+<DemoCard title="Integrations menu stacked" of={CommandMenuStories.IntegrationsMenuStacked} snippets={commandMenuSnippets.IntegrationsMenuStacked}>
+
+What each app is for, under its name.
+
+</DemoCard>
+
+<DemoCard title="Status dots" of={CommandMenuStories.StatusDots} snippets={commandMenuSnippets.StatusDots}>
+
+`dot` leads the row with a `success`, `warning`, `error` or `grey` dot.
+
+</DemoCard>
+
+<DemoCard title="Empty state" of={CommandMenuStories.EmptyState} snippets={commandMenuSnippets.EmptyState}>
+
+Shown when nothing matches. Change the words with `emptyTitle` and `emptyDescription`.
+
+</DemoCard>
+
+<DemoCard title="Preview" of={CommandMenuStories.Preview} snippets={commandMenuSnippets.Preview}>
+
+A pane beside the list shows more about the active row. In Angular, project `<ng-template #preview let-item>`. In React, pass `preview={(item) => …}`.
+
+</DemoCard>
+
+## Inputs and outputs
+
+`sections`, `visible` (two-way), `placeholder`, `ariaLabel`, `stacked`, `footer`, `emptyTitle`, `emptyDescription`, `inline`, `shortcut` (⌘K / Ctrl+K, default on), `width`, `brand`. Outputs `visibleChange`, `selectionChange`. Project `<ng-template #preview let-item>` for a pane beside the list.
+
+React props have the same names, with `onVisibleChange` and `onSelectionChange` for the outputs and `preview` as a render function. `visible` is controlled: ⌘K / Ctrl+K calls `onVisibleChange`.
+
+## Accessibility
+
+It opens in a dialog that traps focus, closes on <kbd>Esc</kbd> and returns focus to where it was. Focus stays in the search field, which is a `combobox`. The arrow keys move the active `option` with `aria-activedescendant`, and <kbd>Enter</kbd> runs it. Groups are `role="group"` with their title as the name.
+
+<PageNav />

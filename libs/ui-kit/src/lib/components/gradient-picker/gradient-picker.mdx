@@ -1,0 +1,68 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as GradientPickerStories from './gradient-picker.stories';
+import { gradientPickerSnippets } from './gradient-picker.snippets';
+
+<Meta of={GradientPickerStories} />
+
+<PageHeader title="Gradient picker" copyOf={GradientPickerStories.Playground}>
+Build a linear gradient from two or more colour stops, and get the CSS for it.
+</PageHeader>
+
+<DemoCard title="Gradient picker example" of={GradientPickerStories.Example} snippets={gradientPickerSnippets.Example} hideCustom />
+
+## Overview
+
+Use it where an organiser styles something of their own: an event banner, a sabha slide background, a volunteer badge. It edits a `linear-gradient`: a preview bar, a stop track, an angle, the selected stop's colour (through the colour picker panel), and the CSS string with a copy button.
+
+## Usage
+
+```html
+<baps-gradient-picker [swatches]="swatches" [(stops)]="stops" [(angle)]="angle" (cssChange)="css = $event" />
+```
+
+Give `swatches` as token references (`var(--color-mybky-blue-600)`) so the colours follow the brand. The CSS keeps them as references.
+
+## Examples
+
+<DemoCard controls title="Playground" of={GradientPickerStories.Playground} snippets={gradientPickerSnippets.Playground} hideCustom />
+
+<DemoCard title="Two stops" of={GradientPickerStories.TwoStop} snippets={gradientPickerSnippets.TwoStop} hideCustom>
+
+The default. Drag a stop along the track, or focus it and use the arrow keys. Pick its colour from the swatches below.
+
+</DemoCard>
+
+<DemoCard title="Multiple stops" of={GradientPickerStories.MultiStop} snippets={gradientPickerSnippets.MultiStop} hideCustom>
+
+`multiStop` adds **Add stop** and **Remove stop**, and a click on the track adds a stop there. A gradient never drops below two stops.
+
+</DemoCard>
+
+<DemoCard title="Free colour" of={GradientPickerStories.FreeColour} snippets={gradientPickerSnippets.FreeColour} hideCustom>
+
+With no `swatches`, the selected stop takes the minimal picker: hue, opacity and a hex field.
+
+</DemoCard>
+
+<DemoCard title="Disabled" of={GradientPickerStories.Disabled} snippets={gradientPickerSnippets.Disabled} hideCustom />
+
+## API
+
+<PropsTable of={GradientPickerStories} />
+
+## When not to use
+
+| Need                         | Use                        | Not this         |
+| ---------------------------- | -------------------------- | ---------------- |
+| One colour                   | `baps-color-picker-panel`  | A gradient picker |
+| A brand surface in the app   | a kit token                | A user gradient  |
+
+## Accessibility
+
+- Each stop is a `role="slider"` with its position as `aria-valuetext` ("40%"). Arrow keys move it 1%, Shift+arrow 10%, Home and End jump to the ends, Delete removes it when `multiStop` is on.
+- The angle has a range input and a labelled number field.
+- The preview bar is decorative; the CSS is in an `<output>` a screen reader can read.
+- A gradient you build can still fail contrast with text on it. Check the text against both ends.
+
+<PageNav />

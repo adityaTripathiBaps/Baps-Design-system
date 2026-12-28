@@ -59,3 +59,28 @@ test('BapsToggleSwitch readonly prevents pointer and keyboard state changes', ()
   assert.equal(clicks, 0);
   assert.equal(changes, 0);
 });
+
+test('BapsToggleSwitch renders a hint as aria-describedby and the xl size classes', () => {
+  const element = BapsToggleSwitch({
+    id: 'seva-reminders',
+    label: 'Seva reminders',
+    hint: 'A text the evening before your shift.',
+    toggleSize: 'xl',
+    brand: 'sampark',
+    'aria-describedby': 'policy',
+  });
+  const wrapper = element.props.children;
+  const control = wrapper.props.children[0];
+  const input = control.props.children[0];
+  const hint = wrapper.props.children[2];
+  assert.match(element.props.className, /\bbaps-switch-xl\b/);
+  assert.match(element.props.className, /\bbaps-sampark\b/);
+  assert.match(control.props.className, /\bbaps-toggle-switch--xl\b/);
+  assert.match(wrapper.props.className, /\bbaps-switch-has-hint\b/);
+  assert.equal(hint.props.id, 'seva-reminders-hint');
+  assert.equal(input.props['aria-describedby'], 'policy seva-reminders-hint');
+
+  const bare = BapsToggleSwitch({ 'aria-label': 'Dark mode' });
+  assert.equal(bare.props.className, undefined);
+  assert.equal(bare.props.children.props.children[2], undefined);
+});

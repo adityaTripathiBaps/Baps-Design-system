@@ -208,4 +208,57 @@ export default function ShareHint() {
   );
 }`,
   },
+  UntitledVariants: {
+    primeng: `<baps-button label="No arrow" bapsTooltip="Opens the seva roster" [tooltipArrow]="false" />
+<baps-button label="Light" bapsTooltip="Opens the seva roster" tooltipTheme="light" />
+<baps-button label="Title and text" tooltipTitle="Parking seva"
+  bapsTooltip="Volunteers meet at the north gate at 4:00 PM. Bring your seva badge and a torch."
+  tooltipPosition="bottom" />`,
+    react: `${SETUP}
+
+import { BapsButton, BapsTooltip } from '@org/ui-kit-react';
+
+export function UntitledTooltips() {
+  return (
+    <div style={{ display: 'flex', gap: '2rem' }}>
+      <BapsTooltip content="Opens the seva roster" tooltipArrow={false}>
+        <BapsButton>No arrow</BapsButton>
+      </BapsTooltip>
+      <BapsTooltip content="Opens the seva roster" tooltipTheme="light">
+        <BapsButton>Light</BapsButton>
+      </BapsTooltip>
+      <BapsTooltip
+        tooltipTitle="Parking seva"
+        content="Volunteers meet at the north gate at 4:00 PM. Bring your seva badge and a torch."
+        tooltipPosition="bottom"
+      >
+        <BapsButton>Title and text</BapsButton>
+      </BapsTooltip>
+    </div>
+  );
+}`,
+    next: `${SETUP}
+
+import { BapsButton, BapsTooltip } from '@org/ui-kit-react';
+
+export default function UntitledTooltips() {
+  return (
+    <div style={{ display: 'flex', gap: '2rem' }}>
+      <BapsTooltip content="Opens the seva roster" tooltipArrow={false}>
+        <BapsButton>No arrow</BapsButton>
+      </BapsTooltip>
+      <BapsTooltip content="Opens the seva roster" tooltipTheme="light">
+        <BapsButton>Light</BapsButton>
+      </BapsTooltip>
+      <BapsTooltip
+        tooltipTitle="Parking seva"
+        content="Volunteers meet at the north gate at 4:00 PM. Bring your seva badge and a torch."
+        tooltipPosition="bottom"
+      >
+        <BapsButton>Title and text</BapsButton>
+      </BapsTooltip>
+    </div>
+  );
+}`,
+  },
 };

@@ -23,7 +23,9 @@ A navigation trail showing the user's location in a hierarchy.
 
 ## Overview
 
-`baps-breadcrumb` wraps PrimeNG's `p-breadcrumb` directly — no template changes, no custom slots — and adds a Sampark visual skin scoped to `brand="sampark"` or the page-wide `.baps-ds-sampark` class.
+`baps-breadcrumb` wraps PrimeNG's `p-breadcrumb` and adds a Sampark visual skin scoped to `brand="sampark"` or the page-wide `.baps-ds-sampark` class.
+
+The Untitled UI breadcrumb types are opt-in: `type="text"`, `"text-line"` or `"button"`, `divider="slash"`, `maxVisibleItems` to fold a deep trail, and two item fields, `avatar` (a workspace image) and `accounts` (an account switcher). With no `type` the trail looks exactly as before.
 
 ## Usage
 
@@ -41,6 +43,54 @@ A navigation trail showing the user's location in a hierarchy.
 ## Examples
 
 <DemoCard centre="host" title="Default" of={BreadcrumbStories.Default} controls />
+
+<DemoCard centre="host" title="Text" of={BreadcrumbStories.TypeText} snippets={breadcrumbSnippets.TypeText} hideCustom>
+
+`type="text"`: 14px semibold links, the page you are on in the brand colour.
+
+</DemoCard>
+
+<DemoCard centre="host" title="Text with line" of={BreadcrumbStories.TypeTextLine} snippets={breadcrumbSnippets.TypeTextLine} hideCustom>
+
+`type="text-line"`: the same trail between a rule above and below, for the top of a page section.
+
+</DemoCard>
+
+<DemoCard centre="host" title="Button" of={BreadcrumbStories.TypeButton} snippets={breadcrumbSnippets.TypeButton} hideCustom>
+
+`type="button"`: each crumb is padded and fills on hover; the current page stays filled.
+
+</DemoCard>
+
+<DemoCard centre="host" title="Dividers" of={BreadcrumbStories.Dividers} snippets={breadcrumbSnippets.Dividers} hideCustom>
+
+`divider="chevron"` (the default) or `divider="slash"`. The divider is decorative; screen readers read the list.
+
+</DemoCard>
+
+<DemoCard centre="host" title="Collapsed" of={BreadcrumbStories.Collapsed} snippets={breadcrumbSnippets.Collapsed} hideCustom>
+
+`[maxVisibleItems]="3"` keeps the first crumb and the last two and folds the rest into an ellipsis button named "See all breadcrumb items" (`expandLabel`). Activating it shows the whole trail and moves focus to the first crumb it revealed.
+
+</DemoCard>
+
+<DemoCard centre="host" title="Icon-only home" of={BreadcrumbStories.HomeIcon} snippets={breadcrumbSnippets.HomeIcon} hideCustom>
+
+A `home` item with no label draws the home icon. `homeAriaLabel` (default "Home") names it.
+
+</DemoCard>
+
+<DemoCard centre="host" title="Avatar workspace" of={BreadcrumbStories.AvatarItem} snippets={breadcrumbSnippets.AvatarItem} hideCustom>
+
+`avatar: '/img/bochasan.png'` on an item draws a 20px round image before its label. It is decorative: the label names the crumb.
+
+</DemoCard>
+
+<DemoCard centre="host" title="Account switcher" of={BreadcrumbStories.AccountSwitcher} snippets={breadcrumbSnippets.AccountSwitcher} hideCustom>
+
+`accounts: [...]` turns the crumb into a button (`aria-haspopup="menu"`) that opens the accounts in a `baps-menu` popup. Give each account a `command`.
+
+</DemoCard>
 
 ## API
 
@@ -63,6 +113,8 @@ Inputs, outputs and their types, read from the component's own source.
 - PrimeNG's `p-breadcrumb` renders a `<nav>` with a list of links.
 - Items without a `url`/`command` render as inert text, not a `<button>` or empty anchor — they won't appear in the tab order, which is correct since they're not actionable.
 - The active (last) item is marked **`aria-current="page"`** by this wrapper, so a screen reader says which crumb is the page you are on rather than reading the trail as a row of ordinary links. PrimeNG does not do this itself, and it offers no hook that knows which item is last — `itemTemplate`'s context is `{ $implicit: MenuItem }` with no index — so the wrapper sets the attribute on the rendered link. Nothing to do at the call site.
-- Focus-visible ring is only defined for the Sampark skin; MyBKY relies on the global preset's default focus styling.
+- Focus-visible ring is only defined for the Sampark skin and the Untitled types; MyBKY with no `type` relies on the global preset's default focus styling.
+- The ellipsis and the account switcher are buttons: Angular gives PrimeNG's link `role="button"` and Enter / Space, React renders a `<button>`. The ellipsis is named by `expandLabel`.
+- In the Untitled types the current page uses the brand's hover step and the ancestors the muted text step, both at least 4.5:1 at 14px in both brands and both colour schemes.
 
 <PageNav />

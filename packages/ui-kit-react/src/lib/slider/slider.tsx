@@ -33,6 +33,12 @@ type BaseProps = NativeProps &
     orientation?: BapsSliderOrientation;
     disabled?: boolean;
     showValueTooltip?: boolean;
+    /** Value under each handle, as Angular: plain text or a bubble. Horizontal only. */
+    labelLayout?: 'bottom' | 'bottom-floating';
+    /** Text the tooltip and labels show for a value, e.g. (v) => v + '%'. */
+    valueFormatter?: (value: number) => string;
+    /** 'lg': Untitled UI geometry, 8px track and 24px white handle. */
+    size?: 'md' | 'lg';
     brand?: BapsSliderBrand;
     name?: string;
     getFormValue?: (value: number) => string;
@@ -101,6 +107,9 @@ export function BapsSlider({
   orientation = 'horizontal',
   disabled = false,
   showValueTooltip = false,
+  labelLayout,
+  valueFormatter = String,
+  size,
   brand = 'mybky',
   name,
   getFormValue = String,
@@ -227,6 +236,7 @@ export function BapsSlider({
   };
 
   const handles = range ? values : ([values[0]] as const);
+  const showLabels = !!labelLayout && orientation === 'horizontal';
   const track = (
     <div
       ref={trackRef}
@@ -306,6 +316,8 @@ export function BapsSlider({
         showValueTooltip &&
           orientation === 'horizontal' &&
           'baps-slider-has-tooltip',
+        showLabels && `baps-slider--label-${labelLayout}`,
+        size === 'lg' && 'baps-slider--lg',
         className,
       ),
     },
@@ -318,7 +330,19 @@ export function BapsSlider({
             key={index}
             style={{ insetInlineStart: `${percent(handleValue, min, max)}%` }}
           >
-            {handleValue}
+            {valueFormatter(handleValue)}
+          </span>
+        ))
+      : null,
+    showLabels
+      ? handles.map((handleValue, index) => (
+          <span
+            className="baps-slider-label"
+            aria-hidden="true"
+            key={index}
+            style={{ insetInlineStart: `${percent(handleValue, min, max)}%` }}
+          >
+            {valueFormatter(handleValue)}
           </span>
         ))
       : null,

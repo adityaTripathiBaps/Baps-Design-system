@@ -41,6 +41,13 @@ test('BapsInputOtp renders the shared p-inputotp markup with labels and separato
   assert.equal(four.match(/baps-input-otp__separator/g), null, 'only 6 cells get the separator by default');
 });
 
+test('BapsInputOtp size adds the Untitled cell-size class; unset adds none', () => {
+  const lg = renderToStaticMarkup(createElement(BapsInputOtp, { size: 'lg', length: 4 }));
+  assert.match(lg, /^<baps-input-otp class="baps-input-otp--lg">/);
+  const plain = renderToStaticMarkup(createElement(BapsInputOtp, { length: 4 }));
+  assert.match(plain, /^<baps-input-otp>/);
+});
+
 test('BapsInputOtp advances on type, rejects letters, Backspace on an empty cell steps back', async (t) => {
   const seen = [];
   const host = setup(t, { length: 4, onValueChange: (v) => seen.push(v) });

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { BapsProgressBar } from './progress-bar.component';
+import { BapsProgressBar, type BapsProgressBarLabelLayout } from './progress-bar.component';
 
 /**
  * There is almost no TypeScript in this component — the entire brand and
@@ -230,7 +230,7 @@ describe('BapsProgressBar labelLayout', () => {
   })
   class LayoutHost {
     readonly value = signal(39.6);
-    readonly layout = signal<'compact' | 'detailed' | undefined>(undefined);
+    readonly layout = signal<BapsProgressBarLabelLayout | undefined>(undefined);
     readonly label = signal<string | undefined>(undefined);
   }
 
@@ -262,5 +262,25 @@ describe('BapsProgressBar labelLayout', () => {
     });
     expect(host.classList).toContain('baps-progressbar--detailed');
     expect(caption?.textContent).toBe('40% uploaded...');
+  });
+
+  it('top-floating draws a bubble at the end of the fill instead of a caption', async () => {
+    const { host, caption } = await render((h) => h.layout.set('top-floating'));
+    const bubble = host.querySelector('.baps-progressbar__bubble') as HTMLElement;
+    expect(host.classList).toContain('baps-progressbar--top-floating');
+    expect(caption).toBeNull();
+    expect(bubble.textContent).toBe('40%');
+    expect(bubble.style.left).toBe('39.6%');
+    expect(bubble.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('bottom-floating keeps the bubble on the track for values past 100', async () => {
+    const { host } = await render((h) => {
+      h.layout.set('bottom-floating');
+      h.value.set(130);
+    });
+    const bubble = host.querySelector('.baps-progressbar__bubble') as HTMLElement;
+    expect(host.classList).toContain('baps-progressbar--bottom-floating');
+    expect(bubble.style.left).toBe('100%');
   });
 });

@@ -1,0 +1,105 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav, KeyboardTable } from '@baps/docs-blocks';
+import * as CalendarStories from './calendar.stories';
+import { calendarSnippets } from './calendar.snippets';
+
+<Meta of={CalendarStories} />
+
+<PageHeader title="Calendar" copyOf={CalendarStories.Playground}>
+An application calendar for sabhas, seva shifts and festival days, in month, week and day views.
+</PageHeader>
+
+<DemoCard title="Calendar example" of={CalendarStories.Example} snippets={calendarSnippets.Example} hideCustom />
+
+## Overview
+
+Use it where people plan around the mandir's schedule: the volunteer coordinator's month, a karyakar's week, the kitchen's day. It shows events; it does not pick a date. For a date field, use `baps-datepicker`.
+
+The header carries today's date, the period title and its range, the previous / Today / next group, the view switch and an Add event button. Every control is a kit button, so it follows the brand and the colour scheme.
+
+## Usage
+
+```html
+<baps-calendar [events]="events" [(view)]="view" [(date)]="date" (eventClick)="open($event)" (addEvent)="create($event)" />
+```
+
+An event is `{ id, title, start, end, allDay?, color? }`. A timed event's `end` is when it finishes; an all-day event's `end` is the last day it covers. The date maths is local time and has no dependency.
+
+## Examples
+
+<DemoCard controls title="Playground" of={CalendarStories.Playground} snippets={calendarSnippets.Playground} hideCustom />
+
+<DemoCard title="Week view" of={CalendarStories.WeekView} snippets={calendarSnippets.WeekView} hideCustom>
+
+Timed events sit on the hour grid; two that overlap share the column side by side. All-day and multi-day events move to the row above the grid. The line across today marks the current time.
+
+</DemoCard>
+
+<DemoCard title="Day view" of={CalendarStories.DayView} snippets={calendarSnippets.DayView} hideCustom>
+
+One column, so each block has room for its title and time. The range line says how many events the day holds.
+
+</DemoCard>
+
+<DemoCard title="Multi-day events" of={CalendarStories.MultiDayEvents} snippets={calendarSnippets.MultiDayEvents} hideCustom>
+
+An event that covers several days runs across their cells and squares its corners where it continues. The title repeats at the start of each week row, and each part is named "day 2 of 3" for a screen reader.
+
+</DemoCard>
+
+<DemoCard title="Event colours" of={CalendarStories.EventColors} snippets={calendarSnippets.EventColors} hideCustom>
+
+Six colours. `brand` and `gray` follow the brand's primary and neutral ramps; `slate`, `clay`, `indigo` and `sage` are the BAPS accent ramps, the same in both brands. Pick by meaning and keep it consistent: indigo for satsang, sage for seva, clay for donations, slate for admin.
+
+</DemoCard>
+
+<DemoCard title="More events" of={CalendarStories.MoreEvents} snippets={calendarSnippets.MoreEvents} hideCustom>
+
+A month cell shows up to `maxEvents` rows. When a day has more, the last row becomes "+N more", which opens that day in the day view.
+
+</DemoCard>
+
+<DemoCard title="Mobile" of={CalendarStories.Mobile} snippets={calendarSnippets.Mobile} hideCustom>
+
+Under 640px of its own width, measured with a container query rather than the window, the month shows coloured dots and lists the selected day's events below the grid. The week view becomes the same list for all seven days.
+
+</DemoCard>
+
+<DemoCard title="Monday start" of={CalendarStories.MondayStart} snippets={calendarSnippets.MondayStart} hideCustom>
+
+`weekStartsOn` is 0 for Sunday, 1 for Monday.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={CalendarStories} />
+
+## When not to use
+
+| Need                              | Use                    | Not this   |
+| --------------------------------- | ---------------------- | ---------- |
+| Picking a date in a form          | `baps-datepicker`      | A calendar |
+| A date picker inside a card       | `baps-calendar-card`   | A calendar |
+| A short list of upcoming events   | a list or `baps-table` | A calendar |
+
+## Accessibility
+
+- The month view is a `role="grid"` named by the period title. Only the focused day is a tab stop; its event buttons and "+N more" follow it in the tab order, and the other days' buttons are skipped until you move to them.
+- Each day reads its full date, "today" where it applies, and its event count. Each event button reads its title and time, or its date range and "day 2 of 3".
+- The view switch is a button group with `aria-pressed` on the current view; the previous and next buttons are named "Previous month", "Next week" and so on.
+- The week and day columns are labelled groups; their blocks are buttons in time order. The current-time line is decorative.
+- Pill text is the accent's 700 step on its 50 step, 7.1:1 or better in light; dark uses the 100 step on the 900, 10.7:1 or better (computed from the token values).
+
+<KeyboardTable
+  rows={[
+    { key: 'Arrow left / right', action: 'Previous / next day' },
+    { key: 'Arrow up / down', action: 'Same day, previous / next week' },
+    { key: 'Home / End', action: 'First / last day of the week' },
+    { key: 'Page Up / Page Down', action: 'Previous / next month' },
+    { key: 'Shift + Page Up', action: 'Previous year (Page Down: next year)' },
+    { key: 'Tab', action: 'The focused day\u2019s events, then the next control' },
+  ]}
+/>
+
+<PageNav />

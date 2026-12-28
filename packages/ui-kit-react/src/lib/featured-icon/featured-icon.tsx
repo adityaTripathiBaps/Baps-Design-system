@@ -9,7 +9,14 @@ import { BapsIcon, type BapsIconName } from '../icon/icon.js';
 
 export type BapsFeaturedIconSeverity =
   'primary' | 'grey' | 'info' | 'success' | 'warning' | 'error';
-export type BapsFeaturedIconTheme = 'light' | 'dark' | 'outline' | 'modern';
+export type BapsFeaturedIconTheme =
+  | 'light'
+  | 'gradient'
+  | 'dark'
+  | 'dark-square'
+  | 'outline'
+  | 'modern'
+  | 'modern-neue';
 export type BapsFeaturedIconSize = 'sm' | 'md' | 'lg' | 'xl';
 export type BapsFeaturedIconBrand = 'mybky' | 'sampark';
 
@@ -18,6 +25,14 @@ const GLYPH_PX: Readonly<Record<BapsFeaturedIconSize, number>> = {
   md: 20,
   lg: 24,
   xl: 28,
+};
+
+/** gradient sizes its glyph to the solid disc, not half the box. */
+const GRADIENT_GLYPH_PX: Readonly<Record<BapsFeaturedIconSize, number>> = {
+  sm: 16,
+  md: 16,
+  lg: 20,
+  xl: 20,
 };
 
 type NativeFeaturedIconProps = Omit<
@@ -74,7 +89,7 @@ export function BapsFeaturedIcon({
       className="baps-featured-icon__glyph"
       aria-hidden={!ariaLabel || undefined}
     >
-      {icon && <BapsIcon name={icon} size={GLYPH_PX[size]} />}
+      {icon && <BapsIcon name={icon} size={(theme === 'gradient' ? GRADIENT_GLYPH_PX : GLYPH_PX)[size]} />}
       {children}
     </span>,
   );

@@ -69,7 +69,15 @@ export type BapsSelectProps<Value = string> = BapsSelectNativeProps &
     filter?: boolean;
     filterPlaceholder?: string;
     emptyMessage?: ReactNode;
+    /**
+     * Content under the list, inside the panel, as Angular's
+     * pTemplate="footer". Wrap actions in .baps-select-footer for Untitled's
+     * footer row.
+     */
+    footer?: ReactNode;
     showClear?: boolean;
+    /** A check at the end of the selected option (Untitled Check=True). */
+    checkmark?: boolean;
     /** Swaps the dropdown chevron for a spinning loading icon. */
     loading?: boolean;
     /**
@@ -122,7 +130,9 @@ export function BapsSelect<Value = string>({
   filter = false,
   filterPlaceholder = 'Search',
   emptyMessage = 'No results found',
+  footer,
   showClear = false,
+  checkmark = false,
   loading = false,
   toggleOnClick = false,
   disabled = false,
@@ -381,6 +391,20 @@ export function BapsSelect<Value = string>({
                       >
                         {renderOption?.(option, { active, selected }) ??
                           option.label}
+                        {checkmark &&
+                          (selected ? (
+                            <span
+                              className="p-select-option-check-icon"
+                              aria-hidden="true"
+                            >
+                              <BapsIcon name="check" size={20} />
+                            </span>
+                          ) : (
+                            <span
+                              className="p-select-option-blank-icon"
+                              aria-hidden="true"
+                            />
+                          ))}
                       </li>
                     </Fragment>
                   );
@@ -390,6 +414,7 @@ export function BapsSelect<Value = string>({
                 )}
               </ul>
             </div>
+            {footer}
           </div>,
           overlay.portalTarget,
         )

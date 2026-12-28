@@ -1,0 +1,125 @@
+/* baps-illustration — empty-state line art with a round icon badge.
+ *
+ * Untitled UI "Illustrations" geometry:
+ *   sm 152x126, badge 48px (24px icon), 8px from the bottom
+ *   md 172x148, badge 56px (28px icon), 12px from the bottom
+ *   lg 220x181, badge 56px (28px icon), 20px from the bottom
+ *   Badge: round, centred, black at 20% with a white icon.
+ * Not copied: the badge's backdrop blur (design language: no frosted glass),
+ * and the art itself — the kit draws its own in mono and primary tokens.
+ */
+baps-illustration,
+baps-illustration:where(.baps-illustration--lg) {
+  --baps-illustration-bg: var(--color-mybky-mono-100, #eff1f3);
+  --baps-illustration-surface: var(--color-mybky-mono-50, #f8fafb);
+  --baps-illustration-shade: var(--color-mybky-mono-200, #eaeff3);
+  --baps-illustration-line: var(--color-mybky-mono-300, #e4ecf1);
+  --baps-illustration-accent: var(--color-mybky-blue-400, #9fadd9);
+  --baps-illustration-accent-fill: var(--color-mybky-blue-100, #d5dbee);
+  --baps-illustration-badge: rgb(from var(--color-mybky-mono-950, #0f0f0e) r g b / 0.2);
+  --baps-illustration-badge-ink: var(--color-mybky-mono-0, #ffffff);
+  --baps-illustration-badge-size: calc(var(--space-7, 1.75rem) * 2);
+  --baps-illustration-badge-bottom: var(--space-5, 1.25rem);
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  /* 220 x 181: no spacing token, Untitled box size */
+  width: 13.75rem;
+  height: 11.3125rem;
+}
+
+baps-illustration.baps-illustration--md {
+  /* 172 x 148 */
+  width: 10.75rem;
+  height: 9.25rem;
+  --baps-illustration-badge-bottom: var(--space-3, 0.75rem);
+}
+
+baps-illustration.baps-illustration--sm {
+  /* 152 x 126 */
+  width: 9.5rem;
+  height: 7.875rem;
+  --baps-illustration-badge-size: var(--space-12, 3rem);
+  --baps-illustration-badge-bottom: var(--space-2, 0.5rem);
+}
+
+baps-illustration .baps-illustration__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+baps-illustration .baps-illustration__bg {
+  fill: var(--baps-illustration-bg);
+}
+baps-illustration .baps-illustration__surface {
+  fill: var(--baps-illustration-surface);
+}
+baps-illustration .baps-illustration__shade {
+  fill: var(--baps-illustration-shade);
+}
+baps-illustration .baps-illustration__accent-fill {
+  fill: var(--baps-illustration-accent-fill);
+}
+baps-illustration .baps-illustration__line {
+  stroke: var(--baps-illustration-line);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+baps-illustration .baps-illustration__accent {
+  stroke: var(--baps-illustration-accent);
+}
+
+baps-illustration .baps-illustration__badge {
+  position: absolute;
+  bottom: var(--baps-illustration-badge-bottom);
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--baps-illustration-badge-size);
+  height: var(--baps-illustration-badge-size);
+  border-radius: 50%;
+  background: var(--baps-illustration-badge);
+  color: var(--baps-illustration-badge-ink);
+  transform: translateX(-50%);
+}
+
+/* Projected content replaces the default glyph. */
+baps-illustration .baps-illustration__badge:has(> :not(.baps-illustration__default-icon)) .baps-illustration__default-icon {
+  display: none;
+}
+
+/* ── Sampark ── */
+:is(baps-illustration.baps-sampark, .baps-ds-sampark baps-illustration) {
+  --baps-illustration-bg: var(--color-sampark-mono-20, #f3f2f2);
+  --baps-illustration-surface: var(--color-sampark-mono-5, #fafafa);
+  --baps-illustration-shade: var(--color-sampark-secondary-10, #e6e6e5);
+  --baps-illustration-line: var(--color-sampark-mono-borders, #e1e0e0);
+  --baps-illustration-accent: var(--color-sampark-primary-40, #d48787);
+  --baps-illustration-accent-fill: var(--color-sampark-primary-10, #f8ecec);
+  --baps-illustration-badge: rgb(from var(--color-sampark-mono-100, #151414) r g b / 0.2);
+  --baps-illustration-badge-ink: var(--color-sampark-mono-0, #ffffff);
+}
+
+/* ── Dark: primitives cannot flip, so each brand names its dark steps. ── */
+.baps-dark baps-illustration {
+  --baps-illustration-bg: var(--color-mybky-dark-surface-card, #2b2f32);
+  --baps-illustration-surface: var(--color-mybky-dark-surface-hover, #3d4144);
+  --baps-illustration-shade: var(--color-mybky-mono-600, #565652);
+  --baps-illustration-line: var(--color-mybky-dark-border-control, #6f777d);
+  --baps-illustration-accent: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-illustration-accent-fill: var(--color-mybky-blue-800, #384871);
+  --baps-illustration-badge: rgb(from var(--color-mybky-mono-950, #0f0f0e) r g b / 0.5);
+}
+.baps-dark :is(baps-illustration.baps-sampark, .baps-ds-sampark baps-illustration) {
+  --baps-illustration-bg: var(--color-sampark-dark-surface-card, #2c2c2a);
+  --baps-illustration-surface: var(--color-sampark-dark-surface-hover, #4a4947);
+  --baps-illustration-shade: var(--color-sampark-secondary-80, #2c2c2a);
+  --baps-illustration-line: var(--color-sampark-dark-border-control, #94928f);
+  --baps-illustration-accent: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-illustration-accent-fill: var(--color-sampark-primary-100, #873030);
+  --baps-illustration-badge: var(--color-sampark-mono-alpha-black50, rgba(21, 20, 20, 0.5));
+}

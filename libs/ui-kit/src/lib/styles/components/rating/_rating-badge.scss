@@ -1,0 +1,116 @@
+/* baps-rating-badge — Untitled UI "Rating badge" (rating-badge.tsx, MIT React
+   kit; Figma page locked in the free file). Shared by Angular and React.
+
+   Geometry is Untitled's: wreath 36 x 81 overlapping the body by 2px
+   (-space-x-0.5), body column gap 4px, stars 16px with a 2px gap, title
+   text-sm semibold, subtitle text-xs medium, centred.
+
+   Colours are BAPS tokens, not Untitled's:
+   - stars: warning-60 (Untitled yellow-400), empty star the border colour
+     (Untitled bg-tertiary);
+   - theme dark (light surface): text-primary heading and wreath, text-secondary
+     subtitle; these follow .baps-dark like any page text;
+   - theme light (dark surface): the brand's dark-scheme text tokens, so the
+     ink stays light whatever the page scheme.
+   No-token value: the 18px subtitle line height (calc of space tokens). */
+
+baps-rating-badge {
+  --baps-rating-badge-ink: var(--color-mybky-text-primary);
+  --baps-rating-badge-ink-muted: var(--color-mybky-text-secondary);
+  --baps-rating-badge-star: var(--color-mybky-warning-60);
+  --baps-rating-badge-star-off: var(--color-mybky-border-default);
+  display: inline-flex;
+  align-items: center;
+  color: var(--baps-rating-badge-ink);
+}
+
+:is(baps-rating-badge.baps-sampark, .baps-ds-sampark baps-rating-badge) {
+  --baps-rating-badge-ink: var(--color-sampark-text-primary);
+  --baps-rating-badge-ink-muted: var(--color-sampark-text-secondary);
+  --baps-rating-badge-star: var(--color-sampark-warning-60);
+  --baps-rating-badge-star-off: var(--color-sampark-border-default);
+}
+
+.baps-dark baps-rating-badge,
+baps-rating-badge.baps-rating-badge--light {
+  --baps-rating-badge-ink: var(--color-mybky-dark-text-primary);
+  --baps-rating-badge-ink-muted: var(--color-mybky-dark-text-secondary);
+  --baps-rating-badge-star-off: var(--color-mybky-dark-border-divider);
+}
+
+.baps-dark
+  :is(baps-rating-badge.baps-sampark, .baps-ds-sampark baps-rating-badge),
+.baps-ds-sampark .baps-dark baps-rating-badge,
+:is(
+  baps-rating-badge.baps-sampark,
+  .baps-ds-sampark baps-rating-badge
+).baps-rating-badge--light {
+  --baps-rating-badge-ink: var(--color-sampark-dark-text-primary);
+  --baps-rating-badge-ink-muted: var(--color-sampark-dark-text-secondary);
+  --baps-rating-badge-star-off: var(--color-sampark-dark-border-divider);
+}
+
+baps-rating-badge .baps-rating-badge__wreath {
+  flex: none;
+  color: var(--baps-rating-badge-ink);
+}
+
+baps-rating-badge .baps-rating-badge__wreath:first-child {
+  margin-inline-end: calc(var(--space-0-5, 0.125rem) * -1);
+}
+
+baps-rating-badge .baps-rating-badge__wreath--end {
+  margin-inline-start: calc(var(--space-0-5, 0.125rem) * -1);
+  transform: scaleX(-1);
+}
+
+baps-rating-badge .baps-rating-badge__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1, 0.25rem);
+  text-align: center;
+}
+
+baps-rating-badge .baps-rating-badge__stars {
+  display: flex;
+  gap: var(--space-0-5, 0.125rem);
+}
+
+baps-rating-badge .baps-rating-badge__star {
+  position: relative;
+  display: block;
+  inline-size: var(--space-4, 1rem);
+  block-size: var(--space-4, 1rem);
+}
+
+baps-rating-badge .baps-rating-badge__star svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+baps-rating-badge .baps-rating-badge__star-off {
+  fill: var(--baps-rating-badge-star-off);
+}
+
+baps-rating-badge .baps-rating-badge__star-on {
+  fill: var(--baps-rating-badge-star);
+}
+
+baps-rating-badge .baps-rating-badge__heading {
+  display: block;
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--space-5, 1.25rem);
+  color: var(--baps-rating-badge-ink);
+}
+
+baps-rating-badge .baps-rating-badge__subtitle {
+  display: block;
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: calc(var(--space-4, 1rem) + var(--space-0-5, 0.125rem));
+  color: var(--baps-rating-badge-ink-muted);
+}

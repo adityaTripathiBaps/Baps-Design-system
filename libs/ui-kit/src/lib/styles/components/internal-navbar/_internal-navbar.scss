@@ -88,6 +88,21 @@ baps-internal-navbar .baps-internal-nav__separator {
   margin: 0.5rem 0.75rem;
 }
 
+/* Subheading row (Untitled "with subheadings", InternalNavItem.heading):
+   12/18 semibold muted text, 12px in from the rail like the link labels,
+   16px above and 4px below. Collapsed rails do not render it. */
+baps-internal-navbar .baps-internal-nav__heading {
+  padding: var(--space-4) var(--space-3) var(--space-1);
+  color: var(--baps-inav-title);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-normal);
+}
+
+baps-internal-navbar .baps-internal-nav__heading:first-child {
+  padding-top: var(--space-1);
+}
+
 baps-internal-navbar .baps-internal-nav__item {
   position: relative;
 }
@@ -367,21 +382,21 @@ baps-internal-navbar.baps-sampark .baps-internal-nav--collapsed .baps-internal-n
    has, and not one to reproduce here.
    ══════════════════════════════════════════════════════════════════ */
 @media (max-width: 767px) {
-  baps-internal-navbar .baps-internal-nav:not(.baps-internal-nav--collapsed) {
+  baps-internal-navbar:not(.baps-internal-navbar-drawer) .baps-internal-nav:not(.baps-internal-nav--collapsed) {
     width: 56px;
   }
 
-  baps-internal-navbar .baps-internal-nav:not(.baps-internal-nav--collapsed) .baps-internal-nav__link {
+  baps-internal-navbar:not(.baps-internal-navbar-drawer) .baps-internal-nav:not(.baps-internal-nav--collapsed) .baps-internal-nav__link {
     justify-content: center;
     padding: 0.625rem;
   }
 
-  baps-internal-navbar .baps-internal-nav:not(.baps-internal-nav--collapsed) .baps-internal-nav__header,
-  baps-internal-navbar .baps-internal-nav:not(.baps-internal-nav--collapsed) .baps-internal-nav__badge {
+  baps-internal-navbar:not(.baps-internal-navbar-drawer) .baps-internal-nav:not(.baps-internal-nav--collapsed) .baps-internal-nav__header,
+  baps-internal-navbar:not(.baps-internal-navbar-drawer) .baps-internal-nav:not(.baps-internal-nav--collapsed) .baps-internal-nav__badge {
     display: none;
   }
 
-  baps-internal-navbar .baps-internal-nav:not(.baps-internal-nav--collapsed) .baps-internal-nav__label {
+  baps-internal-navbar:not(.baps-internal-navbar-drawer) .baps-internal-nav:not(.baps-internal-nav--collapsed) .baps-internal-nav__label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -392,6 +407,14 @@ baps-internal-navbar.baps-sampark .baps-internal-nav--collapsed .baps-internal-n
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+/* drawer (opt-in): the rail inside a mobile drawer (Untitled sidebar
+   "mobile" behaviour). The <=767px icon-only fallback above skips it, and
+   the rail fills the drawer instead of drawing its own 264px column. */
+baps-internal-navbar.baps-internal-navbar-drawer .baps-internal-nav {
+  width: 100%;
+  border-right: 0;
 }
 
 /* ── Dark mode ── */

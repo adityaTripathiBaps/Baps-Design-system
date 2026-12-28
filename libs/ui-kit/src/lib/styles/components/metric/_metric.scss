@@ -1,0 +1,218 @@
+/* baps-metric — Untitled UI "Metrics" card (simple, icon 01–04, chart 01–04,
+ * menu, footer action) on kit card tokens. Shares the chart palette and the
+ * visually hidden helper from ../chart/_chart.scss.
+ *
+ * Kept from Untitled: 24px padding, 14px medium label, semibold figure,
+ * change line with arrow, 1px border, footer divided by a hairline.
+ * Not taken: Untitled's 12px corner (card radius token is 8px) and its
+ * resting shadow-xs (design-language: no shadow on a card at rest).
+ * No 30px type step: the figure uses --font-size-3xl (28px). */
+@use '../chart/chart';
+@use '../featured-icon/featured-icon';
+@use '../icon/icon';
+@use '../button/button';
+
+baps-metric {
+  --baps-metric-up: var(--color-mybky-success-text, #248458);
+  --baps-metric-down: var(--color-mybky-error-100, #c32226);
+  --baps-metric-up-mark: var(--color-mybky-success-600, #2a9c68);
+  --baps-metric-down-mark: var(--color-mybky-error-80, #e05255);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--card-mybky-border-width, 1px) solid var(--card-mybky-border, #e4ecf1);
+  border-radius: var(--card-mybky-radius, 0.5rem);
+  background: var(--card-mybky-background, #ffffff);
+  color: var(--baps-chart-text);
+}
+
+baps-metric .baps-metric__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  padding: var(--card-mybky-padding, 1.5rem);
+}
+baps-metric.baps-metric--icon-01 .baps-metric__body { gap: var(--space-3, 0.75rem); }
+baps-metric.baps-metric--chart-02 .baps-metric__body { gap: var(--space-4, 1rem); }
+
+baps-metric .baps-metric__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  min-height: var(--space-6, 1.5rem);
+}
+baps-metric .baps-metric__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--baps-chart-text-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--font-line-height-normal, 1.5);
+}
+baps-metric .baps-metric__icon--end {
+  margin-left: auto;
+}
+
+baps-metric .baps-metric__menu {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8, 2rem);
+  height: var(--space-8, 2rem);
+  margin: calc(var(--space-1, 0.25rem) * -1) calc(var(--space-2, 0.5rem) * -1) calc(var(--space-1, 0.25rem) * -1) 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  background: transparent;
+  color: var(--baps-chart-text-muted);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast, 120ms) var(--motion-easing-calm, cubic-bezier(0.16, 1, 0.3, 1));
+}
+baps-metric .baps-metric__menu:hover {
+  background: var(--color-mybky-mono-100, #eff1f3);
+}
+baps-metric .baps-metric__menu:focus-visible {
+  outline: 2px solid var(--baps-chart-focus);
+  outline-offset: 2px;
+}
+
+baps-metric .baps-metric__main {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4, 1rem);
+}
+baps-metric.baps-metric--icon-02 .baps-metric__main {
+  align-items: center;
+}
+baps-metric .baps-metric__figures {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2, 0.5rem) var(--space-4, 1rem);
+  min-width: 0;
+}
+/* Beside a chart the change drops under the figure, as Untitled stacks it. */
+baps-metric:is(.baps-metric--chart-01, .baps-metric--chart-03, .baps-metric--chart-04, .baps-metric--icon-02) .baps-metric__figures {
+  flex-direction: column;
+  align-items: flex-start;
+}
+baps-metric .baps-metric__value {
+  color: var(--baps-chart-text);
+  font-size: var(--font-size-3xl, 1.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-tight, 1.2);
+}
+
+baps-metric .baps-metric__change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 0.25rem);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--font-line-height-normal, 1.5);
+}
+baps-metric .baps-metric__change--up { color: var(--baps-metric-up); }
+baps-metric .baps-metric__change--down { color: var(--baps-metric-down); }
+baps-metric .baps-metric__change--neutral { color: var(--baps-chart-text-muted); }
+baps-metric .baps-metric__change-label {
+  color: var(--baps-chart-text-muted);
+  font-weight: var(--font-weight-regular, 400);
+}
+
+/* Sparkline: decorative, coloured by the direction (status colour with the
+   arrow and words beside it, never alone). */
+baps-metric .baps-metric__chart {
+  --baps-metric-mark: var(--baps-chart-1);
+  flex: none;
+  width: calc(var(--space-16, 4rem) * 2);
+  height: var(--space-12, 3rem);
+  overflow: visible;
+}
+baps-metric.baps-metric--trend-up .baps-metric__chart { --baps-metric-mark: var(--baps-metric-up-mark); }
+baps-metric.baps-metric--trend-down .baps-metric__chart { --baps-metric-mark: var(--baps-metric-down-mark); }
+baps-metric .baps-metric__chart--wide {
+  width: 100%;
+  height: var(--space-16, 4rem);
+}
+baps-metric .baps-metric__line {
+  fill: none;
+  stroke: var(--baps-metric-mark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+baps-metric .baps-metric__area {
+  fill: var(--baps-metric-mark);
+  fill-opacity: 0.12;
+}
+baps-metric .baps-metric__bar {
+  fill: var(--baps-metric-mark);
+}
+
+baps-metric .baps-metric__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-3, 0.75rem) var(--card-mybky-padding, 1.5rem);
+  border-top: 1px solid var(--card-mybky-border, #e4ecf1);
+}
+
+/* ── Sampark ── */
+:is(baps-metric.baps-sampark, .baps-ds-sampark baps-metric) {
+  --baps-metric-up: var(--color-sampark-success-text, #07854b);
+  --baps-metric-down: var(--color-sampark-error-100, #cc0005);
+  --baps-metric-up-mark: var(--color-sampark-success-80, #089152);
+  --baps-metric-down-mark: var(--color-sampark-error-80, #ea151a);
+
+  border-color: var(--card-sampark-border, #e1e0e0);
+  border-radius: var(--card-sampark-radius, 0.5rem);
+  background: var(--card-sampark-background, #ffffff);
+}
+:is(baps-metric.baps-sampark, .baps-ds-sampark baps-metric) .baps-metric__body {
+  padding: var(--card-sampark-padding, 1.5rem);
+}
+:is(baps-metric.baps-sampark, .baps-ds-sampark baps-metric) .baps-metric__footer {
+  padding-inline: var(--card-sampark-padding, 1.5rem);
+  border-top-color: var(--card-sampark-border, #e1e0e0);
+}
+:is(baps-metric.baps-sampark, .baps-ds-sampark baps-metric) .baps-metric__menu {
+  border-radius: var(--radius-sampark-default, 0.25rem);
+}
+:is(baps-metric.baps-sampark, .baps-ds-sampark baps-metric) .baps-metric__menu:hover {
+  background: var(--color-sampark-mono-20, #f3f2f2);
+}
+
+/* ── Dark: the light *-text steps are too dark on the dark card ── */
+.baps-dark baps-metric {
+  --baps-metric-up: var(--color-mybky-success-tint, #93ecbb);
+  --baps-metric-down: var(--color-mybky-error-tint, #ec9394);
+  --baps-metric-up-mark: var(--color-mybky-success-400, #40bf84);
+  --baps-metric-down-mark: var(--color-mybky-error-80, #e05255);
+
+  border-color: var(--color-mybky-dark-border-divider, #3d4144);
+  background: var(--color-mybky-dark-surface-card, #2b2f32);
+}
+.baps-dark baps-metric .baps-metric__footer {
+  border-top-color: var(--color-mybky-dark-border-divider, #3d4144);
+}
+.baps-dark baps-metric .baps-metric__menu:hover {
+  background: var(--color-mybky-dark-surface-hover, #3d4144);
+}
+.baps-dark :is(baps-metric.baps-sampark, .baps-ds-sampark baps-metric) {
+  --baps-metric-up: var(--color-sampark-success-40, #82e3af);
+  --baps-metric-down: var(--color-sampark-error-60, #f27376);
+  --baps-metric-up-mark: var(--color-sampark-success-60, #17b56c);
+  --baps-metric-down-mark: var(--color-sampark-error-60, #f27376);
+
+  border-color: var(--color-sampark-dark-border-divider, #4a4947);
+  background: var(--color-sampark-dark-surface-card, #2c2c2a);
+}
+.baps-dark :is(baps-metric.baps-sampark, .baps-ds-sampark baps-metric) .baps-metric__footer {
+  border-top-color: var(--color-sampark-dark-border-divider, #4a4947);
+}
+.baps-dark :is(baps-metric.baps-sampark, .baps-ds-sampark baps-metric) .baps-metric__menu:hover {
+  background: var(--color-sampark-dark-surface-hover, #4a4947);
+}

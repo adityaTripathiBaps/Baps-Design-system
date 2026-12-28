@@ -24,7 +24,8 @@ const meta: Meta<BapsEditor> = {
     ariaLabel: 'Notes',
   },
   argTypes: {
-    toolbar: { control: 'inline-radio', options: ['default', 'compact'] },
+    toolbar: { control: 'inline-radio', options: ['default', 'compact', 'advanced'] },
+    size: { control: 'inline-radio', options: [undefined, 'sm', 'md'] },
     brand: { control: 'inline-radio', options: [undefined, 'mybky', 'sampark'] },
   },
   render: (args) => ({
@@ -116,4 +117,48 @@ export const SamparkStates: Story = {
       </div>
     `,
   }),
+};
+
+/* ══════════════════════════════════════════════════════════════════════
+   Untitled UI "Text editors": sizes, floating toolbar, bubble menu,
+   character-count hint and the advanced toolbar. All opt-in inputs.
+   ══════════════════════════════════════════════════════════════════════ */
+
+const SABHA_NOTES =
+  '<p>Bal sabha meets in the mandir hall on Sunday at <strong>10:00 AM</strong>. Bring your seva diary.</p>';
+
+const untitled = (inputs: string, label: string) => (args: { brand?: unknown }) => ({
+  props: { brand: args.brand, html: SABHA_NOTES },
+  template: `
+    <div style="display:flex; flex-direction:column; gap:var(--space-1-5); max-width:40rem">
+      <label id="${label.replace(/\W+/g, '-').toLowerCase()}">${label}</label>
+      <baps-editor ariaLabelledBy="${label.replace(/\W+/g, '-').toLowerCase()}" [(ngModel)]="html" [brand]="brand" ${inputs} />
+    </div>
+  `,
+});
+
+/** Untitled "Default sm": 14px text, 32px toolbar buttons. */
+export const SizeSmall: Story = { render: untitled('size="sm"', 'Sabha notes') };
+
+/** Untitled "Default md": 16px text, 36px toolbar buttons. */
+export const SizeMedium: Story = { render: untitled('size="md"', 'Sabha notes') };
+
+/** Untitled "Floating toolbar": the bar as a card above the text, font size hidden. */
+export const FloatingToolbar: Story = {
+  render: untitled('size="sm" [floatingToolbar]="true"', 'Seva update'),
+};
+
+/** Untitled "With tooltip": select text to format it from a bubble beside it. */
+export const BubbleMenu: Story = {
+  render: untitled('size="sm" [bubbleMenu]="true"', 'Mandir announcement'),
+};
+
+/** Untitled hint text: characters left, the error colour past the limit. Not enforced. */
+export const CharacterLimit: Story = {
+  render: untitled('size="sm" [characterLimit]="120"', 'Sabha summary'),
+};
+
+/** Untitled "Advanced": font, link and image added to the default bar. */
+export const AdvancedToolbar: Story = {
+  render: untitled('size="md" toolbar="advanced"', 'Shibir details'),
 };

@@ -45,6 +45,18 @@ A range slider input. `baps-slider` (`BapsSlider`) wraps PrimeNG's `p-slider`, i
 
 <DemoCard title="Value Tooltip" of={SliderStories.ValueTooltip} snippets={sliderSnippets.ValueTooltip} />
 
+<DemoCard title="Value labels" of={SliderStories.ValueLabels} snippets={sliderSnippets.ValueLabels}>
+
+The Untitled UI labels under the handle. `labelLayout="bottom"` writes the value as plain text; `labelLayout="bottom-floating"` puts it in a small bubble. `valueFormatter` turns the number into the text shown, for example a "%" suffix, and also formats `showValueTooltip`. The slider keeps room for the label under the track. Horizontal sliders only.
+
+</DemoCard>
+
+<DemoCard title="Large size" of={SliderStories.LargeSize} snippets={sliderSnippets.LargeSize}>
+
+`size="lg"` opts in to Untitled UI's geometry: an 8px track and a 24px white handle with a 1px border in the brand colour. Leave it unset to keep the BAPS slider.
+
+</DemoCard>
+
 <DemoCard title="Disabled" of={SliderStories.Disabled} snippets={sliderSnippets.Disabled} />
 
 ## Forms
@@ -91,6 +103,7 @@ Inputs, outputs and their types, read from the component's own source.
 - PrimeNG renders each handle with `role="slider"`, `tabindex`, and `aria-valuemin`/`aria-valuenow`/`aria-valuemax` bound to `min`/`value`/`max` (per-handle in `range` mode).
 - Keyboard control is native to PrimeNG: `ArrowLeft`/`ArrowRight` (and `ArrowUp`/`ArrowDown` on vertical) step the focused handle by `step`; `Home`/`End` jump to `min`/`max`.
 - **`ariaLabel` and `ariaLabelledBy` are exposed and forwarded** to `p-slider`, so the handle can be named beyond its numeric value. Always set one of them: a slider announcing only "40" tells a screen-reader user nothing about what it controls. These were previously missing and were added to close that gap, alongside the same fix on `baps-select`.
+- The value tooltip and the value labels are hidden from screen readers. `valueFormatter` is visual only: the handle still announces the number from `aria-valuenow`, so say the unit in the slider's name ("Share of seva slots, percent") when it matters.
 - In `range` mode, make sure surrounding text (or a visually-hidden label) distinguishes the low vs. high handle, since neither gets a distinct default label.
 
 ### Keyboard Support

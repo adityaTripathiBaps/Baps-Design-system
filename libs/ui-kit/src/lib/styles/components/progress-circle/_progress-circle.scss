@@ -1,0 +1,176 @@
+/* baps-progress-circle — ring or half-ring gauge with the value inside.
+ *
+ * Geometry and type are Untitled UI "Progress circle" (Figma
+ * zXcpCj6tGToI8RVYKsSZll 1154:89981): five sizes, circle | half, Label
+ * True/False. Colours are BAPS tokens; the track and fill read the progress
+ * bar's own component tokens so the two progress indicators never disagree.
+ *
+ * Stroke widths are SVG user units set by the component (a tenth of the
+ * box), so they scale with the rem box below and need no CSS value.
+ *
+ * Selectors are anchored to the element, so raw <baps-progress-circle>
+ * markup (the docs Custom tab, a React app) is styled by the same rules.
+ *
+ * No-token values, recorded for BRAIN.md → Open design decisions:
+ *   - box edges 160 / 200 / 240 / 280px: there are no sizing tokens (xxs 64px
+ *     is --space-16);
+ *   - value type 30px / 48px and line heights 38 / 44 / 60px: no font-size
+ *     step for 30 or 48, no line-height tokens in px;
+ *   - Untitled's -2% tracking on the md and lg value.
+ */
+baps-progress-circle {
+  --baps-progress-circle-size: 15rem;
+  --baps-progress-circle-track: var(--progress-bar-mybky-track-background, #e4ecf1);
+  --baps-progress-circle-fill: var(--progress-bar-mybky-value-background, #5f78b8);
+
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0-5);
+  vertical-align: middle;
+}
+
+baps-progress-circle .baps-progress-circle__ring {
+  position: relative;
+  display: block;
+  width: var(--baps-progress-circle-size);
+}
+
+baps-progress-circle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+baps-progress-circle .baps-progress-circle__track,
+baps-progress-circle .baps-progress-circle__fill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+baps-progress-circle .baps-progress-circle__track {
+  stroke: var(--baps-progress-circle-track);
+}
+
+baps-progress-circle .baps-progress-circle__fill {
+  stroke: var(--baps-progress-circle-fill);
+  transition: stroke-dasharray var(--motion-duration-base, 150ms) var(--motion-easing-standard, ease);
+}
+
+/* The value and caption sit in the middle of the ring, or along the floor of
+   the half ring. */
+baps-progress-circle .baps-progress-circle__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+}
+
+baps-progress-circle.baps-progress-circle--half .baps-progress-circle__content {
+  justify-content: flex-end;
+}
+
+baps-progress-circle .baps-progress-circle__caption {
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--space-5, 1.25rem);
+  color: var(--color-mybky-text-secondary, #2b2f32);
+}
+
+baps-progress-circle .baps-progress-circle__value {
+  font-size: var(--font-size-4xl, 2.25rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 2.75rem;
+  letter-spacing: -0.02em;
+  color: var(--color-mybky-text-primary, #181b1d);
+}
+
+/* ── Sizes. Caption 12/18 up to sm, 14/20 from md (Untitled Text xs / sm
+   Medium). Value: Text sm, Display xs, sm, md, lg Semibold. ── */
+baps-progress-circle.baps-progress-circle--xxs {
+  --baps-progress-circle-size: var(--space-16, 4rem);
+}
+baps-progress-circle.baps-progress-circle--xxs .baps-progress-circle__value {
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--space-5, 1.25rem);
+  letter-spacing: normal;
+  color: var(--color-mybky-text-secondary, #2b2f32);
+}
+
+baps-progress-circle.baps-progress-circle--xs {
+  --baps-progress-circle-size: 10rem;
+}
+baps-progress-circle.baps-progress-circle--xs .baps-progress-circle__value {
+  font-size: var(--font-size-2xl, 1.5rem);
+  line-height: var(--space-8, 2rem);
+  letter-spacing: normal;
+}
+
+baps-progress-circle.baps-progress-circle--sm {
+  --baps-progress-circle-size: 12.5rem;
+}
+baps-progress-circle.baps-progress-circle--sm .baps-progress-circle__value {
+  font-size: 1.875rem;
+  line-height: 2.375rem;
+  letter-spacing: normal;
+}
+
+baps-progress-circle.baps-progress-circle--md {
+  --baps-progress-circle-size: 15rem;
+}
+
+baps-progress-circle.baps-progress-circle--lg {
+  --baps-progress-circle-size: 17.5rem;
+}
+baps-progress-circle.baps-progress-circle--lg .baps-progress-circle__value {
+  font-size: 3rem;
+  line-height: 3.75rem;
+}
+
+:is(
+    baps-progress-circle.baps-progress-circle--xxs,
+    baps-progress-circle.baps-progress-circle--xs,
+    baps-progress-circle.baps-progress-circle--sm
+  )
+  .baps-progress-circle__caption {
+  font-size: var(--font-size-xs, 0.75rem);
+  line-height: var(--font-line-height-normal, 1.5);
+}
+
+/* ── Sampark ── */
+:is(baps-progress-circle.baps-sampark, .baps-ds-sampark baps-progress-circle) {
+  --baps-progress-circle-track: var(--progress-bar-sampark-track-background, #f3f2f2);
+  --baps-progress-circle-fill: var(--progress-bar-sampark-value-background, #c96868);
+}
+:is(baps-progress-circle.baps-sampark, .baps-ds-sampark baps-progress-circle)
+  .baps-progress-circle__caption,
+:is(baps-progress-circle.baps-sampark, .baps-ds-sampark baps-progress-circle).baps-progress-circle--xxs
+  .baps-progress-circle__value {
+  color: var(--color-sampark-text-secondary, #595656);
+}
+:is(baps-progress-circle.baps-sampark, .baps-ds-sampark baps-progress-circle)
+  .baps-progress-circle__value {
+  color: var(--color-sampark-text-primary, #151414);
+}
+
+/* ── Dark: the track tokens are light primitives, so they need a block; the
+   text aliases flip on their own. Same values as the progress bar. ── */
+.baps-dark baps-progress-circle {
+  --baps-progress-circle-track: var(--color-mybky-dark-surface-hover, #3d4144);
+}
+.baps-dark :is(baps-progress-circle.baps-sampark, .baps-ds-sampark baps-progress-circle),
+.baps-ds-sampark .baps-dark baps-progress-circle {
+  --baps-progress-circle-track: var(--color-sampark-dark-surface-hover, #4a4947);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  baps-progress-circle .baps-progress-circle__fill {
+    transition: none;
+  }
+}

@@ -100,6 +100,61 @@ export function Example() {
   );
 }`;
 
+const FRAMED_SETUP = `${setupFor('carousel', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsCarousel, BapsPaginationDots } from '@org/ui-kit-react';
+
+const slides = [
+  { title: 'Annakut darshan', text: 'Over 1,200 vegetarian dishes offered at the mandir on Gujarati New Year.' },
+  { title: 'Yuva shibir', text: 'Three days of seva, sabha and sports for the youth of the region.' },
+  { title: 'Bal Sabha annual day', text: 'Children present kirtans, a samvad and a quiz on the Shikshapatri.' },
+];`;
+
+const framed = (size: string): SnippetSet => {
+  const source = `${FRAMED_SETUP}
+
+export function Example() {
+  const [page, setPage] = useState(0);
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+      <BapsCarousel
+        value={slides}
+        numVisible={1}
+        page={page}
+        onPageChange={setPage}
+        showIndicators={false}
+        item={(slide) => (
+          <div className="slide">
+            <strong>{slide.title}</strong>
+            <p>{slide.text}</p>
+          </div>
+        )}
+      />
+      <BapsPaginationDots
+        size="${size}"
+        framed
+        total={slides.length}
+        page={page + 1}
+        onPageChange={(p) => setPage(p - 1)}
+        ariaLabel="Festival highlights"
+      />
+    </div>
+  );
+}`;
+  return {
+    primeng: `<baps-carousel [value]="slides" [numVisible]="1" [(page)]="page" [showIndicators]="false">
+  <ng-template pTemplate="item" let-slide>
+    <div class="slide"><strong>{{ slide.title }}</strong><p>{{ slide.text }}</p></div>
+  </ng-template>
+</baps-carousel>
+<baps-pagination-dots size="${size}" [framed]="true" [total]="slides.length"
+  [page]="page + 1" (pageChange)="page = $event - 1" ariaLabel="Festival highlights" />`,
+    react: source,
+    next: next(source),
+  };
+};
+
 export const carouselSnippets: Record<string, SnippetSet> = {
   // The page's opening example: an upcoming-events strip.
   Example: {
@@ -149,4 +204,6 @@ ${item}
 ${item}
 </baps-carousel>`,
   },
+  FramedDotsMd: framed('md'),
+  FramedDotsLg: framed('lg'),
 };

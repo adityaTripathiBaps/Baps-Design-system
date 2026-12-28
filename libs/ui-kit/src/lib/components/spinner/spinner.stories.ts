@@ -16,7 +16,9 @@ const meta: Meta<BapsSpinner> = {
   component: BapsSpinner,
   argTypes: {
     value: { control: { type: 'number', min: 0, max: 100 } },
-    size: { control: 'inline-radio', options: ['small', 'large'] },
+    size: { control: 'select', options: ['small', 'large', 'sm', 'md', 'lg', 'xl'] },
+    type: { control: 'inline-radio', options: ['line-simple', 'line-spinner', 'dot-circle'] },
+    label: { control: 'text' },
     brand: { control: 'inline-radio', options: ['mybky', 'sampark'] },
   },
 };
@@ -75,6 +77,57 @@ export const Sizes: StoryObj<BapsSpinner> = {
         <baps-spinner size="large" brand="mybky"></baps-spinner>
         <baps-spinner size="small" brand="sampark"></baps-spinner>
         <baps-spinner size="large" brand="sampark"></baps-spinner>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Untitled "Loading indicators" types: line-simple (arc over a track, the
+ * default), line-spinner (a longer arc, no track), dot-circle (a ring of
+ * fading dots). All three only rotate.
+ */
+export const Types: StoryObj<BapsSpinner> = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display: flex; gap: 2rem; align-items: center">
+        <baps-spinner type="line-simple" size="md" [brand]="brand" ariaLabel="Loading sevas"></baps-spinner>
+        <baps-spinner type="line-spinner" size="md" [brand]="brand" ariaLabel="Loading sevas"></baps-spinner>
+        <baps-spinner type="dot-circle" size="md" [brand]="brand" ariaLabel="Loading sevas"></baps-spinner>
+      </div>
+    `,
+  }),
+};
+
+/** Untitled sizes, under their own names: sm 32 / md 48 / lg 56 / xl 64. */
+export const UntitledSizes: StoryObj<BapsSpinner> = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display: flex; gap: 2rem; align-items: center">
+        <baps-spinner size="sm" [brand]="brand" ariaLabel="Loading"></baps-spinner>
+        <baps-spinner size="md" [brand]="brand" ariaLabel="Loading"></baps-spinner>
+        <baps-spinner size="lg" [brand]="brand" ariaLabel="Loading"></baps-spinner>
+        <baps-spinner size="xl" [brand]="brand" ariaLabel="Loading"></baps-spinner>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * label: visible text under the ring (14px at sm/md, 18px at lg/xl). It is
+ * also the accessible name, so the label and the announcement match.
+ */
+export const WithLabel: StoryObj<BapsSpinner> = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display: flex; gap: 2.5rem; align-items: flex-start">
+        <baps-spinner size="sm" label="Loading sabha list" [brand]="brand"></baps-spinner>
+        <baps-spinner size="md" type="line-spinner" label="Loading sabha list" [brand]="brand"></baps-spinner>
+        <baps-spinner size="lg" type="dot-circle" label="Loading sabha list" [brand]="brand"></baps-spinner>
+        <baps-spinner size="xl" label="Loading sabha list" [brand]="brand"></baps-spinner>
       </div>
     `,
   }),

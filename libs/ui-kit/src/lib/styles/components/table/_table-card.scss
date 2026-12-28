@@ -1,0 +1,119 @@
+/* baps-table-card — Untitled UI "TableCard" (zXcpCj6tGToI8RVYKsSZll, Tables
+ * page 214:0): a bordered, shadowed card around a table.
+ *
+ *   header  md 20px top/bottom, 24px sides · sm 16px / 20px; 16px gap;
+ *           1px rule underneath
+ *   title   md 18/28 semibold · sm 16/24 semibold, badge 8px after it
+ *   description 14/20, 4px under the title row
+ *   actions 12px apart, top-aligned
+ *
+ * Colours are BAPS tokens. Untitled's 12px card radius has no BAPS token;
+ * the brand's md radius (8px) is used until one is ruled.
+ */
+baps-table-card {
+  --tc-border: var(--color-mybky-border-default);
+  --tc-surface: var(--color-mybky-surface-card);
+  --tc-title: var(--color-mybky-text-primary);
+  --tc-text: var(--color-mybky-text-secondary);
+  --tc-shadow: var(--shadow-mybky-xs);
+  --tc-radius: var(--radius-mybky-md);
+
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--tc-border);
+  border-radius: var(--tc-radius);
+  background: var(--tc-surface);
+  box-shadow: var(--tc-shadow);
+}
+
+:is(baps-table-card.baps-sampark, .baps-ds-sampark baps-table-card) {
+  --tc-border: var(--color-sampark-border-default);
+  --tc-surface: var(--color-sampark-surface-card);
+  --tc-title: var(--color-sampark-text-primary);
+  --tc-text: var(--color-sampark-text-secondary);
+  --tc-shadow: var(--shadow-sampark-xs);
+  --tc-radius: var(--radius-sampark-md);
+}
+
+.baps-dark baps-table-card {
+  --tc-border: var(--color-mybky-dark-border-divider);
+  --tc-surface: var(--color-mybky-dark-surface-card);
+  --tc-title: var(--color-mybky-dark-text-primary);
+  --tc-text: var(--color-mybky-dark-text-secondary);
+}
+
+.baps-dark :is(baps-table-card.baps-sampark, .baps-ds-sampark baps-table-card) {
+  --tc-border: var(--color-sampark-dark-border-divider);
+  --tc-surface: var(--color-sampark-dark-surface-card);
+  --tc-title: var(--color-sampark-dark-text-primary);
+  --tc-text: var(--color-sampark-dark-text-secondary);
+}
+
+baps-table-card .baps-table-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--tc-border);
+}
+
+baps-table-card.baps-table-card--sm .baps-table-card__header {
+  padding: var(--space-4) var(--space-5);
+}
+
+baps-table-card .baps-table-card__heading {
+  display: flex;
+  flex: 1 1 calc(var(--space-16) * 4);
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+baps-table-card .baps-table-card__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+baps-table-card .baps-table-card__title {
+  margin: 0;
+  color: var(--tc-title);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--space-7);
+}
+
+baps-table-card.baps-table-card--sm .baps-table-card__title {
+  font-size: var(--font-size-md);
+  line-height: var(--space-6);
+}
+
+baps-table-card .baps-table-card__description {
+  margin: 0;
+  color: var(--tc-text);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+
+baps-table-card .baps-table-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+baps-table-card .baps-table-card__actions:empty {
+  display: none;
+}
+
+/* The card is the frame. The kit table draws its own outer frame (Sampark:
+   border, radius and shadow on the scroll container, each !important against
+   PrimeNG's theme); inside a card that would draw a second edge. The extra
+   .baps-table-card__body class lifts this past the Sampark rule's (0,3,1). */
+baps-table-card .baps-table-card__body baps-table .p-datatable .p-datatable-table-container {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+}

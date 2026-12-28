@@ -1,0 +1,258 @@
+/* Shared chart chrome — palette, grid, axes, legend, tooltip, focus and the
+ * screen-reader table — for baps-line-chart, baps-bar-chart, baps-pie-chart,
+ * baps-radar-chart, baps-activity-gauge and the baps-metric sparkline. Every
+ * chart host carries the `baps-chart` class, so these rules key off it and
+ * each chart partial @uses this file (its own .css stays self-contained).
+ *
+ * ── Series palette ──
+ * Untitled UI draws multi-series charts in shades of one brand hue. That is
+ * not distinguishable enough (the dataviz validator fails a brand-shade set on
+ * lightness band, chroma and normal-vision separation), and BAPS has no
+ * decorative categorical ramp, so the slots below take the brand primary first
+ * and then the existing status/secondary ramps, in an order validated
+ * (OKLab, CVD ΔE adjacent pairs) on the light card and on the dark card:
+ *
+ *   MyBKY   1 blue-600  2 warning-80  3 success-600  4 info-60  5 error-80
+ *           light: no FAIL (protan ΔE 7.3 success/warning → legend + 2px gaps
+ *           are the secondary encoding); dark: the same five, no FAIL.
+ *   Sampark 1 primary-80 2 tertiary-60 3 warning-80 4 success-80 5 info-60
+ *           light: no FAIL (warning-80 2.75:1 on white → table view + legend).
+ *           dark: primary-60, info-60, warning-80, success-60, tertiary-40;
+ *           warning-80 and tertiary-40 sit 0.002–0.003 above the lightness
+ *           band's 0.70 edge, the nearest existing steps. Open design decision.
+ *
+ * Text never wears a series colour: labels, values and legends use the
+ * brand text tokens; the coloured swatch beside them carries identity.
+ */
+.baps-chart {
+  --baps-chart-1: var(--color-mybky-blue-600, #5f78b8);
+  --baps-chart-2: var(--color-mybky-warning-80, #c38222);
+  --baps-chart-3: var(--color-mybky-success-600, #2a9c68);
+  --baps-chart-4: var(--color-mybky-info-60, #528de0);
+  --baps-chart-5: var(--color-mybky-error-80, #e05255);
+  --baps-chart-other: var(--color-mybky-mono-500, #6f777d);
+  --baps-chart-surface: var(--color-mybky-surface-card, #ffffff);
+  --baps-chart-grid: var(--color-mybky-border-default, #e4ecf1);
+  --baps-chart-track: var(--color-mybky-mono-100, #eff1f3);
+  --baps-chart-text: var(--color-mybky-text-primary, #181b1d);
+  --baps-chart-text-muted: var(--color-mybky-text-muted, #6f777d);
+  --baps-chart-focus: var(--color-mybky-blue-600, #5f78b8);
+  --baps-chart-tooltip-shadow: var(--shadow-mybky-dropdown, 0 4px 6px -1px rgba(24, 27, 29, 0.06), 0 10px 24px -4px rgba(24, 27, 29, 0.1));
+  --baps-chart-radius: var(--radius-mybky-md, 0.5rem);
+  --baps-chart-c: var(--baps-chart-1);
+
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  color: var(--baps-chart-text);
+  font-family: var(--font-family-mybky, 'Inter Variable', 'Inter', sans-serif);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.baps-chart--s1 { --baps-chart-c: var(--baps-chart-1); }
+.baps-chart--s2 { --baps-chart-c: var(--baps-chart-2); }
+.baps-chart--s3 { --baps-chart-c: var(--baps-chart-3); }
+.baps-chart--s4 { --baps-chart-c: var(--baps-chart-4); }
+.baps-chart--s5 { --baps-chart-c: var(--baps-chart-5); }
+.baps-chart--other { --baps-chart-c: var(--baps-chart-other); }
+
+.baps-chart svg {
+  display: block;
+  overflow: visible;
+}
+
+/* ── Grid and axes: hairline, solid, recessive. Tick text is tabular. ── */
+.baps-chart .baps-chart__grid {
+  stroke: var(--baps-chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.baps-chart .baps-chart__tick {
+  fill: var(--baps-chart-text-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-variant-numeric: tabular-nums;
+}
+.baps-chart .baps-chart__axis-title {
+  fill: var(--baps-chart-text-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+/* ── Marks: 2px lines, ~10% washes, ringed dots ── */
+.baps-chart .baps-chart__line {
+  fill: none;
+  stroke: var(--baps-chart-c);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.baps-chart .baps-chart__area {
+  fill: var(--baps-chart-c);
+  fill-opacity: 0.12;
+  stroke: none;
+}
+.baps-chart .baps-chart__fill {
+  fill: var(--baps-chart-c);
+}
+.baps-chart .baps-chart__dot {
+  fill: var(--baps-chart-c);
+  stroke: var(--baps-chart-surface);
+  stroke-width: 2;
+}
+.baps-chart .baps-chart__crosshair {
+  stroke: var(--baps-chart-text-muted);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.baps-chart .baps-chart__mark {
+  transition: opacity var(--motion-duration-fast, 120ms) var(--motion-easing-calm, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.baps-chart .baps-chart__mark--dim {
+  opacity: 0.4;
+}
+
+/* ── The single keyboard stop. The svg inside is aria-hidden; the table and
+   the live region carry the data. ── */
+.baps-chart .baps-chart__plot {
+  position: relative;
+  border-radius: var(--baps-chart-radius);
+  outline: none;
+}
+.baps-chart .baps-chart__plot:focus-visible {
+  outline: 2px solid var(--baps-chart-focus);
+  outline-offset: 2px;
+}
+
+/* ── Legend: swatch + text-token label, Untitled's 8px dot ── */
+.baps-chart .baps-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem) var(--space-4, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--baps-chart-text-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--font-line-height-normal, 1.5);
+}
+.baps-chart .baps-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+}
+.baps-chart .baps-chart__legend-value {
+  color: var(--baps-chart-text);
+  font-weight: var(--font-weight-medium, 500);
+}
+.baps-chart .baps-chart__swatch {
+  flex: none;
+  width: var(--space-2, 0.5rem);
+  height: var(--space-2, 0.5rem);
+  border-radius: 50%;
+  background: var(--baps-chart-c);
+}
+
+/* ── Tooltip: a card above the active point. Untitled's white tooltip with
+   shadow-lg; mapped to the kit dropdown shadow. ── */
+.baps-chart .baps-chart__tooltip {
+  position: absolute;
+  z-index: 1;
+  min-width: calc(var(--space-16, 4rem) * 2);
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  border: 1px solid var(--baps-chart-grid);
+  border-radius: var(--baps-chart-radius);
+  background: var(--baps-chart-surface);
+  box-shadow: var(--baps-chart-tooltip-shadow);
+  color: var(--baps-chart-text);
+  font-size: var(--font-size-xs, 0.75rem);
+  line-height: var(--font-line-height-normal, 1.5);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - var(--space-2, 0.5rem)));
+  animation: baps-chart-fade var(--motion-duration-fast, 120ms) var(--motion-easing-calm, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.baps-chart .baps-chart__tooltip-title {
+  display: block;
+  margin-bottom: var(--space-1, 0.25rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+.baps-chart .baps-chart__tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+}
+.baps-chart .baps-chart__tooltip-row > span:last-child {
+  margin-left: auto;
+  padding-left: var(--space-3, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes baps-chart-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Calm motion only, and none when the reader asks for none. */
+@media (prefers-reduced-motion: reduce) {
+  .baps-chart .baps-chart__tooltip { animation: none; }
+  .baps-chart .baps-chart__mark { transition: none; }
+}
+
+/* ── Visually hidden data table and live region ── */
+.baps-chart .baps-chart__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Sampark ── */
+:is(.baps-chart.baps-sampark, .baps-ds-sampark .baps-chart) {
+  --baps-chart-1: var(--color-sampark-primary-80, #b44141);
+  --baps-chart-2: var(--color-sampark-tertiary-60, #1270b2);
+  --baps-chart-3: var(--color-sampark-warning-80, #e08705);
+  --baps-chart-4: var(--color-sampark-success-80, #089152);
+  --baps-chart-5: var(--color-sampark-info-60, #3889fa);
+  --baps-chart-other: var(--color-sampark-mono-60, #9f9c9c);
+  --baps-chart-surface: var(--color-sampark-surface-card, #ffffff);
+  --baps-chart-grid: var(--color-sampark-border-default, #e1e0e0);
+  --baps-chart-track: var(--color-sampark-mono-20, #f3f2f2);
+  --baps-chart-text: var(--color-sampark-text-primary, #151414);
+  --baps-chart-text-muted: var(--color-sampark-text-secondary, #595656);
+  --baps-chart-focus: var(--color-sampark-primary-80, #b44141);
+  --baps-chart-tooltip-shadow: var(--shadow-sampark-toast, 0 4px 6px -2px rgba(16, 24, 40, 0.16), 0 12px 16px -4px rgba(16, 24, 40, 0.08));
+  --baps-chart-radius: var(--radius-sampark-default, 0.25rem);
+
+  font-family: var(--font-family-sampark, 'Inter', 'Roboto', sans-serif);
+}
+
+/* ── Dark scheme: selected steps, validated against each dark card ── */
+.baps-dark .baps-chart {
+  --baps-chart-other: var(--color-mybky-mono-400, #b6b6af);
+  --baps-chart-surface: var(--color-mybky-dark-surface-card, #2b2f32);
+  --baps-chart-grid: var(--color-mybky-dark-border-divider, #3d4144);
+  --baps-chart-track: var(--color-mybky-dark-border-divider, #3d4144);
+  --baps-chart-text: var(--color-mybky-dark-text-primary, #f8fafb);
+  --baps-chart-text-muted: var(--color-mybky-dark-text-muted, #b6b6af);
+  --baps-chart-focus: var(--color-mybky-dark-primary-default, #9fadd9);
+}
+.baps-dark :is(.baps-chart.baps-sampark, .baps-ds-sampark .baps-chart) {
+  --baps-chart-1: var(--color-sampark-primary-60, #c96868);
+  --baps-chart-2: var(--color-sampark-info-60, #3889fa);
+  --baps-chart-3: var(--color-sampark-warning-80, #e08705);
+  --baps-chart-4: var(--color-sampark-success-60, #17b56c);
+  --baps-chart-5: var(--color-sampark-tertiary-40, #50a8e5);
+  --baps-chart-other: var(--color-sampark-secondary-40, #94928f);
+  --baps-chart-surface: var(--color-sampark-dark-surface-card, #2c2c2a);
+  --baps-chart-grid: var(--color-sampark-dark-border-divider, #4a4947);
+  --baps-chart-track: var(--color-sampark-dark-border-divider, #4a4947);
+  --baps-chart-text: var(--color-sampark-dark-text-primary, #f8f7f7);
+  --baps-chart-text-muted: var(--color-sampark-dark-text-muted, #b7b6b3);
+  --baps-chart-focus: var(--color-sampark-dark-primary-default, #d48787);
+}

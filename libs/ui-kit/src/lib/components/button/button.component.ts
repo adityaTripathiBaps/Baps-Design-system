@@ -7,6 +7,9 @@ import { BAPS_ICONS } from '../icon/icon-set';
 import { SAMPARK_BUTTON_TOKENS } from '../../theme/sampark.theme';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 
+const PRESSED_PT = { root: { 'aria-pressed': 'true' } };
+const NOT_PRESSED_PT = { root: { 'aria-pressed': 'false' } };
+
 @Component({
   selector: 'baps-button',
   imports: [Button, BapsIcon],
@@ -33,6 +36,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [buttonProps]="noAutofocusProps"
       [ariaLabel]="ariaLabel"
       [dt]="dt"
+      [pt]="pressedPt"
     >
       @if (isBapsIcon) {
         <ng-template #icon let-iconClass="class">
@@ -203,6 +207,70 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       text-decoration: underline;
     }
 
+    /* Untitled UI "Icon=Dot" (zXcpCj6tGToI8RVYKsSZll, _Dot 1046:12310 inside
+       Button 1038:34411): a status dot before the label. Untitled draws it at
+       10px for every button size, an 8px disc inset 1px, Success/500 on the
+       outlined and ghost hierarchies and white on the filled Primary. Here the
+       disc is the brand's success colour, and on a filled severity it takes
+       the label's own ink (currentColor), which is white on primary/danger and
+       Mono/100 on Sampark warn. The button's height and gap stay BAPS. */
+    baps-button.baps-button-dot .p-button::before {
+      content: '';
+      flex: none;
+      order: -1;
+      box-sizing: content-box;
+      width: 0.5rem;
+      height: 0.5rem;
+      margin: 1px;
+      border-radius: 50%;
+      background: var(--color-mybky-success-400, #40bf84);
+    }
+    :is(baps-button.baps-sampark, .baps-ds-sampark baps-button).baps-button-dot .p-button::before {
+      background: var(--color-sampark-success-60, #17b56c);
+    }
+    baps-button.baps-button-dot .p-button:not(.p-button-outlined, .p-button-text, .p-button-link, .p-button-secondary, :disabled)::before {
+      background: currentColor;
+    }
+    baps-button.baps-button-dot .p-button:disabled::before {
+      opacity: 0.5;
+    }
+
+    /* Untitled "Link gray" and destructive links. PrimeNG's .p-button-link
+       paints button.link.color whatever the severity, so severity="secondary"
+       and severity="danger" links rendered in the primary colour. Untitled
+       Link gray is Gray/600, Gray/700 on hover; destructive is Error/700 and
+       Error/800. The brand text aliases flip in dark on their own; the error
+       ink steps up to its lighter shade on a dark ground. :not(:disabled)
+       keeps the Sampark disabled ink in charge. */
+    baps-button .p-button-link.p-button-secondary:not(:disabled) {
+      color: var(--color-mybky-text-secondary, #2b2f32);
+    }
+    baps-button .p-button-link.p-button-secondary:not(:disabled):hover {
+      color: var(--color-mybky-text-primary, #181b1d);
+    }
+    :is(baps-button.baps-sampark, .baps-ds-sampark baps-button) .p-button-link.p-button-secondary:not(:disabled) {
+      color: var(--color-sampark-text-secondary, #595656);
+    }
+    :is(baps-button.baps-sampark, .baps-ds-sampark baps-button) .p-button-link.p-button-secondary:not(:disabled):hover {
+      color: var(--color-sampark-text-primary, #151414);
+    }
+    baps-button .p-button-link.p-button-danger:not(:disabled),
+    baps-button .p-button-link.p-button-danger:not(:disabled):hover {
+      color: var(--color-mybky-error-100, #c32226);
+    }
+    :is(baps-button.baps-sampark, .baps-ds-sampark baps-button) .p-button-link.p-button-danger:not(:disabled),
+    :is(baps-button.baps-sampark, .baps-ds-sampark baps-button) .p-button-link.p-button-danger:not(:disabled):hover {
+      color: var(--color-sampark-error-100, #cc0005);
+    }
+    .baps-dark baps-button .p-button-link.p-button-danger:not(:disabled),
+    .baps-dark baps-button .p-button-link.p-button-danger:not(:disabled):hover {
+      color: var(--color-mybky-error-tint, #ec9394);
+    }
+    .baps-dark :is(baps-button.baps-sampark, .baps-ds-sampark baps-button) .p-button-link.p-button-danger:not(:disabled),
+    .baps-dark :is(baps-button.baps-sampark, .baps-ds-sampark baps-button) .p-button-link.p-button-danger:not(:disabled):hover {
+      color: var(--color-sampark-error-40, #f9b9ba);
+    }
+
     /* Icon positioning and alignment */
     baps-button .p-button-icon-right,
     baps-button .p-button-icon-bottom {
@@ -222,6 +290,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
     '[class.baps-button-xl]': "size === 'xlarge'",
+    '[class.baps-button-dot]': 'dot',
   },
 })
 export class BapsButton {
@@ -264,6 +333,18 @@ export class BapsButton {
   @Input() type: 'button' | 'submit' | 'reset' = 'button';
   @Input() disabled = false;
   @Input() autofocus = false;
+  /**
+   * Untitled UI "Icon=Dot": a small status dot before the label (success
+   * colour; the label's ink on a filled button). Decorative: say the status
+   * in the label too.
+   */
+  @Input() dot = false;
+  /**
+   * Toggle state, rendered as aria-pressed on the native button. Unset (the
+   * default) renders no aria-pressed, so a plain button stays a plain button.
+   * In baps-button-group a pressed button wears Untitled's "Current" style.
+   */
+  @Input() pressed?: boolean;
   /** Required on icon-only buttons — without it screen readers announce nothing. */
   @Input() ariaLabel?: string;
   /**
@@ -322,6 +403,16 @@ export class BapsButton {
     if (this.size === 'large') return 20;
     if (this.size === 'xlarge') return 24;
     return 18;
+  }
+
+  /**
+   * PrimeNG's Button has no aria-pressed input and binds pt.root onto its
+   * native <button> (pBind), so the pass-through is the only way to reach it.
+   * Module constants: a fresh object every change detection would re-bind.
+   */
+  get pressedPt(): object | undefined {
+    if (this.pressed === undefined || this.pressed === null) return undefined;
+    return this.pressed ? PRESSED_PT : NOT_PRESSED_PT;
   }
 
   get primeSize(): 'small' | 'large' | undefined {

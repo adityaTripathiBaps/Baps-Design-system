@@ -3,7 +3,7 @@
  *
  * ## Inputs become classes
  *
- *   theme="light"       -> baps-featured-icon--light   light | dark | outline | modern
+ *   theme="light"       -> baps-featured-icon--light   light | gradient | dark | dark-square | outline | modern | modern-neue
  *   severity="primary"  -> baps-featured-icon--primary primary | grey | info | success | warning | error
  *   size="md"           -> baps-featured-icon--md      sm 32 · md 40 · lg 48 · xl 56
  *   brand="sampark"     -> baps-sampark (or a page-wide .baps-ds-sampark)
@@ -51,7 +51,7 @@ ${body}
 const both = (body: string) => ({ react: react(body), next: next(body) });
 
 const THEMES_JSX = `    <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
-      {['light', 'dark', 'outline', 'modern'].map((theme) => (
+      {['light', 'dark', 'outline', 'modern', 'gradient', 'dark-square', 'modern-neue'].map((theme) => (
         <BapsFeaturedIcon key={theme} icon="notification" theme={theme} size="lg" />
       ))}
     </div>`;
@@ -116,6 +116,9 @@ export const featuredIconSnippets: Record<string, SnippetSet> = {
   <baps-featured-icon icon="notification" theme="dark" size="lg" />
   <baps-featured-icon icon="notification" theme="outline" size="lg" />
   <baps-featured-icon icon="notification" theme="modern" size="lg" />
+  <baps-featured-icon icon="notification" theme="gradient" size="lg" />
+  <baps-featured-icon icon="notification" theme="dark-square" size="lg" />
+  <baps-featured-icon icon="notification" theme="modern-neue" size="lg" />
 </div>`,
     custom: `<!-- outline paints its outer ring outside the box: leave room around it. -->
 <div style="display:flex; align-items:center; gap:2rem">
@@ -123,6 +126,9 @@ export const featuredIconSnippets: Record<string, SnippetSet> = {
   ${raw('baps-featured-icon--dark baps-featured-icon--primary baps-featured-icon--lg')}
   ${raw('baps-featured-icon--outline baps-featured-icon--primary baps-featured-icon--lg')}
   ${raw('baps-featured-icon--modern baps-featured-icon--primary baps-featured-icon--lg')}
+  ${raw('baps-featured-icon--gradient baps-featured-icon--primary baps-featured-icon--lg')}
+  ${raw('baps-featured-icon--dark-square baps-featured-icon--primary baps-featured-icon--lg')}
+  ${raw('baps-featured-icon--modern-neue baps-featured-icon--primary baps-featured-icon--lg')}
 </div>`,
     ...both(THEMES_JSX),
   },
@@ -187,5 +193,19 @@ export const featuredIconSnippets: Record<string, SnippetSet> = {
     custom: `<!-- Labelled, so the host is role="img" and the glyph is not hidden. -->
 <baps-featured-icon class="baps-featured-icon--light baps-featured-icon--info baps-featured-icon--lg" role="img" aria-label="Verified"><span class="baps-featured-icon__glyph">${TICK}</span></baps-featured-icon>`,
     ...both(CUSTOM_GLYPH_JSX),
+  },
+  ThemeMatrix: {
+    primeng: `@for (severity of ['primary', 'grey', 'success', 'warning', 'error']; track severity) {
+  @for (theme of ['light', 'gradient', 'dark', 'dark-square', 'outline', 'modern', 'modern-neue']; track theme) {
+    <baps-featured-icon icon="notification" [severity]="severity" [theme]="theme" size="lg" />
+  }
+}`,
+    ...both(`    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, max-content)', gap: '1.5rem 2rem' }}>
+      {['primary', 'grey', 'success', 'warning', 'error'].flatMap((severity) =>
+        ['light', 'gradient', 'dark', 'dark-square', 'outline', 'modern', 'modern-neue'].map((theme) => (
+          <BapsFeaturedIcon key={severity + theme} icon="notification" severity={severity} theme={theme} size="lg" />
+        )),
+      )}
+    </div>`),
   },
 };

@@ -1,0 +1,18 @@
+/* baps-bar-chart — Untitled UI bar chart anatomy (vertical, stacked,
+ * horizontal) on the shared chart chrome in ../chart/_chart.scss. Bars take
+ * the series colour through .baps-chart__fill; only layout lives here. */
+@use '../chart/chart';
+
+baps-bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 1.25rem);
+}
+
+baps-bar-chart .baps-bar-chart__legend {
+  justify-content: flex-end;
+}
+baps-bar-chart.baps-bar-chart--legend-bottom .baps-bar-chart__legend {
+  order: 1;
+  justify-content: center;
+}

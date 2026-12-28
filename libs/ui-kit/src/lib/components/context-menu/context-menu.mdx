@@ -48,12 +48,18 @@ The panel is placed on `<body>`, so a parent with `overflow: hidden` cannot cut 
 
 <DemoCard title="Rows" of={ContextMenuStories.Rows} snippets={contextMenuSnippets.Rows} />
 
+<DemoCard title="Advanced" of={ContextMenuStories.Advanced} snippets={contextMenuSnippets.Advanced}>
+
+Items can take `sectionHeader` for a group heading, `shortcut` for the key at the end of the row, and `checked` to make the row selectable. `selectionIndicator` picks how a selected row looks: `checkmark` (the default), `checkbox`, `radio`, `toggle` or `none`. Flip `checked` in the item's `command`. Shortcuts only show the key, your app handles the key press. In React, keep `checked` in state and build the items from it.
+
+</DemoCard>
+
 ## Inputs and outputs
 
 `model`, `target`, `global`, `triggerEvent` (default `'contextmenu'`), `appendTo` (default `'body'`), `breakpoint`, `pressDelay` (ms, touch), `autoZIndex`, `baseZIndex`, `ariaLabel`, `ariaLabelledBy`, `styleClass`, `brand`. Outputs `shown`, `hidden`. Methods `show(event)`, `hide()`, `toggle(event)`. Templates `item` (context: the item) and `submenuicon`.
 
 ## Accessibility
 
-PrimeNG renders `role="menu"` and moves focus into it when it opens. Arrow keys move through items and submenus, Enter or Space runs one, Escape closes. Name the menu with `ariaLabel`. Keyboard users cannot right-click, so the same actions must be reachable another way.
+PrimeNG renders `role="menu"` and moves focus into it when it opens. Arrow keys move through items and submenus, Enter or Space runs one, Escape closes. Name the menu with `ariaLabel`. Selectable rows are `menuitemcheckbox`, or `menuitemradio` with `selectionIndicator: 'radio'`, and carry `aria-checked`. Section headers are not focusable and arrow keys skip them. On a focusable `target`, <kbd>Shift</kbd>+<kbd>F10</kbd> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd> opens the menu at the element. Still give the same actions another way, because many people never try those keys.
 
 <PageNav />

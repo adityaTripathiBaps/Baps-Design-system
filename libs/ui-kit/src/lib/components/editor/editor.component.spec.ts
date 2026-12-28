@@ -1,7 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { BapsEditor } from './editor.component';
+import { By } from '@angular/platform-browser';
+import { Editor } from 'primeng/editor';
+import { BapsEditor, BAPS_EDITOR_BUBBLE_BUTTONS, bubbleButtonOn, editorLimitHint } from './editor.component';
 
 /**
  * The wrapper's own surface: which toolbar it draws, the "n / max" count, the
@@ -85,5 +87,95 @@ describe('BapsEditor', () => {
     const f = await setup();
     el(f).querySelector<HTMLButtonElement>('.baps-editor__attach')?.click();
     expect(f.componentInstance.attached).toBe(1);
+  });
+});
+
+@Component({
+  imports: [BapsEditor],
+  template: `<baps-editor ariaLabel="Sabha notes" toolbar="advanced" size="md" [floatingToolbar]="true" [bubbleMenu]="true" [characterLimit]="10" />`,
+})
+class UntitledHost {}
+
+describe('BapsEditor Untitled options', () => {
+  async function untitled() {
+    await TestBed.configureTestingModule({ imports: [UntitledHost] }).compileComponents();
+    const fixture = TestBed.createComponent(UntitledHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement.querySelector('baps-editor');
+    const ed: BapsEditor = fixture.debugElement.query((d) => d.componentInstance instanceof BapsEditor).componentInstance;
+    return { fixture, host, ed };
+  }
+
+  it('draws the advanced bar: font first, link and image before attach', async () => {
+    const { host } = await untitled();
+    const names = Array.from(host.querySelectorAll('.p-editor-toolbar [aria-label]')).map((b) => b.getAttribute('aria-label'));
+    expect(names[0]).toBe('Font');
+    expect(names.slice(-3)).toEqual(['Link', 'Insert image', 'Attach file']);
+  });
+
+  it('sets the size, floating and overlay classes', async () => {
+    const { host } = await untitled();
+    expect(host.classList).toContain('baps-editor--md');
+    expect(host.classList).toContain('baps-editor--floating');
+    expect(host.classList).toContain('baps-editor--overlay');
+  });
+
+  it('shows characters left, then over the limit, without blocking input', async () => {
+    const { fixture, host, ed } = await untitled();
+    const hint = () => host.querySelector('.baps-editor__hint');
+    expect(hint()?.textContent?.trim()).toBe('10 characters left');
+    // Through PrimeNG's output, so the template listener marks the view dirty.
+    const prime = fixture.debugElement.query(By.directive(Editor)).componentInstance as Editor;
+    prime.onTextChange.emit({ htmlValue: '<p>Jai Swaminarayan</p>', textValue: 'Jai Swaminarayan\n', delta: {}, source: 'user' });
+    fixture.detectChanges();
+    expect(hint()?.textContent?.trim()).toBe('6 characters over the limit');
+    expect(hint()?.classList).toContain('baps-editor__hint--over');
+  });
+
+  it('places the bubble over a selection, formats it, and hides it without one', async () => {
+    const { fixture, host, ed } = await untitled();
+    const formats: Record<string, unknown> = { bold: true };
+    const quill = {
+      container: { offsetLeft: 0, offsetTop: 40 } as HTMLElement,
+      getSelection: () => ({ index: 0, length: 5 }),
+      getBounds: () => ({ left: 10, top: 8, width: 40 }),
+      getFormat: () => ({ ...formats }),
+      format: jest.fn((name: string, value: unknown) => (formats[name] = value)),
+      getModule: () => ({}),
+      getLength: () => 1,
+      on: jest.fn(),
+    };
+    ed.onInit({ editor: { ...quill, root: document.createElement('div') } });
+    expect(quill.on).toHaveBeenCalledWith('editor-change', expect.any(Function));
+    ed.syncBubble({ index: 0, length: 5 });
+    fixture.detectChanges();
+    const bubble = host.querySelector<HTMLElement>('.baps-editor__bubble');
+    expect(bubble?.style.left).toBe('30px');
+    expect(bubble?.style.top).toBe('48px');
+    expect(bubble?.getAttribute('aria-hidden')).toBe('true');
+    expect(host.querySelector('.baps-editor__bubble-button--on')?.getAttribute('title')).toBe('Bold');
+
+    (host.querySelector('.baps-editor__bubble-button[title="Bold"]') as HTMLButtonElement).click();
+    expect(quill.format).toHaveBeenCalledWith('bold', false, 'user');
+
+    ed.syncBubble(null);
+    fixture.detectChanges();
+    expect(host.querySelector('.baps-editor__bubble')).toBeNull();
+  });
+});
+
+describe('editor helpers', () => {
+  it('reads align left as no align format', () => {
+    const [, , , left, centre] = BAPS_EDITOR_BUBBLE_BUTTONS;
+    expect(bubbleButtonOn(left, {})).toBe(true);
+    expect(bubbleButtonOn(centre, { align: 'center' })).toBe(true);
+    expect(bubbleButtonOn(left, { align: 'center' })).toBe(false);
+  });
+
+  it('words the limit hint', () => {
+    expect(editorLimitHint(100, 99)).toBe('1 character left');
+    expect(editorLimitHint(100, 101)).toBe('1 character over the limit');
   });
 });

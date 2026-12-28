@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Divider } from 'primeng/divider';
 
-import { BapsDivider } from './divider.component';
+import { BapsDivider, type BapsDividerVariant } from './divider.component';
 
 /**
  * `baps-divider` forwards four inputs to `p-divider` and adds two host
@@ -27,6 +27,7 @@ import { BapsDivider } from './divider.component';
       [styleClass]="styleClass()"
       [size]="size()"
       [brand]="brand()"
+      [variant]="variant()"
     />
   `,
 })
@@ -39,6 +40,7 @@ class Host {
   readonly styleClass = signal<string | undefined>(undefined);
   readonly size = signal<'default' | 'compact'>('default');
   readonly brand = signal<'mybky' | 'sampark'>('mybky');
+  readonly variant = signal<BapsDividerVariant | undefined>(undefined);
 }
 
 async function setup() {
@@ -129,5 +131,39 @@ describe('BapsDivider', () => {
       expect(divider.layout).toBe('horizontal');
       expect(divider.type).toBe('solid');
     });
+  });
+});
+
+describe('BapsDivider content variants (Untitled content dividers)', () => {
+  it('writes no data-variant by default and keeps PrimeNG alignment', async () => {
+    const fixture = await setup();
+    expect(hostEl(fixture).hasAttribute('data-variant')).toBe(false);
+    expect(prime(fixture).align).toBeUndefined();
+  });
+
+  it('writes data-variant and centres the content', async () => {
+    const fixture = await setup();
+    for (const variant of ['single-line', 'dual-line', 'background-fill'] as const) {
+      fixture.componentInstance.variant.set(variant);
+      await apply(fixture);
+      expect(hostEl(fixture).getAttribute('data-variant')).toBe(variant);
+      expect(prime(fixture).align).toBe('center');
+    }
+  });
+
+  it('lets an explicit align win over the variant default', async () => {
+    const fixture = await setup();
+    fixture.componentInstance.variant.set('dual-line');
+    fixture.componentInstance.align.set('left');
+    await apply(fixture);
+    expect(prime(fixture).align).toBe('left');
+  });
+
+  it('drops the variant on a vertical divider', async () => {
+    const fixture = await setup();
+    fixture.componentInstance.variant.set('background-fill');
+    fixture.componentInstance.layout.set('vertical');
+    await apply(fixture);
+    expect(hostEl(fixture).hasAttribute('data-variant')).toBe(false);
   });
 });

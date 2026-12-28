@@ -58,6 +58,70 @@ A `pTemplate="item"` inside `baps-select` reaches PrimeNG and renders each optio
 
 </DemoCard>
 
+### Checkmark, leading content and hint
+
+Untitled UI select anatomy: sizes follow Untitled, colours come from the brand tokens.
+
+<DemoCard title="Checkmark" of={SelectStories.Checkmark} snippets={selectSnippets.Checkmark}>
+
+`checkmark` puts a 20px check at the end of the selected option instead of only tinting the row.
+
+</DemoCard>
+
+<DemoCard title="Leading icon" of={SelectStories.LeadingIcon} snippets={selectSnippets.LeadingIcon}>
+
+One `pTemplate="item"` and one `pTemplate="selectedItem"` put a 20px icon before the label, in the list and in the field. In React, `renderOption` covers the list; the field shows the label only.
+
+</DemoCard>
+
+<DemoCard title="Avatar" of={SelectStories.AvatarOption} snippets={selectSnippets.AvatarOption}>
+
+A 24px `baps-avatar` (size `xs`, hidden from screen readers because the name follows) and a muted handle.
+
+</DemoCard>
+
+<DemoCard title="Dot" of={SelectStories.DotOption} snippets={selectSnippets.DotOption}>
+
+`baps-indicator` shows online (success) or offline (grey). Its `ariaLabel` says the state, so colour is not the only cue.
+
+</DemoCard>
+
+<DemoCard title="Label and supporting text" of={SelectStories.LabelAndHint} snippets={selectSnippets.LabelAndHint}>
+
+A label above and a hint below, 6px apart. The select has no `aria-describedby` input yet, so both ids go into `ariaLabelledBy`.
+
+</DemoCard>
+
+<DemoCard title="Search" of={SelectStories.Search} snippets={selectSnippets.Search}>
+
+A searchable combobox: `baps-autocomplete` inside `baps-input-group`, with the search glyph in the leading slot and the "⌘K" hint (`.baps-input-group__shortcut`) in the trailing slot. Typing filters the list. The hint does not bind the key; do that in the app.
+
+</DemoCard>
+
+<DemoCard title="Tags" of={SelectStories.Tags} snippets={selectSnippets.Tags}>
+
+Several values, each a removable tag in the field: `baps-multi-select` with `display="chip"`.
+
+</DemoCard>
+
+<DemoCard title="Custom footer" of={SelectStories.CustomFooter} snippets={selectSnippets.CustomFooter}>
+
+`pTemplate="footer"` (React: `footer`) sits under the list inside the panel. Put the actions in a `.baps-select-footer` row for Untitled's hairline and 12px padding.
+
+</DemoCard>
+
+<DemoCard title="Sizes" of={SelectStories.Sizes} snippets={selectSnippets.Sizes}>
+
+`size="small"`, the default and `size="large"`. The heights are the kit's own field heights, so a select lines up with the inputs beside it.
+
+</DemoCard>
+
+<DemoCard title="Disabled" of={SelectStories.Disabled} snippets={selectSnippets.Disabled}>
+
+`disabled` (or a disabled form control) keeps the field from opening and takes it out of the tab order.
+
+</DemoCard>
+
 ## Forms
 
 A full `ControlValueAccessor`, including `setDisabledState`, so it behaves like a

@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata } from '@storybook/angular';
 import { action } from '@storybook/addon-actions';
 import { BapsAlert } from './alert.component';
+import { BapsAlertFloating, BapsAlertFullWidth, type BapsAlertColor } from './alert-floating.component';
 
 /** The component's inputs plus the output spies these stories bind. */
 type Args = BapsAlert & Record<'onClosed' | 'onPrimaryActionClick' | 'onSecondaryActionClick', (event?: unknown) => void>;
@@ -288,6 +290,127 @@ export const Sampark: Story = {
         <baps-alert severity="success" brand="sampark">This is a success alert.</baps-alert>
         <baps-alert severity="warning" brand="sampark">This is a warning alert.</baps-alert>
         <baps-alert severity="error" brand="sampark">This is an error alert.</baps-alert>
+      </div>
+    `,
+  }),
+};
+
+/* ── Untitled UI alerts: floating card and full-width banner ───────────── */
+
+/** BAPS copy for each Untitled colour, shared by both layouts. */
+const ALERT_COPY: Record<BapsAlertColor, { title: string; description: string; confirm: string }> = {
+  default: {
+    title: 'Attendance now works offline',
+    description: 'Mark sabha attendance without a signal. Your list syncs the next time you are online.',
+    confirm: 'View changes',
+  },
+  brand: {
+    title: 'Yuva shibir registration is open',
+    description: 'Register by 3 May to keep a seat for the summer shibir at Robbinsville.',
+    confirm: 'Register now',
+  },
+  gray: {
+    title: 'Weekly report is ready',
+    description: 'The bal mandal attendance report for 5 to 11 May is ready to download.',
+    confirm: 'Open report',
+  },
+  error: {
+    title: 'Receipt could not be sent',
+    description: 'The donation receipt for 12 May bounced. Check the email address and send it again.',
+    confirm: 'Update details',
+  },
+  warning: {
+    title: 'Your session ends in 5 minutes',
+    description: 'Save the attendance you have marked so far, or stay signed in to keep working.',
+    confirm: 'Stay signed in',
+  },
+  success: {
+    title: 'Attendance saved',
+    description: '84 members were marked present for Sunday sabha on 12 May.',
+    confirm: 'View report',
+  },
+};
+
+const untitled = moduleMetadata({ imports: [BapsAlertFloating, BapsAlertFullWidth] });
+
+const floating = (color: BapsAlertColor): Story => ({
+  decorators: [untitled],
+  parameters: { controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: { ...args, copy: ALERT_COPY[color], onDismissed: action('dismissed'), onConfirmed: action('confirmed') },
+    template: `
+      <div style="max-width:40rem">
+        <baps-alert-floating
+          color="${color}"
+          [brand]="brand"
+          [title]="copy.title"
+          [description]="copy.description"
+          [confirmLabel]="copy.confirm"
+          (dismissed)="onDismissed()"
+          (confirmed)="onConfirmed()"
+        />
+      </div>
+    `,
+  }),
+});
+
+const fullWidth = (color: BapsAlertColor, actionType: 'button' | 'link' = 'button'): Story => ({
+  decorators: [untitled],
+  parameters: { layout: 'fullscreen', controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: { ...args, copy: ALERT_COPY[color], onDismissed: action('dismissed'), onConfirmed: action('confirmed') },
+    template: `
+      <baps-alert-full-width
+        color="${color}"
+        actionType="${actionType}"
+        [brand]="brand"
+        [title]="copy.title"
+        [description]="copy.description"
+        [confirmLabel]="copy.confirm"
+        (dismissed)="onDismissed()"
+        (confirmed)="onConfirmed()"
+      />
+    `,
+  }),
+});
+
+/** Untitled AlertFloating, colour default: neutral card, framed grey icon. */
+export const FloatingDefault = floating('default');
+/** Colour brand: the brand primary icon (MyBKY blue, Sampark maroon). */
+export const FloatingBrand = floating('brand');
+/** Colour gray: the ringed grey icon. */
+export const FloatingGray = floating('gray');
+/** Colour error. An error alert is role="alert"; every other colour is role="status". */
+export const FloatingError = floating('error');
+export const FloatingWarning = floating('warning');
+export const FloatingSuccess = floating('success');
+
+/** Untitled AlertFullWidth, colour default, secondary + primary buttons. */
+export const FullWidthDefault = fullWidth('default');
+export const FullWidthBrand = fullWidth('brand');
+export const FullWidthGray = fullWidth('gray');
+export const FullWidthError = fullWidth('error');
+export const FullWidthWarning = fullWidth('warning');
+export const FullWidthSuccess = fullWidth('success');
+
+/** `actionType="link"`: grey and colour text links instead of buttons. */
+export const FullWidthLinks: Story = {
+  decorators: [untitled],
+  parameters: { layout: 'fullscreen', controls: { include: ['brand'] } },
+  render: (args) => ({
+    props: { ...args, copy: ALERT_COPY, colors: Object.keys(ALERT_COPY) },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:1.5rem">
+        @for (color of colors; track color) {
+          <baps-alert-full-width
+            [color]="color"
+            actionType="link"
+            [brand]="brand"
+            [title]="copy[color].title"
+            [description]="copy[color].description"
+            [confirmLabel]="copy[color].confirm"
+          />
+        }
       </div>
     `,
   }),

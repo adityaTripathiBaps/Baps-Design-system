@@ -11,6 +11,8 @@ import type { BapsIconName } from '../icon/icon.js';
 export type BapsCheckboxCardType = 'checkbox' | 'radio';
 export type BapsCheckboxCardIndicator = 'leading' | 'trailing';
 export type BapsCheckboxCardSize = 'sm' | 'md';
+/** checkbox: a radio drawn as the checked box (single-select checkbox group). */
+export type BapsCheckboxCardControl = 'auto' | 'checkbox';
 export type BapsCheckboxCardBrand = 'mybky' | 'sampark';
 
 type NativeInputProps = Omit<
@@ -36,6 +38,8 @@ export type BapsCheckboxCardProps = NativeInputProps & {
   children?: ReactNode;
   indicator?: BapsCheckboxCardIndicator;
   size?: BapsCheckboxCardSize;
+  /** checkbox: a leading radio drawn as a box with a check. Still one choice. */
+  control?: BapsCheckboxCardControl;
   brand?: BapsCheckboxCardBrand;
   /** Class on the <baps-checkbox-card> host; className goes on the input. */
   rootClassName?: string;
@@ -58,6 +62,7 @@ export function BapsCheckboxCard({
   children,
   indicator = 'leading',
   size = 'sm',
+  control = 'auto',
   brand = 'mybky',
   rootClassName,
   className,
@@ -74,6 +79,7 @@ export function BapsCheckboxCard({
         `baps-checkbox-card--${type}`,
         `baps-checkbox-card--${indicator}`,
         `baps-checkbox-card--${size}`,
+        control === 'checkbox' && 'baps-checkbox-card--box',
         brand === 'sampark' && 'baps-sampark',
         rootClassName,
       ]

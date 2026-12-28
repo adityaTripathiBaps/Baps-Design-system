@@ -1,0 +1,64 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as ActivityGaugeStories from './activity-gauge.stories';
+import { activityGaugeSnippets } from './activity-gauge.snippets';
+
+<Meta of={ActivityGaugeStories} />
+
+<PageHeader title="Activity gauge" copyOf={ActivityGaugeStories.Playground}>
+Progress toward a goal for a few related measures, as concentric rings with a figure in the centre. Pure SVG, no chart library.
+</PageHeader>
+
+<DemoCard title="Seva shifts filled this week" of={ActivityGaugeStories.LegendRight} snippets={activityGaugeSnippets.LegendRight} hideCustom />
+
+## Overview
+
+Use it on a dashboard card for two to four measures that each have a target: seva shifts filled, registrations against seats. Each ring is one measure; the outer ring is the first.
+
+## Usage
+
+```html
+<baps-activity-gauge ariaLabel="Seva shifts filled this week" [data]="seva" label="Shifts filled" value="64%" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={ActivityGaugeStories.Playground} snippets={activityGaugeSnippets.Playground} hideCustom />
+
+<DemoCard title="Legend on the right" of={ActivityGaugeStories.LegendRight} snippets={activityGaugeSnippets.LegendRight} hideCustom>
+
+`legend="right"` suits a wide card. `legend="none"` hides it when the card already names the measures.
+
+</DemoCard>
+
+<DemoCard title="Sizes" of={ActivityGaugeStories.Sizes} snippets={activityGaugeSnippets.Sizes} hideCustom>
+
+xs 160px, sm 200px, md 240px, lg 280px. The ring gets thicker and the centre figure larger with each step.
+
+</DemoCard>
+
+<DemoCard title="Out of a fixed total" of={ActivityGaugeStories.OutOfTotal} snippets={activityGaugeSnippets.OutOfTotal} hideCustom>
+
+Set `max` for a count against a total. The accessible summary then reads "312 of 500" instead of a percentage.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={ActivityGaugeStories} />
+
+## When not to use
+
+| Need | Use | Not this |
+| --- | --- | --- |
+| One figure with no target | `baps-metric` | A gauge with one full ring |
+| Parts of one whole | `baps-pie-chart` | Rings that should add to 100% |
+| More than four measures | `baps-bar-chart` | Rings too thin to compare |
+
+## Accessibility
+
+- The rings are one image, `role="img"`, named with a summary: the label, the centre value, then every measure and its value.
+- The legend is hidden from assistive technology because the summary already reads it.
+- The gauge has no keyboard stop; it shows nothing that the summary does not.
+
+<PageNav />

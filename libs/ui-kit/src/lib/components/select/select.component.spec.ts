@@ -156,6 +156,16 @@ describe('BapsSelect PrimeNG pass-through (AT-042/043)', () => {
     expect(inner.scrollHeight).toBe('200px');
   });
 
+  it('forwards checkmark to the inner p-select (off by default)', async () => {
+    const fixture = await renderTemplateHost();
+    const inner = fixture.debugElement.query(By.directive(Select)).componentInstance;
+    expect(inner.checkmark).toBe(false);
+    const host = fixture.debugElement.query(By.directive(BapsSelect)).componentInstance as BapsSelect;
+    host.checkmark = true;
+    fixture.detectChanges();
+    expect(inner.checkmark).toBe(true);
+  });
+
   it('toggleOnClick cycles to the next option instead of opening the panel', async () => {
     const fixture = await renderTemplateHost(true);
     const wrapper = fixture.debugElement.query(By.directive(BapsSelect)).componentInstance as BapsSelect;

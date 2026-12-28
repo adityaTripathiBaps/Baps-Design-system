@@ -99,3 +99,32 @@ test('BapsTooltip carries the kit classes, describes its trigger, and closes on 
   await flush();
   assert.equal(document.querySelector('[role="tooltip"]'), null);
 });
+
+test('BapsTooltip carries the Untitled arrow, theme and rich-width classes', async (t) => {
+  t.after(teardown);
+  const host = await render({
+    content: 'Bring your seva badge to the north gate.',
+    tooltipTitle: 'Parking seva',
+    tooltipArrow: false,
+    tooltipTheme: 'light',
+  });
+  host.querySelector('button').dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+  await flush();
+
+  const tip = document.querySelector('[role="tooltip"]');
+  for (const cls of ['baps-tooltip-no-arrow', 'baps-tooltip-light', 'baps-tooltip-rich']) {
+    assert.ok(tip.classList.contains(cls), `missing ${cls}`);
+  }
+});
+
+test('BapsTooltip adds none of them by default', async (t) => {
+  t.after(teardown);
+  const host = await render({ content: 'Archive this project' });
+  host.querySelector('button').dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+  await flush();
+
+  const tip = document.querySelector('[role="tooltip"]');
+  for (const cls of ['baps-tooltip-no-arrow', 'baps-tooltip-light', 'baps-tooltip-rich']) {
+    assert.ok(!tip.classList.contains(cls), `unexpected ${cls}`);
+  }
+});

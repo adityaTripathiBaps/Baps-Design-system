@@ -4,7 +4,10 @@ import {
   forwardRef,
   ViewEncapsulation,
   ChangeDetectorRef,
+  ElementRef,
   inject,
+  AfterViewInit,
+  OnChanges,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { RadioButton } from 'primeng/radiobutton';
@@ -49,7 +52,7 @@ let nextRadioId = 0;
   selector: 'baps-radio',
   imports: [RadioButton, FormsModule],
   template: `
-    <div class="baps-radio-wrapper">
+    <div class="baps-radio-wrapper" [class.baps-radio-has-hint]="label && hint">
       <p-radiobutton
         [(ngModel)]="value"
         [value]="radioValue"
@@ -62,6 +65,9 @@ let nextRadioId = 0;
       ></p-radiobutton>
       @if (label) {
         <label [for]="inputId" class="p-radiobutton-label" [class.p-disabled]="disabled">{{ label }}</label>
+        @if (hint) {
+          <span class="baps-radio-hint" [id]="inputId + '-hint'">{{ hint }}</span>
+        }
       }
     </div>
   `,
@@ -210,11 +216,17 @@ let nextRadioId = 0;
     '[class.baps-radio-lg]': "size === 'large'",
   },
 })
-export class BapsRadio implements ControlValueAccessor {
+export class BapsRadio implements ControlValueAccessor, AfterViewInit, OnChanges {
   /** A value written from code has no template event behind it to schedule a render. */
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   /** Label displayed next to the control. */
   @Input() label?: string;
+  /**
+   * Supporting text under the label (Untitled UI "With label and hint").
+   * Needs a label; wired to the input as aria-describedby, as baps-checkbox.
+   */
+  @Input() hint?: string;
   /** The value this radio contributes to its group when selected. */
   @Input() radioValue?: any;
   @Input() disabled = false;
@@ -243,6 +255,22 @@ export class BapsRadio implements ControlValueAccessor {
    */
   get dt(): object | undefined {
     return this.brand === 'sampark' ? SAMPARK_RADIO_TOKENS : undefined;
+  }
+
+  ngAfterViewInit(): void {
+    this.syncHint();
+  }
+
+  ngOnChanges(): void {
+    this.syncHint();
+  }
+
+  /** PrimeNG's RadioButton has no aria-describedby input, so it is set here. */
+  private syncHint(): void {
+    const input = this.host.nativeElement.querySelector('input');
+    if (!input) return;
+    if (this.label && this.hint) input.setAttribute('aria-describedby', `${this.inputId}-hint`);
+    else input.removeAttribute('aria-describedby');
   }
 
   onRadioChange(_event: unknown): void {

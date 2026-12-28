@@ -365,3 +365,105 @@
     animation: none;
   }
 }
+
+/* ── Untitled UI "Tree views": sizes and connector lines ──────────────────
+   Opt-in classes, passed through styleClass (Angular) or className (React)
+   onto the bapstree root, so the default tree is unchanged:
+     baps-tree--sm          14/20 text, 20px toggle, 6px 8px rows (32px)
+     baps-tree--md          16/24 text, 24px toggle, 8px 12px rows (40px)
+     baps-tree--connectors  a guide line down each branch and an elbow to
+                            every child row
+   Not in the free Untitled Figma file (Tree views is PRO-only); row heights
+   follow the Untitled UI React tree. The lines are decorative (structure is
+   carried by role="tree" / aria-level), so the colour is the divider token. */
+.p-tree[bapstree] {
+  --baps-tree-pad-block: var(--space-2, 0.5rem);
+  --baps-tree-pad-inline: var(--space-3, 0.75rem);
+}
+
+.p-tree[bapstree].baps-tree--sm {
+  --baps-tree-pad-block: var(--space-1-5, 0.375rem);
+  --baps-tree-pad-inline: var(--space-2, 0.5rem);
+  --p-tree-node-padding: var(--baps-tree-pad-block) var(--baps-tree-pad-inline);
+  --p-tree-node-toggle-button-size: var(--space-5, 1.25rem);
+  --p-tree-node-gap: var(--space-1-5, 0.375rem);
+  --p-tree-indent: var(--space-6, 1.5rem);
+
+  .p-tree-node-content {
+    font-size: var(--font-size-sm, 0.875rem);
+    line-height: var(--space-5, 1.25rem);
+  }
+}
+
+.p-tree[bapstree].baps-tree--md {
+  --baps-tree-pad-block: var(--space-2, 0.5rem);
+  --baps-tree-pad-inline: var(--space-3, 0.75rem);
+  --p-tree-node-padding: var(--baps-tree-pad-block) var(--baps-tree-pad-inline);
+  --p-tree-node-toggle-button-size: var(--space-6, 1.5rem);
+  --p-tree-node-gap: var(--space-2, 0.5rem);
+  --p-tree-indent: var(--space-8, 2rem);
+
+  .p-tree-node-content {
+    font-size: var(--font-size-md, 1rem);
+    line-height: var(--space-6, 1.5rem);
+  }
+}
+
+.p-tree[bapstree].baps-tree--connectors {
+  --baps-tree-connector: var(--color-mybky-border-default, #e4ecf1);
+  /* The parent's toggle centre, measured from the children list's edge. */
+  --baps-tree-connector-x: calc(var(--baps-tree-pad-inline) + var(--p-tree-node-toggle-button-size) / 2);
+  --baps-tree-row-half: calc(var(--baps-tree-pad-block) + var(--p-tree-node-toggle-button-size) / 2);
+
+  .p-tree-node-children > .p-tree-node {
+    position: relative;
+  }
+
+  /* Vertical guide: from the row above down through this row; the last
+     child stops at its own elbow. */
+  .p-tree-node-children > .p-tree-node::before,
+  .p-tree-node-children > .p-tree-node::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--baps-tree-connector-x) - var(--p-tree-indent));
+    pointer-events: none;
+  }
+
+  .p-tree-node-children > .p-tree-node::before {
+    top: calc(-1 * var(--p-tree-gap));
+    bottom: 0;
+    border-left: 1px solid var(--baps-tree-connector);
+  }
+
+  .p-tree-node-children > .p-tree-node:last-child::before {
+    bottom: auto;
+    height: calc(var(--p-tree-gap) + var(--baps-tree-row-half));
+  }
+
+  /* Elbow: from the guide to the child's toggle. */
+  .p-tree-node-children > .p-tree-node::after {
+    top: var(--baps-tree-row-half);
+    width: calc(var(--p-tree-indent) - var(--baps-tree-connector-x) + var(--baps-tree-pad-inline));
+    border-top: 1px solid var(--baps-tree-connector);
+  }
+
+  /* A leaf's toggle is hidden: run the elbow across its empty box. */
+  .p-tree-node-children > .p-tree-node.p-tree-node-leaf::after {
+    width: calc(
+      var(--p-tree-indent) - var(--baps-tree-connector-x) + var(--baps-tree-pad-inline) +
+        var(--p-tree-node-toggle-button-size)
+    );
+  }
+}
+
+:is(.p-tree[bapstree].baps-sampark, .baps-ds-sampark .p-tree[bapstree]).baps-tree--connectors {
+  --baps-tree-connector: var(--color-sampark-border-default, #e1e0e0);
+}
+
+.baps-dark .p-tree[bapstree].baps-tree--connectors {
+  --baps-tree-connector: var(--color-mybky-dark-border-divider, #3d4144);
+}
+
+.baps-dark :is(.p-tree[bapstree].baps-sampark, .baps-ds-sampark .p-tree[bapstree]).baps-tree--connectors {
+  --baps-tree-connector: var(--color-sampark-dark-border-divider, #4a4947);
+}

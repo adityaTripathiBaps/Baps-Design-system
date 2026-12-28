@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as SectionHeaderStories from './section-header.stories';
+import { sectionHeaderSnippets } from './section-header.snippets';
+
+<Meta of={SectionHeaderStories} />
+
+<PageHeader title="Section header" copyOf={SectionHeaderStories.Playground}>
+The heading row of a section inside a page: title, supporting text and the section's own actions.
+</PageHeader>
+
+<DemoCard title="Section header example" of={SectionHeaderStories.WithButtons} snippets={sectionHeaderSnippets.WithButtons} hideCustom />
+
+## Overview
+
+Use it to start each block of a long page, such as a settings form or a dashboard, so the page reads as named sections. Actions here act on the section only.
+
+## Usage
+
+```html
+<baps-section-header title="Seva teams" description="Who serves where this weekend." [divider]="true">
+  <baps-button sectionHeaderActions label="Add team" icon="plus" />
+</baps-section-header>
+```
+
+Slots: `sectionHeaderSearch`, `sectionHeaderActions` and `sectionHeaderTabs`.
+
+## Examples
+
+<DemoCard controls title="Playground" of={SectionHeaderStories.Playground} hideCustom />
+
+<DemoCard title="With buttons" of={SectionHeaderStories.WithButtons} snippets={sectionHeaderSnippets.WithButtons} hideCustom>
+
+Title 18/28 semibold, supporting text 14/20. `divider` draws a hairline 20px under the content.
+
+</DemoCard>
+
+<DemoCard title="With search" of={SectionHeaderStories.WithSearch} snippets={sectionHeaderSnippets.WithSearch} hideCustom>
+
+A search field filters the section below it. Give it its own accessible name.
+
+</DemoCard>
+
+<DemoCard title="With button group" of={SectionHeaderStories.WithButtonGroup} snippets={sectionHeaderSnippets.WithButtonGroup} hideCustom>
+
+A `baps-button-group` switches the section's view. The current segment is `[pressed]="true"`.
+
+</DemoCard>
+
+<DemoCard title="With tabs" of={SectionHeaderStories.WithTabs} snippets={sectionHeaderSnippets.WithTabs} hideCustom>
+
+Tabs sit 20px under the heading row. Leave `divider` off: the tab strip draws its own line.
+
+</DemoCard>
+
+<DemoCard title="With dots menu" of={SectionHeaderStories.WithMenu} snippets={sectionHeaderSnippets.WithMenu} hideCustom>
+
+`menu` adds a dots button named "More actions" (`menuLabel`). It emits `menuClick`; open a `baps-menu` against the event's target.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={SectionHeaderStories} />
+
+## When not to use
+
+| Need                              | Use                  | Not this               |
+| --------------------------------- | -------------------- | ---------------------- |
+| The page's own title              | `baps-page-header`   | A section header       |
+| The heading strip of a card       | `baps-card-header`   | A section header       |
+| The heading of a table in a card  | `baps-table-card`    | A section header above it |
+
+## Accessibility
+
+- The title is an `h2`. Set `headingLevel` when the section sits deeper in the outline.
+- The dots button has an accessible name; change it with `menuLabel` when "More actions" is too vague.
+
+<PageNav />

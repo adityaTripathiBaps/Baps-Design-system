@@ -4,7 +4,11 @@ import { provideRouter } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { Breadcrumb } from 'primeng/breadcrumb';
 
-import { BapsBreadcrumb } from './breadcrumb.component';
+import {
+  BapsBreadcrumb,
+  type BapsBreadcrumbItem,
+  type BapsBreadcrumbType,
+} from './breadcrumb.component';
 
 /**
  * `baps-breadcrumb` forwards four inputs to `p-breadcrumb` and carries the
@@ -183,5 +187,104 @@ describe('BapsBreadcrumb', () => {
         root.querySelector('.p-breadcrumb-home-item a')?.getAttribute('aria-label'),
       ).toBe('Home');
     });
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [BapsBreadcrumb],
+  template: `
+    <baps-breadcrumb
+      [model]="model()"
+      [type]="type()"
+      [divider]="divider()"
+      [maxVisibleItems]="max()"
+    />
+  `,
+})
+class UntitledHost {
+  readonly model = signal<BapsBreadcrumbItem[]>([
+    { label: 'Mandirs', url: '#m' },
+    { label: 'Gujarat', url: '#g' },
+    { label: 'Bochasan', url: '#b' },
+    { label: 'Sabha', url: '#s' },
+    { label: 'Attendance' },
+  ]);
+  readonly type = signal<BapsBreadcrumbType | undefined>(undefined);
+  readonly divider = signal<'chevron' | 'slash'>('chevron');
+  readonly max = signal<number | undefined>(undefined);
+}
+
+describe('BapsBreadcrumb Untitled options', () => {
+  async function setupUntitled() {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(UntitledHost);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return fixture;
+  }
+  const labels = (fixture: { nativeElement: HTMLElement }) =>
+    [...fixture.nativeElement.querySelectorAll('.p-breadcrumb-item-link')].map((a) =>
+      (a as HTMLElement).textContent?.trim(),
+    );
+
+  it('adds no Untitled class until a type is set', async () => {
+    const fixture = await setupUntitled();
+    expect(hostEl(fixture).className).not.toMatch(/baps-breadcrumb--/);
+
+    fixture.componentInstance.type.set('text-line');
+    fixture.componentInstance.divider.set('slash');
+    await apply(fixture);
+    expect([...hostEl(fixture).classList]).toEqual(
+      expect.arrayContaining([
+        'baps-breadcrumb--untitled',
+        'baps-breadcrumb--text-line',
+        'baps-breadcrumb--slash',
+      ]),
+    );
+  });
+
+  it('folds the middle crumbs into an ellipsis button and expands on Enter', async () => {
+    const fixture = await setupUntitled();
+    fixture.componentInstance.max.set(3);
+    await apply(fixture);
+    expect(labels(fixture)).toEqual(['Mandirs', '…', 'Sabha', 'Attendance']);
+
+    const ellipsis = fixture.nativeElement.querySelector(
+      '.baps-breadcrumb__ellipsis .p-breadcrumb-item-link',
+    ) as HTMLElement;
+    expect(ellipsis.getAttribute('role')).toBe('button');
+    expect(ellipsis.getAttribute('aria-label')).toBe('See all breadcrumb items');
+
+    ellipsis.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await apply(fixture);
+    expect(labels(fixture)).toEqual(['Mandirs', 'Gujarat', 'Bochasan', 'Sabha', 'Attendance']);
+    expect(document.activeElement?.textContent?.trim()).toBe('Gujarat');
+  });
+
+  it('keeps the trail whole when it fits', async () => {
+    const fixture = await setupUntitled();
+    fixture.componentInstance.max.set(5);
+    await apply(fixture);
+    expect(labels(fixture)).toHaveLength(5);
+  });
+
+  it('draws an avatar item and makes an account switcher a menu button', async () => {
+    const fixture = await setupUntitled();
+    fixture.componentInstance.model.set([
+      { label: 'Sanstha HQ', avatar: '/logo.png', url: '#' },
+      { label: 'Yuva mandal', accounts: [{ label: 'Bal mandal' }] },
+      { label: 'Members' },
+    ]);
+    await apply(fixture);
+    const root: HTMLElement = fixture.nativeElement;
+    const avatar = root.querySelector('.baps-breadcrumb__avatar') as HTMLElement;
+    expect(avatar.style.backgroundImage).toContain('/logo.png');
+
+    const switcher = root.querySelector('.baps-breadcrumb__switcher') as HTMLElement;
+    expect(switcher.getAttribute('role')).toBe('button');
+    expect(switcher.getAttribute('aria-haspopup')).toBe('menu');
+    expect(root.querySelector('baps-menu')).not.toBeNull();
   });
 });

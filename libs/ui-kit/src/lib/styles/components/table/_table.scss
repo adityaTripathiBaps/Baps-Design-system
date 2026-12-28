@@ -32,6 +32,8 @@ baps-table {
   /* Header fill. mono-0 is not re-pointed in dark, so this stays the white it
      always painted (the old --table-mybky-header-bg was never defined). */
   --baps-table-header-bg: var(--color-mybky-mono-0, #ffffff);
+  /* Even rows under [stripedRows] (Untitled "Alternating fills"). */
+  --baps-table-row-striped: var(--color-mybky-mono-50, #f8fafb);
 }
 
 /* SAMPARK RE-POINTS THE VARIABLES, and this block is not optional.
@@ -56,6 +58,9 @@ baps-table {
      anyway so the value is right even where that rule does not reach — the
      whole point of this block is not to depend on which file lands last. */
   --baps-table-row-hover: var(--table-row-hover, #f3f2f2);
+  /* _table-sampark.scss stripes with !important from --table-row-striped
+     (light and dark); re-pointed so no MyBKY value reaches Sampark. */
+  --baps-table-row-striped: var(--table-row-striped, #fafafa);
   --baps-table-cell-color: var(--color-sampark-text-primary, #151414);
   --baps-table-cell-secondary: var(--color-sampark-text-secondary, #9f9c9c);
   /* 400, not 500. Sampark bolds only the LEAD cell, and it says so in its own
@@ -87,6 +92,8 @@ baps-table {
      MyBKY header row stayed white on a dark table (Grouped Projects story
      and the landing page's dark stage, measured). */
   --baps-table-header-bg: var(--color-mybky-dark-surface-card, #2b2f32);
+  /* Striped rows step up to the raised surface, as the header does. */
+  --baps-table-row-striped: var(--color-mybky-dark-surface-card, #2b2f32);
   --baps-table-row-hover: var(--color-mybky-dark-surface-hover, #3d4144);
   /* The error row keeps its meaning by hue, not by being pale: 12% of the error
      colour over the dark ground, where #fff5f5 would have been a white band. */
@@ -98,6 +105,7 @@ baps-table {
 .baps-ds-sampark .baps-dark baps-table {
   --baps-table-row-bg: var(--color-sampark-dark-surface-ground, #1d1c1b);
   --baps-table-row-hover: var(--color-sampark-dark-surface-hover, #4a4947);
+  --baps-table-row-striped: var(--table-row-striped);
   --baps-table-row-error: color-mix(in srgb, var(--color-sampark-error-80, #ea151a), transparent 88%);
   --baps-table-border: var(--color-sampark-dark-border-divider, #4a4947);
 }
@@ -135,16 +143,30 @@ baps-table .p-datatable-thead > tr > th.baps-table-column-drop-after {
   box-shadow: inset calc(var(--space-0-5) * -1) 0 0 var(--p-primary-color);
 }
 
-/* Body. NO zebra striping — every row is the card surface, matching
-   baps-tree-table. PrimeNG offers .p-datatable-striped and it is deliberately
-   unused, so adding stripes later is a change, not a fix. */
+/* Body. No zebra striping by default — every row is the card surface,
+   matching baps-tree-table. [stripedRows] opts in (Untitled "Alternating
+   fills", 2026-12-26); before that the input set PrimeNG's class and the row
+   rule below painted over it in MyBKY. :where() holds the stripe at the
+   hover rule's weight; hover comes later, so it still wins. */
 baps-table .p-datatable-tbody > tr {
   background: var(--baps-table-row-bg);
+}
+
+baps-table :where(.p-datatable-striped) .p-datatable-tbody > tr:nth-child(even) {
+  background: var(--baps-table-row-striped);
 }
 
 baps-table .p-datatable-tbody > tr > td {
   padding: var(--baps-table-cell-py) var(--baps-table-cell-px);
   border-color: var(--baps-table-border);
+}
+
+/* Divider lines (Untitled "Divider lines"): [showGridlines], React
+   showGridlines. PrimeNG's theme already rules every cell in Angular; this
+   restates the column hairline in the brand border colour so the React
+   markup, which has no PrimeNG theme, draws it too. */
+baps-table .p-datatable-gridlines :is(.p-datatable-thead > tr > th, .p-datatable-tbody > tr > td) + :is(th, td) {
+  border-inline-start: 1px solid var(--baps-table-border);
 }
 
 baps-table .p-datatable-tbody > tr:hover,

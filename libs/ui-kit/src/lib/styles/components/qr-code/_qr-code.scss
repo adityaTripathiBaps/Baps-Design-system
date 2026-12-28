@@ -1,0 +1,146 @@
+/* baps-qr-code — QR modules inside Untitled UI's corner frame.
+ *
+ * Untitled UI "QR code" geometry:
+ *   md  96px code, 8px padding  (112px box)
+ *   lg  128px code, 12px padding (152px box)
+ *   Corner handles 12px, 2px border on two sides, 4px outer radius.
+ *   Gradient scan: the bottom half, 1px brand top edge, brand at 10%, faded
+ *   by a radial mask (52.19% 100% at 50% 0%, opaque to clear at 95.31%).
+ *
+ * The tile stays white in dark mode on purpose: a scanner needs dark modules
+ * on a light ground, so the code never inverts. Only the frame follows the
+ * scheme.
+ */
+baps-qr-code,
+baps-qr-code:where(.baps-qr-code--md, .baps-qr-code--default) {
+  --baps-qr-code-size: calc(var(--space-12, 3rem) * 2);
+  --baps-qr-code-tile: var(--color-mybky-mono-0, #ffffff);
+  --baps-qr-code-module: var(--color-mybky-mono-900, #181b1d);
+  --baps-qr-code-frame: var(--color-mybky-primary-default, #5f78b8);
+  --baps-qr-code-scan: var(--color-mybky-blue-alpha10, rgba(95, 120, 184, 0.1));
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--space-2, 0.5rem);
+  overflow: hidden;
+  background: var(--baps-qr-code-tile);
+  line-height: 0;
+  /* High-contrast themes must not invert the code: scanners need dark on light. */
+  forced-color-adjust: none;
+}
+
+baps-qr-code.baps-qr-code--lg {
+  --baps-qr-code-size: calc(var(--space-16, 4rem) * 2);
+  padding: var(--space-3, 0.75rem);
+}
+
+baps-qr-code.baps-qr-code--primary {
+  --baps-qr-code-module: var(--color-mybky-primary-active, #384871);
+}
+
+baps-qr-code .baps-qr-code__svg {
+  display: block;
+  width: var(--baps-qr-code-size);
+  height: var(--baps-qr-code-size);
+}
+
+baps-qr-code .baps-qr-code__modules {
+  fill: var(--baps-qr-code-module);
+}
+
+/* Centre logo: a white tile a fifth of the code wide. Empty = not drawn. */
+baps-qr-code .baps-qr-code__logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(var(--baps-qr-code-size) / 5);
+  height: calc(var(--baps-qr-code-size) / 5);
+  padding: var(--space-0-5, 0.125rem);
+  background: var(--baps-qr-code-tile);
+  transform: translate(-50%, -50%);
+}
+baps-qr-code .baps-qr-code__logo:empty {
+  display: none;
+}
+baps-qr-code .baps-qr-code__logo > img,
+baps-qr-code .baps-qr-code__logo > svg,
+baps-qr-code .baps-qr-code__logo > baps-icon {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+baps-qr-code .baps-qr-code__scan {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  border-top: 1px solid var(--baps-qr-code-frame);
+  background: var(--baps-qr-code-scan);
+  mask-image: radial-gradient(52.19% 100% at 50% 0%, black 0%, transparent 95.31%);
+  pointer-events: none;
+}
+
+baps-qr-code .baps-qr-code__handle {
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--space-3, 0.75rem);
+  height: var(--space-3, 0.75rem);
+  border-color: var(--baps-qr-code-frame);
+  border-style: solid;
+  border-width: 0;
+}
+baps-qr-code .baps-qr-code__handle--tl {
+  top: 0;
+  left: 0;
+  border-top-width: var(--border-width-2, 2px);
+  border-left-width: var(--border-width-2, 2px);
+  border-top-left-radius: var(--space-1, 0.25rem);
+}
+baps-qr-code .baps-qr-code__handle--tr {
+  top: 0;
+  right: 0;
+  border-top-width: var(--border-width-2, 2px);
+  border-right-width: var(--border-width-2, 2px);
+  border-top-right-radius: var(--space-1, 0.25rem);
+}
+baps-qr-code .baps-qr-code__handle--br {
+  right: 0;
+  bottom: 0;
+  border-right-width: var(--border-width-2, 2px);
+  border-bottom-width: var(--border-width-2, 2px);
+  border-bottom-right-radius: var(--space-1, 0.25rem);
+}
+baps-qr-code .baps-qr-code__handle--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: var(--border-width-2, 2px);
+  border-left-width: var(--border-width-2, 2px);
+  border-bottom-left-radius: var(--space-1, 0.25rem);
+}
+
+/* ── Sampark ── */
+:is(baps-qr-code.baps-sampark, .baps-ds-sampark baps-qr-code) {
+  --baps-qr-code-tile: var(--color-sampark-mono-0, #ffffff);
+  --baps-qr-code-module: var(--color-sampark-mono-100, #151414);
+  --baps-qr-code-frame: var(--color-sampark-primary-80, #b44141);
+  --baps-qr-code-scan: var(--color-sampark-primary-alpha10, rgba(135, 48, 48, 0.1));
+}
+:is(baps-qr-code.baps-sampark, .baps-ds-sampark baps-qr-code).baps-qr-code--primary {
+  --baps-qr-code-module: var(--color-sampark-primary-100, #873030);
+}
+
+/* ── Dark: the frame follows the scheme; the tile and modules do not. ── */
+.baps-dark baps-qr-code {
+  --baps-qr-code-frame: var(--color-mybky-dark-primary-default, #9fadd9);
+}
+.baps-dark :is(baps-qr-code.baps-sampark, .baps-ds-sampark baps-qr-code) {
+  --baps-qr-code-frame: var(--color-sampark-dark-primary-default, #d48787);
+}

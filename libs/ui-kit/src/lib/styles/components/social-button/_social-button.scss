@@ -1,0 +1,133 @@
+/* baps-social-button — "Sign in with …" for a third-party account.
+ *
+ * Untitled UI "Social button" (zXcpCj6tGToI8RVYKsSZll, node 1256:130788),
+ * matched value for value (size lg, the default): 44px tall, 10px / 16px padding, 12px gap, 8px
+ * radius, 24px logo, Inter 16/24 semibold, shadow xs, 4px gray-100 focus ring.
+ *
+ * Token exception (BRAIN.md → "Social button"): the colours below are not BAPS
+ * tokens and must not become them. Brand fills are each provider's own
+ * (Facebook #1877F2, Twitter #1DA1F2, Dribbble #EA4C89, Apple and Figma black);
+ * a sign-in button that wears the host app's colours breaks the provider's
+ * rules. The white "chrome" (border, text, hover, ring) is Untitled's gray
+ * ramp, as the user asked for an exact match (2026-12-25). Neither changes
+ * with the BAPS brand or with dark mode, because the provider buttons do not.
+ *
+ * One deliberate addition: Untitled's #F5F5F5 ring is about 1.1:1 on white,
+ * so keyboard focus also draws a 2px gray-700 outline outside the ring
+ * (WCAG 2.4.7). Pointer focus shows neither.
+ */
+baps-social-button {
+  --baps-social-fill: #ffffff;
+  --baps-social-fill-hover: #fafafa;
+  --baps-social-ink: #414651;
+  --baps-social-border: #d5d7da;
+
+  display: inline-flex;
+}
+
+baps-social-button .baps-social-button__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  /* Figma strokes sit inside the 44px box; CSS borders add to it. */
+  padding: 9px 15px;
+  border: 1px solid var(--baps-social-border);
+  border-radius: 8px;
+  background: var(--baps-social-fill);
+  box-shadow: 0 1px 2px 0 rgba(10, 13, 18, 0.05);
+  color: var(--baps-social-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+  /* href renders an <a>: no link underline. */
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 100ms linear;
+}
+baps-social-button .baps-social-button__button:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--baps-social-fill-hover);
+}
+baps-social-button .baps-social-button__button:focus-visible {
+  box-shadow:
+    0 1px 2px 0 rgba(10, 13, 18, 0.05),
+    0 0 0 4px #f5f5f5;
+  outline: 2px solid #414651;
+  outline-offset: 4px;
+}
+baps-social-button .baps-social-button__button:is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+baps-social-button .baps-social-button__logo {
+  display: inline-flex;
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+baps-social-button .baps-social-button__logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+baps-social-button.baps-social-button--icon-only .baps-social-button__button {
+  width: 44px;
+  padding: 9px;
+}
+
+/* ── size="md" — Untitled React SocialButton md (not in the free Figma file,
+   which draws lg only): 40px, 14px / 10px padding, 8px gap, 14/20
+   semibold, 16px logo; icon-only 12px padding, so 40px square. Borders sit
+   inside, as above. ── */
+baps-social-button.baps-social-button--md .baps-social-button__button {
+  gap: var(--space-2, 0.5rem);
+  min-height: var(--space-10, 2.5rem);
+  padding: calc(var(--space-2-5, 0.625rem) - 1px) calc(var(--space-3-5, 0.875rem) - 1px);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: 1.25rem;
+}
+baps-social-button.baps-social-button--md .baps-social-button__logo {
+  width: var(--space-4, 1rem);
+  height: var(--space-4, 1rem);
+}
+baps-social-button.baps-social-button--md.baps-social-button--icon-only .baps-social-button__button {
+  width: var(--space-10, 2.5rem);
+  padding: calc(var(--space-3, 0.75rem) - 1px);
+}
+
+/* ── Theme brand: the provider's fill, no border. Google is the exception:
+   its brand button is white, so it keeps the white chrome. ── */
+baps-social-button.baps-social-button--brand:not(.baps-social-button--google) .baps-social-button__button {
+  border-color: transparent;
+  color: #ffffff;
+}
+baps-social-button.baps-social-button--brand.baps-social-button--facebook {
+  --baps-social-fill: #1877f2;
+  --baps-social-fill-hover: #0c63d4;
+}
+baps-social-button.baps-social-button--brand.baps-social-button--twitter {
+  --baps-social-fill: #1da1f2;
+  --baps-social-fill-hover: #0c8bd9;
+}
+baps-social-button.baps-social-button--brand.baps-social-button--dribbble {
+  --baps-social-fill: #ea4c89;
+  --baps-social-fill-hover: #e62872;
+}
+baps-social-button.baps-social-button--brand:is(.baps-social-button--apple, .baps-social-button--figma) {
+  --baps-social-fill: #000000;
+  --baps-social-fill-hover: #000000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  baps-social-button .baps-social-button__button {
+    transition: none;
+  }
+}

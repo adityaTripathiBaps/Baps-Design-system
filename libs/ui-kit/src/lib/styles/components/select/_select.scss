@@ -990,13 +990,23 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
 }
 
 /* Check icon on the selected row (single select, [checkmark]="true").
-   The blank icon is PrimeNG's spacer on unselected rows — same box keeps
-   labels column-aligned. */
+   Untitled UI "_Select menu item" Check=True (zXcpCj6tGToI8RVYKsSZll
+   1096:3407): a 20px check at the END of the row, 8px from the content.
+   PrimeNG renders it before the label, so order moves it. The blank icon is
+   PrimeNG's spacer on unselected rows. */
+.p-select-option:has(> .p-select-option-check-icon, > .p-select-option-blank-icon) {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--space-2, 0.5rem) !important;
+}
+
 .p-select-option .p-select-option-check-icon,
 .p-select-option .p-select-option-blank-icon {
+  order: 1 !important;
+  margin-inline-start: auto !important;
   color: var(--select-option-selected-text) !important;
-  width: 0.875rem !important;
-  height: 0.875rem !important;
+  width: var(--space-5, 1.25rem) !important;
+  height: var(--space-5, 1.25rem) !important;
   flex-shrink: 0 !important;
 }
 
@@ -1309,22 +1319,26 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
    keeps the panel quiet; WebKit + Firefox syntaxes both needed.
    ══════════════════════════════════════════════════════════════════════ */
 
+/* MyBKY twin of the Sampark rule (_select-sampark.scss §12): the border
+   token for the thumb, so it follows the brand and the dark alias tier. */
 .p-select-overlay .p-select-list-container,
 .p-multiselect-overlay .p-multiselect-list-container,
 .p-autocomplete-overlay .p-autocomplete-list-container {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-mybky-mono-300, #e4ecf1) transparent;
+  scrollbar-color: var(--color-mybky-border-default, #e4ecf1) transparent;
 }
 
 .p-select-overlay .p-select-list-container::-webkit-scrollbar,
-.p-multiselect-overlay .p-multiselect-list-container::-webkit-scrollbar {
-  width: 6px;
+.p-multiselect-overlay .p-multiselect-list-container::-webkit-scrollbar,
+.p-autocomplete-overlay .p-autocomplete-list-container::-webkit-scrollbar {
+  width: var(--space-1-5, 0.375rem);
 }
 
 .p-select-overlay .p-select-list-container::-webkit-scrollbar-thumb,
-.p-multiselect-overlay .p-multiselect-list-container::-webkit-scrollbar-thumb {
-  background: var(--color-mybky-mono-300, #e4ecf1);
-  border-radius: 99px;
+.p-multiselect-overlay .p-multiselect-list-container::-webkit-scrollbar-thumb,
+.p-autocomplete-overlay .p-autocomplete-list-container::-webkit-scrollbar-thumb {
+  background: var(--color-mybky-border-default, #e4ecf1);
+  border-radius: var(--radius-mybky-pill, 99px);
 }
 
 /* Loading spinner. React has no PrimeNG runtime CSS, so p-icon-spin has no
@@ -1343,4 +1357,19 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
   :is(baps-select, .baps-select) .p-select-loading-icon.p-icon-spin {
     animation: none;
   }
+}
+
+/* ── Panel footer row (Untitled select and multi-select footer) ───────────
+   For a pTemplate="footer" (React: footer) that holds actions, such as
+   Reset and Select all: a hairline above the list, 12px padding, the
+   actions at both ends. PrimeNG renders the footer template bare, so the
+   row is this class on the consumer's own element. Shared by baps-select
+   and baps-multi-select; --input-border-default follows the brand scope. */
+.baps-select-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-top: 1px solid var(--input-border-default);
 }

@@ -1,0 +1,684 @@
+/* baps-calendar — application calendar: month, week and day views.
+ *
+ * Untitled UI "Calendar" geometry (untitledui.com/react/components/calendars):
+ *   Frame: 1px ring, 12px radius, xs shadow, white surface.
+ *   Header: 20px 24px, 16px gap, wraps; date tile 64x? (month 12px semibold
+ *   over day 18px bold, 1px ring, 8px radius); title 18px semibold, range
+ *   14px regular; actions are button groups and the primary button.
+ *   Month: weekday row 8px padding, 12px semibold; cells 128px min, 8px
+ *   padding, 1px hairlines; date 12px semibold in a 24px circle, today
+ *   filled; event pills 12px medium, 4px 6px, 6px radius, 2px apart, dot 6px.
+ *   Week / day: 72px time gutter, 64px hour rows, 12px hour labels; blocks
+ *   12px, 6px radius, 4px 8px padding; current-time line 1px with 8px knob.
+ *   Under 640px of the calendar's own width: month pills become dots and the
+ *   selected day lists below; the week grid becomes the list.
+ *
+ * Colours: BAPS tokens only. `brand` = brand primary ramp, `gray` = brand
+ * mono, slate / clay / indigo / sage = the BAPS accent ramps (Untitled's
+ * blue / pink / purple / green have no BAPS equivalent). Light pills: 50 fill,
+ * 200 ring, 700 ink (7.1:1 or better); dark: 900 fill, 700 ring, 100 ink.
+ *
+ * No token: 128px cell (space-16 x2), 64px hour row (space-16), 72px gutter
+ * (space-16 + space-2), 12px radius (radius-md + space-1), 640px container
+ * breakpoint (a container query cannot read a custom property).
+ */
+@use '../button/button';
+@use '../button-group/button-group';
+@use '../icon/icon';
+
+baps-calendar {
+  --baps-calendar-surface: var(--color-mybky-surface-card, #ffffff);
+  --baps-calendar-subtle: var(--color-mybky-surface-ground, #f8fafb);
+  --baps-calendar-line: var(--color-mybky-border-default, #e4ecf1);
+  --baps-calendar-text: var(--color-mybky-text-primary, #181b1d);
+  --baps-calendar-text-2: var(--color-mybky-text-secondary, #2b2f32);
+  --baps-calendar-muted: var(--color-mybky-text-muted, #6f777d);
+  --baps-calendar-accent: var(--color-mybky-primary-hover, #4c6095);
+  --baps-calendar-on-accent: var(--color-mybky-text-inverse, #ffffff);
+  --baps-calendar-focus: var(--color-mybky-primary-default, #5f78b8);
+  --baps-calendar-now: var(--color-mybky-primary-default, #5f78b8);
+  --baps-calendar-radius: calc(var(--radius-mybky-md, 0.5rem) + var(--space-1, 0.25rem));
+  --baps-calendar-shadow: var(--shadow-mybky-xs);
+  --baps-calendar-font: var(--font-family-mybky, 'Inter Variable', 'Inter', sans-serif);
+  --baps-calendar-brand-fill: var(--color-mybky-blue-50, #eef0f8);
+  --baps-calendar-brand-ring: var(--color-mybky-blue-200, #bdc6e4);
+  --baps-calendar-brand-ink: var(--color-mybky-blue-800, #384871);
+  --baps-calendar-brand-dot: var(--color-mybky-blue-600, #5f78b8);
+  --baps-calendar-gray-fill: var(--color-mybky-mono-50, #f8fafb);
+  --baps-calendar-gray-ring: var(--color-mybky-mono-300, #e4ecf1);
+  --baps-calendar-gray-ink: var(--color-mybky-mono-800, #2b2f32);
+  --baps-calendar-gray-dot: var(--color-mybky-mono-500, #6f777d);
+
+  display: block;
+  container-type: inline-size;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--baps-calendar-line);
+  border-radius: var(--baps-calendar-radius);
+  background: var(--baps-calendar-surface);
+  box-shadow: var(--baps-calendar-shadow);
+  color: var(--baps-calendar-text);
+  font-family: var(--baps-calendar-font);
+}
+
+:is(baps-calendar.baps-sampark, .baps-ds-sampark baps-calendar) {
+  --baps-calendar-surface: var(--color-sampark-surface-card, #ffffff);
+  --baps-calendar-subtle: var(--color-sampark-surface-ground, #f3f2f2);
+  --baps-calendar-line: var(--color-sampark-border-default, #e1e0e0);
+  --baps-calendar-text: var(--color-sampark-text-primary, #151414);
+  --baps-calendar-text-2: var(--color-sampark-text-secondary, #595656);
+  /* Sampark text-muted is 2.72:1 on white; secondary carries the quiet text. */
+  --baps-calendar-muted: var(--color-sampark-text-secondary, #595656);
+  --baps-calendar-accent: var(--color-sampark-primary-hover, #b44141);
+  --baps-calendar-on-accent: var(--color-sampark-text-inverse, #ffffff);
+  --baps-calendar-focus: var(--color-sampark-primary-default, #c96868);
+  --baps-calendar-now: var(--color-sampark-primary-default, #c96868);
+  --baps-calendar-radius: calc(var(--radius-sampark-md, 0.5rem) + var(--space-1, 0.25rem));
+  --baps-calendar-shadow: var(--shadow-sampark-xs);
+  --baps-calendar-font: var(--font-family-sampark, 'Inter', 'Roboto', sans-serif);
+  --baps-calendar-brand-fill: var(--color-sampark-primary-0, #fbf4f4);
+  --baps-calendar-brand-ring: var(--color-sampark-primary-20, #e9c3c3);
+  --baps-calendar-brand-ink: var(--color-sampark-primary-100, #873030);
+  --baps-calendar-brand-dot: var(--color-sampark-primary-60, #c96868);
+  --baps-calendar-gray-fill: var(--color-sampark-mono-10, #f8f7f7);
+  --baps-calendar-gray-ring: var(--color-sampark-mono-borders, #e1e0e0);
+  --baps-calendar-gray-ink: var(--color-sampark-mono-80, #595656);
+  --baps-calendar-gray-dot: var(--color-sampark-mono-60, #9f9c9c);
+}
+
+.baps-dark baps-calendar {
+  --baps-calendar-accent: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-calendar-on-accent: var(--color-mybky-dark-text-inverse, #181b1d);
+  --baps-calendar-focus: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-calendar-now: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-calendar-brand-fill: var(--color-mybky-blue-900, #252f4a);
+  --baps-calendar-brand-ring: var(--color-mybky-blue-700, #4c6095);
+  --baps-calendar-brand-ink: var(--color-mybky-blue-100, #d5dbee);
+  --baps-calendar-brand-dot: var(--color-mybky-blue-400, #9fadd9);
+  --baps-calendar-gray-fill: var(--color-mybky-dark-surface-hover, #3d4144);
+  --baps-calendar-gray-ring: var(--color-mybky-dark-border-control, #6f777d);
+  --baps-calendar-gray-ink: var(--color-mybky-dark-text-primary, #f8fafb);
+  --baps-calendar-gray-dot: var(--color-mybky-dark-text-muted, #b6b6af);
+}
+
+.baps-dark :is(baps-calendar.baps-sampark, .baps-ds-sampark baps-calendar) {
+  --baps-calendar-accent: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-calendar-on-accent: var(--color-sampark-dark-text-inverse, #1d1c1b);
+  --baps-calendar-focus: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-calendar-now: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-calendar-muted: var(--color-sampark-dark-text-muted, #b7b6b3);
+  --baps-calendar-brand-fill: var(--color-sampark-dark-surface-card, #2c2c2a);
+  --baps-calendar-brand-ring: var(--color-sampark-primary-40, #d48787);
+  --baps-calendar-brand-ink: var(--color-sampark-primary-20, #e9c3c3);
+  --baps-calendar-brand-dot: var(--color-sampark-primary-40, #d48787);
+  --baps-calendar-gray-fill: var(--color-sampark-dark-surface-hover, #4a4947);
+  --baps-calendar-gray-ring: var(--color-sampark-dark-border-control, #94928f);
+  --baps-calendar-gray-ink: var(--color-sampark-dark-text-primary, #f8f7f7);
+  --baps-calendar-gray-dot: var(--color-sampark-dark-text-muted, #b7b6b3);
+}
+
+/* Event colours. One class per colour sets the four slots every pill reads. */
+baps-calendar .baps-calendar--brand {
+  --baps-calendar-fill: var(--baps-calendar-brand-fill);
+  --baps-calendar-ring: var(--baps-calendar-brand-ring);
+  --baps-calendar-ink: var(--baps-calendar-brand-ink);
+  --baps-calendar-dot: var(--baps-calendar-brand-dot);
+}
+
+baps-calendar .baps-calendar--gray {
+  --baps-calendar-fill: var(--baps-calendar-gray-fill);
+  --baps-calendar-ring: var(--baps-calendar-gray-ring);
+  --baps-calendar-ink: var(--baps-calendar-gray-ink);
+  --baps-calendar-dot: var(--baps-calendar-gray-dot);
+}
+
+baps-calendar .baps-calendar--slate {
+  --baps-calendar-fill: var(--color-accent-slate-50, #edf1f2);
+  --baps-calendar-ring: var(--color-accent-slate-200, #b7c5cb);
+  --baps-calendar-ink: var(--color-accent-slate-700, #193d4b);
+  --baps-calendar-dot: var(--color-accent-slate-500, #4c6e7d);
+}
+
+baps-calendar .baps-calendar--clay {
+  --baps-calendar-fill: var(--color-accent-clay-50, #f7f1ef);
+  --baps-calendar-ring: var(--color-accent-clay-200, #dfc6bf);
+  --baps-calendar-ink: var(--color-accent-clay-700, #7e3f2d);
+  --baps-calendar-dot: var(--color-accent-clay-500, #ae715f);
+}
+
+baps-calendar .baps-calendar--indigo {
+  --baps-calendar-fill: var(--color-accent-indigo-50, #eff0f4);
+  --baps-calendar-ring: var(--color-accent-indigo-200, #c0c3d1);
+  --baps-calendar-ink: var(--color-accent-indigo-700, #30385c);
+  --baps-calendar-dot: var(--color-accent-indigo-500, #61698d);
+}
+
+baps-calendar .baps-calendar--sage {
+  --baps-calendar-fill: var(--color-accent-sage-50, #f0f3f1);
+  --baps-calendar-ring: var(--color-accent-sage-200, #c4cfc8);
+  --baps-calendar-ink: var(--color-accent-sage-700, #3b5543);
+  --baps-calendar-dot: var(--color-accent-sage-500, #6d8675);
+}
+
+.baps-dark baps-calendar .baps-calendar--slate {
+  --baps-calendar-fill: var(--color-accent-slate-900, #0e2129);
+  --baps-calendar-ring: var(--color-accent-slate-700, #193d4b);
+  --baps-calendar-ink: var(--color-accent-slate-100, #d7dee2);
+  --baps-calendar-dot: var(--color-accent-slate-400, #79929d);
+}
+
+.baps-dark baps-calendar .baps-calendar--clay {
+  --baps-calendar-fill: var(--color-accent-clay-900, #452319);
+  --baps-calendar-ring: var(--color-accent-clay-700, #7e3f2d);
+  --baps-calendar-ink: var(--color-accent-clay-100, #eddfdb);
+  --baps-calendar-dot: var(--color-accent-clay-400, #c29487);
+}
+
+.baps-dark baps-calendar .baps-calendar--indigo {
+  --baps-calendar-fill: var(--color-accent-indigo-900, #1a1f32);
+  --baps-calendar-ring: var(--color-accent-indigo-700, #30385c);
+  --baps-calendar-ink: var(--color-accent-indigo-100, #dcdde5);
+  --baps-calendar-dot: var(--color-accent-indigo-400, #898fa9);
+}
+
+.baps-dark baps-calendar .baps-calendar--sage {
+  --baps-calendar-fill: var(--color-accent-sage-900, #202f25);
+  --baps-calendar-ring: var(--color-accent-sage-700, #3b5543);
+  --baps-calendar-ink: var(--color-accent-sage-100, #dee4e0);
+  --baps-calendar-dot: var(--color-accent-sage-400, #91a497);
+}
+
+/* ---------------------------------------------------------------- header */
+
+baps-calendar .baps-calendar__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4, 1rem);
+  padding: var(--space-5, 1.25rem) var(--space-6, 1.5rem);
+  border-bottom: 1px solid var(--baps-calendar-line);
+}
+
+baps-calendar .baps-calendar__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+  min-width: 0;
+}
+
+baps-calendar .baps-calendar__tile {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  width: var(--space-16, 4rem);
+  border: 1px solid var(--baps-calendar-line);
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  text-align: center;
+}
+
+baps-calendar .baps-calendar__tile-month {
+  align-self: stretch;
+  padding: var(--space-1, 0.25rem) 0;
+  background: var(--baps-calendar-subtle);
+  color: var(--baps-calendar-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+baps-calendar .baps-calendar__tile-day {
+  padding: var(--space-0-5, 0.125rem) 0 var(--space-1, 0.25rem);
+  color: var(--baps-calendar-accent);
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: var(--font-weight-bold, 700);
+}
+
+baps-calendar .baps-calendar__titles {
+  min-width: 0;
+}
+
+baps-calendar .baps-calendar__title {
+  margin: 0;
+  color: var(--baps-calendar-text);
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-normal, 1.5);
+}
+
+baps-calendar .baps-calendar__range {
+  margin: 0;
+  color: var(--baps-calendar-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--font-line-height-normal, 1.5);
+}
+
+baps-calendar .baps-calendar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+}
+
+/* ---------------------------------------------------------------- shared */
+
+baps-calendar .baps-calendar__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+baps-calendar :is(.baps-calendar__event, .baps-calendar__block, .baps-calendar__more, .baps-calendar__agenda-item) {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+baps-calendar :is(.baps-calendar__event, .baps-calendar__block, .baps-calendar__more, .baps-calendar__agenda-item, .baps-calendar__cell):focus-visible {
+  outline: 2px solid var(--baps-calendar-focus);
+  outline-offset: -2px;
+}
+
+baps-calendar .baps-calendar__event {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1, 0.25rem);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-1, 0.25rem) var(--space-1-5, 0.375rem);
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  background: var(--baps-calendar-fill);
+  box-shadow: inset 0 0 0 1px var(--baps-calendar-ring);
+  color: var(--baps-calendar-ink);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--font-line-height-normal, 1.5);
+}
+
+/* Multi-day: the pill runs to the cell edge on the side it continues. */
+baps-calendar .baps-calendar__event--start {
+  margin-right: calc(var(--space-2, 0.5rem) * -1 - 1px);
+  width: calc(100% + var(--space-2, 0.5rem) + 1px);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+baps-calendar .baps-calendar__event--end {
+  margin-left: calc(var(--space-2, 0.5rem) * -1);
+  width: calc(100% + var(--space-2, 0.5rem));
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+baps-calendar .baps-calendar__event--middle {
+  margin: 0 calc(var(--space-2, 0.5rem) * -1 - 1px) 0 calc(var(--space-2, 0.5rem) * -1);
+  width: calc(100% + var(--space-2, 0.5rem) * 2 + 1px);
+  border-radius: 0;
+}
+
+baps-calendar :is(.baps-calendar__event-dot, .baps-calendar__dot) {
+  flex: none;
+  width: var(--space-1-5, 0.375rem);
+  height: var(--space-1-5, 0.375rem);
+  border-radius: 50%;
+  background: var(--baps-calendar-dot);
+}
+
+baps-calendar .baps-calendar__event-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+baps-calendar .baps-calendar__event-time {
+  flex: none;
+  font-weight: var(--font-weight-regular, 400);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- month */
+
+baps-calendar .baps-calendar__weekdays,
+baps-calendar .baps-calendar__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+baps-calendar .baps-calendar__weekday {
+  padding: var(--space-2, 0.5rem);
+  border-bottom: 1px solid var(--baps-calendar-line);
+  background: var(--baps-calendar-subtle);
+  color: var(--baps-calendar-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+  text-align: center;
+}
+
+baps-calendar .baps-calendar__weekday abbr {
+  text-decoration: none;
+}
+
+baps-calendar .baps-calendar__cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 0.25rem);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: calc(var(--space-16, 4rem) * 2);
+  padding: var(--space-2, 0.5rem);
+  border-right: 1px solid var(--baps-calendar-line);
+  border-bottom: 1px solid var(--baps-calendar-line);
+  cursor: default;
+}
+
+baps-calendar .baps-calendar__cell:nth-child(7n) {
+  border-right: 0;
+}
+
+baps-calendar .baps-calendar__week:last-child .baps-calendar__cell {
+  border-bottom: 0;
+}
+
+baps-calendar .baps-calendar__cell--outside {
+  background: var(--baps-calendar-subtle);
+}
+
+baps-calendar .baps-calendar__date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6, 1.5rem);
+  height: var(--space-6, 1.5rem);
+  border-radius: 50%;
+  color: var(--baps-calendar-text-2);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+baps-calendar .baps-calendar__cell--outside .baps-calendar__date {
+  color: var(--baps-calendar-muted);
+}
+
+baps-calendar .baps-calendar__cell--today .baps-calendar__date {
+  background: var(--baps-calendar-accent);
+  color: var(--baps-calendar-on-accent);
+}
+
+baps-calendar .baps-calendar__events {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5, 0.125rem);
+  min-width: 0;
+}
+
+baps-calendar .baps-calendar__more {
+  align-self: flex-start;
+  padding: var(--space-0-5, 0.125rem) var(--space-1-5, 0.375rem);
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  background: transparent;
+  color: var(--baps-calendar-text-2);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+baps-calendar .baps-calendar__more:hover {
+  background: var(--baps-calendar-subtle);
+}
+
+baps-calendar .baps-calendar__dots {
+  display: none;
+  gap: var(--space-0-5, 0.125rem);
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------- week / day */
+
+baps-calendar .baps-calendar__columns,
+baps-calendar .baps-calendar__all-day,
+baps-calendar .baps-calendar__grid {
+  display: grid;
+  grid-template-columns: calc(var(--space-16, 4rem) + var(--space-2, 0.5rem)) repeat(7, minmax(0, 1fr));
+}
+
+baps-calendar .baps-calendar__timeline--day :is(.baps-calendar__columns, .baps-calendar__all-day, .baps-calendar__grid) {
+  grid-template-columns: calc(var(--space-16, 4rem) + var(--space-2, 0.5rem)) minmax(0, 1fr);
+}
+
+baps-calendar .baps-calendar__columns {
+  border-bottom: 1px solid var(--baps-calendar-line);
+}
+
+baps-calendar .baps-calendar__gutter {
+  box-sizing: border-box;
+  padding: var(--space-2, 0.5rem);
+  border-right: 1px solid var(--baps-calendar-line);
+  color: var(--baps-calendar-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  text-align: right;
+}
+
+baps-calendar .baps-calendar__column-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5, 0.375rem);
+  padding: var(--space-3, 0.75rem) var(--space-2, 0.5rem);
+  border-right: 1px solid var(--baps-calendar-line);
+  color: var(--baps-calendar-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+baps-calendar .baps-calendar__column-head:last-child,
+baps-calendar .baps-calendar__all-day-cell:last-child,
+baps-calendar .baps-calendar__day-column:last-child {
+  border-right: 0;
+}
+
+baps-calendar .baps-calendar__column-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6, 1.5rem);
+  height: var(--space-6, 1.5rem);
+  border-radius: 50%;
+  color: var(--baps-calendar-text);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+baps-calendar .baps-calendar__column-head--today .baps-calendar__column-date {
+  background: var(--baps-calendar-accent);
+  color: var(--baps-calendar-on-accent);
+}
+
+baps-calendar .baps-calendar__all-day {
+  border-bottom: 1px solid var(--baps-calendar-line);
+}
+
+baps-calendar .baps-calendar__all-day-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5, 0.125rem);
+  min-width: 0;
+  padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
+  border-right: 1px solid var(--baps-calendar-line);
+}
+
+baps-calendar .baps-calendar__scroller {
+  max-height: calc(var(--space-16, 4rem) * 9);
+  overflow-y: auto;
+}
+
+baps-calendar .baps-calendar__grid {
+  /* One 64px row per hour. */
+  height: calc(var(--space-16, 4rem) * var(--baps-calendar-hours, 16));
+}
+
+baps-calendar .baps-calendar__hours {
+  display: grid;
+  grid-template-rows: repeat(var(--baps-calendar-hours, 16), 1fr);
+  border-right: 1px solid var(--baps-calendar-line);
+}
+
+baps-calendar .baps-calendar__hour {
+  padding: 0 var(--space-2, 0.5rem);
+  color: var(--baps-calendar-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  line-height: 1;
+  text-align: right;
+  transform: translateY(-50%);
+}
+
+baps-calendar .baps-calendar__hour:first-child {
+  transform: none;
+}
+
+baps-calendar .baps-calendar__day-column {
+  position: relative;
+  border-right: 1px solid var(--baps-calendar-line);
+  /* Hour hairlines, without one element per hour. */
+  background-image: linear-gradient(to bottom, var(--baps-calendar-line) 1px, transparent 1px);
+  background-size: 100% calc(100% / var(--baps-calendar-hours, 16));
+}
+
+baps-calendar .baps-calendar__block {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5, 0.125rem);
+  overflow: hidden;
+  padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
+  border: 2px solid var(--baps-calendar-surface);
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  background: var(--baps-calendar-fill);
+  box-shadow: inset 0 0 0 1px var(--baps-calendar-ring);
+  color: var(--baps-calendar-ink);
+  font-size: var(--font-size-xs, 0.75rem);
+  line-height: var(--font-line-height-snug, 1.3);
+}
+
+baps-calendar .baps-calendar__block-title {
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold, 600);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+baps-calendar .baps-calendar__block-time {
+  font-variant-numeric: tabular-nums;
+}
+
+baps-calendar .baps-calendar__now {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: 0;
+  border-top: 1px solid var(--baps-calendar-now);
+  pointer-events: none;
+}
+
+baps-calendar .baps-calendar__now::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-1, 0.25rem) * -1 - 0.5px);
+  left: calc(var(--space-1, 0.25rem) * -1);
+  width: var(--space-2, 0.5rem);
+  height: var(--space-2, 0.5rem);
+  border-radius: 50%;
+  background: var(--baps-calendar-now);
+}
+
+/* ---------------------------------------------------------------- list (narrow) */
+
+baps-calendar .baps-calendar__agenda {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+  padding: var(--space-4, 1rem);
+  border-top: 1px solid var(--baps-calendar-line);
+}
+
+baps-calendar .baps-calendar__agenda-date {
+  margin: 0 0 var(--space-2, 0.5rem);
+  color: var(--baps-calendar-text-2);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+baps-calendar .baps-calendar__agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 0.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+baps-calendar .baps-calendar__agenda-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  width: 100%;
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  background: var(--baps-calendar-fill);
+  box-shadow: inset 0 0 0 1px var(--baps-calendar-ring);
+  color: var(--baps-calendar-ink);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+baps-calendar .baps-calendar__agenda-empty {
+  margin: 0;
+  color: var(--baps-calendar-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+@container (max-width: 639px) {
+  baps-calendar .baps-calendar__header {
+    padding: var(--space-4, 1rem);
+  }
+
+  baps-calendar .baps-calendar__cell {
+    align-items: center;
+    min-height: var(--space-12, 3rem);
+    padding: var(--space-1, 0.25rem);
+  }
+
+  baps-calendar .baps-calendar__events {
+    display: none;
+  }
+
+  baps-calendar .baps-calendar__dots {
+    display: flex;
+  }
+
+  baps-calendar .baps-calendar__cell[aria-selected='true']:not(.baps-calendar__cell--today) .baps-calendar__date {
+    box-shadow: inset 0 0 0 1px var(--baps-calendar-accent);
+  }
+
+  baps-calendar.baps-calendar--week .baps-calendar__timeline {
+    display: none;
+  }
+
+  baps-calendar .baps-calendar__agenda {
+    display: flex;
+  }
+}
+
+@media (forced-colors: active) {
+  baps-calendar :is(.baps-calendar__event, .baps-calendar__block, .baps-calendar__agenda-item) {
+    border: 1px solid ButtonText;
+  }
+}

@@ -1,0 +1,87 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as FilterBarStories from './filter-bar.stories';
+import { filterBarSnippets } from './filter-bar.snippets';
+
+<Meta of={FilterBarStories} />
+
+<PageHeader title="Filter bar" copyOf={FilterBarStories.Playground}>
+The row above a table or list that narrows it: tabs, search, dates, dropdowns and a Filters button.
+</PageHeader>
+
+<DemoCard title="Filter bar example" of={FilterBarStories.DropdownStates} snippets={filterBarSnippets.DropdownStates} hideCustom />
+
+## Overview
+
+`baps-filter-bar` lays out the controls you already use and owns the Filters dropdown. Put tabs, search or selects in `bapsFilterBarStart`, a date picker or export button in `bapsFilterBarEnd`, the dropdown body in `bapsFilterBarPanel`, and applied-filter tags in `bapsFilterBarApplied`. `baps-filter-rows` is the advanced dropdown body: Where / and rows of field, operator and value.
+
+The bar holds no filter state. Bind `appliedCount` to what is applied and reset it in `(clearAll)`.
+
+## Usage
+
+```html
+<baps-filter-bar [appliedCount]="rows.length" (clearAll)="rows = []">
+  <baps-iconfield bapsFilterBarStart>…search…</baps-iconfield>
+  <baps-filter-rows bapsFilterBarPanel [fields]="fields" [(rows)]="rows" />
+</baps-filter-bar>
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={FilterBarStories.Playground} snippets={filterBarSnippets.Playground} hideCustom />
+
+<DemoCard title="Simple" of={FilterBarStories.Simple} snippets={filterBarSnippets.Simple} hideCustom>
+
+A search field and the Filters button.
+
+</DemoCard>
+
+<DemoCard title="Tabs and search" of={FilterBarStories.TabsSearch} snippets={filterBarSnippets.TabsSearch} hideCustom>
+
+A `baps-button-group` of pressed buttons picks the view. `[filtersButton]="false"` hides the dropdown when the tabs are the only filter.
+
+</DemoCard>
+
+<DemoCard title="Tabs and date picker" of={FilterBarStories.TabsDatePicker} snippets={filterBarSnippets.TabsDatePicker} hideCustom>
+
+A range `baps-datepicker` in the end slot, before the Filters button.
+
+</DemoCard>
+
+<DemoCard title="Date filters" of={FilterBarStories.DateFilters} snippets={filterBarSnippets.DateFilters} hideCustom>
+
+Quick ranges as a button group, and a custom range.
+
+</DemoCard>
+
+<DemoCard title="Dropdown filters" of={FilterBarStories.DropdownFilters} snippets={filterBarSnippets.DropdownFilters} hideCustom>
+
+One `baps-select` per field. Give each one an `ariaLabel`, because there is no visible label. Clear all shows once any of them is set.
+
+</DemoCard>
+
+<DemoCard title="Advanced filters" of={FilterBarStories.AdvancedRows} snippets={filterBarSnippets.AdvancedRows} hideCustom>
+
+`baps-filter-rows` in the panel. A field with `options` gets a select for its value, one without gets a text, date or number input. Changing the field resets its operator and value. `maxRows` caps how many rows can be added.
+
+</DemoCard>
+
+<DemoCard title="Dropdown states" of={FilterBarStories.DropdownStates} snippets={filterBarSnippets.DropdownStates} hideCustom>
+
+Default, open, and applied. Applied shows the count on the button, Clear all, and removable tags.
+
+</DemoCard>
+
+## Accessibility
+
+- The bar is a `group` named by `ariaLabel`. Name it for what it filters, such as "Volunteer filters".
+- The Filters button is a disclosure: it carries `aria-expanded` and `aria-controls`. Escape closes the panel and returns focus to the button. A click outside closes it too.
+- The count is hidden from screen readers. The button reads "Filters, 2 applied" instead.
+- Every filter row control is named with its row number, such as "Field, filter 2" and "Remove filter 2".
+- Tabs are toggle buttons with `aria-pressed`, through `baps-button [pressed]`.
+
+## Props
+
+<PropsTable of={FilterBarStories} />
+
+<PageNav />

@@ -1,0 +1,71 @@
+import { Meta } from '@storybook/blocks';
+import {
+  PropsTable,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
+import * as ProgressCircleStories from './progress-circle.stories';
+import { progressCircleSnippets } from './progress-circle.snippets';
+
+<Meta of={ProgressCircleStories} />
+
+<PageHeader title="Progress circle" copyOf={ProgressCircleStories.Playground}>
+A ring or half-ring gauge with the value in the middle.
+</PageHeader>
+
+<DemoCard title="Progress circle example" of={ProgressCircleStories.Example} snippets={progressCircleSnippets.Example} hideCustom />
+
+## Overview
+
+Use it on a dashboard or a summary card to show how far a goal has got: registrations against a target, seva hours logged, a profile filled in. For progress inside a form or a list row, a progress bar takes less room.
+
+## Usage
+
+```html
+<baps-progress-circle [value]="72" label="Registrations" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={ProgressCircleStories.Playground} snippets={progressCircleSnippets.Playground} />
+
+<DemoCard title="Sizes" of={ProgressCircleStories.Sizes} snippets={progressCircleSnippets.Sizes}>
+
+`xxs` 64px, `xs` 160px, `sm` 200px, `md` 240px and `lg` 280px. The ring is a tenth of the box thick. At `xxs` the caption moves under the ring.
+
+</DemoCard>
+
+<DemoCard title="Half circle" of={ProgressCircleStories.HalfCircle} snippets={progressCircleSnippets.HalfCircle}>
+
+`shape="half"` draws a gauge open at the bottom. The value and caption sit along its floor.
+
+</DemoCard>
+
+<DemoCard title="Without label" of={ProgressCircleStories.WithoutLabel} snippets={progressCircleSnippets.WithoutLabel} hideCustom>
+
+Leave out `label` and only the value shows. Then set `ariaLabel`, so a screen reader knows what the number belongs to.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={ProgressCircleStories} />
+
+## When not to use
+
+| Need                                     | Use                 | Not this                     |
+| ---------------------------------------- | ------------------- | ---------------------------- |
+| Progress in a form, table row or upload  | `baps-progressbar`  | A progress circle            |
+| Work with no known end                   | `baps-spinner`      | A circle stuck at 0          |
+| Let someone set a value                  | `baps-slider`       | A progress circle            |
+
+## Accessibility
+
+- The host is `role="progressbar"` with `aria-valuemin="0"`, `aria-valuemax="100"` and `aria-valuenow`.
+- Its name is `ariaLabel`, or the `label` caption when `ariaLabel` is unset. Without either it has no name, so always set one.
+- The number and caption inside the ring are hidden from screen readers, so the value is read once, from `aria-valuenow`.
+- It takes no focus and has no interaction.
+- Colour is not the only cue: the percentage is always written inside the ring.
+
+<PageNav />

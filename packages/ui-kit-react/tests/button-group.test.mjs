@@ -21,3 +21,18 @@ test('BapsButtonGroup role can be overridden, e.g. toolbar', () => {
   const html = renderToStaticMarkup(createElement(BapsButtonGroup, { role: 'toolbar' }));
   assert.equal(html, '<div role="toolbar" class="baps-button-group"></div>');
 });
+
+test('BapsButtonGroup items carry dot, disabled and several aria-pressed', () => {
+  const html = renderToStaticMarkup(
+    createElement(
+      BapsButtonGroup,
+      { 'aria-label': 'Text formatting' },
+      createElement(BapsButton, { label: 'Bold', dot: true, 'aria-pressed': true }),
+      createElement(BapsButton, { label: 'Italic', 'aria-pressed': true }),
+      createElement(BapsButton, { label: 'Underline', 'aria-pressed': false, disabled: true }),
+    ),
+  );
+  assert.equal(html.match(/aria-pressed="true"/g)?.length, 2);
+  assert.match(html, /baps-button--dot/);
+  assert.match(html, /aria-pressed="false"[^>]*disabled=""|disabled=""[^>]*aria-pressed="false"/);
+});

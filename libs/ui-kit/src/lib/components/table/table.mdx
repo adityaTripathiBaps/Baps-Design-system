@@ -8,7 +8,7 @@ import {
   PageNav,
 } from '@baps/docs-blocks';
 import * as TableStories from './table.stories';
-import { tableSnippets } from './table.snippets';
+import { tableSnippets, tableCardSnippets } from './table.snippets';
 
 <Meta of={TableStories} />
 
@@ -113,6 +113,52 @@ Grouped projects from a `columns` array: `rowGroupMode="subheader"` grouped by l
 
 <DemoCard title="Empty" of={TableStories.Empty} />
 
+### Table card and states
+
+`baps-table-card` (`BapsTableCard` in React) frames a table with the Untitled UI card header: a title, a badge beside it, a supporting line and trailing actions. Put a `baps-pagination-bar type="card"` in its footer slot. `baps-table-state` (`BapsTableState`) is the message a table shows instead of rows: put it in the `emptymessage` template (React: `emptyMessage`). It is a `role="status"`, so a search that empties the table is announced without moving focus. Loading keeps the table's own `loading` overlay above.
+
+<DemoCard title="Table card" of={TableStories.TableCard} snippets={tableCardSnippets.TableCard}>
+
+Slots: `bapsTableCardBadge`, `bapsTableCardActions`, the table, `bapsTableCardFooter`. The card is the frame, so the table's own outer border is dropped inside it.
+
+</DemoCard>
+
+<DemoCard title="Table card with a dots menu" of={TableStories.TableCardDotsMenu} snippets={tableCardSnippets.TableCardDotsMenu}>
+
+One icon-only button in the actions slot. Give it an `ariaLabel`.
+
+</DemoCard>
+
+<DemoCard title="Table card, small" of={TableStories.TableCardSmall} snippets={tableCardSnippets.TableCardSmall}>
+
+`size="sm"` on the card (16px and 20px header padding, 16px title) with `size="small"` on the table.
+
+</DemoCard>
+
+<DemoCard title="Divider lines" of={TableStories.DividerLines} snippets={tableCardSnippets.DividerLines}>
+
+Hairlines between columns as well as rows: `[showGridlines]="true"`, `showGridlines` in React.
+
+</DemoCard>
+
+<DemoCard title="Alternating fills" of={TableStories.AlternatingFills} snippets={tableCardSnippets.AlternatingFills}>
+
+Every even row on the brand's subtle surface: `[stripedRows]="true"`, `striped` in React. Hover still wins over the stripe.
+
+</DemoCard>
+
+<DemoCard title="No results found" of={TableStories.NoResultsFound} snippets={tableCardSnippets.NoResultsFound} />
+
+<DemoCard title="Something went wrong" of={TableStories.SomethingWentWrong} snippets={tableCardSnippets.SomethingWentWrong} />
+
+<DemoCard title="No users found" of={TableStories.NoUsersFound} snippets={tableCardSnippets.NoUsersFound} />
+
+<DemoCard title="Add first item" of={TableStories.AddFirstItem} snippets={tableCardSnippets.AddFirstItem} />
+
+<DemoCard title="Invite first user" of={TableStories.InviteFirstUser} snippets={tableCardSnippets.InviteFirstUser} />
+
+<DemoCard title="Offline" of={TableStories.Offline} snippets={tableCardSnippets.Offline} />
+
 <BrandOnly brand="sampark">
 
 <DemoCard title="Sampark empty state fills the body" of={TableStories.SamparkEmptyFillsBody} snippets={tableSnippets.SamparkEmptyFillsBody}>
@@ -161,5 +207,7 @@ Also don't reach for it as a responsive layout primitive — it is the least ada
 - Icon-only controls (`.baps-table-action`, group/row toggles, the column-settings trigger) all carry explicit `aria-label`/`aria-expanded` in every story; follow that pattern for new columns.
 - The `Default` story's "Toggle columns" header cell pairs a `pi-objects-column` icon with a visually-hidden `<span class="p-hidden-accessible">` label — do the same for any icon-only header affordance.
 - `.baps-table-action:focus-visible` gets an explicit 2px outline in the Sampark skin; don't suppress it.
+- `baps-table-card`'s title is an `h2`; set `headingLevel` when the page needs another level (it adds `aria-level`). An icon-only action in its header needs an `ariaLabel`.
+- `baps-table-state` is `role="status"`: a state that replaces rows after a search or a failed load is announced without moving focus.
 
 <PageNav />

@@ -268,6 +268,66 @@ export const WithIcon: Story = {
   }),
 };
 
+/**
+ * India's flag, for the CountryFlag story only. A national flag keeps its own
+ * colours (saffron, white, India green, navy chakra); a real app passes its
+ * own flag image URL.
+ */
+const FLAG_IN =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="8" fill="#FF9933"/><rect y="8" width="24" height="8" fill="#FFFFFF"/><rect y="16" width="24" height="8" fill="#138808"/><circle cx="12" cy="12" r="3" fill="none" stroke="#000080" stroke-width="0.8"/></svg>',
+  );
+
+/**
+ * Untitled UI "X close" (zXcpCj6tGToI8RVYKsSZll, 1046:3970): an always-visible
+ * remove button. It is the trailing action with a cross glyph and a label
+ * that says what it removes.
+ */
+export const XClose: Story = {
+  name: 'X close',
+  render: () => ({
+    props: { onActionClick: action('actionClick') },
+    template: `
+      <div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <baps-tag value="Ahmedabad" [action]="true" actionIcon="pi pi-times" actionLabel="Remove Ahmedabad" (actionClick)="onActionClick($event)" />
+        <baps-tag value="Volunteers" severity="info" [action]="true" actionIcon="pi pi-times" actionLabel="Remove Volunteers" (actionClick)="onActionClick($event)" />
+        <baps-tag value="Under 18" size="l" [action]="true" actionIcon="pi pi-times" actionLabel="Remove Under 18" (actionClick)="onActionClick($event)" />
+      </div>
+    `,
+  }),
+};
+
+/** Untitled "Icon right" (1046:8445): a decorative icon after the label. */
+export const IconRight: Story = {
+  name: 'Icon right',
+  render: () => ({
+    template: `
+      <div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <baps-tag value="Next step" iconRight="pi pi-arrow-right" />
+        <baps-tag value="Trending" severity="success" iconRight="pi pi-arrow-up-right" size="m" />
+        <baps-tag value="External" severity="info" iconRight="pi pi-external-link" size="l" />
+      </div>
+    `,
+  }),
+};
+
+/** Untitled "Icon=Country" (1046:3889): a round flag before the label. */
+export const CountryFlag: Story = {
+  name: 'Country flag',
+  render: () => ({
+    props: { flagIn: FLAG_IN },
+    template: `
+      <div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <baps-tag value="India" [flag]="flagIn" size="xs" />
+        <baps-tag value="India" [flag]="flagIn" />
+        <baps-tag value="India" [flag]="flagIn" size="m" />
+        <baps-tag value="India" [flag]="flagIn" size="l" />
+      </div>
+    `,
+  }),
+};
+
 /* ── Brand-following copies of the three Figma axes ────────────────────────
    Chevron, TrailingAction and IconOnly above each pin one tag to
    brand="sampark" as a sample, which is why all three are declared

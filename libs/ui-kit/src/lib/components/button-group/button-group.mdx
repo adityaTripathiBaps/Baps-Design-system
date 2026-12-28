@@ -1,4 +1,5 @@
 import {
+  BrandOnly,
   FrameworkTabs,
   DemoCard,
   PageHeader,
@@ -52,7 +53,49 @@ The controls below are not inputs of `baps-button-group`: the Playground passes 
 
 <DemoCard title="Outlined" of={ButtonGroupStories.Outlined} snippets={buttonGroupSnippets.Outlined} />
 
+<DemoCard title="Current" of={ButtonGroupStories.Current} snippets={buttonGroupSnippets.Current}>
+
+Untitled's selected segment. Set `[pressed]="true"` on the current `baps-button` and `[pressed]="false"` on the others: each native button gets `aria-pressed`, and the pressed one takes the light grey fill and dark text. Use secondary outlined buttons. Name the group with `ariaLabel`. Bind `[pressed]` and `(click)` to your own state; the group does not track it for you.
+
+</DemoCard>
+
+<DemoCard title="Icons" of={ButtonGroupStories.Icons} snippets={buttonGroupSnippets.Icons}>
+
+Each item takes its own `icon`, before the label or on its own. An icon-only item needs `ariaLabel`.
+
+</DemoCard>
+
+<DemoCard title="Dots" of={ButtonGroupStories.Dots} snippets={buttonGroupSnippets.Dots}>
+
+Untitled's dot items. `[dot]="true"` on each `baps-button` draws a small status dot before the label. The dot greys out with a disabled item. The label carries the meaning; the dot is decoration.
+
+</DemoCard>
+
+<DemoCard title="Disabled" of={ButtonGroupStories.Disabled} snippets={buttonGroupSnippets.Disabled}>
+
+To disable the whole group, set `[disabled]="true"` on every item (first bar). To mark one option as unavailable, disable only that item (second bar). The group has no `disabled` input of its own.
+
+</DemoCard>
+
+<DemoCard title="Single selection" of={ButtonGroupStories.SingleSelection} snippets={buttonGroupSnippets.SingleSelection}>
+
+One segment pressed at a time. Bind `[pressed]` to your state and change it on `(click)`. Each item is a toggle button with `aria-pressed`, the same pattern `baps-segmented` uses. Click a segment to try it.
+
+</DemoCard>
+
+<DemoCard title="Multiple selection" of={ButtonGroupStories.MultipleSelection} snippets={buttonGroupSnippets.MultipleSelection} hideCustom>
+
+Independent toggles in one bar: any number can be pressed, as in a text formatting bar. Each icon-only item needs `ariaLabel`. Click the items to try it.
+
+</DemoCard>
+
+<BrandOnly brand="mybky">
+
 <DemoCard centre title="MyBKY skin" of={ButtonGroupStories.MyBKYSkin} snippets={buttonGroupSnippets.MyBKYSkin} />
+
+</BrandOnly>
+
+<BrandOnly brand="sampark">
 
 <DemoCard centre title="Sampark skin" of={ButtonGroupStories.SamparkSkin} snippets={buttonGroupSnippets.SamparkSkin}>
 
@@ -60,12 +103,18 @@ The controls below are not inputs of `baps-button-group`: the Playground passes 
 
 </DemoCard>
 
+</BrandOnly>
+
 ## Inputs
 
-None. Size, severity, brand and state are set on each `baps-button`.
+| Input       | Type     | Default | What it does                                      |
+| ----------- | -------- | ------- | ------------------------------------------------- |
+| `ariaLabel` | `string` | none    | Names the `role="group"` element, e.g. "Calendar view". |
+
+Size, severity, brand, icon and the pressed state are set on each `baps-button`.
 
 ## Accessibility
 
-PrimeNG renders the bar as `role="group"`. Each button keeps its own label; an icon-only button needs `ariaLabel`.
+PrimeNG renders the bar as `role="group"`; `ariaLabel` names it. Each button keeps its own label; an icon-only button needs `ariaLabel`. A selected segment is `aria-pressed="true"` on its native button, so screen readers announce it as pressed, not only shaded. For a single choice with arrow-key movement between options, use `baps-segmented`. Both single and multiple selection here are toggle buttons, reached with Tab; the group is not a `radiogroup`, because that role promises arrow-key movement the group does not provide. A disabled item is skipped by Tab and announced as unavailable.
 
 <PageNav />

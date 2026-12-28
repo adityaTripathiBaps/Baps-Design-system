@@ -214,3 +214,61 @@ describe('BapsNavbar fixed and mobile-only menu button (spm-ui shell)', () => {
     expect(host.classList.contains('baps-navbar-menu-mobile-only')).toBe(false);
   });
 });
+
+describe('BapsNavbar — header links and second tier (Untitled dual-tier header)', () => {
+  @Component({
+    imports: [BapsNavbar],
+    template: `<baps-navbar
+      title="Mandir"
+      [links]="links"
+      [activeLink]="active()"
+      [subLinks]="sub()"
+      activeSubLink="Attendance"
+      subnavLabel="Sabha pages"
+      (linkClick)="clicked.push($event.label)"
+    />`,
+  })
+  class LinksHost {
+    links = [{ label: 'Home', href: '#home' }, { label: 'Sabha' }, { label: 'Seva' }];
+    active = signal('Sabha');
+    sub = signal([{ label: 'This week' }, { label: 'Attendance' }]);
+    clicked: string[] = [];
+  }
+
+  const setup = () => {
+    const fixture = TestBed.createComponent(LinksHost);
+    fixture.detectChanges();
+    return fixture;
+  };
+
+  it('renders links in the bar, an <a> with href and a <button> without, one current', () => {
+    const fixture = setup();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('baps-navbar')?.classList.contains('baps-navbar-has-links')).toBe(true);
+    const links = Array.from(el.querySelectorAll('nav.baps-navbar .baps-navbar__link')) as HTMLElement[];
+    expect(links.map((l) => l.tagName)).toEqual(['A', 'BUTTON', 'BUTTON']);
+    expect(links[0].getAttribute('href')).toBe('#home');
+    expect(links.filter((l) => l.getAttribute('aria-current') === 'page').map((l) => l.textContent?.trim())).toEqual(['Sabha']);
+    links[2].click();
+    expect(fixture.componentInstance.clicked).toEqual(['Seva']);
+  });
+
+  it('draws the second tier as its own named nav, and nothing when empty', () => {
+    const fixture = setup();
+    const el = fixture.nativeElement as HTMLElement;
+    const subnav = el.querySelector('nav.baps-navbar__subnav') as HTMLElement;
+    expect(subnav.getAttribute('aria-label')).toBe('Sabha pages');
+    expect(subnav.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('Attendance');
+    fixture.componentInstance.sub.set([]);
+    fixture.detectChanges();
+    expect(el.querySelector('.baps-navbar__subnav')).toBeNull();
+  });
+
+  it('a bar without links renders no list and no has-links class', () => {
+    const fixture = TestBed.createComponent(BapsNavbar);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.baps-navbar__links')).toBeNull();
+    expect(el.classList.contains('baps-navbar-has-links')).toBe(false);
+  });
+});

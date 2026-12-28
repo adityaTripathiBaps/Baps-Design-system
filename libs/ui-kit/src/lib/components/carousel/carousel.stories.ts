@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import { SharedModule } from 'primeng/api';
 import { BapsCarousel, CarouselResponsiveOptions } from './carousel.component';
+import { BapsPaginationDots } from '../pagination/pagination-dots.component';
 
 const IMG = 'https://primefaces.org/cdn/primeng/images/demo/product';
 
@@ -37,7 +38,7 @@ const meta: Meta<BapsCarousel> = {
   id: 'components-carousel',
   tags: ['ds:mybky', 'ds:sampark'],
   component: BapsCarousel,
-  decorators: [moduleMetadata({ imports: [BapsCarousel, SharedModule] })],
+  decorators: [moduleMetadata({ imports: [BapsCarousel, BapsPaginationDots, SharedModule] })],
 };
 export default meta;
 type Story = StoryObj<BapsCarousel>;
@@ -111,3 +112,39 @@ export const Vertical: Story = {
     template: `<baps-carousel [value]="products" [numVisible]="1" [numScroll]="1" orientation="vertical" verticalViewPortHeight="330px" style="display:block;max-width:22rem">${card}</baps-carousel>`,
   }),
 };
+
+const slides = [
+  { title: 'Annakut darshan', text: 'Over 1,200 vegetarian dishes offered at the mandir on Gujarati New Year.' },
+  { title: 'Yuva shibir', text: 'Three days of seva, sabha and sports for the youth of the region.' },
+  { title: 'Bal Sabha annual day', text: 'Children present kirtans, a samvad and a quiz on the Shikshapatri.' },
+];
+
+const framed = (size: 'md' | 'lg') => ({
+  render: (args: Record<string, unknown>) => ({
+    props: { ...args, slides, page: 0 },
+    template: `
+      <div style="display:flex; flex-direction:column; align-items:center; gap:1rem; max-width:40rem">
+        <baps-carousel [brand]="brand" [value]="slides" [numVisible]="1" [numScroll]="1" [(page)]="page" [showIndicators]="false" style="display:block; width:100%">
+          <ng-template pTemplate="item" let-slide>
+            <div style="margin:0.5rem; padding:2rem; border:1px solid var(--p-content-border-color); border-radius:0.5rem">
+              <div style="font-weight:var(--font-weight-semibold)">{{ slide.title }}</div>
+              <div>{{ slide.text }}</div>
+            </div>
+          </ng-template>
+        </baps-carousel>
+        <baps-pagination-dots [brand]="brand" size="${size}" [framed]="true" [total]="slides.length"
+          [page]="page + 1" (pageChange)="page = $event - 1" ariaLabel="Festival highlights" />
+      </div>
+    `,
+  }),
+});
+
+/**
+ * Untitled "Carousel" pagination: PrimeNG's own indicators off, and a framed
+ * md dot group (baps-pagination-dots) under the slides, bound both ways to
+ * the carousel's page.
+ */
+export const FramedDotsMd: Story = framed('md');
+
+/** The same with the lg dot group: 10px dots, 16px apart, 12px of frame. */
+export const FramedDotsLg: Story = framed('lg');

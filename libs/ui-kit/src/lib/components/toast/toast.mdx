@@ -6,7 +6,7 @@ import {
   PageNav,
 } from '@baps/docs-blocks';
 import * as ToastStories from './toast.stories';
-import { toastSnippets } from './toast.snippets';
+import { toastSnippets, notificationSnippets } from './toast.snippets';
 
 <Meta of={ToastStories} />
 
@@ -103,6 +103,73 @@ Save three times should see one confirmation, not three.
 
 </DemoCard>
 
+### Notification cards
+
+`baps-notification` is the Untitled UI notification card: what a toast shows when it needs a featured icon, a progress bar, a thumbnail or a person. It is presentational and does not time out; place it in a fixed corner container, or in a page, and remove it on `(dismissed)`.
+
+<DemoCard
+  title="Icon notification: default"
+  description="A 400px card with the framed grey icon."
+  of={ToastStories.IconNotificationDefault}
+  snippets={notificationSnippets.IconNotificationDefault}
+/>
+
+<DemoCard
+  title="Icon notification: brand"
+  description="The brand primary icon, for news from the app."
+  of={ToastStories.IconNotificationBrand}
+  snippets={notificationSnippets.IconNotificationBrand}
+/>
+
+<DemoCard
+  title="Icon notification: gray"
+  description="The ringed grey icon, for routine updates."
+  of={ToastStories.IconNotificationGray}
+  snippets={notificationSnippets.IconNotificationGray}
+/>
+
+<DemoCard
+  title="Icon notification: error"
+  description="A failure the person needs to act on. Announced at once."
+  of={ToastStories.IconNotificationError}
+  snippets={notificationSnippets.IconNotificationError}
+/>
+
+<DemoCard
+  title="Icon notification: warning"
+  description="A problem that is coming."
+  of={ToastStories.IconNotificationWarning}
+  snippets={notificationSnippets.IconNotificationWarning}
+/>
+
+<DemoCard
+  title="Icon notification: success"
+  description="An action finished."
+  of={ToastStories.IconNotificationSuccess}
+  snippets={notificationSnippets.IconNotificationSuccess}
+/>
+
+<DemoCard
+  title="Progress notification"
+  description="Set progress to add a bar and a caption, here an upload at 40%."
+  of={ToastStories.ProgressNotification}
+  snippets={notificationSnippets.ProgressNotification}
+/>
+
+<DemoCard
+  title="Image notification"
+  description="A 160px thumbnail on the left; the card widens to 496px. Leave imageAlt empty when the picture only decorates."
+  of={ToastStories.ImageNotification}
+  snippets={notificationSnippets.ImageNotification}
+/>
+
+<DemoCard
+  title="Avatar notification"
+  description="A person: avatar with online status, name, timestamp, message and actions."
+  of={ToastStories.AvatarNotification}
+  snippets={notificationSnippets.AvatarNotification}
+/>
+
 ## Accessibility
 
 - PrimeNG renders the container as a live region, so a pushed message is
@@ -116,5 +183,7 @@ Save three times should see one confirmation, not three.
 - There is no interaction story here, deliberately. Driving a toast means
   driving `MessageService`, which is the application's object rather than the
   component's — what would be under test is the story's own host.
+
+- `baps-notification`: an error card is `role="alert"` and announces at once; every other colour is `role="status"`. Render the card when the event happens, not hidden in advance, so the live region fires. The close X is named by `closeLabel` and fires the same `(dismissed)` as the dismiss action. The progress bar is named by the title.
 
 <PageNav />

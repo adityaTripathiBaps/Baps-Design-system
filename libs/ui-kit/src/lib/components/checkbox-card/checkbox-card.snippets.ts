@@ -180,6 +180,78 @@ export const checkboxCardSnippets: Record<string, SnippetSet> = {
     ),
   },
 
+  IconSimple: {
+    primeng: `<fieldset ${FIELDSET}>
+  <legend>Seva area</legend>
+  <baps-checkbox-card type="radio" name="seva-area" value="kitchen" icon="cup" indicator="trailing"
+    label="Kitchen" hint="Cook and serve prasad after the arti." [(ngModel)]="seva" />
+  <baps-checkbox-card type="radio" name="seva-area" value="parking" icon="bus" indicator="trailing"
+    label="Parking" hint="Guide cars into the north lot." [(ngModel)]="seva" />
+</fieldset>`,
+    ...examples(
+      'SevaArea',
+      `    <fieldset ${FIELDSET_JSX}>
+      <legend>Seva area</legend>
+      <BapsCheckboxCard id="seva-kitchen" type="radio" name="seva-area" value="kitchen" icon="cup" indicator="trailing"
+        label="Kitchen" hint="Cook and serve prasad after the arti." defaultChecked />
+      <BapsCheckboxCard id="seva-parking" type="radio" name="seva-area" value="parking" icon="bus" indicator="trailing"
+        label="Parking" hint="Guide cars into the north lot." />
+    </fieldset>`,
+    ),
+  },
+
+  AvatarOption: {
+    primeng: `<fieldset ${FIELDSET}>
+  <legend>Assign the seva to</legend>
+  <baps-checkbox-card type="radio" name="assignee" value="nilesh" indicator="trailing"
+    label="Nilesh Patel" labelMeta="@nilesh.patel" [(ngModel)]="assignee">
+    <baps-avatar bapsCardMedia label="NP" size="s" aria-hidden="true" />
+  </baps-checkbox-card>
+  <baps-checkbox-card type="radio" name="assignee" value="priya" indicator="trailing"
+    label="Priya Shah" labelMeta="@priya.shah" [(ngModel)]="assignee">
+    <baps-avatar bapsCardMedia label="PS" size="s" aria-hidden="true" />
+  </baps-checkbox-card>
+</fieldset>`,
+    ...examples(
+      'AssignSeva',
+      `    <fieldset ${FIELDSET_JSX}>
+      <legend>Assign the seva to</legend>
+      <BapsCheckboxCard id="assignee-nilesh" type="radio" name="assignee" value="nilesh" indicator="trailing"
+        label="Nilesh Patel" labelMeta="@nilesh.patel" defaultChecked
+        media={<BapsAvatar label="NP" size="s" aria-hidden="true" />} />
+      <BapsCheckboxCard id="assignee-priya" type="radio" name="assignee" value="priya" indicator="trailing"
+        label="Priya Shah" labelMeta="@priya.shah"
+        media={<BapsAvatar label="PS" size="s" aria-hidden="true" />} />
+    </fieldset>`,
+      SETUP_WITH('BapsAvatar'),
+    ),
+  },
+
+  CheckboxIndicator: {
+    primeng: `<fieldset ${FIELDSET}>
+  <legend>Sabha day</legend>
+  <baps-checkbox-card type="radio" control="checkbox" name="sabha-day" value="saturday"
+    label="Saturday" labelMeta="5 to 7 PM" hint="Bal and kishore sabha." [(ngModel)]="day" />
+  <baps-checkbox-card type="radio" control="checkbox" name="sabha-day" value="sunday"
+    label="Sunday" labelMeta="4 to 6 PM" hint="Weekly satsang sabha." [(ngModel)]="day" />
+</fieldset>`,
+    custom: `<fieldset ${FIELDSET}>
+  <legend>Sabha day</legend>
+  ${raw('day-saturday', 'baps-checkbox-card--radio baps-checkbox-card--leading baps-checkbox-card--sm baps-checkbox-card--box', 'Saturday', 'Bal and kishore sabha.', ' name="sabha-day" value="saturday" checked')}
+  ${raw('day-sunday', 'baps-checkbox-card--radio baps-checkbox-card--leading baps-checkbox-card--sm baps-checkbox-card--box', 'Sunday', 'Weekly satsang sabha.', ' name="sabha-day" value="sunday"')}
+</fieldset>`,
+    ...examples(
+      'SabhaDay',
+      `    <fieldset ${FIELDSET_JSX}>
+      <legend>Sabha day</legend>
+      <BapsCheckboxCard id="day-saturday" type="radio" control="checkbox" name="sabha-day" value="saturday"
+        label="Saturday" labelMeta="5 to 7 PM" hint="Bal and kishore sabha." defaultChecked />
+      <BapsCheckboxCard id="day-sunday" type="radio" control="checkbox" name="sabha-day" value="sunday"
+        label="Sunday" labelMeta="4 to 6 PM" hint="Weekly satsang sabha." />
+    </fieldset>`,
+    ),
+  },
+
   WithContent: {
     primeng: `<baps-checkbox-card type="radio" name="plan" value="yearly" icon="calendar" indicator="trailing" size="md"
   label="Yearly" labelMeta="₹1,000 a year" hint="Two months free." [(ngModel)]="plan">
@@ -192,6 +264,59 @@ export const checkboxCardSnippets: Record<string, SnippetSet> = {
       <BapsTag value="Best value" severity="success" />
     </BapsCheckboxCard>`,
       SETUP_WITH('BapsTag'),
+    ),
+  },
+
+  IconCard: {
+    primeng: `<baps-checkbox-card type="radio" name="pass" value="family" icon="user-heart" indicator="trailing" size="md"
+  label="Family pass" [(ngModel)]="pass">
+  <div class="baps-checkbox-card__offer">
+    <div class="baps-checkbox-card__offer-text">
+      <span class="baps-checkbox-card__price"><span class="baps-checkbox-card__amount">₹1,500</span> per family</span>
+      <span>Up to six people from one home, with family seating.</span>
+    </div>
+    <baps-tag value="Early bird" severity="success" />
+  </div>
+</baps-checkbox-card>`,
+    ...examples(
+      'FamilyPass',
+      `    <BapsCheckboxCard id="pass-family" type="radio" name="pass" value="family" icon="user-heart" indicator="trailing" size="md"
+      label="Family pass" defaultChecked>
+      <div className="baps-checkbox-card__offer">
+        <div className="baps-checkbox-card__offer-text">
+          <span className="baps-checkbox-card__price"><span className="baps-checkbox-card__amount">₹1,500</span> per family</span>
+          <span>Up to six people from one home, with family seating.</span>
+        </div>
+        <BapsTag value="Early bird" severity="success" />
+      </div>
+    </BapsCheckboxCard>`,
+      SETUP_WITH('BapsTag'),
+    ),
+  },
+
+  PaymentIcon: {
+    primeng: `<baps-checkbox-card type="radio" name="method" value="card" indicator="trailing"
+  label="Card ending in 4821" hint="Expires 08/2028" [(ngModel)]="method">
+  <span bapsCardMedia class="baps-checkbox-card__payment"><baps-icon name="card-send" size="md" /></span>
+</baps-checkbox-card>`,
+    ...examples(
+      'PaymentMethod',
+      `    <BapsCheckboxCard id="method-card" type="radio" name="method" value="card" indicator="trailing"
+      label="Card ending in 4821" hint="Expires 08/2028" defaultChecked
+      media={<span className="baps-checkbox-card__payment"><BapsIcon name="card-send" size="md" /></span>} />`,
+      SETUP_WITH('BapsIcon'),
+    ),
+  },
+
+  Mobile: {
+    primeng: `<!-- No input: the card follows its container. Below 480px an offer
+     block stacks and its badge moves above the price. -->
+<baps-checkbox-card label="Parking seva" labelMeta="4 to 8 PM"
+  hint="Guide cars into the north lot from gate 2 and keep the fire lane clear." [(ngModel)]="parking" />`,
+    ...examples(
+      'MobileCard',
+      `    <BapsCheckboxCard id="parking-mobile" label="Parking seva" labelMeta="4 to 8 PM"
+      hint="Guide cars into the north lot from gate 2 and keep the fire lane clear." defaultChecked />`,
     ),
   },
 

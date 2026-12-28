@@ -15,6 +15,7 @@
 
 @use '../overlay-list/overlay-list';
 @use '../tiered-menu/menu-base';
+@use '../menu/menu-row';
 
 .p-contextmenu {
   --p-contextmenu-separator-border-color: var(--color-mybky-border-default);

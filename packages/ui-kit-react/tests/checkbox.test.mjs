@@ -79,3 +79,10 @@ test('BapsCheckbox renders a hint as aria-describedby, keeping a caller describe
   assert.equal(bareInput.props['aria-describedby'], undefined);
   assert.equal(bare.props.children.props.children[2], undefined);
 });
+
+test('BapsCheckbox shape="circle" adds the check circle class, square adds none', () => {
+  const circle = BapsCheckbox({ id: 'seva', label: 'Evening seva', shape: 'circle' });
+  assert.match(circle.props.className, /\bbaps-checkbox-circle\b/);
+  const square = BapsCheckbox({ id: 'seva-2', label: 'Morning seva' });
+  assert.doesNotMatch(square.props.className, /\bbaps-checkbox-circle\b/);
+});

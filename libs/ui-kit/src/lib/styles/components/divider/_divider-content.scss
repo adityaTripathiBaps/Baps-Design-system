@@ -1,0 +1,94 @@
+/* Content dividers — Untitled UI "Content dividers" (untitledui.com/react/
+   components/content-dividers; the Figma page is PRO-locked in the free
+   file). Opt in with variant="single-line | dual-line | background-fill" on
+   baps-divider. Horizontal only; the PrimeNG divider markup is unchanged.
+
+   single-line      a rule each side of the content (the existing divider,
+                    centred, with Untitled's text-sm medium label)
+   dual-line        the content between a top and a bottom rule
+   background-fill  the content on a filled, rounded bar
+
+   Colours are BAPS tokens. No-token values, flagged: the dual-line and
+   background-fill block padding (space-2) and the bar radius (md) are read
+   from the Untitled docs description, not a measured Figma node. */
+
+baps-divider[data-variant] {
+  --baps-divider-line: var(--divider-mybky-border-color);
+  --baps-divider-fill: var(--color-mybky-surface-ground);
+}
+
+:is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider)[data-variant] {
+  --baps-divider-line: var(--divider-sampark-border-color);
+  --baps-divider-fill: var(--color-sampark-surface-ground);
+}
+
+.baps-dark baps-divider[data-variant] {
+  --baps-divider-line: var(--color-mybky-dark-border-divider);
+  --baps-divider-fill: var(--color-mybky-dark-surface-ground);
+}
+
+.baps-dark
+  :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider)[data-variant],
+.baps-ds-sampark .baps-dark baps-divider[data-variant] {
+  --baps-divider-line: var(--color-sampark-dark-border-divider);
+  --baps-divider-fill: var(--color-sampark-dark-surface-ground);
+}
+
+/* Untitled label: text-sm, medium. Colour stays the divider's muted text. */
+baps-divider[data-variant] .p-divider-horizontal .p-divider-content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--space-5, 1.25rem);
+}
+
+baps-divider[data-variant] .p-divider-horizontal::before {
+  border-block-start-color: var(--baps-divider-line);
+}
+
+/* ── Dual line ── one box from the top rule to the bottom rule. */
+baps-divider[data-variant='dual-line'] .p-divider-horizontal {
+  padding-block: var(--space-2, 0.5rem);
+}
+
+baps-divider[data-variant='dual-line'] .p-divider-horizontal::before {
+  inset-block: 0;
+  height: auto;
+  border-block: var(--divider-mybky-border-width, 1px) solid
+    var(--baps-divider-line);
+}
+
+baps-divider[data-variant='dual-line']
+  .p-divider-horizontal
+  .p-divider-content {
+  background: transparent;
+}
+
+/* ── Background fill ── the rule becomes a filled bar behind the content. */
+baps-divider[data-variant='background-fill'] .p-divider-horizontal {
+  padding-block: var(--space-2, 0.5rem);
+}
+
+baps-divider[data-variant='background-fill'] .p-divider-horizontal::before {
+  inset-block: 0;
+  height: auto;
+  border: 0;
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  background: var(--baps-divider-fill);
+}
+
+:is(
+    baps-divider.baps-sampark,
+    .baps-ds-sampark baps-divider
+  )[data-variant='background-fill']
+  .p-divider-horizontal::before {
+  border-radius: var(--radius-sampark-md, 0.5rem);
+}
+
+baps-divider[data-variant='background-fill']
+  .p-divider-horizontal
+  .p-divider-content {
+  background: transparent;
+}

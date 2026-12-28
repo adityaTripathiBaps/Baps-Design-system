@@ -1,0 +1,104 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as UtilityButtonStories from './utility-button.stories';
+import { utilityButtonSnippets } from './utility-button.snippets';
+
+<Meta of={UtilityButtonStories} />
+
+<PageHeader title="Utility button" copyOf={UtilityButtonStories.Playground}>
+Small icon-only buttons for row and card actions, and the close X.
+</PageHeader>
+
+<DemoCard title="Utility button example" of={UtilityButtonStories.Example} snippets={utilityButtonSnippets.Example} hideCustom />
+
+## Overview
+
+`baps-utility-button` is for the quiet actions around content: copy a receipt number, download, edit, share. Its tooltip is also its accessible name, so it can never be left unnamed. `baps-close-button` is the X that dismisses a dialog, a drawer, a banner or a video.
+
+## Usage
+
+```html
+<baps-utility-button icon="copy" tooltip="Copy receipt number" (click)="copy()" />
+<baps-close-button (click)="closeDialog()" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={UtilityButtonStories.Playground} snippets={utilityButtonSnippets.Playground} hideCustom />
+
+<DemoCard centre title="Default" of={UtilityButtonStories.Default} snippets={utilityButtonSnippets.Default} hideCustom>
+
+The default is `color="secondary"` and `size="sm"`. Hover or focus it to see the tooltip.
+
+</DemoCard>
+
+<DemoCard title="Secondary" of={UtilityButtonStories.Secondary} snippets={utilityButtonSnippets.Secondary} hideCustom>
+
+`color="secondary"`: a white tile with a hairline and a small shadow. Use it on a plain surface where the button needs to read as a button at rest.
+
+</DemoCard>
+
+<DemoCard title="Tertiary" of={UtilityButtonStories.Tertiary} snippets={utilityButtonSnippets.Tertiary} hideCustom>
+
+`color="tertiary"`: the icon alone, with a tile on hover. Use it in dense rows and toolbars.
+
+</DemoCard>
+
+<DemoCard title="Sizes" of={UtilityButtonStories.Sizes} snippets={utilityButtonSnippets.Sizes} hideCustom>
+
+`size="xs"`: 16px icon, 28px box. `size="sm"`: 20px icon, 32px box.
+
+</DemoCard>
+
+<DemoCard title="Disabled" of={UtilityButtonStories.Disabled} snippets={utilityButtonSnippets.Disabled} hideCustom>
+
+`[disabled]="true"`: half opacity, no hover and no tooltip. It is a native disabled button, so it leaves the tab order.
+
+</DemoCard>
+
+<DemoCard centre title="As a link" of={UtilityButtonStories.AsLink} snippets={utilityButtonSnippets.AsLink} hideCustom>
+
+`href` renders an `<a>`. A link cannot be disabled, so `href` with `[disabled]="true"` renders a disabled button instead.
+
+</DemoCard>
+
+<DemoCard centre title="Close X, light" of={UtilityButtonStories.CloseLight} snippets={utilityButtonSnippets.CloseLight} hideCustom>
+
+`baps-close-button` (`theme="light"`, the default): a muted X with a tinted tile on hover. Its name is "Close"; set `label` when more than one thing on the screen can close.
+
+</DemoCard>
+
+<DemoCard centre title="Close X, dark" of={UtilityButtonStories.CloseDark} snippets={utilityButtonSnippets.CloseDark} hideCustom>
+
+`theme="dark"`: white at 70% for dark surfaces and imagery, full white on hover.
+
+</DemoCard>
+
+<DemoCard title="Close X sizes" of={UtilityButtonStories.CloseSizes} snippets={utilityButtonSnippets.CloseSizes} hideCustom>
+
+`xs` 28px, `sm` 36px (the default), `md` 40px and `lg` 44px, with 16, 20, 20 and 24px icons.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={UtilityButtonStories} />
+
+`baps-close-button` inputs: `theme` (`light` | `dark`, default `light`), `size` (`xs` | `sm` | `md` | `lg`, default `sm`), `label` (default `"Close"`), `disabled`. Listen with `(click)`.
+
+## When not to use
+
+| Need                                      | Use                         | Not this            |
+| ----------------------------------------- | --------------------------- | ------------------- |
+| The main action of a page or dialog       | `baps-button`               | A utility button    |
+| An action that needs a visible word       | `baps-button` with a label  | A utility button    |
+| A group of toggles                        | `baps-button-group`         | Several utility buttons |
+
+## Accessibility
+
+- `tooltip` is required and becomes `aria-label`, so the icon-only button always has a name. Write what it does: "Download receipt", not "Download icon".
+- The resting icon is the brand's muted text colour (MyBKY 4.55:1 on white, Sampark 7.27:1), not Untitled's lighter grey, which measures 2.41:1 (#A4A7AE) and fails WCAG 1.4.11 for the only visible part of the control.
+- Focus shows a 2px brand ring 2px outside the box. The dark close button uses a white ring.
+- The close button's icon is decorative; its name is `label`.
+
+<PageNav />

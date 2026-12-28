@@ -469,7 +469,27 @@
   border-radius: 50%;
 }
 
+/* Untitled UI online indicator (zXcpCj6tGToI8RVYKsSZll 19:1038): bottom-right,
+   flush, a 1.5px ring inside the stated size. Every status dot draws this,
+   except statusDot=true under Sampark, which keeps the spm-ui dot below. */
 .baps-avatar-wrap__status-dot {
+  right: 0;
+  bottom: 0;
+  width: var(--baps-avatar-online-size);
+  height: var(--baps-avatar-online-size);
+  border-width: 1.5px;
+  border-color: var(--baps-avatar-ring);
+  background: var(--baps-avatar-online-color);
+}
+
+.baps-avatar-wrap__status-dot--offline {
+  background: var(--baps-avatar-offline-color);
+}
+
+/* Legacy Sampark presence dot (spm-ui statusdot): top-right. */
+:is(.baps-avatar-wrap:has(> .baps-avatar-html.baps-sampark), .baps-ds-sampark .baps-avatar-wrap) .baps-avatar-wrap__status-dot:not(.baps-avatar-wrap__status-dot--online, .baps-avatar-wrap__status-dot--offline) {
+  bottom: auto;
+  border-color: var(--color-sampark-mono-0);
   top: calc(-1 * var(--avatar-sampark-status-dot-offset));
   right: calc(-1 * var(--avatar-sampark-status-dot-offset));
   width: var(--avatar-sampark-status-dot-size);
@@ -487,14 +507,14 @@
   background: var(--avatar-sampark-icon-badge-background);
 }
 
-.baps-avatar-wrap--xs {
-  .baps-avatar-wrap__status-dot {
-    top: calc(-1 * var(--avatar-sampark-status-dot-offset-xs));
-    right: calc(-1 * var(--avatar-sampark-status-dot-offset-xs));
-    width: var(--avatar-sampark-status-dot-size-xs);
-    height: var(--avatar-sampark-status-dot-size-xs);
-  }
+:is(.baps-avatar-wrap:has(> .baps-avatar-html.baps-sampark), .baps-ds-sampark .baps-avatar-wrap).baps-avatar-wrap--xs .baps-avatar-wrap__status-dot:not(.baps-avatar-wrap__status-dot--online, .baps-avatar-wrap__status-dot--offline) {
+  top: calc(-1 * var(--avatar-sampark-status-dot-offset-xs));
+  right: calc(-1 * var(--avatar-sampark-status-dot-offset-xs));
+  width: var(--avatar-sampark-status-dot-size-xs);
+  height: var(--avatar-sampark-status-dot-size-xs);
+}
 
+.baps-avatar-wrap--xs {
   .baps-avatar-wrap__icon-badge {
     right: calc(-1 * var(--avatar-sampark-icon-badge-offset-xs));
     bottom: calc(-1 * var(--avatar-sampark-icon-badge-offset-xs));
@@ -503,15 +523,15 @@
   }
 }
 
-.baps-avatar-wrap:is(.baps-avatar-wrap--xl, .baps-avatar-wrap--2xl) {
-  .baps-avatar-wrap__status-dot {
-    top: calc(-1 * var(--avatar-sampark-status-dot-offset-xl));
-    right: calc(-1 * var(--avatar-sampark-status-dot-offset-xl));
-    width: var(--avatar-sampark-status-dot-size-xl);
-    height: var(--avatar-sampark-status-dot-size-xl);
-    border-width: var(--avatar-sampark-status-dot-ring-width-xl);
-  }
+:is(.baps-avatar-wrap:has(> .baps-avatar-html.baps-sampark), .baps-ds-sampark .baps-avatar-wrap):is(.baps-avatar-wrap--xl, .baps-avatar-wrap--2xl) .baps-avatar-wrap__status-dot:not(.baps-avatar-wrap__status-dot--online, .baps-avatar-wrap__status-dot--offline) {
+  top: calc(-1 * var(--avatar-sampark-status-dot-offset-xl));
+  right: calc(-1 * var(--avatar-sampark-status-dot-offset-xl));
+  width: var(--avatar-sampark-status-dot-size-xl);
+  height: var(--avatar-sampark-status-dot-size-xl);
+  border-width: var(--avatar-sampark-status-dot-ring-width-xl);
+}
 
+.baps-avatar-wrap:is(.baps-avatar-wrap--xl, .baps-avatar-wrap--2xl) {
   .baps-avatar-wrap__icon-badge {
     right: calc(-1 * var(--avatar-sampark-icon-badge-offset-xl));
     bottom: calc(-1 * var(--avatar-sampark-icon-badge-offset-xl));
@@ -538,4 +558,232 @@
   .baps-avatar-group--#{$size} > .baps-avatar-wrap + .baps-avatar-wrap {
     margin-left: calc(-1 * var(--avatar-group-overlap-#{$size}));
   }
+}
+
+/* ── Untitled UI parity: marker sizes, company badge, focus, profile ──────
+ *
+ * Untitled UI "Avatar" (zXcpCj6tGToI8RVYKsSZll, page 18:1350). Geometry is
+ * Untitled's, colours are BAPS tokens. Untitled steps by NAME, so the 36px
+ * BAPS m takes Untitled md's values. Mirrors baps-avatar's own rules.
+ */
+.baps-avatar-wrap {
+  --baps-avatar-online-size: var(--space-2-5);
+  --baps-avatar-company-size: var(--space-3-5);
+  --baps-avatar-online-color: var(--color-mybky-success-400);
+  --baps-avatar-offline-color: var(--color-mybky-border-default);
+  /* The ring separates a marker from the avatar: the page surface. */
+  --baps-avatar-ring: var(--color-mybky-surface-card);
+  --baps-avatar-focus-ring: var(--color-mybky-blue-100);
+}
+
+.baps-avatar-wrap--xs {
+  --baps-avatar-online-size: var(--space-1-5);
+  --baps-avatar-company-size: var(--space-2-5);
+}
+
+.baps-avatar-wrap--s {
+  --baps-avatar-online-size: var(--space-2);
+  --baps-avatar-company-size: var(--space-3);
+}
+
+.baps-avatar-wrap--l {
+  --baps-avatar-online-size: var(--space-3);
+  --baps-avatar-company-size: var(--space-4);
+}
+
+.baps-avatar-wrap--xl {
+  --baps-avatar-online-size: var(--space-3-5);
+  /* 18px: no spacing token. */
+  --baps-avatar-company-size: 1.125rem;
+}
+
+.baps-avatar-wrap:is(
+    .baps-avatar-wrap--2xl,
+    .baps-avatar-wrap--profile-md,
+    .baps-avatar-wrap--profile-lg
+  ) {
+  --baps-avatar-online-size: var(--space-4);
+  --baps-avatar-company-size: var(--space-5);
+}
+
+.baps-avatar-wrap:has(> .baps-avatar-html.baps-sampark),
+.baps-ds-sampark .baps-avatar-wrap {
+  --baps-avatar-online-color: var(--color-sampark-success-60);
+  --baps-avatar-offline-color: var(--color-sampark-border-default);
+  --baps-avatar-ring: var(--color-sampark-surface-card);
+  --baps-avatar-focus-ring: var(--color-sampark-primary-10);
+}
+
+.baps-dark .baps-avatar-wrap {
+  --baps-avatar-focus-ring: var(--color-mybky-dark-border-control);
+}
+
+.baps-dark .baps-avatar-wrap:has(> .baps-avatar-html.baps-sampark),
+.baps-dark .baps-ds-sampark .baps-avatar-wrap {
+  --baps-avatar-focus-ring: var(--color-sampark-dark-border-control);
+}
+
+/* Company badge (_Avatar company icon 1036:4): a logo in a ringed circle,
+   2px past the corner. */
+.baps-avatar-wrap__company {
+  position: absolute;
+  right: calc(-1 * var(--space-0-5));
+  bottom: calc(-1 * var(--space-0-5));
+  z-index: 2;
+  box-sizing: border-box;
+  width: var(--baps-avatar-company-size);
+  height: var(--baps-avatar-company-size);
+  border: 1.5px solid var(--baps-avatar-ring);
+  border-radius: 50%;
+  background: var(--baps-avatar-ring);
+  object-fit: cover;
+}
+
+/* Verified tick (Untitled avatar "verified"): bottom-right, flush, the
+   company-badge size step, brand fill with an inverse check. */
+.baps-avatar-wrap__verified {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: var(--baps-avatar-company-size);
+  height: var(--baps-avatar-company-size);
+}
+
+.baps-avatar-wrap__verified-badge {
+  fill: var(--color-mybky-primary-default);
+}
+
+.baps-avatar-wrap__verified-tick {
+  stroke: var(--color-mybky-text-inverse);
+}
+
+:is(.baps-avatar-wrap:has(> .baps-avatar-html.baps-sampark), .baps-ds-sampark .baps-avatar-wrap) {
+  .baps-avatar-wrap__verified-badge {
+    fill: var(--color-sampark-primary-default);
+  }
+
+  .baps-avatar-wrap__verified-tick {
+    stroke: var(--color-sampark-text-inverse);
+  }
+}
+
+.baps-dark {
+  .baps-avatar-wrap__verified-badge {
+    fill: var(--color-mybky-dark-primary-default);
+  }
+
+  .baps-avatar-wrap__verified-tick {
+    stroke: var(--color-mybky-dark-text-inverse);
+  }
+
+  :is(.baps-avatar-wrap:has(> .baps-avatar-html.baps-sampark), .baps-ds-sampark .baps-avatar-wrap) {
+    .baps-avatar-wrap__verified-badge {
+      fill: var(--color-sampark-dark-primary-default);
+    }
+
+    .baps-avatar-wrap__verified-tick {
+      stroke: var(--color-sampark-dark-text-inverse);
+    }
+  }
+}
+
+/* Border ring (Untitled avatar group): the page surface, 1.5px up to m, 2px
+   from l, inside the box. Profile sizes keep their own 4px ring. */
+.baps-avatar-wrap--border:not(.baps-avatar-wrap--profile-md, .baps-avatar-wrap--profile-lg) > .baps-avatar-html {
+  &,
+  &:hover {
+    border: 1.5px solid var(--baps-avatar-ring);
+  }
+}
+
+.baps-avatar-wrap--border:is(.baps-avatar-wrap--l, .baps-avatar-wrap--xl, .baps-avatar-wrap--2xl) > .baps-avatar-html {
+  &,
+  &:hover {
+    border-width: var(--border-width-2);
+  }
+}
+
+/* Status text for screen readers; the dot alone is colour only. */
+.baps-avatar-wrap__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focused (State=Focused 1198:101936) — only inside something focusable. A
+   static avatar never takes focus. Untitled "Focus ring/4px primary-100". */
+:is(a, button, [role='button'], [role='link']):focus-visible .baps-avatar-html,
+.baps-avatar-wrap[tabindex]:focus-visible .baps-avatar-html {
+  box-shadow: 0 0 0 4px var(--baps-avatar-focus-ring);
+}
+
+/* Profile photo (Avatar profile photo 1217:108477): 96 / 160px, a 4px surface
+   ring, the large drop shadow, initials 36/44 and 60/72 at -2% tracking. */
+/* Doubled class: outranks the (0,3,0) primary hover lift. */
+.baps-avatar-html.baps-avatar-html--profile-md,
+.baps-avatar-html.baps-avatar-html--profile-lg {
+  &,
+  &.baps-sampark,
+  .baps-ds-sampark & {
+    border: 4px solid var(--baps-avatar-ring);
+    /* Untitled shadow-lg (0 12 16 -4 @8%, 0 4 6 -2 @3%): nearest token. */
+    box-shadow: var(--shadow-mybky-card);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+
+    &:hover,
+    &:has(> img),
+    &:has(> img):hover {
+      border: 4px solid var(--baps-avatar-ring);
+      box-shadow: var(--shadow-mybky-card);
+    }
+  }
+}
+
+.baps-avatar-html--profile-md {
+  &,
+  &.baps-sampark,
+  .baps-ds-sampark & {
+    /* 96px and the 44px line: no tokens. */
+    width: 6rem;
+    height: 6rem;
+    font-size: var(--font-size-4xl);
+    line-height: 2.75rem;
+
+    .baps-avatar-html__icon {
+      font-size: var(--space-12);
+    }
+  }
+}
+
+.baps-avatar-html--profile-lg {
+  &,
+  &.baps-sampark,
+  .baps-ds-sampark & {
+    /* 160px, 60px type, the 72px line and the 80px icon: no tokens. */
+    width: 10rem;
+    height: 10rem;
+    font-size: 3.75rem;
+    line-height: 4.5rem;
+
+    .baps-avatar-html__icon {
+      font-size: 5rem;
+    }
+  }
+}
+
+.baps-avatar-html--profile-md.baps-sampark:not(.baps-avatar-html--circle),
+.baps-avatar-html--profile-lg.baps-sampark:not(.baps-avatar-html--circle),
+.baps-ds-sampark
+  :is(.baps-avatar-html--profile-md, .baps-avatar-html--profile-lg):not(
+    .baps-avatar-html--circle
+  ) {
+  border-radius: var(--avatar-sampark-radius2xl);
 }

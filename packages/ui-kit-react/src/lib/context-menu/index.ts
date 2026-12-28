@@ -1,1 +1,6 @@
-export { BapsContextMenu, type BapsContextMenuProps, type BapsContextMenuRef } from './context-menu.js';
+export {
+  BapsContextMenu,
+  type BapsContextMenuProps,
+  type BapsContextMenuRef,
+  type BapsContextMenuItem,
+} from './context-menu.js';

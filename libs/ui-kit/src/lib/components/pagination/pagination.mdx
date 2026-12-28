@@ -10,7 +10,7 @@ import {
   PageNav,
 } from '@baps/docs-blocks';
 import * as PaginationStories from './pagination.stories';
-import { paginationSnippets } from './pagination.snippets';
+import { paginationSnippets, paginationBarSnippets } from './pagination.snippets';
 
 <Meta of={PaginationStories} />
 
@@ -92,6 +92,98 @@ React and Next.js consumers use the real typed `BapsPagination` export from `@or
   snippets={paginationSnippets.Compact}
 />
 
+## Untitled UI layouts
+
+`baps-pagination-bar` (`BapsPaginationBar` in React) draws the Untitled UI page and card layouts, and `baps-pagination-dots` (`BapsPaginationDots`) the dot and line indicators that sit under a carousel or a step flow. Both take a 1-based, two-way `page` and a `total` page count, and leave `baps-paginator` above unchanged.
+
+<DemoCard title="Page default" of={PaginationStories.PageDefault} snippets={paginationBarSnippets.PageDefault}>
+
+Gray-link Previous and Next with numbered pages between. Under 768px the numbers give way to "Page 1 of 10".
+
+</DemoCard>
+
+<DemoCard title="Page default, round numbers" of={PaginationStories.PageDefaultCircle} snippets={paginationBarSnippets.PageDefaultCircle}>
+
+The same row with `shape="circle"`.
+
+</DemoCard>
+
+<DemoCard title="Page minimal, centred" of={PaginationStories.PageMinimalCenter} snippets={paginationBarSnippets.PageMinimalCenter}>
+
+Bordered Previous and Next buttons with the numbers centred between them.
+
+</DemoCard>
+
+<DemoCard title="Card default" of={PaginationStories.CardDefault} snippets={paginationBarSnippets.CardDefault}>
+
+For the foot of a card or a table card: 12px above, 24px at the sides, 16px below.
+
+</DemoCard>
+
+<DemoCard title="Card minimal, left" of={PaginationStories.CardMinimalLeft} snippets={paginationBarSnippets.CardMinimalLeft}>
+
+Previous and Next lead, "Page 1 of 10" trails.
+
+</DemoCard>
+
+<DemoCard title="Card minimal, centred" of={PaginationStories.CardMinimalCenter} snippets={paginationBarSnippets.CardMinimalCenter}>
+
+Previous, "Page 1 of 10", Next.
+
+</DemoCard>
+
+<DemoCard title="Card minimal, right" of={PaginationStories.CardMinimalRight} snippets={paginationBarSnippets.CardMinimalRight}>
+
+"Page 1 of 10" leads, Previous and Next trail.
+
+</DemoCard>
+
+<DemoCard title="Button group, left" of={PaginationStories.ButtonGroupLeft} snippets={paginationBarSnippets.ButtonGroupLeft}>
+
+Previous, the pages and Next in one segmented group.
+
+</DemoCard>
+
+<DemoCard title="Button group, centred" of={PaginationStories.ButtonGroupCenter} snippets={paginationBarSnippets.ButtonGroupCenter} />
+
+<DemoCard title="Button group, right" of={PaginationStories.ButtonGroupRight} snippets={paginationBarSnippets.ButtonGroupRight} />
+
+<DemoCard title="Card advanced" of={PaginationStories.CardAdvanced} snippets={paginationBarSnippets.CardAdvanced}>
+
+Rows per page, first and previous, a page field and next and last. The field commits on Enter or when it loses focus; anything that is not a page number snaps back.
+
+</DemoCard>
+
+<DemoCard title="Card advanced, centred" of={PaginationStories.CardAdvancedCenter} snippets={paginationBarSnippets.CardAdvancedCenter}>
+
+The page controls centred, rows per page kept on the left.
+
+</DemoCard>
+
+<DemoCard title="Dot indicators, md" of={PaginationStories.DotIndicatorsMd} snippets={paginationBarSnippets.DotIndicatorsMd}>
+
+8px dots, 12px apart. Framed puts them on a brand pill so they read over a photo.
+
+</DemoCard>
+
+<DemoCard title="Dot indicators, lg" of={PaginationStories.DotIndicatorsLg} snippets={paginationBarSnippets.DotIndicatorsLg}>
+
+10px dots, 16px apart.
+
+</DemoCard>
+
+<DemoCard title="Line indicators, md" of={PaginationStories.LineIndicatorsMd} snippets={paginationBarSnippets.LineIndicatorsMd}>
+
+40 × 6px lines, 12px apart.
+
+</DemoCard>
+
+<DemoCard title="Line indicators, lg" of={PaginationStories.LineIndicatorsLg} snippets={paginationBarSnippets.LineIndicatorsLg}>
+
+40 × 8px lines, 16px apart.
+
+</DemoCard>
+
 ## API
 
 Inputs, outputs and their types, read from the component's own source.
@@ -119,6 +211,9 @@ Inputs, outputs and their types, read from the component's own source.
 | Telling the user there are no results | `baps-alert` or `baps-message` | Rendering an empty paginator over an empty table |
 
 ## Accessibility
+
+- `baps-pagination-bar` is a `<nav>` named by `ariaLabel`; page buttons are named "Page N", the current one carries `aria-current="page"`, and Previous and Next use the native `disabled` attribute at either end. In card advanced the page field is named "Current page" and the select sits inside its "Rows per page" label.
+- `baps-pagination-dots` is a group named by `ariaLabel`; every mark is a button named by `itemLabel` ("Go to slide 2 of 3") and the current one carries `aria-current`. md dots are 20px apart centre to centre, under the 24px WCAG 2.5.8 target spacing at Untitled geometry; use lg dots or lines where touch matters.
 
 - Root wraps in `role="navigation"` with `[attr.aria-label]="ariaLabel"` (default `"Pagination"`).
 - Every icon-only nav button carries its own `aria-label` ("First page" / "Previous page" / "Next page" / "Last page").

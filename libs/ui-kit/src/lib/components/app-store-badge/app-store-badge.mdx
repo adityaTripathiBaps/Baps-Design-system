@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as AppStoreBadgeStories from './app-store-badge.stories';
+import { appStoreBadgeSnippets } from './app-store-badge.snippets';
+
+<Meta of={AppStoreBadgeStories} />
+
+<PageHeader title="App store badge" copyOf={AppStoreBadgeStories.Playground}>
+A link to your app's page on Google Play, the App Store, Galaxy Store, AppGallery or F-Droid.
+</PageHeader>
+
+<DemoCard title="App store badge example" of={AppStoreBadgeStories.Example} snippets={appStoreBadgeSnippets.Example} hideCustom />
+
+## Overview
+
+Use it where people can download a BAPS app: a landing page, an email footer, a "get the app" banner. The badge art and its colours belong to each store, so it looks the same in MyBKY and Sampark and does not follow the brand toolbar.
+
+## Usage
+
+```html
+<baps-app-store-badge store="google-play" href="https://play.google.com/store/apps/details?id=org.baps.app" />
+```
+
+## Examples
+
+<DemoCard controls title="Playground" of={AppStoreBadgeStories.Playground} snippets={appStoreBadgeSnippets.Playground} />
+
+<DemoCard title="Brand" of={AppStoreBadgeStories.Brand} snippets={appStoreBadgeSnippets.Brand}>
+
+`theme="brand"` (the default): the stores' own black badges with colour logos.
+
+</DemoCard>
+
+<DemoCard title="Black outline" of={AppStoreBadgeStories.BlackOutline} snippets={appStoreBadgeSnippets.BlackOutline}>
+
+`theme="black-outline"`: a white badge with black outline and art, for light pages.
+
+</DemoCard>
+
+<DemoCard title="White outline" of={AppStoreBadgeStories.WhiteOutline} snippets={appStoreBadgeSnippets.WhiteOutline}>
+
+`theme="white-outline"`: no fill, white outline and art. Put it on a dark or photo background only.
+
+</DemoCard>
+
+<DemoCard title="Sizes" of={AppStoreBadgeStories.Sizes} snippets={appStoreBadgeSnippets.Sizes}>
+
+`size="md"` is 40px tall and `size="lg"` 44px. The width follows each store's artwork.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={AppStoreBadgeStories} />
+
+## When not to use
+
+| Need                                  | Use                 | Not this          |
+| ------------------------------------- | ------------------- | ----------------- |
+| A link to a website                   | `baps-link`         | A store badge     |
+| Sign in with a Google or Apple account | `baps-social-button` | A store badge     |
+| A button that does something in the app | `baps-button`     | A store badge     |
+
+## Accessibility
+
+- It is a real link (`<a href>`), so Enter opens it and it appears in the links list of a screen reader.
+- The link is named with the store's own wording, such as "Get it on Google Play". Pass `label` to say more, for example "Get the Shibir app on Google Play".
+- The badge art is decorative (`aria-hidden`).
+- `target="_blank"` opens a new tab and adds `rel="noopener noreferrer"`. Say so in the surrounding text if it matters.
+- Keyboard focus draws a 2px outline in the brand colour around the badge.
+
+<PageNav />

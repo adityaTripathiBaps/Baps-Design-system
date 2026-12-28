@@ -3,6 +3,7 @@ import { moduleMetadata } from '@storybook/angular';
 import { FormsModule } from '@angular/forms';
 
 import { BapsAvatar } from '../avatar/avatar.component';
+import { BapsIcon } from '../icon/icon.component';
 import { BapsTag } from '../tag/tag.component';
 import { BapsCheckboxCard } from './checkbox-card.component';
 
@@ -16,7 +17,7 @@ const meta: Meta<BapsCheckboxCard> = {
   id: 'components-checkbox-card',
   tags: ['ds:mybky', 'ds:sampark'],
   component: BapsCheckboxCard,
-  decorators: [moduleMetadata({ imports: [BapsCheckboxCard, BapsAvatar, BapsTag, FormsModule] })],
+  decorators: [moduleMetadata({ imports: [BapsCheckboxCard, BapsAvatar, BapsIcon, BapsTag, FormsModule] })],
   argTypes: {
     type: { control: 'radio', options: ['checkbox', 'radio'] },
     indicator: { control: 'radio', options: ['leading', 'trailing'] },
@@ -126,6 +127,73 @@ export const WithAvatar: Story = {
   }),
 };
 
+/**
+ * Untitled UI radio group "Icon simple": a featured icon, a title and a hint,
+ * with the check circle after the text.
+ */
+export const IconSimple: Story = {
+  name: 'Icon simple',
+  render: () => ({
+    props: { seva: 'kitchen' },
+    template: `
+      <fieldset style="border:0; margin:0; padding:0; display:flex; flex-direction:column; gap:0.75rem; max-width:32rem">
+        <legend style="margin-bottom:0.75rem; font-weight:500">Seva area</legend>
+        <baps-checkbox-card type="radio" name="seva-area" value="kitchen" icon="cup" indicator="trailing"
+          label="Kitchen" hint="Cook and serve prasad after the arti." [(ngModel)]="seva" />
+        <baps-checkbox-card type="radio" name="seva-area" value="parking" icon="bus" indicator="trailing"
+          label="Parking" hint="Guide cars into the north lot." [(ngModel)]="seva" />
+        <baps-checkbox-card type="radio" name="seva-area" value="welcome" icon="user-heart" indicator="trailing"
+          label="Welcome desk" hint="Greet families and hand out programmes." [(ngModel)]="seva" />
+      </fieldset>
+    `,
+  }),
+};
+
+/**
+ * Untitled UI radio group "Avatar": an avatar, the person's name and their
+ * username after it, with the check circle after the text.
+ */
+export const AvatarOption: Story = {
+  name: 'Avatar option',
+  render: () => ({
+    props: { assignee: 'nilesh' },
+    template: `
+      <fieldset style="border:0; margin:0; padding:0; display:flex; flex-direction:column; gap:0.75rem; max-width:32rem">
+        <legend style="margin-bottom:0.75rem; font-weight:500">Assign the seva to</legend>
+        <baps-checkbox-card type="radio" name="assignee" value="nilesh" indicator="trailing"
+          label="Nilesh Patel" labelMeta="@nilesh.patel" [(ngModel)]="assignee">
+          <baps-avatar bapsCardMedia label="NP" size="s" aria-hidden="true" />
+        </baps-checkbox-card>
+        <baps-checkbox-card type="radio" name="assignee" value="priya" indicator="trailing"
+          label="Priya Shah" labelMeta="@priya.shah" [(ngModel)]="assignee">
+          <baps-avatar bapsCardMedia label="PS" size="s" aria-hidden="true" />
+        </baps-checkbox-card>
+      </fieldset>
+    `,
+  }),
+};
+
+/**
+ * Untitled UI radio group "Checkbox": one choice, drawn with the checkbox's
+ * box and check. control="checkbox" keeps a real radio underneath, so arrow
+ * keys and the single model work as for any radio card.
+ */
+export const CheckboxIndicator: Story = {
+  name: 'Checkbox indicator',
+  render: () => ({
+    props: { slot: 'saturday' },
+    template: `
+      <fieldset style="border:0; margin:0; padding:0; display:flex; flex-direction:column; gap:0.75rem; max-width:32rem">
+        <legend style="margin-bottom:0.75rem; font-weight:500">Sabha day</legend>
+        <baps-checkbox-card type="radio" control="checkbox" name="sabha-day" value="saturday"
+          label="Saturday" labelMeta="5 to 7 PM" hint="Bal and kishore sabha." [(ngModel)]="slot" />
+        <baps-checkbox-card type="radio" control="checkbox" name="sabha-day" value="sunday"
+          label="Sunday" labelMeta="4 to 6 PM" hint="Weekly satsang sabha." [(ngModel)]="slot" />
+      </fieldset>
+    `,
+  }),
+};
+
 /** The default slot sits under the text: a tag, a price, a short list. */
 export const WithContent: Story = {
   render: () => ({
@@ -140,6 +208,96 @@ export const WithContent: Story = {
           <baps-tag value="Best value" severity="success" />
         </baps-checkbox-card>
       </fieldset>
+    `,
+  }),
+};
+
+/**
+ * Untitled UI "Icon card" (1142:93998), built from the default slot: an offer
+ * block with a price row, a description and a badge. In a narrow card
+ * (Breakpoint=Mobile) the badge moves above the price; resize the canvas or
+ * see the Mobile story.
+ */
+export const IconCard: Story = {
+  name: 'Icon card',
+  render: () => ({
+    props: { pass: 'family' },
+    template: `
+      <fieldset style="border:0; margin:0; padding:0; display:flex; flex-direction:column; gap:0.75rem; max-width:48rem">
+        <legend style="margin-bottom:0.75rem; font-weight:500">Diwali shibir pass</legend>
+        <baps-checkbox-card type="radio" name="pass" value="single" icon="user" indicator="trailing" size="md"
+          label="Single pass" [(ngModel)]="pass">
+          <div class="baps-checkbox-card__offer">
+            <div class="baps-checkbox-card__offer-text">
+              <span class="baps-checkbox-card__price"><span class="baps-checkbox-card__amount">₹500</span> per person</span>
+              <span>Three days of sabha, meals and a seat at the assembly.</span>
+            </div>
+          </div>
+        </baps-checkbox-card>
+        <baps-checkbox-card type="radio" name="pass" value="family" icon="user-heart" indicator="trailing" size="md"
+          label="Family pass" [(ngModel)]="pass">
+          <div class="baps-checkbox-card__offer">
+            <div class="baps-checkbox-card__offer-text">
+              <span class="baps-checkbox-card__price"><span class="baps-checkbox-card__amount">₹1,500</span> per family</span>
+              <span>Up to six people from one home, with family seating.</span>
+            </div>
+            <baps-tag value="Early bird" severity="success" />
+          </div>
+        </baps-checkbox-card>
+      </fieldset>
+    `,
+  }),
+};
+
+/**
+ * Untitled UI "Payment icon" (1142:83162): a 46 × 32 tile in the
+ * bapsCardMedia slot, here with a BAPS icon. Card-brand logos are not shipped.
+ * Untitled's "Set as default" and "Edit" links are left out: a button inside
+ * the card's label would be a control nested in a control.
+ */
+export const PaymentIcon: Story = {
+  name: 'Payment icon',
+  render: () => ({
+    props: { method: 'card' },
+    template: `
+      <fieldset style="border:0; margin:0; padding:0; display:flex; flex-direction:column; gap:0.75rem; max-width:48rem">
+        <legend style="margin-bottom:0.75rem; font-weight:500">Pay for the shibir with</legend>
+        <baps-checkbox-card type="radio" name="method" value="card" indicator="trailing"
+          label="Card ending in 4821" hint="Expires 08/2028" [(ngModel)]="method">
+          <span bapsCardMedia class="baps-checkbox-card__payment"><baps-icon name="card-send" size="md" /></span>
+        </baps-checkbox-card>
+        <baps-checkbox-card type="radio" name="method" value="wallet" indicator="trailing"
+          label="Mandal wallet" hint="Balance ₹2,400" [(ngModel)]="method">
+          <span bapsCardMedia class="baps-checkbox-card__payment"><baps-icon name="wallet-money" size="md" /></span>
+        </baps-checkbox-card>
+      </fieldset>
+    `,
+  }),
+};
+
+/**
+ * Breakpoint=Mobile: the same cards in Untitled's 343px mobile frame. The
+ * anatomy does not change; text wraps, and an Icon card offer stacks with the
+ * badge first.
+ */
+export const Mobile: Story = {
+  render: () => ({
+    props: { parking: true, pass: 'family' },
+    template: `
+      <div style="display:flex; flex-direction:column; gap:0.75rem; width:21.4375rem; max-width:100%">
+        <baps-checkbox-card label="Parking seva" labelMeta="4 to 8 PM"
+          hint="Guide cars into the north lot from gate 2 and keep the fire lane clear." [(ngModel)]="parking" />
+        <baps-checkbox-card type="radio" name="mobile-pass" value="family" icon="user-heart" indicator="trailing" size="md"
+          label="Family pass" [(ngModel)]="pass">
+          <div class="baps-checkbox-card__offer">
+            <div class="baps-checkbox-card__offer-text">
+              <span class="baps-checkbox-card__price"><span class="baps-checkbox-card__amount">₹1,500</span> per family</span>
+              <span>Up to six people from one home, with family seating.</span>
+            </div>
+            <baps-tag value="Early bird" severity="success" />
+          </div>
+        </baps-checkbox-card>
+      </div>
     `,
   }),
 };

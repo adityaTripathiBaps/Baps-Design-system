@@ -1,0 +1,71 @@
+/* baps-table-state — Untitled UI table empty / error / offline states
+ * (zXcpCj6tGToI8RVYKsSZll "Empty states", used in Tables 214:0):
+ *
+ *   48px featured icon, 16px to the text
+ *   title 16/24 semibold, description 14/20, 4px apart, at most 352px wide
+ *   actions 24px under the text, 12px apart
+ *   40px above and below inside the table body
+ *
+ * Colours are BAPS tokens; the icon's colour comes from baps-featured-icon.
+ */
+baps-table-state {
+  --ts-title: var(--color-mybky-text-primary);
+  --ts-text: var(--color-mybky-text-secondary);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-10) var(--space-4);
+  text-align: center;
+  white-space: normal;
+}
+
+:is(baps-table-state.baps-sampark, .baps-ds-sampark baps-table-state) {
+  --ts-title: var(--color-sampark-text-primary);
+  --ts-text: var(--color-sampark-text-secondary);
+}
+
+.baps-dark baps-table-state {
+  --ts-title: var(--color-mybky-dark-text-primary);
+  --ts-text: var(--color-mybky-dark-text-secondary);
+}
+
+.baps-dark :is(baps-table-state.baps-sampark, .baps-ds-sampark baps-table-state) {
+  --ts-title: var(--color-sampark-dark-text-primary);
+  --ts-text: var(--color-sampark-dark-text-secondary);
+}
+
+baps-table-state .baps-table-state__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: calc(var(--space-16) * 5 + var(--space-8));
+}
+
+baps-table-state .baps-table-state__title {
+  margin: 0;
+  color: var(--ts-title);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--space-6);
+}
+
+baps-table-state .baps-table-state__description {
+  margin: 0;
+  color: var(--ts-text);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+
+baps-table-state .baps-table-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+baps-table-state .baps-table-state__actions:empty {
+  display: none;
+}

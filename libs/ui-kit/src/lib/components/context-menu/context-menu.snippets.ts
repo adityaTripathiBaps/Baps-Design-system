@@ -37,6 +37,37 @@ export function Example() {
   );
 }`;
 
+const ADVANCED_REACT = `import { useRef, useState } from 'react';
+${SETUP.replace('type BapsMenuTreeItem', 'type BapsContextMenuItem')}
+
+export function Example() {
+  const card = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(true);
+  const [compact, setCompact] = useState(false);
+  const [sort, setSort] = useState<'date' | 'name'>('date');
+  const items: BapsContextMenuItem[] = [
+    { label: 'Share', sectionHeader: true },
+    { label: 'Copy link', icon: 'pi pi-link', shortcut: '⌘C' },
+    { separator: true },
+    { label: 'View', sectionHeader: true },
+    { label: 'Pin to top', checked: pinned, command: () => setPinned(!pinned) },
+    { label: 'Compact view', checked: compact, selectionIndicator: 'toggle', command: () => setCompact(!compact) },
+    {
+      label: 'Sort by',
+      items: [
+        { label: 'Due date', checked: sort === 'date', selectionIndicator: 'radio', command: () => setSort('date') },
+        { label: 'Name', checked: sort === 'name', selectionIndicator: 'radio', command: () => setSort('name') },
+      ],
+    },
+  ];
+  return (
+    <>
+      <div ref={card} tabIndex={0}>Book the shibir hall</div>
+      <BapsContextMenu target={card} model={items} ariaLabel="Task actions" />
+    </>
+  );
+}`;
+
 const GLOBAL_REACT = `${SETUP}
 
 const items: BapsMenuTreeItem[] = [
@@ -160,5 +191,25 @@ export const contextMenuSnippets: Record<string, SnippetSet> = {
 // items: MenuItem[] = [
 //   { label: 'Remove', icon: 'pi pi-trash', command: () => this.remove(this.selected) },
 // ];`,
+  },
+  Advanced: {
+    react: ADVANCED_REACT,
+    next: next(ADVANCED_REACT),
+    primeng: `<div #card tabindex="0">Book the shibir hall</div>
+<baps-context-menu [target]="card" [model]="items" ariaLabel="Task actions" />
+
+// items: BapsContextMenuItem[] = [
+//   { label: 'Share', sectionHeader: true },
+//   { label: 'Copy link', icon: 'pi pi-link', shortcut: '⌘C' },
+//   { separator: true },
+//   { label: 'View', sectionHeader: true },
+//   { label: 'Pin to top', checked: this.pinned, command: () => this.togglePin() },
+//   { label: 'Compact view', checked: this.compact, selectionIndicator: 'toggle', command: () => this.toggleCompact() },
+//   { label: 'Sort by', items: [
+//     { label: 'Due date', checked: this.sort === 'date', selectionIndicator: 'radio', command: () => this.sortBy('date') },
+//     { label: 'Name', checked: this.sort === 'name', selectionIndicator: 'radio', command: () => this.sortBy('name') },
+//   ] },
+// ];
+// Rebuild items after each command so the new checked values show.`,
   },
 };

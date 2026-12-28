@@ -47,6 +47,74 @@ Use `prefix` and `suffix` for plain text. For icons or richer markup, project an
 
 <DemoCard title="Min Max Row" of={InputGroupStories.MinMaxRow} snippets={inputGroupSnippets.MinMaxRow} />
 
+<DemoCard title="Leading dropdown" of={InputGroupStories.LeadingDropdown} snippets={inputGroupSnippets.LeadingDropdown}>
+
+Untitled UI's leading dropdown: a control in the `input-group-leading-control` slot
+(React: `leadingControl`) sits before the field inside the ring, with no divider
+or tint, and the field reads left-aligned. Give the select its own accessible
+name, such as `ariaLabel="Country code"`; the field keeps its visible label.
+
+</DemoCard>
+
+<DemoCard title="Leading text" of={InputGroupStories.LeadingText} snippets={inputGroupSnippets.LeadingText}>
+
+A fixed "https://" in front of the field is a `prefix`. The text stays readable by a screen reader, so the field's label can say just "Mandir website".
+
+</DemoCard>
+
+<DemoCard title="Trailing dropdown" of={InputGroupStories.TrailingDropdown} snippets={inputGroupSnippets.TrailingDropdown}>
+
+The mirror of the leading dropdown: a control in the `input-group-trailing-control`
+slot (React: `trailingControl`) sits after the field inside the ring, with no
+divider or tint. Give the select its own name, here `ariaLabel="Currency"`.
+
+</DemoCard>
+
+<DemoCard title="Trailing button" of={InputGroupStories.TrailingButton} snippets={inputGroupSnippets.TrailingButton}>
+
+A real `<button>` in the `input-group-control` slot becomes its own segment
+after the field, with a hairline on its inner edge. Its text names the action.
+
+</DemoCard>
+
+<DemoCard title="Shortcut" of={InputGroupStories.Shortcut} snippets={inputGroupSnippets.Shortcut}>
+
+A `<kbd class="baps-input-group__shortcut">` in the trailing slot draws Untitled's
+"⌘K" hint: 12px medium text in a 1px box. It is only the hint; bind the key in
+the app. A decorative glyph in the leading slot takes `aria-hidden="true"`.
+
+</DemoCard>
+
+<DemoCard title="Payment input" of={InputGroupStories.PaymentInput} snippets={inputGroupSnippets.PaymentInput}>
+
+A card glyph before the card number, with `autocomplete="cc-number"` and a
+numeric keyboard. Card-brand logos are not shipped: the glyph is the BAPS
+`card-send` icon.
+
+</DemoCard>
+
+<DemoCard title="Date input" of={InputGroupStories.DateInput} snippets={inputGroupSnippets.DateInput}>
+
+A native `type="date"` field in the group. The browser draws the picker, takes
+typed dates and shows the reader's own day order.
+
+</DemoCard>
+
+<DemoCard title="Tag input" of={InputGroupStories.TagInput} snippets={inputGroupSnippets.TagInput}>
+
+Enter adds what was typed as a tag in a `baps-tag-group` under the field, as
+Untitled's tags-outside layout. Each tag's X removes it. The hint says how to add one.
+
+</DemoCard>
+
+<DemoCard title="Invalid" of={InputGroupStories.Invalid} snippets={inputGroupSnippets.Invalid}>
+
+`p-invalid` on the field turns the whole ring to the error colour. An
+`alert-circle` with `baps-input-group__error-icon` in the trailing slot repeats
+it in the same colour. The message under the field says what to fix.
+
+</DemoCard>
+
 <BrandOnly brand="sampark">
 
 <DemoCard title="With Input Number" of={InputGroupStories.WithInputNumber}>

@@ -40,6 +40,16 @@ export type BapsFileUploadProps = NativeProps & {
     files: readonly File[],
     event: BapsFileUploadEvent,
   ) => void;
+  /**
+   * Largest accepted file in bytes. Bigger files go to onFilesRejected and the
+   * description turns to the error colour until an accepted pick.
+   */
+  maxFileSize?: number;
+  /** Files refused by maxFileSize, or dropped files that do not match accept. */
+  onFilesRejected?: (
+    files: readonly File[],
+    event: BapsFileUploadEvent,
+  ) => void;
   inputRef?: Ref<HTMLInputElement>;
   ref?: Ref<HTMLElement>;
 };
@@ -66,6 +76,8 @@ export function BapsFileUpload({
   brand = 'mybky',
   inputProps,
   onFilesSelected,
+  maxFileSize,
+  onFilesRejected,
   inputRef,
   className,
   ref,
@@ -73,6 +85,7 @@ export function BapsFileUpload({
 }: BapsFileUploadProps): ReactElement {
   const internalInputRef = useRef<HTMLInputElement | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [rejected, setRejected] = useState(false);
   const open = () => {
     if (!disabled) internalInputRef.current?.click();
   };
@@ -81,9 +94,19 @@ export function BapsFileUpload({
     files: FileList | readonly File[],
     event: BapsFileUploadEvent,
   ) => {
-    const selected = Array.from(files);
-    if (selected.length === 0) return;
-    onFilesSelected?.(multiple ? selected : selected.slice(0, 1), event);
+    const picked = Array.from(files);
+    if (picked.length === 0) return;
+    const dropped = event.type === 'drop';
+    const selected = multiple ? picked : picked.slice(0, 1);
+    const refused = selected.filter(
+      (file) =>
+        (maxFileSize !== undefined && file.size > maxFileSize) ||
+        (dropped && !bapsFileMatchesAccept(file, accept)),
+    );
+    setRejected(refused.length > 0);
+    if (refused.length) onFilesRejected?.(refused, event);
+    const accepted = selected.filter((file) => !refused.includes(file));
+    if (accepted.length) onFilesSelected?.(accepted, event);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -97,7 +120,7 @@ export function BapsFileUpload({
       className={joinClassNames(
         'baps-file-upload-zone',
         dragOver && 'baps-file-upload-dragover',
-        invalid && 'baps-file-upload-invalid',
+        (invalid || rejected) && 'baps-file-upload-invalid',
         disabled && 'baps-file-upload-disabled',
       )}
       role="button"
@@ -106,7 +129,7 @@ export function BapsFileUpload({
         ariaLabel ?? (typeof hint === 'string' ? hint : 'Upload files')
       }
       aria-disabled={disabled || undefined}
-      aria-invalid={invalid || undefined}
+      aria-invalid={invalid || rejected || undefined}
       onClick={open}
       onKeyDown={handleKeyDown}
       onDragOver={(event) => {
@@ -170,7 +193,14 @@ export function BapsFileUpload({
         <p className="baps-file-upload-hint">{hint}</p>
       )}
       {description !== undefined && description !== null && (
-        <p className="baps-file-upload-hint">{description}</p>
+        <p
+          className={joinClassNames(
+            'baps-file-upload-hint',
+            rejected && 'baps-file-upload-hint--error',
+          )}
+        >
+          {description}
+        </p>
       )}
     </div>
   );
@@ -190,3 +220,21 @@ export function BapsFileUpload({
 }
 
 BapsFileUpload.displayName = 'BapsFileUpload';
+
+/** Native `accept` semantics: ".png", "image/*" or "image/png", comma-separated. */
+export function bapsFileMatchesAccept(file: File, accept?: string): boolean {
+  if (!accept?.trim()) return true;
+  const name = file.name.toLowerCase();
+  const type = (file.type || '').toLowerCase();
+  return accept
+    .split(',')
+    .map((t) => t.trim().toLowerCase())
+    .filter(Boolean)
+    .some((t) =>
+      t.startsWith('.')
+        ? name.endsWith(t)
+        : t.endsWith('/*')
+          ? type.startsWith(t.slice(0, -1))
+          : type === t,
+    );
+}

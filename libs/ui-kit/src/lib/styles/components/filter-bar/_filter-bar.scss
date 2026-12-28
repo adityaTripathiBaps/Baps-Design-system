@@ -1,0 +1,277 @@
+/* baps-filter-bar, baps-filter-rows — Untitled UI "Filter bars".
+ *
+ * Bar: one row, leading and trailing groups 12px apart, wrapping on a
+ * narrow screen. Filters trigger = Untitled secondary button md: 40px high,
+ * 10px 14px padding, 1px border, xs shadow, 14/20 semibold, 20px icon 6px
+ * from the label, count badge 20px high. Clear all = link-gray text button.
+ * Dropdown: 4px under the trigger, right-aligned, 16px padding, brand
+ * dropdown shadow and md radius, up to 32rem wide.
+ * Rows: "Where / and" in a 48px column, field, operator and value controls
+ * 40px high and 8px apart, a 40px remove button, then "Add filter".
+ *
+ * Shape follows the brand (MyBKY pill controls, Sampark 4px), as the kit
+ * button and input do. Colours are kit aliases, which flip under
+ * .baps-dark, or alpha tints. No token: the 32rem dropdown width, written
+ * calc(var(--space-16) * 8).
+ */
+baps-filter-bar,
+baps-filter-rows {
+  --fbar-surface: var(--color-mybky-surface-card);
+  --fbar-border: var(--color-mybky-border-default);
+  --fbar-control-border: var(--color-mybky-mono-500);
+  --fbar-text: var(--color-mybky-text-primary);
+  --fbar-muted: var(--color-mybky-text-secondary);
+  --fbar-icon: var(--color-mybky-text-muted);
+  --fbar-hover: var(--color-mybky-mono-alpha4);
+  --fbar-accent: var(--color-mybky-primary-default);
+  --fbar-accent-text: var(--color-mybky-primary-hover);
+  --fbar-tint: var(--color-mybky-blue-alpha10);
+  --fbar-shadow: var(--shadow-mybky-xs);
+  --fbar-panel-shadow: var(--shadow-mybky-dropdown);
+  --fbar-radius: var(--radius-mybky-pill);
+  --fbar-panel-radius: var(--radius-mybky-md);
+
+  display: block;
+  color: var(--fbar-text);
+  font-family: var(--font-family-mybky);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+
+:is(baps-filter-bar, baps-filter-rows):is(.baps-sampark, .baps-ds-sampark *) {
+  --fbar-surface: var(--color-sampark-surface-card);
+  --fbar-border: var(--color-sampark-border-default);
+  --fbar-control-border: var(--color-sampark-mono-60);
+  --fbar-text: var(--color-sampark-text-primary);
+  --fbar-muted: var(--color-sampark-text-secondary);
+  --fbar-icon: var(--color-sampark-text-muted);
+  --fbar-hover: var(--color-sampark-mono-alpha4);
+  --fbar-accent: var(--color-sampark-primary-default);
+  --fbar-accent-text: var(--color-sampark-primary-hover);
+  --fbar-tint: var(--color-sampark-primary-alpha10);
+  --fbar-shadow: var(--shadow-sampark-xs);
+  --fbar-panel-shadow: var(--shadow-sampark-dropdown);
+  --fbar-radius: var(--radius-sampark-default);
+  --fbar-panel-radius: var(--radius-sampark-md);
+
+  font-family: var(--font-family-sampark);
+}
+
+/* ── Bar ── */
+baps-filter-bar .baps-filter-bar__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+baps-filter-bar .baps-filter-bar__start,
+baps-filter-bar .baps-filter-bar__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+baps-filter-bar .baps-filter-bar__start:empty {
+  display: none;
+}
+
+/* A lone trailing group still sits on the right. */
+baps-filter-bar .baps-filter-bar__end {
+  margin-inline-start: auto;
+}
+
+baps-filter-bar .baps-filter-bar__dropdown {
+  position: relative;
+}
+
+baps-filter-bar .baps-filter-bar__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  box-sizing: border-box;
+  height: var(--space-10);
+  padding: var(--space-2-5) var(--space-3-5);
+  border: 1px solid var(--fbar-control-border);
+  border-radius: var(--fbar-radius);
+  background: var(--fbar-surface);
+  box-shadow: var(--fbar-shadow);
+  color: var(--fbar-text);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+baps-filter-bar .baps-filter-bar__trigger baps-icon {
+  color: var(--fbar-icon);
+}
+
+baps-filter-bar .baps-filter-bar__trigger:hover:not(:disabled),
+baps-filter-bar.baps-filter-bar--open .baps-filter-bar__trigger {
+  background: var(--fbar-hover);
+}
+
+baps-filter-bar .baps-filter-bar__trigger--applied {
+  border-color: var(--fbar-accent);
+}
+
+baps-filter-bar .baps-filter-bar__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-5);
+  height: var(--space-5);
+  padding: 0 var(--space-1-5);
+  box-sizing: border-box;
+  border-radius: var(--radius-mybky-pill);
+  background: var(--fbar-tint);
+  color: var(--fbar-accent-text);
+  font-size: var(--font-size-xs);
+  line-height: 1;
+}
+
+baps-filter-bar .baps-filter-bar__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+baps-filter-bar .baps-filter-bar__clear {
+  padding: var(--space-2) var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--fbar-muted);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+baps-filter-bar .baps-filter-bar__clear:hover:not(:disabled) {
+  color: var(--fbar-text);
+  text-decoration: underline;
+}
+
+baps-filter-bar :is(.baps-filter-bar__trigger, .baps-filter-bar__clear):focus-visible {
+  outline: var(--border-width-2) solid var(--fbar-accent);
+  outline-offset: var(--space-0-5);
+}
+
+baps-filter-bar :is(.baps-filter-bar__trigger, .baps-filter-bar__clear):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+baps-filter-bar .baps-filter-bar__panel {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-end: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(calc(var(--space-16) * 8), calc(100vw - var(--space-8)));
+  padding: var(--space-4);
+  border: 1px solid var(--fbar-border);
+  border-radius: var(--fbar-panel-radius);
+  background: var(--fbar-surface);
+  box-shadow: var(--fbar-panel-shadow);
+}
+
+baps-filter-bar .baps-filter-bar__panel[hidden] {
+  display: none;
+}
+
+baps-filter-bar .baps-filter-bar__applied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+baps-filter-bar .baps-filter-bar__applied:empty {
+  display: none;
+}
+
+/* ── Rows ── */
+baps-filter-rows .baps-filter-rows__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+baps-filter-rows .baps-filter-rows__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+baps-filter-rows .baps-filter-rows__join {
+  width: var(--space-12);
+  color: var(--fbar-muted);
+}
+
+baps-filter-rows .baps-filter-rows__control {
+  box-sizing: border-box;
+  height: var(--space-10);
+  min-width: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--fbar-control-border);
+  border-radius: var(--fbar-radius);
+  background: var(--fbar-surface);
+  box-shadow: var(--fbar-shadow);
+  color: var(--fbar-text);
+  font: inherit;
+}
+
+baps-filter-rows .baps-filter-rows__value {
+  flex: 1 1 calc(var(--space-16) * 2);
+}
+
+baps-filter-rows .baps-filter-rows__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-10);
+  height: var(--space-10);
+  border: 0;
+  border-radius: var(--fbar-radius);
+  background: transparent;
+  color: var(--fbar-icon);
+  cursor: pointer;
+}
+
+baps-filter-rows .baps-filter-rows__remove:hover:not(:disabled) {
+  background: var(--fbar-hover);
+  color: var(--fbar-text);
+}
+
+baps-filter-rows .baps-filter-rows__add {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-block-start: var(--space-3);
+  padding: var(--space-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--fbar-accent-text);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+baps-filter-rows :is(.baps-filter-rows__control, .baps-filter-rows__remove, .baps-filter-rows__add):focus-visible {
+  outline: var(--border-width-2) solid var(--fbar-accent);
+  outline-offset: var(--space-0-5);
+}
+
+baps-filter-rows :is(.baps-filter-rows__control, .baps-filter-rows__remove, .baps-filter-rows__add):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

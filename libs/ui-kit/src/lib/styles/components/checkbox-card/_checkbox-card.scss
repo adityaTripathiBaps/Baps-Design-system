@@ -129,6 +129,11 @@ baps-checkbox-card .baps-checkbox-card__control svg {
   border-radius: 50%;
 }
 
+/* md: Untitled puts 12px between a leading control and the text (8px at sm). */
+baps-checkbox-card.baps-checkbox-card--md.baps-checkbox-card--leading .baps-checkbox-card__control {
+  margin-inline-end: var(--space-1);
+}
+
 /* Leading keeps source order; trailing moves the control after the text. */
 baps-checkbox-card.baps-checkbox-card--leading .baps-checkbox-card__control {
   order: 0;
@@ -168,6 +173,69 @@ baps-checkbox-card.baps-checkbox-card--md .baps-checkbox-card__hint {
 /* Default-slot content (a tag, a price) sits under the text block. */
 baps-checkbox-card .baps-checkbox-card__text > :not(.baps-checkbox-card__label, .baps-checkbox-card__hint) {
   margin-block-start: var(--space-2);
+}
+
+/* ── Payment icon media (Untitled Type=Payment icon, 1142:83162) ──
+   A 46 × 32 tile holding a BAPS icon, 12px from the text. 46 has no token,
+   so it is a sum of spacing tokens. Card-brand logos are not shipped. */
+baps-checkbox-card .baps-checkbox-card__payment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(var(--space-10) + var(--space-1-5));
+  height: var(--space-8);
+  margin-inline-end: var(--space-1);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-control-radius);
+  background: var(--cc-background);
+  color: var(--cc-title);
+}
+
+/* ── Icon card offer (Untitled Type=Icon card body, 1142:93998 desktop,
+   1142:94170 mobile): a price row and a description, with a badge beside
+   them. In a narrow card (Breakpoint=Mobile) the badge moves above the
+   price and the block stacks with 16px gaps. The text column is the query
+   container only when it holds an offer, so no other card gains size
+   containment. 30/38 has no type token; both are sums of existing ones. */
+baps-checkbox-card .baps-checkbox-card__text:has(> .baps-checkbox-card__offer) {
+  container-type: inline-size;
+}
+baps-checkbox-card .baps-checkbox-card__text > .baps-checkbox-card__offer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin-block-start: var(--space-4);
+}
+baps-checkbox-card .baps-checkbox-card__offer-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--cc-hint);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+baps-checkbox-card .baps-checkbox-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+baps-checkbox-card .baps-checkbox-card__amount {
+  color: var(--cc-title);
+  font-size: calc(var(--font-size-xl) * 1.5);
+  font-weight: var(--font-weight-semibold);
+  line-height: calc(var(--space-9) + var(--space-0-5));
+}
+@container (max-width: 480px) {
+  baps-checkbox-card .baps-checkbox-card__text > .baps-checkbox-card__offer {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  baps-checkbox-card .baps-checkbox-card__offer > :not(.baps-checkbox-card__offer-text) {
+    order: -1;
+  }
 }
 
 /* ── Hover and keyboard focus ── */
@@ -213,6 +281,20 @@ baps-checkbox-card.baps-checkbox-card--trailing .baps-checkbox-card__input:check
   color: var(--cc-on-accent);
 }
 baps-checkbox-card.baps-checkbox-card--trailing .baps-checkbox-card__input:checked ~ .baps-checkbox-card__control svg {
+  display: block;
+}
+
+/* control="checkbox" on a leading radio: the checkbox's square box and check
+   instead of the ring and dot (Untitled single-select checkbox group). */
+baps-checkbox-card.baps-checkbox-card--box:not(.baps-checkbox-card--trailing) .baps-checkbox-card__control {
+  border-radius: var(--cc-control-radius);
+}
+baps-checkbox-card.baps-checkbox-card--box:not(.baps-checkbox-card--trailing)
+  .baps-checkbox-card__input:checked
+  ~ .baps-checkbox-card__control::after {
+  content: none;
+}
+baps-checkbox-card.baps-checkbox-card--box .baps-checkbox-card__input:checked ~ .baps-checkbox-card__control svg {
   display: block;
 }
 

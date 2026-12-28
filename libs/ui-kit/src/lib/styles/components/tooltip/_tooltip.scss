@@ -30,6 +30,52 @@
   --p-tooltip-border-radius: var(--radius-sampark-default);
 }
 
+/* ── 1b. Untitled UI variants (Figma zXcpCj6tGToI8RVYKsSZll 1052:489) ────
+   bapsTooltip / BapsTooltip add these classes:
+     .baps-tooltip-no-arrow  tooltipArrow=false   Arrow=None
+     .baps-tooltip-light     tooltipTheme="light" Theme=Light: white card,
+                             12/18 semibold Gray/700 text, 8px 12px padding,
+                             8px radius, Shadow/lg
+     .baps-tooltip-rich      title + supporting text: 320px wide
+   Everything goes through PrimeNG's own --p-tooltip-* variables, which both
+   the Angular overlay and the React frame below read, arrow colour included.
+   Colours are the card surface and secondary text aliases, so the dark
+   scheme flips them. Shadow/lg -> --shadow-mybky-card /
+   --shadow-sampark-toast (same two-layer lg shape; their second layer is
+   16% where Untitled's is 3%, no closer token). 320px has no token (there
+   are no sizing tokens); written as 20rem.
+   Not taken: Untitled's 16 x 6 rounded arrow. The arrow stays PrimeNG's
+   8 x 4 triangle, which the gutter and placement maths depend on. */
+.p-tooltip.baps-tooltip-no-arrow .p-tooltip-arrow {
+  display: none;
+}
+
+.p-tooltip.baps-tooltip-light,
+:is(.baps-ds-sampark .p-tooltip, .p-tooltip.baps-sampark).baps-tooltip-light {
+  --p-tooltip-background: var(--color-mybky-surface-card);
+  --p-tooltip-color: var(--color-mybky-text-secondary);
+  --p-tooltip-shadow: var(--shadow-mybky-card);
+  --p-tooltip-border-radius: var(--radius-mybky-md);
+  --p-tooltip-padding: var(--space-2) var(--space-3);
+}
+
+:is(.baps-ds-sampark .p-tooltip, .p-tooltip.baps-sampark).baps-tooltip-light {
+  --p-tooltip-background: var(--color-sampark-surface-card);
+  --p-tooltip-color: var(--color-sampark-text-secondary);
+  --p-tooltip-shadow: var(--shadow-sampark-toast);
+  --p-tooltip-border-radius: var(--radius-sampark-md);
+}
+
+.p-tooltip.baps-tooltip-light .p-tooltip-text {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-normal);
+}
+
+.p-tooltip.baps-tooltip-rich {
+  --p-tooltip-max-width: 20rem;
+}
+
 /* ── 2. React frame ──────────────────────────────────────────────────── */
 :where(.p-tooltip[data-baps-framework='react']) {
   --baps-tooltip-gutter: var(--p-tooltip-gutter, 0.25rem);

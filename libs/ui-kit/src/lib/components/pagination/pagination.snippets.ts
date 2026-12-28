@@ -110,7 +110,7 @@ export const paginationSnippets: Record<string, SnippetSet> = {
   Example: {
     ...examples(
       `defaultRows={10}
-      rowsPerPageOptions={[10, 25, 50]}
+      rowsPerPageOptions={[10, 25, 50, 100]}
       showCurrentPageReport
       currentPageReportTemplate="Showing {first}-{last} of {totalRecords} volunteers"
       showFirstLastIcon={false}`,
@@ -119,7 +119,7 @@ export const paginationSnippets: Record<string, SnippetSet> = {
     primeng: `<baps-paginator
   [totalRecords]="86"
   [rows]="10"
-  [rowsPerPageOptions]="[10, 25, 50]"
+  [rowsPerPageOptions]="[10, 25, 50, 100]"
   [showCurrentPageReport]="true"
   currentPageReportTemplate="Showing {first}-{last} of {totalRecords} volunteers"
   [showFirstLastIcon]="false"
@@ -182,4 +182,100 @@ export const paginationSnippets: Record<string, SnippetSet> = {
 />`,
     custom: custom(1, 13),
   },
+};
+
+/* ── Untitled UI pagination: baps-pagination-bar / BapsPaginationBar and
+   baps-pagination-dots / BapsPaginationDots. No Custom tab: the component's
+   own markup is the documented contract, and the drift guard above covers
+   baps-paginator only. ── */
+const BAR_SETUP = `${setupFor('pagination', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsPaginationBar } from '@org/ui-kit-react';`;
+
+const DOTS_SETUP = `${setupFor('pagination', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsPaginationDots } from '@org/ui-kit-react';`;
+
+const barReact = (props: string, setup = BAR_SETUP, tag = 'BapsPaginationBar', total = 10) => {
+  const source = `${setup}
+
+export function Example() {
+  const [page, setPage] = useState(1);
+  return <${tag} ${props} page={page} total={${total}} onPageChange={setPage} />;
+}`;
+  return { react: source, next: next(source) };
+};
+
+const bar = (attrs: string, props: string): SnippetSet => ({
+  primeng: `<baps-pagination-bar ${attrs} [(page)]="page" [total]="10" />`,
+  ...barReact(props),
+});
+
+const advanced = (align: string): SnippetSet => {
+  const attr = align ? ` align="${align}"` : '';
+  const source = `${BAR_SETUP}
+
+export function Example() {
+  const [page, setPage] = useState(1);
+  const [rows, setRows] = useState(10);
+  return (
+    <BapsPaginationBar
+      type="card-advanced"${attr}
+      page={page}
+      total={10}
+      rows={rows}
+      rowsPerPageOptions={[10, 25, 50, 100]}
+      onPageChange={setPage}
+      onRowsChange={setRows}
+    />
+  );
+}`;
+  return {
+    primeng: `<baps-pagination-bar type="card-advanced"${attr} [(page)]="page" [(rows)]="rows" [total]="10" [rowsPerPageOptions]="[10, 25, 50, 100]" />`,
+    react: source,
+    next: next(source),
+  };
+};
+
+const dots = (type: string, size: string): SnippetSet => {
+  const source = `${DOTS_SETUP}
+
+export function Example() {
+  const [page, setPage] = useState(1);
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+      <BapsPaginationDots type="${type}" size="${size}" page={page} total={3} onPageChange={setPage} ariaLabel="Shibir photos" />
+      <BapsPaginationDots type="${type}" size="${size}" framed page={page} total={3} onPageChange={setPage} ariaLabel="Shibir photos, framed" />
+    </div>
+  );
+}`;
+  return {
+    primeng: `<div style="display:flex; align-items:center; gap:2rem">
+  <baps-pagination-dots type="${type}" size="${size}" [(page)]="page" [total]="3" ariaLabel="Shibir photos" />
+  <baps-pagination-dots type="${type}" size="${size}" [framed]="true" [(page)]="page" [total]="3" ariaLabel="Shibir photos, framed" />
+</div>`,
+    react: source,
+    next: next(source),
+  };
+};
+
+export const paginationBarSnippets: Record<string, SnippetSet> = {
+  PageDefault: bar('type="page"', 'type="page"'),
+  PageDefaultCircle: bar('type="page" shape="circle"', 'type="page" shape="circle"'),
+  PageMinimalCenter: bar('type="page-minimal"', 'type="page-minimal"'),
+  CardDefault: bar('type="card"', 'type="card"'),
+  CardMinimalLeft: bar('type="card-minimal" align="left"', 'type="card-minimal" align="left"'),
+  CardMinimalCenter: bar('type="card-minimal" align="center"', 'type="card-minimal" align="center"'),
+  CardMinimalRight: bar('type="card-minimal" align="right"', 'type="card-minimal" align="right"'),
+  ButtonGroupLeft: bar('type="button-group" align="left"', 'type="button-group" align="left"'),
+  ButtonGroupCenter: bar('type="button-group" align="center"', 'type="button-group" align="center"'),
+  ButtonGroupRight: bar('type="button-group" align="right"', 'type="button-group" align="right"'),
+  CardAdvanced: advanced(''),
+  CardAdvancedCenter: advanced('center'),
+  DotIndicatorsMd: dots('dot', 'md'),
+  DotIndicatorsLg: dots('dot', 'lg'),
+  LineIndicatorsMd: dots('line', 'md'),
+  LineIndicatorsLg: dots('line', 'lg'),
 };

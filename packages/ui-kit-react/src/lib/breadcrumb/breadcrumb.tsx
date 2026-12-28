@@ -1,3 +1,5 @@
+'use client';
+
 import {
   createElement,
   type HTMLAttributes,
@@ -5,8 +7,11 @@ import {
   type ReactNode,
   type Ref,
   Fragment,
+  useRef,
+  useState,
 } from 'react';
 import { BapsIcon } from '../icon/icon.js';
+import { BapsMenu, type BapsMenuRef, type MenuItem } from '../menu/menu.js';
 import { BAPS_ICON_NAMES, type BapsIconName } from '../generated/icon-set.js';
 
 export interface BreadcrumbItem {
@@ -20,7 +25,15 @@ export interface BreadcrumbItem {
   command?: () => void;
   /** For Next.js/React Router link components */
   template?: ReactElement;
+  /** Image URL drawn as a small round avatar before the label (decorative). */
+  avatar?: string;
+  /** Account switcher: the crumb becomes a button opening these in a menu. */
+  accounts?: MenuItem[];
 }
+
+/** Untitled UI breadcrumb types. Unset keeps the existing BAPS skin. */
+export type BapsBreadcrumbType = 'text' | 'text-line' | 'button';
+export type BapsBreadcrumbDivider = 'chevron' | 'slash';
 
 export interface BapsBreadcrumbProps extends HTMLAttributes<HTMLElement> {
   model?: BreadcrumbItem[];
@@ -28,8 +41,20 @@ export interface BapsBreadcrumbProps extends HTMLAttributes<HTMLElement> {
   brand?: 'mybky' | 'sampark';
   /** Accessible name for an icon-only home link. */
   homeAriaLabel?: string;
+  /** Untitled UI type: text, text-line (rules above and below) or button. */
+  type?: BapsBreadcrumbType;
+  /** slash draws "/" between crumbs instead of the chevron. */
+  divider?: BapsBreadcrumbDivider;
+  /**
+   * Past this many crumbs (home not counted) the middle ones fold into an
+   * ellipsis button. The first crumb and the last maxVisibleItems - 1 stay.
+   */
+  maxVisibleItems?: number;
+  /** Accessible name of the ellipsis button. */
+  expandLabel?: string;
   ref?: Ref<HTMLElement>;
 }
+
 
 const joinClassNames = (
   ...names: Array<string | false | null | undefined>
@@ -54,6 +79,14 @@ function PrimeIcon({ d, className, evenOdd }: { d: string; className: string; ev
 }
 
 function itemIcon(item: BreadcrumbItem, isHome: boolean): ReactNode {
+  if (item.avatar) {
+    return (
+      <span
+        className="p-breadcrumb-item-icon baps-breadcrumb__avatar"
+        style={{ backgroundImage: `url(${JSON.stringify(item.avatar)})` }}
+      />
+    );
+  }
   if (item.icon) {
     return isKitIcon(item.icon) ? (
       <BapsIcon name={item.icon} size={14} className="p-breadcrumb-item-icon" />
@@ -74,20 +107,65 @@ export function BapsBreadcrumb({
   home,
   brand = 'mybky',
   homeAriaLabel = 'Home',
+  type,
+  divider = 'chevron',
+  maxVisibleItems,
+  expandLabel = 'See all breadcrumb items',
   className,
   ref,
   'aria-label': ariaLabel = 'Breadcrumb',
   ...nativeProps
 }: BapsBreadcrumbProps): ReactElement {
-  const allItems: Array<{ item: BreadcrumbItem; isHome: boolean }> = [];
+  const [expanded, setExpanded] = useState(false);
+  const [openAccounts, setOpenAccounts] = useState<MenuItem[]>([]);
+  const accountsMenu = useRef<BapsMenuRef>(null);
+  const firstHidden = useRef<HTMLAnchorElement & HTMLSpanElement>(null);
+
+  const max = maxVisibleItems ?? 0;
+  const collapse = !expanded && max >= 2 && model.length > max;
+  const shown: Array<BreadcrumbItem | null> = collapse
+    ? [model[0], null, ...model.slice(model.length - (max - 1))]
+    : model;
+
+  const allItems: Array<{ item: BreadcrumbItem | null; isHome: boolean }> = [];
   if (home) allItems.push({ item: home, isHome: true });
-  allItems.push(...model.map((item) => ({ item, isHome: false })));
+  allItems.push(...shown.map((item) => ({ item, isHome: false })));
+  const hasAccounts = model.some((item) => item.accounts);
 
   const content = (
     <nav className={joinClassNames('p-breadcrumb p-component', className)} aria-label={ariaLabel}>
       <ol className="p-breadcrumb-list">
         {allItems.map(({ item, isHome }, index) => {
           const isLast = index === allItems.length - 1;
+          const separator = !isLast && (
+            <li className="p-breadcrumb-separator">
+              <PrimeIcon d={CHEVRON_RIGHT_PATH} className="p-icon p-breadcrumb-separator-icon" />
+            </li>
+          );
+          if (item === null) {
+            // null marks the folded middle of a collapsed trail.
+            return (
+              <Fragment key="ellipsis">
+                <li className="p-breadcrumb-item baps-breadcrumb__ellipsis">
+                  <button
+                    type="button"
+                    className="p-breadcrumb-item-link"
+                    aria-label={expandLabel}
+                    onClick={() => {
+                      setExpanded(true);
+                      // The button goes away: focus the first crumb it hid.
+                      requestAnimationFrame(() => firstHidden.current?.focus());
+                    }}
+                  >
+                    <span className="p-breadcrumb-item-label">…</span>
+                  </button>
+                </li>
+                {separator}
+              </Fragment>
+            );
+          }
+          // The crumb that followed the first one once the trail expands.
+          const revealRef = !collapse && maxVisibleItems && index === (home ? 2 : 1) ? firstHidden : undefined;
           // aria-current="page" is what a screen reader reads for "you are
           // here". The last crumb IS the current page.
           const current = isLast ? 'page' : undefined;
@@ -103,9 +181,27 @@ export function BapsBreadcrumb({
           let itemContent: ReactNode;
           if (item.template) {
             itemContent = item.template;
+          } else if (item.accounts) {
+            const accounts = item.accounts;
+            itemContent = (
+              <button
+                type="button"
+                className="p-breadcrumb-item-link baps-breadcrumb__switcher"
+                aria-haspopup="menu"
+                aria-current={current}
+                onClick={(e) => {
+                  setOpenAccounts(accounts);
+                  item.command?.();
+                  accountsMenu.current?.toggle(e);
+                }}
+              >
+                {inner}
+              </button>
+            );
           } else if (item.url || item.command) {
             itemContent = (
               <a
+                ref={revealRef}
                 className="p-breadcrumb-item-link"
                 href={item.url}
                 aria-label={linkLabel}
@@ -122,7 +218,7 @@ export function BapsBreadcrumb({
             );
           } else {
             itemContent = (
-              <span className="p-breadcrumb-item-link" aria-label={linkLabel} aria-current={current}>
+              <span ref={revealRef} className="p-breadcrumb-item-link" aria-label={linkLabel} aria-current={current}>
                 {inner}
               </span>
             );
@@ -131,16 +227,15 @@ export function BapsBreadcrumb({
           return (
             <Fragment key={index}>
               <li className={isHome ? 'p-breadcrumb-home-item' : 'p-breadcrumb-item'}>{itemContent}</li>
-              {!isLast && (
-                <li className="p-breadcrumb-separator">
-                  <PrimeIcon d={CHEVRON_RIGHT_PATH} className="p-icon p-breadcrumb-separator-icon" />
-                </li>
-              )}
+              {separator}
             </Fragment>
           );
         })}
       </ol>
     </nav>
+  );
+  const accountsPopup = hasAccounts && (
+    <BapsMenu ref={accountsMenu} popup model={openAccounts} brand={brand} />
   );
 
   return createElement(
@@ -148,10 +243,17 @@ export function BapsBreadcrumb({
     {
       ref,
       ...nativeProps,
-      className: joinClassNames(brand === 'sampark' && 'baps-sampark') || undefined,
+      className:
+        joinClassNames(
+          brand === 'sampark' && 'baps-sampark',
+          type && 'baps-breadcrumb--untitled',
+          type && `baps-breadcrumb--${type}`,
+          divider === 'slash' && 'baps-breadcrumb--slash',
+        ) || undefined,
       'data-baps-framework': 'react',
     },
-    content
+    content,
+    accountsPopup || null
   );
 }
 

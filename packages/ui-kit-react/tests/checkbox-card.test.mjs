@@ -68,3 +68,11 @@ test('BapsCheckboxCard defaults to a leading sm checkbox without hint or media',
   assert.ok(!media);
   assert.ok(!text.props.children[1]);
 });
+
+test('BapsCheckboxCard control="checkbox" adds --box and keeps the radio input', () => {
+  const element = BapsCheckboxCard({ id: 'day-sat', type: 'radio', control: 'checkbox', name: 'day', label: 'Saturday' });
+  assert.match(element.props.className, /\bbaps-checkbox-card--box\b/);
+  assert.match(element.props.className, /\bbaps-checkbox-card--radio\b/);
+  assert.equal(parts(element).input.props.type, 'radio');
+  assert.doesNotMatch(BapsCheckboxCard({ id: 'x', type: 'radio', label: 'X' }).props.className, /--box/);
+});

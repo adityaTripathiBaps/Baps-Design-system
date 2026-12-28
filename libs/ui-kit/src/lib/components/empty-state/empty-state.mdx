@@ -1,0 +1,105 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as EmptyStateStories from './empty-state.stories';
+import { emptyStateSnippets } from './empty-state.snippets';
+
+<Meta of={EmptyStateStories} />
+
+<PageHeader title="Empty state" copyOf={EmptyStateStories.Playground}>
+What a page or panel shows when it has nothing yet: media, a title that says why, and the next step.
+</PageHeader>
+
+<DemoCard title="Empty state example" of={EmptyStateStories.PatternGrid} snippets={emptyStateSnippets.PatternGrid} hideCustom />
+
+## Overview
+
+Use it in place of an empty list, page or panel. Say what is missing and why, then offer the action that fills it. Never leave a blank area.
+
+## Usage
+
+```html
+<baps-empty-state icon="calendar" title="No sabhas scheduled" description="Plan the first sabha of the month.">
+  <baps-button label="New sabha" icon="plus" />
+</baps-empty-state>
+```
+
+The default slot is the action row. The media is the first of: the `emptyStateMedia` slot, `fileType`, `icon`.
+
+## Examples
+
+<DemoCard controls title="Playground" of={EmptyStateStories.Playground} hideCustom />
+
+<DemoCard title="Featured icon" of={EmptyStateStories.FeaturedIcon} snippets={emptyStateSnippets.FeaturedIcon} hideCustom>
+
+A 48px framed featured icon, title 18/28 semibold, description 14/20, text at most 352px wide, actions 24px under.
+
+</DemoCard>
+
+<DemoCard title="Illustration" of={EmptyStateStories.Illustration} snippets={emptyStateSnippets.Illustration} hideCustom>
+
+Any `baps-illustration` in the `emptyStateMedia` slot.
+
+</DemoCard>
+
+<DemoCard title="File icon" of={EmptyStateStories.FileIcon} snippets={emptyStateSnippets.FileIcon} hideCustom>
+
+`fileType` draws a page with its type label in the brand accent. Use it for imports and uploads.
+
+</DemoCard>
+
+<DemoCard title="Avatar ring" of={EmptyStateStories.AvatarRing} snippets={emptyStateSnippets.AvatarRing} hideCustom>
+
+`.baps-empty-state__avatar-ring` puts the first avatar in the centre and up to six more on a ring.
+
+</DemoCard>
+
+<DemoCard title="Avatar row" of={EmptyStateStories.AvatarRow} snippets={emptyStateSnippets.AvatarRow} hideCustom>
+
+A `baps-avatargroup` in the media slot.
+
+</DemoCard>
+
+<DemoCard title="Avatar grid" of={EmptyStateStories.AvatarGrid} snippets={emptyStateSnippets.AvatarGrid} hideCustom>
+
+`.baps-empty-state__avatar-grid` lays avatars out three to a row, 8px apart.
+
+</DemoCard>
+
+<DemoCard title="Grid pattern" of={EmptyStateStories.PatternGrid} snippets={emptyStateSnippets.PatternGrid} hideCustom>
+
+`pattern="grid"` draws 48px squares in the border colour, fading out from the media across 480px. Pure CSS, decorative, never read out.
+
+</DemoCard>
+
+<DemoCard title="Circles pattern" of={EmptyStateStories.PatternCircles} snippets={emptyStateSnippets.PatternCircles} hideCustom>
+
+`pattern="circles"` draws rings 48px apart, fading the same way.
+
+</DemoCard>
+
+<DemoCard title="Sizes" of={EmptyStateStories.Sizes} snippets={emptyStateSnippets.Sizes} hideCustom>
+
+`sm` (40px icon, 16px title) for panels, `md` (48px, 18px) by default, `lg` (56px, 20px, 512px text) for a whole page.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={EmptyStateStories} />
+
+## When not to use
+
+| Need                               | Use                 | Not this        |
+| ---------------------------------- | ------------------- | --------------- |
+| A table with no rows               | `baps-table-state`  | An empty state in a cell |
+| Content that is still loading      | `baps-skeleton`     | An empty state  |
+| A failed load that may come back   | `baps-alert`        | An empty state alone |
+
+## Accessibility
+
+- The title is a paragraph. If the empty state replaces content after a search or filter, announce the change from your own live region, or use `baps-table-state` in a table, which has `role="status"`.
+- The featured icon, file icon and pattern are decorative.
+- Avatars in the media slot are decorative examples; name an avatar group with `aria-label` when it shows real people.
+- Write the description as the reason and the fix: what is missing, then what to do.
+
+<PageNav />

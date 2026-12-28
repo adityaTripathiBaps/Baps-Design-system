@@ -338,3 +338,57 @@ baps-checkbox.baps-checkbox-lg .p-checkbox-label {
   + .p-checkbox-box {
   border-color: var(--sel-border-checked);
 }
+
+/* ── shape="circle": Untitled UI "_Checkbox base" Type=Check circle ──────
+   (zXcpCj6tGToI8RVYKsSZll 1142:82429 / 1142:82407). A round box; checked
+   FILLS with the accent and carries a white tick, unlike the square box,
+   which stays white (BAPS ruling). Box sizes stay the BAPS 16 / 22px; the
+   tick is Untitled's 10px in the 16px box and 14px in the larger one.
+   Disabled + checked fills with the disabled border ink, as Untitled fills
+   its disabled circle with the same grey as its border. Hover and focus keep
+   the BAPS 2px ring. Read off :checked, so Angular and React share it. */
+baps-checkbox.baps-checkbox-circle {
+  --sel-on-accent: var(--color-mybky-mono-0);
+  --sel-circle-disabled-fill: var(--sel-disabled-border);
+}
+
+:is(baps-checkbox.baps-sampark, .baps-ds-sampark baps-checkbox).baps-checkbox-circle {
+  --sel-on-accent: var(--color-sampark-mono-0);
+  /* Sampark keeps the enabled look on disabled and dims to 0.6. */
+  --sel-circle-disabled-fill: var(--sel-border-checked);
+}
+
+.baps-dark baps-checkbox.baps-checkbox-circle {
+  --sel-on-accent: var(--color-mybky-dark-text-inverse);
+}
+
+.baps-dark :is(baps-checkbox.baps-sampark, .baps-ds-sampark baps-checkbox).baps-checkbox-circle,
+.baps-ds-sampark .baps-dark baps-checkbox.baps-checkbox-circle {
+  --sel-on-accent: var(--color-sampark-dark-text-inverse);
+}
+
+baps-checkbox.baps-checkbox-circle .p-checkbox-box {
+  border-radius: 50%;
+}
+
+baps-checkbox.baps-checkbox-circle .p-checkbox .p-checkbox-input:checked + .p-checkbox-box {
+  color: var(--sel-on-accent);
+  background: var(--sel-border-checked);
+  border-color: var(--sel-border-checked);
+}
+
+baps-checkbox.baps-checkbox-circle .p-checkbox .p-checkbox-input:checked + .p-checkbox-box .p-checkbox-icon {
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+  color: var(--sel-on-accent);
+}
+
+baps-checkbox.baps-checkbox-circle.baps-checkbox-lg .p-checkbox .p-checkbox-input:checked + .p-checkbox-box .p-checkbox-icon {
+  width: var(--space-3-5);
+  height: var(--space-3-5);
+}
+
+baps-checkbox.baps-checkbox-circle .p-checkbox.p-disabled .p-checkbox-input:checked + .p-checkbox-box {
+  background: var(--sel-circle-disabled-fill);
+  border-color: var(--sel-circle-disabled-fill);
+}

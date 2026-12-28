@@ -39,3 +39,28 @@ describe('BapsInputText / BapsTextarea brand', () => {
     expect(input.classList.contains('p-inputtext')).toBe(true);
   });
 });
+
+@Component({
+  imports: [BapsTextarea],
+  template: `<textarea bapsTextarea [resizable]="resizable()" pSize="small"></textarea>`,
+})
+class ResizableHost {
+  readonly resizable = signal(false);
+}
+
+describe('BapsTextarea resizable and size', () => {
+  it('adds baps-textarea-resizable only when resizable is on, and PrimeNG writes p-textarea-sm for pSize small', async () => {
+    const fixture = TestBed.createComponent(ResizableHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const area = fixture.nativeElement.querySelector('textarea') as HTMLElement;
+    expect(area.classList.contains('baps-textarea-resizable')).toBe(false);
+    expect(area.classList.contains('p-textarea-sm')).toBe(true);
+
+    fixture.componentInstance.resizable.set(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(area.classList.contains('baps-textarea-resizable')).toBe(true);
+  });
+});
+

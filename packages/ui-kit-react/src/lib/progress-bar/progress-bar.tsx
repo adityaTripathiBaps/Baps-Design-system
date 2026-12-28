@@ -10,6 +10,12 @@ import {
 export type BapsProgressBarMode = 'determinate' | 'indeterminate';
 export type BapsProgressBarSeverity = 'success' | 'info' | 'warning' | 'error';
 export type BapsProgressBarBrand = 'mybky' | 'sampark';
+/** Same values as Angular's labelLayout input. */
+export type BapsProgressBarLabelLayout =
+  | 'compact'
+  | 'detailed'
+  | 'top-floating'
+  | 'bottom-floating';
 
 export interface BapsProgressBarProps extends Omit<
   HTMLAttributes<HTMLElement>,
@@ -22,6 +28,14 @@ export interface BapsProgressBarProps extends Omit<
   severity?: BapsProgressBarSeverity;
   valueLabel?: ReactNode;
   valueClassName?: string;
+  /**
+   * Label outside the bar, as Angular's labelLayout: `compact` (right of a
+   * 4px bar), `detailed` (under it), `top-floating` / `bottom-floating` (a
+   * bubble following the end of the fill, determinate mode only).
+   */
+  labelLayout?: BapsProgressBarLabelLayout;
+  /** Text for the outside label. Defaults to the rounded value, e.g. "40%". */
+  label?: ReactNode;
   brand?: BapsProgressBarBrand;
   ref?: Ref<HTMLElement>;
 }
@@ -35,6 +49,8 @@ export function BapsProgressBar({
   severity,
   valueLabel,
   valueClassName,
+  labelLayout,
+  label,
   brand = 'mybky',
   className,
   ref,
@@ -70,6 +86,28 @@ export function BapsProgressBar({
     </div>
   );
 
+  const caption = label ?? `${Math.round(normalizedValue)}%`;
+  const isFloating =
+    labelLayout === 'top-floating' || labelLayout === 'bottom-floating';
+  let outside: ReactElement | null = null;
+  if (isFloating) {
+    outside = isDeterminate ? (
+      <span
+        className="baps-progressbar__bubble"
+        style={{ left: `${normalizedValue}%` }}
+        aria-hidden="true"
+      >
+        {caption}
+      </span>
+    ) : null;
+  } else if (labelLayout) {
+    outside = (
+      <span className="baps-progressbar__caption" aria-hidden="true">
+        {caption}
+      </span>
+    );
+  }
+
   return createElement(
     'baps-progressbar',
     {
@@ -84,12 +122,15 @@ export function BapsProgressBar({
           brand === 'sampark' && 'baps-sampark',
           showValue && 'baps-progressbar-has-value',
           severity && `baps-progressbar-${severity}`,
+          labelLayout && `baps-progressbar--${labelLayout}`,
           className,
         ]
           .filter(Boolean)
           .join(' ') || undefined,
     },
     progress,
+    // Only when there is one, so a plain bar keeps a single child.
+    ...(outside ? [outside] : []),
   );
 }
 

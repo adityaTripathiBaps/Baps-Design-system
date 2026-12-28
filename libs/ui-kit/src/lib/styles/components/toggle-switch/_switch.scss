@@ -42,6 +42,19 @@ baps-toggleswitch.baps-switch-lg .p-toggleswitch {
   );
 }
 
+/* ── xl — Untitled UI Toggle Size=md (zXcpCj6tGToI8RVYKsSZll 1101:105382):
+   44×24 pill track, 20px thumb, 2px inset. No BAPS switch token holds 44 or
+   the 2px inset, so they are sums of spacing tokens. The :is() names both
+   brands, so this one rule outranks the Sampark base block (0,2,1) and
+   Sampark keeps only its own square radius and colours. */
+:is(baps-toggleswitch, .baps-ds-sampark baps-toggleswitch).baps-switch-xl
+  .p-toggleswitch {
+  --p-toggleswitch-width: calc(var(--space-10) + var(--space-1));
+  --p-toggleswitch-height: var(--space-6);
+  --p-toggleswitch-handle-size: var(--space-5);
+  --p-toggleswitch-gap: var(--space-0-5);
+}
+
 /* ── Label — Figma node 13197:89115 "Switch" ──────────────────────────
    Every Figma variant pairs the track with trailing text, so the wrapper
    ships for all sizes and both brands: 14px Inter Regular, Mono/80
@@ -77,6 +90,75 @@ baps-toggleswitch .p-toggleswitch-label.p-disabled {
 
 .baps-dark baps-toggleswitch .p-toggleswitch-label {
   color: var(--color-mybky-mono-50, #f8fafb);
+}
+
+/* ── Label + hint — Untitled UI Toggle, Supporting text=True
+   (1102:4427 sm, 1102:4406 md). Track and label share the first row; the
+   hint sits under the label. Label medium + primary ink, hint regular +
+   secondary ink; 14/20 with an 8px gap, 16/24 with a 12px gap and 2px
+   between the lines at xl (Untitled md). */
+baps-toggleswitch .baps-switch-wrapper.baps-switch-has-hint {
+  --switch-hint-gap: var(--space-2);
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--switch-hint-gap);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+
+baps-toggleswitch .baps-switch-has-hint .p-toggleswitch-label {
+  margin-left: 0;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-mybky-text-primary);
+}
+
+baps-toggleswitch .baps-switch-hint {
+  grid-column: 2;
+  color: var(--color-mybky-text-secondary);
+}
+
+:is(baps-toggleswitch.baps-sampark, .baps-ds-sampark baps-toggleswitch)
+  .baps-switch-has-hint
+  .p-toggleswitch-label {
+  color: var(--color-sampark-text-primary);
+}
+
+:is(baps-toggleswitch.baps-sampark, .baps-ds-sampark baps-toggleswitch)
+  .baps-switch-hint {
+  color: var(--color-sampark-text-secondary);
+}
+
+baps-toggleswitch.baps-switch-xl .baps-switch-wrapper.baps-switch-has-hint {
+  --switch-hint-gap: var(--space-3);
+  font-size: var(--font-size-md);
+  line-height: var(--space-6);
+}
+
+baps-toggleswitch.baps-switch-xl .baps-switch-hint {
+  margin-top: var(--space-0-5);
+}
+
+.baps-dark baps-toggleswitch .baps-switch-has-hint .p-toggleswitch-label {
+  color: var(--color-mybky-dark-text-primary);
+}
+
+.baps-dark baps-toggleswitch .baps-switch-hint {
+  color: var(--color-mybky-dark-text-secondary);
+}
+
+.baps-dark
+  :is(baps-toggleswitch.baps-sampark, .baps-ds-sampark baps-toggleswitch)
+  .baps-switch-has-hint
+  .p-toggleswitch-label {
+  color: var(--color-sampark-dark-text-primary);
+}
+
+.baps-dark
+  :is(baps-toggleswitch.baps-sampark, .baps-ds-sampark baps-toggleswitch)
+  .baps-switch-hint {
+  color: var(--color-sampark-dark-text-secondary);
 }
 
 /* A DISABLED control that has to explain itself.

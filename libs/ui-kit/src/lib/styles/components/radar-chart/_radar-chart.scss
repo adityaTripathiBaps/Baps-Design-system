@@ -1,0 +1,26 @@
+/* baps-radar-chart — Untitled UI radar anatomy on the shared chart chrome in
+ * ../chart/_chart.scss: polygon rings and spokes are the hairline grid,
+ * series are 2px outlines over the ~12% wash. */
+@use '../chart/chart';
+
+baps-radar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 1.25rem);
+}
+
+baps-radar-chart .baps-radar-chart__legend {
+  justify-content: center;
+}
+
+baps-radar-chart .baps-radar-chart__ring {
+  fill: none;
+}
+
+baps-radar-chart .baps-radar-chart__label {
+  font-size: var(--font-size-xs, 0.75rem);
+}
+baps-radar-chart .baps-radar-chart__label--active {
+  fill: var(--baps-chart-text);
+  font-weight: var(--font-weight-semibold, 600);
+}

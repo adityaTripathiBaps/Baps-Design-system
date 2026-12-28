@@ -27,20 +27,21 @@ import { BapsToggleSwitch } from './toggle-switch.component';
  */
 @Component({
   imports: [BapsToggleSwitch, ReactiveFormsModule],
-  template: `<baps-toggleswitch [formControl]="control" [size]="size()" [brand]="brand()" [readonly]="readonly()" (valueChange)="changes.push($event)" />`,
+  template: `<baps-toggleswitch [formControl]="control" [size]="size()" [brand]="brand()" label="Seva reminders" [hint]="hint()" [readonly]="readonly()" (valueChange)="changes.push($event)" />`,
 })
 class Host {
   readonly control = new FormControl(false);
   readonly changes: boolean[] = [];
   // Signals for the inputs: the env is zoneless, so a plain field mutation
   // plus a forced detectChanges() trips NG0100 instead of testing anything.
-  readonly size = signal<'xs' | 'sm' | 'md' | 'lg'>('md');
+  readonly size = signal<'xs' | 'sm' | 'md' | 'lg' | 'xl'>('md');
+  readonly hint = signal<string | undefined>(undefined);
   readonly brand = signal<'mybky' | 'sampark'>('mybky');
   readonly readonly = signal(false);
 }
 
 interface Overrides {
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   brand?: 'mybky' | 'sampark';
   value?: boolean;
   disabled?: boolean;
@@ -188,6 +189,7 @@ describe('BapsToggleSwitch', () => {
       ['xs', 'baps-switch-xs'],
       ['sm', 'baps-switch-sm'],
       ['lg', 'baps-switch-lg'],
+      ['xl', 'baps-switch-xl'],
     ] as const)('applies %s -> .%s', async (size, className) => {
       expect(hostEl(await setup({ size })).classList.contains(className)).toBe(true);
     });
@@ -195,7 +197,7 @@ describe('BapsToggleSwitch', () => {
     it('applies no size class for the md default', async () => {
       const host = hostEl(await setup());
       expect(
-        ['baps-switch-xs', 'baps-switch-sm', 'baps-switch-lg'].some((c) =>
+        ['baps-switch-xs', 'baps-switch-sm', 'baps-switch-lg', 'baps-switch-xl'].some((c) =>
           host.classList.contains(c),
         ),
       ).toBe(false);
@@ -209,6 +211,28 @@ describe('BapsToggleSwitch', () => {
       await fixture.whenStable();
       expect(host.classList.contains('baps-switch-sm')).toBe(false);
       expect(host.classList.contains('baps-switch-lg')).toBe(true);
+    });
+  });
+
+  describe('hint', () => {
+    it('renders under the label and is wired as aria-describedby', async () => {
+      const fixture = await setup();
+      fixture.componentInstance.hint.set('A text the evening before your shift.');
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const id = instance(fixture).inputId;
+      const el = fixture.nativeElement as HTMLElement;
+      const hint = el.querySelector('.baps-switch-hint') as HTMLElement;
+      expect(hint.textContent?.trim()).toBe('A text the evening before your shift.');
+      expect(hint.id).toBe(id + '-hint');
+      expect(el.querySelector('.baps-switch-has-hint')).not.toBeNull();
+      expect(switchInput(fixture).getAttribute('aria-describedby')).toBe(id + '-hint');
+
+      fixture.componentInstance.hint.set(undefined);
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(el.querySelector('.baps-switch-hint')).toBeNull();
+      expect(switchInput(fixture).hasAttribute('aria-describedby')).toBe(false);
     });
   });
 

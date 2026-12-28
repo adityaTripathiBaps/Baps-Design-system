@@ -3,15 +3,30 @@ import {
   type MouseEvent as ReactMouseEvent,
   type KeyboardEvent as ReactKeyboardEvent,
   forwardRef,
+  type ReactNode,
   useImperativeHandle,
   useState,
   useRef,
   useEffect,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { BapsInputText } from '../form-field/input-text.js';
+import { hasRichMenuRows, menuRowClass, MenuRowParts, type BapsMenuRowFields } from './menu-row.js';
 
-export interface MenuItem {
+export type { BapsMenuRowFields, BapsMenuSelectionIndicator } from './menu-row.js';
+
+/**
+ * A menu row. `shortcut`, `description`, `avatarUrl` and `imageUrl` are the
+ * Untitled dropdown fields: a model that uses any of them is drawn with the
+ * kit's rich row (menu-row styles), as baps-menu does. A rich row links with
+ * `url` (or `routerLink`). Selection is not offered here, as in Angular:
+ * use BapsMenuItem rows or BapsContextMenu.
+ */
+export interface MenuItem
+  extends Pick<BapsMenuRowFields, 'shortcut' | 'description' | 'avatarUrl' | 'imageUrl'> {
   label?: string;
+  url?: string;
+  target?: string;
   visible?: boolean;
   icon?: string;
   styleClass?: string;
@@ -22,6 +37,8 @@ export interface MenuItem {
     item: MenuItem;
   }) => void;
   disabled?: boolean;
+  /** A hairline between groups, as baps-menu's `separator`. */
+  separator?: boolean;
 }
 
 type BapsMenuToggleEvent = ReactMouseEvent<HTMLElement> | Event;
@@ -36,6 +53,37 @@ export interface BapsMenuProps {
   appendTo?: HTMLElement | 'body' | null;
   brand?: 'mybky' | 'sampark';
   styleClass?: string;
+  /**
+   * Row above the items (Untitled "_Dropdown list header"). A string renders
+   * the plain heading; pass a node, e.g. <BapsAvatarLabelGroup />, for the
+   * avatar header.
+   */
+  header?: ReactNode;
+  /**
+   * Untitled "Search" dropdown: a search field above the items that keeps
+   * the rows whose label contains the text (case-insensitive). A submenu
+   * group stays while any of its rows match. Arrow down moves into the list.
+   */
+  filter?: boolean;
+  /** Placeholder and accessible name of the search field. */
+  filterPlaceholder?: string;
+  /** Accessible name of the list. */
+  ariaLabel?: string;
+}
+
+/** Rows whose label contains `q` (already lower-cased); groups keep matching rows. */
+export function filterMenuItems(items: MenuItem[], q: string): MenuItem[] {
+  const out: MenuItem[] = [];
+  for (const item of items) {
+    if (item.separator) continue;
+    if (item.items) {
+      const kept = filterMenuItems(item.items, q);
+      if (kept.length) out.push({ ...item, items: kept });
+    } else if (item.label?.toLowerCase().includes(q)) {
+      out.push(item);
+    }
+  }
+  return out;
 }
 
 const joinClassNames = (
@@ -50,6 +98,10 @@ export const BapsMenu = forwardRef<BapsMenuRef, BapsMenuProps>(
       appendTo = 'body',
       brand = 'mybky',
       styleClass,
+      header,
+      filter = false,
+      filterPlaceholder = 'Search',
+      ariaLabel = 'Menu',
     },
     ref,
   ) => {
@@ -60,6 +112,8 @@ export const BapsMenu = forwardRef<BapsMenuRef, BapsMenuProps>(
     }>({ left: 0, top: 0 });
     const menuRef = useRef<HTMLDivElement>(null);
     const targetRef = useRef<HTMLElement | null>(null);
+    const filterRef = useRef<HTMLInputElement>(null);
+    const [query, setQuery] = useState('');
 
     const calculatePosition = (target: HTMLElement) => {
       const targetRect = target.getBoundingClientRect();
@@ -146,12 +200,23 @@ export const BapsMenu = forwardRef<BapsMenuRef, BapsMenuProps>(
       };
     }, [popup, visible]);
 
+    useEffect(() => {
+      if (filter && visible && popup) filterRef.current?.focus();
+    }, [filter, visible, popup]);
+
     if (popup && !visible) return null;
+
+    const rich = hasRichMenuRows(model);
+    const q = query.trim().toLowerCase();
+    const shown = q ? filterMenuItems(model, q) : model;
 
     const renderItems = (items: MenuItem[]) =>
       items
         .filter((item) => item.visible !== false)
         .map((item, idx) => {
+          if (item.separator) {
+            return <li key={`sep-${idx}`} className="p-menu-separator" role="separator" />;
+          }
           if (item.items && item.items.length > 0) {
             return (
               <li key={`sub-${item.label || idx}`} role="none">
@@ -177,8 +242,9 @@ export const BapsMenu = forwardRef<BapsMenuRef, BapsMenuProps>(
             >
               <div className="p-menu-item-content">
                 <a
-                  href={item.routerLink || '#'}
-                  className="p-menu-item-link"
+                  href={item.routerLink || item.url || '#'}
+                  target={item.url && !item.routerLink ? item.target : undefined}
+                  className={rich ? menuRowClass(item, 'p-menu') : 'p-menu-item-link'}
                   role="menuitem"
                   tabIndex={item.disabled ? -1 : 0}
                   aria-disabled={item.disabled ? true : undefined}
@@ -187,7 +253,7 @@ export const BapsMenu = forwardRef<BapsMenuRef, BapsMenuProps>(
                       e.preventDefault();
                       return;
                     }
-                    if (!item.routerLink) {
+                    if (!item.routerLink && !item.url) {
                       e.preventDefault();
                     }
                     item.command?.({ originalEvent: e, item });
@@ -196,13 +262,19 @@ export const BapsMenu = forwardRef<BapsMenuRef, BapsMenuProps>(
                     }
                   }}
                 >
-                  {item.icon && (
-                    <span
-                      className={joinClassNames('p-menu-item-icon', item.icon)}
-                      aria-hidden="true"
-                    />
+                  {rich ? (
+                    <MenuRowParts item={item} prefix="p-menu" />
+                  ) : (
+                    <>
+                      {item.icon && (
+                        <span
+                          className={joinClassNames('p-menu-item-icon', item.icon)}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="p-menu-item-label">{item.label}</span>
+                    </>
                   )}
-                  <span className="p-menu-item-label">{item.label}</span>
                 </a>
               </div>
             </li>
@@ -221,11 +293,44 @@ export const BapsMenu = forwardRef<BapsMenuRef, BapsMenuProps>(
         style={{
           ...(popup ? { ...style, position: 'absolute' } : {}),
         }}
-        role="menu"
-        aria-label="Menu"
       >
-        <ul className="p-menu-list" role="none">
-          {renderItems(model)}
+        {((header != null && header !== false) || filter) && (
+          <div className="p-menu-start">
+            {typeof header === 'string' ? (
+              <span className="baps-menu-header">{header}</span>
+            ) : (
+              header
+            )}
+            {filter && (
+              <span className="baps-menu-search">
+                <svg className="baps-menu-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <BapsInputText
+                  ref={filterRef}
+                  type="search"
+                  className={joinClassNames('baps-menu-search__input', brand === 'sampark' && 'baps-sampark')}
+                  placeholder={filterPlaceholder}
+                  aria-label={filterPlaceholder}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key !== 'ArrowDown') return;
+                    e.preventDefault();
+                    menuRef.current
+                      ?.querySelector<HTMLElement>('[role="menuitem"]:not([aria-disabled])')
+                      ?.focus();
+                  }}
+                />
+              </span>
+            )}
+          </div>
+        )}
+        {/* role="menu" sits on the list, as in PrimeNG's Angular markup, so the
+            header is not a stray child of the menu. */}
+        <ul className="p-menu-list" role="menu" aria-label={ariaLabel}>
+          {renderItems(shown)}
         </ul>
       </div>
     );

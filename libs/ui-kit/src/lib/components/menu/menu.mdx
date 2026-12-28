@@ -38,6 +38,84 @@ Render the menu directly inside page content instead of an overlay.
 
 </DemoCard>
 
+<DemoCard centre title="Header" of={MenuStories.Header} snippets={menuSnippets.Header}>
+
+`header` adds a plain heading row above the items, with a line under it.
+
+</DemoCard>
+
+<DemoCard centre title="Avatar trigger and header" of={MenuStories.AvatarTrigger} snippets={menuSnippets.AvatarTrigger}>
+
+Open the menu from the person's avatar. For the header, put a `baps-avatar-label-group` inside the menu with the `bapsMenuHeader` attribute (in React, pass it as `header`). Make the trigger a real `<button>` with a name. The avatar then shows its focus ring when the button has keyboard focus.
+
+</DemoCard>
+
+<DemoCard centre title="Icon-only trigger" of={MenuStories.IconTrigger} snippets={menuSnippets.IconTrigger}>
+
+An icon button with `ariaLabel`, for the actions on a row or card. The kit has no vertical dots icon yet, so this uses `more`.
+
+</DemoCard>
+
+<DemoCard centre title="Checkbox menu" of={MenuStories.CheckboxMenu} snippets={menuSnippets.CheckboxMenu}>
+
+To show or hide columns, use `baps-menu-item` rows with `control="checkbox"`. Each row is a `menuitemcheckbox` and screen readers hear whether it is checked. Your component stores which columns are on.
+
+</DemoCard>
+
+<DemoCard centre title="Shortcut menu" of={MenuStories.ShortcutMenu} snippets={menuSnippets.ShortcutMenu}>
+
+`shortcut` shows the key at the end of the row. It only shows the key. Your app has to handle the key press.
+
+</DemoCard>
+
+<DemoCard centre title="Integrations" of={MenuStories.Integrations} snippets={menuSnippets.Integrations}>
+
+Give an item `imageUrl` for a square logo, `avatarUrl` for a round photo and `description` for a second line. A model item can also take `shortcut`, and `separator: true` draws a line between groups.
+
+</DemoCard>
+
+<DemoCard centre title="Search" of={MenuStories.Search} snippets={menuSnippets.Search}>
+
+`filter` puts a search field above the items and keeps the rows whose label has the text. Press <kbd>↓</kbd> to move from the field into the list.
+
+</DemoCard>
+
+<DemoCard centre title="Search advanced" of={MenuStories.SearchAdvanced} snippets={menuSnippets.SearchAdvanced}>
+
+A header, the search field and rows in groups. A group stays while one of its rows matches.
+
+</DemoCard>
+
+<DemoCard centre title="Button link trigger" of={MenuStories.ButtonLink} snippets={menuSnippets.ButtonLink}>
+
+A link-style button with a chevron, for a quiet trigger inside text or a toolbar.
+
+</DemoCard>
+
+<DemoCard centre title="Icon advanced" of={MenuStories.IconAdvanced} snippets={menuSnippets.IconAdvanced}>
+
+The dots button opens a fuller menu: the person at the top, icons, shortcuts and lines between groups.
+
+</DemoCard>
+
+<DemoCard centre title="Account button" of={MenuStories.AccountButton} snippets={menuSnippets.AccountButton}>
+
+The person's avatar, name and email open the menu. Put them in a native `<button>` with the `baps-menu-account` class, which resets the button. The avatar shows the focus ring.
+
+</DemoCard>
+
+<DemoCard centre title="Account card" of={MenuStories.AccountCard} snippets={menuSnippets.AccountCard}>
+
+Add `baps-menu-account--card` for a bordered card that fills its column, for the foot of a sidebar. The xs, sm and md cards use the label group's `sm`, `md` and `lg` sizes.
+
+</DemoCard>
+
+<DemoCard centre title="Account breadcrumb" of={MenuStories.AccountBreadcrumb} snippets={menuSnippets.AccountBreadcrumb}>
+
+The last breadcrumb step switches between mandals. It is the current page, so it carries `aria-current="page"`.
+
+</DemoCard>
+
 <BrandOnly brand="sampark">
 
 <DemoCard title="Sampark" of={MenuStories.Sampark} snippets={menuSnippets.Sampark} />
@@ -58,6 +136,10 @@ Inputs, outputs and their types, read from the component's source.
 
 - Uses semantic `<ul role="menu">` and `<li role="none">` / `<a role="menuitem">` attributes.
 - Popup menus close reliably when pressing <kbd>Esc</kbd> or clicking outside the panel.
+- A header sits above the list, outside `role="menu"`, so arrow keys skip it. So does the search field, which is named by `filterPlaceholder`.
+- An account trigger is a native `<button>` with `aria-haspopup="menu"`. Its name is the person's name and email.
+- Checkbox rows use `role="menuitemcheckbox"` with `aria-checked`.
+- An icon-only or avatar trigger needs a name (`ariaLabel` or `aria-label`), because there is no text to read.
 - Disabled items receive `aria-disabled="true"` and are excluded from keyboard tab sequences.
 
 <PageNav />

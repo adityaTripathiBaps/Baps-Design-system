@@ -42,3 +42,39 @@ describe('BapsRating', () => {
     expect(wrapper(f).disabled).toBe(true);
   });
 });
+
+@Component({
+  imports: [BapsRating, ReactiveFormsModule],
+  template: `<baps-rating [readonly]="readonly" [formControl]="control" />`,
+})
+class DisplayHost {
+  readonly = true;
+  readonly control = new FormControl<number | null>(3.5);
+}
+
+describe('BapsRating read-only fractional display (Untitled rating stars)', () => {
+  async function display(overrides: Partial<DisplayHost> = {}) {
+    const f = TestBed.createComponent(DisplayHost);
+    Object.assign(f.componentInstance, overrides);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    return f.nativeElement as HTMLElement;
+  }
+
+  it('draws 3.5 as three full stars and one half star, named as one image', async () => {
+    const el = await display();
+    const row = el.querySelector('.baps-rating__display')!;
+    expect(row.getAttribute('role')).toBe('img');
+    expect(row.getAttribute('aria-label')).toBe('Rated 3.5 out of 5');
+    expect(row.querySelectorAll('.p-rating-option-active').length).toBe(3);
+    const partial = row.querySelector('.baps-rating__partial') as SVGElement;
+    expect(partial.style.clipPath).toBe('inset(0 50% 0 0)');
+    expect(el.querySelector('p-rating')).toBeNull();
+  });
+
+  it('keeps PrimeNG for whole values and for an editable fraction', async () => {
+    expect((await display({ control: new FormControl<number | null>(3) })).querySelector('p-rating')).not.toBeNull();
+    expect((await display({ readonly: false })).querySelector('p-rating')).not.toBeNull();
+  });
+});

@@ -46,6 +46,19 @@ export function Example() {
   );
 }`;
 
+const LABELS = `${SETUP}
+
+const toPercent = (v: number) => v + '%';
+
+export function Example() {
+  return (
+    <div style={{ maxWidth: '20rem', display: 'grid', gap: '1.5rem' }}>
+      <BapsSlider ariaLabel="Share of seva slots" range labelLayout="bottom" defaultValue={[25, 50]} valueFormatter={toPercent} />
+      <BapsSlider ariaLabel="Share of seva slots" labelLayout="bottom-floating" defaultValue={40} valueFormatter={toPercent} />
+    </div>
+  );
+}`;
+
 export const sliderSnippets: Record<string, SnippetSet> = {
   Example: {
     react: HOURS,
@@ -74,6 +87,27 @@ export const sliderSnippets: Record<string, SnippetSet> = {
     react: example('defaultValue={40} showValueTooltip brand="sampark"'),
     next: next(example('defaultValue={40} showValueTooltip brand="sampark"')),
     primeng: `<baps-slider ariaLabel="Value" [showValueTooltip]="true" brand="sampark" [(ngModel)]="value" />`,
+  },
+  ValueLabels: {
+    react: LABELS,
+    next: next(LABELS),
+    primeng: `<!-- in the component: toPercent = (v: number) => v + '%'; -->
+<baps-slider ariaLabel="Share of seva slots" [range]="true" labelLayout="bottom"
+  [valueFormatter]="toPercent" [(ngModel)]="range" />
+<baps-slider ariaLabel="Share of seva slots" labelLayout="bottom-floating"
+  [valueFormatter]="toPercent" [(ngModel)]="value" />`,
+  },
+  LargeSize: {
+    react: example(
+      'size="lg" range labelLayout="bottom" defaultValue={[25, 50]} valueFormatter={(v) => v + \'%\'}',
+    ),
+    next: next(
+      example(
+        'size="lg" range labelLayout="bottom" defaultValue={[25, 50]} valueFormatter={(v) => v + \'%\'}',
+      ),
+    ),
+    primeng: `<baps-slider ariaLabel="Mandal age range" size="lg" [range]="true" labelLayout="bottom"
+  [valueFormatter]="toPercent" [(ngModel)]="range" />`,
   },
   Disabled: {
     react: example('defaultValue={40} disabled'),

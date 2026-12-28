@@ -1,0 +1,19 @@
+/* baps-line-chart — Untitled UI line chart anatomy on the shared chart
+ * chrome (../chart/_chart.scss: palette, grid, ticks, tooltip, legend, focus,
+ * hidden table). Only layout lives here. */
+@use '../chart/chart';
+
+baps-line-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 1.25rem);
+}
+
+/* Untitled puts the legend top-right, above the plot. */
+baps-line-chart .baps-line-chart__legend {
+  justify-content: flex-end;
+}
+baps-line-chart.baps-line-chart--legend-bottom .baps-line-chart__legend {
+  order: 1;
+  justify-content: center;
+}
