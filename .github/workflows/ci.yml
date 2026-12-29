@@ -62,7 +62,10 @@ jobs:
   browser-guards:
     name: Browser guards (Storybook)
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # The guard step took 47 min on 2026-12-29 before the modal, shared-page
+    # and app-example stories landed, and an uncached Playwright install adds
+    # about 5; 60 cut it off at 54. 90 leaves room without hiding a hang.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
