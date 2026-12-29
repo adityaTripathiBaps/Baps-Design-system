@@ -196,6 +196,10 @@ await checkRadius('select focus', '.p-select-option');
 await addState('.p-select-option', 'p-select-option-selected');
 await checkRadius('select selected', '.p-select-option');
 // SPM dev: the selected row is the plain hover surface, no bar.
+// Move the pointer off first: the row is still hovered from the hover check
+// above, and hovering a selected row tints it #f8e5e5 with the bar showing
+// (SPM dev, _select-sampark.scss). This check is about the resting state.
+await page.mouse.move(0, 0);
 // Rows animate background/bar over 150ms; read the settled state.
 await page.waitForTimeout(400);
 const selectedRow = await page

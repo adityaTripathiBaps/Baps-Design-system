@@ -152,15 +152,17 @@ export const SpinnerKeyboardInteraction: StoryObj<
   render: (args) => ({
     props: { ...args, model: 5 },
     template: `
-      <label>
-        Attendance
-        <baps-input-number
-          [(ngModel)]="model"
-          [min]="0"
-          [max]="10"
-          (valueChange)="onValue($event)"
-        />
-      </label>
+      <!-- Explicit for/inputId, not a wrapping <label>: the side buttons come
+           before the field in the DOM, and a wrapping label names the first
+           labelable element inside it, which is the Decrease button. -->
+      <label for="attendance-input">Attendance</label>
+      <baps-input-number
+        inputId="attendance-input"
+        [(ngModel)]="model"
+        [min]="0"
+        [max]="10"
+        (valueChange)="onValue($event)"
+      />
     `,
   }),
   play: async ({ canvasElement, args }) => {

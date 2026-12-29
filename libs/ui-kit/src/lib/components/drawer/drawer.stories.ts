@@ -524,8 +524,13 @@ export const SamparkOverlayInsideDrawerInteraction: Story = {
       const drawer = await waitFor(() => doc.querySelector('.p-drawer') as HTMLElement, { timeout: 8000 });
       await userEvent.click(page.getByText('Select location type'));
       await waitFor(() => expect(doc.querySelector('.p-multiselect-overlay')).toBeInTheDocument(), { timeout: 8000 });
-      await waitFor(() => expect(getComputedStyle(drawer).zIndex).toBe('3001'));
-      await expect(getComputedStyle(drawer, '::after').content).toBe('none');
+      // User call 2026-11-27/28 (_input-sampark.scss): the drawer greys with the
+      // page one under the 3000 scrim, dimmed by its own ::after, and only the
+      // body-level list stays lit above it. This story used to assert the
+      // reversed 2026-11-19 rule (drawer lifted to 3001, no dim).
+      const backdrop = Number(getComputedStyle(root).getPropertyValue('--overlay-backdrop-z-index'));
+      await waitFor(() => expect(Number(getComputedStyle(drawer).zIndex)).toBe(backdrop - 1));
+      await expect(getComputedStyle(drawer, '::after').content).not.toBe('none');
     } finally {
       if (!hadClass) root.classList.remove('baps-ds-sampark');
     }

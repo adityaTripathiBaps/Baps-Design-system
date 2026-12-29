@@ -81,9 +81,16 @@ for (const id of ids) {
     runtimeErrors.push(`pageerror: ${error.message}`);
   });
 
-  await page.goto(`${BASE}/?path=/story/${id}`, {
-    waitUntil: 'domcontentloaded',
-  });
+  // Open the Interactions panel from the URL. Clicking its tab once the story
+  // had rendered moved focus out of the preview iframe while the play function
+  // was still running: typed text went nowhere, toHaveFocus failed and
+  // overlays closed on blur. chips-input, form-controls, input-number,
+  // input-otp and the drawer overlay story failed that way and passed in the
+  // bare iframe.
+  await page.goto(
+    `${BASE}/?path=/story/${id}&addonPanel=storybook/interactions/panel`,
+    { waitUntil: 'domcontentloaded' },
+  );
 
   // The preview is an iframe; its render state is the thing that matters.
   const preview = await page
@@ -102,16 +109,24 @@ for (const id of ids) {
     }
   }
 
-  try {
-    await page
-      .getByRole('tab', { name: /Interactions/ })
-      .click({ timeout: 20000 });
-  } catch {
-    // The tab label carries a count, so fall back to a looser match.
-    await page
-      .locator('[role="tablist"] button', { hasText: 'Interactions' })
-      .first()
-      .click();
+  // Fallback only, for a Storybook that ignores addonPanel: click the tab
+  // when the panel is not already showing the interactions verdict.
+  const panelText = await page
+    .locator('#storybook-panel-root')
+    .innerText({ timeout: 20000 })
+    .catch(() => '');
+  if (!/\b(PASS|FAIL|RUNS)\b|Write a play function/.test(panelText)) {
+    try {
+      await page
+        .getByRole('tab', { name: /Interactions/ })
+        .click({ timeout: 20000 });
+    } catch {
+      // The tab label carries a count, so fall back to a looser match.
+      await page
+        .locator('[role="tablist"] button', { hasText: 'Interactions' })
+        .first()
+        .click();
+    }
   }
   let verdict = 'NO VERDICT';
   // 60 x 600ms = 36s. The portaled-overlay stories chain two waitFor windows of
