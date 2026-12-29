@@ -82,13 +82,39 @@ baps-featured-icon.baps-featured-icon--dark {
   color: var(--baps-featured-icon-on-accent);
 }
 
-/* Two rings, 30% then 10% of the accent. The outer ring is an outline, so it
-   paints outside the box without taking layout space: give the icon room. */
+/* Untitled outline (live React page, 2026-12-29): the box is the glyph
+   itself (16 / 20 / 24 / 28, half the size step) and two 2px rings, 30%
+   then 10% of the accent, paint outside it at glyph + 8px and glyph + 18px
+   (lg: 24 box, 32 and 42 rings). Rings take no layout space, as in
+   Untitled: give the icon room. */
 baps-featured-icon.baps-featured-icon--outline {
+  position: relative;
+  width: calc(var(--baps-featured-icon-size) / 2);
+  height: calc(var(--baps-featured-icon-size) / 2);
   background: transparent;
+}
+baps-featured-icon.baps-featured-icon--outline .baps-featured-icon__glyph {
+  width: 100%;
+  height: 100%;
+}
+baps-featured-icon.baps-featured-icon--outline::before,
+baps-featured-icon.baps-featured-icon--outline::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: calc(100% + var(--space-2, 0.5rem));
+  height: calc(100% + var(--space-2, 0.5rem));
   border: var(--border-width-2, 2px) solid color-mix(in srgb, var(--baps-featured-icon-accent) 30%, transparent);
-  outline: var(--border-width-2, 2px) solid color-mix(in srgb, var(--baps-featured-icon-accent) 10%, transparent);
-  outline-offset: var(--space-1, 0.25rem);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+baps-featured-icon.baps-featured-icon--outline::after {
+  width: calc(100% + var(--space-4, 1rem) + var(--space-0-5, 0.125rem));
+  height: calc(100% + var(--space-4, 1rem) + var(--space-0-5, 0.125rem));
+  border-color: color-mix(in srgb, var(--baps-featured-icon-accent) 10%, transparent);
 }
 
 baps-featured-icon.baps-featured-icon--modern {

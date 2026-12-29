@@ -20,6 +20,8 @@ baps-calendar-card {
   --calcard-shadow: var(--shadow-mybky-xl);
   --calcard-radius: calc(var(--radius-mybky-md) * 2);
   --calcard-field-radius: var(--radius-mybky-md);
+  /* Untitled InputDateBase size sm: 8px + 20px line + 8px = 36px. */
+  --calcard-field-height: var(--space-9);
   --calcard-text: var(--color-mybky-text-primary);
   --calcard-text-secondary: var(--color-mybky-text-secondary);
   --calcard-muted: var(--color-mybky-text-muted);
@@ -38,6 +40,7 @@ baps-calendar-card {
   --calcard-shadow: var(--shadow-sampark-xl);
   --calcard-radius: calc(var(--radius-sampark-md) * 2);
   --calcard-field-radius: var(--radius-sampark-default);
+  --calcard-field-height: var(--space-10);
   --calcard-text: var(--color-sampark-text-primary);
   --calcard-text-secondary: var(--color-sampark-text-secondary);
   --calcard-muted: var(--color-sampark-text-muted);
@@ -151,7 +154,7 @@ baps-calendar-card .baps-calendar-card__input {
   flex: 1 1 0;
   min-width: 0;
   box-sizing: border-box;
-  height: var(--space-10);
+  height: var(--calcard-field-height);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--calcard-border);
   border-radius: var(--calcard-field-radius);

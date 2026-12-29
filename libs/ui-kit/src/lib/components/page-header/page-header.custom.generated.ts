@@ -238,10 +238,10 @@ export const pageHeaderCustomSnippets: Record<string, string> = {
   <div class="baps-page-header__banner"></div>
   <div class="baps-page-header__main">
     <span
-      class="baps-avatar-wrap baps-avatar-wrap--profile-md baps-avatar-wrap--border baps-page-header__avatar"
+      class="baps-avatar-wrap baps-avatar-wrap--profile-lg baps-avatar-wrap--border baps-page-header__avatar"
     >
       <span
-        class="baps-avatar-html baps-avatar-html--profile-md baps-avatar-html--primary baps-avatar-html--circle"
+        class="baps-avatar-html baps-avatar-html--profile-lg baps-avatar-html--primary baps-avatar-html--circle"
       >
         NP
       </span>

@@ -2,13 +2,15 @@
  *
  * Untitled UI "Badge group" (zXcpCj6tGToI8RVYKsSZll, node 1046:8088), geometry
  * value for value:
- *   md  Inter 12/18 medium, 8px gap, 4px block padding, 16px radius.
- *       Leading: 4px start / 10px end, badge 8px sides, arrow 16 after the
- *       message (4px gap). Trailing: 12px start / 4px end, badge 8px / 6px
- *       sides with a 12px arrow inside (4px gap).
- *   lg  Inter 14/20 medium, 12px gap. Leading: 4 / 10, badge 10px sides.
- *       Trailing: 14 / 4, badge 10px / 8px sides.
- *   Inner badge: white fill, 1px border, 2px block padding, 16px radius.
+ *   md  Inter 12/18 medium, 8px gap, 4px block padding, 16px radius, 1px
+ *       inset ring, 30px tall. Leading: 4px start / 8px end, badge 8px
+ *       sides, arrow 16 after the message (4px gap). Trailing: 12px start /
+ *       4px end, badge 8px / 6px sides with a 12px arrow inside (2px gap).
+ *   lg  Inter 14/20 medium, 8px gap, 32px tall. Leading: 4 / 8, badge 10px
+ *       sides. Trailing: 12 / 4, badge 10px / 8px sides, arrow gap 4px.
+ *   Inner badge: white fill, 1px inset ring (no layout border), 2px block
+ *   padding, 16px radius. Re-measured on the live Untitled React page
+ *   2026-12-29 (the Figma file had 10px end padding and a 12px lg gap).
  *
  * Colours: Untitled's Brand/Gray/Error/Warning/Success ramps map to the BAPS
  * tag tokens of the same severity (fill and border). The ink is the tag ink,
@@ -31,9 +33,10 @@ baps-badge-group:where(.baps-badge-group--primary, .baps-badge-group--md, .baps-
   gap: var(--space-2, 0.5rem);
   box-sizing: border-box;
   max-width: 100%;
-  padding: var(--space-1, 0.25rem) var(--space-2-5, 0.625rem) var(--space-1, 0.25rem) var(--space-1, 0.25rem);
+  padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem) var(--space-1, 0.25rem) var(--space-1, 0.25rem);
   border-radius: 1rem;
   background: var(--baps-badge-group-fill);
+  box-shadow: inset 0 0 0 1px var(--baps-badge-group-border);
   color: var(--baps-badge-group-ink);
   font-size: var(--font-size-xs, 0.75rem);
   font-weight: var(--font-weight-medium, 500);
@@ -47,8 +50,8 @@ baps-badge-group .baps-badge-group__badge {
   align-items: center;
   gap: var(--space-1, 0.25rem);
   padding: var(--space-0-5, 0.125rem) var(--space-2, 0.5rem);
-  border: 1px solid var(--baps-badge-group-border);
   border-radius: 1rem;
+  box-shadow: inset 0 0 0 1px var(--baps-badge-group-border);
   background: var(--baps-badge-group-badge-fill);
 }
 
@@ -74,22 +77,20 @@ baps-badge-group.baps-badge-group--trailing {
   padding-inline: var(--space-3, 0.75rem) var(--space-1, 0.25rem);
 }
 baps-badge-group.baps-badge-group--trailing .baps-badge-group__badge {
+  gap: var(--space-0-5, 0.125rem);
   padding-inline: var(--space-2, 0.5rem) var(--space-1-5, 0.375rem);
 }
 
 /* lg */
 baps-badge-group.baps-badge-group--lg {
-  gap: var(--space-3, 0.75rem);
   font-size: var(--font-size-sm, 0.875rem);
   line-height: 1.25rem;
 }
 baps-badge-group.baps-badge-group--lg .baps-badge-group__badge {
   padding-inline: var(--space-2-5, 0.625rem);
 }
-baps-badge-group.baps-badge-group--lg.baps-badge-group--trailing {
-  padding-inline: var(--space-3-5, 0.875rem) var(--space-1, 0.25rem);
-}
 baps-badge-group.baps-badge-group--lg.baps-badge-group--trailing .baps-badge-group__badge {
+  gap: var(--space-1, 0.25rem);
   padding-inline: var(--space-2-5, 0.625rem) var(--space-2, 0.5rem);
 }
 
@@ -194,9 +195,12 @@ baps-badge-group.baps-badge-group--success {
 /* ── theme="modern" ─────────────────────────────────────────────────────────
  * Untitled UI React BadgeGroup theme "modern" (not in the free Figma file;
  * geometry from the Untitled React source): a neutral card pill with a 1px
- * inset ring and the xs shadow, radius 10px (md) / 12px (lg); the badge is a
- * 6px-radius card chip with its own ring and shadow, holding an 8px dot in
- * the colour, 6px before the text. Paddings and gaps stay the light theme's.
+ * inset ring and the xs shadow, radius 10px at both sizes; the badge is a
+ * 6px-radius card chip with its own ring and shadow (md 6px sides / 4px gap,
+ * lg 8px sides / 6px gap) holding an 8px dot in the colour with a 2px halo
+ * (Untitled outline-3 -outline-offset-1). Trailing: the dot leads the pill
+ * (10px / 12px start, 6px / 8px to the message), the badge holds no dot and
+ * is 8px / 6px at both sizes. Live React page re-measured 2026-12-29.
  * The colour lives only in the dot, so text is the neutral secondary ink in
  * every colour. Properties are written directly (not through the colour
  * custom properties) so no colour rule can reach them. */
@@ -242,15 +246,33 @@ baps-badge-group.baps-badge-group--modern {
   color: var(--baps-badge-group-modern-ink);
   box-shadow: inset 0 0 0 1px var(--baps-badge-group-modern-ring), var(--baps-badge-group-modern-shadow);
 }
-baps-badge-group.baps-badge-group--modern.baps-badge-group--lg {
-  border-radius: 0.75rem;
-}
 baps-badge-group.baps-badge-group--modern .baps-badge-group__badge {
-  gap: var(--space-1-5, 0.375rem);
-  border-color: var(--baps-badge-group-modern-ring);
+  gap: var(--space-1, 0.25rem);
+  padding-inline: var(--space-1-5, 0.375rem);
   border-radius: var(--baps-badge-group-modern-badge-radius);
   background: var(--baps-badge-group-modern-fill);
-  box-shadow: var(--baps-badge-group-modern-shadow);
+  box-shadow: inset 0 0 0 1px var(--baps-badge-group-modern-ring), var(--baps-badge-group-modern-shadow);
+}
+baps-badge-group.baps-badge-group--modern.baps-badge-group--lg .baps-badge-group__badge {
+  gap: var(--space-1-5, 0.375rem);
+  padding-inline: var(--space-2, 0.5rem);
+}
+baps-badge-group.baps-badge-group--modern.baps-badge-group--trailing {
+  padding-inline-start: var(--space-2-5, 0.625rem);
+}
+baps-badge-group.baps-badge-group--modern.baps-badge-group--lg.baps-badge-group--trailing {
+  padding-inline-start: var(--space-3, 0.75rem);
+}
+baps-badge-group.baps-badge-group--modern.baps-badge-group--trailing .baps-badge-group__badge {
+  gap: var(--space-0-5, 0.125rem);
+  padding-inline: var(--space-2, 0.5rem) var(--space-1-5, 0.375rem);
+}
+baps-badge-group.baps-badge-group--modern.baps-badge-group--lg.baps-badge-group--trailing .baps-badge-group__badge {
+  gap: var(--space-1, 0.25rem);
+}
+/* md trailing: 6px from the leading dot to the message, under the 8px gap. */
+baps-badge-group.baps-badge-group--modern.baps-badge-group--md.baps-badge-group--trailing > .baps-badge-group__dot {
+  margin-inline-end: calc(var(--space-1-5, 0.375rem) - var(--space-2, 0.5rem));
 }
 baps-badge-group .baps-badge-group__dot {
   flex: none;
@@ -258,4 +280,6 @@ baps-badge-group .baps-badge-group__dot {
   height: var(--space-2, 0.5rem);
   border-radius: 50%;
   background: var(--baps-badge-group-dot);
+  outline: 3px solid var(--baps-badge-group-fill);
+  outline-offset: -1px;
 }

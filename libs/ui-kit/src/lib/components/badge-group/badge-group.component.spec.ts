@@ -58,7 +58,9 @@ describe('BapsBadgeGroup', () => {
     expect(dot.className).toBe('baps-badge-group__dot');
     expect(dot.getAttribute('aria-hidden')).toBe('true');
     expect(el('#m .baps-badge-group__badge').textContent?.trim()).toBe('Live');
-    expect(el('#mt .baps-badge-group__badge .baps-badge-group__dot')).not.toBeNull();
+    // Trailing: the dot leads the pill (Untitled modern trailing anatomy).
+    expect(el('#mt').firstElementChild?.className).toBe('baps-badge-group__dot');
+    expect(el('#mt .baps-badge-group__badge .baps-badge-group__dot')).toBeNull();
   });
 
   it('light theme renders no dot and no modern modifier', () => {

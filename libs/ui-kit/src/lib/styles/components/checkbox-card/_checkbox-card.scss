@@ -1,7 +1,8 @@
 /* baps-checkbox-card — a whole card that selects like a checkbox or a radio.
  *
  * Anatomy after Untitled UI "Checkbox group item" (zXcpCj6tGToI8RVYKsSZll,
- * page 122:3484): 16px padding, 8px radius, control 2px down from the title,
+ * page 122:3484): 16px padding, 12px radius in MyBKY (8px Sampark), control
+ * 2px down from the title,
  * selected = accent border + tint fill, trailing type = filled check circle.
  * Every value is a BAPS token; none of Untitled UI's colours are used.
  *
@@ -26,7 +27,11 @@ baps-checkbox-card {
   --cc-on-accent: var(--color-mybky-mono-0);
   --cc-tint: var(--color-mybky-blue-50);
   --cc-background: var(--color-mybky-surface-card);
-  --cc-radius: var(--radius-mybky-md);
+  /* Untitled live React (2026-12-29): rounded-xl 12px (md + space-1, no
+     step), a 1px inset ring that adds no height, 2px when selected. */
+  --cc-radius: calc(var(--radius-mybky-md) + var(--space-1));
+  --cc-padding: calc(var(--space-4) - 1px);
+  --cc-selected-ring: inset 0 0 0 1px var(--cc-accent);
   --cc-control-radius: var(--radius-mybky-sm);
   --cc-control-border: var(--color-mybky-mono-500);
   --cc-title: var(--color-mybky-text-primary);
@@ -48,6 +53,8 @@ baps-checkbox-card {
   --cc-tint: var(--color-sampark-primary-10);
   --cc-background: var(--color-sampark-surface-card);
   --cc-radius: var(--radius-sampark-md);
+  --cc-padding: var(--space-4);
+  --cc-selected-ring: none;
   --cc-control-radius: var(--radius-sampark-sm);
   --cc-control-border: var(--color-sampark-mono-60);
   --cc-title: var(--color-sampark-text-primary);
@@ -78,7 +85,7 @@ baps-checkbox-card .baps-checkbox-card__body {
   gap: var(--space-2);
   box-sizing: border-box;
   width: 100%;
-  padding: var(--space-4);
+  padding: var(--cc-padding);
   border: 1px solid var(--cc-border);
   border-radius: var(--cc-radius);
   background: var(--cc-background);
@@ -252,6 +259,7 @@ baps-checkbox-card .baps-checkbox-card__body:has(.baps-checkbox-card__input:focu
 baps-checkbox-card .baps-checkbox-card__body:has(.baps-checkbox-card__input:checked) {
   border-color: var(--cc-accent);
   background: var(--cc-tint);
+  box-shadow: var(--cc-selected-ring);
 }
 /* The featured icon's light fill is the same tint as a selected card, so it
    would vanish; on the tint it takes the card's resting surface instead. */

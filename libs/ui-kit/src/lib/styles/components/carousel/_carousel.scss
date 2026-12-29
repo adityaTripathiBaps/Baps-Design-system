@@ -29,6 +29,8 @@
   --baps-carousel-ink: var(--color-mybky-text-primary);
   /* Prev / next arrows: PrimeNG's secondary, text, rounded p-button. */
   --baps-carousel-nav-size: 2.25rem;
+  /* Untitled Carousel md arrow: 36px button, 20px glyph (measured 2026-12-29). */
+  --baps-carousel-nav-icon: var(--space-5);
   --baps-carousel-nav-color: var(--button-mybky-secondary-ghost-text);
   --baps-carousel-nav-hover-background: var(
     --button-mybky-secondary-ghost-hover
@@ -45,6 +47,7 @@
   );
   --baps-carousel-ink: var(--color-sampark-text-primary);
   --baps-carousel-nav-size: var(--button-sampark-height-default);
+  --baps-carousel-nav-icon: var(--space-4);
   --baps-carousel-nav-color: var(--button-sampark-secondary-ghost-text);
   --baps-carousel-nav-hover-background: var(--color-sampark-mono-alpha4);
   --baps-carousel-nav-focus-ring: 1px solid var(--color-sampark-primary-default);
@@ -220,8 +223,8 @@
 }
 
 .p-carousel-content .p-button .p-icon {
-  width: 1rem;
-  height: 1rem;
+  width: var(--baps-carousel-nav-icon);
+  height: var(--baps-carousel-nav-icon);
 }
 
 /* PrimeNG's base disabled state: the arrow at either end of a non-circular

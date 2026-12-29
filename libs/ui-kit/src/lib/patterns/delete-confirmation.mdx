@@ -24,7 +24,7 @@ what that cost. **`baps-dialog` now exists**, and this page uses it:
   brand="sampark"
   appendTo="body"
   header="Delete this template?"
-  role="alertdialog"       <!-- announce the blast radius on open, not on arrival -->
+  [role]="'alertdialog'" <!-- bound, not static: a static role also lands on the unnamed host -->
   align="start"            <!-- a named record and a <dl> read left, not centred -->
   [dismissableMask]="false"<!-- a stray mask click must not resolve the decision -->
   [blockScroll]="true"     <!-- the page behind must not be scrollable -->

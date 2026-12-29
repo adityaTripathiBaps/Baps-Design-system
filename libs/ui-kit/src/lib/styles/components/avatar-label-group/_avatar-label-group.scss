@@ -6,10 +6,14 @@
 // xl 60, so md and xl sit 4px off Untitled's box (BAPS avatar sizes are fixed).
 //
 //   size   avatar  gap   title          supporting
-//   sm     s 32    10px  14/20 semibold 12/18 regular
-//   md     m 36    12px  14/20 semibold 14/20 regular
-//   lg     l 48    12px  16/24 semibold 16/24 regular
+//   sm     s 32    8px   14/20 semibold 12/18 regular
+//   md     m 36    8px   14/20 semibold 14/20 regular
+//   lg     l 48    8px   16/24 semibold 16/24 regular
 //   xl     xl 60   16px  18/28 semibold 16/24 regular
+//
+// sm / md / lg gaps re-measured on the live Untitled React page 2026-12-29
+// (figure gap-2 at all three; the Figma file drew 10 / 12 / 12). xl is not
+// on the page and keeps the Figma 16px.
 //
 // Line heights in px (20 / 24 / 28) reuse the spacing steps of the same
 // value; 18 on 12px is the 1.5 ratio token.
@@ -18,7 +22,7 @@
 @use '../avatar/avatar';
 
 baps-avatar-label-group {
-  --alg-gap: var(--space-3, 0.75rem);
+  --alg-gap: var(--space-2, 0.5rem);
   --alg-title-size: var(--font-size-sm, 0.875rem);
   --alg-title-line: var(--space-5, 1.25rem);
   --alg-supporting-size: var(--font-size-sm, 0.875rem);
@@ -35,7 +39,6 @@ baps-avatar-label-group {
 }
 
 baps-avatar-label-group.baps-avatar-label-group--sm {
-  --alg-gap: var(--space-2-5, 0.625rem);
   --alg-supporting-size: var(--font-size-xs, 0.75rem);
   --alg-supporting-line: calc(var(--font-size-xs, 0.75rem) * var(--font-line-height-normal, 1.5));
 }

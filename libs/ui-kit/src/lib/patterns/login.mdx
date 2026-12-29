@@ -1,5 +1,7 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { DemoCard } from '@baps/docs-blocks';
 import * as LoginStories from './login.stories';
+import { loginPageSnippets as S } from './shared-pages.snippets';
 
 <Meta of={LoginStories} />
 
@@ -114,10 +116,10 @@ a native `<input>` (it host-applies PrimeNG's `InputText`, exposing only
 `placeholder` and `autocomplete` are all yours to set. That is a feature here,
 not a gap — but it does mean nothing reminds you.
 
-**There is no password-visibility toggle.** PrimeNG ships `p-password`; this
-library does not wrap it, and `baps-iconfield` + `baps-inputicon` will place an
-icon in the field but will not wire a show/hide behaviour. A real gap — a
-`baps-password` wrapper is the fix, not a hand-built eye button per screen.
+**Use `baps-password` for a visibility toggle.** The Default story above keeps a
+plain `bapsInputText type="password"` to show the validation wiring; the
+layouts below use `baps-password` with `[toggleMask]="true"` and
+`[feedback]="false"`. Do not hand-build an eye button.
 
 **`baps-checkbox` needs `formControlName`, not a bare `[checked]`.** It
 implements `ControlValueAccessor` and has no `checked` input; binding one does
@@ -138,6 +140,111 @@ auth call.
 | Set `autocomplete` on both inputs | Assume password managers will guess |
 | Wire submit via `(click)` and check validity yourself | Rely on `(ngSubmit)` — it never fires, see above |
 | Preserve typed values across a failed attempt | `form.reset()` on error |
+
+## Layouts
+
+The 16 Untitled UI log-in pages, static. The stories above carry the
+behaviour; these carry the shapes. Each is written once and printed as Angular
+and React (`shared-pages.snippets.ts`).
+
+<DemoCard title="Simple" of={LoginStories.Simple} snippets={S.Simple} hideCustom>
+
+Logo, email / password, remember + forgot, Sign in and Google, sign-up link.
+
+</DemoCard>
+
+<DemoCard title="Simple minimal" of={LoginStories.SimpleMinimal} snippets={S.SimpleMinimal} hideCustom>
+
+No mark, no social, no remember row: fields and one button.
+
+</DemoCard>
+
+<DemoCard title="Card separated" of={LoginStories.CardSeparated} snippets={S.CardSeparated} hideCustom>
+
+Header above, the form inside baps-card.
+
+</DemoCard>
+
+<DemoCard title="Split mockup" of={LoginStories.SplitMockup} snippets={S.SplitMockup} hideCustom>
+
+Form left, a product frame on the grey aside.
+
+</DemoCard>
+
+<DemoCard title="Split quote" of={LoginStories.SplitQuote} snippets={S.SplitQuote} hideCustom>
+
+Form left, a volunteer quote on the grey aside.
+
+</DemoCard>
+
+<DemoCard title="Split quote image 03" of={LoginStories.SplitQuoteImage03} snippets={S.SplitQuoteImage03} hideCustom>
+
+Form left, full photo right with a quote on a scrim.
+
+</DemoCard>
+
+<DemoCard title="Simple social logins" of={LoginStories.SimpleSocialLogins} snippets={S.SimpleSocialLogins} hideCustom>
+
+Sign in followed by Google, Facebook and Apple.
+
+</DemoCard>
+
+<DemoCard title="Simple header navigation" of={LoginStories.SimpleHeaderNavigation} snippets={S.SimpleHeaderNavigation} hideCustom>
+
+The form under a top bar with logo, links and log in / sign up.
+
+</DemoCard>
+
+<DemoCard title="Card combined" of={LoginStories.CardCombined} snippets={S.CardCombined} hideCustom>
+
+Header and form together in one baps-card.
+
+</DemoCard>
+
+<DemoCard title="Split mockup quote" of={LoginStories.SplitMockupQuote} snippets={S.SplitMockupQuote} hideCustom>
+
+Form left, a quote above the product frame.
+
+</DemoCard>
+
+<DemoCard title="Split quote image 01" of={LoginStories.SplitQuoteImage01} snippets={S.SplitQuoteImage01} hideCustom>
+
+Full photo left with a quote on a scrim, form right.
+
+</DemoCard>
+
+<DemoCard title="Simple social login leading" of={LoginStories.SimpleSocialLoginLeading} snippets={S.SimpleSocialLoginLeading} hideCustom>
+
+Icon-only social buttons first, then "or", then the form.
+
+</DemoCard>
+
+<DemoCard title="Simple illustration" of={LoginStories.SimpleIllustration} snippets={S.SimpleIllustration} hideCustom>
+
+A baps-illustration in place of the logo.
+
+</DemoCard>
+
+<DemoCard title="Split carousel" of={LoginStories.SplitCarousel} snippets={S.SplitCarousel} hideCustom>
+
+Form left, rotating quotes on the brand-coloured aside.
+
+</DemoCard>
+
+<DemoCard title="Split image" of={LoginStories.SplitImage} snippets={S.SplitImage} hideCustom>
+
+Form left, inset photo right.
+
+</DemoCard>
+
+<DemoCard title="Split quote image 02" of={LoginStories.SplitQuoteImage02} snippets={S.SplitQuoteImage02} hideCustom>
+
+Form left, inset photo with a quote on a scrim.
+
+</DemoCard>
+
+The layout classes, accessibility notes and known gaps are listed once, on
+**Patterns → Sign up**.
 
 ## Related
 

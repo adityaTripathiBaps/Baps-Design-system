@@ -66,6 +66,7 @@ for (const name of [
   'page-header.css',
   'section-header.css',
   'section-footer.css',
+  'modal-header.css',
   'card-header.css',
   'inline-cta.css',
   'empty-state.css',
@@ -84,6 +85,7 @@ for (const name of [
   'image-picker.css',
   'sidebar-card.css',
   'filter-bar.css',
+  'shared-pages.css',
 ]) {
   const reactCss = readFileSync(resolve(reactDist, 'styles', name), 'utf8');
   const canonicalCss = readFileSync(resolve(sharedStyles, name), 'utf8');

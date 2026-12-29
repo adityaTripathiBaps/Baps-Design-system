@@ -2,7 +2,7 @@
  *
  *            media   title     description  media→text  text→actions  text width
  *   sm       40px    16/24     14/20        16px        24px          352px
- *   md       48px    18/28     14/20        20px        24px          352px
+ *   md       48px    18/28     14/20        20px        32px          352px
  *   lg       56px    20/30     16/24        24px        32px          512px
  *
  *   actions 12px apart; pattern 480px square, fading out from the centre
@@ -217,13 +217,13 @@ baps-empty-state.baps-empty-state--lg .baps-empty-state__description {
   line-height: var(--space-6, 1.5rem);
 }
 
-/* ── Actions: 24px under the text (32px at lg); host gap + this margin. ── */
+/* ── Actions: 32px under the text (24px at sm); host gap + this margin. ── */
 baps-empty-state .baps-empty-state__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-3);
-  margin-top: var(--space-1);
+  margin-top: var(--space-3);
 }
 
 baps-empty-state:is(.baps-empty-state--sm, .baps-empty-state--lg) .baps-empty-state__actions {

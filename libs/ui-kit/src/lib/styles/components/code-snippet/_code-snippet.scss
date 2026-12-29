@@ -1,9 +1,10 @@
 /* baps-code-snippet — Untitled UI "Code snippets" geometry, BAPS tokens.
  *
  *   1px border, 8px radius (Untitled 12: no radius token)
- *   code 14/20 monospace, 16px 20px padding, copy button top-right 8px in
- *   line-number gutter: right-aligned, muted, 16px to the code
- *   collapsed: maxLines x 20px plus padding, fading into the surface
+ *   code 14/22 monospace, 16px padding (48px right for the copy button),
+ *   copy button top-right 8px in
+ *   line-number gutter: 32px, right-aligned, muted, 20px to the code
+ *   collapsed: maxLines x 22px plus padding, fading into the surface
  *   tabs: the kit's p-tabs strip, flush with the frame
  *
  * Colours read the brand alias tier. theme="dark" puts .baps-dark on the host,
@@ -50,11 +51,11 @@ baps-code-snippet .baps-code-snippet__body {
 
 baps-code-snippet .baps-code-snippet__pre {
   margin: 0;
-  padding: var(--space-4) var(--space-12) var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-12) var(--space-4) var(--space-4);
   overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   font-size: var(--font-size-sm, 0.875rem);
-  line-height: var(--space-5, 1.25rem);
+  line-height: var(--space-5-5, 1.375rem);
   white-space: pre;
   tab-size: 2;
   counter-reset: baps-code-snippet-line;
@@ -71,7 +72,7 @@ baps-code-snippet .baps-code-snippet__code {
 
 baps-code-snippet .baps-code-snippet__line {
   display: block;
-  min-height: var(--space-5, 1.25rem);
+  min-height: var(--space-5-5, 1.375rem);
 }
 
 /* Gutter numbers are generated content: not selectable, not copied, not read. */
@@ -79,8 +80,8 @@ baps-code-snippet:not(.baps-code-snippet--plain) .baps-code-snippet__line::befor
   content: counter(baps-code-snippet-line);
   counter-increment: baps-code-snippet-line;
   display: inline-block;
-  min-width: 2ch;
-  margin-right: var(--space-4);
+  min-width: var(--space-8);
+  margin-right: var(--space-5);
   color: var(--baps-code-snippet-gutter);
   text-align: right;
   user-select: none;
@@ -94,7 +95,7 @@ baps-code-snippet .baps-code-snippet__copy {
 
 /* ── Show more ── */
 baps-code-snippet.baps-code-snippet--collapsed .baps-code-snippet__pre {
-  max-height: calc(var(--baps-code-snippet-max-lines) * var(--space-5) + var(--space-8));
+  max-height: calc(var(--baps-code-snippet-max-lines) * var(--space-5-5) + var(--space-8));
   overflow-y: hidden;
 }
 

@@ -1,0 +1,838 @@
+/* Shared page templates — Untitled UI "Shared page examples" geometry, BAPS
+ * tokens: log in, sign up, verification, forgot password (.baps-auth), 404 /
+ * error (.baps-error-page) and email templates (.baps-email).
+ *
+ * LAYOUT, not components: plain elements carry these classes and every control
+ * inside is an existing baps-* component. Same reasoning as layout/_step-page:
+ * no wrapper owns them and they carry no behaviour. They live under components/
+ * so build-styles emits shared-pages.css and the React package ships it.
+ *
+ *   auth column      360px wide; header gap 24, header→form 32, fields 20,
+ *                    actions 16, footer 32 (Untitled login-simple)
+ *   auth title       24/1.2 semibold, 28 from 48rem (Untitled 24 → 30; no 30px step)
+ *   card             baps-card padding, column widens to 440px
+ *   split            two equal columns from 64rem, aside hidden below
+ *   error title      36 → 40px semibold (Untitled 48 → 60; the type scale stops at 40)
+ *   email            600px body, 32px gutters
+ *
+ * Colours read the brand alias tier, which flips under .baps-dark; the accent
+ * is the brand primary (MyBKY blue-600, Sampark primary-80), as empty-state.
+ * No token: 360 / 440 / 600px widths and the 64rem split point (space
+ * arithmetic), -0.02em display tracking (same literal as page-header).
+ */
+:is(.baps-auth, .baps-error-page, .baps-email) {
+  --baps-page-title: var(--color-mybky-text-primary, #181b1d);
+  --baps-page-text: var(--color-mybky-text-secondary, #2b2f32);
+  /* mono-600, not text-muted: text-muted is 4.35:1 on the subtle panel (#f8fafb) these pages sit on. */
+  --baps-page-muted: var(--color-mybky-mono-600, #565652);
+  --baps-page-line: var(--color-mybky-border-default, #e4ecf1);
+  --baps-page-surface: var(--color-mybky-surface-card, #ffffff);
+  --baps-page-ground: var(--color-mybky-surface-ground, #f5f8fa);
+  --baps-page-accent: var(--color-mybky-blue-600, #5f78b8);
+  /* White text on blue-600 is 4.4:1; the accent panel uses blue-700 (6.15:1). */
+  --baps-page-accent-strong: var(--color-mybky-blue-700, #4c6095);
+  --baps-page-accent-soft: var(--color-mybky-blue-50, #eef1f8);
+  --baps-page-on-accent: var(--color-mybky-mono-0, #ffffff);
+  --baps-page-radius: var(--radius-mybky-md, 0.5rem);
+  --baps-page-shadow: var(--shadow-mybky-card);
+  --baps-page-on-image: var(--color-mybky-mono-0, #ffffff);
+  /* No MyBKY scrim token: mono-900 at 70%, computed. Half strength left white
+     text at 3.3:1 over a light photo; 70% holds 4.5:1 over white. */
+  --baps-page-scrim: color-mix(
+    in srgb,
+    var(--color-mybky-mono-900, #181b1d) 70%,
+    transparent
+  );
+
+  color: var(--baps-page-text);
+  font-size: var(--font-size-md, 1rem);
+  line-height: var(--font-line-height-normal, 1.5);
+}
+
+.baps-ds-sampark :is(.baps-auth, .baps-error-page, .baps-email) {
+  --baps-page-title: var(--color-sampark-text-primary, #151414);
+  --baps-page-text: var(--color-sampark-text-secondary, #595656);
+  --baps-page-muted: var(--color-sampark-text-secondary, #595656);
+  --baps-page-line: var(--color-sampark-border-default, #e1e0e0);
+  --baps-page-surface: var(--color-sampark-surface-card, #ffffff);
+  --baps-page-ground: var(--color-sampark-surface-ground, #f7f7f7);
+  --baps-page-accent: var(--color-sampark-primary-80, #b44141);
+  --baps-page-accent-strong: var(--color-sampark-primary-80, #b44141);
+  --baps-page-accent-soft: var(--color-sampark-primary-0, #fbf2f2);
+  --baps-page-on-accent: var(--color-sampark-mono-0, #ffffff);
+  --baps-page-radius: var(--radius-sampark-md, 0.5rem);
+  --baps-page-shadow: var(--shadow-sampark-s);
+  --baps-page-on-image: var(--color-sampark-mono-0, #ffffff);
+  /* alpha-black50 is the only Sampark scrim token and leaves white text
+     under 4.5:1 over a light photo; mono-100 at 70%, as MyBKY. */
+  --baps-page-scrim: color-mix(
+    in srgb,
+    var(--color-sampark-mono-100, #151414) 70%,
+    transparent
+  );
+}
+
+.baps-dark :is(.baps-auth, .baps-error-page, .baps-email) {
+  --baps-page-accent: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-page-accent-strong: var(--color-mybky-dark-primary-default, #9fadd9);
+  --baps-page-accent-soft: var(--color-mybky-blue-alpha10);
+  --baps-page-on-accent: var(--color-mybky-dark-text-inverse, #181b1d);
+}
+
+.baps-dark.baps-ds-sampark :is(.baps-auth, .baps-error-page, .baps-email),
+.baps-dark .baps-ds-sampark :is(.baps-auth, .baps-error-page, .baps-email) {
+  --baps-page-accent: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-page-accent-strong: var(--color-sampark-dark-primary-default, #d48787);
+  --baps-page-accent-soft: var(--color-sampark-primary-alpha10);
+  --baps-page-on-accent: var(--color-sampark-dark-text-inverse, #1d1c1b);
+}
+
+/* Shared type and media helpers. */
+:is(.baps-auth, .baps-error-page, .baps-email)
+  :is(h1, h2, p, blockquote, figure, ol, ul) {
+  margin: 0;
+}
+
+:is(.baps-auth, .baps-error-page, .baps-email) img {
+  display: block;
+  max-width: 100%;
+}
+
+/* The brand mark at the top of a page. */
+.baps-page-logo {
+  width: var(--space-12, 3rem);
+  height: var(--space-12, 3rem);
+}
+
+/* A product frame drawn from kit skeletons: the "mockup" slot. */
+.baps-page-mockup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+  width: 100%;
+  padding: var(--space-6, 1.5rem);
+  border: 1px solid var(--baps-page-line);
+  border-radius: var(--baps-page-radius);
+  background: var(--baps-page-surface);
+  box-shadow: var(--baps-page-shadow);
+}
+
+/* =====================================================================
+   .baps-auth — log in, sign up, verification, forgot password
+   ===================================================================== */
+.baps-auth {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--baps-page-surface);
+}
+
+.baps-auth__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8, 2rem);
+  padding: var(--space-12, 3rem) var(--space-4, 1rem);
+}
+
+.baps-auth__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8, 2rem);
+  width: 100%;
+  max-width: calc(var(--space-16) * 5 + var(--space-10)); /* 360px */
+}
+
+.baps-auth__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6, 1.5rem);
+  text-align: center;
+}
+
+.baps-auth__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 0.75rem);
+}
+
+.baps-auth__title {
+  color: var(--baps-page-title);
+  font-size: var(--font-size-2xl, 1.5rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-tight, 1.2);
+}
+
+.baps-auth__text {
+  color: var(--baps-page-muted);
+}
+
+.baps-auth__text strong {
+  color: var(--baps-page-text);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.baps-auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6, 1.5rem);
+}
+
+.baps-auth__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 1.25rem);
+}
+
+.baps-auth__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5, 0.375rem);
+}
+
+.baps-auth__field > label {
+  color: var(--baps-page-text);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.baps-auth__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+}
+
+.baps-auth__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+}
+
+/* Icon-only social buttons side by side. */
+.baps-auth__socials {
+  display: flex;
+  gap: var(--space-3, 0.75rem);
+}
+
+.baps-auth__socials > * {
+  flex: 1;
+}
+
+.baps-auth__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1, 0.25rem);
+  color: var(--baps-page-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+  text-align: center;
+}
+
+/* Left-aligned header (split layouts on wide screens, sidebar flows). */
+.baps-auth--start .baps-auth__header {
+  align-items: flex-start;
+  text-align: start;
+}
+
+.baps-auth--start .baps-auth__footer {
+  justify-content: flex-start;
+}
+
+/* Card: the column widens to fit baps-card's padding. */
+.baps-auth--card {
+  background: var(--baps-page-ground);
+}
+
+.baps-auth--card .baps-auth__column {
+  max-width: calc(var(--space-16) * 6 + var(--space-10)); /* 440px */
+}
+
+/* Top navigation row (header-navigation variants). */
+.baps-auth__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6, 1.5rem);
+  padding: var(--space-4, 1rem) var(--space-8, 2rem);
+  border-bottom: 1px solid var(--baps-page-line);
+}
+
+.baps-auth__topbar .baps-page-logo {
+  width: var(--space-8, 2rem);
+  height: var(--space-8, 2rem);
+}
+
+.baps-auth__nav {
+  display: none;
+  gap: var(--space-6, 1.5rem);
+  margin-inline-end: auto;
+}
+
+.baps-auth__topbar-actions {
+  display: flex;
+  gap: var(--space-3, 0.75rem);
+}
+
+/* Bottom bar under the form column (copyright and contact). */
+.baps-auth__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+  padding: var(--space-8, 2rem);
+  color: var(--baps-page-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+/* Progress steps: a list of featured icons with labels. aria-current marks
+   the step the person is on; done steps read through their own label text. */
+.baps-auth__steps {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4, 1rem);
+  padding: 0;
+  list-style: none;
+}
+
+.baps-auth__step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+  max-width: calc(var(--space-16) * 3);
+  color: var(--baps-page-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+  text-align: center;
+}
+
+.baps-auth__step[aria-current='step'] {
+  /* Text in the accent uses the strong step: MyBKY blue-600 is 4.31:1 on white. */
+  color: var(--baps-page-accent-strong);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.baps-auth__step-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.baps-auth__step-text span + span {
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--baps-page-muted);
+}
+
+/* Segmented bar indicator: one line per step, the done ones in the accent. */
+.baps-auth__progress {
+  display: flex;
+  gap: var(--space-3, 0.75rem);
+  padding: 0;
+  list-style: none;
+}
+
+.baps-auth__progress > li {
+  flex: 1;
+  height: var(--space-2, 0.5rem);
+  border-radius: var(--radius-mybky-pill, 99px);
+  background: var(--baps-page-line);
+}
+
+.baps-auth__progress > li[data-done] {
+  background: var(--baps-page-accent);
+}
+
+/* Visually hidden step names for the bar indicator. */
+.baps-auth__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Sidebar progress: a vertical step list in a side column. */
+.baps-auth__sidebar {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-10, 2.5rem);
+  padding: var(--space-8, 2rem);
+  background: var(--baps-page-ground);
+}
+
+.baps-auth__sidebar .baps-auth__steps {
+  flex-direction: column;
+  gap: var(--space-6, 1.5rem);
+}
+
+.baps-auth__sidebar .baps-auth__step {
+  flex-direction: row;
+  align-items: flex-start;
+  max-width: none;
+  text-align: start;
+}
+
+/* Split: form left, aside right. The aside is decorative or a testimonial,
+   never the only place information lives, so it hides on narrow screens. */
+.baps-auth--split {
+  flex-direction: row;
+}
+
+.baps-auth--split > .baps-auth__pane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.baps-auth__aside {
+  position: relative;
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-8, 2rem);
+  overflow: hidden;
+  padding: var(--space-16, 4rem);
+  background: var(--baps-page-ground);
+}
+
+.baps-auth__aside--accent {
+  background: var(--baps-page-accent-strong);
+  color: var(--baps-page-on-accent);
+}
+
+.baps-auth__aside--accent
+  :is(.baps-auth__quote, .baps-auth__cite, .baps-auth__cite span) {
+  color: inherit;
+}
+
+/* Full-bleed photo; a quote laid over it sits on a scrim. */
+.baps-auth__aside--image {
+  justify-content: flex-end;
+  padding: var(--space-8, 2rem);
+  color: var(--baps-page-on-image);
+}
+
+.baps-auth__aside--image > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.baps-auth__aside--image > figure {
+  position: relative;
+  padding: var(--space-6, 1.5rem);
+  border-radius: var(--baps-page-radius);
+  background: var(--baps-page-scrim);
+}
+
+.baps-auth__aside--image
+  :is(.baps-auth__quote, .baps-auth__cite, .baps-auth__cite span) {
+  color: inherit;
+}
+
+/* Inset photo with rounded corners (split image / quote image 02). */
+.baps-auth__aside--inset {
+  padding: var(--space-4, 1rem);
+  background: transparent;
+}
+
+.baps-auth__aside--inset > img {
+  position: static;
+  height: 100%;
+  border-radius: var(--baps-page-radius);
+  object-fit: cover;
+}
+
+.baps-auth__quote {
+  color: var(--baps-page-title);
+  font-size: var(--font-size-2xl, 1.5rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--font-line-height-snug, 1.3);
+  letter-spacing: -0.02em;
+}
+
+.baps-auth__cite {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-6, 1.5rem);
+  color: var(--baps-page-title);
+  font-size: var(--font-size-md, 1rem);
+  font-style: normal;
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.baps-auth__cite span {
+  color: var(--baps-page-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-regular, 400);
+}
+
+/* Carousel inside an aside: let the quote breathe, keep the dots below. */
+.baps-auth__aside baps-carousel,
+.baps-auth__aside .baps-carousel {
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .baps-auth__title {
+    font-size: var(--font-size-3xl, 1.75rem);
+  }
+
+  .baps-auth__nav {
+    display: flex;
+  }
+
+  .baps-auth__quote {
+    font-size: var(--font-size-4xl, 2.25rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .baps-auth__aside,
+  .baps-auth__sidebar {
+    display: flex;
+  }
+
+  .baps-auth__sidebar {
+    flex: 0 0 calc(var(--space-16) * 5 + var(--space-10));
+  }
+
+  .baps-auth--split .baps-auth__header {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .baps-auth--split .baps-auth__footer {
+    justify-content: flex-start;
+  }
+}
+
+/* =====================================================================
+   .baps-error-page — 404, error and maintenance pages
+   ===================================================================== */
+.baps-error-page {
+  display: flex;
+  min-height: 100%;
+  background: var(--baps-page-surface);
+}
+
+.baps-error-page__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12, 3rem);
+  padding: var(--space-16, 4rem) var(--space-4, 1rem);
+  text-align: center;
+}
+
+.baps-error-page__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8, 2rem);
+  max-width: calc(var(--space-16) * 12);
+}
+
+.baps-error-page__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+}
+
+.baps-error-page__eyebrow {
+  color: var(--baps-page-accent-strong);
+  font-size: var(--font-size-md, 1rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.baps-error-page__title {
+  color: var(--baps-page-title);
+  font-size: var(--font-size-4xl, 2.25rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-tight, 1.2);
+  letter-spacing: -0.02em;
+}
+
+.baps-error-page__text {
+  color: var(--baps-page-muted);
+  font-size: var(--font-size-lg, 1.125rem);
+}
+
+.baps-error-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3, 0.75rem);
+}
+
+.baps-error-page__search {
+  display: flex;
+  gap: var(--space-3, 0.75rem);
+  width: 100%;
+  max-width: calc(var(--space-16) * 5 + var(--space-10)); /* 360px */
+}
+
+.baps-error-page__search > input {
+  flex: 1;
+}
+
+/* Helpful links: featured icon, title, one line, a link. */
+.baps-error-page__links {
+  display: grid;
+  gap: var(--space-6, 1.5rem);
+  width: 100%;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+.baps-error-page__link {
+  display: flex;
+  gap: var(--space-4, 1rem);
+  padding-top: var(--space-6, 1.5rem);
+  border-top: 1px solid var(--baps-page-line);
+}
+
+.baps-error-page__link > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 0.25rem);
+}
+
+.baps-error-page__link h2 {
+  color: var(--baps-page-title);
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.baps-error-page__link p {
+  color: var(--baps-page-muted);
+}
+
+/* Link cards in a row (centered variants). */
+.baps-error-page__links--cards {
+  max-width: calc(var(--space-16) * 18);
+}
+
+.baps-error-page__links--cards .baps-error-page__link {
+  flex-direction: column;
+  padding: var(--space-6, 1.5rem);
+  border: 0;
+  border-radius: var(--baps-page-radius);
+  background: var(--baps-page-ground);
+}
+
+/* Start-aligned variants. */
+.baps-error-page--start .baps-error-page__main {
+  align-items: flex-start;
+  padding-inline: var(--space-8, 2rem);
+  text-align: start;
+}
+
+.baps-error-page--start
+  :is(.baps-error-page__content, .baps-error-page__actions) {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* Split: text one side, photo or illustration the other. */
+.baps-error-page__media {
+  display: none;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--baps-page-ground);
+}
+
+.baps-error-page__media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.baps-error-page__media--inset {
+  padding: var(--space-4, 1rem);
+  background: transparent;
+}
+
+.baps-error-page__media--inset > img {
+  border-radius: var(--baps-page-radius);
+}
+
+.baps-error-page__media--padded {
+  padding: var(--space-16, 4rem);
+}
+
+@media (min-width: 48rem) {
+  .baps-error-page__title {
+    font-size: var(--font-size-5xl, 2.5rem);
+  }
+
+  .baps-error-page__text {
+    font-size: var(--font-size-xl, 1.25rem);
+  }
+
+  .baps-error-page__links {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(calc(var(--space-16) * 3.5), 1fr)
+    );
+  }
+
+  .baps-error-page__links--stack {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .baps-error-page__media {
+    display: flex;
+  }
+
+  .baps-error-page--split .baps-error-page__main {
+    align-items: flex-start;
+    padding-inline: var(--space-16, 4rem);
+    text-align: start;
+  }
+
+  .baps-error-page--split
+    :is(.baps-error-page__content, .baps-error-page__actions) {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+}
+
+/* =====================================================================
+   .baps-email — email templates (visual reference; see the docs page on
+   why a real send needs inlined table markup)
+   ===================================================================== */
+.baps-email {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-8, 2rem) var(--space-4, 1rem);
+  background: var(--baps-page-ground);
+}
+
+.baps-email__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8, 2rem);
+  width: 100%;
+  max-width: calc(var(--space-16) * 9 + var(--space-6)); /* 600px */
+  padding: var(--space-8, 2rem);
+  background: var(--baps-page-surface);
+}
+
+.baps-email--center .baps-email__body {
+  align-items: center;
+  text-align: center;
+}
+
+.baps-email__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 1.25rem);
+}
+
+.baps-email--center .baps-email__main {
+  align-items: center;
+}
+
+.baps-email__title {
+  color: var(--baps-page-title);
+  font-size: var(--font-size-2xl, 1.5rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-tight, 1.2);
+}
+
+.baps-email__hero {
+  width: 100%;
+  border-radius: var(--baps-page-radius);
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+/* Video thumbnail: a linked image with a centred play button. */
+.baps-email__video {
+  position: relative;
+  display: block;
+  border-radius: var(--baps-page-radius);
+  overflow: hidden;
+}
+
+.baps-email__video > img {
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+.baps-email__video > baps-featured-icon,
+.baps-email__video > .baps-featured-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* The one-time code, digit by digit. */
+.baps-email__code {
+  display: flex;
+  gap: var(--space-2, 0.5rem);
+  padding: 0;
+  list-style: none;
+}
+
+.baps-email__code > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-16, 4rem);
+  height: var(--space-16, 4rem);
+  border: 1px solid var(--baps-page-accent);
+  border-radius: var(--baps-page-radius);
+  color: var(--baps-page-accent);
+  font-size: var(--font-size-5xl, 2.5rem);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.baps-email__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+  padding-top: var(--space-8, 2rem);
+  border-top: 1px solid var(--baps-page-line);
+  color: var(--baps-page-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.baps-email--center .baps-email__footer {
+  align-items: center;
+}
+
+.baps-email__footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4, 1rem);
+}
+
+.baps-email__social {
+  display: flex;
+  gap: var(--space-4, 1rem);
+  padding: 0;
+  list-style: none;
+}

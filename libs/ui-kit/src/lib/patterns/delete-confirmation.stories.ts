@@ -109,7 +109,7 @@ function deleteConfirmation(gate: 'ack' | 'type', open: boolean) {
           brand="sampark"
           appendTo="body"
           header="Delete this template?"
-          role="alertdialog"
+          [role]="'alertdialog'"
           align="start"
           [dismissableMask]="false"
           [blockScroll]="true"

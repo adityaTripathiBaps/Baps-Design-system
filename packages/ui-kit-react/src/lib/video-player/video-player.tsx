@@ -212,14 +212,14 @@ export function BapsVideoPlayer({
         <div className={['baps-video-player__cover', thumbnailOverlay && 'baps-video-player__cover--overlay'].filter(Boolean).join(' ')}>
           {thumbnail && <img className="baps-video-player__thumbnail" src={thumbnail} alt="" />}
           <button type="button" className="baps-video-player__big-play" aria-label={`Play ${label}`} onClick={play}>
-            <BapsIcon name="play" size={size === 'sm' ? 20 : 24} />
+            <BapsIcon name="play" size={20} />
           </button>
         </div>
       )}
 
       <div className="baps-video-player__controls">
         <button type="button" className="baps-video-player__button" aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}>
-          <BapsIcon name={playing ? 'pause' : 'play'} size={20} />
+          <BapsIcon name={playing ? 'pause' : 'play'} size={16} />
         </button>
 
         {size !== 'sm' ? (
@@ -245,7 +245,7 @@ export function BapsVideoPlayer({
         )}
 
         <button type="button" className="baps-video-player__button" aria-label={muted ? 'Unmute' : 'Mute'} onClick={toggleMute}>
-          <BapsIcon name={muted ? 'volume-cross' : 'volume-loud'} size={20} />
+          <BapsIcon name={muted ? 'volume-cross' : 'volume-loud'} size={16} />
         </button>
 
         {size === 'lg' && (
@@ -279,7 +279,7 @@ export function BapsVideoPlayer({
           aria-label={fullscreen ? 'Exit full screen' : 'Full screen'}
           onClick={toggleFullscreen}
         >
-          <BapsIcon name={fullscreen ? 'quit-full-screen' : 'full-screen'} size={20} />
+          <BapsIcon name={fullscreen ? 'quit-full-screen' : 'full-screen'} size={16} />
         </button>
       </div>
     </div>,

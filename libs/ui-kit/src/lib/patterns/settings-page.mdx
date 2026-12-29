@@ -1,0 +1,142 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard } from '@baps/docs-blocks';
+import * as SettingsStories from './settings-page.stories';
+import { settingsPageSnippets } from './settings-page.snippets';
+import { appShellSnippets, PAGE_CSS } from './app-page-shell';
+
+<Meta of={SettingsStories} />
+
+# Settings pages
+
+Untitled UI's Settings pages 01 and 02 (21 pages), rebuilt from kit parts. Size
+follows Untitled; colours are BAPS tokens. Untitled ships each page twice, 01
+with a sidebar and 02 with a header navigation: here that is the **nav** control
+on each story, so the page body is written once.
+
+Every page has the same anatomy: a **Settings** page header with the section
+switch under it, a section header with **Cancel** and **Save**, then form rows
+with the label and hint on the left and the control on the right (`app-form-row`,
+one column under 64rem).
+
+Each Show code tab is the page body only. The frame around it (sidebar or header)
+is the App frame below, and the layout classes are the Layout CSS block.
+
+## Things to know
+
+- **The section switch is `baps-segmented variant="tabs"`, not `p-tabs`.** Each
+  story is one settings page, so there are no tab panels. A tablist whose tabs
+  control nothing tells a screen reader something false; a labelled group of
+  pressed buttons does not. In an app where each section is its own route, use
+  links in a `nav` instead.
+- **Radio cards carry the group name.** Every set of `baps-checkbox-card
+  type="radio"` sits in a `role="radiogroup"` labelled by its row label, so the
+  question is read with the options.
+- **Repeated switch labels are grouped.** On Notifications each topic's Push,
+  Email and SMS switches sit in a `role="group"` named by the topic. On
+  Integrations each switch is named by the card title through `<label for>`.
+- **Colour swatches** are the primary ramp plus the accent palette
+  (`--color-accent-*-600`). There is no swatch component; the swatch is a span
+  in the radio card's media slot.
+
+<DemoCard title="Profile" of={SettingsStories.Profile} snippets={settingsPageSnippets.Profile} hideCustom>
+
+Untitled Settings 01, 02 and 03 (my details). Name, email with an icon, photo
+with an upload zone, role, country and timezone selects, a bio in `baps-editor`
+with a 275 character limit, and a portfolio link. 02 and 03 differ in layout
+only; the card layout is the next story.
+
+</DemoCard>
+
+<DemoCard title="Profile in a card" of={SettingsStories.ProfileCard} snippets={settingsPageSnippets.ProfileCard} hideCustom>
+
+Untitled Settings 02 and 03, card layout. A banner page header with the avatar,
+then the public profile in a `baps-card`: username, headline, a textarea bio
+with its limit as a hint, and switches for what shows on the profile.
+
+</DemoCard>
+
+<DemoCard title="Mandir profile" of={SettingsStories.CompanyProfile} snippets={settingsPageSnippets.CompanyProfile} hideCustom>
+
+Untitled Settings 04 (company profile), read as a mandir profile. Public name,
+website, logo upload, brand colour swatches and an about text.
+
+</DemoCard>
+
+<DemoCard title="Password" of={SettingsStories.Password} snippets={settingsPageSnippets.Password} hideCustom>
+
+Untitled Settings 05. Current, new and confirm with show and hide. Only the new
+password shows the strength meter; the rules are its hint.
+
+</DemoCard>
+
+<DemoCard title="Appearance" of={SettingsStories.Appearance} snippets={settingsPageSnippets.Appearance} hideCustom>
+
+Untitled Settings 06. Brand colour, system / light / dark as radio cards,
+language, and the sidebar style.
+
+</DemoCard>
+
+<DemoCard title="Team" of={SettingsStories.Team} snippets={settingsPageSnippets.Team} hideCustom>
+
+Untitled Settings 07, 08 and 10. Invite by email with a role per row and
+**Add another**, the team members table card with role tags and edit / remove
+buttons, and the admin users table card.
+
+</DemoCard>
+
+<DemoCard title="Team members" of={SettingsStories.TeamMembers} snippets={settingsPageSnippets.TeamMembers} hideCustom>
+
+Untitled Settings 09. A searchable directory of member cards.
+
+</DemoCard>
+
+<DemoCard title="Seva plan" of={SettingsStories.Billing} snippets={settingsPageSnippets.Billing} hideCustom>
+
+Untitled Settings 11, 12 and 15 (billing), read as a seva plan. Plan radio cards
+with the amount, payment method radio cards and the receipt email.
+
+</DemoCard>
+
+<DemoCard title="Donation receipts" of={SettingsStories.BillingHistory} snippets={settingsPageSnippets.BillingHistory} hideCustom>
+
+Untitled Settings 13, 14 and 16 (billing history). The current plan with a
+progress bar, the card on file, and receipts with status tags and downloads.
+
+</DemoCard>
+
+<DemoCard title="Notifications" of={SettingsStories.Notifications} snippets={settingsPageSnippets.Notifications} hideCustom>
+
+Untitled Settings 17, 18 and 19. Push, email and SMS switches for each topic:
+sabha reminders, seva rota changes, donation receipts and mentions. Then an
+email digest as a checkbox group.
+
+</DemoCard>
+
+<DemoCard title="Integrations" of={SettingsStories.Integrations} snippets={settingsPageSnippets.Integrations} hideCustom>
+
+Untitled Settings 20 and 21. A grid of integration cards: featured icon, name,
+description, an on / off switch and a **View integration** link. Featured icons
+stand in for the services' logos.
+
+</DemoCard>
+
+## App frame
+
+`baps-internal-navbar` with an account `baps-sidebar-card` in its footer (01),
+or `baps-navbar` with `[links]` (02). Both take the current page as
+`activeItem` / `activeLink`; neither navigates for you.
+
+<DemoCard title="App frame" of={SettingsStories.AppFrame} snippets={appShellSnippets} hideCustom />
+
+## Layout CSS
+
+Tokens only. The 64rem breakpoint is the one literal, because a media query
+cannot read a custom property.
+
+<pre><code>{PAGE_CSS}</code></pre>
+
+## How these were checked
+
+Not rendered in a browser when written. The Angular templates were compiled with
+`ngc` and `strictTemplates` inside a throwaway component, and every React
+snippet was type-checked as a `.tsx` file against the package source.

@@ -1,0 +1,150 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard } from '@baps/docs-blocks';
+import * as Stories from './error-pages.stories';
+import { errorPageSnippets as S } from './shared-pages.snippets';
+
+<Meta of={Stories} />
+
+# Error pages
+
+All 14 Untitled UI 404 sections: simple (centred and start-aligned), split image, illustration and the maintenance screen. Say what happened, then give a way on: back, home, search or a short list of places.
+
+<DemoCard title="Simple 01" of={Stories.Simple01} snippets={S.Simple01} hideCustom>
+
+Centred eyebrow, title, text, Go back and Take me home.
+
+</DemoCard>
+
+<DemoCard title="Simple 04" of={Stories.Simple04} snippets={S.Simple04} hideCustom>
+
+Centred, with a featured search icon above.
+
+</DemoCard>
+
+<DemoCard title="Split image 01" of={Stories.SplitImage01} snippets={S.SplitImage01} hideCustom>
+
+Text left, photo right.
+
+</DemoCard>
+
+<DemoCard title="Split image 04" of={Stories.SplitImage04} snippets={S.SplitImage04} hideCustom>
+
+Photo left, text right.
+
+</DemoCard>
+
+<DemoCard title="Illustration 01" of={Stories.Illustration01} snippets={S.Illustration01} hideCustom>
+
+A baps-illustration above the centred text.
+
+</DemoCard>
+
+<DemoCard title="Simple 02" of={Stories.Simple02} snippets={S.Simple02} hideCustom>
+
+Centred, with a site search in place of the buttons.
+
+</DemoCard>
+
+<DemoCard title="Simple 05" of={Stories.Simple05} snippets={S.Simple05} hideCustom>
+
+Start-aligned text and buttons.
+
+</DemoCard>
+
+<DemoCard title="Split image 02" of={Stories.SplitImage02} snippets={S.SplitImage02} hideCustom>
+
+Text and search left, photo right.
+
+</DemoCard>
+
+<DemoCard title="Split image 05" of={Stories.SplitImage05} snippets={S.SplitImage05} hideCustom>
+
+Text left, inset photo right.
+
+</DemoCard>
+
+<DemoCard title="Illustration 02" of={Stories.Illustration02} snippets={S.Illustration02} hideCustom>
+
+Text left, illustration right.
+
+</DemoCard>
+
+<DemoCard title="Simple 03" of={Stories.Simple03} snippets={S.Simple03} hideCustom>
+
+Centred, with three helpful-link cards below.
+
+</DemoCard>
+
+<DemoCard title="Simple 06" of={Stories.Simple06} snippets={S.Simple06} hideCustom>
+
+Start-aligned, with a stacked list of helpful links.
+
+</DemoCard>
+
+<DemoCard title="Split image 03" of={Stories.SplitImage03} snippets={S.SplitImage03} hideCustom>
+
+Helpful links left, inset photo right.
+
+</DemoCard>
+
+<DemoCard title="Screen mockup" of={Stories.ScreenMockup} snippets={S.ScreenMockup} hideCustom>
+
+Under maintenance: when it is back, a notify field, and a product frame.
+
+</DemoCard>
+
+## Error page classes
+
+| Class | What it is |
+| --- | --- |
+| `.baps-error-page` | Page root. `--split` adds media; `--start` left-aligns |
+| `.baps-error-page__heading` · `__eyebrow` · `__title` · `__text` | 404 eyebrow, title (36 to 40px; Untitled's 48 to 60 is past the type scale), one line |
+| `.baps-error-page__actions` · `__search` | Buttons, or a search field with its button |
+| `.baps-error-page__links` | Helpful links; `--cards` in a row, `--stack` in a column |
+| `.baps-error-page__media` | Photo or illustration side; `--inset`, `--padded` |
+
+## How these pages are built
+
+Nothing here is a new component. Each page is plain elements carrying the
+layout classes from `styles/components/shared-pages/_shared-pages.scss`, with
+every control an existing kit component: `bapsInputText`, `baps-password`,
+`baps-checkbox`, `baps-button`, `baps-social-button`, `baps-featured-icon`,
+`baps-input-otp`, `baps-card`, `baps-carousel`, `baps-skeleton`.
+
+The layout classes ship in the kit stylesheet (`@org/ui-kit/styles`, or
+`shared-pages` on its own). Colours follow the page's brand scope and dark
+mode; geometry follows Untitled UI.
+
+Every example is written once and printed as Angular and React from the same
+tree (`shared-pages.snippets.ts`), so the two tabs cannot drift apart.
+
+| Class | What it is |
+| --- | --- |
+| `.baps-auth` | Page root. `--card` puts the column on the grey ground; `--split` adds an aside; `--start` left-aligns the header |
+| `.baps-auth__column` | The 360px form column (440px in a card) |
+| `.baps-auth__header` · `__heading` · `__title` · `__text` | Logo or featured icon, then title and one line |
+| `.baps-auth__form` · `__fields` · `__field` · `__row` · `__actions` | Form spacing: 20px between fields, 16px between actions |
+| `.baps-auth__footer` | The "Already have an account?" line |
+| `.baps-auth__aside` | Split side panel; `--accent`, `--image`, `--inset` |
+| `.baps-auth__steps` · `__step` · `__progress` · `__sidebar` | Progress steps, the segmented bar, the side column |
+| `.baps-page-logo` · `.baps-page-mockup` | The brand mark; a product frame drawn with skeletons |
+
+## Accessibility
+
+- One `h1` per page. Labels are real `<label for>` elements; a hint is tied
+  to its input with `aria-describedby` (except on `baps-password`, which has
+  no input for it yet, see below).
+- Progress steps are an `<ol>` with an `aria-label`. The current step has
+  `aria-current="step"`; done steps carry a visually hidden "Completed:".
+- Asides that only decorate (photos, product frames) are `aria-hidden`. A
+  quote is real text and stays readable.
+- Split asides hide below 64rem: nothing there may be the only place a fact
+  lives.
+
+## Known gaps
+
+- `baps-password` has no `aria-describedby` input, so its hint is not linked.
+- `baps-button` forwards no `type="submit"`, so Enter does not submit. The
+  pages are static; wire the action in `(click)` as **Patterns → Login** shows.
+- Untitled's 5-star rating above a quote is left out: `baps-rating` is a form
+  control and needs a model to show a fixed score.

@@ -339,6 +339,24 @@
   }
 }
 
+/* Untitled placeholder glyph per size step (xs 16, s 20, m 24, l 28,
+   xl / 2xl 32), MyBKY only, built-in placeholder only (same as Angular). */
+.baps-avatar-html:not(.baps-sampark, .baps-ds-sampark *, .baps-avatar-html--profile-md, .baps-avatar-html--profile-lg) .baps-avatar-html__icon:has(> .baps-avatar-html__placeholder:only-child) {
+  font-size: var(--space-6);
+}
+.baps-avatar-html--xs:not(.baps-sampark, .baps-ds-sampark *) .baps-avatar-html__icon:has(> .baps-avatar-html__placeholder:only-child) {
+  font-size: var(--space-4);
+}
+.baps-avatar-html--s:not(.baps-sampark, .baps-ds-sampark *) .baps-avatar-html__icon:has(> .baps-avatar-html__placeholder:only-child) {
+  font-size: var(--space-5);
+}
+.baps-avatar-html--l:not(.baps-sampark, .baps-ds-sampark *) .baps-avatar-html__icon:has(> .baps-avatar-html__placeholder:only-child) {
+  font-size: var(--space-7);
+}
+:is(.baps-avatar-html--xl, .baps-avatar-html--2xl):not(.baps-sampark, .baps-ds-sampark *) .baps-avatar-html__icon:has(> .baps-avatar-html__placeholder:only-child) {
+  font-size: var(--space-8);
+}
+
 
 .baps-dark {
   .baps-avatar-html--secondary {

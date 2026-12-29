@@ -22,10 +22,10 @@ test('BapsPageHeader renders an h1, slots in order and the host classes', () => 
   assert.ok(html.indexOf('baps-page-header__end') < html.indexOf('Tabs'));
 });
 
-test('BapsPageHeader banner draws the band and a profile-md avatar', () => {
+test('BapsPageHeader banner draws the band and a profile-lg avatar', () => {
   const html = renderToStaticMarkup(h(BapsPageHeader, { title: 'Nilesh Patel', banner: true, avatarLabel: 'NP', centered: true }));
   assert.match(html, /baps-page-header--centered baps-page-header--banner/);
   assert.match(html, /baps-page-header__banner/);
-  assert.match(html, /baps-avatar-profile-md|profile-md/);
+  assert.match(html, /profile-lg/);
   assert.doesNotMatch(html, /baps-page-header__end/);
 });

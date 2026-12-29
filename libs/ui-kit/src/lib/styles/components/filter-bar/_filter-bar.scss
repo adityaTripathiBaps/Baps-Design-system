@@ -1,9 +1,9 @@
 /* baps-filter-bar, baps-filter-rows — Untitled UI "Filter bars".
  *
  * Bar: one row, leading and trailing groups 12px apart, wrapping on a
- * narrow screen. Filters trigger = Untitled secondary button md: 40px high,
- * 10px 14px padding, 1px border, xs shadow, 14/20 semibold, 20px icon 6px
- * from the label, count badge 20px high. Clear all = link-gray text button.
+ * narrow screen. Filters trigger = Untitled secondary button sm: 36px high,
+ * 8px 12px padding (Sampark keeps 40px, 10px 14px), 1px border, xs shadow,
+ * 14/20 semibold, 20px icon 6px from the label, count badge 20px high. Clear all = link-gray text button.
  * Dropdown: 4px under the trigger, right-aligned, 16px padding, brand
  * dropdown shadow and md radius, up to 32rem wide.
  * Rows: "Where / and" in a 48px column, field, operator and value controls
@@ -30,6 +30,8 @@ baps-filter-rows {
   --fbar-panel-shadow: var(--shadow-mybky-dropdown);
   --fbar-radius: var(--radius-mybky-pill);
   --fbar-panel-radius: var(--radius-mybky-md);
+  --fbar-trigger-height: var(--space-9);
+  --fbar-trigger-padding: var(--space-2) var(--space-3);
 
   display: block;
   color: var(--fbar-text);
@@ -53,6 +55,8 @@ baps-filter-rows {
   --fbar-panel-shadow: var(--shadow-sampark-dropdown);
   --fbar-radius: var(--radius-sampark-default);
   --fbar-panel-radius: var(--radius-sampark-md);
+  --fbar-trigger-height: var(--space-10);
+  --fbar-trigger-padding: var(--space-2-5) var(--space-3-5);
 
   font-family: var(--font-family-sampark);
 }
@@ -93,8 +97,8 @@ baps-filter-bar .baps-filter-bar__trigger {
   align-items: center;
   gap: var(--space-1-5);
   box-sizing: border-box;
-  height: var(--space-10);
-  padding: var(--space-2-5) var(--space-3-5);
+  height: var(--fbar-trigger-height);
+  padding: var(--fbar-trigger-padding);
   border: 1px solid var(--fbar-control-border);
   border-radius: var(--fbar-radius);
   background: var(--fbar-surface);

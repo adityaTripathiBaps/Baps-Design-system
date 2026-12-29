@@ -71,3 +71,9 @@ test('BapsDrawer places itself from the position prop', async (t) => {
   // animation and the sizing.
   assert.match(document.body.innerHTML, /p-drawer-left/);
 });
+
+test('BapsDrawer opens from the right by default, as Angular does', async (t) => {
+  t.after(teardown);
+  await render({ visible: true, header: 'Fields' });
+  assert.match(document.body.innerHTML, /p-drawer-right/);
+});

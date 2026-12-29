@@ -1,0 +1,435 @@
+/* baps-modal-header — Untitled UI "Modals" geometry, BAPS tokens.
+ *
+ * Two jobs, one file, because the second only matters when the first is on
+ * the page:
+ *
+ * 1. baps-modal-header: media (featured icon, avatar group, photo) plus
+ *    title and supporting text, stacked or horizontal, start or centre.
+ *      stacked:     media, 16px, title 18/28 semibold, 4px, text 14/20
+ *      horizontal:  media left, 16px, then the same text column
+ *
+ * 2. .baps-modal-panel: a class for baps-dialog's styleClass (Angular) or
+ *    className (React) that moves the shell onto Untitled's 24px frame.
+ *      header  24 24 0      content 20 24 0      footer 32 24 24, 12px gap
+ *      actions share the row equally (Untitled's full-width pair)
+ *    --divider    hairline above the footer, 32px above it, 24px below
+ *    --actions-end footer at intrinsic widths, end-aligned (horizontal)
+ *
+ * Colours read the brand alias tier, which flips under .baps-dark, so no
+ * dark block is needed. The shell's surface, radius and shadow stay
+ * baps-dialog's: size follows Untitled, colour and shape follow the brand.
+ */
+baps-modal-header {
+  --baps-modal-title: var(--color-mybky-text-primary, #181b1d);
+  --baps-modal-text: var(--color-mybky-text-secondary, #2b2f32);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+  text-align: start;
+}
+
+:is(baps-modal-header.baps-sampark, .baps-ds-sampark baps-modal-header) {
+  --baps-modal-title: var(--color-sampark-text-primary, #151414);
+  --baps-modal-text: var(--color-sampark-text-secondary, #595656);
+}
+
+baps-modal-header.baps-modal-header--center {
+  align-items: center;
+  text-align: center;
+}
+
+baps-modal-header.baps-modal-header--horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: start;
+}
+
+baps-modal-header .baps-modal-header__media {
+  display: flex;
+  flex-shrink: 0;
+}
+
+baps-modal-header .baps-modal-header__media:empty {
+  display: none;
+}
+
+/* A photo or cover in the media slot takes the full width of the header. */
+baps-modal-header .baps-modal-header__media:has(> .baps-modal-media, > .baps-modal-cover, > baps-carousel) {
+  align-self: stretch;
+}
+
+baps-modal-header .baps-modal-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* Horizontal: the close button sits in the top corner, so the text column
+   leaves room for it instead of running underneath. */
+baps-modal-header.baps-modal-header--horizontal .baps-modal-header__text {
+  padding-inline-end: var(--space-8);
+}
+
+baps-modal-header .baps-modal-header__title {
+  margin: 0;
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--space-7, 1.75rem);
+  color: var(--baps-modal-title);
+}
+
+baps-modal-header .baps-modal-header__description {
+  margin: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--space-5, 1.25rem);
+  color: var(--baps-modal-text);
+}
+
+/* ── The panel frame ─────────────────────────────────────────────────────
+   Chained on .baps-dialog-panel so these outrank _dialog.scss's own frame
+   rules in either load order (component styles in Angular, alphabetical
+   files in the CSS bundle). */
+.baps-dialog-panel.baps-modal-panel {
+  --baps-modal-border: var(--color-mybky-border-default, #e4ecf1);
+  --baps-modal-label: var(--color-mybky-text-secondary, #2b2f32);
+  --baps-modal-text: var(--color-mybky-text-secondary, #2b2f32);
+  --baps-modal-strong: var(--color-mybky-text-primary, #181b1d);
+  --baps-modal-muted: var(--color-mybky-text-muted, #6f777d);
+}
+
+.baps-dialog-panel.baps-modal-panel.baps-ds-sampark {
+  --baps-modal-border: var(--color-sampark-border-default, #e1e0e0);
+  --baps-modal-label: var(--color-sampark-text-secondary, #595656);
+  --baps-modal-text: var(--color-sampark-text-secondary, #595656);
+  --baps-modal-strong: var(--color-sampark-text-primary, #151414);
+  /* Not text-muted: Sampark mono-60 is 2.6:1 on white, under AA for body
+     text. Secondary is the lightest Sampark ink that passes. */
+  --baps-modal-muted: var(--color-sampark-text-secondary, #595656);
+}
+
+.baps-dialog-panel.baps-modal-panel .p-dialog-header {
+  padding: var(--space-6) var(--space-6) 0;
+}
+
+/* The title slot is a 20px semibold block in baps-dialog; the header
+   inside it sets its own type, so the slot only has to stay out of the way. */
+.baps-dialog-panel.baps-modal-panel .baps-dialog__title {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.baps-dialog-panel.baps-modal-panel .p-dialog-header-actions {
+  top: var(--space-3);
+  inset-inline-end: var(--space-3);
+}
+
+.baps-dialog-panel.baps-modal-panel .p-dialog-content {
+  padding: var(--space-5) var(--space-6) 0;
+  color: var(--baps-modal-text);
+}
+
+/* A confirm with nothing in the body: the header runs straight into the
+   footer's own 32px, not 20 + 32. */
+.baps-dialog-panel.baps-modal-panel .p-dialog-content:empty {
+  padding-top: 0;
+}
+
+.baps-dialog-panel.baps-modal-panel .p-dialog-content:has(+ .p-dialog-footer:empty) {
+  padding-bottom: var(--space-6);
+}
+
+.baps-dialog-panel.baps-modal-panel .p-dialog-footer {
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6) var(--space-6);
+}
+
+.baps-dialog-panel.baps-modal-panel .p-dialog-footer > *,
+.baps-dialog-panel.baps-modal-panel .p-dialog-footer > [dialog-footer] > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.baps-dialog-panel.baps-modal-panel.baps-modal-panel--divider .p-dialog-footer {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--baps-modal-border);
+}
+
+.baps-dialog-panel.baps-modal-panel.baps-modal-panel--actions-end .p-dialog-footer {
+  justify-content: flex-end;
+}
+
+.baps-dialog-panel.baps-modal-panel.baps-modal-panel--actions-end .p-dialog-footer > *,
+.baps-dialog-panel.baps-modal-panel.baps-modal-panel--actions-end .p-dialog-footer > [dialog-footer] > * {
+  flex: 0 0 auto;
+}
+
+.baps-dialog-panel.baps-modal-panel.baps-modal-panel--actions-end .p-dialog-footer .p-button {
+  width: auto;
+}
+
+/* A footer row with something opposite the buttons ("Don't show again",
+   "Need help?", "Save as draft") is a baps-section-footer inside the
+   footer slot. It takes the whole row; its own hairline and top padding
+   give way to the panel's. */
+.baps-dialog-panel.baps-modal-panel .p-dialog-footer baps-section-footer {
+  flex: 1 1 100%;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.baps-dialog-panel.baps-modal-panel .p-dialog-footer baps-section-footer .p-button {
+  width: auto;
+}
+
+/* ── Body helpers ────────────────────────────────────────────────────────
+   The layouts every template body repeats: a column of fields, one field,
+   a row of people, a key/value summary. Kept here so fifty templates do not
+   each restate the same gaps inline. */
+.baps-modal-panel .baps-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: start;
+}
+
+/* A group of checkboxes or radios is a fieldset; it keeps the column, not
+   the browser frame. */
+.baps-modal-panel fieldset.baps-modal-body,
+.baps-modal-panel fieldset.baps-modal-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.baps-modal-panel .baps-modal-body--center {
+  align-items: center;
+  text-align: center;
+}
+
+/* Two things at opposite ends of one line: "Remember me" and its link, a
+   label and its value. */
+.baps-modal-panel .baps-modal-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.baps-modal-panel .baps-modal-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.baps-modal-panel .baps-modal-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* The wider column of a row: card number beside CVV. */
+.baps-modal-panel .baps-modal-row > .baps-modal-grow {
+  flex-grow: 2;
+}
+
+/* Small text actions in a line, start-aligned. */
+.baps-modal-panel .baps-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.baps-modal-panel .baps-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.baps-modal-panel .baps-modal-field > label,
+.baps-modal-panel .baps-modal-label {
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--space-5, 1.25rem);
+  color: var(--baps-modal-label);
+}
+
+.baps-modal-panel .baps-modal-hint {
+  margin: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--space-5, 1.25rem);
+  color: var(--baps-modal-muted);
+}
+
+.baps-modal-panel .baps-modal-person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.baps-modal-panel .baps-modal-person__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--space-5, 1.25rem);
+  color: var(--baps-modal-muted);
+}
+
+.baps-modal-panel .baps-modal-person__name {
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--baps-modal-strong);
+}
+
+.baps-modal-panel .baps-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.baps-modal-panel .baps-modal-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--space-5, 1.25rem);
+}
+
+.baps-modal-panel .baps-modal-summary dt {
+  color: var(--baps-modal-muted);
+}
+
+.baps-modal-panel .baps-modal-summary dd {
+  margin: 0;
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--baps-modal-strong);
+  text-align: end;
+}
+
+.baps-modal-panel .baps-modal-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  object-fit: cover;
+}
+
+.baps-modal-panel.baps-ds-sampark .baps-modal-media {
+  border-radius: var(--radius-sampark-md, 0.5rem);
+}
+
+/* Untitled's "OR" rule between two sign-in routes: baps-divider with its
+   label carries the line; this only spaces it. */
+.baps-modal-panel .baps-modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.baps-modal-panel .baps-modal-stack .p-button {
+  width: 100%;
+}
+
+/* Untitled's calendar tile in an invitation's media slot: month over day,
+   48px wide. Decorative; the description says the date in words. */
+.baps-modal-panel .baps-modal-date {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: var(--space-12, 3rem);
+  overflow: hidden;
+  border: 1px solid var(--baps-modal-border);
+  border-radius: var(--radius-mybky-md, 0.5rem);
+  line-height: var(--space-5, 1.25rem);
+  text-align: center;
+}
+
+.baps-modal-panel.baps-ds-sampark .baps-modal-date {
+  border-radius: var(--radius-sampark-md, 0.5rem);
+}
+
+.baps-modal-panel .baps-modal-date > span {
+  align-self: stretch;
+  padding: var(--space-0-5) var(--space-2);
+  border-bottom: 1px solid var(--baps-modal-border);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--baps-modal-muted);
+}
+
+.baps-modal-panel .baps-modal-date > strong {
+  padding: var(--space-0-5) var(--space-2);
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--baps-modal-strong);
+}
+
+/* Cover photo with the avatar over its lower edge (Untitled "User
+   settings"). The header gap below the media makes room for the overlap. */
+.baps-modal-panel .baps-modal-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-8);
+}
+
+.baps-modal-panel .baps-modal-cover > baps-avatar {
+  position: absolute;
+  bottom: calc(-1 * var(--space-8));
+  inset-inline-start: var(--space-4);
+}
+
+/* A row of image choices (Untitled "Image crop"); the chosen one carries a
+   2px brand ring, the same focus-ring weight the kit uses. */
+.baps-modal-panel .baps-modal-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.baps-modal-panel .baps-modal-thumb {
+  --baps-modal-ring: var(--color-mybky-primary-default, #5f78b8);
+
+  display: inline-flex;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--baps-modal-border);
+  border-radius: var(--radius-mybky-sm, 0.375rem);
+  background: none;
+  cursor: pointer;
+}
+
+.baps-modal-panel.baps-ds-sampark .baps-modal-thumb {
+  --baps-modal-ring: var(--color-sampark-primary-default, #c96868);
+
+  border-radius: var(--radius-sampark-default, 0.25rem);
+}
+
+.baps-modal-panel .baps-modal-thumb[aria-pressed='true'] {
+  outline: 2px solid var(--baps-modal-ring);
+  outline-offset: 1px;
+}
+
+.baps-modal-panel .baps-modal-thumb:focus-visible {
+  outline: 2px solid var(--baps-modal-ring);
+  outline-offset: 2px;
+}
+
+.baps-modal-panel .baps-modal-thumb > img {
+  display: block;
+  object-fit: cover;
+}

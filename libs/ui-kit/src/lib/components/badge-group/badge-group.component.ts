@@ -31,11 +31,12 @@ export type BapsBadgeGroupTheme = 'light' | 'modern';
   imports: [BapsIcon],
   template: `
     @if (badgePosition === 'trailing') {
+      <!-- Untitled modern trailing: the dot leads the pill, not the badge. -->
+      @if (theme === 'modern') {
+        <span class="baps-badge-group__dot" aria-hidden="true"></span>
+      }
       <span class="baps-badge-group__message">{{ message }}</span>
       <span class="baps-badge-group__badge">
-        @if (theme === 'modern') {
-          <span class="baps-badge-group__dot" aria-hidden="true"></span>
-        }
         {{ badge }}
         @if (arrow) {
           <baps-icon class="baps-badge-group__arrow" name="arrow-right" [size]="12" />

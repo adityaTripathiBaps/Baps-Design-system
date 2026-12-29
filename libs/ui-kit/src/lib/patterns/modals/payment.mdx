@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as Stories from './payment.stories';
+import { paymentModalSnippets } from './modals.snippets';
+
+<Meta of={Stories} />
+
+<PageHeader title="Payment modals">
+Card details, plan pickers and saved cards, for monthly seva and sponsorships. Every amount names its fund.
+</PageHeader>
+
+## How these are built
+
+Every template is `baps-dialog` with `styleClass="baps-modal-panel"` and a `baps-modal-header` in its `dialog-title` slot. The header names the dialog; the panel class moves the shell onto Untitled's 24px frame. Size follows Untitled UI. Colour, radius and shadow follow the brand toolbar, so nothing here pins a brand. See **Components → Modal header** for the classes.
+
+Click a button to open its modal. Each story opens on its own page and starts closed here, so the masks do not stack.
+
+- Cancel comes first and dismisses. Escape closes. The mask does not, so a stray click cannot resolve a decision.
+- Destructive templates bind `[role]="'alertdialog'"` (React: `role="alertdialog"`) and give Cancel focus. A static `role` attribute in Angular also lands on the `baps-dialog` host, which has no name.
+- Every field has a visible label. Groups of radios or checkboxes are a `fieldset` with a legend.
+
+## Templates
+
+<DemoCard title="Payment details" of={Stories.PaymentDetails} snippets={paymentModalSnippets.PaymentDetails} hideCustom>
+
+Untitled "Payment details": name, expiry, number and CVV in two rows.
+
+</DemoCard>
+
+<DemoCard title="Payment details with image" of={Stories.PaymentDetailsWithImage} snippets={paymentModalSnippets.PaymentDetailsWithImage} hideCustom>
+
+Untitled "Payment details with image": the same form under a preview of the card it describes.
+
+</DemoCard>
+
+<DemoCard title="Plan 01" of={Stories.Plan01} snippets={paymentModalSnippets.Plan01} hideCustom>
+
+Untitled "Plan 01": three radio cards, each with its amount and what it covers.
+
+</DemoCard>
+
+<DemoCard title="Plan 02" of={Stories.Plan02} snippets={paymentModalSnippets.Plan02} hideCustom>
+
+Untitled "Plan 02": two wider cards, side by side, each with a checked feature list, and a "Chat to us" action opposite the buttons.
+
+</DemoCard>
+
+<DemoCard title="Payment method" of={Stories.PaymentMethod} snippets={paymentModalSnippets.PaymentMethod} hideCustom>
+
+Untitled "Payment method": saved cards as radio cards, each with "Set as default" and "Edit" actions under its expiry.
+
+</DemoCard>
+
+## Related
+
+- **Components → Dialog**: the shell, focus return and the defaults these keep
+- **Components → Modal header**: the header and the `baps-modal-panel` classes
+- **Patterns → Delete confirmation**: a destructive confirm that names what else it removes
+
+<PageNav />

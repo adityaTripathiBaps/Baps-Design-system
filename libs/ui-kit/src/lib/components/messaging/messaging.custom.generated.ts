@@ -8,9 +8,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     <div class="baps-message-thread__divider"><span>Tuesday 3 November 2026</span></div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             HS
           </span>
@@ -90,9 +90,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     </div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             AM
           </span>
@@ -147,9 +147,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     <div class="baps-message-thread__divider"><span>Tuesday 3 November 2026</span></div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             HS
           </span>
@@ -229,9 +229,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     </div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             AM
           </span>
@@ -282,9 +282,9 @@ export const messagingCustomSnippets: Record<string, string> = {
   </div>
   <div class="baps-message-thread__message baps-message-thread__typing" role="status">
     <span class="baps-message-thread__avatar">
-      <span class="baps-avatar-wrap baps-avatar-wrap--m" aria-hidden="true">
+      <span class="baps-avatar-wrap baps-avatar-wrap--s" aria-hidden="true">
         <span
-          class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+          class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
         >
           HS
         </span>
@@ -305,9 +305,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     <div class="baps-message-thread__divider"><span>Tuesday 3 November 2026</span></div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             HS
           </span>
@@ -342,9 +342,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     <div class="baps-message-thread__divider"><span>Tuesday 3 November 2026</span></div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             AM
           </span>
@@ -384,9 +384,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     <div class="baps-message-thread__divider"><span>Monday 2 November 2026</span></div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             HS
           </span>
@@ -422,9 +422,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     <div class="baps-message-thread__divider"><span>Tuesday 3 November 2026</span></div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             HS
           </span>
@@ -472,9 +472,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     <div class="baps-message-thread__divider"><span>Tuesday 3 November 2026</span></div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             HS
           </span>
@@ -517,9 +517,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     <div class="baps-message-thread__divider"><span>Tuesday 3 November 2026</span></div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             AM
           </span>
@@ -578,9 +578,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     <div class="baps-message-thread__divider"><span>Tuesday 3 November 2026</span></div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             HS
           </span>
@@ -677,9 +677,9 @@ export const messagingCustomSnippets: Record<string, string> = {
     <div class="baps-message-thread__divider"><span>Tuesday 3 November 2026</span></div>
     <div class="baps-message-thread__message">
       <span class="baps-message-thread__avatar">
-        <span class="baps-avatar-wrap baps-avatar-wrap--m baps-avatar-wrap--dot" aria-hidden="true">
+        <span class="baps-avatar-wrap baps-avatar-wrap--s baps-avatar-wrap--dot" aria-hidden="true">
           <span
-            class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+            class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
           >
             HS
           </span>
@@ -893,9 +893,9 @@ export const messagingCustomSnippets: Record<string, string> = {
   </div>
   <div class="baps-message-thread__message baps-message-thread__typing" role="status">
     <span class="baps-message-thread__avatar">
-      <span class="baps-avatar-wrap baps-avatar-wrap--m" aria-hidden="true">
+      <span class="baps-avatar-wrap baps-avatar-wrap--s" aria-hidden="true">
         <span
-          class="baps-avatar-html baps-avatar-html--m baps-avatar-html--primary baps-avatar-html--circle"
+          class="baps-avatar-html baps-avatar-html--s baps-avatar-html--primary baps-avatar-html--circle"
         >
           HS
         </span>

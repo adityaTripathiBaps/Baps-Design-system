@@ -44,6 +44,18 @@ baps-illustration.baps-illustration--sm {
   --baps-illustration-badge-bottom: var(--space-2, 0.5rem);
 }
 
+/* Untitled draws each type in its own box; the box type above is the default.
+   No spacing token for these sizes. The 220x181 art scales to fit (meet). */
+baps-illustration.baps-illustration--cloud.baps-illustration--sm { width: 9.5rem; height: 7.5rem; } /* 152 x 120 */
+baps-illustration.baps-illustration--cloud.baps-illustration--md { width: 10.75rem; height: 8rem; } /* 172 x 128 */
+baps-illustration.baps-illustration--cloud.baps-illustration--lg { width: 13.75rem; height: 10rem; } /* 220 x 160 */
+baps-illustration.baps-illustration--documents.baps-illustration--sm { width: 10.0625rem; height: 7.5rem; } /* 161 x 120 */
+baps-illustration.baps-illustration--documents.baps-illustration--md { width: 11.5625rem; height: 8.5625rem; } /* 185 x 137 */
+baps-illustration.baps-illustration--documents.baps-illustration--lg { width: 14.375rem; height: 10.375rem; } /* 230 x 166 */
+baps-illustration.baps-illustration--credit-card.baps-illustration--sm { width: 9.5rem; height: 7.375rem; } /* 152 x 118 */
+baps-illustration.baps-illustration--credit-card.baps-illustration--md { width: 11.25rem; height: 8.9375rem; } /* 180 x 143 */
+baps-illustration.baps-illustration--credit-card.baps-illustration--lg { width: 13.75rem; height: 10.4375rem; } /* 220 x 167 */
+
 baps-illustration .baps-illustration__art {
   display: block;
   width: 100%;

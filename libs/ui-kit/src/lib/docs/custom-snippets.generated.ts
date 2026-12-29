@@ -63,6 +63,7 @@ import { menubarCustomSnippets } from '../components/menubar/menubar.custom.gene
 import { messagingCustomSnippets } from '../components/messaging/messaging.custom.generated';
 import { meterGroupCustomSnippets } from '../components/meter-group/meter-group.custom.generated';
 import { metricCustomSnippets } from '../components/metric/metric.custom.generated';
+import { modalHeaderCustomSnippets } from '../components/modal-header/modal-header.custom.generated';
 import { multiSelectCustomSnippets } from '../components/multi-select/multi-select.custom.generated';
 import { navbarCustomSnippets } from '../components/navbar/navbar.custom.generated';
 import { orderListCustomSnippets } from '../components/order-list/order-list.custom.generated';
@@ -193,6 +194,7 @@ export const GENERATED_CUSTOM: Record<string, Record<string, string>> = {
   'messaging': byId(messagingCustomSnippets),
   'meter-group': byId(meterGroupCustomSnippets),
   'metric': byId(metricCustomSnippets),
+  'modal-header': byId(modalHeaderCustomSnippets),
   'multi-select': byId(multiSelectCustomSnippets),
   'navbar': byId(navbarCustomSnippets),
   'order-list': byId(orderListCustomSnippets),

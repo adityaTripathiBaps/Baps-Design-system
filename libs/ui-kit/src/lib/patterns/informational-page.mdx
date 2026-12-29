@@ -1,0 +1,144 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard } from '@baps/docs-blocks';
+import * as InformationalStories from './informational-page.stories';
+import { informationalPageSnippets } from './informational-page.snippets';
+import { appShellSnippets, PAGE_CSS } from './app-page-shell';
+
+<Meta of={InformationalStories} />
+
+# Informational pages
+
+Screens that show records: history tables, file libraries, directories,
+calendars, chat, project pages, profiles and an editor. Untitled UI's
+Informational pages 01 and 02 (19 pages), rebuilt from kit parts. Size follows
+Untitled; colours are BAPS tokens. Untitled ships each page twice, 01 with a
+sidebar and 02 with a header navigation: here that is the **nav** control on
+each story, so the page body is written once.
+
+Each Show code tab is the page body only. The frame around it (sidebar or
+header) is the App frame below, and the layout classes (`app-grid`,
+`app-split`, `app-aside`, `app-row`) are the Layout CSS block.
+
+<DemoCard title="Transactions" of={InformationalStories.Transactions} snippets={informationalPageSnippets.Transactions} hideCustom>
+
+Untitled Informational pages 01 and 02 (trade history). Donation history:
+three metrics, a filter bar with search and a fund select, and a table card
+with donor, fund, amount and status, paged by `baps-pagination-bar`.
+
+</DemoCard>
+
+<DemoCard title="Project assets" of={InformationalStories.ProjectAssets} snippets={informationalPageSnippets.ProjectAssets} hideCustom>
+
+Untitled Informational page 03. Mandir renovation files: a files table with
+type, size and uploader, and a side card with `baps-file-upload` and
+`baps-file-upload-item` rows in progress, done and failed.
+
+</DemoCard>
+
+<DemoCard title="Orders" of={InformationalStories.Orders} snippets={informationalPageSnippets.Orders} hideCustom>
+
+Untitled Informational pages 04 and 05. Bookstall orders: a status tab strip
+(`baps-segmented variant="tabs"`), search, and an orders table with totals in
+rupees, status tags and row actions.
+
+</DemoCard>
+
+<DemoCard title="Customer overview" of={InformationalStories.CustomerOverview} snippets={informationalPageSnippets.CustomerOverview} hideCustom>
+
+Untitled Informational page 06. A member's overview: page header with avatar,
+icon metrics, their donations, a details card and an activity feed.
+
+</DemoCard>
+
+<DemoCard title="Directory" of={InformationalStories.Directory} snippets={informationalPageSnippets.Directory} hideCustom>
+
+Untitled Informational page 07. Member directory: search, mandir and role
+selects in a filter bar, and a table of avatar label groups with role tags and
+contact actions.
+
+</DemoCard>
+
+<DemoCard title="Calendar" of={InformationalStories.Calendar} snippets={informationalPageSnippets.Calendar} hideCustom>
+
+Untitled Informational pages 08 and 10 (calendar, personal calendar).
+`baps-calendar` in month view with sabhas and seva shifts, and an upcoming
+list beside it.
+
+</DemoCard>
+
+<DemoCard title="Calendar, week" of={InformationalStories.CalendarWeek} snippets={informationalPageSnippets.CalendarWeek} hideCustom>
+
+Untitled Informational page 09. The same page with `view="week"`.
+
+</DemoCard>
+
+<DemoCard title="Messages" of={InformationalStories.Messages} snippets={informationalPageSnippets.Messages} hideCustom>
+
+Untitled Informational pages 11 and 12. Seva team chat: a conversation list
+with unread badges, then `baps-message-thread` and `baps-message-composer`.
+
+</DemoCard>
+
+<DemoCard title="Project overview" of={InformationalStories.ProjectOverview} snippets={informationalPageSnippets.ProjectOverview} hideCustom>
+
+Untitled Informational page 13. Diwali utsav project: header tabs, overall
+progress with the team's avatar group, metrics and a task table with progress.
+
+</DemoCard>
+
+<DemoCard title="Project details" of={InformationalStories.ProjectDetails} snippets={informationalPageSnippets.ProjectDetails} hideCustom>
+
+Untitled Informational page 14. One task in detail: breadcrumbs, description,
+a connected activity feed, files, and a side card with dates, owner and team.
+
+</DemoCard>
+
+<DemoCard title="Data sources" of={InformationalStories.DataSources} snippets={informationalPageSnippets.DataSources} hideCustom>
+
+Untitled Informational page 15. Connected registers with status, record count,
+last sync and an action per row, then cards for sources not yet connected.
+
+</DemoCard>
+
+<DemoCard title="Venue search" of={InformationalStories.VenueSearch} snippets={informationalPageSnippets.VenueSearch} hideCustom>
+
+Untitled Informational page 16 (property search). Hall and venue booking:
+location search, capacity and date filters, and a card grid with location,
+capacity and price. The image area is a placeholder; put a `baps-image` there.
+
+</DemoCard>
+
+<DemoCard title="User profile" of={InformationalStories.UserProfile} snippets={informationalPageSnippets.UserProfile} hideCustom>
+
+Untitled Informational pages 17 and 18. Volunteer profile: banner header with
+avatar, stats, about, a seva history timeline, badges and contact details.
+
+</DemoCard>
+
+<DemoCard title="Content editor" of={InformationalStories.ContentEditor} snippets={informationalPageSnippets.ContentEditor} hideCustom>
+
+Untitled Informational page 19. Newsletter editor: title field and
+`baps-editor`, with a settings card for status, audience, send date and tags.
+
+</DemoCard>
+
+## App frame
+
+`baps-internal-navbar` with an account `baps-sidebar-card` in its footer
+(01), or `baps-navbar` with `[links]` (02). Both take the current page as
+`activeItem` / `activeLink`; neither navigates for you.
+
+<DemoCard title="App frame" of={InformationalStories.AppFrame} snippets={appShellSnippets} hideCustom />
+
+## Layout CSS
+
+Tokens only. The 64rem breakpoint is the one literal, because a media query
+cannot read a custom property.
+
+<pre><code>{PAGE_CSS}</code></pre>
+
+## How these were checked
+
+Not rendered in a browser when written. The Angular templates were compiled
+with `ngc` and `strictTemplates` inside a throwaway component, and every
+React snippet was type-checked as a `.tsx` file against the package source.

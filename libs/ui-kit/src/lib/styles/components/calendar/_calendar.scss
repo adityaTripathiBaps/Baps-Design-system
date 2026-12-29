@@ -2,13 +2,15 @@
  *
  * Untitled UI "Calendar" geometry (untitledui.com/react/components/calendars):
  *   Frame: 1px ring, 12px radius, xs shadow, white surface.
- *   Header: 20px 24px, 16px gap, wraps; date tile 64x? (month 12px semibold
- *   over day 18px bold, 1px ring, 8px radius); title 18px semibold, range
- *   14px regular; actions are button groups and the primary button.
- *   Month: weekday row 8px padding, 12px semibold; cells 128px min, 8px
- *   padding, 1px hairlines; date 12px semibold in a 24px circle, today
- *   filled; event pills 12px medium, 4px 6px, 6px radius, 2px apart, dot 6px.
- *   Week / day: 72px time gutter, 64px hour rows, 12px hour labels; blocks
+ *   Header: 20px 24px, 16px gap, wraps; date tile 64x56 (month 12/18
+ *   semibold, 4px 8px 2px, over day 18/28 bold, 1px 8px 3px; 1px ring, 8px
+ *   radius); title 18/28 semibold, 2px over the 14/20 range; actions are
+ *   button groups and the primary button.
+ *   Month: weekday row 8px padding, 12/18 medium; cells 128px min, 8px
+ *   padding, 1px hairlines; date 12/18 semibold in a 24px circle, today
+ *   filled; event pills 12/18 semibold title + regular time, 4px 8px, 6px
+ *   radius, 4px apart, dot 6px (re-measured on the Untitled page 2026-12-29).
+ *   Week / day: 72px time gutter, 96px hour rows, 12/18 medium hour labels; blocks
  *   12px, 6px radius, 4px 8px padding; current-time line 1px with 8px knob.
  *   Under 640px of the calendar's own width: month pills become dots and the
  *   selected day lists below; the week grid becomes the list.
@@ -18,7 +20,7 @@
  * blue / pink / purple / green have no BAPS equivalent). Light pills: 50 fill,
  * 200 ring, 700 ink (7.1:1 or better); dark: 900 fill, 700 ring, 100 ink.
  *
- * No token: 128px cell (space-16 x2), 64px hour row (space-16), 72px gutter
+ * No token: 128px cell (space-16 x2), 96px hour row (space-16 + space-8), 72px gutter
  * (space-16 + space-2), 12px radius (radius-md + space-1), 640px container
  * breakpoint (a container query cannot read a custom property).
  */
@@ -215,28 +217,38 @@ baps-calendar .baps-calendar__tile {
   align-items: center;
   overflow: hidden;
   width: var(--space-16, 4rem);
-  border: 1px solid var(--baps-calendar-line);
+  /* Untitled draws the ring inside the 64x56 box; an inset outline does
+     the same and paints over the month band. */
+  outline: 1px solid var(--baps-calendar-line);
+  outline-offset: -1px;
   border-radius: var(--radius-mybky-md, 0.5rem);
   text-align: center;
 }
 
 baps-calendar .baps-calendar__tile-month {
   align-self: stretch;
-  padding: var(--space-1, 0.25rem) 0;
+  padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem) var(--space-0-5, 0.125rem);
   background: var(--baps-calendar-subtle);
   color: var(--baps-calendar-muted);
   font-size: var(--font-size-xs, 0.75rem);
   font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-normal, 1.5);
 }
 
 baps-calendar .baps-calendar__tile-day {
-  padding: var(--space-0-5, 0.125rem) 0 var(--space-1, 0.25rem);
+  /* Untitled pads 1px / 3px (an optical nudge with no token); 2px / 2px
+     keeps its 32px box on the spacing scale. */
+  padding: var(--space-0-5, 0.125rem) var(--space-2, 0.5rem);
   color: var(--baps-calendar-accent);
   font-size: var(--font-size-lg, 1.125rem);
   font-weight: var(--font-weight-bold, 700);
+  line-height: var(--space-7, 1.75rem);
 }
 
 baps-calendar .baps-calendar__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5, 0.125rem);
   min-width: 0;
 }
 
@@ -245,14 +257,14 @@ baps-calendar .baps-calendar__title {
   color: var(--baps-calendar-text);
   font-size: var(--font-size-lg, 1.125rem);
   font-weight: var(--font-weight-semibold, 600);
-  line-height: var(--font-line-height-normal, 1.5);
+  line-height: var(--space-7, 1.75rem);
 }
 
 baps-calendar .baps-calendar__range {
   margin: 0;
   color: var(--baps-calendar-muted);
   font-size: var(--font-size-sm, 0.875rem);
-  line-height: var(--font-line-height-normal, 1.5);
+  line-height: var(--space-5, 1.25rem);
 }
 
 baps-calendar .baps-calendar__actions {
@@ -293,7 +305,7 @@ baps-calendar .baps-calendar__event {
   gap: var(--space-1, 0.25rem);
   width: 100%;
   min-width: 0;
-  padding: var(--space-1, 0.25rem) var(--space-1-5, 0.375rem);
+  padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
   border-radius: var(--radius-mybky-sm, 0.375rem);
   background: var(--baps-calendar-fill);
   box-shadow: inset 0 0 0 1px var(--baps-calendar-ring);
@@ -334,6 +346,7 @@ baps-calendar :is(.baps-calendar__event-dot, .baps-calendar__dot) {
 
 baps-calendar .baps-calendar__event-title {
   flex: 1;
+  font-weight: var(--font-weight-semibold, 600);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -360,7 +373,8 @@ baps-calendar .baps-calendar__weekday {
   background: var(--baps-calendar-subtle);
   color: var(--baps-calendar-muted);
   font-size: var(--font-size-xs, 0.75rem);
-  font-weight: var(--font-weight-semibold, 600);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--font-line-height-normal, 1.5);
   text-align: center;
 }
 
@@ -404,6 +418,7 @@ baps-calendar .baps-calendar__date {
   color: var(--baps-calendar-text-2);
   font-size: var(--font-size-xs, 0.75rem);
   font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-normal, 1.5);
 }
 
 baps-calendar .baps-calendar__cell--outside .baps-calendar__date {
@@ -418,7 +433,7 @@ baps-calendar .baps-calendar__cell--today .baps-calendar__date {
 baps-calendar .baps-calendar__events {
   display: flex;
   flex-direction: column;
-  gap: var(--space-0-5, 0.125rem);
+  gap: var(--space-1, 0.25rem);
   min-width: 0;
 }
 
@@ -430,6 +445,7 @@ baps-calendar .baps-calendar__more {
   color: var(--baps-calendar-text-2);
   font-size: var(--font-size-xs, 0.75rem);
   font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--font-line-height-normal, 1.5);
 }
 
 baps-calendar .baps-calendar__more:hover {
@@ -521,8 +537,8 @@ baps-calendar .baps-calendar__scroller {
 }
 
 baps-calendar .baps-calendar__grid {
-  /* One 64px row per hour. */
-  height: calc(var(--space-16, 4rem) * var(--baps-calendar-hours, 16));
+  /* One 96px row per hour (Untitled h-24). */
+  height: calc((var(--space-16, 4rem) + var(--space-8, 2rem)) * var(--baps-calendar-hours, 16));
 }
 
 baps-calendar .baps-calendar__hours {
@@ -535,7 +551,8 @@ baps-calendar .baps-calendar__hour {
   padding: 0 var(--space-2, 0.5rem);
   color: var(--baps-calendar-muted);
   font-size: var(--font-size-xs, 0.75rem);
-  line-height: 1;
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--font-line-height-normal, 1.5);
   text-align: right;
   transform: translateY(-50%);
 }

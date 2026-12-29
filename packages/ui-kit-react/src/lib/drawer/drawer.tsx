@@ -17,6 +17,7 @@ export interface BapsDrawerProps extends Omit<DialogHTMLAttributes<HTMLDialogEle
   onVisibleChange?: (visible: boolean) => void;
   header?: string;
   brand?: 'mybky' | 'sampark';
+  /** Edge the panel slides in from. Defaults to `right`, as Angular `baps-drawer` does. */
   position?: BapsDrawerPosition;
   modal?: boolean;
   dismissible?: boolean;
@@ -43,7 +44,7 @@ export const BapsDrawer = forwardRef<HTMLDialogElement, BapsDrawerProps>(
       onVisibleChange,
       header,
       brand = 'mybky',
-      position = 'left',
+      position = 'right',
       modal = true,
       dismissible = true,
       closable = true,

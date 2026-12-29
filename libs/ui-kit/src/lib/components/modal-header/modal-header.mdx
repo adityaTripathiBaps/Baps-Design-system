@@ -1,0 +1,89 @@
+import { Meta } from '@storybook/blocks';
+import { PropsTable, DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as ModalHeaderStories from './modal-header.stories';
+import { modalHeaderSnippets } from './modal-header.snippets';
+
+<Meta of={ModalHeaderStories} />
+
+<PageHeader title="Modal header" copyOf={ModalHeaderStories.Playground}>
+The head of a modal: a featured icon, avatars or a photo, then a heading and one line of supporting text.
+</PageHeader>
+
+<DemoCard title="Modal header example" of={ModalHeaderStories.InDialog} snippets={modalHeaderSnippets.InDialog} hideCustom />
+
+## Overview
+
+Use it in every `baps-dialog` that follows the Untitled modal layout. It names the dialog, sets the type, and brings the `baps-modal-panel` frame with it. The full set of modal templates is under **Patterns → Modals**.
+
+## Usage
+
+```html
+<baps-dialog [(visible)]="open" styleClass="baps-modal-panel" width="25rem" align="start" [closable]="true">
+  <baps-modal-header dialog-title heading="Seva shift confirmed" description="Parking team, Diwali, 4:00 PM.">
+    <baps-featured-icon modalHeaderMedia icon="check-circle" severity="success" theme="modern" size="md" />
+  </baps-modal-header>
+  <div dialog-footer>
+    <baps-button label="Close" severity="secondary" [outlined]="true" (click)="open = false" />
+    <baps-button label="Add to calendar" (click)="open = false" />
+  </div>
+</baps-dialog>
+```
+
+- Put it in the `dialog-title` slot. PrimeNG points the dialog's `aria-labelledby` there, so the heading names the dialog.
+- `modalHeaderMedia` holds the icon, avatar group or photo. Anything else you project lands under the description.
+- The input is `heading`, not `title`: a `title` attribute would stay on the element as a tooltip.
+
+## The panel frame
+
+The header's stylesheet also carries `.baps-modal-panel`. Put it on the dialog (`styleClass` in Angular, `className` in React) to move the shell to Untitled's geometry.
+
+| Class | What it does |
+| --- | --- |
+| `baps-modal-panel` | 24px padding, 20px above the body, 32px above the footer, 12px between buttons, buttons share the row |
+| `baps-modal-panel--divider` | Hairline above the footer |
+| `baps-modal-panel--actions-end` | Buttons at their own width, at the end of the row |
+
+It also ships the body helpers the templates share: `baps-modal-body`, `baps-modal-row`, `baps-modal-field`, `baps-modal-label`, `baps-modal-hint`, `baps-modal-person`, `baps-modal-list`, `baps-modal-summary`, `baps-modal-split`, `baps-modal-actions`, `baps-modal-stack`, `baps-modal-media`.
+
+Size follows Untitled. Colour, radius and shadow stay the brand's, from `baps-dialog`.
+
+## Examples
+
+<DemoCard controls title="Playground" of={ModalHeaderStories.Playground} hideCustom />
+
+<DemoCard title="Stacked" of={ModalHeaderStories.Stacked} snippets={modalHeaderSnippets.Stacked} hideCustom>
+
+Icon, 16px, heading and text down the left. The default.
+
+</DemoCard>
+
+<DemoCard title="Centred" of={ModalHeaderStories.Centred} snippets={modalHeaderSnippets.Centred} hideCustom>
+
+`align="center"` for welcomes, photos and short confirmations. Pair it with a centred dialog (no `align`).
+
+</DemoCard>
+
+<DemoCard title="Horizontal" of={ModalHeaderStories.Horizontal} snippets={modalHeaderSnippets.Horizontal} hideCustom>
+
+`layout="horizontal"` puts the media beside the text and keeps room for the close button.
+
+</DemoCard>
+
+## API
+
+<PropsTable of={ModalHeaderStories} />
+
+## When not to use
+
+| Need | Use | Not this |
+| --- | --- | --- |
+| A side panel | `baps-drawer` and its header | A modal header |
+| A heading inside a page | `baps-section-header` | A modal header |
+
+## Accessibility
+
+- In the `dialog-title` slot the heading and description become the dialog's accessible name.
+- The media is decorative. Give a featured icon no `ariaLabel` here; the heading carries the meaning.
+- Text colours pass AA in both brands. Sampark hints use the secondary ink, because Sampark muted is 2.6:1 on white.
+
+<PageNav />

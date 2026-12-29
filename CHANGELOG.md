@@ -6,6 +6,12 @@ classification and deprecation policy.
 
 ## Unreleased
 
+### Changed
+
+- **React BapsDrawer opens from the right by default.** It defaulted to `left` while Angular `baps-drawer` defaults to `right`. A React drawer that relied on the old default and passes no `position` now opens on the other edge; pass `position="left"` to keep it.
+- **PageHeader banner avatar is `profile-lg` by default.** Untitled draws the banner avatar at 160px; the default was `profile-md` (96px). Both frameworks. Pass `avatarSize="profile-md"` to keep the old size.
+- **BadgeGroup modern trailing puts the dot before the message.** Untitled leads the pill with the dot; it sat inside the badge. Both frameworks; leading and light groups are unchanged.
+
 ### Fixed
 
 - **Docs: OrderList Custom filter pads for its search icon.** The Custom markup wrapped the filter in a <div class="p-iconfield">, while the kit input skin keys the icon padding on PrimeNG's p-iconfield element, so the filter took 40px on the wrong side in MyBKY and none in Sampark. It now writes <p-iconfield class="p-iconfield p-iconfield-left">, as Angular and React render it. Found by the new check-order-list-drift guard. Docs only, no package change.

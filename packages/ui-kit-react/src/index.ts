@@ -121,6 +121,7 @@ export * from './lib/command-menu/index.js';
 export * from './lib/page-header/page-header.js';
 export * from './lib/section-header/section-header.js';
 export * from './lib/section-footer/section-footer.js';
+export * from './lib/modal-header/modal-header.js';
 export * from './lib/card-header/card-header.js';
 export * from './lib/inline-cta/inline-cta.js';
 export * from './lib/empty-state/empty-state.js';

@@ -42,7 +42,7 @@ function Avatar({
   author: Omit<BapsChatAuthor, 'status'> & { status?: BapsChatAuthor['status'] | undefined };
   brand: BapsMessageThreadBrand;
 }): ReactElement {
-  const common = { 'aria-hidden': true, shape: 'circle', statusDot: author.status ?? false, brand } as const;
+  const common = { 'aria-hidden': true, shape: 'circle', size: 's', statusDot: author.status ?? false, brand } as const;
   return author.avatar ? <BapsAvatar {...common} image={author.avatar} imageAlt="" /> : <BapsAvatar {...common} label={bapsChatInitials(author.name)} />;
 }
 

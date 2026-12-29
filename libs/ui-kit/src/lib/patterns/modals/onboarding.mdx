@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as Stories from './onboarding.stories';
+import { onboardingModalSnippets } from './modals.snippets';
+
+<Meta of={Stories} />
+
+<PageHeader title="Onboarding modals">
+First-run tours, connecting two apps, an assistant prompt and a calendar invitation.
+</PageHeader>
+
+## How these are built
+
+Every template is `baps-dialog` with `styleClass="baps-modal-panel"` and a `baps-modal-header` in its `dialog-title` slot. The header names the dialog; the panel class moves the shell onto Untitled's 24px frame. Size follows Untitled UI. Colour, radius and shadow follow the brand toolbar, so nothing here pins a brand. See **Components → Modal header** for the classes.
+
+Click a button to open its modal. Each story opens on its own page and starts closed here, so the masks do not stack.
+
+- Cancel comes first and dismisses. Escape closes. The mask does not, so a stray click cannot resolve a decision.
+- Destructive templates bind `[role]="'alertdialog'"` (React: `role="alertdialog"`) and give Cancel focus. A static `role` attribute in Angular also lands on the `baps-dialog` host, which has no name.
+- Every field has a visible label. Groups of radios or checkboxes are a `fieldset` with a legend.
+
+## Templates
+
+<DemoCard title="Centered photo carousel" of={Stories.CenteredPhotoCarousel} snippets={onboardingModalSnippets.CenteredPhotoCarousel} hideCustom>
+
+Untitled "Centered photo carousel": four first-run tips, a photo each.
+
+</DemoCard>
+
+<DemoCard title="Centered video carousel" of={Stories.CenteredVideoCarousel} snippets={onboardingModalSnippets.CenteredVideoCarousel} hideCustom>
+
+Untitled "Centered video carousel": the same tour as short clips, wider.
+
+</DemoCard>
+
+<DemoCard title="Integration" of={Stories.Integration} snippets={onboardingModalSnippets.Integration} hideCustom>
+
+Untitled "Integration": two app marks, what the connection will be allowed to do as a checked list, the address it connects to, and a docs link opposite Connect.
+
+</DemoCard>
+
+<DemoCard title="AI assistant" of={Stories.AiAssistant} snippets={onboardingModalSnippets.AiAssistant} hideCustom>
+
+Untitled "AI assistant": a greeting, starter prompts as buttons, and a composer. Here it is a seva planning assistant; the composer is baps-message-composer, so Enter sends and the button is labelled.
+
+</DemoCard>
+
+<DemoCard title="Calendar event" of={Stories.CalendarEvent} snippets={onboardingModalSnippets.CalendarEvent} hideCustom>
+
+Untitled "Calendar event": an invitation with its date tile, the details, the organiser, who is coming, and three answers.
+
+</DemoCard>
+
+## Related
+
+- **Components → Dialog**: the shell, focus return and the defaults these keep
+- **Components → Modal header**: the header and the `baps-modal-panel` classes
+- **Patterns → Delete confirmation**: a destructive confirm that names what else it removes
+
+<PageNav />

@@ -1,11 +1,13 @@
 // command-menu — the ⌘K palette, shared by Angular (baps-command-menu) and
 // React (BapsCommandMenu). Both render the same DOM.
 //
-// Untitled UI "Command menu" geometry: 16/24 search row with a 20px icon,
-// 8px list padding, 12/18 semibold section titles, 40px rows with 8px / 10px
-// padding and 8px gaps, 14/20 semibold label with a regular muted
-// description (inline, or under it when stacked), 20px shortcut key boxes
-// (12/18 medium, 1px inset ring), a keyboard-hint footer. Colours are BAPS
+// Untitled UI "Command menu" geometry (live React page, 2026-12-29): 16/24
+// search row with a 20px icon and 16px padding, 8px list padding, 12/18
+// semibold section titles, sections split by a hairline with 8px either
+// side, 40px rows 4px apart with 8px / 10px padding and 8px gaps, 8px row
+// radius (MyBKY), 14/20 medium label with a regular muted description 6px
+// after it (or under it when stacked), 24px shortcut key boxes (14/20
+// medium, 1px inset ring), a keyboard-hint footer. Colours are BAPS
 // tokens; the active row takes the kit's list hover fill, without the bar.
 //
 // Values with no token, written as token arithmetic and listed in the
@@ -20,7 +22,7 @@
   --baps-cmd-active-bg: var(--color-mybky-blue-50, #eef0f8);
   --baps-cmd-accent: var(--color-mybky-primary-default, #5f78b8);
   --baps-cmd-radius: var(--radius-mybky-md, 0.5rem);
-  --baps-cmd-row-radius: var(--radius-mybky-sm, 0.375rem);
+  --baps-cmd-row-radius: var(--radius-mybky-md, 0.5rem);
   --baps-cmd-shadow: var(--shadow-mybky-dropdown);
   --baps-cmd-dot-success: var(--color-mybky-success-400, #40bf84);
   --baps-cmd-dot-grey: var(--color-mybky-mono-450, #8d9ba5);
@@ -71,7 +73,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-3-5) var(--space-4);
+  padding: var(--space-4);
   border-bottom: 1px solid var(--baps-cmd-line);
   color: var(--baps-cmd-muted);
 }
@@ -124,8 +126,14 @@
   display: none;
 }
 
+.baps-command-menu__section:not(:last-child) {
+  margin-inline: calc(var(--space-2) * -1);
+  padding: 0 var(--space-2) var(--space-2);
+  border-bottom: 1px solid var(--baps-cmd-line);
+}
+
 .baps-command-menu__section + .baps-command-menu__section {
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
 }
 
 .baps-command-menu__section-title {
@@ -146,6 +154,10 @@
   border-radius: var(--baps-cmd-row-radius);
   cursor: pointer;
   user-select: none;
+}
+
+.baps-command-menu__item + .baps-command-menu__item {
+  margin-top: var(--space-1);
 }
 
 .baps-command-menu__item.is-active {
@@ -200,7 +212,7 @@
   display: flex;
   flex: 1 1 auto;
   align-items: baseline;
-  gap: var(--space-2);
+  gap: var(--space-1-5);
   min-width: 0;
   /* 20px on 14px: the spacing step of the same value. */
   line-height: var(--space-5);
@@ -212,7 +224,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
 }
 
 .baps-command-menu__description {
@@ -243,15 +255,15 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-width: var(--space-5);
-  height: var(--space-5);
+  min-width: var(--space-6);
+  height: var(--space-6);
   padding: 0 var(--space-1);
   border-radius: var(--radius-sampark-default, 0.25rem);
   box-shadow: inset 0 0 0 1px var(--baps-cmd-line);
   font-family: inherit;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  line-height: var(--font-line-height-normal);
+  line-height: var(--space-5);
   color: var(--baps-cmd-muted);
 }
 

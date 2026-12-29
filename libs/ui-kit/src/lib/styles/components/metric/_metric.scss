@@ -2,11 +2,13 @@
  * menu, footer action) on kit card tokens. Shares the chart palette and the
  * visually hidden helper from ../chart/_chart.scss.
  *
- * Kept from Untitled: 24px padding, 14px medium label, semibold figure,
- * change line with arrow, 1px border, footer divided by a hairline.
- * Not taken: Untitled's 12px corner (card radius token is 8px) and its
- * resting shadow-xs (design-language: no shadow on a card at rest).
- * No 30px type step: the figure uses --font-size-3xl (28px). */
+ * Measured on the Untitled page (2026-12-29): 20px padding, 12px corner
+ * (radius-md + space-1, no 12px token), 20px between icon and figures in
+ * the stacked icon layout, 14/20 medium label and change line, figure
+ * line box 38px, 1px border, footer divided by a hairline.
+ * Not taken: the resting shadow-xs (design-language: no shadow on a card at
+ * rest). No 30px type step: the figure uses --font-size-3xl (28px) on
+ * Untitled's 38px line. */
 @use '../chart/chart';
 @use '../featured-icon/featured-icon';
 @use '../icon/icon';
@@ -22,7 +24,7 @@ baps-metric {
   flex-direction: column;
   overflow: hidden;
   border: var(--card-mybky-border-width, 1px) solid var(--card-mybky-border, #e4ecf1);
-  border-radius: var(--card-mybky-radius, 0.5rem);
+  border-radius: calc(var(--card-mybky-radius, 0.5rem) + var(--space-1, 0.25rem));
   background: var(--card-mybky-background, #ffffff);
   color: var(--baps-chart-text);
 }
@@ -31,9 +33,9 @@ baps-metric .baps-metric__body {
   display: flex;
   flex-direction: column;
   gap: var(--space-2, 0.5rem);
-  padding: var(--card-mybky-padding, 1.5rem);
+  padding: var(--space-5, 1.25rem);
 }
-baps-metric.baps-metric--icon-01 .baps-metric__body { gap: var(--space-3, 0.75rem); }
+baps-metric.baps-metric--icon-01 .baps-metric__body { gap: var(--space-5, 1.25rem); }
 baps-metric.baps-metric--chart-02 .baps-metric__body { gap: var(--space-4, 1rem); }
 
 baps-metric .baps-metric__header {
@@ -48,7 +50,7 @@ baps-metric .baps-metric__label {
   color: var(--baps-chart-text-muted);
   font-size: var(--font-size-sm, 0.875rem);
   font-weight: var(--font-weight-medium, 500);
-  line-height: var(--font-line-height-normal, 1.5);
+  line-height: var(--space-5, 1.25rem);
 }
 baps-metric .baps-metric__icon--end {
   margin-left: auto;
@@ -103,7 +105,7 @@ baps-metric .baps-metric__value {
   color: var(--baps-chart-text);
   font-size: var(--font-size-3xl, 1.75rem);
   font-weight: var(--font-weight-semibold, 600);
-  line-height: var(--font-line-height-tight, 1.2);
+  line-height: calc(var(--space-9, 2.25rem) + var(--space-0-5, 0.125rem));
 }
 
 baps-metric .baps-metric__change {
@@ -112,7 +114,7 @@ baps-metric .baps-metric__change {
   gap: var(--space-1, 0.25rem);
   font-size: var(--font-size-sm, 0.875rem);
   font-weight: var(--font-weight-medium, 500);
-  line-height: var(--font-line-height-normal, 1.5);
+  line-height: var(--space-5, 1.25rem);
 }
 baps-metric .baps-metric__change--up { color: var(--baps-metric-up); }
 baps-metric .baps-metric__change--down { color: var(--baps-metric-down); }
@@ -127,8 +129,9 @@ baps-metric .baps-metric__change-label {
 baps-metric .baps-metric__chart {
   --baps-metric-mark: var(--baps-chart-1);
   flex: none;
-  width: calc(var(--space-16, 4rem) * 2);
-  height: var(--space-12, 3rem);
+  /* Untitled sparkline 112 x 56 (no token: built from steps). */
+  width: calc(var(--space-16, 4rem) + var(--space-12, 3rem));
+  height: calc(var(--space-12, 3rem) + var(--space-2, 0.5rem));
   overflow: visible;
 }
 baps-metric.baps-metric--trend-up .baps-metric__chart { --baps-metric-mark: var(--baps-metric-up-mark); }
@@ -156,7 +159,7 @@ baps-metric .baps-metric__bar {
 baps-metric .baps-metric__footer {
   display: flex;
   justify-content: flex-end;
-  padding: var(--space-3, 0.75rem) var(--card-mybky-padding, 1.5rem);
+  padding: var(--space-4, 1rem) var(--space-5, 1.25rem);
   border-top: 1px solid var(--card-mybky-border, #e4ecf1);
 }
 
@@ -175,7 +178,7 @@ baps-metric .baps-metric__footer {
   padding: var(--card-sampark-padding, 1.5rem);
 }
 :is(baps-metric.baps-sampark, .baps-ds-sampark baps-metric) .baps-metric__footer {
-  padding-inline: var(--card-sampark-padding, 1.5rem);
+  padding: var(--space-3, 0.75rem) var(--card-sampark-padding, 1.5rem);
   border-top-color: var(--card-sampark-border, #e1e0e0);
 }
 :is(baps-metric.baps-sampark, .baps-ds-sampark baps-metric) .baps-metric__menu {

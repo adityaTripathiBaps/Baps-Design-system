@@ -1,5 +1,8 @@
 import { Meta, Canvas } from '@storybook/blocks';
+import { DemoCard } from '@baps/docs-blocks';
 import * as DashboardStories from './dashboard.stories';
+import { dashboardSnippets } from './dashboard.snippets';
+import { appShellSnippets, PAGE_CSS } from './app-page-shell';
 
 <Meta of={DashboardStories} />
 
@@ -42,3 +45,104 @@ re-balances. **Weekly / Monthly / Yearly** redraws the chart.
   always the same.
 - `baps-segmented` needs `display: block` on the host to fill a fixed-width
   container.
+
+## Dashboard page examples
+
+Untitled UI's Dashboards 01 and 02 pages, rebuilt from kit parts: page header,
+metrics, the pure-SVG charts, table card, card header and sidebar card. Size
+follows Untitled; colours are BAPS tokens. Untitled ships each page twice, 01
+with a sidebar and 02 with a header navigation: here that is the **nav**
+control on each story, so the page body is written once.
+
+Each Show code tab is the page body only. The frame around it (sidebar or
+header) is the App frame below, and the layout classes (`app-grid`,
+`app-split`, `app-row`) are the Layout CSS block.
+
+<DemoCard title="Analytics" of={DashboardStories.Analytics} snippets={dashboardSnippets.Analytics} hideCustom>
+
+Untitled Dashboard 01, 04 and 05. A greeting header, a period switch, an area
+chart against last year, three chart metrics and the week's registrations in a
+table card.
+
+</DemoCard>
+
+<DemoCard title="Site traffic" of={DashboardStories.SiteTraffic} snippets={dashboardSnippets.SiteTraffic} hideCustom>
+
+Untitled Dashboard 02 and 17. Four simple metrics, website and app visitors as a two-series line chart, traffic sources as a donut with its total in the centre, and the top pages.
+
+</DemoCard>
+
+<DemoCard title="Bookstall sales" of={DashboardStories.Ecommerce} snippets={dashboardSnippets.Ecommerce} hideCustom>
+
+Untitled Dashboard 03, as the mandir bookstall. Icon metrics, sales stacked by category, recent orders and a category donut.
+
+</DemoCard>
+
+<DemoCard title="Members" of={DashboardStories.Customers} snippets={dashboardSnippets.Customers} hideCustom>
+
+Untitled Dashboard 06 and 07. Icon metrics, new members with `baps-avatar-label-group` in the name column, and engagement as a `baps-activity-gauge`.
+
+</DemoCard>
+
+<DemoCard title="Mandir network" of={DashboardStories.Organisation} snippets={dashboardSnippets.Organisation} hideCustom>
+
+Untitled Dashboard 08. Network metrics, members by region as horizontal bars, a brand `baps-sidebar-card` for a pending report and the largest centres.
+
+</DemoCard>
+
+<DemoCard title="Suppliers" of={DashboardStories.Vendors} snippets={dashboardSnippets.Vendors} hideCustom>
+
+Untitled Dashboard 09. Icon metrics and one supplier table card with an on-time `baps-progressbar` per row.
+
+</DemoCard>
+
+<DemoCard title="Donation campaigns" of={DashboardStories.Sales} snippets={dashboardSnippets.Sales} hideCustom>
+
+Untitled Dashboard 10 and 11. A period switch, sparkline metrics, donations stacked by channel and each campaign's progress to its goal.
+
+</DemoCard>
+
+<DemoCard title="Funds" of={DashboardStories.Finance} snippets={dashboardSnippets.Finance} hideCustom>
+
+Untitled Dashboard 12, 13 and 16 (financial, banking, fintech). Total balance with an area chart, a seva spending card on `baps-credit-card`, and the week's transactions.
+
+</DemoCard>
+
+<DemoCard title="Seva cards" of={DashboardStories.Cards} snippets={dashboardSnippets.Cards} hideCustom>
+
+Untitled Dashboard 14 and 15. Three card faces, every card's transactions, and spending by team.
+
+</DemoCard>
+
+<DemoCard title="Seva overview" of={DashboardStories.AnalyticsOverview} snippets={dashboardSnippets.AnalyticsOverview} hideCustom>
+
+Untitled Dashboard 18. Line metrics, seva hours by area as a radar against last year, and the year's goals as an activity gauge.
+
+</DemoCard>
+
+<DemoCard title="Volunteer stats" of={DashboardStories.UserStats} snippets={dashboardSnippets.UserStats} hideCustom>
+
+Untitled Dashboard 19. A page header with the volunteer's avatar, icon metrics, hours by month and yearly goals.
+
+</DemoCard>
+
+## App frame
+
+`baps-internal-navbar` with an account `baps-sidebar-card` in its footer
+(01), or `baps-navbar` with `[links]` (02). Both take the current page as
+`activeItem` / `activeLink`; neither navigates for you.
+
+<DemoCard title="App frame" of={DashboardStories.AppFrame} snippets={appShellSnippets} hideCustom />
+
+## Layout CSS
+
+Tokens only. The 64rem breakpoint is the one literal, because a media query
+cannot read a custom property.
+
+<pre><code>{PAGE_CSS}</code></pre>
+
+## How these were checked
+
+Not rendered in a browser when written. The Angular templates were compiled
+with `ngc` and `strictTemplates` inside a throwaway component, and every
+React snippet was type-checked as a `.tsx` file against the package source.

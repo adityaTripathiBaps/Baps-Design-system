@@ -4,7 +4,8 @@
  *   48px featured icon, 16px to the text
  *   title 16/24 semibold, description 14/20, 4px apart, at most 352px wide
  *   actions 24px under the text, 12px apart
- *   40px above and below inside the table body
+ *   80px above and below, 32px at the sides, inside the table body (live
+ *   React page; 80px has no token, written space-16 + space-4)
  *
  * Colours are BAPS tokens; the icon's colour comes from baps-featured-icon.
  */
@@ -16,7 +17,7 @@ baps-table-state {
   flex-direction: column;
   align-items: center;
   gap: var(--space-4);
-  padding: var(--space-10) var(--space-4);
+  padding: calc(var(--space-16) + var(--space-4)) var(--space-8);
   text-align: center;
   white-space: normal;
 }

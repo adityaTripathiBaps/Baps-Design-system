@@ -232,9 +232,9 @@ export const badgeGroupCustomSnippets: Record<string, string> = {
 <baps-badge-group
   class="baps-badge-group--success baps-badge-group--md baps-badge-group--trailing baps-badge-group--modern"
 >
+  <span class="baps-badge-group__dot" aria-hidden="true"></span>
   <span class="baps-badge-group__message">Sabha is streaming now</span>
   <span class="baps-badge-group__badge">
-    <span class="baps-badge-group__dot" aria-hidden="true"></span>
     Watch
     <baps-icon class="baps-badge-group__arrow" style="--baps-icon-size: 12px">
       <span class="baps-icon__glyph" aria-hidden="true">

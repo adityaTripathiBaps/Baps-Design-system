@@ -1,8 +1,8 @@
 /* baps-card-header — Untitled UI "Card headers" geometry, BAPS tokens.
  *
  *   padding 20px 24px, hairline under (opt out with [divider]="false")
- *   avatar 48px (Untitled 56: no kit avatar step), 16px to the text
- *   title 18/28 semibold, badge 8px after it; supporting text 14/20, 4px under
+ *   avatar 48px, 8px to the text (the row keeps 16px before the actions)
+ *   title 16/24 semibold, badge 6px after it; supporting text 14/20, 2px under
  *   trailing actions / dots 12px apart
  *
  * Colours read the brand alias tier, which flips under .baps-dark.
@@ -30,11 +30,17 @@ baps-card-header.baps-card-header--plain {
   border-bottom: 0;
 }
 
+/* Untitled sets the avatar 8px from the text while the row keeps 16px
+   before the actions; one gap cannot do both. */
+baps-card-header .baps-card-header__avatar {
+  margin-inline-end: calc(var(--space-2) * -1);
+}
+
 baps-card-header .baps-card-header__heading {
   display: flex;
   flex: 1 1 calc(var(--space-16) * 3);
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-0-5);
   min-width: 0;
 }
 
@@ -42,15 +48,15 @@ baps-card-header .baps-card-header__title-line {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1-5);
 }
 
 baps-card-header .baps-card-header__title {
   margin: 0;
   color: var(--baps-card-header-title);
-  font-size: var(--font-size-lg, 1.125rem);
+  font-size: var(--font-size-md, 1rem);
   font-weight: var(--font-weight-semibold, 600);
-  line-height: var(--space-7, 1.75rem);
+  line-height: var(--space-6, 1.5rem);
 }
 
 baps-card-header .baps-card-header__description {

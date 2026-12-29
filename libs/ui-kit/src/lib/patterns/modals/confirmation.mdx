@@ -1,0 +1,108 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as Stories from './confirmation.stories';
+import { confirmationModalSnippets } from './modals.snippets';
+
+<Meta of={Stories} />
+
+<PageHeader title="Confirmation modals">
+A decision or an acknowledgement, with at most one extra control: stacked and horizontal, in success, warning and destructive, then with checkboxes, toggles, a link, a dropdown, an input, labels or a photo.
+</PageHeader>
+
+## How these are built
+
+Every template is `baps-dialog` with `styleClass="baps-modal-panel"` and a `baps-modal-header` in its `dialog-title` slot. The header names the dialog; the panel class moves the shell onto Untitled's 24px frame. Size follows Untitled UI. Colour, radius and shadow follow the brand toolbar, so nothing here pins a brand. See **Components → Modal header** for the classes.
+
+Click a button to open its modal. Each story opens on its own page and starts closed here, so the masks do not stack.
+
+- Cancel comes first and dismisses. Escape closes. The mask does not, so a stray click cannot resolve a decision.
+- Destructive templates bind `[role]="'alertdialog'"` (React: `role="alertdialog"`) and give Cancel focus. A static `role` attribute in Angular also lands on the `baps-dialog` host, which has no name.
+- Every field has a visible label. Groups of radios or checkboxes are a `fieldset` with a legend.
+
+## Templates
+
+<DemoCard title="Stacked left aligned" of={Stories.StackedLeftAligned} snippets={confirmationModalSnippets.StackedLeftAligned} hideCustom>
+
+Untitled "Stacked left aligned": icon, heading and text down the left, a full-width pair below.
+
+</DemoCard>
+
+<DemoCard title="Warning stacked left aligned" of={Stories.WarningStackedLeftAligned} snippets={confirmationModalSnippets.WarningStackedLeftAligned} hideCustom>
+
+Untitled "Warning stacked left aligned": a decision about unsaved work.
+
+</DemoCard>
+
+<DemoCard title="Destructive stacked left aligned" of={Stories.DestructiveStackedLeftAligned} snippets={confirmationModalSnippets.DestructiveStackedLeftAligned} hideCustom>
+
+Untitled "Destructive stacked left aligned". `role="alertdialog"` so the consequence is announced on open; Cancel is first and holds focus. For a delete that takes other records with it, use Patterns → Delete confirmation.
+
+</DemoCard>
+
+<DemoCard title="Horizontal" of={Stories.Horizontal} snippets={confirmationModalSnippets.Horizontal} hideCustom>
+
+Untitled "Horizontal": icon beside the text, a "Don't show again" box opposite intrinsic-width buttons. The footer row is a baps-section-footer in the footer slot; `baps-modal-panel--actions-end` stops the buttons stretching.
+
+</DemoCard>
+
+<DemoCard title="Warning horizontal" of={Stories.WarningHorizontal} snippets={confirmationModalSnippets.WarningHorizontal} hideCustom>
+
+Untitled "Warning horizontal".
+
+</DemoCard>
+
+<DemoCard title="Destructive horizontal" of={Stories.DestructiveHorizontal} snippets={confirmationModalSnippets.DestructiveHorizontal} hideCustom>
+
+Untitled "Destructive horizontal".
+
+</DemoCard>
+
+<DemoCard title="Checkboxes" of={Stories.Checkboxes} snippets={confirmationModalSnippets.Checkboxes} hideCustom>
+
+Untitled "Checkboxes": where else to share what was just published.
+
+</DemoCard>
+
+<DemoCard title="Toggles" of={Stories.Toggles} snippets={confirmationModalSnippets.Toggles} hideCustom>
+
+Untitled "Toggles": the same choice as switches, each with the channel it posts to.
+
+</DemoCard>
+
+<DemoCard title="Link field" of={Stories.LinkField} snippets={confirmationModalSnippets.LinkField} hideCustom>
+
+Untitled "Link field": a read-only link with a copy button in the input's trailing slot.
+
+</DemoCard>
+
+<DemoCard title="Dropdown" of={Stories.Dropdown} snippets={confirmationModalSnippets.Dropdown} hideCustom>
+
+Untitled "Dropdown": assign a lead before confirming.
+
+</DemoCard>
+
+<DemoCard title="Input field" of={Stories.InputField} snippets={confirmationModalSnippets.InputField} hideCustom>
+
+Untitled "Input field": name the thing that was just created.
+
+</DemoCard>
+
+<DemoCard title="Labels" of={Stories.Labels} snippets={confirmationModalSnippets.Labels} hideCustom>
+
+Untitled "Labels": a search field, then the labels already on the event as removable tags. Removing a tag edits `ui.labels` directly.
+
+</DemoCard>
+
+<DemoCard title="Centered photo" of={Stories.CenteredPhoto} snippets={confirmationModalSnippets.CenteredPhoto} hideCustom>
+
+Untitled "Centered photo": a photo in the media slot, centred heading, two actions.
+
+</DemoCard>
+
+## Related
+
+- **Components → Dialog**: the shell, focus return and the defaults these keep
+- **Components → Modal header**: the header and the `baps-modal-panel` classes
+- **Patterns → Delete confirmation**: a destructive confirm that names what else it removes
+
+<PageNav />

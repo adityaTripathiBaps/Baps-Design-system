@@ -36,7 +36,8 @@ baps-app-store-badge.baps-app-store-badge--lg {
 
 baps-app-store-badge .baps-app-store-badge__link {
   display: inline-flex;
-  border-radius: var(--radius-mybky-sm, 0.375rem);
+  /* Untitled rounded-[7px] (live React page 2026-12-29): no 7px token, so sm + the 1px hairline. */
+  border-radius: calc(var(--radius-mybky-sm, 0.375rem) + 1px);
   line-height: 0;
 }
 

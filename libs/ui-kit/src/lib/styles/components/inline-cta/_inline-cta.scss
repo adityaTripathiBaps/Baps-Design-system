@@ -1,10 +1,14 @@
 /* baps-inline-cta — Untitled UI "Inline CTAs" geometry, BAPS tokens.
  *
- *   card: 1px border, 8px radius (Untitled 12: no radius token), 16px padding
- *   media 40px featured icon or an image, 16px to the text
- *   title 14/20 semibold, description 14/20, 4px apart
- *   default slot and actions 16px under the text, actions 12px apart
- *   column layout: image full width on top, 16:9, 6px radius
+ *   card: 1px border + xs shadow (MyBKY), 8px radius (Untitled 12: no radius
+ *   token), 24px padding
+ *   media 40px featured icon, 16px to the text
+ *   image (row): flush 240px panel on the left, full card height, the text
+ *   keeps the 24px padding
+ *   title 16/24 semibold, description 14/20, 2px apart
+ *   default slot and actions 20px under the text, actions 12px apart
+ *   email field: input and button 16px apart
+ *   column layout: image full width on top, 16:9
  *
  * Colours read the brand alias tier, which flips under .baps-dark.
  */
@@ -19,10 +23,11 @@ baps-inline-cta {
   display: flex;
   gap: var(--space-4);
   box-sizing: border-box;
-  padding: var(--space-4);
+  padding: var(--space-6);
   border: 1px solid var(--baps-inline-cta-border);
   border-radius: var(--radius-mybky-md, 0.5rem);
   background: var(--baps-inline-cta-surface);
+  box-shadow: var(--shadow-mybky-xs);
 }
 
 :is(baps-inline-cta.baps-sampark, .baps-ds-sampark baps-inline-cta) {
@@ -32,6 +37,7 @@ baps-inline-cta {
   --baps-inline-cta-surface: var(--color-sampark-surface-card, #ffffff);
   --baps-inline-cta-tint: var(--color-sampark-surface-ground, #f3f2f2);
   border-radius: var(--radius-sampark-md, 0.5rem);
+  box-shadow: none;
 }
 
 baps-inline-cta.baps-inline-cta--tinted {
@@ -64,6 +70,32 @@ baps-inline-cta .baps-inline-cta__image {
   object-fit: cover;
 }
 
+/* Row with an image: the picture is a flush 240px panel down the left edge
+   (Untitled h-full w-60), so the card drops its padding onto the body. */
+baps-inline-cta:not(.baps-inline-cta--column):has(.baps-inline-cta__image) {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+baps-inline-cta:not(.baps-inline-cta--column) .baps-inline-cta__media:has(.baps-inline-cta__image) {
+  width: calc(var(--space-16) * 3.75);
+}
+
+baps-inline-cta:not(.baps-inline-cta--column) .baps-inline-cta__image {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+baps-inline-cta:not(.baps-inline-cta--column):has(.baps-inline-cta__image) .baps-inline-cta__body {
+  padding: var(--space-6);
+}
+
+baps-inline-cta.baps-inline-cta--dismissible:not(.baps-inline-cta--column):has(.baps-inline-cta__image) .baps-inline-cta__body {
+  padding-right: var(--space-12);
+}
+
 baps-inline-cta.baps-inline-cta--column .baps-inline-cta__image {
   width: 100%;
   height: auto;
@@ -78,22 +110,22 @@ baps-inline-cta .baps-inline-cta__body {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
   min-width: 0;
 }
 
 baps-inline-cta .baps-inline-cta__text {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-0-5);
 }
 
 baps-inline-cta .baps-inline-cta__title {
   margin: 0;
   color: var(--baps-inline-cta-title);
-  font-size: var(--font-size-sm, 0.875rem);
+  font-size: var(--font-size-md, 1rem);
   font-weight: var(--font-weight-semibold, 600);
-  line-height: var(--space-5, 1.25rem);
+  line-height: var(--space-6, 1.5rem);
 }
 
 baps-inline-cta .baps-inline-cta__description {
@@ -124,7 +156,7 @@ baps-inline-cta .baps-inline-cta__dismiss {
 baps-inline-cta .baps-inline-cta__field {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 baps-inline-cta .baps-inline-cta__field > input {

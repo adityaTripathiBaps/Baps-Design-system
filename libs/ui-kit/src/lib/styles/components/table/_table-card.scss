@@ -3,8 +3,8 @@
  *
  *   header  md 20px top/bottom, 24px sides · sm 16px / 20px; 16px gap;
  *           1px rule underneath
- *   title   md 18/28 semibold · sm 16/24 semibold, badge 8px after it
- *   description 14/20, 4px under the title row
+ *   title   16/24 semibold at both sizes (live React page), badge 8px after it
+ *   description 14/20, 2px under the title row
  *   actions 12px apart, top-aligned
  *
  * Colours are BAPS tokens. Untitled's 12px card radius has no BAPS token;
@@ -66,7 +66,7 @@ baps-table-card .baps-table-card__heading {
   display: flex;
   flex: 1 1 calc(var(--space-16) * 4);
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-0-5);
   min-width: 0;
 }
 
@@ -80,13 +80,8 @@ baps-table-card .baps-table-card__title-row {
 baps-table-card .baps-table-card__title {
   margin: 0;
   color: var(--tc-title);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--space-7);
-}
-
-baps-table-card.baps-table-card--sm .baps-table-card__title {
   font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--space-6);
 }
 

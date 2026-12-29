@@ -1,0 +1,78 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as Stories from './team.stories';
+import { teamModalSnippets } from './modals.snippets';
+
+<Meta of={Stories} />
+
+<PageHeader title="Team modals">
+People: access requests, invites by email and by name, welcomes under the team’s faces, sharing, and reserving seats.
+</PageHeader>
+
+## How these are built
+
+Every template is `baps-dialog` with `styleClass="baps-modal-panel"` and a `baps-modal-header` in its `dialog-title` slot. The header names the dialog; the panel class moves the shell onto Untitled's 24px frame. Size follows Untitled UI. Colour, radius and shadow follow the brand toolbar, so nothing here pins a brand. See **Components → Modal header** for the classes.
+
+Click a button to open its modal. Each story opens on its own page and starts closed here, so the masks do not stack.
+
+- Cancel comes first and dismisses. Escape closes. The mask does not, so a stray click cannot resolve a decision.
+- Destructive templates bind `[role]="'alertdialog'"` (React: `role="alertdialog"`) and give Cancel focus. A static `role` attribute in Angular also lands on the `baps-dialog` host, which has no name.
+- Every field has a visible label. Groups of radios or checkboxes are a `fieldset` with a legend.
+
+## Templates
+
+<DemoCard title="Access request" of={Stories.AccessRequest} snippets={teamModalSnippets.AccessRequest} hideCustom>
+
+Untitled "Access request": who is asking, for what, with their row shown.
+
+</DemoCard>
+
+<DemoCard title="Email invite" of={Stories.EmailInvite} snippets={teamModalSnippets.EmailInvite} hideCustom>
+
+Untitled "Email invite": one email row per person and an "Add another" link-button.
+
+</DemoCard>
+
+<DemoCard title="User invite" of={Stories.UserInvite} snippets={teamModalSnippets.UserInvite} hideCustom>
+
+Untitled "User invite": who already has access, each removable, then a picker for one more.
+
+</DemoCard>
+
+<DemoCard title="Stacked with team" of={Stories.StackedWithTeam} snippets={teamModalSnippets.StackedWithTeam} hideCustom>
+
+Untitled "Stacked with team": a centred welcome under the team's faces.
+
+</DemoCard>
+
+<DemoCard title="Stacked with team and link" of={Stories.StackedWithTeamAndLink} snippets={teamModalSnippets.StackedWithTeamAndLink} hideCustom>
+
+Untitled "Stacked with team and link": the same welcome with an invite link to copy.
+
+</DemoCard>
+
+<DemoCard title="Stacked with team and invites" of={Stories.StackedWithTeamAndInvites} snippets={teamModalSnippets.StackedWithTeamAndInvites} hideCustom>
+
+Untitled "Stacked with team and invites": tick who to add, each with their role. The footer has a hairline above it (`baps-modal-panel--divider`).
+
+</DemoCard>
+
+<DemoCard title="Share project" of={Stories.ShareProject} snippets={teamModalSnippets.ShareProject} hideCustom>
+
+Untitled "Share project": link access with its level, the link to copy, a search to add people, who has access with each role, and an "embed" action opposite the buttons.
+
+</DemoCard>
+
+<DemoCard title="User selection" of={Stories.UserSelection} snippets={teamModalSnippets.UserSelection} hideCustom>
+
+Untitled "User selection" (purchase seats): a stepper for the count, then the price per seat and the total. Here: seats on the yatra coach, with the total computed in the template.
+
+</DemoCard>
+
+## Related
+
+- **Components → Dialog**: the shell, focus return and the defaults these keep
+- **Components → Modal header**: the header and the `baps-modal-panel` classes
+- **Patterns → Delete confirmation**: a destructive confirm that names what else it removes
+
+<PageNav />

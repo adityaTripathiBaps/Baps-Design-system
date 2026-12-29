@@ -462,6 +462,25 @@ export type BapsAvatarStatus = boolean | 'online' | 'offline';
       display: none;
     }
 
+    /* Untitled placeholder glyph per size step (xs 16, s 20, m 24, l 28,
+       xl / 2xl 32), MyBKY only; Sampark keeps its own icon scale. Only the
+       built-in placeholder: projected icons keep the BAPS icon scale. */
+    baps-avatar:not(.baps-sampark, .baps-ds-sampark *, .baps-avatar-profile) .p-avatar-icon:has(> .baps-avatar__placeholder:only-child) {
+      font-size: var(--space-6, 1.5rem);
+    }
+    baps-avatar.baps-avatar-xs:not(.baps-sampark, .baps-ds-sampark *) .p-avatar-icon:has(> .baps-avatar__placeholder:only-child) {
+      font-size: var(--space-4, 1rem);
+    }
+    baps-avatar.baps-avatar-s:not(.baps-sampark, .baps-ds-sampark *) .p-avatar-icon:has(> .baps-avatar__placeholder:only-child) {
+      font-size: var(--space-5, 1.25rem);
+    }
+    baps-avatar.baps-avatar-l:not(.baps-sampark, .baps-ds-sampark *) .p-avatar-icon:has(> .baps-avatar__placeholder:only-child) {
+      font-size: var(--space-7, 1.75rem);
+    }
+    baps-avatar:is(.baps-avatar-xl, .baps-avatar-2xl):not(.baps-sampark, .baps-ds-sampark *) .p-avatar-icon:has(> .baps-avatar__placeholder:only-child) {
+      font-size: var(--space-8, 2rem);
+    }
+
     /* Border ring (Untitled avatar group): the page surface, 1.5px up to m,
        2px from l, inside the box so the size step is unchanged. Profile
        sizes already carry their own 4px ring. */

@@ -21,7 +21,7 @@ export type BapsPageHeaderProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   avatarImage?: string;
   /** Initials when there is no image. */
   avatarLabel?: string;
-  /** Leave unset: xl, or profile-md on a banner. */
+  /** Leave unset: xl, or profile-lg on a banner. */
   avatarSize?: BapsAvatarSize;
   divider?: boolean;
   /** Level the title announces; the element stays an h1. */
@@ -58,7 +58,7 @@ export function BapsPageHeader({
 }: BapsPageHeaderProps): ReactElement {
   const avatarShared = {
     className: 'baps-page-header__avatar',
-    size: avatarSize ?? (banner ? 'profile-md' : 'xl'),
+    size: avatarSize ?? (banner ? 'profile-lg' : 'xl'),
     shape: 'circle',
     border: banner,
     brand,

@@ -1,8 +1,10 @@
 /* baps-social-button — "Sign in with …" for a third-party account.
  *
  * Untitled UI "Social button" (zXcpCj6tGToI8RVYKsSZll, node 1256:130788),
- * matched value for value (size lg, the default): 44px tall, 10px / 16px padding, 12px gap, 8px
- * radius, 24px logo, Inter 16/24 semibold, shadow xs, 4px gray-100 focus ring.
+ * matched value for value (size lg, the default): 44px tall, 10px / 16px padding, 10px gap, 8px
+ * radius, 20px logo (icon-only 12px padding), Inter 16/24 semibold, shadow xs, 4px gray-100
+ * focus ring. Gap and logo re-measured on the live Untitled React page 2026-12-29
+ * (gap-2.5, size-5, data-icon-only:p-3); the Figma file drew 12px and 24px.
  *
  * Token exception (BRAIN.md → "Social button"): the colours below are not BAPS
  * tokens and must not become them. Brand fills are each provider's own
@@ -29,7 +31,7 @@ baps-social-button .baps-social-button__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-2-5, 0.625rem);
   box-sizing: border-box;
   width: 100%;
   min-height: 44px;
@@ -69,8 +71,8 @@ baps-social-button .baps-social-button__button:is(:disabled, [aria-disabled='tru
 baps-social-button .baps-social-button__logo {
   display: inline-flex;
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: var(--space-5, 1.25rem);
+  height: var(--space-5, 1.25rem);
 }
 baps-social-button .baps-social-button__logo svg {
   display: block;
@@ -80,7 +82,7 @@ baps-social-button .baps-social-button__logo svg {
 
 baps-social-button.baps-social-button--icon-only .baps-social-button__button {
   width: 44px;
-  padding: 9px;
+  padding: calc(var(--space-3, 0.75rem) - 1px);
 }
 
 /* ── size="md" — Untitled React SocialButton md (not in the free Figma file,

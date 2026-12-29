@@ -62,3 +62,12 @@ test('BapsBadgeGroup theme="modern" adds the modifier and a decorative dot befor
   assert.equal(dot.props['aria-hidden'], 'true');
   assert.equal(label, 'Live');
 });
+
+test('BapsBadgeGroup modern trailing leads the pill with the dot, as Angular does', () => {
+  const element = BapsBadgeGroup({ badge: 'New', message: 'Read', badgePosition: 'trailing', theme: 'modern' });
+  const [dot, message, badge] = element.props.children;
+  assert.equal(dot.props.className, 'baps-badge-group__dot');
+  assert.equal(dot.props['aria-hidden'], 'true');
+  assert.equal(message.props.className, 'baps-badge-group__message');
+  assert.equal(badge.props.className, 'baps-badge-group__badge');
+});

@@ -1,14 +1,16 @@
 /* baps-page-header — Untitled UI "Page headers" geometry, BAPS tokens only.
  *
- *   title 24/32 semibold (Untitled display-xs), supporting text 16/24, 4px apart
- *   avatar 60px beside the title (Untitled 64: no kit avatar step), 16px gap
- *   trailing search + actions 12px apart; rows 20px apart
- *   banner 240px; with an avatar, a 96px avatar overlaps it by 40px
- *   centred: title 36/44 (Untitled display-md), actions under the text
+ *   title 20/30 semibold (Untitled text-xl), supporting text 16/24, 2px apart
+ *   avatar 60px beside the title (Untitled 56: no kit avatar step), 12px gap
+ *   trailing search + actions 12px apart; rows 16px apart
+ *   divider: hairline 16px under the content (24px on a banner)
+ *   banner 240px, 24px above the content; with an avatar, a 160px avatar
+ *   overlaps it by 40px
+ *   centred: same type, parts stacked 20px apart, actions under the text
  *
  * Text and border colours read the brand alias tier, which _dark-aliases.scss
  * flips under .baps-dark, so only the banner tint needs a dark rule.
- * No token: 240px banner (space arithmetic), 44px line height (space arithmetic).
+ * No token: 240px banner, 30px line height (both space arithmetic).
  */
 baps-page-header {
   --baps-page-header-title: var(--color-mybky-text-primary, #181b1d);
@@ -18,7 +20,7 @@ baps-page-header {
 
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -38,7 +40,7 @@ baps-page-header {
 }
 
 baps-page-header.baps-page-header--divider {
-  padding-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--baps-page-header-border);
 }
 
@@ -48,6 +50,11 @@ baps-page-header .baps-page-header__banner {
   background-color: var(--baps-page-header-banner);
   background-position: center;
   background-size: cover;
+  margin-bottom: var(--space-2);
+}
+
+baps-page-header.baps-page-header--banner.baps-page-header--divider {
+  padding-bottom: var(--space-6);
 }
 
 baps-page-header .baps-page-header__main {
@@ -61,16 +68,22 @@ baps-page-header .baps-page-header__heading {
   display: flex;
   flex: 1 1 calc(var(--space-16) * 5);
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-0-5);
   min-width: 0;
 }
 
 baps-page-header .baps-page-header__title {
   margin: 0;
   color: var(--baps-page-header-title);
-  font-size: var(--font-size-2xl, 1.5rem);
+  font-size: var(--font-size-xl, 1.25rem);
   font-weight: var(--font-weight-semibold, 600);
-  line-height: var(--space-8, 2rem);
+  line-height: calc(var(--space-7) + var(--space-0-5));
+}
+
+/* Untitled sets the avatar 12px from the text while the row keeps 16px
+   between text and actions; one gap cannot do both. */
+baps-page-header:not(.baps-page-header--banner) .baps-page-header__avatar {
+  margin-inline-end: calc(var(--space-1) * -1);
 }
 
 baps-page-header .baps-page-header__description {
@@ -111,25 +124,13 @@ baps-page-header.baps-page-header--centered {
 baps-page-header.baps-page-header--centered .baps-page-header__main {
   flex-direction: column;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-5);
 }
 
 baps-page-header.baps-page-header--centered .baps-page-header__heading {
   flex: none;
   align-items: center;
-  gap: var(--space-3);
   max-width: calc(var(--space-16) * 12);
-}
-
-baps-page-header.baps-page-header--centered .baps-page-header__title {
-  font-size: var(--font-size-4xl, 2.25rem);
-  line-height: calc(var(--space-10) + var(--space-1));
-  letter-spacing: -0.02em;
-}
-
-baps-page-header.baps-page-header--centered .baps-page-header__description {
-  font-size: var(--font-size-xl, 1.25rem);
-  line-height: calc(var(--space-7) + var(--space-0-5));
 }
 
 baps-page-header.baps-page-header--centered .baps-page-header__end {

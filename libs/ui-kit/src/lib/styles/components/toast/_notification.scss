@@ -1,17 +1,19 @@
 /* baps-notification — Untitled UI "Notifications", the card a toast shows.
  *
  * Geometry after Untitled UI IconNotification / AvatarNotification /
- * ImageNotification (zXcpCj6tGToI8RVYKsSZll): 400px card (496px with an
- * image), 16px padding and icon gap, 12px between text block, progress and
- * actions, 4px between title and description, 14/20 text, 160px thumbnail,
+ * ImageNotification (zXcpCj6tGToI8RVYKsSZll): 384px card (496px with an
+ * image), 16px padding and icon gap, 12px between text block and actions
+ * (16px when a progress bar sits between them), 4px between title and description, 14/20 text, 160px thumbnail,
  * 36px close X 8px from the corner, 12px radius, shadow-lg. Colours are
  * BAPS tokens only; the colour drives the featured icon, never the surface.
  *
  * No-token values (built from tokens with calc):
- *   width 400px = space-16 * 6 + space-4; image width 496px = 400px + space-12 * 2;
+ *   width 384px = space-16 * 6 (Untitled max-w-sm, measured 2026-12-29);
+ *   image width 496px = 384px + space-12 * 2 + space-4;
  *   thumbnail 160px = space-10 * 4; radius 12px = radius-*-md + space-1;
  *   xs breakpoint 40rem (640px) — the kit has no breakpoint tokens.
- * shadow-lg maps to shadow-mybky-dropdown / shadow-sampark-toast.
+ * shadow-lg maps to shadow-mybky-card / shadow-sampark-toast: both carry
+ * Untitled's 0 12 16 -4 + 0 4 6 -2 offsets (opacities are BAPS).
  */
 baps-notification {
   --baps-notification-surface: var(--color-mybky-surface-card);
@@ -23,8 +25,8 @@ baps-notification {
   --baps-notification-accent-hover: var(--color-mybky-primary-hover);
   --baps-notification-hover: var(--color-mybky-mono-alpha4);
   --baps-notification-radius: calc(var(--radius-mybky-md) + var(--space-1));
-  --baps-notification-shadow: var(--shadow-mybky-dropdown);
-  --baps-notification-width: calc(var(--space-16) * 6 + var(--space-4));
+  --baps-notification-shadow: var(--shadow-mybky-card);
+  --baps-notification-width: calc(var(--space-16) * 6);
 
   position: relative;
   display: flex;
@@ -79,7 +81,7 @@ baps-notification {
 }
 
 baps-notification.baps-notification--image {
-  --baps-notification-width: calc(var(--space-16) * 6 + var(--space-4) + var(--space-12) * 2);
+  --baps-notification-width: calc(var(--space-16) * 6 + var(--space-12) * 2 + var(--space-4));
 
   gap: 0;
   overflow: hidden;
@@ -107,6 +109,11 @@ baps-notification .baps-notification__content {
 
 baps-notification.baps-notification--image .baps-notification__content {
   padding: var(--space-4);
+}
+
+/* Untitled ProgressNotification: 16px between text, bar and actions. */
+baps-notification:has(.baps-notification__progress) .baps-notification__content {
+  gap: var(--space-4);
 }
 
 baps-notification .baps-notification__text {
@@ -138,6 +145,29 @@ baps-notification :is(.baps-notification__time, .baps-notification__description)
 
 baps-notification .baps-notification__progress {
   display: block;
+}
+
+/* Untitled ProgressNotification: an 8px track and a 14/20 medium caption.
+   (0,3,3) beats the detailed layout's 4px rule (0,2,2). */
+baps-notification baps-progressbar.baps-notification__progress :is(p-progressbar, div).p-progressbar {
+  height: var(--space-2);
+}
+
+baps-notification baps-progressbar.baps-notification__progress .baps-progressbar__caption {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--space-5);
+}
+
+/* Untitled draws the outline icon as a 20px glyph whose two rings (28px and
+   38px) overflow the box, so the text starts 36px in, not 56px. Same rings,
+   drawn on a 28px box pulled in by 4px: the footprint is 20px. The outer
+   ring's offset is 3px (38 = 28 + 2 * 3 + 2 * 2): no token, built from one. */
+baps-notification baps-featured-icon.baps-notification__leading.baps-featured-icon--outline {
+  width: var(--space-7);
+  height: var(--space-7);
+  margin: calc(-1 * var(--space-1));
+  outline-offset: calc(var(--space-1) - 1px);
 }
 
 baps-notification .baps-notification__actions {
@@ -209,8 +239,13 @@ baps-notification :is(.baps-notification__link, .baps-notification__close):focus
     flex-direction: row;
   }
 
-  baps-notification .baps-notification__text {
+  /* Untitled adds the 2px only beside the 20px outline icon. */
+  baps-notification:has(.baps-featured-icon--outline) .baps-notification__text {
     padding-top: var(--space-0-5);
+  }
+
+  baps-notification.baps-notification--image .baps-notification__content {
+    padding-left: var(--space-5);
   }
 
   baps-notification .baps-notification__image {

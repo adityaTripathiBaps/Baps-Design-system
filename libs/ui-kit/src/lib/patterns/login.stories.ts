@@ -6,7 +6,18 @@ import { BapsCheckbox } from '../components/checkbox/checkbox.component';
 import { BapsButton } from '../components/button/button.component';
 import { BapsAlert } from '../components/alert/alert.component';
 import { BapsCard } from '../components/card/card.component';
+import { SharedModule } from 'primeng/api';
+import { BapsAvatar } from '../components/avatar/avatar.component';
+import { BapsCarousel } from '../components/carousel/carousel.component';
+import { BapsDivider } from '../components/divider/divider.component';
+import { BapsFeaturedIcon } from '../components/featured-icon/featured-icon.component';
+import { BapsIllustration } from '../components/illustration/illustration.component';
+import { BapsInputOtp } from '../components/input-otp/input-otp.component';
+import { BapsPassword } from '../components/password/password.component';
+import { BapsSkeleton } from '../components/skeleton/skeleton.component';
+import { BapsSocialButton } from '../components/social-button/social-button.component';
 import { BapsLink } from '../components/link/link.component';
+import { loginPageSnippets as S, SHARED_PAGE_QUOTES } from './shared-pages.snippets';
 
 /**
  * Sign-in screen — the one page every user of this system sees before any
@@ -39,6 +50,16 @@ const meta: Meta = {
         BapsAlert,
         BapsCard,
         BapsLink,
+        SharedModule,
+        BapsAvatar,
+        BapsCarousel,
+        BapsDivider,
+        BapsFeaturedIcon,
+        BapsIllustration,
+        BapsInputOtp,
+        BapsPassword,
+        BapsSkeleton,
+        BapsSocialButton,
       ],
     }),
   ],
@@ -132,7 +153,7 @@ function loginScreen(
       <div style="display:flex; justify-content:center; padding:2rem 1rem;">
         <baps-card style="width:100%; max-width:24rem;">
           <h1 card-title style="margin:0; font-size:1.375rem; font-weight:600;">Sign in</h1>
-          <p card-subtitle style="margin:0; font-size:0.875rem; opacity:0.7;">
+          <p card-subtitle style="margin:0; font-size:0.875rem;">
             Use your BAPS account to continue to {{ app }}.
           </p>
 
@@ -255,4 +276,108 @@ export const Submitting: Story = {
       { submitted: true, loading: true },
       { email: VALID_EMAIL, password: VALID_PASSWORD, remember: true },
     ),
+};
+
+// ── Layouts: the 16 Untitled UI log-in examples ────────────────────────────
+// Static pages built from shared-pages.snippets.ts (Angular and React from one
+// tree) and the .baps-auth layout classes. The three stories above stay the
+// behaviour reference: validation, the auth-failure banner, the loading lock.
+
+type LayoutStory = StoryObj;
+const fullscreen = { layout: 'fullscreen' };
+
+/** Logo, email / password, remember + forgot, Sign in and Google, sign-up link. */
+export const Simple: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['Simple'].primeng ?? '' }),
+};
+
+/** No mark, no social, no remember row: fields and one button. */
+export const SimpleMinimal: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SimpleMinimal'].primeng ?? '' }),
+};
+
+/** Header above, the form inside baps-card. */
+export const CardSeparated: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['CardSeparated'].primeng ?? '' }),
+};
+
+/** Form left, a product frame on the grey aside. */
+export const SplitMockup: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SplitMockup'].primeng ?? '' }),
+};
+
+/** Form left, a volunteer quote on the grey aside. */
+export const SplitQuote: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SplitQuote'].primeng ?? '' }),
+};
+
+/** Form left, full photo right with a quote on a scrim. */
+export const SplitQuoteImage03: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SplitQuoteImage03'].primeng ?? '' }),
+};
+
+/** Sign in followed by Google, Facebook and Apple. */
+export const SimpleSocialLogins: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SimpleSocialLogins'].primeng ?? '' }),
+};
+
+/** The form under a top bar with logo, links and log in / sign up. */
+export const SimpleHeaderNavigation: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SimpleHeaderNavigation'].primeng ?? '' }),
+};
+
+/** Header and form together in one baps-card. */
+export const CardCombined: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['CardCombined'].primeng ?? '' }),
+};
+
+/** Form left, a quote above the product frame. */
+export const SplitMockupQuote: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SplitMockupQuote'].primeng ?? '' }),
+};
+
+/** Full photo left with a quote on a scrim, form right. */
+export const SplitQuoteImage01: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SplitQuoteImage01'].primeng ?? '' }),
+};
+
+/** Icon-only social buttons first, then "or", then the form. */
+export const SimpleSocialLoginLeading: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SimpleSocialLoginLeading'].primeng ?? '' }),
+};
+
+/** A baps-illustration in place of the logo. */
+export const SimpleIllustration: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SimpleIllustration'].primeng ?? '' }),
+};
+
+/** Form left, rotating quotes on the brand-coloured aside. */
+export const SplitCarousel: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SplitCarousel'].primeng ?? '' }),
+};
+
+/** Form left, inset photo right. */
+export const SplitImage: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SplitImage'].primeng ?? '' }),
+};
+
+/** Form left, inset photo with a quote on a scrim. */
+export const SplitQuoteImage02: LayoutStory = {
+  parameters: fullscreen,
+  render: () => ({ props: { quotes: SHARED_PAGE_QUOTES }, template: S['SplitQuoteImage02'].primeng ?? '' }),
 };

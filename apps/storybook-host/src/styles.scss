@@ -216,6 +216,9 @@
    classes, and because it is the bucket-B migration target: when the preset
    literals go, the guard is what proves the two still agree. */
 @use '../../../libs/ui-kit/src/lib/styles/components/tag/tag';
+/* Shared pages (login, sign-up, verification, errors, emails) are pattern
+   markup with no host component, so their partial loads globally here. */
+@use '../../../libs/ui-kit/src/lib/styles/components/shared-pages/shared-pages';
 
 html {
   font-size: 16px;                     /* Figma standard: 1rem = 16px */

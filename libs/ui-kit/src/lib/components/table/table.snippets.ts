@@ -1246,7 +1246,7 @@ export function Example() {
     <BapsTableCard
       title="Volunteers"
       description="Everyone on seva for the Diwali sabha."${o.cardProp ?? ''}
-      badge={<BapsTag value="86 volunteers" severity="primary" rounded />}
+      badge={<BapsTag value="86 volunteers" severity="contrast" rounded />}
       actions={${o.dots ? RX_DOTS : RX_ACTIONS}}
       footer={<BapsPaginationBar type="card" page={page} total={10} onPageChange={setPage} />}
     >

@@ -1,12 +1,13 @@
 /* baps-color-swatches, baps-color-slider, baps-color-picker-panel — the
- * pure-code colour pieces after Untitled UI "Color pickers": swatches
- * (sm 24 / md 32, circles, a 2px ring 2px off the selected one), hue and
- * transparency sliders (12px track, 16px white thumb) and the panel that
- * composes them (16px padding, 12px gaps).
+ * pure-code colour pieces after Untitled UI "Color pickers" (measured on the
+ * live page 2026-12-29): swatches (sm 16 / md 20, circles, 8px gaps, a 2px
+ * ring 2px off the selected one), hue and transparency sliders (12px track,
+ * 20px white thumb) and the panel that composes them (16px padding, 16px
+ * gaps, 12px between a row's parts, 36px fields, 12px radius in MyBKY).
  *
  * Every chrome colour is a BAPS token. No token, recorded in the report:
  *   - the hue spectrum stops (the colour space itself, not a design colour);
- *   - the panel width, calc(var(--space-16) * 4) = 256px;
+ *   - the panel widths 312px (minimal) and 220px (swatch), calc() of space;
  *   - the checkerboard cell, var(--space-2).
  */
 baps-color-swatches,
@@ -22,7 +23,8 @@ baps-color-picker-panel {
   --colorpk-thumb: var(--color-mybky-mono-0);
   --colorpk-shadow: var(--shadow-mybky-xs);
   --colorpk-panel-shadow: var(--shadow-mybky-xl);
-  --colorpk-radius: var(--radius-mybky-md);
+  /* Untitled rounded-xl 12px: no radius step, md + space-1. */
+  --colorpk-radius: calc(var(--radius-mybky-md) + var(--space-1));
   --colorpk-field-radius: var(--radius-mybky-md);
 }
 
@@ -43,12 +45,14 @@ baps-color-picker-panel {
 
 /* ── Swatches ── */
 baps-color-swatches {
-  --colorpk-swatch: var(--space-8);
+  /* Untitled swatch: md 20px, sm 16px, 8px apart (24px centre spacing, the
+     WCAG 2.5.8 spacing exception). */
+  --colorpk-swatch: var(--space-5);
   display: block;
 }
 
 baps-color-swatches.baps-color-swatches--sm {
-  --colorpk-swatch: var(--space-6);
+  --colorpk-swatch: var(--space-4);
 }
 
 baps-color-swatches .baps-color-swatches__list {
@@ -113,7 +117,8 @@ baps-color-swatches :is(.baps-color-swatches__swatch, .baps-color-swatches__add)
 /* ── Sliders: a native range input on a painted track ── */
 baps-color-slider {
   --colorpk-track: var(--space-3);
-  --colorpk-knob: var(--space-4);
+  /* Untitled thumb: 20px over a 12px track. */
+  --colorpk-knob: var(--space-5);
   display: block;
 }
 
@@ -200,9 +205,10 @@ baps-color-picker-panel {
 baps-color-picker-panel .baps-color-picker-panel__card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
   box-sizing: border-box;
-  width: calc(var(--space-16) * 4);
+  /* Untitled Minimal picker card: 312px (no token: 320 - 8). */
+  width: var(--colorpk-panel-width, calc(var(--space-16) * 5 - var(--space-2)));
   max-width: 100%;
   padding: var(--space-4);
   border: 1px solid var(--colorpk-border);
@@ -211,18 +217,23 @@ baps-color-picker-panel .baps-color-picker-panel__card {
   box-shadow: var(--colorpk-panel-shadow);
 }
 
+/* Untitled Color swatch picker card: 220px (no token: 192 + 28). */
+baps-color-picker-panel.baps-color-picker-panel--swatch {
+  --colorpk-panel-width: calc(var(--space-16) * 3 + var(--space-7));
+}
+
 baps-color-picker-panel .baps-color-picker-panel__row {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 baps-color-picker-panel .baps-color-picker-panel__preview {
   position: relative;
   flex: none;
   box-sizing: border-box;
-  width: var(--space-10);
-  height: var(--space-10);
+  width: var(--space-9);
+  height: var(--space-9);
   overflow: hidden;
   border-radius: var(--colorpk-field-radius);
   background: repeating-conic-gradient(var(--colorpk-check) 0 25%, var(--colorpk-thumb) 0 50%) 0 0 / var(--space-2) var(--space-2);
@@ -245,8 +256,8 @@ baps-color-picker-panel .baps-color-picker-panel__dropper {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--space-10);
-  height: var(--space-10);
+  width: var(--space-9);
+  height: var(--space-9);
   padding: 0;
   border: 1px solid var(--colorpk-border);
   border-radius: var(--colorpk-field-radius);
@@ -269,7 +280,8 @@ baps-color-picker-panel .baps-color-picker-panel__field {
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  height: var(--space-10);
+  /* Untitled sm field: 36px. */
+  height: var(--space-9);
   min-width: 0;
   border: 1px solid var(--colorpk-border);
   border-radius: var(--colorpk-field-radius);
@@ -282,20 +294,23 @@ baps-color-picker-panel .baps-color-picker-panel__field {
 
 baps-color-picker-panel .baps-color-picker-panel__format {
   flex: none;
-  padding: 0 var(--space-2);
+  /* Untitled format select: 80px, 12px start / 10px end. */
+  width: calc(var(--space-16) + var(--space-4));
+  padding: 0 var(--space-2-5) 0 var(--space-3);
 }
 
 baps-color-picker-panel .baps-color-picker-panel__text {
   flex: 1 1 auto;
   gap: var(--space-1);
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-2-5);
 }
 
 baps-color-picker-panel .baps-color-picker-panel__alpha {
   flex: none;
-  width: calc(var(--space-16) + var(--space-2));
+  /* Untitled alpha field: 56px, 10px sides. */
+  width: calc(var(--space-12) + var(--space-2));
   gap: var(--space-0-5);
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-2-5);
 }
 
 baps-color-picker-panel .baps-color-picker-panel__field input {

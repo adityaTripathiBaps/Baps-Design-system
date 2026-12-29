@@ -49,6 +49,7 @@ export const pickListCustomSnippets: Record<string, string> = {
             class="p-listbox-list"
             tabindex="0"
             aria-multiselectable="true"
+            aria-label="Available volunteers"
             aria-disabled="false"
           >
             <li
@@ -238,6 +239,7 @@ export const pickListCustomSnippets: Record<string, string> = {
             class="p-listbox-list"
             tabindex="0"
             aria-multiselectable="true"
+            aria-label="Parking seva"
             aria-disabled="false"
           >
             <li

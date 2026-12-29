@@ -114,3 +114,8 @@ baps-rating-badge .baps-rating-badge__subtitle {
   line-height: calc(var(--space-4, 1rem) + var(--space-0-5, 0.125rem));
   color: var(--baps-rating-badge-ink-muted);
 }
+/* Untitled stacks heading and subtitle in one text block with no gap; the
+   body's 4px gap is only between the stars and the text (58px body). */
+baps-rating-badge .baps-rating-badge__heading + .baps-rating-badge__subtitle {
+  margin-top: calc(var(--space-1, 0.25rem) * -1);
+}

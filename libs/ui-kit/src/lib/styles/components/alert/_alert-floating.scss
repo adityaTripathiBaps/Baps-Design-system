@@ -99,6 +99,18 @@ baps-alert-floating {
   flex: none;
 }
 
+/* Untitled draws the outline icon as a 20px glyph whose two rings (28px and
+   38px) overflow the box, so the text starts 36px in, not 56px. Same rings,
+   drawn on a 28px box pulled in by 4px: the footprint is 20px. The outer
+   ring's offset is 3px (38 = 28 + 2 * 3 + 2 * 2): no token, built from one. */
+:is(baps-alert-floating, baps-alert-full-width)
+  baps-featured-icon.baps-alert-floating__icon.baps-featured-icon--outline {
+  width: var(--space-7);
+  height: var(--space-7);
+  margin: calc(-1 * var(--space-1));
+  outline-offset: calc(var(--space-1) - 1px);
+}
+
 baps-alert-floating .baps-alert-floating__content {
   display: flex;
   flex: 1 1 auto;
@@ -228,10 +240,6 @@ baps-alert-full-width .baps-alert-floating__title {
 @media (min-width: 48rem) {
   baps-alert-floating {
     flex-direction: row;
-  }
-
-  baps-alert-floating .baps-alert-floating__text {
-    padding-top: var(--space-0-5);
   }
 
   baps-alert-full-width {

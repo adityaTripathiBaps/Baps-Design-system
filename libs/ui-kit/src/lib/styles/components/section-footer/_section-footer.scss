@@ -1,7 +1,8 @@
 /* baps-section-footer — Untitled UI "Section footers" geometry, BAPS tokens.
  *
- *   section: hairline above, 16px to the buttons, buttons 12px apart
- *   card:    hairline above, 16px 24px padding inside the card
+ *   section: hairline above, 20px to the buttons, start slot 20px from
+ *            the buttons, buttons 12px apart
+ *   card:    hairline above, 16px 24px padding inside the card, 16px gap
  *   start slot opposite the buttons; align="start" puts the buttons left
  *
  * The border reads the brand alias tier, which flips under .baps-dark.
@@ -13,8 +14,8 @@ baps-section-footer {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding-top: var(--space-4);
+  gap: var(--space-5);
+  padding-top: var(--space-5);
   border-top: 1px solid var(--baps-section-footer-border);
 }
 
@@ -27,6 +28,7 @@ baps-section-footer.baps-section-footer--plain {
 }
 
 baps-section-footer.baps-section-footer--card {
+  gap: var(--space-4);
   padding: var(--space-4) var(--space-6);
 }
 

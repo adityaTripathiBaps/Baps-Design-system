@@ -3,9 +3,12 @@
  * Untitled UI "Video player": full width of the container at 16:9, rounded,
  * overflow hidden; the thumbnail and its play button cover the video until
  * it starts and again when it ends; sm/md/lg add controls (see the
- * component). Untitled does not publish control geometry, so the bar uses
- * kit steps: 32px buttons with 20px icons, 12px bar padding (8px at sm),
- * 4px track with a 12px thumb, 56px cover button (40px at sm).
+ * component). Control geometry measured on the Untitled page (2026-12-29):
+ * 32px buttons (8px padding, 6px radius) with 16px icons, bar padding
+ * 4px at sm / 16px 20px at md / 24px 32px at lg, an 8px pill track (the kit
+ * keeps a 12px thumb so the handle stays visible), 12/18 semibold time,
+ * 64px cover button with a 20px icon (40px at sm, see BRAIN), radius 8px
+ * (12px at lg).
  *
  * The bar sits on a dark scrim, so its ink is white and the progress fill is
  * the brand's dark-scheme primary, which keeps 3:1 on the scrim. Nothing
@@ -24,8 +27,9 @@ baps-video-player:where(.baps-video-player--md) {
   --baps-video-player-play-bg: var(--color-mybky-surface-card, #ffffff);
   --baps-video-player-play-ink: var(--color-mybky-primary-active, #384871);
   --baps-video-player-play-shadow: var(--shadow-mybky-tooltip, 0 6px 12px rgba(16, 24, 40, 0.12));
-  --baps-video-player-play-size: calc(var(--space-7, 1.75rem) * 2);
-  --baps-video-player-pad: var(--space-3, 0.75rem);
+  --baps-video-player-play-size: var(--space-16, 4rem);
+  --baps-video-player-pad: var(--space-4, 1rem) var(--space-5, 1.25rem);
+  --baps-video-player-button-radius: var(--radius-mybky-sm, 0.375rem);
 
   display: block;
   width: 100%;
@@ -33,7 +37,12 @@ baps-video-player:where(.baps-video-player--md) {
 
 baps-video-player.baps-video-player--sm {
   --baps-video-player-play-size: var(--space-10, 2.5rem);
-  --baps-video-player-pad: var(--space-2, 0.5rem);
+  --baps-video-player-pad: var(--space-1, 0.25rem);
+}
+
+baps-video-player.baps-video-player--lg {
+  --baps-video-player-radius: calc(var(--radius-mybky-md, 0.5rem) + var(--space-1, 0.25rem));
+  --baps-video-player-pad: var(--space-6, 1.5rem) var(--space-8, 2rem);
 }
 
 baps-video-player .baps-video-player__frame {
@@ -125,9 +134,9 @@ baps-video-player .baps-video-player__button {
   justify-content: center;
   min-width: var(--space-8, 2rem);
   height: var(--space-8, 2rem);
-  padding: 0 var(--space-1-5, 0.375rem);
+  padding: var(--space-2, 0.5rem);
   border: 0;
-  border-radius: var(--baps-video-player-radius);
+  border-radius: var(--baps-video-player-button-radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -152,7 +161,8 @@ baps-video-player .baps-video-player__speed {
 baps-video-player .baps-video-player__time {
   flex: none;
   font-size: var(--font-size-xs, 0.75rem);
-  font-weight: var(--font-weight-medium, 500);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -165,9 +175,9 @@ baps-video-player .baps-video-player__range {
   --baps-video-player-fill: 0%;
   flex: 1;
   min-width: 0;
-  height: var(--space-1, 0.25rem);
+  height: var(--space-2, 0.5rem);
   margin: 0;
-  border-radius: var(--space-0-5, 0.125rem);
+  border-radius: var(--radius-mybky-pill, 99px);
   background: linear-gradient(
     to right,
     var(--baps-video-player-accent) var(--baps-video-player-fill),
@@ -199,6 +209,7 @@ baps-video-player .baps-video-player__volume {
 /* ── Sampark ── */
 :is(baps-video-player.baps-sampark, .baps-ds-sampark baps-video-player) {
   --baps-video-player-radius: var(--radius-sampark-md, 0.5rem);
+  --baps-video-player-button-radius: var(--radius-sampark-lg, 6px);
   --baps-video-player-ground: var(--color-sampark-secondary-100, #1d1c1b);
   --baps-video-player-ink: var(--color-sampark-mono-0, #ffffff);
   --baps-video-player-scrim: var(--color-sampark-mono-alpha-black50, rgba(21, 20, 20, 0.5));

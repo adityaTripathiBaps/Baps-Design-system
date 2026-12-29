@@ -1,0 +1,114 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as SlideoutStories from './slideouts.stories';
+import { slideoutSnippets } from './slideouts.snippets';
+
+<Meta of={SlideoutStories} />
+
+<PageHeader title="Slideout menus" copyOf={SlideoutStories.UserSettings}>
+Side panels for a task that belongs next to the page: settings, a record, a conversation, filters. Every one is `baps-drawer` with kit parts inside.
+</PageHeader>
+
+<DemoCard centre title="Slideout menu example" of={SlideoutStories.UserSettings} snippets={slideoutSnippets.UserSettings} hideCustom />
+
+## Overview
+
+These are the 25 use cases on Untitled UI's slideout-menus page, built from components this kit already ships. There is no slideout component: `baps-drawer` gives the panel, the header row, the close button, the focus trap, Escape and the mask, and the body is ordinary kit markup.
+
+Geometry follows Untitled: a 400px panel, 24px between sections, and the actions in the footer on the right. Colours are BAPS tokens, so each menu follows the Design-system toggle.
+
+## Usage
+
+```html
+<baps-button label="Edit profile" severity="secondary" [outlined]="true" (click)="visible = true" />
+
+<baps-drawer [(visible)]="visible" header="Profile settings" width="calc(var(--space-10) * 10)" appendTo="body">
+  <div style="display: flex; flex-direction: column; gap: var(--space-6)">
+    …fields, lists, a feed…
+  </div>
+
+  <div drawer-footer style="display: flex; justify-content: flex-end; gap: var(--space-3)">
+    <baps-button label="Cancel" severity="secondary" [outlined]="true" (click)="visible = false" />
+    <baps-button label="Save changes" (click)="visible = false" />
+  </div>
+</baps-drawer>
+```
+
+- **Width.** No token holds 400px, so it is written as `calc(var(--space-10) * 10)`. Below the drawer skin's mobile breakpoint the panel goes full width anyway.
+- **Header.** `baps-drawer` takes a plain string. Put a supporting line, avatar or featured icon at the top of the body, as these examples do.
+- **Header actions.** A link such as "Mark all as read" goes in `drawer-actions`, between the title and the close button (see Notifications).
+- **React.** `BapsDrawer` defaults to `position="left"` in React and `right` in Angular. Pass `position="right"` in React.
+
+## Examples
+
+Every example starts closed. Click its button to open it.
+
+<DemoCard centre title="Placeholder" of={SlideoutStories.Placeholder} snippets={slideoutSnippets.Placeholder} hideCustom />
+
+<DemoCard centre title="User settings" of={SlideoutStories.UserSettings} snippets={slideoutSnippets.UserSettings} hideCustom />
+
+<DemoCard centre title="User profile" of={SlideoutStories.UserProfile} snippets={slideoutSnippets.UserProfile} hideCustom />
+
+<DemoCard centre title="Messages" of={SlideoutStories.Messages} snippets={slideoutSnippets.Messages} hideCustom />
+
+<DemoCard centre title="Message chat" of={SlideoutStories.MessageChat} snippets={slideoutSnippets.MessageChat} hideCustom />
+
+<DemoCard centre title="Payment method" of={SlideoutStories.PaymentMethod} snippets={slideoutSnippets.PaymentMethod} hideCustom />
+
+<DemoCard centre title="Payment details" of={SlideoutStories.PaymentDetails} snippets={slideoutSnippets.PaymentDetails} hideCustom />
+
+<DemoCard centre title="Plan" of={SlideoutStories.Plan} snippets={slideoutSnippets.Plan} hideCustom />
+
+<DemoCard centre title="Team members" of={SlideoutStories.TeamMembers} snippets={slideoutSnippets.TeamMembers} hideCustom />
+
+<DemoCard centre title="Filters" of={SlideoutStories.Filters} snippets={slideoutSnippets.Filters} hideCustom />
+
+<DemoCard centre title="Advanced filters, empty" of={SlideoutStories.FiltersAdvancedEmpty} snippets={slideoutSnippets.FiltersAdvancedEmpty} hideCustom />
+
+<DemoCard centre title="Advanced filters, active" of={SlideoutStories.FiltersAdvancedActive} snippets={slideoutSnippets.FiltersAdvancedActive} hideCustom />
+
+<DemoCard centre title="File upload" of={SlideoutStories.FileUpload} snippets={slideoutSnippets.FileUpload} hideCustom />
+
+<DemoCard centre title="Labels" of={SlideoutStories.Labels} snippets={slideoutSnippets.Labels} hideCustom />
+
+<DemoCard centre title="Project details" of={SlideoutStories.ProjectDetails} snippets={slideoutSnippets.ProjectDetails} hideCustom />
+
+<DemoCard centre title="Notification settings, checkboxes" of={SlideoutStories.NotificationSettingsCheckbox} snippets={slideoutSnippets.NotificationSettingsCheckbox} hideCustom />
+
+<DemoCard centre title="Notification settings, switches" of={SlideoutStories.NotificationSettingsToggle} snippets={slideoutSnippets.NotificationSettingsToggle} hideCustom />
+
+<DemoCard centre title="Notifications" of={SlideoutStories.Notifications} snippets={slideoutSnippets.Notifications} hideCustom />
+
+<DemoCard centre title="Order summary" of={SlideoutStories.OrderSummary} snippets={slideoutSnippets.OrderSummary} hideCustom />
+
+<DemoCard centre title="Calendar event" of={SlideoutStories.CalendarEvent} snippets={slideoutSnippets.CalendarEvent} hideCustom />
+
+<DemoCard centre title="Assistant, intro" of={SlideoutStories.AssistantIntro} snippets={slideoutSnippets.AssistantIntro} hideCustom />
+
+<DemoCard centre title="Assistant, conversation" of={SlideoutStories.AssistantMessage} snippets={slideoutSnippets.AssistantMessage} hideCustom />
+
+<DemoCard centre title="Share project" of={SlideoutStories.ShareProject} snippets={slideoutSnippets.ShareProject} hideCustom />
+
+<DemoCard centre title="Create event" of={SlideoutStories.CreateEvent} snippets={slideoutSnippets.CreateEvent} hideCustom />
+
+<DemoCard centre title="Integration" of={SlideoutStories.Integration} snippets={slideoutSnippets.Integration} hideCustom />
+
+## When not to use
+
+| Need | Use | Not this |
+| --- | --- | --- |
+| A decision that blocks the work ("Delete this template?") | `baps-dialog` with `role="alertdialog"`, see Patterns › Delete confirmation | A slideout. A side panel suggests the decision can wait |
+| Section navigation that stays on screen | `baps-internal-navbar` | A slideout. It covers the page and is not part of the layout |
+| A short list of options next to a button | `baps-menu` or `baps-select` | A 400px panel and a full-page mask for five options |
+| A form with many steps or more than one screen of fields | A full page, or `baps-stepper` on a page | A slideout that scrolls three screens deep |
+
+## Accessibility
+
+- Focus moves into the panel on open (the close button), stays there while it is open, and Escape closes it. All of this comes from `baps-drawer`.
+- Every field has a visible `<label for>` (React: `htmlFor`). Selects with a visible label use `ariaLabelledBy` (Angular `inputId` + `<label for>`).
+- The notification-settings grid is a real `<table>` with row and column headers, and every checkbox has its own name ("Seva reminders by email"), because the column header alone is not announced as the checkbox's name.
+- Radio card groups (payment method, plan) sit in `role="radiogroup"` with a name. The cards share a native `name`, so arrow keys move between them.
+- Search inputs without a visible label carry `aria-label`.
+- Calendar event icons are labelled ("Date", "Time", "Venue") because they act as the term in the `<dl>`.
+
+<PageNav />

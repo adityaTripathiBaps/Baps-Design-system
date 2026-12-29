@@ -12,6 +12,26 @@ import { BapsTag } from '../components/tag/tag.component';
 import { BapsAvatar } from '../components/avatar/avatar.component';
 import { BapsTable } from '../components/table/table.component';
 import { BapsProgressBar } from '../components/progress-bar/progress-bar.component';
+import { BapsAvatarLabelGroup } from '../components/avatar-label-group/avatar-label-group.component';
+import { BapsActivityGauge } from '../components/activity-gauge/activity-gauge.component';
+import { BapsBarChart } from '../components/bar-chart/bar-chart.component';
+import { BapsCreditCard } from '../components/credit-card/credit-card.component';
+import { BapsPieChart } from '../components/pie-chart/pie-chart.component';
+import { BapsRadarChart } from '../components/radar-chart/radar-chart.component';
+import { BapsCardHeader } from '../components/card-header/card-header.component';
+import { BapsIcon } from '../components/icon/icon.component';
+import { BapsIconField } from '../components/form-field/icon-field.component';
+import { BapsInputIcon } from '../components/form-field/input-icon.component';
+import { BapsInternalNavbar } from '../components/internal-navbar/internal-navbar.component';
+import { BapsLineChart } from '../components/line-chart/line-chart.component';
+import { BapsMetric } from '../components/metric/metric.component';
+import { BapsNavbar } from '../components/navbar/navbar.component';
+import { BapsPageHeader } from '../components/page-header/page-header.component';
+import { BapsSidebarCard } from '../components/sidebar-card/sidebar-card.component';
+import { BapsTableCard } from '../components/table/table-card.component';
+import { BapsUtilityButton } from '../components/utility-button/utility-button.component';
+import { NAV_ARG_TYPES, shell, shellProps, type AppPageNav } from './app-page-shell';
+import { DASHBOARD_DATA, DASHBOARD_TEMPLATES } from './dashboard.snippets';
 
 /**
  * Dashboard — a whole overview screen from kit parts: stat cards, a period
@@ -40,6 +60,24 @@ const meta: Meta = {
         BapsAvatar,
         BapsTable,
         BapsProgressBar,
+        BapsAvatarLabelGroup,
+        BapsActivityGauge,
+        BapsBarChart,
+        BapsCreditCard,
+        BapsPieChart,
+        BapsRadarChart,
+        BapsCardHeader,
+        BapsIcon,
+        BapsIconField,
+        BapsInputIcon,
+        BapsInternalNavbar,
+        BapsLineChart,
+        BapsMetric,
+        BapsNavbar,
+        BapsPageHeader,
+        BapsSidebarCard,
+        BapsTableCard,
+        BapsUtilityButton,
       ],
     }),
   ],
@@ -290,3 +328,58 @@ export const Default: Story = {
     };
   },
 };
+
+/* ══════════════════════════════════════════════════════════════════════
+   Untitled UI application page examples, Dashboards 01 and 02. Each story
+   is one page; the nav control switches the 01 frame (sidebar) and the 02
+   frame (header navigation). Templates and data live in
+   dashboard.snippets.ts so the Show code tabs are the same markup.
+   ══════════════════════════════════════════════════════════════════════ */
+
+type PageArgs = { nav: AppPageNav };
+type PageStory = StoryObj<PageArgs>;
+
+const page = (key: string, active = 'Dashboard'): PageStory => ({
+  args: { nav: 'sidebar' },
+  argTypes: NAV_ARG_TYPES,
+  render: (args) => ({
+    props: { ...shellProps(args.nav, active), ...DASHBOARD_DATA[key] },
+    template: shell(DASHBOARD_TEMPLATES[key]),
+  }),
+});
+
+/** Untitled Dashboard 01, 04 and 05 (analytics): greeting header, period switch, area chart, chart metrics and a table card. */
+export const Analytics: PageStory = page('Analytics');
+
+/** Untitled Dashboard 02 and 17 (site traffic, website analytics): simple metrics, a two-series line chart, a traffic-source donut and top pages. */
+export const SiteTraffic: PageStory = page('SiteTraffic');
+
+/** Untitled Dashboard 03 (ecommerce), as the mandir bookstall: icon metrics, stacked sales bars, recent orders and a category donut. */
+export const Ecommerce: PageStory = page('Ecommerce');
+
+/** Untitled Dashboard 06 and 07 (customer), as members: icon metrics, new members with avatar label groups, an engagement activity gauge. */
+export const Customers: PageStory = page('Customers', 'Members');
+
+/** Untitled Dashboard 08 (organization overview), as the mandir network: metrics, members by region as horizontal bars, a featured sidebar card and centres. */
+export const Organisation: PageStory = page('Organisation');
+
+/** Untitled Dashboard 09 (vendor), as suppliers: icon metrics and a supplier table card with on-time progress bars. */
+export const Vendors: PageStory = page('Vendors');
+
+/** Untitled Dashboard 10 and 11 (sales overview, sales), as donation campaigns: period switch, sparkline metrics, stacked bars by channel and campaign goals. */
+export const Sales: PageStory = page('Sales', 'Donations');
+
+/** Untitled Dashboard 12, 13 and 16 (financial, banking, fintech), as mandir funds: balance with an area chart, a seva card and transactions. */
+export const Finance: PageStory = page('Finance', 'Donations');
+
+/** Untitled Dashboard 14 and 15 (cards), as seva team cards: three card faces, card transactions and spending by team. */
+export const Cards: PageStory = page('Cards', 'Donations');
+
+/** Untitled Dashboard 18 (analytics overview), as seva: line metrics, a radar of seva hours by area, and goals as an activity gauge. */
+export const AnalyticsOverview: PageStory = page('AnalyticsOverview', 'Seva');
+
+/** Untitled Dashboard 19 (user stats profile), as one volunteer: avatar page header, icon metrics, hours by month and yearly goals. */
+export const UserStats: PageStory = page('UserStats', 'Members');
+
+/** The frame alone, for the "App frame" block on the docs page. A docs page that renders one story twice leaves the second copy without props, so the block gets its own story. */
+export const AppFrame: PageStory = { ...page('Analytics'), name: 'App frame' };

@@ -24,7 +24,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         class="baps-video-player__big-play"
         aria-label="Play Sign-up walkthrough"
       >
-        <baps-icon style="--baps-icon-size: 24px">
+        <baps-icon style="--baps-icon-size: 20px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -47,7 +47,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
     </div>
     <div class="baps-video-player__controls">
       <button type="button" class="baps-video-player__button" aria-label="Play">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -80,7 +80,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         value="0"
       />
       <button type="button" class="baps-video-player__button" aria-label="Mute">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -99,7 +99,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         </baps-icon>
       </button>
       <button type="button" class="baps-video-player__button" aria-label="Full screen">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -144,7 +144,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         class="baps-video-player__big-play"
         aria-label="Play Sign-up walkthrough"
       >
-        <baps-icon style="--baps-icon-size: 24px">
+        <baps-icon style="--baps-icon-size: 20px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -167,7 +167,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
     </div>
     <div class="baps-video-player__controls">
       <button type="button" class="baps-video-player__button" aria-label="Play">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -200,7 +200,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         value="0"
       />
       <button type="button" class="baps-video-player__button" aria-label="Mute">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -237,7 +237,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         1x
       </button>
       <button type="button" class="baps-video-player__button" aria-label="Full screen">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -307,7 +307,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
     </div>
     <div class="baps-video-player__controls">
       <button type="button" class="baps-video-player__button" aria-label="Play">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -329,7 +329,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
       </button>
       <span class="baps-video-player__spacer"></span>
       <button type="button" class="baps-video-player__button" aria-label="Mute">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -348,7 +348,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         </baps-icon>
       </button>
       <button type="button" class="baps-video-player__button" aria-label="Full screen">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -393,7 +393,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         class="baps-video-player__big-play"
         aria-label="Play Sign-up walkthrough"
       >
-        <baps-icon style="--baps-icon-size: 24px">
+        <baps-icon style="--baps-icon-size: 20px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -416,7 +416,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
     </div>
     <div class="baps-video-player__controls">
       <button type="button" class="baps-video-player__button" aria-label="Play">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -449,7 +449,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         value="0"
       />
       <button type="button" class="baps-video-player__button" aria-label="Mute">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -468,7 +468,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         </baps-icon>
       </button>
       <button type="button" class="baps-video-player__button" aria-label="Full screen">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -513,7 +513,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         class="baps-video-player__big-play"
         aria-label="Play Sign-up walkthrough"
       >
-        <baps-icon style="--baps-icon-size: 24px">
+        <baps-icon style="--baps-icon-size: 20px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -536,7 +536,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
     </div>
     <div class="baps-video-player__controls">
       <button type="button" class="baps-video-player__button" aria-label="Play">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -569,7 +569,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         value="0"
       />
       <button type="button" class="baps-video-player__button" aria-label="Mute">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -606,7 +606,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         1x
       </button>
       <button type="button" class="baps-video-player__button" aria-label="Full screen">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -651,7 +651,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         class="baps-video-player__big-play"
         aria-label="Play Sign-up walkthrough"
       >
-        <baps-icon style="--baps-icon-size: 24px">
+        <baps-icon style="--baps-icon-size: 20px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -674,7 +674,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
     </div>
     <div class="baps-video-player__controls">
       <button type="button" class="baps-video-player__button" aria-label="Play">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -707,7 +707,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         value="0"
       />
       <button type="button" class="baps-video-player__button" aria-label="Mute">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -726,7 +726,7 @@ export const videoPlayerCustomSnippets: Record<string, string> = {
         </baps-icon>
       </button>
       <button type="button" class="baps-video-player__button" aria-label="Full screen">
-        <baps-icon style="--baps-icon-size: 20px">
+        <baps-icon style="--baps-icon-size: 16px">
           <span class="baps-icon__glyph" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"

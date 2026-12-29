@@ -162,6 +162,7 @@ const STATUS_LABEL: Record<BapsChatMessageStatus, string> = { sending: 'Sending'
                 <baps-avatar
                   aria-hidden="true"
                   shape="circle"
+                  size="s"
                   [label]="row.message.author.avatar ? undefined : row.initials"
                   [image]="row.message.author.avatar"
                   [statusDot]="row.message.author.status ?? false"
@@ -288,6 +289,7 @@ const STATUS_LABEL: Record<BapsChatMessageStatus, string> = { sending: 'Sending'
           <baps-avatar
             aria-hidden="true"
             shape="circle"
+            size="s"
             [label]="typing.avatar ? undefined : initials(typing.name)"
             [image]="typing.avatar"
             [brand]="brand"

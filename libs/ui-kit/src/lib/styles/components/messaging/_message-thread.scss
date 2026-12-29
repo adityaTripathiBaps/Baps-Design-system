@@ -1,14 +1,14 @@
 /* baps-message-thread — a conversation.
  *
  * Untitled UI "Messaging" geometry (untitledui.com/react/components/messaging):
- *   Message row: avatar column 40px (BAPS avatar m is 36px; avatar sizes are
- *   fixed), 12px gap. Groups 16px apart, messages in a group 4px apart.
- *   Meta: name 14px medium, time 12px regular, 8px gap, 6px above the bubble.
- *   Bubble: 10px 14px, 8px radius, squared top corner on the author's side,
+ *   Message row: 32px avatar (BAPS avatar s), 12px gap. Groups 16px apart,
+ *   messages in a group 4px apart.
+ *   Meta: name 14/20 medium, time 12/18 regular, 8px gap, 6px above the bubble.
+ *   Bubble: 8px 12px (re-measured 2026-12-29), 8px radius, squared top corner on the author's side,
  *   16px / 24px text, max 480px. Incoming: subtle fill, 1px ring. Outgoing:
  *   brand fill, inverse ink, right aligned, no avatar.
- *   Reply: 2px brand bar, 8px 12px, 14px text. Reactions: 4px gap, pills
- *   2px 8px, 1px ring, 14px. File: 40px file icon, 14px name, 12px size,
+ *   Reply: 2px brand bar, 8px 12px, 14px text. Reactions: 4px gap, 24px
+ *   pills 2px 8px, 1px ring, 14/20. File: 40px file icon, 14px name, 12px size,
  *   12px gap, 10px 14px frame. Image: max 320px wide, 8px radius. Voice:
  *   32px round play button, 2px bars 2px apart up to 32px tall. Link
  *   preview: 8px radius frame, 160px image, 12px 14px text. Divider: 14px
@@ -23,7 +23,7 @@
  * them still. No other animation.
  *
  * No token: 480px bubble width (space-16 x7.5), 320px image (space-16 x5),
- * 160px preview image (space-16 x2.5), 40px avatar column (space-10).
+ * 160px preview image (space-16 x2.5).
  */
 @use '../avatar/avatar';
 @use '../icon/icon';
@@ -141,7 +141,7 @@ baps-message-thread .baps-message-thread__avatar {
   display: flex;
   flex: none;
   justify-content: center;
-  width: var(--space-10, 2.5rem);
+  width: var(--space-8, 2rem);
 }
 
 baps-message-thread .baps-message-thread__body {
@@ -167,16 +167,18 @@ baps-message-thread .baps-message-thread__name {
   color: var(--baps-chat-text-2);
   font-size: var(--font-size-sm, 0.875rem);
   font-weight: var(--font-weight-medium, 500);
+  line-height: var(--space-5, 1.25rem);
 }
 
 baps-message-thread .baps-message-thread__time {
   color: var(--baps-chat-muted);
   font-size: var(--font-size-xs, 0.75rem);
+  line-height: var(--font-line-height-normal, 1.5);
 }
 
 baps-message-thread .baps-message-thread__bubble {
   margin: 0;
-  padding: var(--space-2-5, 0.625rem) var(--space-3-5, 0.875rem);
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
   border-radius: 0 var(--baps-chat-radius) var(--baps-chat-radius);
   background: var(--baps-chat-subtle);
   box-shadow: inset 0 0 0 1px var(--baps-chat-line);
@@ -404,6 +406,7 @@ baps-message-thread .baps-message-thread__reaction {
   font: inherit;
   font-size: var(--font-size-sm, 0.875rem);
   font-weight: var(--font-weight-medium, 500);
+  line-height: var(--space-5, 1.25rem);
   cursor: pointer;
 }
 

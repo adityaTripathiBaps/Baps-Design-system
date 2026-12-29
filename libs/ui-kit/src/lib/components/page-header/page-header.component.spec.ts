@@ -46,7 +46,7 @@ describe('BapsPageHeader', () => {
     expect(host.querySelector('.baps-page-header__end button')?.textContent).toBe('Add volunteer');
   });
 
-  it('banner adds the band and a profile-md avatar; centered sets its class', () => {
+  it('banner adds the band and a profile-lg avatar; centered sets its class', () => {
     const { fixture, host } = setup();
     fixture.componentInstance.banner.set(true);
     fixture.componentInstance.centered.set(true);
@@ -57,7 +57,7 @@ describe('BapsPageHeader', () => {
     expect(host.classList).toContain('baps-page-header--centered');
     const avatar = host.querySelector('baps-avatar');
     expect(avatar).not.toBeNull();
-    expect(avatar?.classList).toContain('baps-avatar-profile-md');
+    expect(avatar?.classList).toContain('baps-avatar-profile-lg');
     expect(avatar?.classList).toContain('baps-page-header__avatar');
   });
 });

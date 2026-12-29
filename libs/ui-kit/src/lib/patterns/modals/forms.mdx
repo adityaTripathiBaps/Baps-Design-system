@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as Stories from './forms.stories';
+import { formsModalSnippets } from './modals.snippets';
+
+<Meta of={Stories} />
+
+<PageHeader title="Form modals">
+Longer forms that still belong in a modal: uploads, profiles, a new campaign, a text editor and a new message.
+</PageHeader>
+
+## How these are built
+
+Every template is `baps-dialog` with `styleClass="baps-modal-panel"` and a `baps-modal-header` in its `dialog-title` slot. The header names the dialog; the panel class moves the shell onto Untitled's 24px frame. Size follows Untitled UI. Colour, radius and shadow follow the brand toolbar, so nothing here pins a brand. See **Components → Modal header** for the classes.
+
+Click a button to open its modal. Each story opens on its own page and starts closed here, so the masks do not stack.
+
+- Cancel comes first and dismisses. Escape closes. The mask does not, so a stray click cannot resolve a decision.
+- Destructive templates bind `[role]="'alertdialog'"` (React: `role="alertdialog"`) and give Cancel focus. A static `role` attribute in Angular also lands on the `baps-dialog` host, which has no name.
+- Every field has a visible label. Groups of radios or checkboxes are a `fieldset` with a legend.
+
+## Templates
+
+<DemoCard title="File upload" of={Stories.FileUpload} snippets={formsModalSnippets.FileUpload} hideCustom>
+
+Untitled "File upload": a drop zone, then each file with its progress.
+
+</DemoCard>
+
+<DemoCard title="Profile settings" of={Stories.ProfileSettings} snippets={formsModalSnippets.ProfileSettings} hideCustom>
+
+Untitled "Profile settings": photo, username with its address prefix, an introduction, terms, and "Copy link" opposite the buttons.
+
+</DemoCard>
+
+<DemoCard title="Form 01" of={Stories.Form01} snippets={formsModalSnippets.Form01} hideCustom>
+
+Untitled "Form 01" (add experience): a long two-column form that scrolls inside the panel, with "Save as draft" opposite the main action.
+
+</DemoCard>
+
+<DemoCard title="Form 02" of={Stories.Form02} snippets={formsModalSnippets.Form02} hideCustom>
+
+Untitled "Form 02" (add your company): a profile for a centre, with a logo and keywords.
+
+</DemoCard>
+
+<DemoCard title="New project" of={Stories.NewProject} snippets={formsModalSnippets.NewProject} hideCustom>
+
+Untitled "New project": an image, a name, a team picker and tags, with two secondary actions ("Save as draft", "Schedule") before the main one.
+
+</DemoCard>
+
+<DemoCard title="Text editor" of={Stories.TextEditor} snippets={formsModalSnippets.TextEditor} hideCustom>
+
+Untitled "Text editor": a rich-text field with the advanced toolbar, wide.
+
+</DemoCard>
+
+<DemoCard title="New message empty" of={Stories.NewMessageEmpty} snippets={formsModalSnippets.NewMessageEmpty} hideCustom>
+</DemoCard>
+
+<DemoCard title="New message filled" of={Stories.NewMessageFilled} snippets={formsModalSnippets.NewMessageFilled} hideCustom>
+</DemoCard>
+
+## Related
+
+- **Components → Dialog**: the shell, focus return and the defaults these keep
+- **Components → Modal header**: the header and the `baps-modal-panel` classes
+- **Patterns → Delete confirmation**: a destructive confirm that names what else it removes
+
+<PageNav />

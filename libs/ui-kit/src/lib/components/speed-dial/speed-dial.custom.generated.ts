@@ -47,7 +47,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_0"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -64,7 +63,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_1"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -81,7 +79,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_2"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -123,7 +120,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_0"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -140,7 +136,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_1"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -157,7 +152,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_2"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -174,7 +168,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_3"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -191,7 +184,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_4"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -245,7 +237,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_0"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -262,7 +253,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_1"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -279,7 +269,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_2"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -296,7 +285,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_3"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -313,7 +301,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_4"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -365,7 +352,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_0"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -382,7 +368,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_1"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -399,7 +384,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_2"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -416,7 +400,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_3"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -433,7 +416,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_4"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -485,7 +467,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_0"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -502,7 +483,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_1"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -519,7 +499,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_2"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -536,7 +515,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_3"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -553,7 +531,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_4"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -605,7 +582,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_0"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -622,7 +598,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_1"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -639,7 +614,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_2"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -656,7 +630,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_3"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -673,7 +646,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_4"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -727,7 +699,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_0"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -744,7 +715,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_1"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -761,7 +731,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_2"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -778,7 +747,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_3"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -795,7 +763,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_4"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -849,7 +816,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_0"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms; bottom: calc(0px + var(--item-diff-y, 0px))"
@@ -866,7 +832,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_1"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms; bottom: calc(56.5685424949238px + var(--item-diff-y, 0px))"
@@ -883,7 +848,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_2"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms; bottom: calc(80px + var(--item-diff-y, 0px))"
@@ -900,7 +864,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_3"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms; bottom: calc(56.568542494923804px + var(--item-diff-y, 0px))"
@@ -917,7 +880,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_4"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="
@@ -972,7 +934,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_0"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -989,7 +950,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_1"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -1006,7 +966,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_2"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -1023,7 +982,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_3"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -1040,7 +998,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_4"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -1092,7 +1049,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_0"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -1109,7 +1065,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_1"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -1126,7 +1081,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_2"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -1143,7 +1097,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_3"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -1160,7 +1113,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_4"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -1212,7 +1164,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_0"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms; right: calc(0px + var(--item-diff-y, 0px))"
@@ -1229,7 +1180,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_1"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms; right: calc(56.5685424949238px + var(--item-diff-y, 0px))"
@@ -1246,7 +1196,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_2"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms; right: calc(80px + var(--item-diff-y, 0px))"
@@ -1263,7 +1212,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_3"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms; right: calc(56.568542494923804px + var(--item-diff-y, 0px))"
@@ -1280,7 +1228,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_4"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="
@@ -1331,7 +1278,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_0"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="
@@ -1352,7 +1298,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_1"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="
@@ -1373,7 +1318,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_2"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="
@@ -1394,7 +1338,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_3"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="
@@ -1415,7 +1358,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_4"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="
@@ -1465,7 +1407,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_0"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms; bottom: calc(0px + var(--item-diff-y, 0px))"
@@ -1482,7 +1423,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_1"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms; bottom: calc(45.922011883810775px + var(--item-diff-y, 0px))"
@@ -1499,7 +1439,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_2"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms; bottom: calc(84.85281374238569px + var(--item-diff-y, 0px))"
@@ -1516,7 +1455,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_3"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms; bottom: calc(110.86554390135441px + var(--item-diff-y, 0px))"
@@ -1533,7 +1471,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-2_4"
         role="menuitem"
-        aria-controls="baps-id-2_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms; bottom: calc(120px + var(--item-diff-y, 0px))"
@@ -1579,7 +1516,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_0"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -1596,7 +1532,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_1"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -1613,7 +1548,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_2"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -1630,7 +1564,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_3"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -1647,7 +1580,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-3_4"
         role="menuitem"
-        aria-controls="baps-id-3_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -1693,7 +1625,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_0"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms; right: calc(0px + var(--item-diff-y, 0px))"
@@ -1710,7 +1641,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_1"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms; right: calc(45.922011883810775px + var(--item-diff-y, 0px))"
@@ -1727,7 +1657,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_2"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms; right: calc(84.85281374238569px + var(--item-diff-y, 0px))"
@@ -1744,7 +1673,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_3"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms; right: calc(110.86554390135441px + var(--item-diff-y, 0px))"
@@ -1761,7 +1689,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-4_4"
         role="menuitem"
-        aria-controls="baps-id-4_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms; right: calc(120px + var(--item-diff-y, 0px))"
@@ -1822,7 +1749,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_0"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -1839,7 +1765,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_1"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -1856,7 +1781,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_2"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -1873,7 +1797,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_3"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -1890,7 +1813,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_4"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -1951,7 +1873,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_0"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -1968,7 +1889,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_1"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -1985,7 +1905,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_2"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -2002,7 +1921,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_3"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -2019,7 +1937,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_4"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"
@@ -2055,7 +1972,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_0"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 120ms"
@@ -2068,7 +1984,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_1"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 90ms"
@@ -2081,7 +1996,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_2"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 60ms"
@@ -2094,7 +2008,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_3"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 30ms"
@@ -2107,7 +2020,6 @@ export const speedDialCustomSnippets: Record<string, string> = {
       <li
         id="baps-id-1_4"
         role="menuitem"
-        aria-controls="baps-id-1_item"
         data-p-active="false"
         class="p-speeddial-item"
         style="transition-delay: 0ms"

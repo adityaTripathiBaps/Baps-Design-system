@@ -1,0 +1,66 @@
+import { Meta } from '@storybook/blocks';
+import { DemoCard, PageHeader, PageNav } from '@baps/docs-blocks';
+import * as Stories from './authentication.stories';
+import { authenticationModalSnippets } from './modals.snippets';
+
+<Meta of={Stories} />
+
+<PageHeader title="Authentication modals">
+Log in, sign up, verify an email or set up two-factor without leaving the page, and re-confirm a password before a sensitive change.
+</PageHeader>
+
+## How these are built
+
+Every template is `baps-dialog` with `styleClass="baps-modal-panel"` and a `baps-modal-header` in its `dialog-title` slot. The header names the dialog; the panel class moves the shell onto Untitled's 24px frame. Size follows Untitled UI. Colour, radius and shadow follow the brand toolbar, so nothing here pins a brand. See **Components → Modal header** for the classes.
+
+Click a button to open its modal. Each story opens on its own page and starts closed here, so the masks do not stack.
+
+- Cancel comes first and dismisses. Escape closes. The mask does not, so a stray click cannot resolve a decision.
+- Destructive templates bind `[role]="'alertdialog'"` (React: `role="alertdialog"`) and give Cancel focus. A static `role` attribute in Angular also lands on the `baps-dialog` host, which has no name.
+- Every field has a visible label. Groups of radios or checkboxes are a `fieldset` with a legend.
+
+## Templates
+
+<DemoCard title="Login" of={Stories.Login} snippets={authenticationModalSnippets.Login} hideCustom>
+
+Untitled "Login": email, password, remember me, a forgot link, then two stacked routes in.
+
+</DemoCard>
+
+<DemoCard title="Signup 01" of={Stories.Signup01} snippets={authenticationModalSnippets.Signup01} hideCustom>
+
+Untitled "Signup 01": name, email and password with its rule shown before it is broken.
+
+</DemoCard>
+
+<DemoCard title="Signup 02" of={Stories.Signup02} snippets={authenticationModalSnippets.Signup02} hideCustom>
+
+Untitled "Signup 02": one email field, then an "or" rule and three social routes.
+
+</DemoCard>
+
+<DemoCard title="Verification code" of={Stories.VerificationCode} snippets={authenticationModalSnippets.VerificationCode} hideCustom>
+
+Untitled "Verification code": a four-digit code sent to the address shown, with a resend link.
+
+</DemoCard>
+
+<DemoCard title="Two factor code" of={Stories.TwoFactorCode} snippets={authenticationModalSnippets.TwoFactorCode} hideCustom>
+
+Untitled "Two-factor code": scan a QR code with an authenticator app, then enter the six-digit code it shows, split three and three.
+
+</DemoCard>
+
+<DemoCard title="Password prompt" of={Stories.PasswordPrompt} snippets={authenticationModalSnippets.PasswordPrompt} hideCustom>
+
+Untitled "Password prompt": confirm who you are before a sensitive change.
+
+</DemoCard>
+
+## Related
+
+- **Components → Dialog**: the shell, focus return and the defaults these keep
+- **Components → Modal header**: the header and the `baps-modal-panel` classes
+- **Patterns → Delete confirmation**: a destructive confirm that names what else it removes
+
+<PageNav />

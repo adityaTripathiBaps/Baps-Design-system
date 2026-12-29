@@ -85,7 +85,7 @@ export class BapsPageHeader {
   @Input() avatarImage?: string;
   /** Avatar initials when there is no image, e.g. "NP". */
   @Input() avatarLabel?: string;
-  /** Leave unset: xl (60px), or profile-md (96px) on a banner. */
+  /** Leave unset: xl (60px), or profile-lg (160px) on a banner. */
   @Input() avatarSize?: BapsAvatarSize;
   /** Hairline under the header, 20px below the content. */
   @Input() divider = false;
@@ -94,6 +94,6 @@ export class BapsPageHeader {
   @Input() brand: BapsBrand = injectBapsBrand();
 
   get resolvedAvatarSize(): BapsAvatarSize {
-    return this.avatarSize ?? (this.banner ? 'profile-md' : 'xl');
+    return this.avatarSize ?? (this.banner ? 'profile-lg' : 'xl');
   }
 }

@@ -81,14 +81,14 @@ export function formatVideoTime(seconds: number): string {
             <img class="baps-video-player__thumbnail" [src]="thumbnail" alt="" />
           }
           <button type="button" class="baps-video-player__big-play" [attr.aria-label]="'Play ' + label" (click)="play()">
-            <baps-icon name="play" [size]="size === 'sm' ? 20 : 24" />
+            <baps-icon name="play" [size]="20" />
           </button>
         </div>
       }
 
       <div class="baps-video-player__controls">
         <button type="button" class="baps-video-player__button" [attr.aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()">
-          <baps-icon [name]="playing() ? 'pause' : 'play'" [size]="20" />
+          <baps-icon [name]="playing() ? 'pause' : 'play'" [size]="16" />
         </button>
 
         @if (size !== 'sm') {
@@ -110,7 +110,7 @@ export function formatVideoTime(seconds: number): string {
         }
 
         <button type="button" class="baps-video-player__button" [attr.aria-label]="muted() ? 'Unmute' : 'Mute'" (click)="toggleMute()">
-          <baps-icon [name]="muted() ? 'volume-cross' : 'volume-loud'" [size]="20" />
+          <baps-icon [name]="muted() ? 'volume-cross' : 'volume-loud'" [size]="16" />
         </button>
 
         @if (size === 'lg') {
@@ -142,7 +142,7 @@ export function formatVideoTime(seconds: number): string {
           [attr.aria-label]="fullscreen() ? 'Exit full screen' : 'Full screen'"
           (click)="toggleFullscreen()"
         >
-          <baps-icon [name]="fullscreen() ? 'quit-full-screen' : 'full-screen'" [size]="20" />
+          <baps-icon [name]="fullscreen() ? 'quit-full-screen' : 'full-screen'" [size]="16" />
         </button>
       </div>
     </div>

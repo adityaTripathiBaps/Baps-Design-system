@@ -1,12 +1,18 @@
 /* baps-pagination-bar — Untitled UI "Pagination" (zXcpCj6tGToI8RVYKsSZll,
- * frame 1115:68622), geometry from the nodes:
+ * frame 1115:68622), resized 2026-12-29 to the live React page
+ * (untitledui.com/react/components/pagination), which is 36px throughout:
  *
- *   page numbers   40 × 40, 8px radius (circle: round), 2px apart, 14/20 medium
+ *   page numbers   36 × 36, 8px radius (circle: round), 2px apart, 14/20 medium
  *   page           1px top rule, 20px above the row, gray-link Previous / Next
- *   page-minimal   same row with bordered Previous / Next (36px, 14px x-pad)
+ *   page-minimal   same row with bordered Previous / Next (36px, 12px x-pad,
+ *                  icon 6px from the label)
  *   card / card-*  12px top, 24px sides, 16px bottom
  *   card-minimal   "Page 1 of 10" 14/20 medium, buttons 12px apart
- *   button-group   40px segments split by 1px rules, ends 16px x-pad, 8px radius
+ *   button-group   36px segments split by 1px rules, 14/20 semibold, ends
+ *                  14px x-pad, 8px radius
+ *
+ * Sampark keeps the Figma geometry: 40px pages and segments, 14px button
+ * and 16px segment end padding, medium segment numbers.
  *
  * Colours are BAPS tokens only. The current page is the brand tint with the
  * brand's darker ink: the default primary ink on the tint is under 4.5:1 in
@@ -35,6 +41,11 @@ baps-pagination-bar {
   --pb-focus: var(--color-mybky-primary-default);
   --pb-shadow: var(--shadow-mybky-xs);
   --pb-radius: var(--radius-mybky-md);
+  --pb-size: var(--space-9);
+  --pb-button-pad: var(--space-3);
+  --pb-button-gap: var(--space-1-5);
+  --pb-segment-pad: var(--space-3-5);
+  --pb-segment-weight: var(--font-weight-semibold);
 
   display: block;
   container-type: inline-size;
@@ -58,6 +69,11 @@ baps-pagination-bar {
   --pb-focus: var(--color-sampark-primary-default);
   --pb-shadow: var(--shadow-sampark-xs);
   --pb-radius: var(--radius-sampark-md);
+  --pb-size: var(--space-10);
+  --pb-button-pad: var(--space-3-5);
+  --pb-button-gap: var(--space-2);
+  --pb-segment-pad: var(--space-4);
+  --pb-segment-weight: var(--font-weight-medium);
 }
 
 .baps-dark baps-pagination-bar {
@@ -143,8 +159,8 @@ baps-pagination-bar .baps-pagination-bar__page {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: var(--space-10);
-  height: var(--space-10);
+  width: var(--pb-size);
+  height: var(--pb-size);
   padding: 0;
   border: 0;
   border-radius: var(--pb-radius);
@@ -182,10 +198,10 @@ baps-pagination-bar .baps-pagination-bar__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--pb-button-gap);
   box-sizing: border-box;
   height: var(--space-9);
-  padding: var(--space-2) var(--space-3-5);
+  padding: var(--space-2) var(--pb-button-pad);
   border: 1px solid var(--pb-button-border);
   border-radius: var(--pb-radius);
   background: var(--pb-button-bg);
@@ -286,10 +302,10 @@ baps-pagination-bar .baps-pagination-bar__segment {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--pb-button-gap);
   box-sizing: border-box;
-  min-width: var(--space-10);
-  height: calc(var(--space-10) - 2px);
+  min-width: var(--pb-size);
+  height: calc(var(--pb-size) - 2px);
   padding: 0 var(--space-2);
   border: 0;
   border-inline-start: 1px solid var(--pb-button-border);
@@ -297,7 +313,7 @@ baps-pagination-bar .baps-pagination-bar__segment {
   background: var(--pb-button-bg);
   color: var(--pb-button-ink);
   font: inherit;
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--pb-segment-weight);
   cursor: pointer;
 }
 
@@ -306,7 +322,7 @@ baps-pagination-bar .baps-pagination-bar__segment:first-child {
 }
 
 baps-pagination-bar :is(.baps-pagination-bar__segment.baps-pagination-bar__prev, .baps-pagination-bar__segment.baps-pagination-bar__next) {
-  padding: 0 var(--space-4);
+  padding: 0 var(--pb-segment-pad);
   color: var(--pb-strong);
   font-weight: var(--font-weight-semibold);
 }

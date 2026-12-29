@@ -156,6 +156,7 @@ export * from './lib/components/utility-button/close-button.component';
 export * from './lib/components/page-header/page-header.component';
 export * from './lib/components/section-header/section-header.component';
 export * from './lib/components/section-footer/section-footer.component';
+export * from './lib/components/modal-header/modal-header.component';
 export * from './lib/components/card-header/card-header.component';
 export * from './lib/components/inline-cta/inline-cta.component';
 export * from './lib/components/empty-state/empty-state.component';

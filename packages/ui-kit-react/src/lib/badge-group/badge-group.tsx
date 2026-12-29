@@ -73,9 +73,13 @@ export function BapsBadgeGroup({
   const children =
     badgePosition === 'trailing'
       ? [
+          // Untitled modern trailing: the dot leads the pill, not the badge.
+          ...(theme === 'modern'
+            ? [<span key="dot" className="baps-badge-group__dot" aria-hidden="true" />]
+            : []),
           messageEl,
           <span key="badge" className="baps-badge-group__badge">
-            {badgeContent}
+            {badge}
             {arrow && (
               <BapsIcon className="baps-badge-group__arrow" name="arrow-right" size={12} />
             )}
