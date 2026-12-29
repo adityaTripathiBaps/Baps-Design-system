@@ -632,6 +632,8 @@ const preview: Preview = {
         method: 'alphabetical',
         order: [
           'Getting Started',
+          // Home first: it is the page Storybook opens on.
+          ['Home'],
           'Foundations',
           // Tokens before the things built from them, then roughly the order a
           // designer reads a system in. Labels only — the Colour/Typography

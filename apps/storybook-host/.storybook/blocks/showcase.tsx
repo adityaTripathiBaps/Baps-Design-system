@@ -284,7 +284,7 @@ const PreviewFrame = ({
    served at `/card-stills`), checked against the list main.ts read off disk
    so a missing one costs no 404. Without one, a plain plate: never the
    other brand's picture, which would misstate the component. */
-const CARD_STILLS = new Set(
+export const CARD_STILLS = new Set(
   (process.env['STORYBOOK_CARD_STILLS'] ?? '').split(',').filter(Boolean),
 );
 

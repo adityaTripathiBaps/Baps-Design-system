@@ -95,6 +95,9 @@ for (const brand of (process.env.BRANDS ?? 'mybky,sampark').split(',')) {
     let done = false;
     for (const s of group) {
       if (!(await show(page, s.id))) continue;
+      // Again per story: the preview decorator rewrites the mode classes from
+      // the globals on a story switch, which left 38 MyBKY stills light.
+      await page.evaluate(() => [document.documentElement, document.body].forEach((el) => { el.classList.add('baps-dark'); el.classList.remove('baps-light'); }));
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(350); // enter animations
       // Crop to what the story paints, not to #storybook-root: the root is a
