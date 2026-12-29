@@ -20,6 +20,13 @@ if [ "$rc" -ne 0 ]; then
   # With the grep block first, the cut landed before the summary and a failed
   # guard could not be named from the annotation.
   {
+    # Per-story verdicts first (check-interactions prints "<id>  FAIL: ..."):
+    # the summary below names only the guard, and the 4 KB cut fell before
+    # the story name on 624465e.
+    if grep -qE ' FAIL: | NO VERDICT| NO PLAY DETECTED' "$log"; then
+      echo '── failing stories ──'
+      grep -E ' FAIL: | NO VERDICT| NO PLAY DETECTED' "$log" | head -n 20
+    fi
     tail -n "${CI_RUN_TAIL:-60}" "$log"
     if [ -n "${CI_RUN_GREP:-}" ]; then
       echo '── matches ──'

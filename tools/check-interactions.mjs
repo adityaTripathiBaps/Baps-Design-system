@@ -1,5 +1,5 @@
-// Drive each interaction story in a real browser and read the Interactions
-// panel's verdict, rather than trusting that a play function "looks right".
+// Drive each interaction story in a real browser and read the preview's own
+// play verdict, rather than trusting that a play function "looks right".
 import { chromium } from '@playwright/test';
 
 // One env var for every guard, so tools/with-storybook.mjs can point the
@@ -70,6 +70,30 @@ for (const id of ids) {
   const context = await browser.newContext({
     viewport: { width: 1500, height: 900 },
   });
+  // Record the preview's own verdict as it happens. The preview emits each
+  // render phase and, when a play function throws, the error itself; the
+  // panel was only ever a rendering of these same events. Hooked before any
+  // page script runs, so no event is missed.
+  await context.addInitScript(() => {
+    const hook = () => {
+      const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+      if (!channel) {
+        setTimeout(hook, 5);
+        return;
+      }
+      window.__bapsPlay = { phases: [], error: null };
+      channel.on('storyRenderPhaseChanged', (e) => {
+        window.__bapsPlay.phases.push(e?.newPhase);
+      });
+      const keep = (e) => {
+        window.__bapsPlay.error ??= String(e?.message ?? e?.title ?? e);
+      };
+      channel.on('playFunctionThrewException', keep);
+      channel.on('storyThrewException', keep);
+      channel.on('storyErrored', keep);
+    };
+    hook();
+  });
   const page = await context.newPage();
   const runtimeErrors = [];
   page.on('console', (message) => {
@@ -81,90 +105,53 @@ for (const id of ids) {
     runtimeErrors.push(`pageerror: ${error.message}`);
   });
 
-  // Open the Interactions panel from the URL. Clicking its tab once the story
-  // had rendered moved focus out of the preview iframe while the play function
-  // was still running: typed text went nowhere, toHaveFocus failed and
-  // overlays closed on blur. chips-input, form-controls, input-number,
-  // input-otp and the drawer overlay story failed that way and passed in the
-  // bare iframe.
-  await page.goto(
-    `${BASE}/?path=/story/${id}&addonPanel=storybook/interactions/panel`,
-    { waitUntil: 'domcontentloaded' },
-  );
-
-  // The preview is an iframe; its render state is the thing that matters.
-  const preview = await page
-    .waitForSelector('#storybook-preview-iframe', { timeout: 30000 })
-    .then((h) => h.contentFrame())
-    .catch(() => null);
-  if (preview) {
-    try {
-      await waitForRender(preview);
-    } catch {
-      await context.close();
-      await browser.close();
-      results.push([id, 'FAIL: story never rendered']);
-      console.log(id.padEnd(52), 'FAIL: story never rendered');
-      continue;
-    }
+  // The bare preview, not the manager. Under the manager the play function
+  // shared the page with the Storybook UI, and focus sometimes left the
+  // story for <body> mid-play: a key went missing ("Angula"), toHaveFocus
+  // failed, an Enter committed nothing. chips-input, form-controls and
+  // input-otp failed that way in CI and in 1 of 3 local full runs, and
+  // never in the bare iframe. Reading the panel also reported the FIRST
+  // "expect" step it listed, usually a passing one, as the failure; the
+  // thrown error below is the real one.
+  await page.goto(`${BASE}/iframe.html?viewMode=story&id=${id}`, {
+    waitUntil: 'domcontentloaded',
+  });
+  try {
+    await waitForRender(page.mainFrame());
+  } catch {
+    await context.close();
+    await browser.close();
+    results.push([id, 'FAIL: story never rendered']);
+    console.log(id.padEnd(52), 'FAIL: story never rendered');
+    continue;
   }
 
-  // Fallback only, for a Storybook that ignores addonPanel: click the tab
-  // when the panel is not already showing the interactions verdict.
-  const panelText = await page
-    .locator('#storybook-panel-root')
-    .innerText({ timeout: 20000 })
-    .catch(() => '');
-  if (!/\b(PASS|FAIL|RUNS)\b|Write a play function/.test(panelText)) {
-    try {
-      await page
-        .getByRole('tab', { name: /Interactions/ })
-        .click({ timeout: 20000 });
-    } catch {
-      // The tab label carries a count, so fall back to a looser match.
-      await page
-        .locator('[role="tablist"] button', { hasText: 'Interactions' })
-        .first()
-        .click();
-    }
-  }
   let verdict = 'NO VERDICT';
   // 60 x 600ms = 36s. The portaled-overlay stories chain two waitFor windows of
   // 5-8s each, so a shorter poll reports "NO PLAY DETECTED" on a story that is
   // still legitimately running — a tool limitation that reads as a failure.
   for (let i = 0; i < 60; i++) {
-    const text = await page
-      .locator('#storybook-panel-root')
-      .innerText()
-      .catch(() => '');
-    if (/\bPASS\b/.test(text)) {
-      verdict = 'PASS';
-      break;
-    }
-    if (/\bFAIL\b/.test(text)) {
-      // Skip the panel's own chrome. "Scroll to error" and "Scroll to end"
-      // are BUTTON LABELS that match /Error/i, so the old pick reported
-      // `FAIL: Scroll to error` for every failure and told you nothing.
-      const chrome =
-        /^(Scroll to (error|end)|Interactions?\d*|Controls\d*|Actions|Accessibility|On this page|Visual tests|Design)$/i;
-      const line = text
+    const play = await page
+      .evaluate(() => window.__bapsPlay ?? null)
+      .catch(() => null);
+    const phases = play?.phases ?? [];
+    if (play?.error || phases.includes('errored') || phases.includes('aborted')) {
+      const first = (play?.error ?? 'play function errored')
         .split('\n')
         .map((l) => l.trim())
-        .find(
-          (l) =>
-            l &&
-            !chrome.test(l) &&
-            /Error|expect|Unable|received|toBe|toHave/i.test(l),
-        );
-      verdict = 'FAIL: ' + (line ?? 'see Interactions panel').slice(0, 140);
+        .filter(Boolean)
+        .slice(0, 2)
+        .join(' ');
+      verdict = 'FAIL: ' + first.slice(0, 140);
       break;
     }
-    if (/Write a play function/.test(text)) {
-      verdict = 'NO PLAY DETECTED';
+    if (phases.includes('finished') || phases.includes('completed')) {
+      verdict = phases.includes('playing') ? 'PASS' : 'NO PLAY DETECTED';
+      break;
     }
     await page.waitForTimeout(600);
   }
-  // The panel is authoritative for the play's own outcome. Console errors are
+  // The play's own outcome is authoritative. Console errors are
   // here to add the one class it cannot see: a listener that throws without
   // failing any assertion, which is how `ctx.onClick is not a function` sat in
   // three stories the panel called PASS.
