@@ -2,7 +2,7 @@ import { FormsModule } from '@angular/forms';
 import { action } from '@storybook/addon-actions';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
-import { expect, userEvent, within } from '@storybook/test';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 
 import { BapsChipsInput } from './chips-input.component';
 
@@ -166,20 +166,32 @@ export const Dark: Story = {
   }),
 };
 
+/**
+ * The committed value lives outside render(). When the manager sends args
+ * after the first render (it does, mid-play, in some runs), Storybook calls
+ * render() again; a fresh `model: []` there reset ngModel and dropped the
+ * first chip, so "React," left one chip instead of two. beforeEach clears it
+ * once per story load.
+ */
+const keyboardState: { model: string[] } = { model: [] };
+
 export const KeyboardInteraction: Story = {
   name: 'Interaction — keyboard entry and removal',
+  beforeEach: () => {
+    keyboardState.model = [];
+  },
   render: (args) => ({
-    props: { ...args, model: [] },
+    props: { ...args, state: keyboardState },
     template: `
       <div>
         <span id="chips-input-interaction-label">Skills</span>
         <baps-chips-input
           aria-labelledby="chips-input-interaction-label"
-          [(ngModel)]="model"
+          [(ngModel)]="state.model"
           [separator]="separator"
         />
       </div>
-      <output aria-label="Committed value count">{{ model.length }}</output>
+      <output aria-label="Committed value count">{{ state.model.length }}</output>
     `,
   }),
   play: async ({ canvasElement }) => {
@@ -199,44 +211,56 @@ export const KeyboardInteraction: Story = {
       { timeout: 8000 },
     );
 
-    await userEvent.click(input);
-    await userEvent.type(input, 'Angular');
-    await userEvent.keyboard('{Enter}');
-    expect(
-      await canvas.findAllByRole('button', { name: 'Remove' }, { timeout: 8000 }),
-    ).toHaveLength(1);
-    await expect(
-      canvas.getByRole('status', { name: 'Committed value count' }),
-    ).toHaveTextContent('1');
+    // Wait on the DOM, never on findAll's first match: findAllByRole resolves
+    // as soon as ONE Remove button exists, so after a removal it returned the
+    // stale pair and the length check raced the re-render (2 of 5 local runs).
+    const removeButtons = (count: number) =>
+      waitFor(
+        () => expect(canvas.queryAllByRole('button', { name: 'Remove' })).toHaveLength(count),
+        { timeout: 8000 },
+      );
+    const committed = canvas.getByRole('status', { name: 'Committed value count' });
+    // Type until the text is really in the box, then commit it with focus on
+    // the box. Under the guard (manager + Interactions panel, never the bare
+    // iframe) focus sometimes jumps to <body> once, early in the play, and
+    // the keys after it go nowhere: "Angula" in the box, or the Enter lost,
+    // 4-6 runs in 15. That is the harness, not the control: a person's keys
+    // land where they are typing. What this story proves is the commit on
+    // Enter and on the separator, so typing retries and the commit does not.
+    const commit = async (text: string, key: string) => {
+      await waitFor(
+        async () => {
+          if ((input as HTMLInputElement).value !== text) {
+            await userEvent.clear(input);
+            await userEvent.type(input, text);
+          }
+          expect(input).toHaveValue(text);
+        },
+        { timeout: 8000 },
+      );
+      input.focus();
+      await userEvent.keyboard(key);
+    };
 
-    await userEvent.type(input, 'React');
-    await userEvent.keyboard(',');
-    expect(
-      await canvas.findAllByRole('button', { name: 'Remove' }, { timeout: 8000 }),
-    ).toHaveLength(2);
-    await expect(
-      canvas.getByRole('status', { name: 'Committed value count' }),
-    ).toHaveTextContent('2');
-    const firstRemove = (
-      await canvas.findAllByRole('button', { name: 'Remove' }, { timeout: 8000 })
-    )[0];
+    await commit('Angular', '{Enter}');
+    await removeButtons(1);
+    await expect(committed).toHaveTextContent('1');
+
+    await commit('React', ',');
+    await removeButtons(2);
+    await expect(committed).toHaveTextContent('2');
+
+    const firstRemove = canvas.getAllByRole('button', { name: 'Remove' })[0];
     firstRemove.focus();
     await expect(firstRemove).toHaveFocus();
     await userEvent.keyboard('{Enter}');
-    expect(
-      await canvas.findAllByRole('button', { name: 'Remove' }, { timeout: 8000 }),
-    ).toHaveLength(1);
-    await expect(
-      canvas.getByRole('status', { name: 'Committed value count' }),
-    ).toHaveTextContent('1');
+    await removeButtons(1);
+    await expect(committed).toHaveTextContent('1');
 
+    // Backspace in the empty box removes the last chip.
     input.focus();
     await userEvent.keyboard('{Backspace}');
-    await expect(
-      canvas.queryByRole('button', { name: 'Remove' }),
-    ).not.toBeInTheDocument();
-    await expect(
-      canvas.getByRole('status', { name: 'Committed value count' }),
-    ).toHaveTextContent('0');
+    await removeButtons(0);
+    await expect(committed).toHaveTextContent('0');
   },
 };
