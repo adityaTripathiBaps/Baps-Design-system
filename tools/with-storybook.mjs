@@ -183,6 +183,7 @@ async function panelSampleIds() {
 const results = [];
 for (const name of guards) {
   console.log(`\n── ${name} ───────────────────────────────────────────`);
+  const started = Date.now();
 
   let extraArgs = [];
 
@@ -199,13 +200,14 @@ for (const name of guards) {
         `no stories found for ${name} in the Storybook index — refusing to\n` +
           'report a pass on an empty run.',
       );
-      results.push([name, 1]);
+      results.push([name, 1, Date.now() - started]);
       continue;
     }
     console.log(`driving ${extraArgs.length} stories`);
   }
 
-  results.push([name, await run('node', [`tools/${name}.mjs`, ...extraArgs])]);
+  const code = await run('node', [`tools/${name}.mjs`, ...extraArgs]);
+  results.push([name, code, Date.now() - started]);
 }
 
 // Only tear down a server this script started. A developer's own one is
@@ -213,8 +215,10 @@ for (const name of guards) {
 if (server && !keep) server.kill();
 
 console.log('\n── summary ─────────────────────────────────────────');
-for (const [name, code] of results) {
-  console.log(`${code === 0 ? 'ok  ' : 'FAIL'}  ${name}`);
+// Seconds per guard, so the CI shards can be balanced on measured time.
+for (const [name, code, ms] of results) {
+  const secs = `${Math.round(ms / 1000)}s`.padStart(6);
+  console.log(`${code === 0 ? 'ok  ' : 'FAIL'}  ${secs}  ${name}`);
 }
 
 const failed = results.filter(([, code]) => code !== 0);

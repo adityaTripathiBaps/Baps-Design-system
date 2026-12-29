@@ -123,19 +123,20 @@ const docs = Object.values(index.entries)
   .map((e) => e.id);
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 1200 } });
-page.setDefaultNavigationTimeout(120000);
 
 let checked = 0;
 const leaks = [];
 const errors = [];
+// One line per page, printed in index order once every worker is done, so
+// the log reads the same however the pages were scheduled.
+const lines = new Map();
 
-for (const id of docs) {
+const checkPage = async (page, id) => {
   try {
     const my = await probe(page, id, 'mybky');
     const sa = await probe(page, id, 'sampark');
     checked++;
-    if (ALLOWED_BOTH.has(id)) continue;
+    if (ALLOWED_BOTH.has(id)) return;
     const issues = [];
     if (my.sampark.length) issues.push(`MyBKY view paints Sampark [${my.sampark.join('; ')}]`);
     if (sa.mybky.length) issues.push(`Sampark view paints MyBKY [${sa.mybky.join('; ')}]`);
@@ -143,13 +144,29 @@ for (const id of docs) {
     if (sa.textMybky.length) issues.push(`Sampark view text: ${sa.textMybky.join(', ')}`);
     if (issues.length) {
       leaks.push(id);
-      console.log(`LEAK  ${id}\n        ${issues.join('\n        ')}`);
+      lines.set(id, `LEAK  ${id}\n        ${issues.join('\n        ')}`);
     }
   } catch (e) {
     errors.push(id);
-    console.log(`ERR   ${id} :: ${String(e).split('\n')[0].slice(0, 120)}`);
+    lines.set(id, `ERR   ${id} :: ${String(e).split('\n')[0].slice(0, 120)}`);
   }
-}
+};
+
+// Pages in parallel, one browser. Each page is its own document, so the
+// probes cannot see each other; sequential, this guard was 30 of the 57
+// minutes of storybook-host:guards. BRAND_SCOPE_WORKERS=1 restores the old
+// one-at-a-time run.
+const WORKERS = Math.max(1, Number(process.env.BRAND_SCOPE_WORKERS ?? 4));
+const queue = [...docs];
+await Promise.all(
+  Array.from({ length: Math.min(WORKERS, queue.length) }, async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 1200 } });
+    page.setDefaultNavigationTimeout(120000);
+    for (let id = queue.shift(); id; id = queue.shift()) await checkPage(page, id);
+    await page.close();
+  }),
+);
+for (const id of docs) if (lines.has(id)) console.log(lines.get(id));
 
 await browser.close();
 
