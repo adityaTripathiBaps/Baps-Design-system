@@ -15,12 +15,16 @@ log=$(mktemp)
 "$@" 2>&1 | tee "$log"
 rc=$?
 if [ "$rc" -ne 0 ]; then
+  # Tail FIRST: GitHub cuts an annotation at about 4 KB, and a long run's
+  # verdict (the guards summary, the failing test) is at the end of the log.
+  # With the grep block first, the cut landed before the summary and a failed
+  # guard could not be named from the annotation.
   {
-    if [ -n "${CI_RUN_GREP:-}" ]; then
-      grep -E -A "${CI_RUN_GREP_AFTER:-0}" "$CI_RUN_GREP" "$log" | head -n 400
-      echo '── tail ──'
-    fi
     tail -n "${CI_RUN_TAIL:-60}" "$log"
+    if [ -n "${CI_RUN_GREP:-}" ]; then
+      echo '── matches ──'
+      grep -E -A "${CI_RUN_GREP_AFTER:-0}" "$CI_RUN_GREP" "$log" | head -n 400
+    fi
   } > "$log.msg"
   msg=$(sed 's/\x1b\[[0-9;]*m//g' "$log.msg" | sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g')
   echo "::error title=$* (exit $rc)::$msg"
