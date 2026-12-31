@@ -19,7 +19,10 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     </p-message>
   `,
   encapsulation: ViewEncapsulation.None,
-  styleUrls: ['../../styles/components/form-field/_message-sampark.scss'],
+  styleUrls: [
+    '../../styles/components/form-field/_message.scss',
+    '../../styles/components/form-field/_message-sampark.scss',
+  ],
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
   },
