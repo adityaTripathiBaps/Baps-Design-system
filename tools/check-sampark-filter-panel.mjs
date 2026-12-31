@@ -37,12 +37,19 @@ const metrics = async (selector) =>
       };
     });
 
+// Measure only once the open/expand transitions have finished: read mid-way,
+// widths and paddings are in flight (main CI 973e200 failed this guard in 4s
+// on a run where the same SHA passed on its branch).
+const settled = () =>
+  page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'), null, { timeout: 30_000 });
+
 await page.goto(
   `${BASE}/iframe.html?id=components-drawer--filter-panel&viewMode=story&globals=designSystem:sampark`,
   { waitUntil: 'domcontentloaded' },
 );
 await page.getByRole('button', { name: 'Open filters' }).click();
 await page.locator('.p-drawer').waitFor({ state: 'visible', timeout: 60_000 });
+await settled();
 
 const panel = await metrics('.p-drawer');
 const header = await metrics('.p-drawer-header');
@@ -79,6 +86,7 @@ await page.goto(
   { waitUntil: 'domcontentloaded' },
 );
 await page.locator('.p-accordionheader').first().waitFor({ timeout: 60_000 });
+await settled();
 
 const accordionHeader = await metrics('.p-accordionheader');
 const count = await metrics('.baps-accordion-count');
