@@ -74,15 +74,13 @@ const meta: Meta<ButtonArgs> = {
     label: { control: 'text' },
     severity: {
       control: 'select',
+      // Only the severities with BAPS button tokens (see _button.scss Coverage).
+      // success / info / help / contrast fall back to PrimeNG's own colours.
       options: [
         'primary',
         'secondary',
-        'success',
-        'info',
         'warn',
-        'help',
         'danger',
-        'contrast',
         undefined,
       ],
     },
@@ -251,11 +249,11 @@ export const WithIcons: Story = {
       <div style="display:flex; flex-direction:column; gap: 16px;">
         <div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
           <baps-button label="Add filter" icon="add-to-filter" severity="primary" />
-          <baps-button label="Add to Filter" icon="add-to-filter" iconPos="right" severity="success" />
+          <baps-button label="Add to filter" icon="add-to-filter" iconPos="right" severity="secondary" [outlined]="true" />
           <baps-button label="Create" icon="plus" severity="primary" />
           <baps-button label="Search" icon="search-2" severity="secondary" />
           <baps-button label="Delete" icon="trash" severity="danger" />
-          <baps-button label="PrimeIcon" icon="pi pi-check" iconPos="right" severity="info" />
+          <baps-button label="PrimeIcon" icon="pi pi-check" iconPos="right" severity="secondary" />
         </div>
         <div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
           <baps-button label="Top icon" icon="settings" iconPos="top" severity="secondary" [outlined]="true" />
@@ -284,7 +282,7 @@ export const IconOnly: Story = {
           <baps-button icon="plus" ariaLabel="Add" severity="primary" />
           <baps-button icon="edit" ariaLabel="Edit" severity="secondary" [outlined]="true" />
           <baps-button icon="trash" ariaLabel="Delete" severity="danger" [text]="true" />
-          <baps-button icon="search-2" ariaLabel="Search" severity="info" [rounded]="true" />
+          <baps-button icon="search-2" ariaLabel="Search" severity="secondary" [rounded]="true" />
           <baps-button icon="notification" ariaLabel="Notifications" severity="warn" [rounded]="true" [outlined]="true" />
         </div>
       </div>

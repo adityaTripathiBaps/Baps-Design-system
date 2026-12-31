@@ -205,11 +205,11 @@ export default function WithIcons() {
     primeng: `<!-- Angular resolves the glyph by name; iconPos moves it. -->
 <div style="display:flex; gap: 12px; flex-wrap: wrap; align-items: center;">
   <baps-button label="Add filter" icon="add-to-filter" severity="primary" />
-  <baps-button label="Add to Filter" icon="add-to-filter" iconPos="right" severity="success" />
+  <baps-button label="Add to filter" icon="add-to-filter" iconPos="right" severity="secondary" [outlined]="true" />
   <baps-button label="Create" icon="plus" severity="primary" />
   <baps-button label="Search" icon="search-2" severity="secondary" />
   <baps-button label="Delete" icon="trash" severity="danger" />
-  <baps-button label="PrimeIcon" icon="pi pi-check" iconPos="right" severity="info" />
+  <baps-button label="PrimeIcon" icon="pi pi-check" iconPos="right" severity="secondary" />
   <baps-button label="Top icon" icon="settings" iconPos="top" severity="secondary" [outlined]="true" />
   <baps-button label="Bottom icon" icon="download" iconPos="bottom" severity="secondary" [outlined]="true" />
 </div>`,
@@ -430,7 +430,7 @@ export default function IconOnly() {
     <baps-button icon="plus" ariaLabel="Add" severity="primary" />
     <baps-button icon="edit" ariaLabel="Edit" severity="secondary" [outlined]="true" />
     <baps-button icon="trash" ariaLabel="Delete" severity="danger" [text]="true" />
-    <baps-button icon="search-2" ariaLabel="Search" severity="info" [rounded]="true" />
+    <baps-button icon="search-2" ariaLabel="Search" severity="secondary" [rounded]="true" />
     <baps-button icon="notification" ariaLabel="Notifications" severity="warn" [rounded]="true" [outlined]="true" />
   </div>
 </div>`,
