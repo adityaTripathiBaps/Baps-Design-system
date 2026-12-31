@@ -141,12 +141,12 @@ export const Template: Story = {
     template: box(
       `<baps-speed-dial [model]="items" direction="up" [style]="{ position: 'absolute', left: 'calc(50% - 2rem)', bottom: 0 }">
         <ng-template pTemplate="button" let-toggleCallback="toggleCallback">
-          <button type="button" (click)="toggleCallback($event)" style="display:flex;flex-direction:column;align-items:center;gap:var(--space-1);padding:var(--space-2) var(--space-3);border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);background:var(--p-content-background);cursor:pointer">
+          <button type="button" (click)="toggleCallback($event)" style="display:flex;flex-direction:column;align-items:center;gap:var(--space-1);padding:var(--space-2) var(--space-3);border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);background:var(--p-content-background);cursor:pointer;font:inherit">
             <i class="pi pi-bolt"></i><span>Actions</span>
           </button>
         </ng-template>
         <ng-template pTemplate="item" let-item let-toggleCallback="toggleCallback">
-          <button type="button" (click)="toggleCallback($event, item)" style="display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);background:var(--p-content-background);cursor:pointer;white-space:nowrap">
+          <button type="button" (click)="toggleCallback($event, item)" style="display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border:1px solid var(--p-content-border-color);border-radius:var(--p-content-border-radius);background:var(--p-content-background);cursor:pointer;font:inherit;white-space:nowrap">
             <i [class]="item.icon"></i><span>{{ item.label }}</span>
           </button>
         </ng-template>

@@ -137,7 +137,7 @@ const menuItemMatrix = (brand: 'mybky' | 'sampark') => ({
   template: `
       <style>
         .mi-section { margin-bottom: 40px; }
-        .mi-heading { font: 600 13px/1.3 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+        .mi-heading { font-weight: 600; font-size: 13px; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase;
           opacity: .6; margin: 0 0 16px; }
       </style>
 

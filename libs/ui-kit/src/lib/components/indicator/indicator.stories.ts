@@ -93,7 +93,7 @@ export const StatusDot: StoryObj<BapsIndicator> = {
             @for (sz of sizes; track sz) {
               <baps-indicator [severity]="sev" [size]="sz"></baps-indicator>
             }
-            <span style="font:400 12px/1.3 Inter, sans-serif; color:#595656">{{ sev }}</span>
+            <span style="font-weight:400; font-size:12px; line-height:1.3; color:#595656">{{ sev }}</span>
           </div>
         }
       </div>
@@ -117,19 +117,19 @@ export const NotificationCounts: StoryObj<BapsIndicator> = {
           @for (sz of sizes; track sz) {
             <baps-indicator severity="error" [size]="sz"></baps-indicator>
           }
-          <span style="font:400 12px/1.3 Inter, sans-serif; color:#595656">Notification</span>
+          <span style="font-weight:400; font-size:12px; line-height:1.3; color:#595656">Notification</span>
         </div>
         <div style="display:flex; align-items:center; gap:1rem">
           @for (sz of sizes; track sz) {
             <baps-indicator severity="error" [size]="sz" [text]="true" ariaLabel="3 unread">3</baps-indicator>
           }
-          <span style="font:400 12px/1.3 Inter, sans-serif; color:#595656">Counts</span>
+          <span style="font-weight:400; font-size:12px; line-height:1.3; color:#595656">Counts</span>
         </div>
         <div style="display:flex; align-items:center; gap:1rem">
           @for (sz of sizes; track sz) {
             <baps-indicator [size]="sz" [text]="true" [disabled]="true">3</baps-indicator>
           }
-          <span style="font:400 12px/1.3 Inter, sans-serif; color:#595656">Disable</span>
+          <span style="font-weight:400; font-size:12px; line-height:1.3; color:#595656">Disable</span>
         </div>
       </div>
     `,
@@ -160,7 +160,7 @@ export const IconBadge: StoryObj<BapsIndicator> = {
                 </svg>
               </baps-indicator>
             }
-            <span style="font:400 12px/1.3 Inter, sans-serif; color:#595656">{{ sev }}</span>
+            <span style="font-weight:400; font-size:12px; line-height:1.3; color:#595656">{{ sev }}</span>
           </div>
         }
       </div>

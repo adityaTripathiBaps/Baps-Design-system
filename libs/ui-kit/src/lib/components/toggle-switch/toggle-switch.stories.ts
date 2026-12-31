@@ -84,16 +84,16 @@ export const States: Story = {
     props: { off: false, on: true, offDisabled: false, onDisabled: true },
     template: `
       <div style="display:flex; gap: 24px; align-items: center;">
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           Off<baps-toggleswitch [(ngModel)]="off" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           On<baps-toggleswitch [(ngModel)]="on" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           Off · disabled<baps-toggleswitch [(ngModel)]="offDisabled" [disabled]="true" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           On · disabled<baps-toggleswitch [(ngModel)]="onDisabled" [disabled]="true" />
         </label>
       </div>
@@ -111,16 +111,16 @@ export const Sizes: Story = {
     props: { a: true, b: true, c: true, d: true },
     template: `
       <div style="display:flex; gap: 24px; align-items: center;">
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           sm<baps-toggleswitch size="sm" [(ngModel)]="a" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           md<baps-toggleswitch [(ngModel)]="b" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           lg<baps-toggleswitch size="lg" [(ngModel)]="c" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           xl<baps-toggleswitch size="xl" [(ngModel)]="d" />
         </label>
       </div>
@@ -140,16 +140,16 @@ export const SamparkStates: Story = {
     props: { off: false, on: true, offDisabled: false, onDisabled: true },
     template: `
       <div style="display:flex; gap: 24px; align-items: center;">
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           Off<baps-toggleswitch brand="sampark" [(ngModel)]="off" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           On<baps-toggleswitch brand="sampark" [(ngModel)]="on" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           Off · disabled<baps-toggleswitch brand="sampark" [(ngModel)]="offDisabled" [disabled]="true" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           On · disabled<baps-toggleswitch brand="sampark" [(ngModel)]="onDisabled" [disabled]="true" />
         </label>
       </div>
@@ -168,16 +168,16 @@ export const SamparkSizes: Story = {
     props: { a: true, b: true, c: true, d: true },
     template: `
       <div style="display:flex; gap: 24px; align-items: center;">
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           xs<baps-toggleswitch brand="sampark" size="xs" [(ngModel)]="a" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           sm<baps-toggleswitch brand="sampark" size="sm" [(ngModel)]="b" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           md<baps-toggleswitch brand="sampark" [(ngModel)]="c" />
         </label>
-        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font: 12px/1 sans-serif;">
+        <label style="display:flex; flex-direction:column; gap:8px; align-items:center; font-size: 12px; line-height: 1;">
           lg<baps-toggleswitch brand="sampark" size="lg" [(ngModel)]="d" />
         </label>
       </div>

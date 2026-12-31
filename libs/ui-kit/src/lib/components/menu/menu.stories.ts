@@ -179,7 +179,7 @@ export const AvatarTrigger: Story = {
     template: `
       <div style="padding:var(--space-6)">
         <button type="button" aria-label="Open account menu" aria-haspopup="menu"
-                style="border:0; padding:0; background:none; border-radius:999px; cursor:pointer"
+                style="border:0; padding:0; background:none; border-radius:999px; cursor:pointer; font: inherit"
                 (click)="menu.toggle($event)">
           <baps-avatar label="NP" statusDot="online" />
         </button>

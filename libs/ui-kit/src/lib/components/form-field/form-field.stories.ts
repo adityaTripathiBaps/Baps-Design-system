@@ -189,7 +189,7 @@ export const Playground: Story = {
   render: (args) => ({
     props: { ...args, value: '' },
     template: `
-      <div style="display:flex; flex-direction:column; gap:6px; max-width:320px; font:14px/1.4 sans-serif;">
+      <div style="display:flex; flex-direction:column; gap:6px; max-width:320px; font-size:14px; line-height:1.4;">
         @if (showLabel) {
           <label for="pg" style="color:var(--label-color, #2b2f32); font-weight:500;">
             {{ label }}@if (mandatory) {<span style="color:var(--red-500, #e24c4c); margin-left:2px;">*</span>}

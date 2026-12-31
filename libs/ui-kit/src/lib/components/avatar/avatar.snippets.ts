@@ -1020,7 +1020,7 @@ export default function Example() {
   Focused: {
     primeng: `<!-- The ring appears only inside something focusable. -->
 <button type="button" aria-label="Open Nilesh Patel's profile"
-        style="border:0; padding:4px; background:none; border-radius:999px; cursor:pointer">
+        style="border:0; padding:4px; background:none; border-radius:999px; cursor:pointer; font: inherit">
   <baps-avatar label="NP" size="l" statusDot="online" />
 </button>`,
     ...avatarBoth(`    <button

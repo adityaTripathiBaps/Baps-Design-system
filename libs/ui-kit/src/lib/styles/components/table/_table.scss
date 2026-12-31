@@ -543,3 +543,9 @@ baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-
 baps-table:not(.baps-sampark):not(.baps-ds-sampark *) .p-datatable .p-datatable-tbody > tr > td.spm-level-4 {
   --baps-table-level: 4;
 }
+
+/* Paginator buttons are native <button>s and PrimeNG's theme gives them no
+   font, so they fell back to the browser's Arial in both brands. */
+.p-datatable .p-paginator button {
+  font-family: inherit;
+}

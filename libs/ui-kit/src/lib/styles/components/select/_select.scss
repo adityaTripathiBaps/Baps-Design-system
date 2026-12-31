@@ -1215,6 +1215,7 @@ p-datepicker.p-datepicker:has(.p-datepicker-panel-inline) {
 
 .p-datepicker-title .p-datepicker-select-month,
 .p-datepicker-title .p-datepicker-select-year {
+  font-family: inherit;
   font-size: 0.875rem !important;
   font-weight: 600 !important;
   color: var(--select-option-text) !important;

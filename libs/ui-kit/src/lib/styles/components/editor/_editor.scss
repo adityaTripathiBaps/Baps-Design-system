@@ -116,6 +116,12 @@ baps-editor .p-editor-content {
   background: transparent !important;
 }
 
+/* Quill's own sheet sets Helvetica on .ql-container; the content takes the
+   brand font like every other field. */
+baps-editor .p-editor-content.ql-container {
+  font-family: inherit;
+}
+
 baps-editor .p-editor-content .ql-editor {
   min-height: 4.9375rem; /* 79px: Figma's text frame, padding included (border-box); no token */
   padding: var(--space-2);

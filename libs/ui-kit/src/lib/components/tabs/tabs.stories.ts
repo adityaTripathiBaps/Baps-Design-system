@@ -171,7 +171,7 @@ export const Sizes: StoryObj<TabsArgs> = {
     template: ['small', 'medium', 'large']
       .map(
         (size) => `
-      <p style="font: 12px sans-serif; margin: 16px 0 4px;">size="${size}"</p>
+      <p style="font-size: 12px; margin: 16px 0 4px;">size="${size}"</p>
       <p-tabs bapsTabs [brand]="brand" size="${size}" value="0">
         <p-tablist>
           <p-tab value="0">Header I</p-tab>

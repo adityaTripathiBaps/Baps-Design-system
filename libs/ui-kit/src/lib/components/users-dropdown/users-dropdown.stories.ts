@@ -200,11 +200,11 @@ export const States: Story = {
     template: `
       <div style="display:flex; gap:24px; flex-wrap:wrap;">
         <div>
-          <div style="font:600 12px/1.3 Inter,sans-serif; text-transform:uppercase; letter-spacing:.06em; opacity:.6; margin-bottom:8px;">Selected</div>
+          <div style="font-weight:600; font-size:12px; line-height:1.3; text-transform:uppercase; letter-spacing:.06em; opacity:.6; margin-bottom:8px;">Selected</div>
           <baps-users-dropdown [users]="users" [value]="1"></baps-users-dropdown>
         </div>
         <div>
-          <div style="font:600 12px/1.3 Inter,sans-serif; text-transform:uppercase; letter-spacing:.06em; opacity:.6; margin-bottom:8px;">Disabled</div>
+          <div style="font-weight:600; font-size:12px; line-height:1.3; text-transform:uppercase; letter-spacing:.06em; opacity:.6; margin-bottom:8px;">Disabled</div>
           <baps-users-dropdown [users]="users" [value]="1" [disabled]="true"></baps-users-dropdown>
         </div>
       </div>
