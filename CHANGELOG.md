@@ -14,6 +14,7 @@ classification and deprecation policy.
 
 ### Fixed
 
+- **Progress bar value label contrast (visible style change, no API change).** With `showValue` the white label sat on the primary-default fill at 4.31:1 (MyBKY) and 3.7:1 (Sampark). A labelled bar now fills with primary-hover (MyBKY blue-700 5.40:1, Sampark primary-80 5.13:1); the thin unlabelled bar and severity fills are unchanged. Shared SCSS, so Angular and React match. The a11y gate ceilings now cover the parity pages: color-contrast 101 (4 more social-button brand fills in the login and sign-up patterns) and target-size 42 (the inline Sign up / Log in link in the card auth patterns, a false positive under WCAG 2.5.8).
 - **Accessibility: names and roles from the pre-production audit (both frameworks where the React port had the same markup).**
   - New `imageAlt` on `baps-avatar`; the image alt was always missing.
   - Tree: the mouse-only toggle and node checkbox are hidden from assistive tech, since the tree item already carries the label, `aria-expanded` and `aria-checked`. Listbox option checkboxes are hidden the same way.

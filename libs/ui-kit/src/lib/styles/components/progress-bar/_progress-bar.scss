@@ -121,6 +121,34 @@ baps-progressbar.baps-progressbar-has-value .p-progressbar {
   height: var(--progress-bar-sampark-labelled-height);
 }
 
+/* The value label is white on the fill: on primary-default it measured
+   4.31:1 (MyBKY) and 3.7:1 (Sampark), under 4.5:1 for the 10px text
+   (WCAG 1.4.3). A labelled bar fills with primary-hover instead (MyBKY
+   blue-700 5.40:1, Sampark primary-80 5.13:1, as the Sampark button ruling).
+   The thin unlabelled bar keeps primary-default; severity fills keep theirs. */
+baps-progressbar.baps-progressbar-has-value:not(
+    .baps-progressbar-success,
+    .baps-progressbar-info,
+    .baps-progressbar-warning,
+    .baps-progressbar-error
+  )
+  .p-progressbar-value {
+  background: var(--color-mybky-primary-hover, #4c6095);
+}
+
+:is(
+    baps-progressbar.baps-sampark,
+    .baps-ds-sampark baps-progressbar
+  ).baps-progressbar-has-value:not(
+    .baps-progressbar-success,
+    .baps-progressbar-info,
+    .baps-progressbar-warning,
+    .baps-progressbar-error
+  )
+  .p-progressbar-value {
+  background: var(--color-sampark-primary-hover, #b44141);
+}
+
 baps-progressbar .p-progressbar-indeterminate .p-progressbar-value::before,
 baps-progressbar .p-progressbar-indeterminate .p-progressbar-value::after {
   position: absolute;
