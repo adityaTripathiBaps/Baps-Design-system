@@ -128,10 +128,6 @@ const KNOWN = {
     max: 2,
     why: 'iftalabel with-select: the select combobox is named by the floating label element, which axe does not follow. Not yet triaged',
   },
-  label: {
-    max: 2,
-    why: 'menu-item sampark-slots: baps-toggleswitch has no ariaLabel input yet (public API addition, waiting on the user)',
-  },
   list: {
     max: 2,
     why: 'panel-menu: PrimeNG renders non-li children inside its ul. PrimeNG markup',

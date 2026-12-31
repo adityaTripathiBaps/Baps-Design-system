@@ -125,6 +125,7 @@ Inputs, outputs and their types, read from the component's own source.
 
 - Renders a native checkbox-role input under the hood — keyboard-focusable and togglable with Space.
 - Set `inputId` and point a `<label for>` (or wrap in `<label>`) at it so the control has an accessible name.
+- A switch with no visible text, such as one in a menu row, takes `ariaLabel` (React: `aria-label`) as its name.
 - `readonly` keeps the control focusable but non-editable; `disabled` removes it from the tab order. Prefer `disabled` when the option genuinely isn't available.
 - Never rely on knob position alone — the adjacent label must state what "on" means.
 

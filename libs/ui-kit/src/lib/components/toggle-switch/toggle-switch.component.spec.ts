@@ -214,6 +214,16 @@ describe('BapsToggleSwitch', () => {
     });
   });
 
+  describe('ariaLabel', () => {
+    it('names a switch that has no visible label', async () => {
+      const fixture = TestBed.createComponent(BapsToggleSwitch);
+      fixture.componentRef.setInput('ariaLabel', 'Dark mode');
+      await fixture.whenStable();
+      const input = (fixture.nativeElement as HTMLElement).querySelector('input') as HTMLInputElement;
+      expect(input.getAttribute('aria-label')).toBe('Dark mode');
+    });
+  });
+
   describe('hint', () => {
     it('renders under the label and is wired as aria-describedby', async () => {
       const fixture = await setup();

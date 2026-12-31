@@ -29,6 +29,7 @@ let nextSwitchId = 0;
         [disabled]="disabled"
         [readonly]="readonly"
         [inputId]="inputId"
+        [ariaLabel]="ariaLabel"
         (onChange)="onUserChange($event.checked)"
       ></p-toggleswitch>
       @if (label) {
@@ -74,6 +75,12 @@ export class BapsToggleSwitch implements ControlValueAccessor, AfterViewInit, On
    * label takes the medium weight, as in Figma.
    */
   @Input() hint?: string;
+  /**
+   * Accessible name for a switch with no visible `label`, such as one in a
+   * menu row or a table cell. Lands on the input as aria-label. With a
+   * `label` it is not needed: the <label for> already names the input.
+   */
+  @Input() ariaLabel?: string;
   @Input() disabled = false;
   @Input() readonly = false;
   @Input() inputId = `baps-switch-${nextSwitchId++}`;

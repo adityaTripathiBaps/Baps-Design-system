@@ -225,7 +225,7 @@ export const SamparkSlots: Story = {
           <baps-tag menu-item-trailing value="New" />
         </baps-menu-item>
         <baps-menu-item title="Switch">
-          <baps-toggleswitch menu-item-trailing size="xs" />
+          <baps-toggleswitch menu-item-trailing size="xs" ariaLabel="Switch" />
         </baps-menu-item>
         <baps-menu-item title="Notification count">
           <baps-indicator menu-item-trailing severity="error" size="l" ariaLabel="8 unread">8</baps-indicator>
