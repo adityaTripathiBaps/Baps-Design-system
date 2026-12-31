@@ -273,6 +273,19 @@
     "comment": "Figma Mono/60 — labels & placeholder"
   },
   {
+    "name": "ColorMybkyMono550",
+    "path": [
+      "color",
+      "mybky",
+      "mono",
+      "550"
+    ],
+    "value": "#676e74",
+    "original": "#676e74",
+    "legacyMapping": {},
+    "comment": "Muted text step (H-01 2026-12-29): same hue as 500, lowered to clear 4.5:1 on white, mono.50 and blue.50 (4.55-4.94)."
+  },
+  {
     "name": "ColorMybkyMono600",
     "path": [
       "color",
@@ -351,6 +364,19 @@
     "comment": "Figma \"Mono/20% Black\" #2B2F320A (MyBKY) — a tint that sits on any surface. The count cell on the MyBKY filter accordion header (node 25317:119689) overlays the mono.50 header fill."
   },
   {
+    "name": "ColorMybkyMonoFieldBorder",
+    "path": [
+      "color",
+      "mybky",
+      "mono",
+      "fieldBorder"
+    ],
+    "value": "#8f959a",
+    "original": "#8f959a",
+    "legacyMapping": {},
+    "comment": "Field boundary step (C-03 user ruling 2026-12-29; grey per user 2026-12-31): mono.500 #6f777d lightened toward white until it clears 3:1 on the white field (3.03). The first step kept the mono.300 hue and came out blue (#709ab5); the user asked for a grey border in both brands."
+  },
+  {
     "name": "ColorMybkyError80",
     "path": [
       "color",
@@ -375,6 +401,19 @@
     "original": "#c32226",
     "legacyMapping": {},
     "comment": "danger button gradient dark stop, Figma node 22465:93605"
+  },
+  {
+    "name": "ColorMybkyErrorText",
+    "path": [
+      "color",
+      "mybky",
+      "error",
+      "text"
+    ],
+    "value": "#bc4547",
+    "original": "#bc4547",
+    "legacyMapping": {},
+    "comment": "Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (5.15), mono.50 (4.92) and the error wash (4.51). For status text, not fills. H-01 2026-12-29, same rule as the 2026-12-04 success/warning text steps"
   },
   {
     "name": "ColorMybkyErrorSurface",
@@ -583,10 +622,10 @@
       "warning",
       "text"
     ],
-    "value": "#9e691c",
-    "original": "#9e691c",
+    "value": "#94621a",
+    "original": "#94621a",
     "legacyMapping": {},
-    "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.68). For links and status text, not fills. Designer ruling 2026-12-04"
+    "comment": "Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (5.22) and on warning.20 #fdedd8 (4.55). Designer ruling 2026-12-04 (was #9e691c, 4.68 on white but 4.07 on the tint; tint added H-01 2026-12-29). For links and status text, not fills"
   },
   {
     "name": "ColorMybkyWarningSurface",
@@ -650,11 +689,12 @@
       "text",
       "muted"
     ],
-    "value": "#6f777d",
-    "original": "{color.mybky.mono.500}",
+    "value": "#676e74",
+    "original": "{color.mybky.mono.550}",
     "legacyMapping": {
       "eventsUi": "--text-color-muted"
-    }
+    },
+    "comment": "H-01 (2026-12-29), as the Sampark muted ruling: muted text clears 4.5:1 on the light surfaces it sits on (white, mono.50 #f8fafb, blue.50 #eef0f8). mono.500 #6f777d measured 4.35 / 4.00 there; this is the same hue, darker."
   },
   {
     "name": "ColorMybkyTextDisabled",
@@ -1212,6 +1252,19 @@
     "comment": "tertiary text, hints"
   },
   {
+    "name": "ColorSamparkMono70",
+    "path": [
+      "color",
+      "sampark",
+      "mono",
+      "70"
+    ],
+    "value": "#716e6e",
+    "original": "#716e6e",
+    "legacyMapping": {},
+    "comment": "Muted text step (H-01 user ruling 2026-12-29): same hue as 60, lowered to clear 4.5:1 on white and the grey surfaces (4.52-4.72)."
+  },
+  {
     "name": "ColorSamparkMono80",
     "path": [
       "color",
@@ -1236,6 +1289,19 @@
     "original": "#151414",
     "legacyMapping": {},
     "comment": "primary text, headers"
+  },
+  {
+    "name": "ColorSamparkMonoFieldBorder",
+    "path": [
+      "color",
+      "sampark",
+      "mono",
+      "fieldBorder"
+    ],
+    "value": "#989494",
+    "original": "#989494",
+    "legacyMapping": {},
+    "comment": "Field boundary step (C-03 user ruling 2026-12-29): the field stroke hue (borders #e1e0e0) lowered to 3:1 on the white field (3.00)."
   },
   {
     "name": "ColorSamparkMonoBorders",
@@ -1624,6 +1690,19 @@
     "legacyMapping": {}
   },
   {
+    "name": "ColorSamparkErrorText",
+    "path": [
+      "color",
+      "sampark",
+      "error",
+      "text"
+    ],
+    "value": "#dc1418",
+    "original": "#dc1418",
+    "legacyMapping": {},
+    "comment": "Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (5.05), error.10 (4.53) and secondary.0 (4.72). For status text, not fills. H-01 2026-12-29, same rule as the 2026-12-04 success/warning text steps"
+  },
+  {
     "name": "ColorSamparkErrorAlpha20",
     "path": [
       "color",
@@ -1829,10 +1908,10 @@
       "success",
       "text"
     ],
-    "value": "#07854b",
-    "original": "#07854b",
+    "value": "#07834a",
+    "original": "#07834a",
     "legacyMapping": {},
-    "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04"
+    "comment": "Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white and on success.10 #e8fcf0 (4.50). Designer ruling 2026-12-04 (was #07854b, 4.39 on the tint; tint added H-01 2026-12-29). For links and status text, not fills"
   },
   {
     "name": "ColorSamparkSuccessAlpha20",
@@ -1941,10 +2020,10 @@
       "warning",
       "text"
     ],
-    "value": "#a76404",
-    "original": "#a76404",
+    "value": "#a26104",
+    "original": "#a26104",
     "legacyMapping": {},
-    "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04"
+    "comment": "Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (4.94) and on warning.5/.10 tints (4.72/4.54). Designer ruling 2026-12-04 (was #a76404, 4.70 on white but 4.32 on the tint; tints added H-01 2026-12-29). For links and status text, not fills"
   },
   {
     "name": "ColorSamparkWarningAlpha20",
@@ -2008,11 +2087,12 @@
       "text",
       "muted"
     ],
-    "value": "#9f9c9c",
-    "original": "{color.sampark.mono.60}",
+    "value": "#716e6e",
+    "original": "{color.sampark.mono.70}",
     "legacyMapping": {
       "spmUi": "--mono-60"
-    }
+    },
+    "comment": "User ruling 2026-12-29 (H-01): muted text clears 4.5:1 (WCAG 1.4.3) on white and on the grey surfaces it sits on (secondary.0 #f8f7f7, #f6f5f5, #f3f2f2: 4.52-4.72). mono.60 #9f9c9c measured 2.72:1 on white; #797676 cleared white but read 4.13-4.2 on the table header and hover greys. Same hue, darker. Not mono.80, which is the body/label ink."
   },
   {
     "name": "ColorSamparkTextDisabled",
@@ -3181,9 +3261,10 @@
       "warning",
       "text"
     ],
-    "value": "#ffffff",
-    "original": "{color.mybky.mono.0}",
-    "legacyMapping": {}
+    "value": "#181b1d",
+    "original": "{color.mybky.mono.900}",
+    "legacyMapping": {},
+    "comment": "Dark ink: white on the warning gradient is 2.15:1 (warning.60) to 3.21:1 (warning.80), under WCAG 1.4.3. mono.900 gives 8.0 to 5.3:1. Sampark warning uses dark ink the same way. User ruling 2026-12-28"
   },
   {
     "name": "ButtonMybkyPrimaryGhostDefault",
@@ -3218,9 +3299,10 @@
       "primaryGhost",
       "text"
     ],
-    "value": "#5f78b8",
-    "original": "{color.mybky.blue.600}",
-    "legacyMapping": {}
+    "value": "#4c6095",
+    "original": "{color.mybky.blue.700}",
+    "legacyMapping": {},
+    "comment": "Designer ruling 2026-12-04 (link rest step that clears AA), applied 2026-12-29 to ghost and link text: blue.700 #4c6095 is 6.15:1 on white; blue.600 was 4.31:1."
   },
   {
     "name": "ButtonMybkySecondaryGhostDefault",
@@ -3353,10 +3435,10 @@
       "primary",
       "default"
     ],
-    "value": "#c96868",
-    "original": "{color.sampark.primary.60}",
+    "value": "#b44141",
+    "original": "{color.sampark.primary.80}",
     "legacyMapping": {},
-    "comment": "flat fill — no gradient, unlike mybky. Sampark Portal Figma node 13197:91897"
+    "comment": "flat fill — no gradient, unlike mybky. Figma 13197:91897 draws primary.60, but white on it is 3.71:1 (WCAG 1.4.3); primary.80 is 5.57:1. User ruling 2026-12-28"
   },
   {
     "name": "ButtonSamparkPrimaryHover",
@@ -3366,8 +3448,8 @@
       "primary",
       "hover"
     ],
-    "value": "#b44141",
-    "original": "{color.sampark.primary.80}",
+    "value": "#873030",
+    "original": "{color.sampark.primary.100}",
     "legacyMapping": {}
   },
   {
@@ -3475,9 +3557,10 @@
       "primaryGhost",
       "text"
     ],
-    "value": "#c96868",
-    "original": "{color.sampark.primary.60}",
-    "legacyMapping": {}
+    "value": "#b44141",
+    "original": "{color.sampark.primary.80}",
+    "legacyMapping": {},
+    "comment": "primary.60 on white is 3.71:1; primary.80 is 5.57:1. User ruling 2026-12-28"
   },
   {
     "name": "ButtonSamparkSecondaryGhostDefault",
@@ -3525,10 +3608,10 @@
       "link",
       "text"
     ],
-    "value": "#c96868",
-    "original": "{color.sampark.primary.60}",
+    "value": "#b44141",
+    "original": "{color.sampark.primary.80}",
     "legacyMapping": {},
-    "comment": "p-button-link — underline on hover, spm-ui only variant"
+    "comment": "p-button-link — underline on hover, spm-ui only variant. primary.80 for 5.57:1, as baps-link. User ruling 2026-12-28"
   },
   {
     "name": "ButtonSamparkDangerDefault",
@@ -3538,10 +3621,10 @@
       "danger",
       "default"
     ],
-    "value": "#c96868",
-    "original": "{color.sampark.primary.60}",
+    "value": "#b44141",
+    "original": "{color.sampark.primary.80}",
     "legacyMapping": {},
-    "comment": "SPM dev renders a danger button (\"Discard Changes\", p-button-danger) in primary maroon, measured 2026-11-18. The token formalises what ships. Designer ruling 2026-12-04"
+    "comment": "SPM dev renders a danger button (\"Discard Changes\", p-button-danger) in primary maroon, measured 2026-11-18. The token formalises what ships. Designer ruling 2026-12-04. Moved with primary to primary.80 for 5.57:1 white text, user ruling 2026-12-28"
   },
   {
     "name": "ButtonSamparkDangerHover",
@@ -3551,8 +3634,8 @@
       "danger",
       "hover"
     ],
-    "value": "#b44141",
-    "original": "{color.sampark.primary.80}",
+    "value": "#873030",
+    "original": "{color.sampark.primary.100}",
     "legacyMapping": {}
   },
   {
@@ -3715,6 +3798,30 @@
     "comment": "36px"
   },
   {
+    "name": "FormFieldMybkyBorderColor",
+    "path": [
+      "formField",
+      "mybky",
+      "borderColor"
+    ],
+    "value": "#8f959a",
+    "original": "{color.mybky.mono.fieldBorder}",
+    "legacyMapping": {},
+    "comment": "User ruling 2026-12-29 (C-03): the resting field border clears 3:1 on the field surface (WCAG 1.4.11). Grey (user 2026-12-31): mono.500 lightened to 3:1, because the old stroke hue darkened to 3:1 came out blue (#709ab5). Old mono.300 #e4ecf1 measured 1.20:1; this is 3.03:1 on #ffffff."
+  },
+  {
+    "name": "FormFieldMybkyFocusBorderColor",
+    "path": [
+      "formField",
+      "mybky",
+      "focusBorderColor"
+    ],
+    "value": "#5f78b8",
+    "original": "{color.mybky.blue.600}",
+    "legacyMapping": {},
+    "comment": "Hover and focus stroke. blue.600 #5f78b8 is 4.32:1 on white and clearly darker than the 3:1 resting border, so focus still reads as a change. The partial reads it through --p-primary-600 so withAccent() keeps reaching the field."
+  },
+  {
     "name": "FormFieldSamparkHeightSm",
     "path": [
       "formField",
@@ -3760,6 +3867,30 @@
     "value": "0.25rem",
     "original": "{radius.sampark.default}",
     "legacyMapping": {}
+  },
+  {
+    "name": "FormFieldSamparkBorderColor",
+    "path": [
+      "formField",
+      "sampark",
+      "borderColor"
+    ],
+    "value": "#989494",
+    "original": "{color.sampark.mono.fieldBorder}",
+    "legacyMapping": {},
+    "comment": "User ruling 2026-12-29 (C-03): the resting field border clears 3:1 on the field surface (WCAG 1.4.11). Same hue as the old stroke, lightness lowered until it reaches 3:1; no ramp step sits there. Old mono.borders #e1e0e0 measured 1.32:1; this is 3.00:1 on #ffffff."
+  },
+  {
+    "name": "FormFieldSamparkFocusBorderColor",
+    "path": [
+      "formField",
+      "sampark",
+      "focusBorderColor"
+    ],
+    "value": "#595656",
+    "original": "{color.sampark.mono.80}",
+    "legacyMapping": {},
+    "comment": "Hover and focus stroke. The old #94928f (3.10:1) would match the new 3:1 resting border; mono.80 #595656 is 7.27:1 and keeps focus distinct."
   },
   {
     "name": "CardMybkyBackground",
@@ -3861,7 +3992,7 @@
       "mybky",
       "subtitleColor"
     ],
-    "value": "#6f777d",
+    "value": "#676e74",
     "original": "{color.mybky.text.muted}",
     "legacyMapping": {}
   },
@@ -3976,7 +4107,7 @@
       "sampark",
       "subtitleColor"
     ],
-    "value": "#9f9c9c",
+    "value": "#716e6e",
     "original": "{color.sampark.text.muted}",
     "legacyMapping": {}
   },
@@ -5722,9 +5853,10 @@
       "warning",
       "text"
     ],
-    "value": "#e08705",
-    "original": "{color.sampark.warning.80}",
-    "legacyMapping": {}
+    "value": "#a26104",
+    "original": "{color.sampark.warning.text}",
+    "legacyMapping": {},
+    "comment": "User ruling 2026-12-29 (H-01, as MyBKY tag text): text clears 4.5:1 on its own fill. warning.80 #e08705 was 2.53:1 on #fef4e6; the warning text step (#a26104) is 4.54:1."
   },
   {
     "name": "TagSamparkErrorBackground",
@@ -5824,9 +5956,10 @@
       "success",
       "text"
     ],
-    "value": "#089152",
-    "original": "{color.sampark.success.80}",
-    "legacyMapping": {}
+    "value": "#07834a",
+    "original": "{color.sampark.success.text}",
+    "legacyMapping": {},
+    "comment": "User ruling 2026-12-29 (H-01, as MyBKY tag text): text clears 4.5:1 on its own fill. success.80 #089152 was 3.78:1 on #e8fcf0; the success text step (#07834a) is 4.50:1."
   },
   {
     "name": "TagSamparkDisabledBackground",
@@ -8291,7 +8424,7 @@
       "mybky",
       "contentColor"
     ],
-    "value": "#6f777d",
+    "value": "#676e74",
     "original": "{color.mybky.text.muted}",
     "legacyMapping": {}
   },
@@ -8379,7 +8512,7 @@
       "sampark",
       "contentColor"
     ],
-    "value": "#9f9c9c",
+    "value": "#716e6e",
     "original": "{color.sampark.text.muted}",
     "legacyMapping": {}
   },

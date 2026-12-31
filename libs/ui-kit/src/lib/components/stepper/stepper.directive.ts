@@ -1,4 +1,4 @@
-import { Directive, Input } from '@angular/core';
+import { Directive, ElementRef, Input, afterEveryRender, inject } from '@angular/core';
 import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 
 /**
@@ -78,4 +78,42 @@ export class BapsStepper {
    * its maroon accent off.
    */
   @Input() brand: BapsBrand = injectBapsBrand();
+
+  /**
+   * PrimeNG 21.1.3 makes the <p-stepper> root the tablist, so the tabpanels
+   * and the step list sit inside it (axe aria-required-children, critical).
+   * The role moves to this stepper's <p-step-list>, which holds the tabs.
+   * Each <p-step> is role="presentation" plus aria-current, a global
+   * attribute that cancels the presentation, so it counts as a stray tablist
+   * child. Both go: a global ARIA attribute makes even a plain element a
+   * tablist child that is not a tab. The selection (aria-selected, aria-current)
+   * moves onto the tab button inside, which PrimeNG leaves without either.
+   * baps-stepper does the same through Pass Through; a directive cannot give
+   * the consumer's <p-step-list> a pt, and the list can appear later, hence
+   * after every render.
+   * ponytail: DOM patch; drop once PrimeNG puts the tablist on p-step-list.
+   */
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  constructor() {
+    afterEveryRender(() => {
+      const root = this.host.nativeElement;
+      if (root.getAttribute('role') === 'tablist') root.removeAttribute('role');
+      root.querySelectorAll('p-step-list:not([role])').forEach((list) => {
+        if (list.closest('p-stepper') === root) list.setAttribute('role', 'tablist');
+      });
+      root.querySelectorAll('p-step').forEach((step) => {
+        if (step.closest('p-stepper') !== root) return;
+        // The selection moves onto the tab, where a tablist expects it.
+        const tab = step.querySelector('[role="tab"]');
+        const active = step.getAttribute('data-p-active') === 'true';
+        if (tab) {
+          tab.setAttribute('aria-selected', String(active));
+          if (active) tab.setAttribute('aria-current', 'step');
+          else tab.removeAttribute('aria-current');
+        }
+        step.removeAttribute('role');
+        step.removeAttribute('aria-current');
+      });
+    });
+  }
 }

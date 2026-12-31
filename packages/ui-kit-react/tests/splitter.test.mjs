@@ -17,7 +17,7 @@ test('BapsSplitter renders the shared p-splitter markup with PrimeNG flex-basis'
   );
   assert.match(html, /^<baps-splitter class="baps-sampark"><div class="p-splitter p-component p-splitter-horizontal baps-sampark">/);
   assert.match(html, /<div class="p-splitterpanel" style="flex-basis:calc\(25% - 4px\)" tabindex="-1"><b>A<\/b><\/div>/);
-  assert.match(html, /<div class="p-splitter-gutter" role="separator" tabindex="-1"><div class="p-splitter-gutter-handle" tabindex="0" style="width:4px" aria-orientation="horizontal" aria-valuenow="25"><\/div><\/div>/);
+  assert.match(html, /<div class="p-splitter-gutter" tabindex="-1"><div class="p-splitter-gutter-handle" tabindex="0" style="width:4px" role="separator" aria-orientation="vertical" aria-valuenow="25"><\/div><\/div>/);
   assert.match(html, /style="flex-basis:calc\(75% - 4px\)"/);
 });
 

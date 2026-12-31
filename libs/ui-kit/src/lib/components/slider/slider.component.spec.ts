@@ -342,3 +342,30 @@ describe('BapsSlider', () => {
     });
   });
 });
+
+describe('BapsSlider range aria-valuenow', () => {
+  @Component({
+    imports: [BapsSlider, ReactiveFormsModule],
+    template: `<baps-slider ariaLabel="Price" [range]="true" [min]="0" [max]="100" [formControl]="control" />`,
+  })
+  class RangeHost {
+    readonly control = new FormControl<number[]>([20, 70]);
+  }
+
+  async function settle(f: ComponentFixture<RangeHost>) {
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+  }
+
+  it('gives both handles aria-valuenow, which PrimeNG range mode leaves out', async () => {
+    const f = TestBed.createComponent(RangeHost);
+    await settle(f);
+    const handles = Array.from(f.nativeElement.querySelectorAll('[role="slider"]')) as HTMLElement[];
+    expect(handles.map((h) => h.getAttribute('aria-valuenow'))).toEqual(['20', '70']);
+
+    f.componentInstance.control.setValue([35, 90]);
+    await settle(f);
+    expect(handles.map((h) => h.getAttribute('aria-valuenow'))).toEqual(['35', '90']);
+  });
+});

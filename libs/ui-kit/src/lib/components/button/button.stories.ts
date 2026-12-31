@@ -329,7 +329,7 @@ export const Links: Story = {
 /**
  * Sampark Portal button set — Figma node 13197:91897
  * (https://www.figma.com/design/xc0L2xnREMgjyb5XcKyLIz/🟢-Sampark-Portal?node-id=13197-91897).
- * Flat visual language: 4px radius, flat #c96868 primary fill (no gradient),
+ * Flat visual language: 4px radius, flat #b44141 primary fill (no gradient),
  * outlined secondary, maroon ghost/text, and a link variant that MyBKY
  * doesn't have. Applied per-instance via `brand="sampark"` scoped tokens —
  * the global preset stays MyBKY.

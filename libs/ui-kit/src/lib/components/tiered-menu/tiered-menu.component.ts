@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   Component,
   ContentChildren,
   EventEmitter,
@@ -65,7 +66,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
     </p-tieredmenu>
   `,
 })
-export class BapsTieredMenu {
+export class BapsTieredMenu implements AfterViewInit {
   @ViewChild(TieredMenu) private readonly menu?: TieredMenu;
 
   /** Menu items; an item with `items` opens a submenu. */
@@ -113,5 +114,21 @@ export class BapsTieredMenu {
 
   hide(): void {
     this.menu?.hide();
+  }
+
+  /**
+   * PrimeNG 21.1 focuses the root list on every motion after-enter, and an
+   * inline menu runs that motion on first render: each inline menu stole
+   * focus on page load and scrolled the page to itself. The popup keeps the
+   * focus (keyboard users land in the menu it opened); the inline menu gets
+   * none of the after-enter work, since the rest of it is popup-only.
+   */
+  ngAfterViewInit(): void {
+    const menu = this.menu;
+    if (!menu) return;
+    const afterEnter = menu.onOverlayAfterEnter.bind(menu);
+    menu.onOverlayAfterEnter = () => {
+      if (this.popup) afterEnter();
+    };
   }
 }

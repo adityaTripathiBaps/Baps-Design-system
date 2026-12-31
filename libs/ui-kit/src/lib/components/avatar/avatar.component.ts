@@ -68,6 +68,7 @@ export type BapsAvatarStatus = boolean | 'online' | 'offline';
     <p-avatar
       [label]="label"
       [image]="image"
+      [pt]="imagePt"
       [shape]="computedShape"
       [size]="primeSize"
       [style]="style"
@@ -794,6 +795,30 @@ export type BapsAvatarStatus = boolean | 'online' | 'offline';
 export class BapsAvatar {
   @Input() label?: string;
   @Input() image?: string;
+  /**
+   * Alt text for `image`, written as the `<img>` element's `alt`. Same name as
+   * the React `imageAlt` prop. Empty (decorative) by default, which is right
+   * when the person's name is printed next to the avatar. When the avatar is
+   * the only thing naming the person, pass their name.
+   */
+  @Input() imageAlt = '';
+
+  /**
+   * PrimeNG's Avatar has no alt input: its `<img>` gets only `aria-label`
+   * (unset here), so axe reported every image avatar as `image-alt` critical.
+   * Pass Through on the `image` section is the one lever that reaches that
+   * element (`pBind`). Cached so change detection does not hand PrimeNG a new
+   * object on every pass.
+   */
+  get imagePt(): object {
+    if (this.cachedAlt !== this.imageAlt) {
+      this.cachedAlt = this.imageAlt;
+      this.cachedPt = { image: { alt: this.imageAlt } };
+    }
+    return this.cachedPt;
+  }
+  private cachedAlt = '';
+  private cachedPt: object = { image: { alt: '' } };
   /** Under either preset the brand radius wins for `square`; `circle` forces 50%. */
   @Input() shape?: 'square' | 'circle';
   /**

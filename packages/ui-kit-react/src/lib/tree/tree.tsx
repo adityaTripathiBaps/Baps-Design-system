@@ -556,6 +556,7 @@ export function BapsTree<T = unknown>({
             type="button"
             className="p-tree-node-toggle-button"
             tabIndex={-1}
+            aria-hidden="true"
             onClick={(e) => {
               setOpen(e, n, !expanded);
               e.stopPropagation();
@@ -576,7 +577,7 @@ export function BapsTree<T = unknown>({
               data-p-partialchecked={half}
               onClick={(e) => e.preventDefault()}
             >
-              <input type="checkbox" className="p-checkbox-input" tabIndex={-1} checked={!!checked} disabled={n.selectable === false} readOnly />
+              <input type="checkbox" className="p-checkbox-input" tabIndex={-1} aria-hidden="true" checked={!!checked} disabled={n.selectable === false} readOnly />
               <div className="p-checkbox-box">
                 {checked ? svg(CHECK, 'p-checkbox-icon') : half ? svg(MINUS, 'p-checkbox-icon') : null}
               </div>

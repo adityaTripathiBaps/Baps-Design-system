@@ -20,7 +20,7 @@
 
 /* ── 1. Colours ──────────────────────────────────────────────────────── */
 p-tabs:not(.baps-dark *) {
-  --baps-tabs-accent: var(--color-mybky-primary-default);
+  --baps-tabs-accent: var(--color-mybky-primary-hover); /* AA text step, H-01 */
   --p-tabs-tablist-background: var(--color-mybky-surface-card);
   --p-tabs-tablist-border-color: var(--color-mybky-border-default);
   --p-tabs-tab-border-color: var(--color-mybky-border-default);
@@ -36,7 +36,7 @@ p-tabs:not(.baps-dark *) {
 }
 
 :is(p-tabs.baps-sampark, .baps-ds-sampark p-tabs) {
-  --baps-tabs-accent: var(--color-sampark-primary-default);
+  --baps-tabs-accent: var(--color-sampark-primary-hover); /* AA text step, H-01 */
 }
 
 /* Sampark neutrals. sampark.theme.ts sets the tab-list border for Angular

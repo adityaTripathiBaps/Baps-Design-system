@@ -1,4 +1,4 @@
-import { Component, ContentChildren, EventEmitter, Input, Output, QueryList } from '@angular/core';
+import { Component, ContentChildren, ElementRef, EventEmitter, Input, Output, QueryList, afterEveryRender, inject } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { PrimeTemplate, SharedModule, TreeDragDropService, TreeNode } from 'primeng/api';
 import { Tree } from 'primeng/tree';
@@ -78,6 +78,26 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   host: { style: 'display: block' },
 })
 export class BapsTree {
+  /**
+   * PrimeNG draws two mouse-only controls in every node, both tabindex -1 and
+   * unnamed: the expand toggle button and, in checkbox mode, a p-checkbox.
+   * The treeitem around them already carries the label, aria-expanded and
+   * aria-checked, and owns the keyboard. axe flagged them (`button-name`,
+   * `label`, both critical), so they are hidden from assistive technology.
+   * Pass Through cannot do it: p-treeNode hands `[pt]="pt"` (the signal, not
+   * its value) to child nodes, so from the second level down the pt resolves
+   * to a function and is dropped (primeng 21.1.3, primeng-tree.mjs). Nodes
+   * render as they expand, hence after every render.
+   * ponytail: DOM patch; swap for nodeToggleButton / pcNodeCheckbox pt once PrimeNG forwards pt() to child nodes.
+   */
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  constructor() {
+    afterEveryRender(() => {
+      this.host.nativeElement
+        .querySelectorAll('.p-tree-node-toggle-button:not([aria-hidden]), .p-tree-node-checkbox input:not([aria-hidden])')
+        .forEach((el) => el.setAttribute('aria-hidden', 'true'));
+    });
+  }
   /** TreeNode[]: key, label, icon, children, expanded, type, data, leaf. */
   @Input() value: TreeNode[] = [];
   @Input() selectionMode?: 'single' | 'multiple' | 'checkbox' | null;

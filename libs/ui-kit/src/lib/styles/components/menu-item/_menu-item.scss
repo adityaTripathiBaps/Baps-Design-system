@@ -13,7 +13,7 @@ baps-menu-item {
   --menu-item-bg-selected: var(--color-sampark-secondary-0);
   --menu-item-text: var(--color-sampark-text-primary);
   --menu-item-subtitle: var(--color-sampark-text-muted);
-  --menu-item-text-danger: var(--color-sampark-error-80);
+  --menu-item-text-danger: var(--color-sampark-error-text);
   --menu-item-text-disabled: var(--color-sampark-text-disabled);
   --menu-item-bar: var(--color-sampark-primary-default);
   --menu-item-bar-danger: var(--color-sampark-error-80);
@@ -29,8 +29,8 @@ baps-menu-item {
 baps-menu-item.baps-mybky:where(:not(.baps-ds-sampark baps-menu-item)) {
   --menu-item-bg-selected: var(--color-mybky-mono-50);
   --menu-item-text: var(--color-mybky-mono-900);
-  --menu-item-subtitle: var(--color-mybky-mono-500);
-  --menu-item-text-danger: var(--color-mybky-error-80);
+  --menu-item-subtitle: var(--color-mybky-text-muted);
+  --menu-item-text-danger: var(--color-mybky-error-text);
   --menu-item-text-disabled: var(--color-mybky-mono-400);
   --menu-item-bar: var(--color-mybky-blue-600);
   --menu-item-bar-danger: var(--color-mybky-error-100);

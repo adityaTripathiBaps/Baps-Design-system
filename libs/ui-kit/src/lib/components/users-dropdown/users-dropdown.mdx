@@ -115,15 +115,16 @@ The trigger is styled by the component; every row is a `baps-menu-item`, so the 
 
 ### Screen Reader
 
-The trigger is a native `<button>` carrying `aria-haspopup="listbox"` and `aria-expanded`, so its open/closed state is announced without any consumer wiring. The panel is `role="listbox"`, and gains `aria-multiselectable` in checkbox mode. Grouped lists wrap each group in `role="group"` labelled by the group's label, and the visible group title is `aria-hidden` so the label is not read twice. The search field is labelled by `searchPlaceholder`.
+The trigger is a native `<button>` carrying `aria-haspopup="menu"` and `aria-expanded`, so its open/closed state is announced without any consumer wiring. The row list is `role="menu"`, named by `placeholder`; rows are `baps-menu-item`, so they are `menuitem`, or `menuitemcheckbox` / `menuitemradio` with `aria-checked` in those modes. The search field sits above the menu, not inside it, because a menu may only own items and groups. Grouped lists wrap each group in `role="group"` labelled by the group's label, and the visible group title is `aria-hidden` so the label is not read twice. The search field is labelled by `searchPlaceholder`.
 
 The component supplies no name for the trigger itself — pass one from the outside (`aria-label`, or a `baps-form-field` label), otherwise the trigger announces only its current value.
 
 The framework implementations currently differ at the option layer. The React
 `BapsUsersDropdown` gives every row `role="option"`, `aria-selected`, roving
-`tabIndex`, and Arrow/Home/End navigation. The Angular wrapper still renders
-plain `baps-menu-item` rows without `role="option"`; that pre-existing Angular
-accessibility gap is documented here rather than hidden by the React work.
+`tabIndex`, and Arrow/Home/End navigation. The Angular wrapper renders the
+same rows as a menu of `baps-menu-item`s, which has no roving focus and, in
+single mode, does not announce the picked row. That Angular gap is documented
+here rather than hidden by the React work.
 
 ### Keyboard Support
 

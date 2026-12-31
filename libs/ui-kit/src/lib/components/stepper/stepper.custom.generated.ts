@@ -4,14 +4,9 @@
 
 export const stepperCustomSnippets: Record<string, string> = {
   Default: `<div style="width: 56rem; max-width: 100%">
-  <p-stepper
-    id="baps-stepper-baps-id-1"
-    role="tablist"
-    data-baps-framework="react"
-    class="p-component p-stepper"
-  >
-    <p-step-list class="p-steplist">
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+  <p-stepper id="baps-stepper-baps-id-1" data-baps-framework="react" class="p-component p-stepper">
+    <p-step-list role="tablist" class="p-steplist">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -60,13 +55,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        aria-current="step"
-        data-p-active="true"
-        data-p-disabled="false"
-        class="p-step p-step-active"
-      >
+      <p-step data-p-active="true" data-p-disabled="false" class="p-step p-step-active">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -118,7 +107,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -170,7 +159,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -222,7 +211,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -271,7 +260,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -323,7 +312,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -372,7 +361,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -449,14 +438,9 @@ export const stepperCustomSnippets: Record<string, string> = {
   </p-stepper>
 </div>`,
   States: `<div style="width: 56rem; max-width: 100%">
-  <p-stepper
-    id="baps-stepper-baps-id-1"
-    role="tablist"
-    data-baps-framework="react"
-    class="p-component p-stepper"
-  >
-    <p-step-list class="p-steplist">
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+  <p-stepper id="baps-stepper-baps-id-1" data-baps-framework="react" class="p-component p-stepper">
+    <p-step-list role="tablist" class="p-steplist">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -505,13 +489,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        aria-current="step"
-        data-p-active="true"
-        data-p-disabled="false"
-        class="p-step p-step-active"
-      >
+      <p-step data-p-active="true" data-p-disabled="false" class="p-step p-step-active">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -564,7 +542,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -616,7 +594,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -667,7 +645,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -716,7 +694,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -794,20 +772,9 @@ export const stepperCustomSnippets: Record<string, string> = {
   </p-stepper>
 </div>`,
   ActiveAndCompleted: `<div style="width: 56rem; max-width: 100%">
-  <p-stepper
-    id="baps-stepper-baps-id-1"
-    role="tablist"
-    data-baps-framework="react"
-    class="p-component p-stepper"
-  >
-    <p-step-list class="p-steplist">
-      <p-step
-        role="presentation"
-        aria-current="step"
-        data-p-active="true"
-        data-p-disabled="false"
-        class="p-step p-step-active"
-      >
+  <p-stepper id="baps-stepper-baps-id-1" data-baps-framework="react" class="p-component p-stepper">
+    <p-step-list role="tablist" class="p-steplist">
+      <p-step data-p-active="true" data-p-disabled="false" class="p-step p-step-active">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -857,7 +824,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -908,7 +875,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -960,7 +927,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1012,7 +979,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1061,7 +1028,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1113,7 +1080,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1162,7 +1129,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1239,20 +1206,9 @@ export const stepperCustomSnippets: Record<string, string> = {
   </p-stepper>
 </div>`,
   RequiredSteps: `<div style="width: 56rem; max-width: 100%">
-  <p-stepper
-    id="baps-stepper-baps-id-1"
-    role="tablist"
-    data-baps-framework="react"
-    class="p-component p-stepper"
-  >
-    <p-step-list class="p-steplist">
-      <p-step
-        role="presentation"
-        aria-current="step"
-        data-p-active="true"
-        data-p-disabled="false"
-        class="p-step p-step-active"
-      >
+  <p-stepper id="baps-stepper-baps-id-1" data-baps-framework="react" class="p-component p-stepper">
+    <p-step-list role="tablist" class="p-steplist">
+      <p-step data-p-active="true" data-p-disabled="false" class="p-step p-step-active">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1301,7 +1257,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1352,7 +1308,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1404,7 +1360,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1456,7 +1412,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1505,7 +1461,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1557,7 +1513,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1606,7 +1562,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1683,20 +1639,9 @@ export const stepperCustomSnippets: Record<string, string> = {
   </p-stepper>
 </div>`,
   Linear: `<div style="width: 56rem; max-width: 100%">
-  <p-stepper
-    id="baps-stepper-baps-id-1"
-    role="tablist"
-    data-baps-framework="react"
-    class="p-component p-stepper"
-  >
-    <p-step-list class="p-steplist">
-      <p-step
-        role="presentation"
-        aria-current="step"
-        data-p-active="true"
-        data-p-disabled="false"
-        class="p-step p-step-active"
-      >
+  <p-stepper id="baps-stepper-baps-id-1" data-baps-framework="react" class="p-component p-stepper">
+    <p-step-list role="tablist" class="p-steplist">
+      <p-step data-p-active="true" data-p-disabled="false" class="p-step p-step-active">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1746,12 +1691,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        data-p-active="false"
-        data-p-disabled="true"
-        class="p-step p-disabled"
-      >
+      <p-step data-p-active="false" data-p-disabled="true" class="p-step p-disabled">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1802,12 +1742,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        data-p-active="false"
-        data-p-disabled="true"
-        class="p-step p-disabled"
-      >
+      <p-step data-p-active="false" data-p-disabled="true" class="p-step p-disabled">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1859,12 +1794,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        data-p-active="false"
-        data-p-disabled="true"
-        class="p-step p-disabled"
-      >
+      <p-step data-p-active="false" data-p-disabled="true" class="p-step p-disabled">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1916,12 +1846,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        data-p-active="false"
-        data-p-disabled="true"
-        class="p-step p-disabled"
-      >
+      <p-step data-p-active="false" data-p-disabled="true" class="p-step p-disabled">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -1970,12 +1895,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        data-p-active="false"
-        data-p-disabled="true"
-        class="p-step p-disabled"
-      >
+      <p-step data-p-active="false" data-p-disabled="true" class="p-step p-disabled">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2027,12 +1947,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        data-p-active="false"
-        data-p-disabled="true"
-        class="p-step p-disabled"
-      >
+      <p-step data-p-active="false" data-p-disabled="true" class="p-step p-disabled">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2081,12 +1996,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        data-p-active="false"
-        data-p-disabled="true"
-        class="p-step p-disabled"
-      >
+      <p-step data-p-active="false" data-p-disabled="true" class="p-step p-disabled">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2163,20 +2073,9 @@ export const stepperCustomSnippets: Record<string, string> = {
   </p-stepper>
 </div>`,
   FirstStep: `<div style="width: 56rem; max-width: 100%">
-  <p-stepper
-    id="baps-stepper-baps-id-1"
-    role="tablist"
-    data-baps-framework="react"
-    class="p-component p-stepper"
-  >
-    <p-step-list class="p-steplist">
-      <p-step
-        role="presentation"
-        aria-current="step"
-        data-p-active="true"
-        data-p-disabled="false"
-        class="p-step p-step-active"
-      >
+  <p-stepper id="baps-stepper-baps-id-1" data-baps-framework="react" class="p-component p-stepper">
+    <p-step-list role="tablist" class="p-steplist">
+      <p-step data-p-active="true" data-p-disabled="false" class="p-step p-step-active">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2226,7 +2125,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2277,7 +2176,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2329,7 +2228,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2381,7 +2280,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2430,7 +2329,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2482,7 +2381,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2531,7 +2430,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2608,14 +2507,9 @@ export const stepperCustomSnippets: Record<string, string> = {
   </p-stepper>
 </div>`,
   Numbered: `<div style="width: 40rem; max-width: 100%">
-  <p-stepper
-    id="baps-stepper-baps-id-1"
-    role="tablist"
-    data-baps-framework="react"
-    class="p-component p-stepper"
-  >
-    <p-step-list class="p-steplist">
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+  <p-stepper id="baps-stepper-baps-id-1" data-baps-framework="react" class="p-component p-stepper">
+    <p-step-list role="tablist" class="p-steplist">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <button
           type="button"
           class="p-step-header"
@@ -2623,19 +2517,14 @@ export const stepperCustomSnippets: Record<string, string> = {
           id="baps-stepper-baps-id-1_step_1"
           role="tab"
           aria-controls="baps-stepper-baps-id-1_steppanel_1"
+          aria-selected="false"
         >
           <span class="p-step-number">1</span>
           <span class="p-step-title">Details</span>
         </button>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        aria-current="step"
-        data-p-active="true"
-        data-p-disabled="false"
-        class="p-step p-step-active"
-      >
+      <p-step data-p-active="true" data-p-disabled="false" class="p-step p-step-active">
         <button
           type="button"
           class="p-step-header"
@@ -2643,13 +2532,15 @@ export const stepperCustomSnippets: Record<string, string> = {
           id="baps-stepper-baps-id-1_step_2"
           role="tab"
           aria-controls="baps-stepper-baps-id-1_steppanel_2"
+          aria-selected="true"
+          aria-current="step"
         >
           <span class="p-step-number">2</span>
           <span class="p-step-title">Departments</span>
         </button>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <button
           type="button"
           class="p-step-header"
@@ -2657,6 +2548,7 @@ export const stepperCustomSnippets: Record<string, string> = {
           id="baps-stepper-baps-id-1_step_3"
           role="tab"
           aria-controls="baps-stepper-baps-id-1_steppanel_3"
+          aria-selected="false"
         >
           <span class="p-step-number">3</span>
           <span class="p-step-title">Review</span>
@@ -2685,12 +2577,11 @@ export const stepperCustomSnippets: Record<string, string> = {
   NumberedSampark: `<div style="width: 40rem; max-width: 100%">
   <p-stepper
     id="baps-stepper-baps-id-1"
-    role="tablist"
     data-baps-framework="react"
     class="p-component p-stepper baps-sampark"
   >
-    <p-step-list class="p-steplist">
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+    <p-step-list role="tablist" class="p-steplist">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <button
           type="button"
           class="p-step-header"
@@ -2698,19 +2589,14 @@ export const stepperCustomSnippets: Record<string, string> = {
           id="baps-stepper-baps-id-1_step_1"
           role="tab"
           aria-controls="baps-stepper-baps-id-1_steppanel_1"
+          aria-selected="false"
         >
           <span class="p-step-number">1</span>
           <span class="p-step-title">Details</span>
         </button>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        aria-current="step"
-        data-p-active="true"
-        data-p-disabled="false"
-        class="p-step p-step-active"
-      >
+      <p-step data-p-active="true" data-p-disabled="false" class="p-step p-step-active">
         <button
           type="button"
           class="p-step-header"
@@ -2718,13 +2604,15 @@ export const stepperCustomSnippets: Record<string, string> = {
           id="baps-stepper-baps-id-1_step_2"
           role="tab"
           aria-controls="baps-stepper-baps-id-1_steppanel_2"
+          aria-selected="true"
+          aria-current="step"
         >
           <span class="p-step-number">2</span>
           <span class="p-step-title">Departments</span>
         </button>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <button
           type="button"
           class="p-step-header"
@@ -2732,6 +2620,7 @@ export const stepperCustomSnippets: Record<string, string> = {
           id="baps-stepper-baps-id-1_step_3"
           role="tab"
           aria-controls="baps-stepper-baps-id-1_steppanel_3"
+          aria-selected="false"
         >
           <span class="p-step-number">3</span>
           <span class="p-step-title">Review</span>
@@ -2758,14 +2647,9 @@ export const stepperCustomSnippets: Record<string, string> = {
   </p-stepper>
 </div>`,
   Wrapper: `<div style="width: 56rem; max-width: 100%">
-  <p-stepper
-    id="baps-stepper-baps-id-1"
-    role="tablist"
-    data-baps-framework="react"
-    class="p-component p-stepper"
-  >
-    <p-step-list class="p-steplist">
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+  <p-stepper id="baps-stepper-baps-id-1" data-baps-framework="react" class="p-component p-stepper">
+    <p-step-list role="tablist" class="p-steplist">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2814,13 +2698,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        aria-current="step"
-        data-p-active="true"
-        data-p-disabled="false"
-        class="p-step p-step-active"
-      >
+      <p-step data-p-active="true" data-p-disabled="false" class="p-step p-step-active">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2872,7 +2750,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2924,7 +2802,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -2976,7 +2854,7 @@ export const stepperCustomSnippets: Record<string, string> = {
         <span class="baps-step__connector"></span>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <span class="baps-step__connector"></span>
         <span class="baps-step">
           <span class="baps-step__icon-wrap">
@@ -3054,14 +2932,9 @@ export const stepperCustomSnippets: Record<string, string> = {
   </p-stepper>
 </div>`,
   WrapperNumbered: `<div style="width: 40rem; max-width: 100%">
-  <p-stepper
-    id="baps-stepper-baps-id-1"
-    role="tablist"
-    data-baps-framework="react"
-    class="p-component p-stepper"
-  >
-    <p-step-list class="p-steplist">
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+  <p-stepper id="baps-stepper-baps-id-1" data-baps-framework="react" class="p-component p-stepper">
+    <p-step-list role="tablist" class="p-steplist">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <button
           type="button"
           class="p-step-header"
@@ -3069,19 +2942,14 @@ export const stepperCustomSnippets: Record<string, string> = {
           id="baps-stepper-baps-id-1_step_1"
           role="tab"
           aria-controls="baps-stepper-baps-id-1_steppanel_1"
+          aria-selected="false"
         >
           <span class="p-step-number">1</span>
           <span class="p-step-title">Details</span>
         </button>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step
-        role="presentation"
-        aria-current="step"
-        data-p-active="true"
-        data-p-disabled="false"
-        class="p-step p-step-active"
-      >
+      <p-step data-p-active="true" data-p-disabled="false" class="p-step p-step-active">
         <button
           type="button"
           class="p-step-header"
@@ -3089,13 +2957,15 @@ export const stepperCustomSnippets: Record<string, string> = {
           id="baps-stepper-baps-id-1_step_2"
           role="tab"
           aria-controls="baps-stepper-baps-id-1_steppanel_2"
+          aria-selected="true"
+          aria-current="step"
         >
           <span class="p-step-number">2</span>
           <span class="p-step-title">Departments</span>
         </button>
         <p-stepper-separator class="p-stepper-separator"></p-stepper-separator>
       </p-step>
-      <p-step role="presentation" data-p-active="false" data-p-disabled="false" class="p-step">
+      <p-step data-p-active="false" data-p-disabled="false" class="p-step">
         <button
           type="button"
           class="p-step-header"
@@ -3103,6 +2973,7 @@ export const stepperCustomSnippets: Record<string, string> = {
           id="baps-stepper-baps-id-1_step_3"
           role="tab"
           aria-controls="baps-stepper-baps-id-1_steppanel_3"
+          aria-selected="false"
         >
           <span class="p-step-number">3</span>
           <span class="p-step-title">Review</span>

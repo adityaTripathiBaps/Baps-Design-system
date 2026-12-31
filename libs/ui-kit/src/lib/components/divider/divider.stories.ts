@@ -91,9 +91,9 @@ export const ToolbarSeparator: StoryObj<BapsDivider> = {
            between siblings, and pulling baps-button in would need a
            moduleMetadata the rest of this file does not have. -->
       <div style="display:flex; align-items:center; padding:1.5rem; background:#fff; border:1px solid #e1e0e0">
-        <span style="height:2rem; line-height:2rem; padding:0 .75rem; border:1px solid #e1e0e0; border-radius:4px; font-size:.875rem; color:#9f9c9c">Search</span>
+        <span style="height:2rem; line-height:2rem; padding:0 .75rem; border:1px solid #e1e0e0; border-radius:4px; font-size:.875rem; color:var(--color-sampark-text-muted, #716e6e)">Search</span>
         <baps-divider layout="vertical" size="compact" [brand]="brand" />
-        <span style="height:2rem; line-height:2rem; padding:0 .75rem; border-radius:4px; background:#c96868; color:#fff; font-size:.875rem">+ Create Project</span>
+        <span style="height:2rem; line-height:2rem; padding:0 .75rem; border-radius:4px; background:var(--color-sampark-primary-hover, #b44141); color:#fff; font-size:.875rem">+ Create Project</span>
         <baps-divider layout="vertical" size="compact" [brand]="brand" />
         <span style="width:2rem; height:2rem; display:inline-flex; align-items:center; justify-content:center">&#9776;</span>
         <baps-divider layout="vertical" size="compact" [brand]="brand" />
@@ -112,7 +112,7 @@ export const SamparkHeaderSeparator: StoryObj<BapsDivider> = {
   render: () => ({
     template: `
       <div class="baps-ds-sampark" style="display:flex; align-items:center; gap:8px; padding:1.5rem; background:#fff">
-        <span style="height:2rem; line-height:2rem; padding:0 .75rem; border-radius:4px; background:#c96868; color:#fff; font-size:.875rem">Publish</span>
+        <span style="height:2rem; line-height:2rem; padding:0 .75rem; border-radius:4px; background:var(--color-sampark-primary-hover, #b44141); color:#fff; font-size:.875rem">Publish</span>
         <baps-divider layout="vertical" brand="sampark" />
         <span style="width:2rem; height:2rem; display:inline-flex; align-items:center; justify-content:center">&#10005;</span>
       </div>

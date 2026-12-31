@@ -52,3 +52,23 @@ describe('BapsPickList', () => {
     expect(f.componentInstance.target.map((x) => x.name)).toEqual(['Hari']);
   });
 });
+
+describe('BapsPickList filter fields', () => {
+  @Component({
+    imports: [BapsPickList],
+    template: `<baps-picklist [source]="source" [target]="[]" dataKey="id" filterBy="name" sourceHeader="Available" targetHeader="Assigned" />`,
+  })
+  class FilterHost {
+    readonly source = [{ id: 1, name: 'Robbinsville' }];
+  }
+
+  it('drops aria-owns, which dangles while a list is empty', async () => {
+    const f = TestBed.createComponent(FilterHost);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const filters: HTMLElement[] = Array.from(f.nativeElement.querySelectorAll('input[role="searchbox"]'));
+    expect(filters.length).toBe(2);
+    filters.forEach((input) => expect(input.hasAttribute('aria-owns')).toBe(false));
+  });
+});

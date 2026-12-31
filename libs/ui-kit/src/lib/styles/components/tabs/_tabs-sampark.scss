@@ -52,8 +52,8 @@
 /* Active — !important outranks the preset's own components.tabs colours. */
 :is(p-tabs.baps-sampark, .baps-ds-sampark p-tabs) .p-tab-active,
 :is(p-tabs.baps-sampark, .baps-ds-sampark p-tabs) .p-tab[data-p-active='true'] {
-  color: var(--color-sampark-primary-default, #c96868) !important;
-  border-bottom-color: var(--color-sampark-primary-default, #c96868) !important;
+  color: var(--color-sampark-primary-hover, #b44141) !important;
+  border-bottom-color: var(--color-sampark-primary-hover, #b44141) !important;
   font-weight: 600;
 }
 
@@ -72,7 +72,7 @@
 
 /* PrimeNG v21 active bar (ink bar) — maroon for Sampark. */
 :is(p-tabs.baps-sampark, .baps-ds-sampark p-tabs) .p-tablist-active-bar {
-  background: var(--color-sampark-primary-default, #c96868);
+  background: var(--color-sampark-primary-hover, #b44141);
 }
 
 /* ── Dark mode ───────────────────────────────────────────────────────── */

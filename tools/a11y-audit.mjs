@@ -1,16 +1,17 @@
-// Run axe over one story per component and group the violations by rule.
-//
-// Why one per component rather than all 309: a component's stories share their
-// markup and tokens, so the same rule fires on all of them — scanning every
-// story multiplies runtime without adding information. Pass explicit ids to
-// scan a narrower or wider set.
+// Run axe (WCAG 2.2 A/AA rules) over every story in both brands and group the
+// violations by rule. H-03 of the 2026-12-28 audit: the old one-story-per-
+// component sample missed most of what a full sweep finds (1955 contrast nodes
+// against the 52 it reported), because a component's variants do NOT share
+// colours — the failing ones were often the second or third story.
+// Pass explicit ids to scan a narrower set; A11Y_OUT=<file> writes per-story
+// results as JSON; A11Y_WORKERS sets parallel pages (default 3).
 //
 // axe is injected directly rather than read off the Accessibility tab: the tab
 // shows a count that MIXES violations with "incomplete" results (Button reads
 // "Accessibility1" while reporting 0 violations and 1 incomplete), so the panel
 // badge is not a number to gate on.
 import { chromium } from '@playwright/test';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 // One env var for every guard, so tools/with-storybook.mjs can point the
 // whole set at the server it started. Falls back to the port the storybook
@@ -27,49 +28,70 @@ const axeSource = readFileSync(`${store}/${axeDir}/node_modules/axe-core/axe.min
 
 const res = await fetch(`${BASE}/index.json`);
 const index = await res.json();
-const stories = Object.values(index.entries).filter((e) => e.type === 'story');
-
-// First story of each component, unless ids were given on the command line.
+const stories = Object.values(index.entries).filter((e) => e.type === 'story' && !/-interaction$/.test(e.id));
 const wanted = process.argv.slice(2);
-const picked = wanted.length
-  ? stories.filter((s) => wanted.includes(s.id))
-  : Object.values(
-      stories.reduce((acc, s) => {
-        const key = s.title;
-        if (!acc[key] && !/-interaction$/.test(s.id)) acc[key] = s;
-        return acc;
-      }, {}),
-    );
+const picked = wanted.length ? stories.filter((s) => wanted.includes(s.id)) : stories;
+if (!picked.length) throw new Error('no stories matched — check the ids against index.json');
+const jobs = picked.flatMap((s) => ['mybky', 'sampark'].map((brand) => ({ s, brand })));
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const byRule = {};
-
-for (const s of picked) {
-  await page.goto(`${BASE}/iframe.html?viewMode=story&id=${s.id}`, {
-    waitUntil: 'networkidle',
-  });
-  await page.waitForTimeout(700);
-  await page.addScriptTag({ content: axeSource });
-  const result = await page.evaluate(async () => {
-    // eslint-disable-next-line no-undef
-    const r = await axe.run('#storybook-root', { resultTypes: ['violations'] });
-    return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length }));
-  });
-  for (const v of result) {
-    byRule[v.id] ??= { impact: v.impact, count: 0, stories: [] };
-    byRule[v.id].count += v.nodes;
-    byRule[v.id].stories.push(s.title);
-  }
-}
+const perStory = [];
+const errored = [];
+let next = 0;
+await Promise.all(
+  Array.from({ length: Number(process.env.A11Y_WORKERS ?? 3) }, async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    while (next < jobs.length) {
+      const { s, brand } = jobs[next++];
+      // One retry: a cold dev server can miss a single load. A story that
+      // fails twice is reported as errored and fails the gate, it is not skipped.
+      let result;
+      for (let attempt = 0; attempt < 2 && !result; attempt++) {
+        try {
+          await page.goto(`${BASE}/iframe.html?viewMode=story&id=${s.id}&globals=designSystem:${brand}`, { waitUntil: 'load' });
+          // Rendered, or Storybook's error overlay: either way there is something to scan.
+          await page
+            .waitForFunction(() => document.body.classList.contains('sb-show-errordisplay') || document.querySelector('#storybook-root')?.children.length, null, { timeout: 25000 })
+            .catch(() => {});
+          await page.waitForTimeout(500);
+          await page.addScriptTag({ content: axeSource });
+          // The whole document, not #storybook-root: overlays portal to <body>.
+          result = await page.evaluate(async () => {
+            // eslint-disable-next-line no-undef
+            const r = await axe.run(document, {
+              runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+              resultTypes: ['violations'],
+            });
+            return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, targets: v.nodes.slice(0, 3).map((n) => n.target.join(' ')) }));
+          });
+        } catch (e) {
+          if (attempt) errored.push(`${s.id} [${brand}]: ${String(e.message).split("\n")[0]}`);
+        }
+      }
+      if (!result) continue;
+      perStory.push({ id: s.id, brand, violations: result });
+      // Partial results survive a dev-server crash on a long run.
+      if (process.env.A11Y_OUT && perStory.length % 100 === 0) writeFileSync(process.env.A11Y_OUT, JSON.stringify(perStory));
+      for (const v of result) {
+        byRule[v.id] ??= { impact: v.impact, count: 0, stories: new Set() };
+        byRule[v.id].count += v.nodes;
+        byRule[v.id].stories.add(s.title);
+      }
+    }
+    await page.close();
+  }),
+);
 await browser.close();
+if (process.env.A11Y_OUT) writeFileSync(process.env.A11Y_OUT, JSON.stringify(perStory, null, 1));
 
-console.log(`scanned ${picked.length} stories (one per component)\n`);
+console.log(`scanned ${picked.length} stories x 2 brands\n`);
 const rows = Object.entries(byRule).sort((a, b) => b[1].count - a[1].count);
 if (!rows.length) console.log('no violations');
 for (const [rule, v] of rows) {
-  console.log(`${rule}  [${v.impact}]  ${v.count} nodes across ${v.stories.length} stories`);
-  console.log(`   ${v.stories.slice(0, 8).join(', ')}${v.stories.length > 8 ? ', …' : ''}`);
+  const titles = [...v.stories];
+  console.log(`${rule}  [${v.impact}]  ${v.count} nodes across ${titles.length} components`);
+  console.log(`   ${titles.slice(0, 8).join(', ')}${titles.length > 8 ? ', …' : ''}`);
 }
 
 /**
@@ -85,45 +107,38 @@ for (const [rule, v] of rows) {
  * something and lower the number — it is meant to ratchet down.
  */
 const KNOWN = {
+  // Ceilings from the full sweep of 2026-12-30 (1110 stories x 2 brands).
   'color-contrast': {
-    max: 52,
-    why: 'not yet triaged — 52 nodes over 12 stories, needs a design pass',
+    max: 97,
+    why: 'about 85 nodes are disabled UI, which WCAG 1.4.3 exempts but axe cannot tell without aria-disabled (datepicker disabled days, disabled listbox rows, tags, segmented and toggle options, editor, treeselect and multiselect, checkbox hint). Open: social-button third-party brand fills (Facebook #1877f2, Twitter #1da1f2, Dribbble #ea4c89 under white, 12), chips-input dark stories (black text on the dark field, 9), form-controls p-message info text #1e88e5 (1)',
   },
-  'aria-allowed-attr': {
-    max: 2,
-    why: 'progress-bar: PrimeNG binds aria-valuenow on its own host whatever the mode, and neither wrapper lever overrides it. Open design decision in BRAIN.md',
-  },
-  'aria-valid-attr-value': {
-    max: 2,
-    why: 'the same progress-bar host binding as aria-allowed-attr',
+  'nested-interactive': {
+    max: 70,
+    why: 'listbox multiple-with-checkbox: PrimeNG puts the checkbox inside the role=option; the input is aria-hidden but axe still counts the focusable box. divider with-button: a button inside the role=separator in the story',
   },
   'scrollable-region-focusable': {
-    max: 4,
-    why: 'listbox, and orderlist + picklist which reuse its .p-listbox-list-container: proven a false positive and pinned by a test, see listbox.mdx. scrollpanel: PrimeNG leaves .p-scrollpanel-content unfocusable; its role=scrollbar bars take focus and arrow keys instead',
+    max: 52,
+    why: 'listbox, and orderlist + picklist which reuse its .p-listbox-list-container (cdk-drop-list): proven a false positive and pinned by a test, see listbox.mdx. scrollpanel: PrimeNG leaves .p-scrollpanel-content unfocusable; its role=scrollbar bars take focus and arrow keys instead',
   },
-  'aria-required-parent': {
-    max: 5,
-    why: 'speed-dial: PrimeNG puts role=menuitem on both the <li> and the pButton inside it, so each button sits under a menuitem, not the menu. PrimeNG markup; the React port copies it so the shared CSS matches',
+  'target-size': {
+    max: 34,
+    why: 'input-number spinner buttons inside input-group (H-08), pagination and carousel dot indicators, calendar +more link: under 24px by design, open with the design owner',
   },
-  'aria-required-attr': {
-    max: 1,
-    why: 'splitter: PrimeNG puts role=separator on .p-splitter-gutter but aria-valuenow on the focusable handle inside it. PrimeNG markup, mirrored by the React port',
-  },
-  'button-name': {
+  'aria-input-field-name': {
     max: 2,
-    why: 'tree: PrimeNG node toggle is an unnamed <button tabindex=-1>. Keyboard and screen reader users get aria-expanded on the treeitem instead; the button is mouse-only. PrimeNG markup',
+    why: 'iftalabel with-select: the select combobox is named by the floating label element, which axe does not follow. Not yet triaged',
   },
-  'aria-required-children': {
-    max: 1,
-    why: "stepper — PrimeNG puts role=tablist on the stepper ROOT, so the tabpanels sit inside it. Needs an upstream fix or a decision to drop PrimeNG's stepper markup",
+  label: {
+    max: 2,
+    why: 'menu-item sampark-slots: baps-toggleswitch has no ariaLabel input yet (public API addition, waiting on the user)',
   },
-  'aria-dialog-name': {
-    max: 1,
-    why: 'Patterns/Delete confirmation — its baps-dialog does carry a header, so the flagged node has not been identified yet',
+  list: {
+    max: 2,
+    why: 'panel-menu: PrimeNG renders non-li children inside its ul. PrimeNG markup',
   },
 };
 
-const regressions = [];
+const regressions = errored.map((e) => 'not scanned: ' + e);
 for (const [rule, v] of rows) {
   const known = KNOWN[rule];
   if (!known) {

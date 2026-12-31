@@ -330,7 +330,7 @@ export const CustomTemplatesUsingPTemplate: Story = {
             <div style="display: flex; align-items: center; gap: 8px;">
               <i class="pi pi-compass" style="color: var(--color-sampark-primary-default, #c96868);"></i>
               <span style="font-weight: 500;">{{ option.label }}</span>
-              <span style="font-size: 12px; color: var(--color-sampark-text-muted, #9f9c9c);">({{ option.value }})</span>
+              <span style="font-size: 12px; color: var(--color-sampark-text-muted, #716e6e);">({{ option.value }})</span>
             </div>
           </ng-template>
         </baps-listbox>

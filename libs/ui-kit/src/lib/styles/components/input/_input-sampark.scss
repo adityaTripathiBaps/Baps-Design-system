@@ -80,14 +80,11 @@
    ══════════════════════════════════════════════════════════════════════ */
 :is(.baps-ds-sampark, .baps-sampark) {
   /* ── Border ──────────────────────────────────────────────────────── */
-  --input-border-default: var(
-    --color-sampark-border-default,
-    #e1e0e0
-  ); /* Mono/Borders */
-  --input-border-hover: var(
-    --color-sampark-border-hover,
-    #94928f
-  ); /* warm grey-brown */
+  /* Resting stroke at 3:1 on the field (WCAG 1.4.11), user ruling 2026-12-29;
+     Mono/Borders #e1e0e0 was 1.32:1. Hover/focus moves to mono-80 (7.27:1):
+     the old #94928f would now match the resting stroke. */
+  --input-border-default: var(--form-field-sampark-border-color, #989494);
+  --input-border-hover: var(--form-field-sampark-focus-border-color, #595656);
   --input-border-error: var(
     --color-sampark-border-error,
     #ea151a
@@ -112,7 +109,7 @@
   /* SPM dev's placeholder is #9f9c9c, which is the existing text-muted token
      (Mono/60). --color-sampark-text-placeholder holds #979493 despite its
      "Mono/60" note, so the field points at text-muted instead. */
-  --input-text-placeholder: var(--color-sampark-text-muted, #9f9c9c);
+  --input-text-placeholder: var(--color-sampark-text-muted, #716e6e);
   --input-text-filled: var(
     --color-sampark-text-primary,
     #151414
@@ -124,7 +121,7 @@
 
   /* Figma labels this "Mono/40" but the hex (#9F9C9C) is this
      workspace's mono.60 — hex fidelity wins over the palette name. */
-  --input-text-disabled: var(--color-sampark-text-muted, #9f9c9c);
+  --input-text-disabled: var(--color-sampark-text-muted, #716e6e);
 
   /* ── Focus Rings / Shadows — SOLID pale fills, not alpha tints ────────
      Neither hex exists on the sampark palette (mono.20 #f3f2f2 is close
@@ -137,15 +134,15 @@
   ); /* pale tint matching the solid-ring style; not in spec */
 
   /* ── Hint Text — follows the state color ─────────────────────────── */
-  --input-hint-color-error: var(--color-sampark-border-error, #ea151a);
-  --input-hint-color-warning: var(--color-sampark-warning-80, #e08705);
+  --input-hint-color-error: var(--color-sampark-error-text, #dc1418);
+  --input-hint-color-warning: var(--color-sampark-warning-text, #a26104);
 
   /* ── Input Group Addon ───────────────────────────────────────────────
      spm-ui pins no dedicated addon fill in the input spec; the grey
      surface matches --input-bg-disabled. Addon text (#595656) is the
      same in both design systems — inherited from :root. */
   --input-addon-bg: var(--color-sampark-secondary-0, #f8f7f7);
-  --input-addon-border: var(--color-sampark-border-default, #e1e0e0);
+  --input-addon-border: var(--form-field-sampark-border-color, #989494);
 
   /* Leading icon: the :root value is MyBKY Mono/900 (#181b1d), which put a
      MyBKY colour on every Sampark search icon. SPM dev renders #1a0701, which

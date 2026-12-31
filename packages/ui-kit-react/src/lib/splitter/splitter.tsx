@@ -175,7 +175,6 @@ export function BapsSplitter({
           {i < count - 1 && (
             <div
               className="p-splitter-gutter"
-              role="separator"
               tabIndex={-1}
               onPointerDown={(event) => {
                 event.currentTarget.setPointerCapture?.(event.pointerId);
@@ -191,7 +190,10 @@ export function BapsSplitter({
                 className="p-splitter-gutter-handle"
                 tabIndex={0}
                 style={horizontal ? { width: gutterSize } : { height: gutterSize }}
-                aria-orientation={layout}
+                // The focusable handle is the separator; its orientation is the
+                // bar's own, so a horizontal layout has a vertical bar.
+                role="separator"
+                aria-orientation={horizontal ? 'vertical' : 'horizontal'}
                 aria-valuenow={Number((sizes[i] ?? 0).toFixed(4))}
                 onKeyDown={onKeyDown(i)}
                 onKeyUp={end}

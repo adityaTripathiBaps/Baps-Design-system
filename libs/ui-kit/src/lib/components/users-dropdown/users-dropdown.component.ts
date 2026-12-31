@@ -37,7 +37,7 @@ export interface BapsUserGroup {
         [class.ud__trigger--placeholder]="!hasSelection"
         [disabled]="disabled"
         (click)="toggle()"
-        aria-haspopup="listbox"
+        aria-haspopup="menu"
         [attr.aria-expanded]="open"
       >
         <span class="ud__trigger-label">{{ triggerLabel }}</span>
@@ -55,13 +55,10 @@ export interface BapsUserGroup {
         </svg>
       </button>
       @if (open) {
-        <div
-          class="ud__panel"
-          role="listbox"
-          [attr.aria-multiselectable]="
-            selectionMode === 'checkbox' ? true : null
-          "
-        >
+        <!-- The search field sits outside the menu: a menu may only own
+             menu items and groups (axe aria-required-children). Items are
+             baps-menu-item, so the list is the menu, not a listbox. -->
+        <div class="ud__panel">
           <div class="ud__search">
             <input
               bapsInputText
@@ -73,7 +70,7 @@ export interface BapsUserGroup {
               [attr.aria-label]="searchPlaceholder"
             />
           </div>
-          <div class="ud__list" [style.max-height]="maxHeight">
+          <div class="ud__list" role="menu" [attr.aria-label]="placeholder" [style.max-height]="maxHeight">
             @if (users && users.length > 0) {
               @for (g of groups; track g.label ?? $index) {
                 <div

@@ -61,10 +61,11 @@ ${ACTIONS_JSX}
   <input pageHeaderSearch bapsInputText type="search" placeholder="Search volunteers" aria-label="Search volunteers" />
   <baps-button pageHeaderActions label="Add volunteer" icon="plus" />
   <p-tabs pageHeaderTabs value="all">
+    <!-- No tab panels here, so no aria-controls to point at -->
     <p-tablist>
-      <p-tab value="all">All</p-tab>
-      <p-tab value="parking">Parking</p-tab>
-      <p-tab value="kitchen">Kitchen</p-tab>
+      <p-tab value="all" [pt]="{ root: { 'aria-controls': null } }">All</p-tab>
+      <p-tab value="parking" [pt]="{ root: { 'aria-controls': null } }">Parking</p-tab>
+      <p-tab value="kitchen" [pt]="{ root: { 'aria-controls': null } }">Kitchen</p-tab>
     </p-tablist>
   </p-tabs>
 </baps-page-header>`,

@@ -114,8 +114,11 @@ rect**. That split is deliberate — see `brand-theming.md`.
 - **Hover** (desktop only): background darkens one step. Accent buttons
   `--accent-600 → --accent-700`. **Never scale, never shadow-jump.**
 - **Press/active**: darkens two steps plus `translateY(1px)`, 120ms ease-out.
-- **Focus**: 2px ring at 30% opacity, offset 2px. **Always visible on keyboard
-  focus** — see `accessibility.md`.
+- **Focus**: 2px solid ring, offset 2px, at **>=3:1 against the surface**
+  (WCAG 1.4.11; user ruling 2026-12-29 replaced the old "30% opacity", which
+  measured about 1.3:1). MyBKY uses primary-600, Sampark the primary colour.
+  Text fields show focus as a >=3:1 border instead, darker than the >=3:1
+  resting border. **Always visible on keyboard focus** — see `accessibility.md`.
 - **Disabled**: 40% opacity, no pointer events, no hover. The *mechanism* varies
   by component — see `storybook.md` before asserting on it.
 - **Loading**: skeletons pulse at `--ink-100` over 1.6s; spinners only on

@@ -256,6 +256,19 @@ describe('BapsUsersDropdown', () => {
       expect(fixture.componentInstance.seen).toEqual([]);
     });
 
+    it('opens a menu of rows with the search field outside it', async () => {
+      const fixture = await setup();
+      cmp(fixture).toggle();
+      await apply(fixture);
+      const root: HTMLElement = fixture.nativeElement;
+      expect(root.querySelector('.ud__trigger')?.getAttribute('aria-haspopup')).toBe('menu');
+      expect(root.querySelector('.ud__panel')?.hasAttribute('role')).toBe(false);
+      const menu = root.querySelector('[role="menu"]') as HTMLElement;
+      expect(menu.classList).toContain('ud__list');
+      expect(menu.querySelector('input')).toBeNull();
+      expect(menu.querySelectorAll('[role^="menuitem"]').length).toBeGreaterThan(0);
+    });
+
     it('closes on Escape', async () => {
       const fixture = await setup();
       const component = cmp(fixture);

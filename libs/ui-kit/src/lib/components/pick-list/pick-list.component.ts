@@ -22,6 +22,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   template: `
     <p-picklist
       [class.baps-sampark]="brand === 'sampark'"
+      [pt]="filterPt"
       [source]="source"
       [target]="target"
       [dataKey]="dataKey!"
@@ -79,6 +80,14 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   host: { style: 'display: block' },
 })
 export class BapsPickList {
+  /**
+   * Each list's filter field carries `aria-owns="<list id>_list"`, but
+   * PrimeNG 21.1.3 renders that <ul> only while the list has items, so an
+   * empty list leaves the reference dangling (axe aria-valid-attr-value,
+   * critical). The field already points at the focused option through
+   * aria-activedescendant, so the aria-owns is dropped.
+   */
+  protected readonly filterPt = { pcListbox: { pcFilter: { root: { 'aria-owns': null } } } };
   /** Two-way bindable: `[(source)]`. PrimeNG moves items in and out of it. */
   @Input() source: any[] = [];
   /** Two-way bindable: `[(target)]`. */

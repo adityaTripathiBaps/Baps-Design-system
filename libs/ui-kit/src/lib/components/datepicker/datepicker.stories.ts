@@ -248,7 +248,7 @@ export const Constrained: StoryObj<BapsDatepicker> = {
     },
     template: `
       <div style="display:flex; gap:1rem; align-items:flex-start">
-        <baps-datepicker disabled="true" showIcon="true" [(ngModel)]="off"></baps-datepicker>
+        <baps-datepicker disabled="true" showIcon="true" ariaLabel="Start date" [(ngModel)]="off"></baps-datepicker>
         <baps-datepicker
           inline="true"
           [minDate]="min"

@@ -151,7 +151,7 @@ body.baps-dark {
   /* Today is a solid primary fill with white text, as SPM dev draws it
      (computed bg rgb(201,104,104), color #fff; T-28, user chose dev over
      Figma 17512:78298's Primary/10 tint on 2026-11-24). */
-  --datepicker-today-bg: var(--color-sampark-primary-default, #c96868);
+  --datepicker-today-bg: var(--color-sampark-primary-hover, #b44141);
   --datepicker-today-text: var(--color-sampark-mono-0, #ffffff);
 
   /* Panels are 250px wide inside a 500px card — 12px panel padding on
@@ -164,12 +164,12 @@ body.baps-dark {
      range endpoints with Primary/60 #c96868 — the same core brand
      maroon the primary button uses. Re-pointed here rather than in
      _select-sampark.scss so that file stays untouched. */
-  --datepicker-day-selected-bg: var(--color-sampark-primary-default, #c96868);
+  --datepicker-day-selected-bg: var(--color-sampark-primary-hover, #b44141);
 
   /* Weekday row is Mono/60 in Figma; the base skin uses
      --datepicker-muted-text, which Sampark points at Mono/80. */
   .p-datepicker-weekday {
-    color: var(--color-sampark-mono-60, #9f9c9c) !important;
+    color: var(--color-sampark-text-muted, #716e6e) !important;
     /* Figma renders "Su Mo Tu ..." in mixed case with no tracking; the
        base skin's eyebrow treatment turns that into "SU MO TU". */
     text-transform: none !important;

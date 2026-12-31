@@ -38,6 +38,17 @@ describe('BapsSpeedDial', () => {
     expect(f.nativeElement.querySelectorAll('.p-speeddial-item').length).toBe(2);
   });
 
+  it('makes each action button the menu item, with no dangling aria-controls', async () => {
+    const f = await render();
+    const items: HTMLElement[] = Array.from(f.nativeElement.querySelectorAll('.p-speeddial-item'));
+    items.forEach((li) => {
+      expect(li.getAttribute('role')).toBe('none');
+      expect(li.hasAttribute('aria-controls')).toBe(false);
+      expect(li.querySelector('button')?.getAttribute('role')).toBe('menuitem');
+    });
+    expect(f.nativeElement.querySelector('[role="menu"]')).not.toBeNull();
+  });
+
   it('two-way binds visible', async () => {
     const f = await render();
     (f.debugElement.query(By.directive(BapsSpeedDial)).componentInstance as any).onVisible(true);

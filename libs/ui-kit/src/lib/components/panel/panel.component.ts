@@ -12,12 +12,15 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
  *
  * Defaults are PrimeNG's own (primeng-panel.mjs).
  */
+let panelSeq = 0;
+
 @Component({
   selector: 'baps-panel',
   imports: [Panel, SharedModule, NgTemplateOutlet],
   template: `
     <p-panel
       [class.baps-sampark]="brand === 'sampark'"
+      [id]="panelId"
       [header]="header!"
       [toggleable]="toggleable"
       [collapsed]="collapsed"
@@ -26,6 +29,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [showHeader]="showHeader"
       [transitionOptions]="transitionOptions"
       [toggleButtonProps]="toggleButtonProps"
+      [pt]="togglePt"
       [styleClass]="styleClass!"
       (collapsedChange)="onCollapsed($event)"
       (onBeforeToggle)="beforeToggle.emit($event)"
@@ -43,6 +47,33 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
 })
 export class BapsPanel {
   @Input() header?: string;
+
+  /**
+   * PrimeNG 21.1.3 puts the toggle's role="button", aria-label (the header),
+   * aria-controls and aria-expanded on the <p-button> host, around the real
+   * <button>. The <button> had no name (axe `button-name`, critical) and sat
+   * inside another button (`nested-interactive`). Pass Through clears them
+   * from the host and puts them on the <button>. The wrapper owns the panel
+   * id so it can point aria-controls at the content. A template header with
+   * no `header` text falls back to 'Toggle', as the React port does.
+   */
+  protected readonly panelId = `baps-panel-${++panelSeq}`;
+  protected get togglePt(): object {
+    const name = this.header || 'Toggle';
+    const key = `${name}|${this.collapsed}`;
+    if (key !== this.ptKey) {
+      this.ptKey = key;
+      this.cachedTogglePt = {
+        pcToggleButton: {
+          host: { role: null, 'aria-label': null, 'aria-controls': null, 'aria-expanded': null },
+          root: { 'aria-label': name, 'aria-controls': `${this.panelId}_content`, 'aria-expanded': String(!this.collapsed) },
+        },
+      };
+    }
+    return this.cachedTogglePt;
+  }
+  private ptKey = '';
+  private cachedTogglePt: object = {};
   @Input() toggleable = false;
   /** Two-way bindable: `[(collapsed)]`. */
   @Input() collapsed = false;

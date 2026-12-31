@@ -112,7 +112,7 @@ baps-alert .baps-alert--success .baps-alert__text {
 
 baps-alert .baps-alert--warning {
   background: var(--color-mybky-warning-20, #fdedd8);
-  color: var(--color-mybky-warning-80, #c38222);
+  color: var(--color-mybky-warning-text, #94621a);
 }
 baps-alert .baps-alert--warning .baps-alert__bar {
   background: var(--color-mybky-warning-60, #e0a652);
@@ -153,14 +153,14 @@ baps-alert .baps-alert--error .baps-alert__text {
 }
 :is(baps-alert.baps-sampark, .baps-ds-sampark baps-alert) .baps-alert--warning {
   background: var(--color-sampark-warning-5, #fff9ef);
-  color: var(--color-sampark-warning-80, #e08705);
+  color: var(--color-sampark-warning-text, #a26104);
 }
 :is(baps-alert.baps-sampark, .baps-ds-sampark baps-alert) .baps-alert--warning .baps-alert__bar {
   background: var(--color-sampark-warning-60, #faab38);
 }
 :is(baps-alert.baps-sampark, .baps-ds-sampark baps-alert) .baps-alert--error {
   background: var(--color-sampark-error-10, #ffefef);
-  color: var(--color-sampark-error-80, #ea151a);
+  color: var(--color-sampark-error-text, #dc1418);
 }
 :is(baps-alert.baps-sampark, .baps-ds-sampark baps-alert) .baps-alert--error .baps-alert__bar {
   background: var(--color-sampark-error-80, #ea151a);
@@ -288,7 +288,7 @@ baps-alert .baps-alert-card__time {
   flex: none;
   font-size: 12px;
   font-weight: 400;
-  color: var(--color-sampark-text-muted, #9f9c9c);
+  color: var(--color-sampark-text-muted, #716e6e);
 }
 
 baps-alert .baps-alert-card__text {
@@ -377,7 +377,7 @@ baps-alert .baps-alert-card__action:hover {
   background: var(--color-sampark-mono-alpha4, rgba(21, 20, 20, 0.04));
 }
 baps-alert .baps-alert-card__action--primary {
-  color: var(--color-sampark-primary-60, #c96868);
+  color: var(--color-sampark-primary-hover, #b44141);
 }
 baps-alert .baps-alert-card__action--secondary {
   color: var(--color-sampark-text-primary, #151414);

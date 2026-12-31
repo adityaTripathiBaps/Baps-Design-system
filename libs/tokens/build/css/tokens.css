@@ -22,14 +22,17 @@
   --color-mybky-mono-400: #b6b6af; /** Figma Mono/40 — disabled items */
   --color-mybky-mono-450: #8d9ba5; /** Figma "Mono/40 (Disable Item)" on the avatar sheet (22465:97983) — sits between the existing 400 (#b6b6af) and 500 (#6f777d), which is why it is 450 rather than either */
   --color-mybky-mono-500: #6f777d; /** Figma Mono/60 — labels & placeholder */
+  --color-mybky-mono-550: #676e74; /** Muted text step (H-01 2026-12-29): same hue as 500, lowered to clear 4.5:1 on white, mono.50 and blue.50 (4.55-4.94). */
   --color-mybky-mono-600: #565652; /** interpolated */
   --color-mybky-mono-700: #3d4144; /** interpolated */
   --color-mybky-mono-800: #2b2f32; /** Figma Mono/80 — secondary text */
   --color-mybky-mono-900: #181b1d; /** Figma Mono/100 — primary text / dark-mode surface */
   --color-mybky-mono-950: #0f0f0e; /** interpolated — near black */
   --color-mybky-mono-alpha4: rgba(43, 47, 50, 0.04); /** Figma "Mono/20% Black" #2B2F320A (MyBKY) — a tint that sits on any surface. The count cell on the MyBKY filter accordion header (node 25317:119689) overlays the mono.50 header fill. */
+  --color-mybky-mono-field-border: #8f959a; /** Field boundary step (C-03 user ruling 2026-12-29; grey per user 2026-12-31): mono.500 #6f777d lightened toward white until it clears 3:1 on the white field (3.03). The first step kept the mono.300 hue and came out blue (#709ab5); the user asked for a grey border in both brands. */
   --color-mybky-error-80: #e05255; /** invalid / destructive states, gradient light stop */
   --color-mybky-error-100: #c32226; /** danger button gradient dark stop, Figma node 22465:93605 */
+  --color-mybky-error-text: #bc4547; /** Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (5.15), mono.50 (4.92) and the error wash (4.51). For status text, not fills. H-01 2026-12-29, same rule as the 2026-12-04 success/warning text steps */
   --color-mybky-error-surface: #ffebeb; /** Avatar status fill — Figma "error/10" on node 22465:97983 */
   --color-mybky-error-tint: #ec9394; /** Avatar status border — Figma "error/60" on node 22465:97983 */
   --color-mybky-success-50: #d8fdeb;
@@ -46,7 +49,7 @@
   --color-mybky-warning-20: #fdedd8;
   --color-mybky-warning-60: #e0a652;
   --color-mybky-warning-80: #c38222;
-  --color-mybky-warning-text: #9e691c; /** Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.68). For links and status text, not fills. Designer ruling 2026-12-04 */
+  --color-mybky-warning-text: #94621a; /** Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (5.22) and on warning.20 #fdedd8 (4.55). Designer ruling 2026-12-04 (was #9e691c, 4.68 on white but 4.07 on the tint; tint added H-01 2026-12-29). For links and status text, not fills */
   --color-mybky-warning-surface: #fff6eb; /** Avatar status fill — Figma "warning/10" on node 22465:97983 */
   --color-mybky-warning-tint: #ecc893; /** Avatar status border — Figma "warning/60" on node 22465:97983 */
   --color-mybky-text-disabled: #869097;
@@ -64,8 +67,10 @@
   --color-sampark-mono-20: #f3f2f2; /** light backgrounds */
   --color-sampark-mono-40: #bcb9b9; /** disabled text, borders */
   --color-sampark-mono-60: #9f9c9c; /** tertiary text, hints */
+  --color-sampark-mono-70: #716e6e; /** Muted text step (H-01 user ruling 2026-12-29): same hue as 60, lowered to clear 4.5:1 on white and the grey surfaces (4.52-4.72). */
   --color-sampark-mono-80: #595656; /** secondary text */
   --color-sampark-mono-100: #151414; /** primary text, headers */
+  --color-sampark-mono-field-border: #989494; /** Field boundary step (C-03 user ruling 2026-12-29): the field stroke hue (borders #e1e0e0) lowered to 3:1 on the white field (3.00). */
   --color-sampark-mono-borders: #e1e0e0; /** universal border color */
   --color-sampark-mono-alpha4: rgba(21, 20, 20, 0.04); /** Figma "Mono/20% Black" #1514140A — a tint that sits on ANY surface, unlike mono.20 which is an opaque fill. Used for the paginator's active page and the table count badge. */
   --color-sampark-mono-alpha2: rgba(21, 20, 20, 0.02); /** Figma "Mono/10% Black" — the NAME says 10% but the value is #15141405, i.e. 2%. Read the value, not the name. The half-step below alpha4: baps-segmented's unselected-pill hover (node 17512:78179) and baps-input-group's TRAILING addon fill (node 17512:82916), where the LEADING addon uses alpha4. */
@@ -97,6 +102,7 @@
   --color-sampark-error-60: #f27376;
   --color-sampark-error-80: #ea151a; /** core error — input border error, notification badge */
   --color-sampark-error-100: #cc0005;
+  --color-sampark-error-text: #dc1418; /** Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (5.05), error.10 (4.53) and secondary.0 (4.72). For status text, not fills. H-01 2026-12-29, same rule as the 2026-12-04 success/warning text steps */
   --color-sampark-error-alpha20: rgba(234, 21, 26, 0.2); /** Error/80 at 20% alpha — transparent overlay, not the opaque .20 tint */
   --color-sampark-error-alpha10: rgba(234, 21, 26, 0.1); /** Error/80 at 10% alpha — transparent overlay, not the opaque .10 tint */
   --color-sampark-info-5: #f3f8ff;
@@ -113,7 +119,7 @@
   --color-sampark-success-40: #82e3af;
   --color-sampark-success-60: #17b56c; /** core success — progress fill */
   --color-sampark-success-80: #089152;
-  --color-sampark-success-text: #07854b; /** Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04 */
+  --color-sampark-success-text: #07834a; /** Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white and on success.10 #e8fcf0 (4.50). Designer ruling 2026-12-04 (was #07854b, 4.39 on the tint; tint added H-01 2026-12-29). For links and status text, not fills */
   --color-sampark-success-alpha20: rgba(23, 181, 108, 0.2); /** Success/80 on the Figma scale (success.60 here) at 20% alpha — transparent overlay, not the opaque .20 tint */
   --color-sampark-success-alpha10: rgba(23, 181, 108, 0.1); /** Success/80 on the Figma scale (success.60 here) at 10% alpha — transparent overlay, not the opaque .10 tint */
   --color-sampark-warning-5: #fff9ef;
@@ -122,7 +128,7 @@
   --color-sampark-warning-40: #fcca83;
   --color-sampark-warning-60: #faab38; /** core warning */
   --color-sampark-warning-80: #e08705;
-  --color-sampark-warning-text: #a76404; /** Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04 */
+  --color-sampark-warning-text: #a26104; /** Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (4.94) and on warning.5/.10 tints (4.72/4.54). Designer ruling 2026-12-04 (was #a76404, 4.70 on white but 4.32 on the tint; tints added H-01 2026-12-29). For links and status text, not fills */
   --color-sampark-warning-alpha20: rgba(250, 171, 56, 0.2); /** Warning/80 on the Figma scale (warning.60 here) at 20% alpha — transparent overlay, not the opaque .20 tint */
   --color-sampark-warning-alpha10: rgba(250, 171, 56, 0.1); /** Warning/80 on the Figma scale (warning.60 here) at 10% alpha — transparent overlay, not the opaque .10 tint */
   --color-sampark-text-placeholder: #979493;
@@ -516,7 +522,7 @@
   --color-mybky-blue-alpha20: rgb(from var(--color-mybky-blue-400) r g b / 0.2); /** Primary/40 at 20% alpha — the tinted ring on a primary tag. Base is 400, NOT 600: the border is a lighter step than the fill. Same value as the #9fadd933 it replaces. */
   --color-mybky-text-primary: var(--color-mybky-mono-900);
   --color-mybky-text-secondary: var(--color-mybky-mono-800);
-  --color-mybky-text-muted: var(--color-mybky-mono-500);
+  --color-mybky-text-muted: var(--color-mybky-mono-550); /** H-01 (2026-12-29), as the Sampark muted ruling: muted text clears 4.5:1 on the light surfaces it sits on (white, mono.50 #f8fafb, blue.50 #eef0f8). mono.500 #6f777d measured 4.35 / 4.00 there; this is the same hue, darker. */
   --color-mybky-text-inverse: var(--color-mybky-mono-0);
   --color-mybky-border-default: var(--color-mybky-mono-300);
   --color-mybky-surface-card: var(--color-mybky-mono-0);
@@ -547,7 +553,7 @@
   --color-sampark-primary-tint: var(--color-sampark-primary-0);
   --color-sampark-text-primary: var(--color-sampark-mono-100);
   --color-sampark-text-secondary: var(--color-sampark-mono-80);
-  --color-sampark-text-muted: var(--color-sampark-mono-60);
+  --color-sampark-text-muted: var(--color-sampark-mono-70); /** User ruling 2026-12-29 (H-01): muted text clears 4.5:1 (WCAG 1.4.3) on white and on the grey surfaces it sits on (secondary.0 #f8f7f7, #f6f5f5, #f3f2f2: 4.52-4.72). mono.60 #9f9c9c measured 2.72:1 on white; #797676 cleared white but read 4.13-4.2 on the table header and hover greys. Same hue, darker. Not mono.80, which is the body/label ink. */
   --color-sampark-text-disabled: var(--color-sampark-mono-40);
   --color-sampark-text-inverse: var(--color-sampark-mono-0);
   --color-sampark-border-default: var(--color-sampark-mono-borders);
@@ -586,13 +592,13 @@
   --button-mybky-danger-text: var(--color-mybky-mono-0);
   --button-mybky-warning-default: linear-gradient(135deg, var(--color-mybky-warning-60) 0%, var(--color-mybky-warning-80) 100%);
   --button-mybky-warning-hover: linear-gradient(135deg, var(--color-mybky-warning-80) 0%, var(--color-mybky-warning-60) 100%);
-  --button-mybky-warning-text: var(--color-mybky-mono-0);
-  --button-mybky-primary-ghost-text: var(--color-mybky-blue-600);
+  --button-mybky-warning-text: var(--color-mybky-mono-900); /** Dark ink: white on the warning gradient is 2.15:1 (warning.60) to 3.21:1 (warning.80), under WCAG 1.4.3. mono.900 gives 8.0 to 5.3:1. Sampark warning uses dark ink the same way. User ruling 2026-12-28 */
+  --button-mybky-primary-ghost-text: var(--color-mybky-blue-700); /** Designer ruling 2026-12-04 (link rest step that clears AA), applied 2026-12-29 to ghost and link text: blue.700 #4c6095 is 6.15:1 on white; blue.600 was 4.31:1. */
   --button-mybky-secondary-ghost-text: var(--color-mybky-mono-900);
   --button-sampark-radius: var(--radius-sampark-default);
   --button-sampark-font-weight: var(--font-weight-medium);
-  --button-sampark-primary-default: var(--color-sampark-primary-60); /** flat fill — no gradient, unlike mybky. Sampark Portal Figma node 13197:91897 */
-  --button-sampark-primary-hover: var(--color-sampark-primary-80);
+  --button-sampark-primary-default: var(--color-sampark-primary-80); /** flat fill — no gradient, unlike mybky. Figma 13197:91897 draws primary.60, but white on it is 3.71:1 (WCAG 1.4.3); primary.80 is 5.57:1. User ruling 2026-12-28 */
+  --button-sampark-primary-hover: var(--color-sampark-primary-100);
   --button-sampark-primary-active: var(--color-sampark-primary-100);
   --button-sampark-primary-text: var(--color-sampark-mono-0);
   --button-sampark-secondary-default: var(--color-sampark-mono-0);
@@ -600,12 +606,12 @@
   --button-sampark-secondary-border: var(--color-sampark-mono-borders);
   --button-sampark-secondary-text: var(--color-sampark-mono-100);
   --button-sampark-primary-ghost-hover: var(--color-sampark-primary-0); /** light maroon tint on hover — spm-ui p-button-text */
-  --button-sampark-primary-ghost-text: var(--color-sampark-primary-60);
+  --button-sampark-primary-ghost-text: var(--color-sampark-primary-80); /** primary.60 on white is 3.71:1; primary.80 is 5.57:1. User ruling 2026-12-28 */
   --button-sampark-secondary-ghost-hover: var(--color-sampark-mono-alpha4); /** Figma node 13197:92094 (Secondary Ghost / Hover) references Mono/20% Black #1514140A — exactly color.sampark.mono.alpha4. Mirrors button.mybky.secondaryGhost.hover, which is the same 4% ink tint on the mybky mono ramp. */
   --button-sampark-secondary-ghost-text: var(--color-sampark-mono-100); /** Figma node 13197:92066 (Secondary Ghost / Default) — Mono/100 #151414. Sampark had no secondaryGhost block at all, so 8 of the 44 Button cells fell through to PrimeNG's stock text-secondary colours. */
-  --button-sampark-link-text: var(--color-sampark-primary-60); /** p-button-link — underline on hover, spm-ui only variant */
-  --button-sampark-danger-default: var(--color-sampark-primary-60); /** SPM dev renders a danger button ("Discard Changes", p-button-danger) in primary maroon, measured 2026-11-18. The token formalises what ships. Designer ruling 2026-12-04 */
-  --button-sampark-danger-hover: var(--color-sampark-primary-80);
+  --button-sampark-link-text: var(--color-sampark-primary-80); /** p-button-link — underline on hover, spm-ui only variant. primary.80 for 5.57:1, as baps-link. User ruling 2026-12-28 */
+  --button-sampark-danger-default: var(--color-sampark-primary-80); /** SPM dev renders a danger button ("Discard Changes", p-button-danger) in primary maroon, measured 2026-11-18. The token formalises what ships. Designer ruling 2026-12-04. Moved with primary to primary.80 for 5.57:1 white text, user ruling 2026-12-28 */
+  --button-sampark-danger-hover: var(--color-sampark-primary-100);
   --button-sampark-danger-active: var(--color-sampark-primary-100);
   --button-sampark-danger-text: var(--color-sampark-mono-0);
   --button-sampark-warning-default: var(--color-sampark-warning-60); /** Dark ink on the amber fill: white on warning.60 fails contrast. Designer ruling 2026-12-04 */
@@ -615,7 +621,11 @@
   --button-sampark-disabled-border: var(--color-sampark-mono-borders);
   --button-sampark-disabled-text: var(--color-sampark-mono-40);
   --form-field-mybky-border-radius: var(--radius-mybky-pill);
+  --form-field-mybky-border-color: var(--color-mybky-mono-field-border); /** User ruling 2026-12-29 (C-03): the resting field border clears 3:1 on the field surface (WCAG 1.4.11). Grey (user 2026-12-31): mono.500 lightened to 3:1, because the old stroke hue darkened to 3:1 came out blue (#709ab5). Old mono.300 #e4ecf1 measured 1.20:1; this is 3.03:1 on #ffffff. */
+  --form-field-mybky-focus-border-color: var(--color-mybky-blue-600); /** Hover and focus stroke. blue.600 #5f78b8 is 4.32:1 on white and clearly darker than the 3:1 resting border, so focus still reads as a change. The partial reads it through --p-primary-600 so withAccent() keeps reaching the field. */
   --form-field-sampark-border-radius: var(--radius-sampark-default);
+  --form-field-sampark-border-color: var(--color-sampark-mono-field-border); /** User ruling 2026-12-29 (C-03): the resting field border clears 3:1 on the field surface (WCAG 1.4.11). Same hue as the old stroke, lightness lowered until it reaches 3:1; no ramp step sits there. Old mono.borders #e1e0e0 measured 1.32:1; this is 3.00:1 on #ffffff. */
+  --form-field-sampark-focus-border-color: var(--color-sampark-mono-80); /** Hover and focus stroke. The old #94928f (3.10:1) would match the new 3:1 resting border; mono.80 #595656 is 7.27:1 and keeps focus distinct. */
   --card-mybky-radius: var(--radius-mybky-md); /** 8px. NOT radius.mybky.pill — the pill shape is for controls (buttons/inputs/badges), never containers */
   --card-mybky-padding: var(--space-6); /** 24px — CLAUDE.md 'Spacing & Layout': space-5..space-6 inside a card */
   --card-mybky-padding-compact: var(--space-4); /** 16px — dense/table-adjacent cards */
@@ -681,13 +691,13 @@
   --tag-sampark-info-text: var(--color-sampark-info-80);
   --tag-sampark-warning-background: var(--color-sampark-warning-10);
   --tag-sampark-warning-border-hover: var(--color-sampark-warning-80);
-  --tag-sampark-warning-text: var(--color-sampark-warning-80);
+  --tag-sampark-warning-text: var(--color-sampark-warning-text); /** User ruling 2026-12-29 (H-01, as MyBKY tag text): text clears 4.5:1 on its own fill. warning.80 #e08705 was 2.53:1 on #fef4e6; the warning text step (#a26104) is 4.54:1. */
   --tag-sampark-error-background: var(--color-sampark-error-20);
   --tag-sampark-error-border-hover: var(--color-sampark-error-100);
   --tag-sampark-error-text: var(--color-sampark-error-100);
   --tag-sampark-success-background: var(--color-sampark-success-10);
   --tag-sampark-success-border-hover: var(--color-sampark-success-80);
-  --tag-sampark-success-text: var(--color-sampark-success-80);
+  --tag-sampark-success-text: var(--color-sampark-success-text); /** User ruling 2026-12-29 (H-01, as MyBKY tag text): text clears 4.5:1 on its own fill. success.80 #089152 was 3.78:1 on #e8fcf0; the success text step (#07834a) is 4.50:1. */
   --tag-sampark-disabled-border: var(--color-sampark-mono-borders); /** no hover change on disabled */
   --tag-sampark-disabled-text: var(--color-sampark-mono-40); /** #bcb9b9 Mono/40 'Disable Item' */
   --avatar-mybky-radius: var(--radius-mybky-pill); /** full circle — differs from sampark's square avatars */

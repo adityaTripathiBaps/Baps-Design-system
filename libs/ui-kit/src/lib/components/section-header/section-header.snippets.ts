@@ -97,10 +97,11 @@ export const sectionHeaderSnippets: Record<string, SnippetSet> = {
     primeng: `<baps-section-header title="Events" description="Festivals and sabhas this season.">
   <baps-button sectionHeaderActions label="New event" icon="plus" />
   <p-tabs sectionHeaderTabs value="upcoming">
+    <!-- No tab panels here, so no aria-controls to point at -->
     <p-tablist>
-      <p-tab value="upcoming">Upcoming</p-tab>
-      <p-tab value="past">Past</p-tab>
-      <p-tab value="drafts">Drafts</p-tab>
+      <p-tab value="upcoming" [pt]="{ root: { 'aria-controls': null } }">Upcoming</p-tab>
+      <p-tab value="past" [pt]="{ root: { 'aria-controls': null } }">Past</p-tab>
+      <p-tab value="drafts" [pt]="{ root: { 'aria-controls': null } }">Drafts</p-tab>
     </p-tablist>
   </p-tabs>
 </baps-section-header>`,

@@ -75,6 +75,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       (valueChange)="onValueChange($event)"
       [linear]="linear"
       [class.baps-sampark]="brand === 'sampark'"
+      [pt]="rootPt"
     >
       @if (railPosition === 'bottom') {
         <p-step-panels>
@@ -88,11 +89,10 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
         </p-step-panels>
       }
 
-      <!-- Only when asked for. PrimeNG v21 puts role="tablist" on the
-           <p-stepper> ROOT, so everything below is inside the tablist — and
-           a tablist owns tab children. An unconditional wrapper added a
-           generic element between the tablist and the steps for every
-           stepper in the app, whether or not anyone wanted one. -->
+      <!-- Only when asked for. An unconditional wrapper added a generic
+           element around the step list for every stepper in the app,
+           whether or not anyone wanted one. (The tablist role now sits on
+           <p-step-list> itself, see rootPt / stepListPt.) -->
       @if (railClass) {
         <div [class]="railClass">
           <ng-container *ngTemplateOutlet="rail" />
@@ -102,9 +102,9 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       }
 
       <ng-template #rail>
-      <p-step-list>
+      <p-step-list [pt]="stepListPt">
         @for (s of steps; track s.value) {
-          <p-step [value]="s.value">
+          <p-step [value]="s.value" [pt]="stepPt">
             @if (s.icon) {
               <ng-template #content let-activate="activateCallback">
                 <span class="baps-step__connector"></span>
@@ -188,6 +188,19 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   `,
 })
 export class BapsStepperWrapper {
+  /**
+   * PrimeNG 21.1.3 makes the <p-stepper> root the tablist, so the tabpanels
+   * and the step list sit inside it (axe aria-required-children, critical).
+   * The tablist role moves to <p-step-list>, which holds the role="tab"
+   * buttons; the root becomes a plain container around list and panels.
+   * Each <p-step> is role="presentation" plus aria-current. A global ARIA
+   * attribute makes even a plain element a tablist child that is not a tab
+   * (axe aria-required-children), so both go; the tab button keeps
+   * aria-current.
+   */
+  protected readonly rootPt = { root: { role: null } };
+  protected readonly stepListPt = { root: { role: 'tablist' } };
+  protected readonly stepPt = { root: { role: null, 'aria-current': null } };
   /** Which step is open. Two-way bindable: `[(value)]`. */
   @Input() value = 1;
   @Output() valueChange = new EventEmitter<number>();

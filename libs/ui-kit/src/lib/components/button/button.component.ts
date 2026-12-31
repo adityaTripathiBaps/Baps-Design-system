@@ -350,7 +350,7 @@ export class BapsButton {
   /**
    * Visual skin: 'mybky' (default) renders the global MyBky preset — pill
    * radius, gradient fills. 'sampark' applies the flat Sampark Portal
-   * language (4px radius, flat #c96868 primary) via scoped design tokens.
+   * language (4px radius, flat #b44141 primary) via scoped design tokens.
    */
   @Input() brand: BapsBrand = injectBapsBrand();
 

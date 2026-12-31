@@ -141,7 +141,7 @@ baps-split-button:not(.baps-sampark) .p-splitbutton .p-button.p-button-danger:no
 baps-split-button:not(.baps-sampark) .p-splitbutton .p-button.p-button-warn:not(:disabled) {
   background: var(--button-mybky-warning-default, #d99a2b);
   border-color: transparent;
-  color: var(--button-mybky-warning-text, #ffffff);
+  color: var(--button-mybky-warning-text, #181b1d);
 }
 baps-split-button:not(.baps-sampark) .p-splitbutton .p-button.p-button-warn:not(:disabled):hover {
   background: var(--button-mybky-warning-hover, #b87e1f);
@@ -229,8 +229,8 @@ baps-split-button:not(.baps-sampark) .p-splitbutton .p-splitbutton-dropdown {
    may set 'border: none' on primary buttons, so 'border-color' alone has
    no visible effect (border-width stays 0). */
 :is(baps-split-button.baps-sampark, .baps-ds-sampark baps-split-button) .p-splitbutton .p-button:not(.p-button-secondary):not(.p-button-danger):not(.p-button-warn):not(.p-button-success):not(.p-button-info):not(.p-button-help):not(.p-button-contrast):not(:disabled) {
-  background: var(--button-sampark-primary-default, #c96868);
-  border: 1px solid var(--button-sampark-primary-default, #c96868);
+  background: var(--button-sampark-primary-default, #b44141);
+  border: 1px solid var(--button-sampark-primary-default, #b44141);
   color: var(--button-sampark-primary-text, #ffffff);
 }
 :is(baps-split-button.baps-sampark, .baps-ds-sampark baps-split-button) .p-splitbutton .p-button:not(.p-button-secondary):not(.p-button-danger):not(.p-button-warn):not(.p-button-success):not(.p-button-info):not(.p-button-help):not(.p-button-contrast):not(:disabled):hover {

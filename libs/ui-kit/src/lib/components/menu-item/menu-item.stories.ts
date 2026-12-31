@@ -145,7 +145,7 @@ const menuItemMatrix = (brand: 'mybky' | 'sampark') => ({
         <p class="mi-heading">Simple — icon / checkbox / radio</p>
         <div style="display:grid; grid-template-columns:repeat(4, 240px); gap:24px;">
           @for (col of simpleCols; track $index) {
-            <div style="display:flex; flex-direction:column; gap:16px;">
+            <div role="menu" aria-label="Simple items" style="display:flex; flex-direction:column; gap:16px;">
               @for (row of simpleRows; track $index) {
                 <baps-menu-item title="Option" [brand]="brand"
                   [control]="col.control" [media]="col.media"
@@ -161,7 +161,7 @@ const menuItemMatrix = (brand: 'mybky' | 'sampark') => ({
         <p class="mi-heading">User — avatar + name / role</p>
         <div style="display:grid; grid-template-columns:repeat(3, 300px); gap:24px;">
           @for (col of userCols; track $index) {
-            <div style="display:flex; flex-direction:column; gap:8px;">
+            <div role="menu" aria-label="User items" style="display:flex; flex-direction:column; gap:8px;">
               @for (media of userMedias; track $index) {
                 @for (row of userRows; track $index) {
                   <baps-menu-item [brand]="brand"
@@ -178,7 +178,7 @@ const menuItemMatrix = (brand: 'mybky' | 'sampark') => ({
 
       <section class="mi-section">
         <p class="mi-heading">Selection — checked states</p>
-        <div style="display:flex; flex-direction:column; gap:8px; width:300px;">
+        <div role="menu" aria-label="Checked states" style="display:flex; flex-direction:column; gap:8px; width:300px;">
           <baps-menu-item [brand]="brand" control="checkbox" title="Unchecked option"></baps-menu-item>
           <baps-menu-item [brand]="brand" control="checkbox" title="Checked option" [checked]="true" [selected]="true"></baps-menu-item>
           <baps-menu-item [brand]="brand" control="radio" title="Unselected option"></baps-menu-item>
@@ -216,7 +216,7 @@ export const SamparkSlots: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <div class="baps-ds-sampark" style="width: 20rem; display:flex; flex-direction:column;">
+      <div class="baps-ds-sampark" role="menu" aria-label="Slots" style="width: 20rem; display:flex; flex-direction:column;">
         <baps-menu-item title="Status dot">
           <baps-indicator menu-item-leading severity="success" size="s" ariaLabel="Active" />
         </baps-menu-item>

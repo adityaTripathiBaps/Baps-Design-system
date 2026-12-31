@@ -200,6 +200,32 @@ drops the component to MyBKY in the Sampark view. Hide a control with
 overlay wrappers coalesce `appendTo ?? 'body'` so a consumer's undefined does
 not leak either.
 
+**PrimeNG 21.1.3 ARIA defects the wrappers patch** (pre-production audit,
+2026-12-28/29). Each patch carries a comment naming the defect; delete it only
+when the upstream markup changes.
+- `p-treeNode` hands `[pt]="pt"` (the signal, not its value) to child nodes,
+  so **any tree pt is lost from level 2 down**. baps-tree hides the mouse-only
+  toggle and checkbox with an `afterEveryRender` patch instead of pt.
+- Slider range handles bind `aria-valuenow` to `value[0]`/`value[1]` but keep
+  the pair in `values`: never set. baps-slider writes it through pt.
+- Splitter: `role="separator"` sits on the unfocusable gutter, the values on
+  the focusable handle; `aria-orientation` carries the layout, not the bar's
+  own direction; the first `prevSize` never renders (OnPush, set in
+  afterViewInit). baps-splitter moves the role, inverts the orientation and
+  marks the view once.
+- Panel and other `p-button` users: `role`/`aria-label`/`aria-expanded` land on
+  the `<p-button>` host, around the real `<button>`. baps-panel moves them
+  with `pcToggleButton.host`/`.root` pt and owns the panel id.
+- SpeedDial `<li>` and its `<button>` are both `menuitem`. `<li>` → `none`.
+- Listbox filter `aria-owns` points at a `<ul>` only rendered while the list
+  has items (pick-list empty target). Dropped via pt.
+- Stepper root is the `tablist`, holding panels; `p-step` is
+  `presentation` + `aria-current` (which cancels it). baps-stepper (pt) and
+  `bapsStepper` (render patch) move the tablist to `<p-step-list>`.
+- `SplitterPassThroughOptions` types `panel` as required; pass `panel: {}`.
+- pBind removes an attribute for a `null`/`undefined` value and writes after
+  the host bindings, so pt can delete a host attribute PrimeNG sets.
+
 ---
 
 ## Verify — *2026-10-08*
@@ -445,6 +471,15 @@ shipped, and what stays as it was:
 | MyBKY tag text contrast (2026-12-28) | User ruling: tag text clears WCAG AA on its own fill. Same hue, lightness lowered: warning #916119 (4.65:1, was 2.80), error #bf2125 (4.62, was 4.47), success #167e4e (4.64, was 4.41). Info #2265c3 already passed (4.51). New values, not ramp steps: no existing step reached 4.5 on the fills (warning-text #9e691c 4.07, success-text #248458 4.24). Calendar and chat muted text moved to mono-600 (text-muted is 4.35 on those surfaces) | `component.tokens.json` tag.*.text, `_tag.scss`, `_badge-group.scss`, `_calendar.scss`, `_message-thread.scss` |
 | MyBKY terminal radius (2026-12-25) | The preset's 99px pill clipped text on the multi-line box; panel radius `--radius-mybky-md` | `_terminal.scss` |
 | Portalled body copy (2026-12-25) | Drawer content and confirm-popup message take `--font-size-sm`, as the dialog does; they inherited the page's 16px | `_drawer*.scss`, `_confirm-popup.scss` |
+| Sampark button contrast (2026-12-28) | User ruling: filled primary/danger, primary ghost and link move from primary-60 #c96868 (3.71:1 white text) to primary-80 #b44141 (5.57:1); hover/active primary-100. Light scheme only (Sampark dark is off) | `component.tokens.json` button.sampark.*, `sampark.theme.ts`, `_button.scss`, `_split-button.scss` |
+| MyBKY warning button ink (2026-12-28) | User ruling: dark ink mono-900 on the warning gradient (white was 2.15–3.21:1, now 5.3–8.0:1), as Sampark warning already does | `button.mybky.warning.text`, `_button.scss`, `_split-button.scss` |
+| Field boundary and focus (2026-12-29, C-03) | User ruling: the resting field border clears 3:1 on the field surface as a NEW grey step: MyBKY #8f959a (3.03, was #e4ecf1 1.20; mono.500 lightened to 3:1. The first cut kept the mono.300 hue and read blue, #709ab5; user 2026-12-31: borders grey in both brands), Sampark #989494 (3.00, was #e1e0e0 1.32). Hover/focus must stay distinct from it, so it uses an existing darker step: MyBKY primary-600 #5f78b8 (4.32, was primary-400 2.22; read through `--p-primary-600` so accents still reach it), Sampark mono-80 #595656 (7.27; the old #94928f 3.10 would now equal the rest border). Input-group addon borders follow the field. Semantic `border.default` is untouched: cards and dividers stay decorative | `formField.{mybky,sampark}.{borderColor,focusBorderColor}`, `_input.scss`, `_input-sampark.scss`, both presets' `formField` |
+| Focus indicator 3:1 (2026-12-29, H-11) | User ruling: focus indicator >=3:1. Preset `focusRing` is 2px solid offset 2px in both brands: MyBKY primary-600 (was a 30% mix, ~1.3:1), Sampark primary colour #c96868 3.71 (was 1px). baps-checkbox / baps-radio get a 2px `:focus-visible` outline in `--sel-border-hover`; the pale `--sel-ring` stays as the hover halo. `design-language.md` focus rule rewritten to match | `baps.theme.ts`, `sampark.theme.ts`, `_checkbox.scss`, `_radio.scss` |
+| Sampark muted text (2026-12-29, H-01) | User ruling: `color.sampark.text.muted` is a NEW same-hue step at 4.5:1: #716e6e (was mono-60 #9f9c9c 2.72). First set at #797676, which cleared white but read 4.13–4.2 on the table header and hover greys, so it was lowered to clear those too (4.52–4.72). MyBKY muted follows the same rule: #676e74 (mono-500 #6f777d read 4.00–4.35 on mono-50 / blue-50). Not mono-80, which is the label/body ink. Three partials that painted text in raw mono-60 (table header and secondary text, Sampark date-range weekdays) now read text-muted; mono-60 stays for borders, dots and controls | `semantic.tokens.json`, `_table-sampark.scss`, `_datepicker-range.scss` |
+| New primitive steps (2026-12-30) | The ruled colours live in `color.tokens.json` as named primitive steps, never as literals in semantic or component tokens: `mybky.mono.550` #676e74 and `sampark.mono.70` #716e6e (muted), `{mybky,sampark}.mono.fieldBorder` #709ab5 / #989494 (C-03), `{mybky,sampark}.error.text` #bc4547 / #dc1418, and the retuned `warning.text` / `success.text`. Sampark tag warning/success text reference the `.text` steps. No token-exception entry needed | `color.tokens.json` |
+| Brand primary as text (2026-12-29, H-01) | Extends the Sampark button ruling: preset `{primary.color}` = 700 step in both presets (MyBKY #4c6095 6.15, Sampark #b44141 5.57), hover 800, active 900. The kit CSS semantic `--color-*-primary-default` stays at 600/60, because the Sampark button ruling and 55 other rules sit on `primary-hover`; kit CSS that paints primary as TEXT reads `primary-hover` instead (alert/notification links, Sampark navbar title, alert card action, internal-nav accent) | `baps.theme.ts`, `sampark.theme.ts`, the partials named |
+| Status text and severity fills (2026-12-29, H-01) | New `color.*.error.text` steps; warning/success text steps lowered to clear their tints as well as white. Badge and button success/info/danger/warn fills were PrimeNG Material in both presets; now brand status ramps, warn with dark ink. Disabled UI (segmented/toggle disabled options, datepicker disabled days, disabled list items and tags) is WCAG 1.4.3-exempt and stays as is | `color.tokens.json`, presets, `_alert.scss`, `_input*.scss`, `_menu-item.scss` |
+| Sampark tag text contrast (2026-12-29, H-01) | Same rule as MyBKY tag text: warning #a26204 (4.50 on #fef4e6, was warning-80 2.53), success #07834a (4.50 on #e8fcf0, was 3.78). Info 4.81 and error 5.01 already passed. `_tag-sampark.scss` literal fallbacks still show the old hexes (the token always resolves); left for the tag partial's owner | `component.tokens.json` tag.sampark.{warning,success}.text |
 
 Still open, upstream rather than design: the Angular indeterminate progress
 bar (PrimeNG host binding), recorded above.

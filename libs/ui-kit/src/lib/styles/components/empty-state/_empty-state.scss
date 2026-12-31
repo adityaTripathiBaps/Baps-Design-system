@@ -17,7 +17,7 @@ baps-empty-state {
   --baps-empty-state-text: var(--color-mybky-text-secondary, #2b2f32);
   --baps-empty-state-line: var(--color-mybky-border-default, #e4ecf1);
   --baps-empty-state-surface: var(--color-mybky-surface-card, #ffffff);
-  --baps-empty-state-accent: var(--color-mybky-blue-600, #5f78b8);
+  --baps-empty-state-accent: var(--color-mybky-blue-700, #4c6095); /* AA under white, H-01 */
   --baps-empty-state-on-accent: var(--color-mybky-mono-0, #ffffff);
   --baps-empty-state-media: var(--space-12, 3rem);
   --baps-empty-state-width: calc(var(--space-16) * 5 + var(--space-8));

@@ -32,6 +32,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [ariaLabel]="ariaLabel"
       [ariaLabelledBy]="ariaLabelledBy"
       [dt]="dt"
+      [pt]="rangePt"
       (onChange)="onSliderChange($event)"
     ></p-slider>
     @for (v of tooltipValues; track $index) {
@@ -128,6 +129,27 @@ export class BapsSlider implements ControlValueAccessor {
     if (span <= 0) return 0;
     return Math.min(100, Math.max(0, ((value - this.min) / span) * 100));
   }
+
+  /**
+   * PrimeNG 21.1.3 range handles bind `aria-valuenow` to `value[0]` and
+   * `value[1]`, but in range mode it keeps the pair in `values`, so both
+   * handles ship without aria-valuenow (axe `aria-required-attr`, critical)
+   * and screen readers announce no value. Pass Through writes it from the
+   * wrapper's own pair. Cached so the pt object only changes with the value.
+   */
+  get rangePt(): object | undefined {
+    if (!this.range) return undefined;
+    const [start, end] = Array.isArray(this.value) ? this.value : [this.min, this.max];
+    if (start !== this.ptStart || end !== this.ptEnd) {
+      this.ptStart = start;
+      this.ptEnd = end;
+      this.cachedRangePt = { startHandler: { 'aria-valuenow': start }, endHandler: { 'aria-valuenow': end } };
+    }
+    return this.cachedRangePt;
+  }
+  private ptStart?: number;
+  private ptEnd?: number;
+  private cachedRangePt?: object;
 
   get dt(): object | undefined {
     return this.brand === 'sampark' ? SAMPARK_SLIDER_TOKENS : undefined;

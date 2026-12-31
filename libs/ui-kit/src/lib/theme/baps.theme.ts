@@ -74,13 +74,15 @@ export const MyBky = definePreset(Material, {
     fontSize: '14px',
     // Material's base sets focusRing to width 0 / style none, so a keyboard-
     // focused MyBKY button drew no ring at all (measured 2026-12-09, dialog
-    // footer after Tab: `0px none`). Design-language focus rule: 2px at 30%,
-    // offset 2px. Components that set their own focusRing colour (button
-    // severities) keep it; this supplies the width, style and offset.
+    // footer after Tab: `0px none`). 2px solid, offset 2px, at >=3:1 on the
+    // page (user ruling 2026-12-29, WCAG 1.4.11): the old 30% mix of
+    // {primary.color} measured about 1.3:1. primary-600 is 4.32:1 and stays on
+    // the ramp, so an accent still reaches it. Components that set their own
+    // focusRing colour (button severities) keep it.
     focusRing: {
       width: '2px',
       style: 'solid',
-      color: 'color-mix(in srgb, {primary.color} 30%, transparent)',
+      color: '{primary.600}',
       offset: '2px',
     },
     formField: {
@@ -104,15 +106,21 @@ export const MyBky = definePreset(Material, {
     colorScheme: {
       light: {
         primary: {
-          color: '{primary.600}',
+          // H-01 (2026-12-29), extending the Sampark button ruling: {primary.color}
+          // is both text on white (active tab, outlined and text buttons, toggle
+          // labels) and the fill under contrastColor (selected day, chips), so it
+          // takes the step that clears 4.5:1 both ways. MyBKY blue-700 #4c6095 is 6.15:1 with white (blue-600 was 4.31).
+          color: '{primary.700}',
           contrastColor: '{bkymsMono.0}',
-          hoverColor: '{primary.700}',
-          activeColor: '{primary.800}',
+          hoverColor: '{primary.800}',
+          activeColor: '{primary.900}',
         },
         formField: {
           background: '{bkymsMono.0}',
-          borderColor: '{bkymsMono.300}',
-          hoverBorderColor: '{primary.200}',
+          // Field stroke at 3:1, hover/focus at primary-600 (user ruling 2026-12-29, C-03).
+          borderColor: tokens.FormFieldMybkyBorderColor,
+          hoverBorderColor: '{primary.600}',
+          focusBorderColor: '{primary.600}',
           invalidBorderColor: '{bkymsError.80}',
           color: '{bkymsMono.900}',
           placeholderColor: '{bkymsMono.500}',
@@ -189,6 +197,32 @@ export const MyBky = definePreset(Material, {
               activeColor: tokens.ButtonMybkyPrimaryText,
             },
             // Secondary — Figma node 22465:93798 (Default) / :93830 (Hover)
+            // Success and info fills clear 4.5:1 under white (H-01, 2026-12-29); without
+            // them PrimeNG Material showed #4caf50 (2.77) and #03a9f4 (2.62).
+            // ponytail: no darker step exists in either ramp, so hover/active keep the
+            // fill; add success/info hover tokens if a designer wants the feedback.
+            success: {
+              background: tokens.ColorMybkySuccessText,
+              hoverBackground: tokens.ColorMybkySuccessText,
+              activeBackground: tokens.ColorMybkySuccessText,
+              borderColor: tokens.ColorMybkySuccessText,
+              hoverBorderColor: tokens.ColorMybkySuccessText,
+              activeBorderColor: tokens.ColorMybkySuccessText,
+              color: tokens.ColorMybkyMono0,
+              hoverColor: tokens.ColorMybkyMono0,
+              activeColor: tokens.ColorMybkyMono0,
+            },
+            info: {
+              background: tokens.ColorMybkyInfo80,
+              hoverBackground: tokens.ColorMybkyInfo80,
+              activeBackground: tokens.ColorMybkyInfo80,
+              borderColor: tokens.ColorMybkyInfo80,
+              hoverBorderColor: tokens.ColorMybkyInfo80,
+              activeBorderColor: tokens.ColorMybkyInfo80,
+              color: tokens.ColorMybkyMono0,
+              hoverColor: tokens.ColorMybkyMono0,
+              activeColor: tokens.ColorMybkyMono0,
+            },
             secondary: {
               background: tokens.ButtonMybkySecondaryDefault,
               hoverBackground: tokens.ButtonMybkySecondaryHover,
@@ -225,6 +259,15 @@ export const MyBky = definePreset(Material, {
               activeColor: tokens.ButtonMybkyWarningText,
             },
           },
+          // Outlined danger: error text step, 5.15:1 (Material #f44336 was 3.68, H-01).
+          outlined: {
+            danger: {
+              hoverBackground: tokens.ButtonMybkySecondaryGhostHover,
+              activeBackground: tokens.ButtonMybkySecondaryGhostHover,
+              borderColor: tokens.ColorMybkyErrorText,
+              color: tokens.ColorMybkyErrorText,
+            },
+          },
           // Ghost variants use PrimeNG's [text]="true" modifier — Figma "Primary Ghost" /
           // "Secondary Ghost" map to text.primary / text.secondary respectively.
           text: {
@@ -237,6 +280,13 @@ export const MyBky = definePreset(Material, {
               hoverBackground: tokens.ButtonMybkySecondaryGhostHover,
               activeBackground: tokens.ButtonMybkySecondaryGhostHover,
               color: tokens.ButtonMybkySecondaryGhostText,
+            },
+            // Danger text/ghost: the error text step, 5.15:1 on white. PrimeNG
+            // Material's #f44336 was 3.68 (H-01, 2026-12-29).
+            danger: {
+              hoverBackground: tokens.ButtonMybkySecondaryGhostHover,
+              activeBackground: tokens.ButtonMybkySecondaryGhostHover,
+              color: tokens.ColorMybkyErrorText,
             },
           },
         },
@@ -354,6 +404,17 @@ export const MyBky = definePreset(Material, {
       },
       sm: { height: tokens.BadgeMybkySizeXs, minWidth: tokens.BadgeMybkySizeXs },
       lg: { height: tokens.BadgeMybkySizeL, minWidth: tokens.BadgeMybkySizeL },
+      // Severity fills clear 4.5:1 with their label (H-01, 2026-12-29). Without
+      // these the badge fell through to PrimeNG Material (#4caf50 2.77, #f44336
+      // 3.68, #03a9f4 2.62 under white). Amber keeps dark ink, as the warning button.
+      colorScheme: {
+        light: {
+          success: { background: tokens.ColorMybkySuccessText, color: tokens.ColorMybkyMono0 },
+          info: { background: tokens.ColorMybkyInfo80, color: tokens.ColorMybkyMono0 },
+          danger: { background: tokens.ColorMybkyError100, color: tokens.ColorMybkyMono0 },
+          warn: { background: tokens.ColorMybkyWarning60, color: tokens.ColorMybkyMono900 },
+        },
+      },
     },
 
     // Tag — MyBKY's Figma "Badge" chip (node 22465:95582), rendered with p-tag.

@@ -371,7 +371,9 @@ export function BapsSpeedDial({
               <li
                 key={liId}
                 id={liId}
-                role="menuitem"
+                // The default action button is the menuitem; a second one on the
+                // <li> would nest items. A custom renderItem keeps it on the <li>.
+                role={renderItem ? 'menuitem' : 'none'}
                 data-p-active={activeId === liId}
                 className={['p-speeddial-item', it.visible === false && 'p-hidden', activeId === liId && 'p-focus'].filter(Boolean).join(' ')}
                 style={{

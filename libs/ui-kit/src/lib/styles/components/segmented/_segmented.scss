@@ -2,7 +2,7 @@ baps-segmented {
   display: inline-block;
   --baps-seg-surface: var(--color-mybky-mono-0);
   --baps-seg-border: var(--color-mybky-border-default);
-  --baps-seg-accent: var(--color-mybky-primary-default);
+  --baps-seg-accent: var(--color-mybky-primary-hover); /* AA step, H-01 */
   --baps-seg-accent-tint: var(--color-mybky-blue-50);
   --baps-seg-text: var(--color-mybky-text-primary);
   --baps-seg-text-disabled: var(--color-mybky-mono-400);
@@ -36,7 +36,7 @@ baps-segmented {
 :is(baps-segmented.baps-sampark, .baps-ds-sampark baps-segmented) {
   --baps-seg-surface: var(--color-sampark-mono-0);
   --baps-seg-border: var(--color-sampark-mono-borders);
-  --baps-seg-accent: var(--color-sampark-primary-60);
+  --baps-seg-accent: var(--color-sampark-primary-hover); /* AA step, H-01 */
   --baps-seg-accent-tint: var(--color-sampark-primary-0);
   --baps-seg-text: var(--color-sampark-mono-100);
   --baps-seg-text-disabled: var(--color-sampark-mono-40);

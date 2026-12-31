@@ -1,14 +1,11 @@
 import {
-  AfterViewChecked,
   Component,
-  ElementRef,
   ContentChildren,
   EventEmitter,
   Input,
   Output,
   QueryList,
   TemplateRef,
-  inject,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { MenuItem, PrimeTemplate, SharedModule } from 'primeng/api';
@@ -52,6 +49,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [ariaLabel]="ariaLabel!"
       [ariaLabelledBy]="ariaLabelledBy!"
       [id]="id!"
+      [pt]="tpl('item') ? itemPtTemplated : itemPt"
       (visibleChange)="onVisible($event)"
       (onClick)="clicked.emit($event)"
       (onShow)="shown.emit($event)"
@@ -74,21 +72,20 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
   `,
   host: { '[class.baps-sampark]': "brand === 'sampark'" },
 })
-export class BapsSpeedDial implements AfterViewChecked {
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-
+export class BapsSpeedDial {
   /**
-   * PrimeNG 21 gives every action <li> `aria-controls="<id>_item"`, an id no
-   * element has, so axe reports aria-valid-attr-value once per action when the
-   * dial is open. Drop the dangling reference; the toggle's own aria-controls
-   * (the list) is valid and stays.
+   * PrimeNG 21.1.3 action markup, fixed through Pass Through on each <li>:
+   * - every <li> has `aria-controls="<id>_item"`, an id no element has
+   *   (axe aria-valid-attr-value), so it is dropped; the toggle's own
+   *   aria-controls (the list) is valid and stays;
+   * - the <li> and the action <button> inside it are both role="menuitem", so
+   *   the button's parent is a menuitem, not the menu (axe
+   *   aria-required-parent, critical). The <li> becomes role="none" and the
+   *   button is the item. With a custom item template the <li> keeps its role,
+   *   since the template's content may not be an item itself.
    */
-  ngAfterViewChecked(): void {
-    for (const li of this.host.nativeElement.querySelectorAll('.p-speeddial-item[aria-controls]')) {
-      const target = li.getAttribute('aria-controls');
-      if (target && !document.getElementById(target)) li.removeAttribute('aria-controls');
-    }
-  }
+  protected readonly itemPt = { item: { role: 'none', 'aria-controls': null } };
+  protected readonly itemPtTemplated = { item: { 'aria-controls': null } };
 
   @Input() model: MenuItem[] | null = null;
   /** Open state. Two-way bindable: `[(visible)]`. */

@@ -117,7 +117,8 @@ export const BapsStepper = forwardRef<HTMLElement, BapsStepperProps>(
             ...nativeProps,
             ref,
             id,
-            role: 'tablist',
+            // The tablist is the step list, which holds the tabs; the root also
+            // holds the panels, which a tablist may not own.
             // Opts into the frame PrimeNG's preset gives Angular (_stepper.scss).
             'data-baps-framework': 'react',
             className: joinClassNames(
@@ -148,6 +149,7 @@ export const BapsStepList = forwardRef<HTMLElement, BapsStepListProps>(
       {
         ...nativeProps,
         ref,
+        role: 'tablist',
         className: joinClassNames('p-steplist', className),
       },
       steps.map((step, i) => (
@@ -273,6 +275,8 @@ export const BapsStep = forwardRef<HTMLElement, BapsStepProps>(
           id={stepId}
           role="tab"
           aria-controls={panelId}
+          aria-selected={isActive}
+          aria-current={isActive ? 'step' : undefined}
           disabled={isStepDisabled}
           onClick={activate}
         >
@@ -287,8 +291,8 @@ export const BapsStep = forwardRef<HTMLElement, BapsStepProps>(
       {
         ...nativeProps,
         ref,
-        role: 'presentation',
-        'aria-current': isActive ? 'step' : undefined,
+        // No role and no aria-current: either makes this a tablist child that
+        // is not a tab. The tab button inside carries aria-current.
         'data-p-active': String(isActive),
         'data-p-disabled': String(isStepDisabled),
         className: joinClassNames(

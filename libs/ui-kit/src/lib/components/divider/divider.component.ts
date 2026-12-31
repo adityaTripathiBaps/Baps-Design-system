@@ -84,7 +84,7 @@ export type BapsDividerVariant =
     :is(baps-divider.baps-sampark, .baps-ds-sampark baps-divider)
       .p-divider-content {
       background: var(--color-sampark-surface-card, #ffffff);
-      color: var(--color-sampark-text-muted, #9f9c9c);
+      color: var(--color-sampark-text-muted, #716e6e);
       font-size: 0.75rem;
       font-weight: 500;
       padding: 0 0.75rem;

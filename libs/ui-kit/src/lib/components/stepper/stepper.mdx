@@ -1,13 +1,24 @@
 import { Meta, Canvas, Controls } from '@storybook/blocks';
-import { BrandOnly, PropsTable, FrameworkTabs } from '@baps/docs-blocks';
+import {
+  BrandOnly,
+  PropsTable,
+  FrameworkTabs,
+  DemoCard,
+  PageHeader,
+  PageNav,
+} from '@baps/docs-blocks';
 import * as StepperStories from './stepper.stories';
 import { stepperSnippets } from './stepper.snippets';
 
 <Meta of={StepperStories} />
 
-# Stepper
-
+<PageHeader title="Stepper" copyOf={StepperStories.Default}>
 A multi-step flow, over PrimeNG v21 Stepper.
+</PageHeader>
+
+<DemoCard centre="host" title="Stepper example" of={StepperStories.States} snippets={stepperSnippets.States} />
+
+## Overview
 
 <Canvas of={StepperStories.Default} />
 
@@ -198,81 +209,25 @@ Three things in that template are load-bearing and easy to lose:
 
 <FrameworkTabs of={StepperStories.Default} snippets={stepperSnippets.Default} />
 
-### States
+<DemoCard centre="host" title="Active And Completed" of={StepperStories.ActiveAndCompleted} snippets={stepperSnippets.ActiveAndCompleted} />
 
-<Canvas of={StepperStories.States} sourceState="none" />
+<DemoCard centre="host" title="Required Steps" of={StepperStories.RequiredSteps} snippets={stepperSnippets.RequiredSteps} />
 
-<FrameworkTabs of={StepperStories.States} snippets={stepperSnippets.States} />
+<DemoCard centre="host" title="Linear" of={StepperStories.Linear} snippets={stepperSnippets.Linear} />
 
-### Active And Completed
+<DemoCard centre="host" title="First Step" of={StepperStories.FirstStep} snippets={stepperSnippets.FirstStep} />
 
-<Canvas of={StepperStories.ActiveAndCompleted} sourceState="none" />
-
-<FrameworkTabs
-  of={StepperStories.ActiveAndCompleted}
-  snippets={stepperSnippets.ActiveAndCompleted}
-/>
-
-### Required Steps
-
-<Canvas of={StepperStories.RequiredSteps} sourceState="none" />
-
-<FrameworkTabs
-  of={StepperStories.RequiredSteps}
-  snippets={stepperSnippets.RequiredSteps}
-/>
-
-### Linear
-
-<Canvas of={StepperStories.Linear} sourceState="none" />
-
-<FrameworkTabs of={StepperStories.Linear} snippets={stepperSnippets.Linear} />
-
-### First Step
-
-<Canvas of={StepperStories.FirstStep} sourceState="none" />
-
-<FrameworkTabs
-  of={StepperStories.FirstStep}
-  snippets={stepperSnippets.FirstStep}
-/>
-
-### Numbered
-
-<Canvas of={StepperStories.Numbered} sourceState="none" />
-
-<FrameworkTabs
-  of={StepperStories.Numbered}
-  snippets={stepperSnippets.Numbered}
-/>
+<DemoCard title="Numbered" of={StepperStories.Numbered} snippets={stepperSnippets.Numbered} />
 
 <BrandOnly brand="sampark">
 
-### Numbered Sampark
-
-<Canvas of={StepperStories.NumberedSampark} sourceState="none" />
-
-<FrameworkTabs
-  of={StepperStories.NumberedSampark}
-  snippets={stepperSnippets.NumberedSampark}
-/>
+<DemoCard title="Numbered Sampark" of={StepperStories.NumberedSampark} snippets={stepperSnippets.NumberedSampark} />
 
 </BrandOnly>
 
-### Wrapper
+<DemoCard title="Wrapper" of={StepperStories.Wrapper} snippets={stepperSnippets.Wrapper} />
 
-<Canvas of={StepperStories.Wrapper} sourceState="none" />
-
-<FrameworkTabs of={StepperStories.Wrapper} snippets={stepperSnippets.Wrapper} />
-
-### Wrapper Numbered
-
-<Canvas of={StepperStories.WrapperNumbered} sourceState="none" />
-
-<FrameworkTabs
-  of={StepperStories.WrapperNumbered}
-  snippets={stepperSnippets.WrapperNumbered}
-/>
+<DemoCard title="Wrapper Numbered" of={StepperStories.WrapperNumbered} snippets={stepperSnippets.WrapperNumbered} />
 
 ## API
 
@@ -306,3 +261,5 @@ Inputs, outputs and their types, read from the component's own source.
   unvisited step and a failed one do not compete for the same fill.
 - `.p-focus` is PrimeNG's roving-focus marker and is applied on mouse clicks
   too, so the visible focus ring is keyed on `:focus-visible` instead.
+
+<PageNav />

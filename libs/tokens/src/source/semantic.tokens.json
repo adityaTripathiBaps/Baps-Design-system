@@ -4,7 +4,7 @@
       "text": {
         "primary": { "value": "{color.mybky.mono.900}", "legacyMapping": { "eventsUi": "--high-contrast-text-color" } },
         "secondary": { "value": "{color.mybky.mono.800}", "legacyMapping": { "eventsUi": "--text-color-secondary" } },
-        "muted": { "value": "{color.mybky.mono.500}", "legacyMapping": { "eventsUi": "--text-color-muted" } },
+        "muted": { "value": "{color.mybky.mono.550}", "legacyMapping": { "eventsUi": "--text-color-muted" }, "comment": "H-01 (2026-12-29), as the Sampark muted ruling: muted text clears 4.5:1 on the light surfaces it sits on (white, mono.50 #f8fafb, blue.50 #eef0f8). mono.500 #6f777d measured 4.35 / 4.00 there; this is the same hue, darker." },
         "disabled": { "value": "#869097", "legacyMapping": { "eventsUi": "--text-color-disabled" } },
         "inverse": { "value": "{color.mybky.mono.0}" }
       },
@@ -52,7 +52,7 @@
       "text": {
         "primary": { "value": "{color.sampark.mono.100}", "legacyMapping": { "spmUi": "--mono-100" } },
         "secondary": { "value": "{color.sampark.mono.80}", "legacyMapping": { "spmUi": "--mono-80" } },
-        "muted": { "value": "{color.sampark.mono.60}", "legacyMapping": { "spmUi": "--mono-60" } },
+        "muted": { "value": "{color.sampark.mono.70}", "legacyMapping": { "spmUi": "--mono-60" }, "comment": "User ruling 2026-12-29 (H-01): muted text clears 4.5:1 (WCAG 1.4.3) on white and on the grey surfaces it sits on (secondary.0 #f8f7f7, #f6f5f5, #f3f2f2: 4.52-4.72). mono.60 #9f9c9c measured 2.72:1 on white; #797676 cleared white but read 4.13-4.2 on the table header and hover greys. Same hue, darker. Not mono.80, which is the body/label ink." },
         "disabled": { "value": "{color.sampark.mono.40}", "legacyMapping": { "spmUi": "--mono-40" } },
         "placeholder": { "value": "#979493", "legacyMapping": { "spmUi": "--input-text-placeholder" } },
         "inverse": { "value": "{color.sampark.mono.0}" }

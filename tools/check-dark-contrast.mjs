@@ -33,6 +33,11 @@ const STYLED = resolve(REPO, 'node_modules/.pnpm/@primeuix+styled@0.7.4/node_mod
  * Keyed by check id. Anything else that fails is a regression.
  */
 const ACCEPTED = {
+  // Found once the gradient was measured (it used to print n/a): white on the
+  // MyBKY gradient's light stop blue-600 #5f78b8 is 4.32:1, both schemes.
+  // Sampark passes (5.57 light). Open for a user ruling, pre-production audit
+  // 2026-12-28 / 2026-12-29; remove this line once the gradient changes.
+  'button primary label': 'MyBKY gradient light stop 4.32:1, awaiting user ruling',
   // `disabledOpacity` is 0.38 from Material and is NOT scheme-scoped, so the
   // same token drives light (1.70:1) and dark (1.99:1). Raising it is a light
   // change and moves every visual baseline — see dark.scheme.ts.
@@ -104,9 +109,19 @@ function collect(preset) {
   return { light, dark };
 }
 
+/**
+ * Kit tokens the presets point at (`var(--color-sampark-primary-hover)` and the
+ * like) are not emitted by the preset, so they are read from the built
+ * tokens.css. Without this the Sampark primary label resolved to nothing and
+ * the check printed "n/a" and passed.
+ */
+const KIT_TOKENS = new Map(
+  [...readFileSync(resolve(REPO, 'libs/tokens/build/css/tokens.css'), 'utf8').matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]),
+);
+
 const resolveVar = (name, maps, depth = 0) => {
   if (depth > 12) return undefined;
-  const v = maps.dark.has(name) ? maps.dark.get(name) : maps.light.get(name);
+  const v = maps.dark.has(name) ? maps.dark.get(name) : (maps.light.get(name) ?? KIT_TOKENS.get(name));
   return v?.replace(/var\(([^),]+)(?:,[^)]*)?\)/g, (_m, ref) => resolveVar(ref.trim(), maps, depth + 1) ?? '');
 };
 
@@ -163,16 +178,29 @@ const ratio = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
+/** A gradient is as legible as its worst stop: measure every colour in it. */
+const stops = (value) => value?.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g) ?? [];
+
 function measure(fgVar, bgVar, maps, opacity = 1) {
-  const bgRaw = parseColor(resolveVar(bgVar, maps));
-  const fgRaw = parseColor(resolveVar(fgVar, maps));
+  const bgValue = resolveVar(bgVar, maps);
+  if (/gradient\(/.test(bgValue ?? '')) {
+    const each = stops(bgValue).map((c) => measureColors(resolveVar(fgVar, maps), c, maps, opacity));
+    if (!each.length || each.includes(null)) return null;
+    return each.reduce((lo, d) => (d.r < lo.r ? d : lo));
+  }
+  return measureColors(resolveVar(fgVar, maps), bgValue, maps, opacity);
+}
+
+function measureColors(fgValue, bgValue, maps, opacity) {
+  const bgRaw = parseColor(bgValue);
+  const fgRaw = parseColor(fgValue);
   if (!bgRaw || !fgRaw) return null;
   // A translucent token lands on the page surface of its OWN scheme, never on
   // black — otherwise a light-mode tint is measured on a ground it never sits on.
   const page = parseColor(resolveVar('--p-content-background', maps)) ?? [255, 255, 255, 1];
   const bg = over(bgRaw, over(page, [255, 255, 255, 1]));
   const fg = opacity < 1 ? [fgRaw[0], fgRaw[1], fgRaw[2], fgRaw[3] * opacity] : fgRaw;
-  return { r: ratio(over(fg, bg), bg), fg: resolveVar(fgVar, maps), bg: resolveVar(bgVar, maps) };
+  return { r: ratio(over(fg, bg), bg), fg: fgValue, bg: bgValue };
 }
 
 // ------------------------------------------------------------------- checks
@@ -215,7 +243,10 @@ for (const [label, preset] of [['MyBKY', MyBky], ['Sampark', Sampark]]) {
   for (const [id, fg, bg, need, opacity = 1] of checks(darkMaps)) {
     const d = measure(fg, bg, darkMaps, opacity);
     if (!d) {
-      console.log(`${id.padEnd(28)}   n/a          (token not resolvable — check the name)`);
+      // An unresolvable pair used to print n/a and pass, which hid the primary
+      // label in both brands. It is a failure: fix the name or the resolver.
+      failed++;
+      console.log(`${id.padEnd(28)}   n/a          FAIL  (token not resolvable — check the name)`);
       continue;
     }
     const bad = d.r < need;

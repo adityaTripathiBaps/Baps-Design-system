@@ -14,6 +14,20 @@ classification and deprecation policy.
 
 ### Fixed
 
+- **Accessibility: names and roles from the pre-production audit (both frameworks where the React port had the same markup).**
+  - New `imageAlt` on `baps-avatar`; the image alt was always missing.
+  - Tree: the mouse-only toggle and node checkbox are hidden from assistive tech, since the tree item already carries the label, `aria-expanded` and `aria-checked`. Listbox option checkboxes are hidden the same way.
+  - Slider range handles now expose `aria-valuenow`.
+  - Splitter: the focusable handle is the `separator`, and its orientation and value are correct.
+  - Panel toggle: the inner button gets its name and state; it is no longer a button inside a button.
+  - SpeedDial: no more nested menu items.
+  - Users Dropdown: the list is a `menu` and the search field sits outside it.
+  - PickList: the dangling `aria-owns` on an empty list is removed.
+  - Stepper: the tablist role moves to the step list, in `baps-stepper`, `bapsStepper` and React. `<p-step>` loses PrimeNG's `role="presentation"` and `aria-current` (either one made it a tablist child that is not a tab); the tab button carries `aria-selected` and `aria-current="step"`.
+  - New `presentational` input on `baps-menu-item`, used by `baps-listbox` rich rows.
+  - Stories: labels on dropdowns, input groups and date pickers; panel-less tab demos no longer point `aria-controls` at missing panels.
+- **`tools/a11y-audit.mjs` scans every story in both brands (H-03).** It sampled one story per component in one brand and missed most findings (52 contrast nodes reported against 1955 in a full sweep). It now runs axe with the WCAG 2.2 A/AA rules over every non-interaction story × MyBKY and Sampark (2220 pages, about 30 minutes at `A11Y_WORKERS=2`), retries a page once, fails on a page it could not scan, and writes per-story results to `A11Y_OUT`. Docs tooling only.
+- **`check-dark-contrast` measured nothing for the primary button.** It printed n/a for a gradient or a kit `var()` and passed. It now reads tokens.css, measures each gradient stop and fails on n/a.
 - **Docs: OrderList Custom filter pads for its search icon.** The Custom markup wrapped the filter in a <div class="p-iconfield">, while the kit input skin keys the icon padding on PrimeNG's p-iconfield element, so the filter took 40px on the wrong side in MyBKY and none in Sampark. It now writes <p-iconfield class="p-iconfield p-iconfield-left">, as Angular and React render it. Found by the new check-order-list-drift guard. Docs only, no package change.
 - **`@org/ui-kit` declares `@angular/router` as a peer.** `baps-steps` imports it (an optional `Router` inject), and `ui-kit:lint` failed on the missing peer. Apps on Angular 21 already have it.
 - **React BapsConfirmPopup compiles under `exactOptionalPropertyTypes`.** `BapsConfirmProvider` passes possibly-undefined options through, and the focus trap read `items[0]` without a guard; `verify-consumers` (strict React fixture) failed on both.
@@ -83,6 +97,18 @@ classification and deprecation policy.
 
 ### Changed
 
+- **Contrast rulings 2026-12-28/29 (minor: visible style change, no API change).** Measured in the pre-production audit, ruled by the user, both frameworks:
+  - Sampark filled primary and danger buttons, primary ghost and link text move from primary-60 `#c96868` (3.71:1 with white) to primary-80 `#b44141` (5.57:1); hover and active move to primary-100.
+  - MyBKY warning buttons use dark ink `mono-900` on the amber gradient (white was 2.15–3.21:1).
+  - Text fields, selects, input-number, chips, editor, file upload and input-group addons have a resting border at 3:1 on the field: MyBKY `#8f959a` grey (was `#e4ecf1`, 1.20:1), Sampark `#989494` (was `#e1e0e0`, 1.32:1). New tokens `formField.{mybky,sampark}.borderColor`.
+  - Field hover and focus borders are darker than the resting border: MyBKY primary-600 (was primary-400, 2.22:1), Sampark mono-80 (was `#94928f`). New tokens `formField.{mybky,sampark}.focusBorderColor`.
+  - The keyboard focus ring is 2px solid at 3:1 in both presets: MyBKY primary-600 (was a 30% tint), Sampark primary at 2px (was 1px). Checkbox and radio get their own 2px focus outline.
+  - Muted text clears 4.5:1 on white and on the grey and tint surfaces it sits on: Sampark `text.muted` `#716e6e` (was mono-60 `#9f9c9c`, 2.72:1), MyBKY `text.muted` `#676e74` (was mono-500 `#6f777d`, 4.00–4.35 on mono-50 and blue-50). The Sampark table header and secondary text, MyBKY field hints and menu-item subtitles use it.
+  - The PrimeNG presets' `{primary.color}` moves to the 700 step (MyBKY blue-700 `#4c6095` 6.15:1, Sampark primary-80 `#b44141` 5.57:1); hover and active move one step each. It is text on white (active tab, outlined and text buttons) and the fill under white text (selected day, chips). MyBKY ghost, link and outlined button text use blue-700 (was blue-600, 4.31:1). Internal-nav active item, bar and badge use the same steps (were 3.79 / 3.41:1 on the active wash). Alert and notification links and the Sampark navbar title read the hover step.
+  - New status text steps: `color.{mybky,sampark}.error.text` (`#bc4547`, `#dc1418`). The warning and success text steps darken slightly to clear their tints as well as white (MyBKY warning `#94621a`, Sampark warning `#a26104`, Sampark success `#07834a`). Alert titles, field hints and menu-item danger text use them (Sampark error was 4.07–4.25:1, MyBKY error 3.81:1, warning 2.15–2.79:1).
+  - Active tabs, segmented and Sampark date-range accents, the MyBKY selected day and the empty-state file chip use the same AA steps. Danger text buttons (confirm-popup reject) use the error text step (PrimeNG Material `#f44336` was 3.68:1).
+  - Badge and button success, info, danger and warn fills come from the brand status ramps in both presets (they fell through to PrimeNG Material: `#4caf50` 2.77:1, `#03a9f4` 2.62:1, `#f44336` 3.68:1 under white). Warn keeps dark ink.
+  - Sampark warning and success tag text clears 4.5:1 on its own tint, as MyBKY tag text already did: warning `#a26204` (was `#e08705`, 2.53:1), success `#07834a` (was `#089152`, 3.78:1).
 - **Password colours move to kit tokens (minor: visible style change, no API change).** The strength meter used PrimeNG's Material slate (#cbd5e1 track, #F44336 / #FFC107 / #4CAF50, #475569 icon); it now uses the brand `border-default`, `state-error` / `-warning` / `-success` and `text-muted` tokens, and the overlay is the select panel (radius, border, shadow). Angular and React match.
 - **Designer rulings 2026-12-04 (minor: visible style change, no API change).** Primary link rest colour moves to the step that clears WCAG AA (MyBKY `#4c6095` 6.15:1, Sampark `#b44141` 5.57:1); hover goes a step darker plus underline. Success and warning links use new `--color-{mybky,sampark}-{success,warning}-text` steps (4.65–4.70:1; were 2.75–4.05). Sampark `--warn` button and preset `warn` now render amber with Mono/100 ink. Sampark info avatar (HTML/CSS) takes the Sampark info ramp instead of MyBKY blue. MyBKY `baps-input-number` inside `baps-input-group` now joins the group frame as Sampark does.
 

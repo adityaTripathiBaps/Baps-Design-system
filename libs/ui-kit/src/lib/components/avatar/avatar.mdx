@@ -49,7 +49,7 @@ The BAPS wrapper components (`baps-avatar` and `baps-avatargroup`) wrap PrimeNG'
 </baps-avatar>
 
 <!-- Image -->
-<baps-avatar image="/assets/users/aditya.png" shape="circle" size="l" />
+<baps-avatar image="/assets/users/aditya.png" imageAlt="Priya Shah" shape="circle" size="l" />
 
 <!-- Sampark skin (bordered square, maroon tint) -->
 <baps-avatar brand="sampark" label="AT" size="s" />
@@ -224,7 +224,7 @@ Inputs, outputs and their types, read from the component's own source.
 
 ## Accessibility
 
-- An `image` avatar should carry meaningful alt text via the surrounding context or an `ariaLabel`; PrimeNG renders the image without an inherent `alt` describing the person.
+- `imageAlt` becomes the image's `alt`. It is empty by default, which marks the image as decorative: right when the person's name is printed next to the avatar. When the avatar is the only thing naming the person, set `imageAlt` to their name. React takes the same `imageAlt` prop, and there it is required.
 - Initials alone are ambiguous to screen-reader users — ensure the full name is available nearby (a tooltip, adjacent label, or `ariaLabel`).
 - `statusDot="online" | "offline"` adds the status as hidden text, so a colour-only dot is not the only cue. Put a translated word in `statusLabel` if the app is not in English. The older `[statusDot]="true"` adds no text.
 - `verified` adds hidden "Verified" text (`verifiedLabel` to translate it), so the tick is not a colour-only cue. The placeholder icon is decorative: name the avatar from the text next to it.

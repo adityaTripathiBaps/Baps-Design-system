@@ -20,8 +20,8 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [class.menu-item--two-line]="!!subtitle"
       [attr.role]="role"
       [attr.aria-checked]="ariaChecked"
-      [attr.aria-disabled]="disabled ? true : null"
-      [attr.tabindex]="disabled ? null : 0"
+      [attr.aria-disabled]="disabled && !presentational ? true : null"
+      [attr.tabindex]="disabled || presentational ? null : 0"
       (click)="activate()"
       (keydown.enter)="activate()"
       (keydown.space)="$event.preventDefault(); activate()"
@@ -154,16 +154,24 @@ export class BapsMenuItem {
   @Input() selected = false;
   @Input() disabled = false;
   @Input() brand: BapsBrand = injectBapsBrand();
+  /**
+   * Layout only: no role, no tab stop, no aria-checked / aria-disabled. For a
+   * row drawn inside something that already is the item, such as a
+   * baps-listbox option (role="option"); a menuitem in there is a nested
+   * interactive control (axe aria-required-parent, nested-interactive).
+   */
+  @Input() presentational = false;
   @Output() activated = new EventEmitter<void>();
 
-  get role(): string {
+  get role(): string | null {
+    if (this.presentational) return null;
     if (this.control === 'checkbox') return 'menuitemcheckbox';
     if (this.control === 'radio') return 'menuitemradio';
     return 'menuitem';
   }
 
   get ariaChecked(): boolean | null {
-    return this.control === 'checkbox' || this.control === 'radio'
+    return !this.presentational && (this.control === 'checkbox' || this.control === 'radio')
       ? this.checked
       : null;
   }

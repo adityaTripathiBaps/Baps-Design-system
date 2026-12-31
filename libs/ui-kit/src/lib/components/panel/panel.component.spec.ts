@@ -32,6 +32,19 @@ describe('BapsPanel', () => {
     expect(f.componentInstance.folded).toBe(true);
   });
 
+  it('names the toggle button from the header and keeps its state on the button, not its host', () => {
+    const f = TestBed.createComponent(Host);
+    f.detectChanges();
+    const button = f.nativeElement.querySelector('.p-panel-header button') as HTMLElement;
+    expect(button.getAttribute('aria-label')).toBe('Robbinsville');
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    const content = f.nativeElement.querySelector('#' + button.getAttribute('aria-controls'));
+    expect(content?.querySelector('.body')).not.toBeNull();
+    const host = f.nativeElement.querySelector('p-button.p-panel-toggle-button, .p-panel-header p-button') as HTMLElement;
+    expect(host.hasAttribute('role')).toBe(false);
+    expect(host.hasAttribute('aria-label')).toBe(false);
+  });
+
   it('marks the Sampark brand on the PrimeNG panel', () => {
     const f = TestBed.createComponent(Host);
     f.componentInstance.brand.set('sampark');

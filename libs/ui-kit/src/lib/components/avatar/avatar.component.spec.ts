@@ -347,3 +347,39 @@ describe('BapsAvatar Untitled additions', () => {
     expect(el.classList.contains('baps-avatar-border')).toBe(true);
   });
 });
+
+/**
+ * PrimeNG's Avatar renders `<img>` with no `alt` and has no input for one, so
+ * every image avatar failed axe `image-alt` (critical) until `imageAlt` was
+ * routed through Pass Through. These tests read the rendered element, because
+ * the binding is invisible to the compiler: a PrimeNG upgrade that renames the
+ * `image` pt section would silently drop the attribute again.
+ */
+describe('BapsAvatar image alt', () => {
+  @Component({
+    imports: [BapsAvatar],
+    template: `<baps-avatar image="data:image/gif;base64,R0lGODlhAQABAAAAACw=" [imageAlt]="alt()" />`,
+  })
+  class Host {
+    alt = signal('');
+  }
+
+  it('writes an empty alt by default, so the image is decorative', () => {
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    expect(img.getAttribute('alt')).toBe('');
+  });
+
+  it('writes imageAlt onto the img and follows changes', () => {
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.alt.set('Priya Shah');
+    fixture.detectChanges();
+    const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    expect(img.getAttribute('alt')).toBe('Priya Shah');
+
+    fixture.componentInstance.alt.set('Nilesh Patel');
+    fixture.detectChanges();
+    expect(img.getAttribute('alt')).toBe('Nilesh Patel');
+  });
+});

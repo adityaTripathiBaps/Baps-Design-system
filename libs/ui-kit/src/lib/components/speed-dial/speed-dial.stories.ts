@@ -24,7 +24,7 @@ const ITEMS: MenuItem[] = [
 /** A box with the dial pinned where the demo puts it. */
 const box = (inner: string, height = '28rem') =>
   `<div style="position:relative;height:${height};border:1px dashed var(--p-content-border-color);border-radius:var(--p-content-border-radius)">${inner}</div>`;
-const at = (css: string, attrs: string) => `<baps-speed-dial [model]="items" ${attrs} [style]="{ position: 'absolute', ${css} }" />`;
+const at = (css: string, attrs: string) => `<baps-speed-dial [model]="items" ariaLabel="Actions" ${attrs} [style]="{ position: 'absolute', ${css} }" />`;
 
 /** Drive the inputs from the Controls panel. */
 export const Playground: Story = {

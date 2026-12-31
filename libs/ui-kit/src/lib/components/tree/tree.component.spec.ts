@@ -48,3 +48,27 @@ describe('BapsTree', () => {
     expect(f.componentInstance.picked?.label).toBe('Edison');
   });
 });
+
+describe('BapsTree checkbox mode', () => {
+  @Component({
+    imports: [BapsTree],
+    template: `<baps-tree [value]="nodes" selectionMode="checkbox" [(selection)]="picked" />`,
+  })
+  class CheckHost {
+    readonly nodes: TreeNode[] = [{ key: 'na', label: 'North America', expanded: true, children: [{ key: 'ed', label: 'Edison' }] }];
+    picked: TreeNode[] = [];
+  }
+
+  it('hides the mouse-only toggles and checkboxes, the treeitem carries the state', async () => {
+    const f = TestBed.createComponent(CheckHost);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const inputs: HTMLInputElement[] = Array.from(f.nativeElement.querySelectorAll('input[type="checkbox"]'));
+    expect(inputs.length).toBe(2);
+    inputs.forEach((i) => expect(i.getAttribute('aria-hidden')).toBe('true'));
+    const toggles: HTMLElement[] = Array.from(f.nativeElement.querySelectorAll('.p-tree-node-toggle-button'));
+    expect(toggles.length).toBe(2);
+    toggles.forEach((b) => expect(b.getAttribute('aria-hidden')).toBe('true'));
+  });
+});

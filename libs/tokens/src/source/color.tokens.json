@@ -92,6 +92,14 @@
           "value": "#6f777d",
           "comment": "Figma Mono/60 — labels & placeholder"
         },
+        "550": {
+          "value": "#676e74",
+          "comment": "Muted text step (H-01 2026-12-29): same hue as 500, lowered to clear 4.5:1 on white, mono.50 and blue.50 (4.55-4.94)."
+        },
+        "fieldBorder": {
+          "value": "#8f959a",
+          "comment": "Field boundary step (C-03 user ruling 2026-12-29; grey per user 2026-12-31): mono.500 #6f777d lightened toward white until it clears 3:1 on the white field (3.03). The first step kept the mono.300 hue and came out blue (#709ab5); the user asked for a grey border in both brands."
+        },
         "600": {
           "value": "#565652",
           "comment": "interpolated"
@@ -114,6 +122,10 @@
         }
       },
       "error": {
+        "text": {
+          "value": "#bc4547",
+          "comment": "Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (5.15), mono.50 (4.92) and the error wash (4.51). For status text, not fills. H-01 2026-12-29, same rule as the 2026-12-04 success/warning text steps"
+        },
         "80": {
           "value": "#e05255",
           "comment": "invalid / destructive states, gradient light stop"
@@ -184,8 +196,8 @@
           "value": "#c38222"
         },
         "text": {
-          "value": "#9e691c",
-          "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.68). For links and status text, not fills. Designer ruling 2026-12-04"
+          "value": "#94621a",
+          "comment": "Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (5.22) and on warning.20 #fdedd8 (4.55). Designer ruling 2026-12-04 (was #9e691c, 4.68 on white but 4.07 on the tint; tint added H-01 2026-12-29). For links and status text, not fills"
         },
         "surface": {
           "value": "#fff6eb",
@@ -256,6 +268,14 @@
         "60": {
           "value": "#9f9c9c",
           "comment": "tertiary text, hints"
+        },
+        "70": {
+          "value": "#716e6e",
+          "comment": "Muted text step (H-01 user ruling 2026-12-29): same hue as 60, lowered to clear 4.5:1 on white and the grey surfaces (4.52-4.72)."
+        },
+        "fieldBorder": {
+          "value": "#989494",
+          "comment": "Field boundary step (C-03 user ruling 2026-12-29): the field stroke hue (borders #e1e0e0) lowered to 3:1 on the white field (3.00)."
         },
         "80": {
           "value": "#595656",
@@ -359,6 +379,10 @@
         }
       },
       "error": {
+        "text": {
+          "value": "#dc1418",
+          "comment": "Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (5.05), error.10 (4.53) and secondary.0 (4.72). For status text, not fills. H-01 2026-12-29, same rule as the 2026-12-04 success/warning text steps"
+        },
         "10": {
           "value": "#ffefef"
         },
@@ -437,8 +461,8 @@
           "value": "#089152"
         },
         "text": {
-          "value": "#07854b",
-          "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04"
+          "value": "#07834a",
+          "comment": "Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white and on success.10 #e8fcf0 (4.50). Designer ruling 2026-12-04 (was #07854b, 4.39 on the tint; tint added H-01 2026-12-29). For links and status text, not fills"
         },
         "alpha20": {
           "value": "rgba(23, 181, 108, 0.2)",
@@ -470,8 +494,8 @@
           "value": "#e08705"
         },
         "text": {
-          "value": "#a76404",
-          "comment": "Text-on-white step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 (4.70). For links and status text, not fills. Designer ruling 2026-12-04"
+          "value": "#a26104",
+          "comment": "Text step: same hue as 80, lightness lowered to clear WCAG AA 4.5:1 on white (4.94) and on warning.5/.10 tints (4.72/4.54). Designer ruling 2026-12-04 (was #a76404, 4.70 on white but 4.32 on the tint; tints added H-01 2026-12-29). For links and status text, not fills"
         },
         "alpha20": {
           "value": "rgba(250, 171, 56, 0.2)",

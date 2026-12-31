@@ -102,6 +102,15 @@ baps-radio .p-radiobutton-input:focus-visible {
   outline: 0;
 }
 
+/* Keyboard focus gets its own 2px ring at >=3:1 (user ruling 2026-12-29,
+   WCAG 1.4.11). The pale --sel-ring above is the hover halo; at 12-15% alpha
+   it was the only focus cue. --sel-border-hover is the brand's dark accent
+   (MyBKY primary-active, Sampark primary-hover), offset like the button ring. */
+baps-radio .p-radiobutton-input:focus-visible + .p-radiobutton-box {
+  outline: 2px solid var(--sel-border-hover);
+  outline-offset: 2px;
+}
+
 baps-radio .p-radiobutton.p-disabled .p-radiobutton-input {
   cursor: not-allowed;
 }

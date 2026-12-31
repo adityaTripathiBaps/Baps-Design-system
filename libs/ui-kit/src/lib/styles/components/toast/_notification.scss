@@ -21,7 +21,8 @@ baps-notification {
   --baps-notification-title: var(--color-mybky-text-primary);
   --baps-notification-text: var(--color-mybky-text-secondary);
   --baps-notification-close: var(--color-mybky-text-muted);
-  --baps-notification-accent: var(--color-mybky-primary-default);
+  /* Link text on white: hover step (blue-700, 6.15:1), not blue-600 (4.31). H-01. */
+  --baps-notification-accent: var(--color-mybky-primary-hover);
   --baps-notification-accent-hover: var(--color-mybky-primary-hover);
   --baps-notification-hover: var(--color-mybky-mono-alpha4);
   --baps-notification-radius: calc(var(--radius-mybky-md) + var(--space-1));
@@ -51,7 +52,7 @@ baps-notification {
   --baps-notification-title: var(--color-sampark-text-primary);
   --baps-notification-text: var(--color-sampark-text-secondary);
   --baps-notification-close: var(--color-sampark-text-muted);
-  --baps-notification-accent: var(--color-sampark-primary-default);
+  --baps-notification-accent: var(--color-sampark-primary-hover); /* primary-80, 5.57:1 (H-01) */
   --baps-notification-accent-hover: var(--color-sampark-primary-hover);
   --baps-notification-hover: var(--color-sampark-mono-alpha4);
   --baps-notification-radius: calc(var(--radius-sampark-md) + var(--space-1));

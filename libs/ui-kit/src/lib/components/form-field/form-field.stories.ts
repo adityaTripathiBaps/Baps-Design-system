@@ -840,20 +840,20 @@ export const Dropdowns: Story = {
     template: `
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:560px;">
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-          <label style="font-weight:500;">Default dropdown</label>
-          <baps-select appendTo="body" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select city"></baps-select>
+          <label id="ffd-1" style="font-weight:500;">Default dropdown</label>
+          <baps-select ariaLabelledBy="ffd-1" appendTo="body" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select city"></baps-select>
         </div>
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-          <label style="font-weight:500;">MultiSelect</label>
-          <baps-multi-select appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip"></baps-multi-select>
+          <label id="ffd-2" style="font-weight:500;">MultiSelect</label>
+          <baps-multi-select ariaLabelledBy="ffd-2" appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip"></baps-multi-select>
         </div>
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-          <label style="font-weight:500;">DatePicker</label>
-          <baps-datepicker appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select date"></baps-datepicker>
+          <label id="ffd-3" style="font-weight:500;">DatePicker</label>
+          <baps-datepicker ariaLabelledBy="ffd-3" appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select date"></baps-datepicker>
         </div>
         <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-          <label style="font-weight:500;">Disabled dropdown</label>
-          <baps-select appendTo="body" [options]="cities" [(ngModel)]="disabledCity" optionLabel="label" optionValue="value" [disabled]="true"></baps-select>
+          <label id="ffd-4" style="font-weight:500;">Disabled dropdown</label>
+          <baps-select ariaLabelledBy="ffd-4" appendTo="body" [options]="cities" [(ngModel)]="disabledCity" optionLabel="label" optionValue="value" [disabled]="true"></baps-select>
         </div>
       </div>
     `,
@@ -887,28 +887,28 @@ export const SamparkDropdowns: Story = {
       <div class="baps-ds-sampark">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:560px;">
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-            <label style="font-weight:500;">Default dropdown</label>
-            <baps-select appendTo="body" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select city"></baps-select>
+            <label id="ffs-1" style="font-weight:500;">Default dropdown</label>
+            <baps-select ariaLabelledBy="ffs-1" appendTo="body" [options]="cities" [(ngModel)]="selectedCity" optionLabel="label" optionValue="value" placeholder="Select city"></baps-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-            <label style="font-weight:500;">MultiSelect</label>
-            <baps-multi-select appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip"></baps-multi-select>
+            <label id="ffs-2" style="font-weight:500;">MultiSelect</label>
+            <baps-multi-select ariaLabelledBy="ffs-2" appendTo="body" [options]="cities" [(ngModel)]="selectedCities" optionLabel="label" optionValue="value" placeholder="Select cities" display="chip"></baps-multi-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-            <label style="font-weight:500;">DatePicker</label>
-            <baps-datepicker appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select date"></baps-datepicker>
+            <label id="ffs-3" style="font-weight:500;">DatePicker</label>
+            <baps-datepicker ariaLabelledBy="ffs-3" appendTo="body" [(ngModel)]="selectedDate" [showIcon]="true" placeholder="Select date"></baps-datepicker>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-            <label style="font-weight:500;">Disabled dropdown</label>
-            <baps-select appendTo="body" [options]="cities" [(ngModel)]="disabledCity" optionLabel="label" optionValue="value" [disabled]="true"></baps-select>
+            <label id="ffs-4" style="font-weight:500;">Disabled dropdown</label>
+            <baps-select ariaLabelledBy="ffs-4" appendTo="body" [options]="cities" [(ngModel)]="disabledCity" optionLabel="label" optionValue="value" [disabled]="true"></baps-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-            <label style="font-weight:500;">Warning dropdown</label>
-            <baps-select appendTo="body" styleClass="p-inputtext-warning" [options]="cities" [(ngModel)]="warningCity" optionLabel="label" optionValue="value"></baps-select>
+            <label id="ffs-5" style="font-weight:500;">Warning dropdown</label>
+            <baps-select ariaLabelledBy="ffs-5" appendTo="body" styleClass="p-inputtext-warning" [options]="cities" [(ngModel)]="warningCity" optionLabel="label" optionValue="value"></baps-select>
           </div>
           <div class="field" style="display:flex; flex-direction:column; gap:6px;">
-            <label style="font-weight:500;">Invalid dropdown</label>
-            <baps-select appendTo="body" [invalid]="true" [options]="cities" [(ngModel)]="invalidCity" optionLabel="label" optionValue="value" placeholder="Required"></baps-select>
+            <label id="ffs-6" style="font-weight:500;">Invalid dropdown</label>
+            <baps-select ariaLabelledBy="ffs-6" appendTo="body" [invalid]="true" [options]="cities" [(ngModel)]="invalidCity" optionLabel="label" optionValue="value" placeholder="Required"></baps-select>
           </div>
         </div>
       </div>

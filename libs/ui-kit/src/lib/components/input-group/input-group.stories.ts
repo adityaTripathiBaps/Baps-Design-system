@@ -197,13 +197,13 @@ export const WithInputNumber: StoryObj<BapsInputGroup> = {
     template: `
       <div style="display:flex; flex-direction:column; gap:1rem; width:220px">
         <baps-input-group brand="mybky" prefix="min" suffix="days">
-          <baps-input-number brand="mybky" [(ngModel)]="count" [showButtons]="true" buttonLayout="stacked" [min]="1" [max]="100" />
+          <baps-input-number brand="mybky" ariaLabel="Minimum days" [(ngModel)]="count" [showButtons]="true" buttonLayout="stacked" [min]="1" [max]="100" />
         </baps-input-group>
         <baps-input-group brand="sampark" prefix="min" suffix="days">
-          <baps-input-number brand="sampark" [(ngModel)]="count" [showButtons]="true" buttonLayout="stacked" [min]="1" [max]="100" />
+          <baps-input-number brand="sampark" ariaLabel="Minimum days" [(ngModel)]="count" [showButtons]="true" buttonLayout="stacked" [min]="1" [max]="100" />
         </baps-input-group>
         <baps-input-group brand="sampark" prefix="max" suffix="days">
-          <baps-input-number brand="sampark" [(ngModel)]="locked" [showButtons]="false" [disabled]="true" />
+          <baps-input-number brand="sampark" ariaLabel="Maximum days" [(ngModel)]="locked" [showButtons]="false" [disabled]="true" />
         </baps-input-group>
       </div>
     `,
@@ -288,11 +288,11 @@ export const SamparkControlAddons: StoryObj<BapsInputGroup> = {
     template: `
       <div class="baps-ds-sampark" style="display: grid; gap: 16px; width: 166px">
         <baps-input-group brand="sampark">
-          <baps-input-number [(ngModel)]="every" [showButtons]="false" [min]="0" brand="sampark"></baps-input-number>
-          <baps-select input-group-control brand="sampark" [options]="units" optionLabel="name" optionValue="id" [(ngModel)]="unit" appendTo="body"></baps-select>
+          <baps-input-number ariaLabel="Repeat every" [(ngModel)]="every" [showButtons]="false" [min]="0" brand="sampark"></baps-input-number>
+          <baps-select input-group-control brand="sampark" ariaLabel="Unit" [options]="units" optionLabel="name" optionValue="id" [(ngModel)]="unit" appendTo="body"></baps-select>
         </baps-input-group>
         <baps-input-group class="w-auto" brand="sampark">
-          <baps-datepicker brand="sampark" [(ngModel)]="time" [timeOnly]="true" hourFormat="12" placeholder="Select time" appendTo="body"></baps-datepicker>
+          <baps-datepicker brand="sampark" ariaLabel="Time" [(ngModel)]="time" [timeOnly]="true" hourFormat="12" placeholder="Select time" appendTo="body"></baps-datepicker>
           <button input-group-control type="button" (click)="period = period === 'AM' ? 'PM' : 'AM'">{{ period }}</button>
         </baps-input-group>
       </div>

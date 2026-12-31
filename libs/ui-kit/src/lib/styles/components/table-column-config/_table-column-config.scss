@@ -60,7 +60,7 @@
   padding: 0.5rem 0 0.25rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--color-sampark-text-muted, #9f9c9c);
+  color: var(--color-sampark-text-muted, #716e6e);
 }
 .ct-cfg .ct-cfg-item {
   display: flex;
@@ -82,7 +82,7 @@
   display: inline-flex;
   width: 1.0625rem;
   height: 1.125rem;
-  color: var(--color-sampark-text-muted, #9f9c9c);
+  color: var(--color-sampark-text-muted, #716e6e);
   cursor: grab;
   /* Resets for the reorderable-row variant, which is a <button> (keyboard
      reorder via ArrowUp/ArrowDown) — the locked/pinned rows above stay
@@ -130,7 +130,7 @@
   border: none;
   padding: 0.25rem;
   cursor: pointer;
-  color: var(--color-sampark-text-muted, #9f9c9c);
+  color: var(--color-sampark-text-muted, #716e6e);
 }
 .ct-cfg .ct-cfg-pin-btn svg,
 .ct-cfg .ct-cfg-pin-btn i {

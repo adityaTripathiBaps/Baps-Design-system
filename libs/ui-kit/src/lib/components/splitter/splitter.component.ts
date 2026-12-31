@@ -1,4 +1,4 @@
-import { Component, ContentChildren, EventEmitter, Input, Output, QueryList, TemplateRef } from '@angular/core';
+import { Component, ContentChildren, EventEmitter, Input, Output, QueryList, TemplateRef, ViewChild, afterNextRender } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { PrimeTemplate, SharedModule } from 'primeng/api';
 import { Splitter } from 'primeng/splitter';
@@ -13,6 +13,24 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
  * or `<ng-template #panel>`, in order. `panelSizes` are percentages.
  * Defaults are PrimeNG's own (primeng-splitter.mjs).
  */
+/**
+ * PrimeNG 21.1.3 puts role="separator" on the outer gutter (tabindex -1, no
+ * value) and aria-valuenow / aria-orientation on the inner handle, which is
+ * the focusable part but has no role. axe: `aria-required-attr` on the
+ * gutter and `aria-allowed-attr` on the handle, both critical. The role
+ * moves to the handle so the thing that takes focus is the separator.
+ * aria-orientation is the bar's own direction: a horizontal layout has a
+ * vertical bar. PrimeNG binds the layout instead, so pt overrides it.
+ */
+const gutterPt = (orientation: 'horizontal' | 'vertical') => ({
+  // Empty, but SplitterPassThroughOptions types `panel` as required (21.1.3).
+  panel: {},
+  gutter: { role: null },
+  gutterHandle: { role: 'separator', 'aria-orientation': orientation },
+});
+const GUTTER_PT_HORIZONTAL_LAYOUT = gutterPt('vertical');
+const GUTTER_PT_VERTICAL_LAYOUT = gutterPt('horizontal');
+
 @Component({
   selector: 'baps-splitter',
   imports: [Splitter, SharedModule, NgTemplateOutlet],
@@ -29,6 +47,7 @@ import { BapsBrand, injectBapsBrand } from '../../theme/brand';
       [panelStyleClass]="panelStyleClass!"
       [panelStyle]="panelStyle"
       [styleClass]="styleClass!"
+      [pt]="layout === 'vertical' ? gutterPtVertical : gutterPtHorizontal"
       (onResizeStart)="resizeStart.emit($event)"
       (onResizeEnd)="resizeEnd.emit($event)"
     >
@@ -56,6 +75,19 @@ export class BapsSplitter {
   @Input() panelStyle: any;
   @Input() styleClass?: string;
   @Input() brand: BapsBrand = injectBapsBrand();
+
+  /**
+   * PrimeNG computes the first panel size (the handle's aria-valuenow) in its
+   * own afterViewInit but never marks its OnPush view, so the value stays
+   * missing until the first drag. One mark after the first render shows it.
+   */
+  @ViewChild(Splitter) private splitter?: Splitter;
+  constructor() {
+    afterNextRender(() => this.splitter?.cd.markForCheck());
+  }
+
+  protected readonly gutterPtHorizontal = GUTTER_PT_HORIZONTAL_LAYOUT;
+  protected readonly gutterPtVertical = GUTTER_PT_VERTICAL_LAYOUT;
 
   @Output() readonly resizeStart = new EventEmitter<any>();
   @Output() readonly resizeEnd = new EventEmitter<any>();

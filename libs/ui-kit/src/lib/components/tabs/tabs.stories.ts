@@ -173,10 +173,11 @@ export const Sizes: StoryObj<TabsArgs> = {
         (size) => `
       <p style="font-size: 12px; margin: 16px 0 4px;">size="${size}"</p>
       <p-tabs bapsTabs [brand]="brand" size="${size}" value="0">
+        <!-- No tab panels here, so no aria-controls to point at -->
         <p-tablist>
-          <p-tab value="0">Header I</p-tab>
-          <p-tab value="1">Header II</p-tab>
-          <p-tab value="2" [disabled]="true">Header III</p-tab>
+          <p-tab value="0" [pt]="{ root: { 'aria-controls': null } }">Header I</p-tab>
+          <p-tab value="1" [pt]="{ root: { 'aria-controls': null } }">Header II</p-tab>
+          <p-tab value="2" [disabled]="true" [pt]="{ root: { 'aria-controls': null } }">Header III</p-tab>
         </p-tablist>
       </p-tabs>`,
       )

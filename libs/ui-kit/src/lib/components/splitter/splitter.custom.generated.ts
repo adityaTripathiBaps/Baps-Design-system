@@ -18,12 +18,13 @@ export const splitterCustomSnippets: Record<string, string> = {
         Families
       </div>
     </div>
-    <div class="p-splitter-gutter" role="separator" tabindex="-1">
+    <div class="p-splitter-gutter" tabindex="-1">
       <div
         class="p-splitter-gutter-handle"
         tabindex="0"
         style="width: 4px"
-        aria-orientation="horizontal"
+        role="separator"
+        aria-orientation="vertical"
         aria-valuenow="50"
       ></div>
     </div>
@@ -57,12 +58,13 @@ export const splitterCustomSnippets: Record<string, string> = {
         Families
       </div>
     </div>
-    <div class="p-splitter-gutter" role="separator" tabindex="-1">
+    <div class="p-splitter-gutter" tabindex="-1">
       <div
         class="p-splitter-gutter-handle"
         tabindex="0"
         style="width: 4px"
-        aria-orientation="horizontal"
+        role="separator"
+        aria-orientation="vertical"
         aria-valuenow="50"
       ></div>
     </div>
@@ -96,12 +98,13 @@ export const splitterCustomSnippets: Record<string, string> = {
         Filters
       </div>
     </div>
-    <div class="p-splitter-gutter" role="separator" tabindex="-1">
+    <div class="p-splitter-gutter" tabindex="-1">
       <div
         class="p-splitter-gutter-handle"
         tabindex="0"
         style="width: 4px"
-        aria-orientation="horizontal"
+        role="separator"
+        aria-orientation="vertical"
         aria-valuenow="25"
       ></div>
     </div>
@@ -135,12 +138,13 @@ export const splitterCustomSnippets: Record<string, string> = {
         Map
       </div>
     </div>
-    <div class="p-splitter-gutter" role="separator" tabindex="-1">
+    <div class="p-splitter-gutter" tabindex="-1">
       <div
         class="p-splitter-gutter-handle"
         tabindex="0"
         style="height: 4px"
-        aria-orientation="vertical"
+        role="separator"
+        aria-orientation="horizontal"
         aria-valuenow="50"
       ></div>
     </div>
@@ -174,12 +178,13 @@ export const splitterCustomSnippets: Record<string, string> = {
         Regions
       </div>
     </div>
-    <div class="p-splitter-gutter" role="separator" tabindex="-1">
+    <div class="p-splitter-gutter" tabindex="-1">
       <div
         class="p-splitter-gutter-handle"
         tabindex="0"
         style="width: 4px"
-        aria-orientation="horizontal"
+        role="separator"
+        aria-orientation="vertical"
         aria-valuenow="20"
       ></div>
     </div>
@@ -199,12 +204,13 @@ export const splitterCustomSnippets: Record<string, string> = {
               Summary
             </div>
           </div>
-          <div class="p-splitter-gutter" role="separator" tabindex="-1">
+          <div class="p-splitter-gutter" tabindex="-1">
             <div
               class="p-splitter-gutter-handle"
               tabindex="0"
               style="height: 4px"
-              aria-orientation="vertical"
+              role="separator"
+              aria-orientation="horizontal"
               aria-valuenow="40"
             ></div>
           </div>

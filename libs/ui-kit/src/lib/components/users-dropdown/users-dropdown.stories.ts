@@ -223,9 +223,10 @@ export const OpenPanelInteraction: Story = {
 
     await userEvent.click(canvas.getByRole('button', { name: /Select user/i }));
 
-    // Measured: the panel is a role="listbox" whose people are role="menuitem"
-    // (not "option"), grouped under role="group". Portaled to <body>.
-    await waitFor(() => expect(page.getByRole('listbox')).toBeInTheDocument(), { timeout: 8000 });
+    // The list is a role="menu" of role="menuitem" people, grouped under
+    // role="group" (was a listbox holding menuitems, invalid ARIA; C-05).
+    // Portaled to <body>.
+    await waitFor(() => expect(page.getByRole('menu')).toBeInTheDocument(), { timeout: 8000 });
     await expect(page.getAllByRole('menuitem').length).toBeGreaterThan(0);
   },
 };

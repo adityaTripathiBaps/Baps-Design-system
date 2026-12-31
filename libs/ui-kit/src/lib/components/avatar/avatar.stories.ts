@@ -296,7 +296,7 @@ export const SamparkVariants: Story = {
         </div>
         <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
           <baps-avatar brand="sampark" label="GP" variant="warning" />
-          <code style="font-size:11px; color:#9f9c9c;">warning*</code>
+          <code style="font-size:11px; color:var(--color-sampark-text-muted, #716e6e);">warning*</code>
         </div>
       </div>
     `,

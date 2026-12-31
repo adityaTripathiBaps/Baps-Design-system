@@ -108,7 +108,7 @@ baps-breadcrumb:not(.baps-dark *) {
 }
 
 :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-item-link {
-  color: var(--color-sampark-text-muted, #9f9c9c);
+  color: var(--color-sampark-text-muted, #716e6e);
   font-weight: 400;
   text-decoration: none;
   transition: color 120ms ease;
@@ -130,7 +130,7 @@ baps-breadcrumb:not(.baps-dark *) {
 
 /* Separator */
 :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb) .p-breadcrumb-separator {
-  color: var(--color-sampark-text-muted, #9f9c9c);
+  color: var(--color-sampark-text-muted, #716e6e);
   margin: 0 0.125rem;
 }
 
@@ -138,7 +138,7 @@ baps-breadcrumb:not(.baps-dark *) {
 :is(baps-breadcrumb.baps-sampark, .baps-ds-sampark baps-breadcrumb)
   .p-breadcrumb-home-item
   .p-breadcrumb-item-icon {
-  color: var(--color-sampark-text-muted, #9f9c9c);
+  color: var(--color-sampark-text-muted, #716e6e);
   font-size: 0.875rem;
 }
 

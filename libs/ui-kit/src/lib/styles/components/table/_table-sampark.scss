@@ -35,16 +35,16 @@ $s: ':is(baps-table.baps-sampark, .baps-ds-sampark baps-table)';
 #{$s-vars} {
   --table-border: var(--color-sampark-border-default, #e1e0e0);
   --table-header-bg: var(--color-sampark-mono-10, #f8f7f7);
-  --table-header-text: var(--color-sampark-mono-60, #9f9c9c);
+  --table-header-text: var(--color-sampark-text-muted, #716e6e);
   --table-body-text: var(--color-sampark-text-primary, #151414);
-  --table-secondary-text: var(--color-sampark-mono-60, #9f9c9c);
+  --table-secondary-text: var(--color-sampark-text-muted, #716e6e);
   --table-row-bg: var(--color-sampark-mono-0, #ffffff);
   --table-row-hover: var(--color-sampark-mono-20, #f3f2f2);
   --table-row-striped: var(--color-sampark-mono-5, #fafafa);
   --table-row-selected: var(--color-sampark-primary-0, #fbf4f4);
   --table-row-selected-text: var(--color-sampark-text-primary, #151414);
-  --table-disabled-text: var(--color-sampark-text-muted, #9f9c9c);
-  --table-sort-icon: var(--color-sampark-text-muted, #9f9c9c);
+  --table-disabled-text: var(--color-sampark-text-muted, #716e6e);
+  --table-sort-icon: var(--color-sampark-text-muted, #716e6e);
   /* Primary/80, not Primary/default. The sort affordance is the one place the
      table uses the deeper accent — spm-ui writes it as --accent-80 (#b44141)
      on both the sorted column icon and the multi-sort pill's arrow. */

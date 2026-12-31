@@ -25,7 +25,9 @@ baps-internal-navbar {
   --baps-inav-text: var(--color-mybky-text-secondary, #2b2f32);
   --baps-inav-text-strong: var(--color-mybky-text-primary, #181b1d);
   --baps-inav-hover-bg: var(--color-mybky-mono-50, #f8fafb);
-  --baps-inav-accent: var(--color-mybky-blue-600, #5f78b8);
+  /* AA step (2026-12-29): the accent is the active label on active-bg and the
+     badge fill under white; blue-600 was 3.79:1 there, blue-700 is 5.40:1 (6.15 on white). */
+  --baps-inav-accent: var(--color-mybky-blue-700, #4c6095);
   --baps-inav-active-bg: var(--color-mybky-blue-50, #eef0f8);
   --baps-inav-disabled: var(--color-mybky-text-disabled, #869097);
   --baps-inav-on-accent: var(--color-mybky-mono-0, #ffffff);
@@ -36,11 +38,12 @@ baps-internal-navbar {
 :is(baps-internal-navbar.baps-sampark, .baps-ds-sampark baps-internal-navbar) {
   --baps-inav-surface: var(--color-sampark-surface-card, #ffffff);
   --baps-inav-border: var(--color-sampark-border-default, #e1e0e0);
-  --baps-inav-title: var(--color-sampark-text-muted, #9f9c9c);
+  --baps-inav-title: var(--color-sampark-text-muted, #716e6e);
   --baps-inav-text: var(--color-sampark-text-secondary, #595656);
   --baps-inav-text-strong: var(--color-sampark-text-primary, #151414);
   --baps-inav-hover-bg: var(--color-sampark-secondary-0, #f8f7f7);
-  --baps-inav-accent: var(--color-sampark-primary-default, #c96868);
+  /* primary-80 as the Sampark button ruling: #c96868 was 3.41:1 on active-bg, #b44141 is 5.13:1. */
+  --baps-inav-accent: var(--color-sampark-primary-80, #b44141);
   --baps-inav-active-bg: var(--color-sampark-primary-0, #fbf4f4);
   --baps-inav-disabled: var(--color-sampark-text-disabled, #bcb9b9);
   --baps-inav-on-accent: var(--color-sampark-mono-0, #ffffff);

@@ -355,3 +355,26 @@ describe('BapsListbox PrimeNG pass-through (primeng.dev/listbox)', () => {
     expect(f.componentInstance.control.touched).toBe(true);
   });
 });
+
+describe('BapsListbox checkbox mode', () => {
+  @Component({
+    imports: [BapsListbox],
+    template: `<baps-listbox ariaLabel="Airport" [options]="options" [multiple]="true" [checkbox]="true" [showToggleAll]="true" [filter]="true" />`,
+  })
+  class CheckHost {
+    readonly options: BapsListboxOption[] = [
+      { label: 'Heathrow', value: 'LHR' },
+      { label: 'Changi', value: 'SIN' },
+    ];
+  }
+
+  it('hides the decorative option and toggle-all checkboxes, the option carries aria-selected', async () => {
+    const f = TestBed.createComponent(CheckHost);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const inputs: HTMLInputElement[] = Array.from(f.nativeElement.querySelectorAll('input[type="checkbox"]'));
+    expect(inputs.length).toBeGreaterThanOrEqual(2);
+    inputs.forEach((i) => expect(i.getAttribute('aria-hidden')).toBe('true'));
+  });
+});

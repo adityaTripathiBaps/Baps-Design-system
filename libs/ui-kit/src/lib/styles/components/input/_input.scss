@@ -115,11 +115,14 @@ $input-invalid-variants: (
    ══════════════════════════════════════════════════════════════════════ */
 :root {
   /* ── Border ──────────────────────────────────────────────────────── */
-  --input-border-default: #e4ecf1; /* Mono/Borders — default stroke */
-  /* Primary/40 — hover + focus stroke. Read from the preset's primary ramp
-     (same #9fadd9 by default) so an app's withAccent() primary reaches the
-     field; a literal here kept every input blue under any accent. */
-  --input-border-hover: var(--p-primary-400, #9fadd9);
+  /* Resting stroke at 3:1 on the field (WCAG 1.4.11), user ruling 2026-12-29;
+     mono.300 #e4ecf1 was 1.20:1. */
+  --input-border-default: var(--form-field-mybky-border-color, #8f959a);
+  /* Primary/600 — hover + focus stroke, 4.32:1 and darker than the resting
+     stroke so focus reads as a change (was primary-400, 2.22:1). Read from the
+     preset's primary ramp so an app's withAccent() primary reaches the field;
+     a literal here kept every input blue under any accent. */
+  --input-border-hover: var(--p-primary-600, #5f78b8);
   --input-border-error: #e05255; /* Error/80 — all error strokes */
   --input-border-warning: #e0a652; /* Warning/80 — warning/updated stroke */
 
@@ -146,9 +149,9 @@ $input-invalid-variants: (
   --input-shadow-warning: rgba(224, 166, 82, 0.35); /* Warning #E0A652 @ 35% */
 
   /* ── Hint Text ───────────────────────────────────────────────────── */
-  --input-hint-color: #6f777d; /* Mono/60 — default hint */
-  --input-hint-color-error: #e05255; /* Error/80 — error hint */
-  --input-hint-color-warning: #e0a652; /* Warning/80 — warning hint */
+  --input-hint-color: var(--color-mybky-text-muted, #676e74); /* muted text, 4.5:1 (H-01) */
+  --input-hint-color-error: var(--color-mybky-error-text, #bc4547); /* error text step, 4.5:1 (Error/80 was 3.81) */
+  --input-hint-color-warning: var(--color-mybky-warning-text, #94621a); /* warning text step (Warning/60 was 2.15) */
 
   /* ── Labels ──────────────────────────────────────────────────────── */
   --label-color: #595656; /* Mono/80 */
@@ -161,7 +164,7 @@ $input-invalid-variants: (
 
   /* ── Input Group Addon ───────────────────────────────────────────── */
   --input-addon-bg: #f8fafb;
-  --input-addon-border: #e4ecf1;
+  --input-addon-border: var(--form-field-mybky-border-color, #8f959a);
   --input-addon-text: #595656;
   --input-addon-width: 2.5rem;
 

@@ -125,10 +125,10 @@ import { BAPS_ALL_ICON_NAMES, type BapsIconName } from './icon-set';
 
     .ig__tile--copied {
       border-color: #089152;
-      color: #089152;
+      color: var(--color-sampark-success-text, #07834a);
       background: #f1f9f4;
     }
-    .ig__tile--copied code { color: #089152; }
+    .ig__tile--copied code { color: var(--color-sampark-success-text, #07834a); }
     .ig__tile--copied baps-icon { transform: none; }
 
     .ig__empty { font-size: 0.875rem; color: #6f777d; }
@@ -259,13 +259,13 @@ export const InheritsColour: Story = {
   render: () => ({
     template: `
       <div style="display:flex; gap:2rem; align-items:center;">
-        <span style="color:#c96868; display:inline-flex; align-items:center; gap:.4rem;">
+        <span style="color:var(--color-sampark-primary-hover, #b44141); display:inline-flex; align-items:center; gap:.4rem;">
           <baps-icon name="trash" size="md" /> Sampark maroon
         </span>
-        <span style="color:#5f78b8; display:inline-flex; align-items:center; gap:.4rem;">
+        <span style="color:var(--color-mybky-primary-hover, #4c6095); display:inline-flex; align-items:center; gap:.4rem;">
           <baps-icon name="info-circle" size="md" /> MyBKY blue
         </span>
-        <span style="color:#089152; display:inline-flex; align-items:center; gap:.4rem;">
+        <span style="color:var(--color-sampark-success-text, #07834a); display:inline-flex; align-items:center; gap:.4rem;">
           <baps-icon name="check-circle" size="md" /> Success
         </span>
       </div>

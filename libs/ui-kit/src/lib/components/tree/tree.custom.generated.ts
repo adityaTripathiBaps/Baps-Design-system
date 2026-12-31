@@ -45,7 +45,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -82,7 +82,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -125,7 +125,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -163,7 +163,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -201,7 +201,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -218,7 +218,13 @@ export const treeCustomSnippets: Record<string, string> = {
             </svg>
           </button>
           <div class="p-checkbox p-component p-tree-node-checkbox" data-p-partialchecked="false">
-            <input class="p-checkbox-input" tabindex="-1" readonly="" type="checkbox" />
+            <input
+              class="p-checkbox-input"
+              tabindex="-1"
+              aria-hidden="true"
+              readonly=""
+              type="checkbox"
+            />
             <div class="p-checkbox-box"></div>
           </div>
           <span class="p-tree-node-icon pi pi-globe"></span>
@@ -269,7 +275,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -307,7 +313,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -342,7 +348,12 @@ export const treeCustomSnippets: Record<string, string> = {
             role="treeitem"
           >
             <div class="p-tree-node-content" draggable="false">
-              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+              <button
+                type="button"
+                class="p-tree-node-toggle-button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <svg
                   width="14"
                   height="14"
@@ -379,7 +390,12 @@ export const treeCustomSnippets: Record<string, string> = {
             role="treeitem"
           >
             <div class="p-tree-node-content" draggable="false">
-              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+              <button
+                type="button"
+                class="p-tree-node-toggle-button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <svg
                   width="14"
                   height="14"
@@ -424,7 +440,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content" draggable="true">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -462,7 +478,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -493,7 +509,12 @@ export const treeCustomSnippets: Record<string, string> = {
             role="treeitem"
           >
             <div class="p-tree-node-content" draggable="false">
-              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+              <button
+                type="button"
+                class="p-tree-node-toggle-button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <svg
                   width="14"
                   height="14"
@@ -523,7 +544,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -553,7 +579,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -586,7 +617,12 @@ export const treeCustomSnippets: Record<string, string> = {
             role="treeitem"
           >
             <div class="p-tree-node-content" draggable="false">
-              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+              <button
+                type="button"
+                class="p-tree-node-toggle-button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <svg
                   width="14"
                   height="14"
@@ -616,7 +652,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -658,7 +699,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -675,7 +716,13 @@ export const treeCustomSnippets: Record<string, string> = {
             </svg>
           </button>
           <div class="p-checkbox p-component p-tree-node-checkbox" data-p-partialchecked="true">
-            <input class="p-checkbox-input" tabindex="-1" readonly="" type="checkbox" />
+            <input
+              class="p-checkbox-input"
+              tabindex="-1"
+              aria-hidden="true"
+              readonly=""
+              type="checkbox"
+            />
             <div class="p-checkbox-box">
               <svg
                 width="14"
@@ -709,7 +756,12 @@ export const treeCustomSnippets: Record<string, string> = {
             role="treeitem"
           >
             <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
-              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+              <button
+                type="button"
+                class="p-tree-node-toggle-button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <svg
                   width="14"
                   height="14"
@@ -732,6 +784,7 @@ export const treeCustomSnippets: Record<string, string> = {
                 <input
                   class="p-checkbox-input"
                   tabindex="-1"
+                  aria-hidden="true"
                   readonly=""
                   type="checkbox"
                   checked=""
@@ -768,7 +821,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -791,6 +849,7 @@ export const treeCustomSnippets: Record<string, string> = {
                     <input
                       class="p-checkbox-input"
                       tabindex="-1"
+                      aria-hidden="true"
                       readonly=""
                       type="checkbox"
                       checked=""
@@ -827,7 +886,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -850,6 +914,7 @@ export const treeCustomSnippets: Record<string, string> = {
                     <input
                       class="p-checkbox-input"
                       tabindex="-1"
+                      aria-hidden="true"
                       readonly=""
                       type="checkbox"
                       checked=""
@@ -889,7 +954,12 @@ export const treeCustomSnippets: Record<string, string> = {
             role="treeitem"
           >
             <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
-              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+              <button
+                type="button"
+                class="p-tree-node-toggle-button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <svg
                   width="14"
                   height="14"
@@ -909,7 +979,13 @@ export const treeCustomSnippets: Record<string, string> = {
                 class="p-checkbox p-component p-tree-node-checkbox"
                 data-p-partialchecked="false"
               >
-                <input class="p-checkbox-input" tabindex="-1" readonly="" type="checkbox" />
+                <input
+                  class="p-checkbox-input"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  readonly=""
+                  type="checkbox"
+                />
                 <div class="p-checkbox-box"></div>
               </div>
               <span class="p-tree-node-label"><span>Southeast</span></span>
@@ -927,7 +1003,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content p-tree-node-selectable" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -947,7 +1028,13 @@ export const treeCustomSnippets: Record<string, string> = {
                     class="p-checkbox p-component p-tree-node-checkbox"
                     data-p-partialchecked="false"
                   >
-                    <input class="p-checkbox-input" tabindex="-1" readonly="" type="checkbox" />
+                    <input
+                      class="p-checkbox-input"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      readonly=""
+                      type="checkbox"
+                    />
                     <div class="p-checkbox-box"></div>
                   </div>
                   <span class="p-tree-node-label"><span>Atlanta</span></span>
@@ -975,7 +1062,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -1006,7 +1093,12 @@ export const treeCustomSnippets: Record<string, string> = {
             role="treeitem"
           >
             <div class="p-tree-node-content" draggable="false">
-              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+              <button
+                type="button"
+                class="p-tree-node-toggle-button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <svg
                   width="14"
                   height="14"
@@ -1036,7 +1128,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -1066,7 +1163,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -1099,7 +1201,12 @@ export const treeCustomSnippets: Record<string, string> = {
             role="treeitem"
           >
             <div class="p-tree-node-content" draggable="false">
-              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+              <button
+                type="button"
+                class="p-tree-node-toggle-button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <svg
                   width="14"
                   height="14"
@@ -1129,7 +1236,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -1170,7 +1282,7 @@ export const treeCustomSnippets: Record<string, string> = {
         role="treeitem"
       >
         <div class="p-tree-node-content" draggable="false">
-          <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+          <button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true">
             <svg
               width="14"
               height="14"
@@ -1201,7 +1313,12 @@ export const treeCustomSnippets: Record<string, string> = {
             role="treeitem"
           >
             <div class="p-tree-node-content" draggable="false">
-              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+              <button
+                type="button"
+                class="p-tree-node-toggle-button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <svg
                   width="14"
                   height="14"
@@ -1231,7 +1348,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -1261,7 +1383,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"
@@ -1294,7 +1421,12 @@ export const treeCustomSnippets: Record<string, string> = {
             role="treeitem"
           >
             <div class="p-tree-node-content" draggable="false">
-              <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+              <button
+                type="button"
+                class="p-tree-node-toggle-button"
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <svg
                   width="14"
                   height="14"
@@ -1324,7 +1456,12 @@ export const treeCustomSnippets: Record<string, string> = {
                 role="treeitem"
               >
                 <div class="p-tree-node-content" draggable="false">
-                  <button type="button" class="p-tree-node-toggle-button" tabindex="-1">
+                  <button
+                    type="button"
+                    class="p-tree-node-toggle-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
                     <svg
                       width="14"
                       height="14"

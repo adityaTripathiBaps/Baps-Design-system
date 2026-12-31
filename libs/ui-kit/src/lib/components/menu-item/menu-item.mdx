@@ -74,7 +74,8 @@ A click on a projected control also reaches the row. Stop propagation in the app
 
 ## Accessibility
 
-- `role` is set by the container: `option` inside a listbox, `menuitem` inside a menu. Set it to match, or the row is announced as plain text.
+- The row is `menuitem`, or `menuitemcheckbox` / `menuitemradio` when `control` is set, so place it inside a `role="menu"` (or a `role="group"` in one). On its own it is an item with no menu.
+- Inside something that already is the item, such as a listbox option, set `presentational`: the row keeps its look but drops its role, tab stop and ARIA state, so the option is the one control. `baps-listbox` does this for its rich rows.
 - Selection is exposed through `aria-selected` / `aria-checked`, not through the highlight alone.
 - `disabled` removes the row from the tab order as well as dimming it — a dimmed-but-focusable row is the failure mode this avoids.
 - The avatar is decorative and carries `aria-hidden`; the title and subtitle are the announced content.

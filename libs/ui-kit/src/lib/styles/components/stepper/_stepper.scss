@@ -144,12 +144,12 @@ p-stepper {
   --baps-step-fill-idle: transparent;
   --baps-step-ring-idle: var(--color-sampark-mono-40, #bcb9b9);
   --baps-step-icon-on: var(--color-sampark-mono-0, #ffffff);
-  --baps-step-icon-idle: var(--color-sampark-text-muted, #9f9c9c);
+  --baps-step-icon-idle: var(--color-sampark-text-muted, #716e6e);
   --baps-step-shadow-idle: none;
   --baps-step-shadow-lifted: none;
   --baps-step-line: var(--color-sampark-border-default, #e1e0e0);
   --baps-step-text: var(--color-sampark-text-primary, #151414);
-  --baps-step-text-idle: var(--color-sampark-text-muted, #9f9c9c);
+  --baps-step-text-idle: var(--color-sampark-text-muted, #716e6e);
   /* No motion overrides: Sampark takes MyBKY's timings (0.8s lift and resize,
      0.6s / 0.15s label). Its 150ms made the lift read as a jump. */
 }

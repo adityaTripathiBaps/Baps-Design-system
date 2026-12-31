@@ -142,7 +142,7 @@
 
 .baps-button--warn {
   background-image: var(--button-mybky-warning-default);
-  color: var(--button-mybky-warning-text, #ffffff);
+  color: var(--button-mybky-warning-text, #181b1d);
 }
 
 .baps-button--warn:hover:not(:disabled) {
@@ -152,7 +152,7 @@
 /* Ghost ("text" on the Angular API) — transparent ground, coloured ink. */
 .baps-button--ghost-primary {
   background-color: var(--button-mybky-primary-ghost-default, transparent);
-  color: var(--button-mybky-primary-ghost-text, #5f78b8);
+  color: var(--button-mybky-primary-ghost-text, #4c6095);
 }
 
 .baps-button--ghost-primary:hover:not(:disabled) {
@@ -265,7 +265,7 @@
 
 .baps-button.baps-sampark.baps-button--primary,
 .baps-ds-sampark .baps-button.baps-button--primary {
-  background-color: var(--button-sampark-primary-default, #c96868);
+  background-color: var(--button-sampark-primary-default, #b44141);
   border-color: transparent;
   color: var(--button-sampark-primary-text, #ffffff);
 }
@@ -337,7 +337,7 @@
 .baps-button.baps-sampark.baps-button--danger,
 .baps-ds-sampark .baps-button.baps-button--danger {
   background-image: none;
-  background-color: var(--button-sampark-danger-default, #c96868);
+  background-color: var(--button-sampark-danger-default, #b44141);
   color: var(--button-sampark-danger-text, #ffffff);
 }
 
@@ -371,7 +371,7 @@
 .baps-ds-sampark .baps-button.baps-button--ghost-primary {
   background-color: var(--button-sampark-primary-ghost-default, transparent);
   border-color: transparent;
-  color: var(--button-sampark-primary-ghost-text, #c96868);
+  color: var(--button-sampark-primary-ghost-text, #b44141);
 }
 
 .baps-button.baps-sampark.baps-button--ghost-primary:hover:not(:disabled),
@@ -419,7 +419,7 @@
 .baps-button.baps-button--primary.baps-button--outlined {
   background-image: none;
   border-color: var(--color-mybky-blue-600, #5f78b8);
-  color: var(--color-mybky-blue-600, #5f78b8);
+  color: var(--button-mybky-primary-ghost-text, #4c6095); /* blue-600 ink was 4.31:1 */
 }
 
 .baps-button.baps-button--primary.baps-button--outlined:hover:not(:disabled) {
@@ -430,8 +430,8 @@
 .baps-button.baps-sampark.baps-button--primary.baps-button--outlined,
 .baps-ds-sampark .baps-button.baps-button--primary.baps-button--outlined {
   background-color: transparent;
-  border-color: var(--color-sampark-primary-60, #c96868);
-  color: var(--color-sampark-primary-60, #c96868);
+  border-color: var(--color-sampark-primary-80, #b44141);
+  color: var(--color-sampark-primary-80, #b44141);
 }
 
 .baps-button.baps-sampark.baps-button--primary.baps-button--outlined:hover:not(:disabled),
@@ -447,7 +447,7 @@
 .baps-ds-sampark .baps-button.baps-button--link {
   background-color: transparent;
   border-color: transparent;
-  color: var(--button-sampark-link-text, #c96868);
+  color: var(--button-sampark-link-text, #b44141);
 }
 
 .baps-button.baps-sampark.baps-button--link:hover:not(:disabled),
@@ -565,7 +565,7 @@
 .baps-button--link {
   background-color: transparent;
   border-color: transparent;
-  color: var(--button-mybky-primary-ghost-text, #5f78b8);
+  color: var(--button-mybky-primary-ghost-text, #4c6095);
 }
 
 .baps-button--link:hover:not(:disabled) {

@@ -35,7 +35,7 @@ async function mount(props) {
 test('BapsTree renders PrimeNG tree markup', () => {
   const html = renderToStaticMarkup(createElement(BapsTree, { value: nodes(), selectionMode: 'single', ariaLabel: 'Centres', brand: 'sampark' }));
   assert.match(html, /^<div bapstree="" class="p-tree p-component p-tree-selectable baps-sampark"><div class="p-tree-root"><ul class="p-tree-root-children" role="tree" aria-label="Centres">/);
-  assert.match(html, /<li class="p-tree-node" aria-label="North America" aria-setsize="2" aria-selected="false" aria-expanded="true" aria-posinset="1" aria-level="1" tabindex="0" data-id="na" role="treeitem"><div class="p-tree-node-content p-tree-node-selectable" draggable="false"><button type="button" class="p-tree-node-toggle-button" tabindex="-1"><svg[^>]*class="p-tree-node-toggle-icon p-icon"/);
+  assert.match(html, /<li class="p-tree-node" aria-label="North America" aria-setsize="2" aria-selected="false" aria-expanded="true" aria-posinset="1" aria-level="1" tabindex="0" data-id="na" role="treeitem"><div class="p-tree-node-content p-tree-node-selectable" draggable="false"><button type="button" class="p-tree-node-toggle-button" tabindex="-1" aria-hidden="true"><svg[^>]*class="p-tree-node-toggle-icon p-icon"/);
   assert.match(html, /<span class="p-tree-node-icon pi pi-globe"><\/span><span class="p-tree-node-label"><span>North America<\/span><\/span>/);
   assert.match(html, /<ul class="p-tree-node-children" role="group"><li class="p-tree-node" aria-label="Northeast"[^>]*aria-level="2" tabindex="-1"/);
   // Collapsed: children not rendered. Leaf rows carry the leaf class.
@@ -63,6 +63,7 @@ test('BapsTree: toggle, single selection and checkbox propagation', async () => 
   await c.render({ value, selectionMode: 'checkbox', selection: sel, onSelectionChange: (s) => (sel = s) });
   assert.deepEqual(sel.map((n) => n.key), ['rb']);
   assert.equal(c.host.querySelector('[data-id="ne"] .p-checkbox').getAttribute('data-p-partialchecked'), 'true', 'half-checked parent');
+  for (const input of c.host.querySelectorAll('.p-tree-node-checkbox input')) assert.equal(input.getAttribute('aria-hidden'), 'true', 'decorative checkbox hidden, treeitem carries aria-checked');
   await act(async () => c.host.querySelector('[data-id="ed"] .p-tree-node-content').click());
   await c.render({ value, selectionMode: 'checkbox', selection: sel, onSelectionChange: (s) => (sel = s) });
   assert.deepEqual(sel.map((n) => n.key).sort(), ['ed', 'ne', 'rb'], 'both children checked: parent joins');

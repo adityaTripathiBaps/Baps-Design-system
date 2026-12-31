@@ -52,4 +52,21 @@ describe('BapsSplitter', () => {
     expect(p.stateStorage).toBe('session');
     expect(f.nativeElement.querySelector('#a p-splitter').classList).toContain('baps-sampark');
   });
+
+  it("makes the focusable handle the separator, with the bar's own orientation and a value", async () => {
+    const f = await render();
+    const check = (id: string, orientation: string) => {
+      const gutter: HTMLElement = f.nativeElement.querySelector(`#${id} .p-splitter-gutter`);
+      const handle: HTMLElement = f.nativeElement.querySelector(`#${id} .p-splitter-gutter-handle`);
+      expect(gutter.hasAttribute('role')).toBe(false);
+      expect(handle.getAttribute('role')).toBe('separator');
+      expect(handle.getAttribute('aria-orientation')).toBe(orientation);
+      expect(handle.getAttribute('tabindex')).toBe('0');
+    };
+    check('a', 'vertical');
+    check('b', 'horizontal');
+    const a: HTMLElement = f.nativeElement.querySelector('#a .p-splitter-gutter-handle');
+    f.detectChanges();
+    expect(Number(a.getAttribute('aria-valuenow'))).toBe(30);
+  });
 });

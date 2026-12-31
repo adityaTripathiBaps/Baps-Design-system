@@ -254,3 +254,22 @@ describe('BapsMenuItem', () => {
     });
   });
 });
+
+describe('BapsMenuItem presentational', () => {
+  @Component({
+    imports: [BapsMenuItem],
+    template: `<baps-menu-item title="Priya Shah" control="checkbox" [checked]="true" [disabled]="true" [presentational]="true" />`,
+  })
+  class PresentationalHost {}
+
+  it('drops role, tab stop and ARIA state for use inside an option', () => {
+    const f = TestBed.createComponent(PresentationalHost);
+    f.detectChanges();
+    const row: HTMLElement = f.nativeElement.querySelector('.menu-item');
+    expect(row.hasAttribute('role')).toBe(false);
+    expect(row.hasAttribute('tabindex')).toBe(false);
+    expect(row.hasAttribute('aria-checked')).toBe(false);
+    expect(row.hasAttribute('aria-disabled')).toBe(false);
+    expect(row.textContent).toContain('Priya Shah');
+  });
+});

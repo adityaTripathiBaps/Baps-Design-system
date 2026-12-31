@@ -147,7 +147,7 @@
   --datepicker-cell-size: 2rem; /* 32px day cells */
   --datepicker-cell-radius: 99px; /* circular day highlight */
   --datepicker-day-hover-bg: var(--color-mybky-mono-100, #eff1f3);
-  --datepicker-day-selected-bg: var(--color-mybky-blue-600, #5f78b8);
+  --datepicker-day-selected-bg: var(--color-mybky-blue-700, #4c6095); /* white text 6.15:1 (blue-600 was 4.31), H-01 */
   --datepicker-day-selected-text: var(--color-mybky-mono-0, #ffffff);
   --datepicker-today-border: var(--color-mybky-blue-400, #9fadd9);
   --datepicker-muted-text: var(--color-mybky-mono-500, #6f777d);

@@ -38,8 +38,13 @@ export const SAMPARK_BUTTON_TOKENS = {
     light: {
       root: {
         primary: {
-          background: 'var(--color-sampark-primary-default)',
-          hoverBackground: 'var(--color-sampark-primary-hover)',
+          // One step darker than the Figma fill: white on primary-60 (#c96868)
+          // is 3.71:1, under WCAG 1.4.3. primary-80 gives 5.57:1, the same step
+          // the Sampark link rest moved to (designer ruling 2026-12-04, applied
+          // to buttons 2026-12-28). Hover and active share primary-100: the
+          // ramp has nothing darker.
+          background: 'var(--color-sampark-primary-hover)',
+          hoverBackground: 'var(--color-sampark-primary-100)',
           activeBackground: 'var(--color-sampark-primary-100)',
           borderColor: 'transparent',
           hoverBorderColor: 'transparent',
@@ -51,9 +56,40 @@ export const SAMPARK_BUTTON_TOKENS = {
         // SPM dev renders a danger button (e.g. the unsaved-changes
         // "Discard Changes", styleClass p-button-danger) in the primary
         // maroon #c96868, not Material's red.500 (measured 2026-11-18).
+        // Success and info fills clear 4.5:1 under white (H-01, 2026-12-29); without
+        // them PrimeNG Material showed #4caf50 (2.77) and #03a9f4 (2.62).
+        // ponytail: no darker step exists in either ramp, so hover/active keep the
+        // fill; add success/info hover tokens if a designer wants the feedback.
+        success: {
+          background: tokens.ColorSamparkSuccessText,
+          hoverBackground: tokens.ColorSamparkSuccessText,
+          activeBackground: tokens.ColorSamparkSuccessText,
+          borderColor: tokens.ColorSamparkSuccessText,
+          hoverBorderColor: tokens.ColorSamparkSuccessText,
+          activeBorderColor: tokens.ColorSamparkSuccessText,
+          color: tokens.ColorSamparkMono0,
+          hoverColor: tokens.ColorSamparkMono0,
+          activeColor: tokens.ColorSamparkMono0,
+        },
+        info: {
+          background: tokens.ColorSamparkInfo80,
+          hoverBackground: tokens.ColorSamparkInfo80,
+          activeBackground: tokens.ColorSamparkInfo80,
+          borderColor: tokens.ColorSamparkInfo80,
+          hoverBorderColor: tokens.ColorSamparkInfo80,
+          activeBorderColor: tokens.ColorSamparkInfo80,
+          color: tokens.ColorSamparkMono0,
+          hoverColor: tokens.ColorSamparkMono0,
+          activeColor: tokens.ColorSamparkMono0,
+        },
         danger: {
-          background: 'var(--color-sampark-primary-default)',
-          hoverBackground: 'var(--color-sampark-primary-hover)',
+          // One step darker than the Figma fill: white on primary-60 (#c96868)
+          // is 3.71:1, under WCAG 1.4.3. primary-80 gives 5.57:1, the same step
+          // the Sampark link rest moved to (designer ruling 2026-12-04, applied
+          // to buttons 2026-12-28). Hover and active share primary-100: the
+          // ramp has nothing darker.
+          background: 'var(--color-sampark-primary-hover)',
+          hoverBackground: 'var(--color-sampark-primary-100)',
           activeBackground: 'var(--color-sampark-primary-100)',
           borderColor: 'transparent',
           hoverBorderColor: 'transparent',
@@ -96,18 +132,35 @@ export const SAMPARK_BUTTON_TOKENS = {
         },
       },
       outlined: {
+        // Without this block PrimeNG paints outlined primary in {primary.color}
+        // (#c96868): 3.71:1 text on white. primary-80 is 5.57:1, matching the
+        // filled button and the link.
+        primary: {
+          hoverBackground: 'var(--color-sampark-primary-0)',
+          activeBackground: 'var(--color-sampark-primary-10)',
+          borderColor: 'var(--color-sampark-primary-hover)',
+          color: 'var(--color-sampark-primary-hover)',
+        },
         secondary: {
           hoverBackground: tokens.ButtonSamparkSecondaryHover,
           activeBackground: tokens.ButtonSamparkSecondaryHover,
           borderColor: tokens.ButtonSamparkSecondaryBorder,
           color: tokens.ButtonSamparkSecondaryText,
         },
+        // Outlined danger: error text step, 5.05:1 (Material #f44336 was 3.68, H-01).
+        danger: {
+          hoverBackground: tokens.ColorSamparkError10,
+          activeBackground: tokens.ColorSamparkError10,
+          borderColor: tokens.ColorSamparkErrorText,
+          color: tokens.ColorSamparkErrorText,
+        },
       },
       text: {
         primary: {
           hoverBackground: 'var(--color-sampark-primary-0)',
           activeBackground: 'var(--color-sampark-primary-10)',
-          color: 'var(--color-sampark-primary-default)',
+          // primary-60 text on white is 3.71:1; primary-80 is 5.57:1.
+          color: 'var(--color-sampark-primary-hover)',
         },
         // Secondary Ghost — Figma node 13197:91897 rows "Button=⚫️ Secondary
         // Ghost". Eight of the frame's 44 cells had no Sampark path at all:
@@ -120,10 +173,18 @@ export const SAMPARK_BUTTON_TOKENS = {
           activeBackground: tokens.ButtonSamparkSecondaryGhostHover,
           color: tokens.ButtonSamparkSecondaryGhostText,
         },
+        // Danger text/ghost (confirm-popup reject, row delete): the error text
+        // step, 5.05:1 on white. PrimeNG Material's #f44336 was 3.68 (H-01).
+        danger: {
+          hoverBackground: tokens.ColorSamparkError10,
+          activeBackground: tokens.ColorSamparkError10,
+          color: tokens.ColorSamparkErrorText,
+        },
       },
       link: {
-        color: 'var(--color-sampark-primary-default)',
-        hoverColor: 'var(--color-sampark-primary-hover)',
+        // Matches baps-link: rest on primary-80 (5.57:1), hover one step darker.
+        color: 'var(--color-sampark-primary-hover)',
+        hoverColor: 'var(--color-sampark-primary-100)',
         activeColor: 'var(--color-sampark-primary-100)',
       },
     },
@@ -282,6 +343,17 @@ export const SAMPARK_BADGE_TOKENS = {
     height: tokens.BadgeSamparkSizeXl,
     minWidth: tokens.BadgeSamparkSizeXl,
     fontSize: tokens.BadgeSamparkFontSizeXl,
+  },
+  // Severity fills clear 4.5:1 with their label (H-01, 2026-12-29). Without
+  // these the badge fell through to PrimeNG Material (#4caf50 2.77, #f44336
+  // 3.68, #03a9f4 2.62 under white). Amber keeps dark ink, as the warning button.
+  colorScheme: {
+    light: {
+      success: { background: tokens.ColorSamparkSuccessText, color: tokens.ColorSamparkMono0 },
+      info: { background: tokens.ColorSamparkInfo80, color: tokens.ColorSamparkMono0 },
+      danger: { background: tokens.ColorSamparkError80, color: tokens.ColorSamparkMono0 },
+      warn: { background: tokens.ColorSamparkWarning60, color: tokens.ColorSamparkMono100 },
+    },
   },
 };
 
@@ -570,9 +642,11 @@ export const Sampark = definePreset(Material, {
     // Material's base sets focusRing to width 0 / style none, so on its own the
     // Sampark preset drew NO keyboard focus outline at all. SPM dev (measured
     // 2026-11-18, Templates header buttons after Tab): 1px solid #c96868 with a
-    // 2px offset. The colour follows the primary ramp, like the rest.
+    // 2px offset. The colour follows the primary ramp, like the rest. Width
+    // raised to 2px (user ruling 2026-12-29: focus indicator >=3:1 and
+    // clearly visible); {primary.color} #c96868 is 3.71:1 on white.
     focusRing: {
-      width: '1px',
+      width: '2px',
       style: 'solid',
       color: '{primary.color}',
       offset: '2px',
@@ -610,15 +684,21 @@ export const Sampark = definePreset(Material, {
         // (#873030). `contrastColor` stays a token: it is text-on-primary, not
         // a step of the ramp, and MyBKY keeps a mono reference there too.
         primary: {
-          color: '{primary.600}',
+          // H-01 (2026-12-29), extending the Sampark button ruling: {primary.color}
+          // is both text on white (active tab, outlined and text buttons, toggle
+          // labels) and the fill under contrastColor (selected day, chips), so it
+          // takes the step that clears 4.5:1 both ways. Sampark primary-80 #b44141 is 5.57:1 with white (primary-60 #c96868 was 3.7).
+          color: '{primary.700}',
           contrastColor: tokens.ColorSamparkTextInverse,
-          hoverColor: '{primary.700}',
-          activeColor: '{primary.800}',
+          hoverColor: '{primary.800}',
+          activeColor: '{primary.900}',
         },
         formField: {
           background: tokens.ColorSamparkSurfaceCard,
-          borderColor: tokens.ColorSamparkBorderDefault,
-          hoverBorderColor: tokens.ColorSamparkBorderHover,
+          // Field stroke at 3:1, hover/focus at mono-80 (user ruling 2026-12-29, C-03).
+          borderColor: tokens.FormFieldSamparkBorderColor,
+          hoverBorderColor: tokens.FormFieldSamparkFocusBorderColor,
+          focusBorderColor: tokens.FormFieldSamparkFocusBorderColor,
           invalidBorderColor: tokens.ColorSamparkBorderError,
           color: tokens.ColorSamparkTextPrimary,
           placeholderColor: tokens.ColorSamparkTextPlaceholder,

@@ -249,3 +249,45 @@ describe('BapsStepperWrapper', () => {
     });
   });
 });
+
+describe('stepper tab roles', () => {
+  it('baps-stepper puts the tablist on the step list, not the root', async () => {
+    const fixture = await setup();
+    const root: HTMLElement = fixture.nativeElement.querySelector('p-stepper');
+    expect(root.hasAttribute('role')).toBe(false);
+    const list = root.querySelector('p-step-list') as HTMLElement;
+    expect(list.getAttribute('role')).toBe('tablist');
+    expect(list.querySelectorAll('[role="tab"]').length).toBe(3);
+    list.querySelectorAll('p-step').forEach((step) => {
+      expect(step.hasAttribute('role')).toBe(false);
+      expect(step.hasAttribute('aria-current')).toBe(false);
+    });
+  });
+
+  it('the bapsStepper directive does the same for a raw p-stepper', async () => {
+    const { BapsStepper } = await import('./stepper.directive');
+    const { StepperModule } = await import('primeng/stepper');
+    @Component({
+      imports: [BapsStepper, StepperModule],
+      template: `<p-stepper bapsStepper [value]="1">
+        <p-step-list><p-step [value]="1">One</p-step><p-step [value]="2">Two</p-step></p-step-list>
+        <p-step-panels><p-step-panel [value]="1">Body</p-step-panel></p-step-panels>
+      </p-stepper>`,
+    })
+    class RawHost {}
+    const f = TestBed.createComponent(RawHost);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const root: HTMLElement = f.nativeElement.querySelector('p-stepper');
+    expect(root.hasAttribute('role')).toBe(false);
+    expect(root.querySelector('p-step-list')?.getAttribute('role')).toBe('tablist');
+    root.querySelectorAll('p-step').forEach((step) => {
+      expect(step.hasAttribute('role')).toBe(false);
+      expect(step.hasAttribute('aria-current')).toBe(false);
+    });
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    expect(tabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false']);
+    expect(tabs.map((t) => t.getAttribute('aria-current'))).toEqual(['step', null]);
+  });
+});

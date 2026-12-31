@@ -170,16 +170,16 @@ Unlike most components here, Button has a real component-token tier: the Sampark
   tokens={[
     {
       token: 'button.sampark.primary.default',
-      light: '#c96868',
+      light: '#b44141',
       dark: '#c96868',
       description:
-        'Filled primary background. Deliberately the same in both modes — see below.',
+        'Filled primary background. primary.80, one step darker than the Figma #c96868, which gives white text only 3.71:1 (WCAG 1.4.3); #b44141 gives 5.57:1. Danger uses the same fill.',
     },
     {
       token: 'button.sampark.primary.hover',
-      light: '#b44141',
+      light: '#873030',
       dark: '#b44141',
-      description: 'Primary hover.',
+      description: 'Primary hover and active (the ramp has no darker step).',
     },
     {
       token: 'button.sampark.primary.text',

@@ -181,7 +181,7 @@ const SWATCHES = [
     }
     .tb__chip--on {
       border-color: transparent;
-      background: var(--color-mybky-primary-default, #5f78b8);
+      background: var(--color-mybky-primary-hover, #4c6095);
       color: #fff;
       font-weight: 600;
     }

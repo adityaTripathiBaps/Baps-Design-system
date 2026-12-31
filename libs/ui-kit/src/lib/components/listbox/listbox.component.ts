@@ -32,6 +32,16 @@ export interface BapsListboxOption {
   disabled?: boolean;
 }
 
+/**
+ * With `checkbox` on, PrimeNG draws a p-checkbox (tabindex -1, no name)
+ * inside every option and in the toggle-all header. The option already carries
+ * aria-selected and its label, so the inner inputs were duplicate, unnamed
+ * form controls to axe (`label`, critical). Hidden from assistive
+ * technology through Pass Through, the one lever PrimeNG offers. Not `inert`:
+ * the toggle-all box shares the pcCheckbox key and needs its click.
+ */
+const LISTBOX_CHECKBOX_PT = { pcCheckbox: { input: { 'aria-hidden': 'true' } } };
+
 @Component({
   selector: 'baps-listbox',
   imports: [Listbox, FormsModule, BapsMenuItem, NgTemplateOutlet, SharedModule],
@@ -45,6 +55,7 @@ export interface BapsListboxOption {
   template: `
     <p-listbox
       [ariaLabel]="ariaLabel"
+      [pt]="checkboxPt"
       [(ngModel)]="value"
       [options]="options"
       [optionLabel]="optionLabel"
@@ -138,6 +149,7 @@ export interface BapsListboxOption {
               [brand]="brand"
               [control]="checkbox ? 'checkbox' : 'none'"
               [checked]="isSelected(option)"
+              [presentational]="true"
               class="baps-listbox-item"
             ></baps-menu-item>
           } @else {
@@ -156,6 +168,8 @@ export interface BapsListboxOption {
   },
 })
 export class BapsListbox implements ControlValueAccessor {
+  /** Hides PrimeNG's decorative option checkboxes; see LISTBOX_CHECKBOX_PT. */
+  protected readonly checkboxPt = LISTBOX_CHECKBOX_PT;
   /** A value written from code has no template event behind it to schedule a render. */
   private readonly cdr = inject(ChangeDetectorRef);
   @Input() options: any[] = [];
