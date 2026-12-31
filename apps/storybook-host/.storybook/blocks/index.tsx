@@ -728,5 +728,3 @@ export * from './foundations';
 export * from './showcase';
 // PageHeader, PageNav — see the header of page.tsx.
 export * from './page';
-
-export * from './home';

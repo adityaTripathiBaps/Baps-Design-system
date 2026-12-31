@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Landing-page-only fonts: an approved exception, see .agents/BRAIN.md. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
 <script>
   /*
     Where Storybook lives. Served by Storybook itself (also under a sub-path
@@ -23,21 +23,26 @@
 </script>
 <style>
 /*
-  BAPS Design System — landing page, "studio" edition.
+  BAPS Design System — landing page.
 
-  An editorial page: paper ground, ink type, one brand accent, a dot grid and
-  Figma-style annotations. The middle of the page is a scroll story: the text
-  column scrolls, the canvas beside it stays put, and each step builds the
-  next layer of the system on that canvas.
+  Laid out after untitledui.com's home page, rebuilt on this kit's own words,
+  screens and tokens: a full-bleed split hero over a tilted wall of real
+  pattern screens, a scroll-lit word list with live counts, product cards,
+  a browser-window showcase, the same screen in both brands, FAQ and a close.
+  The screens are captured per brand and mode by tools/capture-home-screens.mjs
+  and served from /card-stills.
 
   Colour, spacing, radius, shadow and motion are kit tokens, mapped once per
-  brand x mode onto a local tier (--l-*). Only the three fonts are not (see
-  BRAIN.md), and display sizes are computed from --font-size-5xl.
+  brand x mode onto a local tier (--l-*). Only the font is not (see BRAIN.md:
+  Inter Tight, approved for this page).
+
+  Motion is scroll-driven CSS only (animation-timeline), gated on @supports and
+  prefers-reduced-motion; nothing plays on its own (design-language.md). The
+  hero wall widening moves one layer 1:1 with the scroll, so it is not
+  parallax.
 */
 :root {
   --f-sans: 'Inter Tight', var(--font-family-mybky);
-  --f-serif: 'Instrument Serif', Georgia, serif;
-  --f-mono: 'Geist Mono', ui-monospace, Consolas, monospace;
   --l-paper: var(--color-mybky-mono-50);
   --l-panel: var(--color-mybky-mono-0);
   --l-panel-2: var(--color-mybky-mono-100);
@@ -122,327 +127,284 @@
   --l-on-accent: var(--color-sampark-dark-text-inverse);
 }
 
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--l-paper); color: var(--l-text); font: var(--font-size-md) / var(--font-line-height-relaxed) var(--f-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color var(--t-scene) var(--ease), color var(--t-scene) var(--ease); }
-/* Paper grain: a fixed SVG noise overlay, barely there. */
-body::after { content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-h1, h2, h3 { color: var(--l-ink); margin: 0; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; overflow-x: clip; background: var(--l-paper); color: var(--l-text); font: var(--font-size-md) / var(--font-line-height-relaxed) var(--f-sans); -webkit-font-smoothing: antialiased; transition: background-color var(--t-ui) var(--ease), color var(--t-ui) var(--ease); }
+h1, h2, h3 { margin: 0; color: var(--l-ink); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(var(--font-size-4xl), 3.4vw, calc(var(--font-size-5xl) * 1.15)); line-height: 1.15; }
+h2 { font-size: clamp(var(--font-size-3xl), 2.6vw, var(--font-size-4xl)); line-height: 1.25; }
+h3 { font-size: var(--font-size-lg); line-height: 1.4; }
 p { margin: 0; }
-a { color: var(--l-accent); }
-em.s { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--l-accent); }
-:focus-visible { outline: 2px solid var(--l-accent); outline-offset: 3px; }
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 clamp(var(--space-4), 3vw, var(--space-10)); }
-.mono { font-family: var(--f-mono); font-size: var(--font-size-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--l-muted); }
-.mono b { color: var(--l-accent); font-weight: 500; }
-.dots { background-image: radial-gradient(color-mix(in srgb, var(--l-ink) 10%, transparent) 1px, transparent 1.2px); background-size: 1.25rem 1.25rem; }
-.rule { border: 0; border-top: 1px solid var(--l-line); margin: 0; }
+a { color: var(--l-accent); text-decoration: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--l-accent); outline-offset: 2px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-8); }
+.lead { font-size: var(--font-size-lg); line-height: 1.6; }
+.skip { position: absolute; left: var(--space-4); top: calc(-1 * var(--space-16)); z-index: 60; padding: var(--space-2) var(--space-4); border-radius: var(--l-radius-sm); background: var(--l-panel); }
+.skip:focus { top: var(--space-4); }
 
-/* Buttons */
-.btn { display: inline-flex; align-items: center; gap: var(--space-2); height: 3rem; padding: 0 var(--space-6); border: 1px solid var(--l-control); border-radius: 999px; background: transparent; color: var(--l-ink); font: inherit; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform var(--t-micro) var(--ease), background-color var(--t-micro) var(--ease), border-color var(--t-micro) var(--ease); }
-.btn:hover { border-color: var(--l-ink); transform: translateY(-1px); }
-.btn-ink { background: var(--l-ink); border-color: var(--l-ink); color: var(--l-paper); }
-.btn-ink:hover { background: var(--l-accent); border-color: var(--l-accent); color: var(--l-on-accent); }
-.btn .arr { transition: transform var(--t-micro) var(--ease); }
-.btn:hover .arr { transform: translateX(3px); }
+/* Striped ground of untitledui.com's framed panels, as a hairline. */
+.stripes { background: var(--l-panel) repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--l-line) 55%, transparent) 6px 7px); }
 
-/* Top bar */
-.top { position: fixed; inset: 0 0 auto; z-index: 50; background: color-mix(in srgb, var(--l-paper) 80%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color var(--t-ui) var(--ease); }
-.top.solid { border-bottom-color: var(--l-line); }
-.top .wrap { display: flex; align-items: center; gap: var(--space-6); height: 4rem; }
-.logo { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: var(--l-ink); white-space: nowrap; }
-.logo img { width: 2rem; height: 2rem; border-radius: var(--l-radius-sm); background: var(--color-mybky-mono-0); padding: 2px; border: 1px solid var(--l-line); }
-.logo span { display: grid; line-height: 1.15; }
-.logo b { font-weight: 600; font-size: var(--font-size-sm); }
-.logo small { font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--l-muted); }
-.nav { display: flex; gap: var(--space-5); margin-left: auto; }
-.nav a { white-space: nowrap; color: var(--l-text); text-decoration: none; font-size: var(--font-size-sm); }
-.nav a:hover { color: var(--l-ink); }
-.tools { display: flex; gap: var(--space-2); align-items: center; }
-.seg { display: inline-flex; border: 1px solid var(--l-line); border-radius: 999px; padding: 3px; background: var(--l-panel); }
-.seg button { font: inherit; font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.08em; text-transform: uppercase; border: 0; background: none; color: var(--l-muted); padding: var(--space-1) var(--space-3); border-radius: 999px; cursor: pointer; }
-.seg button[aria-pressed='true'] { background: var(--l-ink); color: var(--l-paper); }
-.top .btn { height: 2.5rem; padding: 0 var(--space-5); font-size: var(--font-size-sm); }
+/* ── Buttons ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--space-12); padding: 0 var(--space-5); border: 1px solid var(--l-control); border-radius: var(--l-r3); background: var(--l-panel); color: var(--l-ink); font: 600 var(--font-size-md) / 1 var(--f-sans); white-space: nowrap; cursor: pointer; transition: background-color var(--t-micro) var(--ease), border-color var(--t-micro) var(--ease); }
+.btn:hover { background: var(--l-panel-2); }
+.btn-primary { border-color: var(--l-accent); background: var(--l-accent); color: var(--l-on-accent); }
+.btn-primary:hover { border-color: var(--l-accent-press); background: var(--l-accent-press); }
+.btn-sm { min-height: var(--space-10); padding: 0 var(--space-4); font-size: var(--font-size-sm); }
+.btn svg { flex: none; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.actions.center { justify-content: center; }
 
-/* ── Hero ── */
-.hero { position: relative; min-height: 100vh; isolation: isolate; display: flex; flex-direction: column; justify-content: center; padding-block: calc(4rem + var(--space-10)) var(--space-10); }
-.hero .dots { position: absolute; inset: 0; z-index: -1; mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%); }
-.frame-tag { align-self: flex-start; display: inline-flex; gap: var(--space-2); align-items: center; padding: var(--space-1) var(--space-2); border: 1px solid var(--l-accent); color: var(--l-accent); font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.08em; }
-.hero h1 { font-size: clamp(var(--font-size-5xl), min(8vw, 13vh), calc(var(--font-size-5xl) * 3.4)); margin-top: var(--space-6); max-width: 13ch; position: relative; }
-.hero h1 .sel { position: relative; display: inline-block; }
-/* Figma selection box around the accent word, with corner handles and a size tag. */
-.hero h1 .sel::before { content: ''; position: absolute; inset: -0.04em -0.08em -0.08em; border: 1.5px solid var(--l-accent); pointer-events: none; opacity: 0; transition: opacity var(--t-scene) var(--ease) 600ms; }
-.hero h1 .sel i { position: absolute; width: 0.4rem; height: 0.4rem; background: var(--l-panel); border: 1.5px solid var(--l-accent); opacity: 0; transition: opacity var(--t-scene) var(--ease) 700ms; }
-.hero h1 .sel i:nth-child(1) { left: -0.08em; top: -0.04em; translate: -50% -50%; } .hero h1 .sel i:nth-child(2) { right: -0.08em; top: -0.04em; translate: 50% -50%; }
-.hero h1 .sel i:nth-child(3) { left: -0.08em; bottom: -0.08em; translate: -50% 50%; } .hero h1 .sel i:nth-child(4) { right: -0.08em; bottom: -0.08em; translate: 50% 50%; }
-.hero h1 .sel small { position: absolute; left: 50%; bottom: -0.08em; translate: -50% 140%; font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.06em; font-weight: 500; background: var(--l-accent); color: var(--l-on-accent); padding: 2px var(--space-2); white-space: nowrap; opacity: 0; transition: opacity var(--t-scene) var(--ease) 800ms; }
-.hero.in h1 .sel::before, .hero.in h1 .sel i, .hero.in h1 .sel small { opacity: 1; }
-.inspect { position: absolute; right: clamp(var(--space-4), 3vw, var(--space-10)); top: 50%; translate: 0 -40%; width: 19rem; border: 1px solid var(--l-line); border-radius: calc(var(--l-radius) * 1.5); background: var(--l-panel); box-shadow: var(--l-shadow); font-size: var(--font-size-sm); overflow: hidden; }
-.inspect header { display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--l-line); }
-.inspect .prev { display: grid; place-items: center; padding: var(--space-6); border-bottom: 1px solid var(--l-line); }
-.inspect dl { margin: 0; padding: var(--space-2) var(--space-4) var(--space-4); display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-4); align-items: center; }
-.inspect dt { font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--l-muted); }
-.inspect dd { margin: 0; display: flex; align-items: center; gap: var(--space-2); color: var(--l-ink); font-family: var(--f-mono); font-size: var(--font-size-xs); }
-.inspect dd i { width: 0.875rem; height: 0.875rem; border-radius: 3px; border: 1px solid var(--l-line); }
-/* The inspector previews the real baps-button: these rules are the kit's own
-   (libs/ui-kit/src/lib/styles/components/button/_button.scss), reading the
-   same button tokens, with the Sampark scope keyed to the page's brand. */
-.baps-button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; border: 1px solid transparent; border-radius: var(--button-mybky-radius, 99px); height: var(--button-mybky-height-m, 2.25rem); padding: 0 var(--button-mybky-padding-x, 1rem); font-family: var(--font-family); font-size: 14px; font-weight: 400; line-height: normal; cursor: pointer; background-color: transparent; background-image: none; }
-.baps-button__label { white-space: nowrap; font-weight: var(--button-mybky-font-weight, 600); }
-.baps-button--primary { background-image: var(--button-mybky-primary-default); color: var(--button-mybky-primary-text, #fff); }
-.baps-button--primary:hover { background-image: var(--button-mybky-primary-hover); }
-[data-brand='sampark'] .baps-button { border-radius: var(--button-sampark-radius, 0.25rem); height: var(--button-sampark-height-default, 2rem); padding-inline: var(--space-2-5, 0.625rem); background-image: none; }
-[data-brand='sampark'] .baps-button__label { font-weight: var(--button-sampark-font-weight, 500); }
-[data-brand='sampark'] .baps-button--primary, [data-brand='sampark'] .baps-button--primary:hover { background-image: none; background-color: var(--button-sampark-primary-default, #c96868); color: var(--button-sampark-primary-text, #fff); }
-[data-brand='sampark'] .baps-button--primary:hover { background-color: var(--button-sampark-primary-hover); }
-@media (max-width: 1250px) { .inspect { display: none; } }
-.hero .lead { margin-top: var(--space-8); max-width: 36rem; font-size: var(--font-size-xl); color: var(--l-text); }
-.hero .ctas { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-8); }
-.hero .meta { display: flex; gap: var(--space-6); flex-wrap: wrap; margin-top: calc(var(--space-10) * 1.5); padding-top: var(--space-5); border-top: 1px solid var(--l-line); }
-.hero .meta span b { color: var(--l-ink); font-family: var(--f-sans); font-size: var(--font-size-md); letter-spacing: -0.01em; margin-right: var(--space-1); text-transform: none; }
-.hero-live { margin-top: calc(var(--space-10) * -1); }
-.hero-live-frame.layer { position: relative; inset: auto; opacity: 1; transform: none; height: min(56rem, 90vh); border: 1px solid var(--l-line); border-radius: calc(var(--l-radius) * 3); background-color: var(--l-panel); box-shadow: var(--l-shadow); overflow: hidden; padding: var(--space-3); }
-.hero-live-frame.layer iframe { border-radius: calc(var(--l-radius) * 2); }
-.cue { margin-top: var(--space-8); display: inline-flex; gap: var(--space-2); align-items: center; }
-.cue::after { content: '↓'; animation: bob 2s var(--ease) infinite; }
-@keyframes bob { 50% { transform: translateY(4px); } }
+/* ── Top bar ── */
+.top { position: sticky; top: 0; z-index: 50; background: var(--l-paper); border-bottom: 1px solid transparent; transition: border-color var(--t-ui) var(--ease), background-color var(--t-ui) var(--ease); }
+.top.scrolled { border-bottom-color: var(--l-line); }
+.top .wrap { display: flex; align-items: center; gap: var(--space-6); max-width: none; min-height: var(--space-16); }
+.logo { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--l-ink); font-weight: 700; font-size: var(--font-size-lg); letter-spacing: -0.02em; white-space: nowrap; }
+/* The mark is drawn in dark strokes, so it keeps a light plate in dark mode. */
+.logo img { width: var(--space-9); height: var(--space-9); padding: 2px; border-radius: var(--l-r1); background: var(--color-mybky-mono-0); }
+.nav { display: flex; gap: var(--space-5); }
+.nav a { color: var(--l-ink); font-weight: 600; font-size: var(--font-size-md); }
+.nav a:hover { color: var(--l-accent); }
+.tools { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+.seg { display: inline-flex; padding: var(--space-1); border: 1px solid var(--l-line); border-radius: var(--l-r3); background: var(--l-panel); }
+.seg button { min-height: var(--space-8); padding: 0 var(--space-3); border: 0; border-radius: var(--l-r3); background: none; color: var(--l-text); font: 600 var(--font-size-sm) / 1 var(--f-sans); cursor: pointer; }
+.seg button[aria-pressed='true'] { background: var(--l-panel-2); color: var(--l-ink); box-shadow: inset 0 0 0 1px var(--l-line); }
 
-/* ── Story: text scrolls, canvas stays ── */
-.story { position: relative; padding: calc(var(--space-10) * 2) 0; }
-.story-head { display: flex; justify-content: space-between; align-items: end; gap: var(--space-6); margin-bottom: var(--space-10); }
-.story-head h2 { font-size: clamp(var(--font-size-4xl), 5vw, calc(var(--font-size-5xl) * 1.6)); max-width: 16ch; }
-.story-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--space-10) * 1.25); }
-.steps { list-style: none; margin: 0; padding: 0; }
-.step { min-height: 95vh; display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); padding: var(--space-10) 0; opacity: 0.28; transition: opacity var(--t-scene) var(--ease); }
-.step.on { opacity: 1; }
-/* The dark-mode stage: a full-width dark band behind it, so scrolling slides
-   the dark up from the bottom of the screen. The band stays solid; only the
-   copy dims like the other steps. */
-.step.scene-dark { position: relative; opacity: 1; color: var(--l-text); }
-.step.scene-dark::before { content: ''; position: absolute; z-index: -1; inset: -6vh -100vw; background: var(--l-paper); }
-.step.scene-dark > * { opacity: 0.28; transition: opacity var(--t-scene) var(--ease); }
-.step.scene-dark.on > * { opacity: 1; }
-.step h3 { font-size: clamp(var(--font-size-3xl), 3vw, var(--font-size-5xl)); }
-.step p { font-size: var(--font-size-lg); max-width: 30rem; }
-.step ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.step li { font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.06em; padding: var(--space-1) var(--space-2); border: 1px solid var(--l-line); border-radius: 999px; color: var(--l-text); }
-.canvas-col { position: relative; }
-.canvas { position: sticky; top: max(5rem, calc(50vh - 17rem)); height: min(34rem, calc(100vh - 6.5rem)); display: flex; flex-direction: column; border: 1px solid var(--l-line); border-radius: calc(var(--l-radius) * 2); background: var(--l-panel); box-shadow: var(--l-shadow); overflow: hidden; }
-.c-bar { display: flex; align-items: center; gap: var(--space-3); height: 2.75rem; padding: 0 var(--space-4); border-bottom: 1px solid var(--l-line); flex-shrink: 0; }
-.c-bar .lights { display: flex; gap: 6px; } .c-bar .lights i { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--l-line); }
-.c-bar .mono { font-size: var(--font-size-2xs); }
-.c-bar .zoom { margin-left: auto; }
-.c-body { position: relative; flex: 1; min-height: 0; }
-.c-progress { height: 2px; background: var(--l-line); flex-shrink: 0; }
-.c-progress i { display: block; height: 100%; width: 0; background: var(--l-accent); transition: width var(--t-scene) var(--ease); }
-.layer { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-5); opacity: 0; transform: translateY(var(--space-6)) scale(0.98); transition: opacity var(--t-scene) var(--ease), transform var(--t-scene) var(--ease); pointer-events: none; }
-.layer.on { opacity: 1; transform: none; pointer-events: auto; }
-.layer.live { padding: 0; }
-.layer.live iframe { width: 100%; height: 100%; border: 0; background: var(--color-mybky-mono-0); }
-/* annotation chips */
-.ann { position: absolute; font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.06em; padding: 2px var(--space-2); background: var(--l-accent); color: var(--l-on-accent); white-space: nowrap; z-index: 2; }
-.ann.red { background: var(--l-redline); }
-.ann.ghost { background: var(--l-panel); color: var(--l-muted); border: 1px solid var(--l-line); }
+/* ── Hero: lead bottom-left; a tilted wall of real screens fills the right
+   half to the frame edges and, on scroll, widens across the whole hero. ── */
+.hero-track { position: relative; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: max(600px, calc(100vh - var(--space-16))); overflow: hidden; }
+.hero-lead { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-6); max-width: 640px; padding: var(--space-16) var(--space-12) var(--space-12) var(--space-8); }
+.hero h1 { font-size: clamp(var(--font-size-3xl), 3vw, var(--font-size-5xl)); line-height: 1.2; }
+.badge { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--l-line); border-radius: var(--l-r3); background: var(--l-panel); color: var(--l-ink); font-size: var(--font-size-sm); font-weight: 600; }
+.badge i { width: var(--space-2); height: var(--space-2); border-radius: 50%; background: var(--l-ok); }
+.proof { display: flex; gap: var(--space-8); margin: 0; }
+.proof div { display: flex; flex-direction: column; }
+.proof dt { order: 2; font-size: var(--font-size-sm); }
+.proof dd { margin: 0; color: var(--l-ink); font-size: var(--font-size-2xl); font-weight: 600; letter-spacing: -0.02em; }
+.scroll-hint { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--l-text); font-size: var(--font-size-sm); font-weight: 600; }
+/* The wall sits above the lead: on scroll it slides over it, as untitledui.com's does. */
+.wall { position: absolute; z-index: 1; inset: 0 0 0 50%; overflow: hidden; background: var(--l-paper); }
+.wall-grid { position: absolute; top: 50%; left: 50%; display: grid; grid-template-columns: repeat(5, 460px); gap: var(--space-6); transform: translate(-50%, -50%) rotateX(40deg) rotateZ(-28deg); }
+.tile { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--l-line); border-radius: var(--l-radius); background: var(--l-panel); box-shadow: var(--l-shadow); }
+.shot { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 
-/* Items in a stage arrive one after another once it is on the canvas. */
-.layer [data-seq] { opacity: 0; translate: 0 var(--space-5); transition: opacity var(--t-scene) var(--ease), translate var(--t-scene) var(--ease); }
-.layer.on [data-seq] { opacity: 1; translate: none; transition-delay: calc(var(--seq) * 260ms + 200ms); }
-/* A live screen shows a shimmer until its story has drawn. */
-.layer.live { background: linear-gradient(90deg, var(--l-panel-2), var(--l-panel), var(--l-panel-2)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-.layer.live::before { content: 'Loading live screen…'; position: absolute; font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--l-muted); }
-@keyframes shimmer { to { background-position: -200% 0; } }
-.layer.live iframe { position: relative; opacity: 0; transition: opacity var(--t-scene) var(--ease); }
-.layer.live iframe.ready { opacity: 1; }
-/* A captured still of the same screen (tools/capture-landing-stills.mjs)
-   shows at once; the live story boots behind it and fades in over it. Drawn
-   at its capture size from the top-left, the way the live story lays out,
-   so the swap does not jump. */
-.layer.live.has-still { background: var(--still) left top / auto no-repeat, var(--l-panel); animation: none; }
-.layer.live.has-still::before { content: none; }
-/* Boards: stages 1 and 2 fill the canvas with cards, not one small group. */
-.layer.board-layer { padding: var(--space-3); place-items: stretch; }
-.board { display: grid; gap: var(--space-2); width: 100%; height: 100%; min-height: 0; }
-.board.tokens { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr); }
-.bcard { display: flex; flex-direction: column; gap: var(--space-2); min-height: 0; overflow: hidden; padding: var(--space-3); border: 1px solid var(--l-line); border-radius: var(--l-radius); background: var(--l-panel); }
-.bcard.wide { grid-column: 1 / -1; }
-.bcard header { display: flex; justify-content: space-between; gap: var(--space-2); }
-.bcard header .mono { font-size: var(--font-size-2xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bcard .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--font-size-sm); color: var(--l-text); }
-.ramp { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-1); flex: 1; min-height: 2rem; }
-.ramp i { display: flex; align-items: end; padding: var(--space-1) var(--space-2); border-radius: var(--l-r1); font-family: var(--f-mono); font-size: var(--font-size-2xs); font-style: normal; transform: scaleY(0.4); transform-origin: bottom; opacity: 0; transition: transform var(--t-scene) var(--ease), opacity var(--t-scene) var(--ease); transition-delay: calc(var(--d) * 70ms + 400ms); }
-.layer.on .ramp i { transform: none; opacity: 1; }
-.sem { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
-.sem span { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--f-mono); font-size: var(--font-size-2xs); color: var(--l-muted); }
-.sem i { width: 0.875rem; height: 0.875rem; border-radius: 50%; }
-.tscale { display: grid; gap: var(--space-1); align-content: center; flex: 1; }
-.tscale p { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); color: var(--l-ink); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; overflow: hidden; }
-.tscale .mono { font-size: var(--font-size-2xs); font-weight: 400; letter-spacing: 0.06em; flex-shrink: 0; }
-.sscale { display: grid; gap: var(--space-2); align-content: center; flex: 1; }
-.sscale p { display: flex; align-items: center; gap: var(--space-3); }
-.sscale i { height: 1rem; background: color-mix(in srgb, var(--l-redline) 30%, transparent); border-inline: 1px solid var(--l-redline); }
-.sscale .mono { font-size: var(--font-size-2xs); }
-.rscale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); flex: 1; align-items: center; }
-.rscale i { aspect-ratio: 1; border: 1.5px solid var(--l-accent); background: color-mix(in srgb, var(--l-accent) 10%, var(--l-panel)); }
-.rscale i.sh { border-color: var(--l-line); background: var(--l-panel); box-shadow: var(--l-shadow); }
-#radiusLabel { font-size: var(--font-size-2xs); }
-/* L7 shipped */
-.ship { width: 100%; height: 100%; display: grid; grid-template-rows: auto 1fr; gap: var(--space-3); padding: var(--space-5); }
-.wipe { position: relative; --p: 50%; border: 1px solid var(--l-line); border-radius: var(--l-radius); overflow: hidden; min-height: 0; background: var(--l-panel-2); }
-.wipe img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+/* ── Sections ── */
+.section { padding: var(--space-16) 0; }
+.head { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); max-width: 760px; margin: 0 auto var(--space-12); text-align: center; }
+.eyebrow { color: var(--l-accent); font-weight: 600; }
+
+/* Reel: copy left, a word list right, lit one word at a time as it crosses
+   the middle of the viewport. */
+.reel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+.reel-copy { display: flex; flex-direction: column; gap: var(--space-6); }
+.words { display: flex; flex-direction: column; }
+.words span { color: var(--l-ink); font-size: clamp(var(--font-size-3xl), 2.6vw, var(--font-size-4xl)); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8); margin: var(--space-16) 0 0; padding: 0; list-style: none; }
+.stats li { display: flex; flex-direction: column; gap: var(--space-2); }
+.stats strong { color: var(--l-accent); font-size: calc(var(--font-size-5xl) * 1.2); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.stats b { color: var(--l-ink); font-size: var(--font-size-lg); }
+
+/* Browser frame: three dots and an address pill over a screen. */
+.browser { overflow: hidden; border: 1px solid var(--l-line); border-radius: var(--l-radius); background: var(--l-panel); box-shadow: var(--l-shadow); }
+.browser-bar { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--l-line); background: var(--l-panel-2); }
+.browser-bar i { width: var(--space-2-5, 0.625rem); height: var(--space-2-5, 0.625rem); border-radius: 50%; background: var(--l-control); }
+.browser-bar span { overflow: hidden; margin: 0 auto 0 var(--space-3); padding: 0 var(--space-3); border: 1px solid var(--l-line); border-radius: var(--l-r3); background: var(--l-panel); font-size: var(--font-size-xs); line-height: 1.7; white-space: nowrap; text-overflow: ellipsis; }
+.browser .shot { aspect-ratio: 16 / 10; height: auto; }
+
+/* Product cards: a screen in a browser frame on a striped plate, cropped to
+   its top-left, like untitledui.com's product cards. */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-2) var(--space-2) var(--space-6); border: 1px solid var(--l-line); border-radius: var(--l-radius); background: var(--l-panel); transition: box-shadow var(--t-micro) var(--ease); }
+.card:hover { box-shadow: var(--l-shadow); }
+.card > :not(.card-media) { margin-inline: var(--space-4); }
+.card > a { display: inline-flex; align-items: center; gap: var(--space-1); margin-top: var(--space-2); font-weight: 600; }
+.card-media { height: 220px; margin-bottom: var(--space-3); padding: var(--space-6) 0 0 var(--space-6); overflow: hidden; border-radius: var(--l-radius-sm); }
+.card-media .browser { width: 170%; }
+
+/* Framed panels and the showcase stage. */
+.frame { padding: var(--space-16) var(--space-8); border: 1px solid var(--l-line); border-radius: var(--l-radius); }
+.stage { position: relative; max-width: 980px; margin: 0 auto var(--space-16); }
+.float { position: absolute; width: 34%; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--l-line); border-radius: var(--l-radius); background: var(--l-panel); box-shadow: var(--l-shadow); }
+.float-l { bottom: -8%; left: -6%; }
+.float-r { top: 18%; right: -6%; }
+
+/* Small labels: numbers, stacks, dates. */
+.mono { color: var(--l-text); font-size: var(--font-size-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+.mono b { color: var(--l-accent); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.chips li, .pill { padding: 2px var(--space-2); border: 1px solid var(--l-line); border-radius: var(--l-r3); background: var(--l-panel-2); color: var(--l-ink); font-size: var(--font-size-xs); font-weight: 600; white-space: nowrap; }
+.panel { border: 1px solid var(--l-line); border-radius: var(--l-radius); background: var(--l-panel); box-shadow: var(--l-shadow); overflow: hidden; }
+
+/* Story: seven steps, token to shipped screen. */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.steps > li { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); border: 1px solid var(--l-line); border-radius: var(--l-radius); background: var(--l-panel); }
+.steps > li:last-child { grid-column: span 2; }
+
+/* Before / after wipe: a range input over two stacked screenshots. */
+.wipe { --p: 50%; position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--l-line); border-radius: var(--l-radius-sm); overflow: hidden; background: var(--l-panel-2); }
+.wipe img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .wipe .over { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
 .wipe .line { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: var(--l-accent); pointer-events: none; }
-.wipe .line::after { content: '⇆'; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--l-accent); color: var(--l-on-accent); }
-.wipe .ann { top: var(--space-3); }
-.wipe input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.wipe input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 
-/* ── Metrics ── */
-.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
-.metric { position: relative; padding: var(--space-6); border: 1px solid var(--l-line); border-radius: calc(var(--l-radius) * 1.5); background: var(--l-panel); display: grid; gap: var(--space-2); transition: border-color var(--t-ui) var(--ease); }
-.metric:hover { border-color: var(--l-accent); }
-.metric .num { font-size: clamp(var(--font-size-4xl), 4vw, calc(var(--font-size-5xl) * 1.4)); font-weight: 600; letter-spacing: -0.04em; color: var(--l-ink); line-height: 1; font-variant-numeric: tabular-nums; }
-.metric .ann { top: -1px; right: var(--space-4); translate: 0 -100%; opacity: 0; transition: opacity var(--t-ui) var(--ease); }
-.metric:hover .ann { opacity: 1; }
+/* Live frames: a whole Storybook preview, loaded only near the viewport. */
+.live { position: relative; background: var(--l-panel-2); }
+.live iframe { width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity var(--t-ui) var(--ease); }
+.live iframe.ready { opacity: 1; }
 
-/* Apps marquee */
-.apps { padding: var(--space-10) 0; overflow: hidden; border-block: 1px solid var(--l-line); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.marquee { display: flex; gap: calc(var(--space-10) * 1.5); width: max-content; animation: marq 45s linear infinite; }
-.marquee span { display: grid; gap: 2px; white-space: nowrap; }
-.marquee span b { font-size: var(--font-size-2xl); font-weight: 600; letter-spacing: -0.03em; color: var(--l-ink); }
-.apps:hover .marquee { animation-play-state: paused; }
-@keyframes marq { to { transform: translateX(-50%); } }
-
-/* Sections */
-.section { padding: calc(var(--space-10) * 2.5) 0; }
-section[id] { scroll-margin-top: 4rem; }
-.head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(var(--space-10) * 1.5); margin-bottom: calc(var(--space-10) * 1.25); align-items: end; }
-.head h2 { font-size: clamp(var(--font-size-4xl), 4.5vw, calc(var(--font-size-5xl) * 1.5)); }
-.head p { font-size: var(--font-size-lg); max-width: 34rem; }
-
-/* Projects: an editorial list */
-.plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--l-line); }
-.plist li { display: grid; grid-template-columns: 3rem minmax(0, 3fr) minmax(0, 4fr) auto; gap: var(--space-6); align-items: baseline; padding: var(--space-6) 0; border-bottom: 1px solid var(--l-line); transition: background-color var(--t-ui) var(--ease), padding var(--t-ui) var(--ease); }
-.plist li:hover { background: var(--l-panel); padding-inline: var(--space-4); }
-.plist h3 { font-size: var(--font-size-2xl); }
-.plist p { font-size: var(--font-size-sm); }
-.pill { font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.08em; text-transform: uppercase; padding: 2px var(--space-2); border: 1px solid var(--l-accent); color: var(--l-accent); border-radius: 999px; white-space: nowrap; }
-
-/* Timeline */
-.tl { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-4); margin-top: calc(var(--space-10) * 1.5); position: relative; }
-.tl::before { content: ''; position: absolute; left: 0; right: 0; top: 0.4375rem; height: 1px; background: var(--l-line); }
-.tl .fill { position: absolute; left: 0; top: 0.4375rem; height: 1px; width: 100%; background: var(--l-accent); transform-origin: left; transform: scaleX(var(--f, 0)); }
-.tl div { position: relative; padding-top: var(--space-6); }
-.tl div::before { content: ''; position: absolute; top: 0; left: 0; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--l-paper); border: 1.5px solid var(--l-control); transition: background-color var(--t-ui) var(--ease), border-color var(--t-ui) var(--ease); }
-.tl div.lit::before { background: var(--l-accent); border-color: var(--l-accent); }
-.tl b { display: block; font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--l-accent); font-weight: 500; }
-.tl p { font-size: var(--font-size-sm); margin-top: var(--space-2); }
-
-/* Quick start */
-.qs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(var(--space-10) * 1.5); align-items: center; }
-.term { border-radius: calc(var(--l-radius) * 1.5); overflow: hidden; border: 1px solid var(--l-line); background: var(--l-panel); box-shadow: var(--l-shadow); }
-.term-bar { display: flex; gap: var(--space-1); align-items: center; padding: var(--space-2); border-bottom: 1px solid var(--l-line); }
-.term-bar button { font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.08em; text-transform: uppercase; border: 0; background: none; color: var(--l-muted); padding: var(--space-2) var(--space-3); border-radius: 999px; cursor: pointer; }
-.term-bar button[aria-selected='true'] { background: var(--l-ink); color: var(--l-paper); }
-.term-bar .copy { margin-left: auto; border: 1px solid var(--l-line); }
-.term pre { margin: 0; padding: var(--space-6); font-family: var(--f-mono); font-size: var(--font-size-sm); line-height: 1.7; color: var(--l-ink); overflow-x: auto; min-height: 15rem; }
-.term .k { color: var(--l-accent); } .term .c { color: var(--l-muted); } .term .s { color: var(--l-text); }
-
-.facts { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-5); margin: var(--space-6) 0 0; padding-top: var(--space-5); border-top: 1px solid var(--l-line); }
-.facts dt { font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--l-muted); padding-top: 2px; }
-.facts dd { margin: 0; color: var(--l-ink); font-size: var(--font-size-sm); }
-/* Custom themes */
-.themer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); max-width: 64rem; margin: 0 auto; border: 1px solid var(--l-line); border-radius: calc(var(--l-radius) * 2); background: var(--l-panel); padding: var(--space-4); box-shadow: var(--l-shadow); }
-.themer-side { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); }
-.swatches { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.swatches button { display: inline-flex; align-items: center; gap: var(--space-2); font: inherit; font-size: var(--font-size-sm); padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1); border: 1px solid var(--l-line); border-radius: 999px; background: var(--l-paper); color: var(--l-ink); cursor: pointer; transition: border-color var(--t-micro) var(--ease); }
-.swatches button i { width: 1.5rem; height: 1.5rem; border-radius: 50%; }
-.swatches button[aria-checked='true'] { border-color: var(--l-ink); box-shadow: 0 0 0 1px var(--l-ink); }
-.snip { margin: 0; padding: var(--space-4); border-radius: var(--l-radius); background: var(--l-paper); border: 1px solid var(--l-line); font-family: var(--f-mono); font-size: var(--font-size-xs); line-height: 1.7; color: var(--l-ink); white-space: pre-wrap; }
-.snip .k { color: var(--l-accent); }
-.themer-side .btn { align-self: flex-start; }
-.themer-live.layer { position: relative; inset: auto; opacity: 1; transform: none; min-height: 24rem; height: 24rem; border-radius: var(--l-radius); overflow: hidden; border: 1px solid var(--l-line); }
-@media (max-width: 900px) { .themer { grid-template-columns: minmax(0, 1fr); } .themer-live.layer { min-height: 22rem; height: 22rem; } }
-
-/* Scroll progress: a hairline under the top bar that fills as you read. */
-.top::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--l-accent); transform-origin: left; transform: scaleX(var(--read, 0)); }
-/* Spotlight: a soft brand glow follows the pointer across a card. */
-.spot { position: relative; isolation: isolate; }
-.spot::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--t-ui) var(--ease); background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--l-accent) 10%, transparent), transparent 60%); }
-.spot:hover::before { opacity: 1; }
-/* Hero words rise one after another. */
-.hero h1 .w { display: inline-block; opacity: 0; translate: 0 0.35em; transition: opacity var(--t-scene) var(--ease), translate var(--t-scene) var(--ease); transition-delay: calc(var(--wi) * 70ms + 150ms); }
-.hero.in h1 .w { opacity: 1; translate: none; }
-
-/* Component gallery: every use case, rendered live from Storybook. */
-.gallery { display: grid; grid-template-columns: 15rem minmax(0, 1fr); border: 1px solid var(--l-line); border-radius: calc(var(--l-radius) * 2); background: var(--l-panel); box-shadow: var(--l-shadow); overflow: hidden; height: 38rem; }
-.g-list { overflow-y: auto; border-right: 1px solid var(--l-line); padding: var(--space-3); display: flex; flex-direction: column; gap: 2px; overscroll-behavior: contain; }
-.g-list .mono { font-size: var(--font-size-2xs); padding: var(--space-3) var(--space-2) var(--space-1); }
-.g-list button { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); text-align: left; border: 0; background: none; font: inherit; font-size: var(--font-size-sm); color: var(--l-text); padding: var(--space-2); border-radius: var(--l-r1); cursor: pointer; }
-.g-list button span { font-family: var(--f-mono); font-size: var(--font-size-2xs); color: var(--l-muted); }
+/* Component gallery */
+.gallery { display: grid; grid-template-columns: 15rem minmax(0, 1fr); height: 38rem; }
+.g-list { display: flex; flex-direction: column; gap: 2px; padding: var(--space-3); overflow-y: auto; overscroll-behavior: contain; border-right: 1px solid var(--l-line); }
+.g-list .mono { padding: var(--space-3) var(--space-2) var(--space-1); }
+.g-list button, .g-cases button { border: 0; background: none; color: var(--l-text); font: 600 var(--font-size-sm) / 1.3 var(--f-sans); cursor: pointer; }
+.g-list button { display: flex; justify-content: space-between; gap: var(--space-2); padding: var(--space-2); border-radius: var(--l-r1); text-align: left; }
 .g-list button:hover { background: var(--l-panel-2); color: var(--l-ink); }
-.g-list button[aria-current='true'] { background: var(--l-ink); color: var(--l-paper); }
-.g-list button[aria-current='true'] span { color: inherit; opacity: 0.7; }
+.g-list button[aria-current='true'] { background: var(--l-panel-2); color: var(--l-accent); }
 .g-main { display: flex; flex-direction: column; min-width: 0; }
 .g-bar { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--l-line); }
-.g-cases { display: flex; gap: var(--space-1); overflow-x: auto; flex: 1; scrollbar-width: thin; }
-.g-cases button { flex-shrink: 0; font-family: var(--f-mono); font-size: var(--font-size-2xs); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--l-line); background: none; color: var(--l-muted); padding: var(--space-1) var(--space-3); border-radius: 999px; cursor: pointer; }
-.g-cases button[aria-selected='true'] { background: var(--l-accent); border-color: var(--l-accent); color: var(--l-on-accent); }
-.g-bar .btn { flex-shrink: 0; }
-.g-live.layer { position: relative; inset: auto; opacity: 1; transform: none; flex: 1; min-height: 0; }
-.g-empty { padding: var(--space-6); color: var(--l-muted); }
-@media (max-width: 900px) { .gallery { grid-template-columns: minmax(0, 1fr); grid-template-rows: 11rem minmax(0, 1fr); height: 44rem; } .g-list { border-right: 0; border-bottom: 1px solid var(--l-line); } .g-bar .btn { display: none; } }
+.g-cases { display: flex; flex: 1; gap: var(--space-1); overflow-x: auto; }
+.g-cases button { flex: none; padding: var(--space-2) var(--space-3); border-radius: var(--l-r3); }
+.g-cases button[aria-selected='true'] { background: var(--l-panel-2); color: var(--l-ink); box-shadow: inset 0 0 0 1px var(--l-line); }
+.g-main .live { flex: 1; }
+.g-empty { padding: var(--space-4); }
 
-/* Closing */
-.close { text-align: center; padding: calc(var(--space-10) * 3) 0; position: relative; }
-.close .dots { position: absolute; inset: 0; z-index: -1; mask-image: radial-gradient(ellipse at 50% 50%, #000 15%, transparent 65%); }
-.close h2 { font-size: clamp(var(--font-size-5xl), 8vw, calc(var(--font-size-5xl) * 3)); }
-.close p { margin: var(--space-6) auto var(--space-8); max-width: 32rem; font-size: var(--font-size-lg); }
-.close .ctas { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
-footer { border-top: 1px solid var(--l-line); padding: var(--space-8) 0; }
-footer .wrap { display: flex; gap: var(--space-6); flex-wrap: wrap; justify-content: space-between; align-items: center; }
-footer nav { display: flex; gap: var(--space-5); flex-wrap: wrap; }
-footer a { color: var(--l-text); text-decoration: none; font-size: var(--font-size-sm); }
+/* Apps and milestones */
+.plist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--l-line); }
+.plist li { display: grid; grid-template-columns: 3rem minmax(0, 3fr) minmax(0, 4fr) auto; gap: var(--space-6); align-items: baseline; padding: var(--space-6) 0; border-bottom: 1px solid var(--l-line); }
+.plist h3 { font-size: var(--font-size-xl); }
+.tl { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-12); }
+.tl::before { content: ''; position: absolute; top: 0.4375rem; left: 0; right: 0; height: 1px; background: var(--l-line); }
+.tl div { position: relative; padding-top: var(--space-6); }
+.tl div::before { content: ''; position: absolute; top: 0; left: 0; width: 0.875rem; height: 0.875rem; border: 2px solid var(--l-accent); border-radius: 50%; background: var(--l-paper); }
+.tl b { color: var(--l-accent); font-size: var(--font-size-sm); }
+.tl p { margin-top: var(--space-2); font-size: var(--font-size-sm); }
+
+/* Any stack: copy left, code right. */
+.qs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-12); align-items: center; }
+.qs > div:first-child { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+.term-bar { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-2); border-bottom: 1px solid var(--l-line); }
+.term-bar button { min-height: var(--space-8); padding: 0 var(--space-3); border: 0; border-radius: var(--l-r3); background: none; color: var(--l-text); font: 600 var(--font-size-sm) / 1 var(--f-sans); cursor: pointer; }
+.term-bar button[aria-selected='true'] { background: var(--l-panel-2); color: var(--l-ink); box-shadow: inset 0 0 0 1px var(--l-line); }
+.term-bar .copy { margin-left: auto; box-shadow: inset 0 0 0 1px var(--l-line); }
+.term pre, .snip { margin: 0; color: var(--l-ink); font: var(--font-size-sm) / 1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.term pre { min-height: 18rem; padding: var(--space-6); overflow-x: auto; }
+.term .k, .snip .k { color: var(--l-accent); }
+.term .c { color: var(--l-text); font-style: italic; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-5); width: 100%; margin: 0; padding-top: var(--space-4); border-top: 1px solid var(--l-line); }
+.facts dt { font-size: var(--font-size-sm); }
+.facts dd { margin: 0; color: var(--l-ink); font-size: var(--font-size-sm); font-weight: 600; }
+
+/* Make it yours */
+.themer { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-4); padding: var(--space-4); }
+.themer-side { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding: var(--space-4); }
+.swatches { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.swatches button { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1); border: 1px solid var(--l-line); border-radius: var(--l-r3); background: var(--l-paper); color: var(--l-ink); font: 600 var(--font-size-sm) / 1 var(--f-sans); cursor: pointer; }
+.swatches i { width: var(--space-6); height: var(--space-6); border-radius: 50%; }
+.swatches button[aria-checked='true'] { border-color: var(--l-ink); box-shadow: 0 0 0 1px var(--l-ink); }
+.snip { width: 100%; padding: var(--space-4); border: 1px solid var(--l-line); border-radius: var(--l-radius-sm); background: var(--l-paper); font-size: var(--font-size-xs); white-space: pre-wrap; }
+.themer .live { height: 26rem; border: 1px solid var(--l-line); border-radius: var(--l-radius-sm); overflow: hidden; }
+
+/* Brands */
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); margin-bottom: var(--space-8); }
+.compare figure { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; }
+.compare figcaption { color: var(--l-ink); font-weight: 600; text-align: center; }
+.checks { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+.checks li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.checks svg { color: var(--l-ok); }
+
+/* FAQ: native <details>; the plus turns into a minus when open. */
+.faq { max-width: 768px; margin: 0 auto; }
+.faq details { border-bottom: 1px solid var(--l-line); }
+.faq details:first-of-type { border-top: 1px solid var(--l-line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-6) 0; color: var(--l-ink); font-size: var(--font-size-lg); font-weight: 600; list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; color: var(--l-text); font-size: var(--font-size-2xl); font-weight: 400; }
+.faq details[open] summary { color: var(--l-accent); }
+.faq details[open] summary::after { content: '\2212'; }
+.faq details p { padding-bottom: var(--space-6); }
+
+/* Close */
+.close { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-16) var(--space-8); border: 1px solid var(--l-line); border-radius: var(--l-radius); background: var(--l-panel); text-align: center; }
+.close .actions { margin-top: var(--space-4); }
+footer { padding: var(--space-12) 0; border-top: 1px solid var(--l-line); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+footer nav { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+footer a { color: var(--l-text); font-weight: 600; }
 footer a:hover { color: var(--l-accent); }
 
-/* Reveal */
-[data-reveal] { opacity: 0; translate: 0 var(--space-8); transition: opacity var(--t-scene) var(--ease), translate var(--t-scene) var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
-[data-reveal].in { opacity: 1; translate: none; }
-
-@media (max-width: 1100px) { .nav { display: none; } }
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .nav { display: none; }
+}
 @media (max-width: 900px) {
-  .story-grid, .head, .qs { grid-template-columns: minmax(0, 1fr); }
-  .canvas-col { order: -1; position: sticky; top: 4rem; z-index: 5; }
-  .canvas { position: relative; top: 0; height: 46vh; }
-  .step { min-height: 70vh; }
-  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plist li { grid-template-columns: minmax(0, 1fr) auto; }
-  .plist li > :first-child, .plist li > p { grid-column: 1 / -1; }
-  .tl { grid-template-columns: minmax(0, 1fr); }
-  .tl::before, .tl .fill { display: none; }
+  .hero, .reel { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: 0; }
+  .hero-lead { max-width: none; margin-left: 0; padding: var(--space-12) var(--space-6) var(--space-8); }
+  .wall { position: relative; inset: auto; height: 360px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards, .compare, .qs, .themer { grid-template-columns: minmax(0, 1fr); }
+  .scroll-hint { display: none; }
+  .steps > li:last-child { grid-column: auto; }
+  .gallery { grid-template-columns: minmax(0, 1fr); grid-template-rows: 12rem minmax(0, 1fr); height: 44rem; }
+  .g-list { border-right: 0; border-bottom: 1px solid var(--l-line); }
+  .plist li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .plist li > p, .plist li > .pill { grid-column: 2; justify-self: start; }
+  .tl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tl::before { display: none; }
 }
-@media (max-width: 600px) {
-  .tools .seg[aria-label='Brand'], .top .btn, .logo small { display: none; }
-  .metrics { grid-template-columns: minmax(0, 1fr); }
-  .story-head { flex-direction: column; align-items: start; }
+/* Phone: actions stack full-width (DOM order kept, so reading order matches);
+   the floating panels hide, they would cover the screen they float over. */
+@media (max-width: 767px) {
+  .wrap { padding: 0 var(--space-4); }
+  .tools .seg:first-child, .tools .btn:not(.btn-primary) { display: none; }
+  .actions { flex-direction: column; align-items: stretch; }
+  .float { display: none; }
+  .frame { padding: var(--space-12) var(--space-4); }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .hero h1 .w { opacity: 1; translate: none; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  [data-reveal] { opacity: 1; translate: none; }
+@media (max-width: 480px) {
+  .tools .seg { display: none; }
+  .logo { font-size: var(--font-size-md); }
 }
+
+/* ── Motion: scroll-driven only ──
+   Hero timing measured off untitledui.com at 1440 × 900: the hero pins for
+   800px of scroll. 0–300 still; 300–600 the wall slides left over the lead;
+   600–900 its tilt flattens; then the page scrolls on. User-requested
+   exception to the no-parallax rule, 2026-12-29. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @media (min-width: 901px) {
+      .hero-track { height: calc(max(600px, 100vh - var(--space-16)) + 800px); }
+      .hero { position: sticky; top: var(--space-16); }
+      .wall { animation: wall linear both; animation-timeline: scroll(root); animation-range: 300px 600px; }
+      .wall-grid { animation: flatten linear both; animation-timeline: scroll(root); animation-range: 600px 900px; }
+    }
+    .words span { animation: word linear both; animation-timeline: view(); animation-range: cover 30% cover 70%; }
+    .reveal { animation: rise var(--ease) both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+@keyframes wall { to { left: 0; } }
+@keyframes flatten { to { transform: translate(-50%, -50%) rotateX(0deg) rotateZ(0deg) scale(0.82); } }
+/* 0.5 keeps 3:1, the large-text floor, against the page. */
+@keyframes word { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+/* Fade + 4px rise on entry (design-language.md). */
+@keyframes rise { from { opacity: 0; translate: 0 4px; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top" id="topbar">
   <div class="wrap">
-    <a class="logo" href="#top"><img id="logoImg" alt=""><span><b>BAPS Design System</b><small>Angular · PrimeNG · Tokens</small></span></a>
+    <a class="logo" href="#main"><img id="logoImg" alt="">BAPS Design System</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#story">How it's built</a>
-      <a href="#components">Components</a>
-      <a href="#start">React · Next.js</a>
-      <a href="#themes">Themes</a>
-      <a href="#work">Shipped</a>
+      <a data-sb="/docs/components-overview--docs">Components</a>
+      <a data-sb="/docs/foundations-design-tokens--docs">Foundations</a>
+      <a data-sb="/docs/patterns-dashboard--docs">Patterns</a>
+      <a href="#faq">FAQs</a>
     </nav>
     <div class="tools">
       <div class="seg" role="group" aria-label="Brand">
@@ -453,233 +415,240 @@ footer a:hover { color: var(--l-accent); }
         <button type="button" data-mode="light" aria-pressed="true">Light</button>
         <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
       </div>
-      <a class="btn btn-ink" data-sb="/docs/getting-started-installation--docs">Get started</a>
+      <a class="btn btn-sm" data-sb="/docs/components-overview--docs">Storybook</a>
+      <a class="btn btn-sm btn-primary" data-sb="/docs/getting-started-installation--docs">Get started</a>
     </div>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-<section class="hero wrap" id="hero" aria-labelledby="heroTitle">
-  <div class="dots" aria-hidden="true"></div>
-  <span class="frame-tag" data-reveal># Frame · BAPS design system</span>
-  <h1 id="heroTitle">One design language for every <span class="sel"><em class="s">BAPS</em><i></i><i></i><i></i><i></i><small id="selTag">baps-* · 54 components</small></span> app.</h1>
-  <p class="lead" data-reveal style="--i:2">Angular components, design tokens and tested patterns for member, event, donation and Satsang apps. Built on PrimeNG, in two brands, light and dark.</p>
-  <div class="ctas" data-reveal style="--i:3">
-    <a class="btn btn-ink" data-sb="/docs/getting-started-installation--docs">Get started <span class="arr" aria-hidden="true">→</span></a>
-    <a class="btn" data-sb="/docs/components-overview--docs">Browse components</a>
-  </div>
-  <div class="meta" data-reveal style="--i:4">
-    <span class="mono"><b id="mComp">54</b> components</span>
-    <span class="mono"><b id="mStories">397</b> live examples</span>
-    <span class="mono"><b>2</b> brands</span>
-    <span class="mono"><b>6</b> apps</span>
-  </div>
-  <a class="mono cue" href="#story" data-reveal style="--i:5">Scroll to watch it build</a>
-  <aside class="inspect" aria-label="Component inspector" data-reveal style="--i:4">
-    <header><span class="mono"><b>◆</b> baps-button</span><span class="mono">Design</span></header>
-    <div class="prev"><button type="button" class="baps-button baps-button--primary" tabindex="-1"><span class="baps-button__label">Register</span></button></div>
-    <dl>
-      <dt>Fill</dt><dd><i style="background:var(--l-accent)"></i><span id="insFill">button.primary.default</span></dd>
-      <dt>Text</dt><dd><i style="background:var(--l-on-accent)"></i>button.primary.text</dd>
-      <dt>Radius</dt><dd id="insRadius">pill · 99px</dd>
-      <dt>Height</dt><dd id="insHeight">m · 36px</dd>
-      <dt>Type</dt><dd id="insType">14 · 600</dd>
-      <dt>States</dt><dd>hover · focus · disabled</dd>
-      <dt>Brand</dt><dd id="insBrand">MyBKY</dd>
+<div class="hero-track">
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-lead">
+    <a class="badge" data-sb="/docs/getting-started-installation--docs"><i aria-hidden="true"></i>Angular 21 and React 19
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.5 4m4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <h1 id="heroTitle">One design language for every BAPS app</h1>
+    <p class="lead">Components, tokens and icons for MyBKY and Sampark. Build it once in Angular, React or plain HTML, and ship screens that look and behave alike.</p>
+    <dl class="proof">
+      <div><dt>Components</dt><dd data-n="comps">…</dd></div>
+      <div><dt>Live examples</dt><dd data-n="stories">…</dd></div>
+      <div><dt>Brands × modes</dt><dd>2 × 2</dd></div>
     </dl>
-  </aside>
-</section>
-
-<!-- A whole app screen, live from Storybook, right under the hero. -->
-<section class="wrap hero-live" aria-label="Live dashboard built with the kit" data-reveal>
-  <div class="hero-live-frame layer live on" id="heroLive" data-frame="patterns-dashboard--default"></div>
-</section>
-
-<section class="story" id="story" aria-labelledby="storyTitle">
-  <div class="wrap">
-    <div class="story-head" data-reveal>
-      <h2 id="storyTitle">From one token to <em class="s">every</em> screen.</h2>
-      <p class="mono">Seven stages · scroll at your pace</p>
+    <div class="actions">
+      <a class="btn" data-sb="/docs/components-overview--docs">Browse components</a>
+      <a class="btn" data-sb="/docs/foundations-design-tokens--docs">Design tokens</a>
+      <a class="btn btn-primary" data-sb="/docs/getting-started-installation--docs">Get started</a>
     </div>
-    <div class="story-grid">
-      <ol class="steps" id="steps"></ol>
-      <div class="canvas-col">
-        <div class="canvas" id="canvas" role="region" aria-label="Design system canvas">
-          <div class="c-bar">
-            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="mono" id="cStage">Stage 01 / 07</span>
-            <span class="mono" id="cName">Tokens</span>
-            <span class="mono zoom" id="cZoom">100%</span>
-          </div>
-          <div class="c-progress" aria-hidden="true"><i id="cProg"></i></div>
-          <div class="c-body dots" id="cBody">
-            <div class="layer board-layer" data-layer="0">
-              <div class="board tokens">
-                <section class="bcard wide" data-seq style="--seq:0">
-                  <header><span class="mono"><b>◆</b> color.primary</span><span class="mono" id="rampName">mybky · blue</span></header>
-                  <div class="ramp" id="ramp"></div>
-                  <div class="sem">
-                    <span><i style="background:var(--l-ok)"></i>success</span>
-                    <span><i style="background:var(--l-warn)"></i>warning</span>
-                    <span><i style="background:var(--l-redline)"></i>error</span>
-                    <span><i style="background:var(--l-ink)"></i>text.primary</span>
-                    <span><i style="background:var(--l-line)"></i>border</span>
-                  </div>
-                </section>
-                <section class="bcard" data-seq style="--seq:1">
-                  <header><span class="mono"><b>◆</b> type</span><span class="mono">Inter</span></header>
-                  <div class="tscale">
-                    <p style="font-size:var(--font-size-3xl)">Aa<span class="mono">3xl · 28</span></p>
-                    <p style="font-size:var(--font-size-xl)">Satsang<span class="mono">xl · 20</span></p>
-                    <p style="font-size:var(--font-size-sm)">Sabha 6:30 PM<span class="mono">sm · 14</span></p>
-                    <p style="font-size:var(--font-size-xs)">Hint and label text<span class="mono">xs · 12</span></p>
-                  </div>
-                </section>
-                <section class="bcard" data-seq style="--seq:2">
-                  <header><span class="mono"><b>◆</b> space</span><span class="mono">4px grid</span></header>
-                  <div class="sscale">
-                    <p><i style="width:var(--space-1)"></i><span class="mono">space.1 · 4</span></p>
-                    <p><i style="width:var(--space-2)"></i><span class="mono">space.2 · 8</span></p>
-                    <p><i style="width:var(--space-4)"></i><span class="mono">space.4 · 16</span></p>
-                    <p><i style="width:var(--space-6)"></i><span class="mono">space.6 · 24</span></p>
-                    <p><i style="width:var(--space-10)"></i><span class="mono">space.10 · 40</span></p>
-                  </div>
-                </section>
-                <section class="bcard" data-seq style="--seq:3">
-                  <header><span class="mono"><b>◆</b> radius · shadow</span></header>
-                  <div class="rscale">
-                    <i style="border-radius:var(--l-r1)"></i><i style="border-radius:var(--l-r2)"></i><i style="border-radius:var(--l-r3)"></i><i class="sh" style="border-radius:var(--l-r2)"></i>
-                  </div>
-                  <p class="mono" id="radiusLabel">radius</p>
-                </section>
-              </div>
-            </div>
-            <div class="layer live" data-layer="1" data-frame="foundations-theme-preview--components" data-frame-zoom="0.78"></div>
-            <div class="layer live" data-layer="2" data-frame="patterns-crud-form--default" data-frame-zoom="0.9"></div>
-            <div class="layer live" data-layer="3" data-frame="patterns-login--default"></div>
-            <div class="layer live" data-layer="4" data-frame="components-table--full-listing-page"></div>
-            <div class="layer live" data-layer="5" data-frame="components-table--grouped-projects" data-frame-dark="1"></div>
-            <div class="layer" data-layer="6">
-              <div class="ship">
-                <p class="mono">Sampark Portal · <b>before</b> ⇆ <b>on the kit</b></p>
-                <div class="wipe" id="wipe">
-                  <img id="baAfter" alt="Sampark dashboard on the BAPS kit">
-                  <div class="over"><img id="baBefore" alt="Sampark dashboard before the BAPS kit"></div>
-                  <span class="ann ghost" style="left:var(--space-3)">Before</span><span class="ann" style="right:var(--space-3)">On the kit</span>
-                  <div class="line" aria-hidden="true"></div>
-                  <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare before and after">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <a class="scroll-hint" href="#reel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m0 0 4-4m-4 4L4 9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll down</a>
   </div>
+  <div class="wall" aria-hidden="true"><div class="wall-grid" id="wall"></div></div>
 </section>
-
-<div class="apps" aria-label="Apps built on the design system">
-  <div class="marquee" aria-hidden="true" id="marquee"></div>
 </div>
 
-<section class="section" id="numbers" aria-labelledby="numTitle">
+<section class="section" id="reel" aria-labelledby="reelTitle">
   <div class="wrap">
-    <div class="head" data-reveal>
-      <h2 id="numTitle">Built to <em class="s">last</em>, measured as we go.</h2>
-      <p>Every number here comes from the repository and Storybook, not a slide.</p>
+    <div class="reel">
+      <div class="reel-copy">
+        <h2 id="reelTitle">Everything you need to build a</h2>
+        <p class="lead">The same building blocks behind every member, event and seva screen, so a form in one app reads like a form in the next.</p>
+      </div>
+      <p class="words">
+        <span>member database.</span> <span>event registration.</span> <span>donation desk.</span> <span>Satsang app.</span> <span>admin dashboard.</span>
+      </p>
     </div>
-    <div class="metrics">
-      <div class="metric" data-reveal><span class="ann">W 296 · H 168</span><p class="mono">01 · Library</p><span class="num" data-count id="nComp">54</span><p>Components, from button to tree table</p></div>
-      <div class="metric" data-reveal style="--i:1"><span class="ann">Auto layout · gap 8</span><p class="mono">02 · Proof</p><span class="num" data-count id="nStories">397</span><p>Live examples, each a test</p></div>
-      <div class="metric" data-reveal style="--i:2"><span class="ann">color.primary</span><p class="mono">03 · Brands</p><span class="num">2 × 2</span><p>MyBKY and Sampark, light and dark</p></div>
-      <div class="metric" data-reveal style="--i:3"><span class="ann">Since 1 July 2026</span><p class="mono">04 · Pace</p><span class="num" data-count>394</span><p>Commits to the kit</p></div>
+    <ul class="stats">
+      <li class="reveal"><strong data-n="comps">…</strong><b>Components</b><span>Angular wrappers over PrimeNG 21, each with docs, tests and both brands.</span></li>
+      <li class="reveal"><strong data-n="stories">…</strong><b>Live examples</b><span>Every example runs in Storybook, in the brand and mode you pick.</span></li>
+      <li class="reveal"><strong data-n="tokens">…</strong><b>Design tokens</b><span>Colour, type, spacing, radius, shadow and motion, from one source.</span></li>
+      <li class="reveal"><strong data-n="patterns">…</strong><b>Patterns</b><span>Whole screens made only of kit components: sign in, forms, dashboards.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="prodTitle">
+  <div class="wrap">
+    <header class="head reveal">
+      <span class="eyebrow">BAPS design system</span>
+      <h2 id="prodTitle">Design fast. Build consistently.</h2>
+      <p class="lead">Pick the package your app is written in. The look, the tokens and the behaviour are the same in each.</p>
+    </header>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-media stripes" data-browser="dashboard"></div>
+        <h3>Angular UI kit</h3>
+        <p>Standalone baps-* components over PrimeNG 21, with the MyBKY and Sampark presets built in.</p>
+        <a data-sb="/docs/getting-started-using-the-components-in-your-project--docs">Using the components <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card reveal">
+        <div class="card-media stripes" data-browser="table"></div>
+        <h3>React UI kit</h3>
+        <p>Typed React 19 components that render the same markup and CSS, with no Angular or PrimeNG at runtime.</p>
+        <a data-sb="/docs/getting-started-installation--docs">Installation <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card reveal">
+        <div class="card-media stripes" data-browser="colour"></div>
+        <h3>Tokens and icons</h3>
+        <p>Style Dictionary tokens as CSS, SCSS and TypeScript, plus the kit icon set, for any stack.</p>
+        <a data-sb="/docs/foundations-design-tokens--docs">Design tokens <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section" id="components" aria-labelledby="compTitle" style="padding-top:0">
+<section class="section" id="story" aria-labelledby="storyTitle">
   <div class="wrap">
-    <div class="head" data-reveal>
-      <h2 id="compTitle">Every <em class="s">component</em>, every case.</h2>
-      <p>Nothing here is a drawing. Pick a component and a use case: the example is the real kit component, rendered live from Storybook in the brand and mode chosen at the top.</p>
-    </div>
-    <div class="gallery" data-reveal>
+    <header class="head reveal">
+      <span class="eyebrow">How it fits together</span>
+      <h2 id="storyTitle">From one token to every screen</h2>
+      <p class="lead">Seven steps, each built on the one before. Nothing in a screen is a value that a token does not carry.</p>
+    </header>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="section" id="components" aria-labelledby="compTitle">
+  <div class="wrap">
+    <header class="head reveal">
+      <span class="eyebrow">Live gallery</span>
+      <h2 id="compTitle">Every component, every case</h2>
+      <p class="lead">Nothing here is a drawing. Pick a component and a use case: the example is the real kit component, running live from Storybook in the brand and mode chosen at the top.</p>
+    </header>
+    <div class="gallery panel reveal">
       <nav class="g-list" id="gList" aria-label="Components"><p class="g-empty">Loading components…</p></nav>
       <div class="g-main">
         <div class="g-bar">
           <div class="g-cases" id="gCases" role="tablist" aria-label="Use cases"></div>
-          <a class="btn" id="gOpen">Open in Storybook <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-sm" id="gOpen">Open in Storybook</a>
         </div>
-        <div class="g-live layer live on" id="gLive" data-frame=""></div>
+        <div class="live" id="gLive" data-frame=""></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="work" aria-labelledby="workTitle" style="padding-top:0">
+<section class="section" aria-labelledby="showTitle">
   <div class="wrap">
-    <div class="head" data-reveal>
-      <h2 id="workTitle">Six apps. <em class="s">One</em> kit.</h2>
-      <p>Where the design system runs today, and what it took to get there.</p>
+    <div class="frame stripes">
+      <header class="head reveal">
+        <span class="eyebrow">Real screens</span>
+        <h2 id="showTitle">Built from the kit, end to end</h2>
+        <p class="lead">Every screen here is a pattern made only of kit components and tokens. Open one, copy its code, and start from a screen that already passes review.</p>
+      </header>
+      <div class="stage reveal">
+        <div data-browser="dashboard" data-label="Seva command centre"></div>
+        <div class="float float-l"><img class="shot" data-shot="login" alt=""></div>
+        <div class="float float-r"><img class="shot" data-shot="form" alt=""></div>
+      </div>
+      <div class="actions center">
+        <a class="btn" data-sb="/docs/patterns-login--docs">Sign in pattern</a>
+        <a class="btn btn-primary" data-sb="/docs/patterns-dashboard--docs">Dashboard pattern</a>
+      </div>
     </div>
-    <ol class="plist" id="projects"></ol>
-    <div class="tl" id="tl"><span class="fill" aria-hidden="true"></span></div>
   </div>
 </section>
 
-<section class="section" id="start" aria-labelledby="startTitle" style="padding-top:0">
-  <div class="wrap qs">
-    <div data-reveal>
-      <p class="mono">Angular · React · Next.js · HTML</p>
-      <h2 id="startTitle" style="font-size:clamp(var(--font-size-4xl), 4vw, calc(var(--font-size-5xl) * 1.3));margin-top:var(--space-4)">Any <em class="s">stack</em>. Same look.</h2>
-      <p style="margin-top:var(--space-4);font-size:var(--font-size-lg)">Angular gets standalone components. React and Next.js get a typed React package built from the same CSS. A plain HTML page needs only the tokens and the stylesheet.</p>
-      <dl class="facts" id="stackFacts"></dl>
-      <div style="margin-top:var(--space-8)"><a class="btn btn-ink" data-sb="/docs/getting-started-installation--docs">Read the install guide <span class="arr" aria-hidden="true">→</span></a></div>
+<section class="section" aria-labelledby="brandTitle">
+  <div class="wrap">
+    <header class="head reveal">
+      <span class="eyebrow">Two brands, one API</span>
+      <h2 id="brandTitle">Switch the brand, keep the code</h2>
+      <p class="lead">MyBKY and Sampark differ in colour, shape and density, not in markup. Set the brand once at the app root and every component follows.</p>
+    </header>
+    <div class="compare">
+      <figure class="reveal"><div data-browser="table" data-for="mybky"></div><figcaption>MyBKY</figcaption></figure>
+      <figure class="reveal"><div data-browser="table" data-for="sampark"></div><figcaption>Sampark</figcaption></figure>
     </div>
-    <div class="term" data-reveal style="--i:1">
+    <ul class="checks">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Same component, same inputs</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Tokens resolve per brand</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Dark mode in both</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="work" aria-labelledby="workTitle">
+  <div class="wrap">
+    <header class="head reveal">
+      <span class="eyebrow">In use</span>
+      <h2 id="workTitle">Six apps. One kit.</h2>
+      <p class="lead">Where the design system runs today, and what it took to get there.</p>
+    </header>
+    <ol class="plist" id="projects"></ol>
+    <div class="tl reveal" id="tl"></div>
+  </div>
+</section>
+
+<section class="section" id="start" aria-labelledby="startTitle">
+  <div class="wrap qs">
+    <div class="reveal">
+      <span class="eyebrow">Angular · React · Next.js · HTML</span>
+      <h2 id="startTitle">Any stack. Same look.</h2>
+      <p class="lead">Angular gets standalone components. React and Next.js get a typed React package built from the same CSS. A plain HTML page needs only the tokens and the stylesheet.</p>
+      <dl class="facts" id="stackFacts"></dl>
+      <a class="btn btn-primary" data-sb="/docs/getting-started-installation--docs">Read the install guide</a>
+    </div>
+    <div class="term panel reveal">
       <div class="term-bar" id="termTabs">
         <div role="tablist" aria-label="Framework" style="display:flex;gap:var(--space-1);flex-wrap:wrap">
-          <button type="button" role="tab" aria-selected="true" data-step="0">Angular</button>
-          <button type="button" role="tab" aria-selected="false" data-step="1">React</button>
-          <button type="button" role="tab" aria-selected="false" data-step="2">Next.js</button>
-          <button type="button" role="tab" aria-selected="false" data-step="3">HTML</button>
+          <button type="button" role="tab" aria-selected="true" aria-controls="termCode" data-step="0">Angular</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="termCode" data-step="1">React</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="termCode" data-step="2">Next.js</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="termCode" data-step="3">HTML</button>
         </div>
         <button type="button" class="copy" id="copyCode">Copy</button>
       </div>
-      <pre id="termCode" role="tabpanel"></pre>
+      <pre id="termCode" role="tabpanel" tabindex="0"></pre>
     </div>
   </div>
 </section>
 
-<section class="section" id="themes" aria-labelledby="themesTitle" style="padding-top:0">
+<section class="section" id="themes" aria-labelledby="themesTitle">
   <div class="wrap">
-    <div class="head" data-reveal>
-      <h2 id="themesTitle">Make it <em class="s">yours</em>.</h2>
-      <p>Each brand ships its own palette. On top of it, an app can swap the primary colour and the neutral surface without touching a single component. Pick one: the live screen below redraws in it.</p>
-    </div>
-    <div class="themer" id="themer" data-reveal>
+    <header class="head reveal">
+      <span class="eyebrow">Custom themes</span>
+      <h2 id="themesTitle">Make it yours</h2>
+      <p class="lead">Each brand ships its own palette. On top of it, an app can swap the primary colour without touching a single component. Pick one: the live screen redraws in it.</p>
+    </header>
+    <div class="themer panel reveal">
       <div class="themer-side">
-        <p class="mono">Primary colour</p>
+        <span class="mono">Primary colour</span>
         <div class="swatches" id="swatches" role="radiogroup" aria-label="Primary colour"></div>
-        <p class="mono" style="margin-top:var(--space-2)">+15 more primaries and 6 surfaces in the Theme builder</p>
         <pre class="snip" id="themeCode"></pre>
-        <a class="btn" data-sb="/story/guidelines-theme-builder--builder">Open the Theme builder <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-sm" data-sb="/story/guidelines-theme-builder--builder">Open the Theme builder</a>
       </div>
-      <div class="themer-live layer live on" id="themeLive" data-frame="patterns-crud-form--default"></div>
+      <div class="live" id="themeLive" data-frame="patterns-crud-form--default" data-zoom="0.7"></div>
     </div>
   </div>
 </section>
 
-<section class="close" aria-labelledby="closeTitle">
-  <div class="dots" aria-hidden="true"></div>
+<section class="section" id="faq" aria-labelledby="faqTitle">
   <div class="wrap">
-    <p class="mono" data-reveal>Stage 07 / 07 · Final experience</p>
-    <h2 id="closeTitle" data-reveal style="--i:1">Start <em class="s">building</em>.</h2>
-    <p data-reveal style="--i:2">Open a component, copy the code, ship the screen. Everything is documented, live and tested.</p>
-    <div class="ctas" data-reveal style="--i:3">
-      <a class="btn btn-ink" data-sb="/docs/getting-started-installation--docs">Get started <span class="arr" aria-hidden="true">→</span></a>
-      <a class="btn" data-sb="/docs/components-overview--docs">Browse components</a>
+    <header class="head">
+      <span class="eyebrow">FAQs</span>
+      <h2 id="faqTitle">Frequently asked questions</h2>
+      <p class="lead">Short answers. The Getting Started guides have the detail.</p>
+    </header>
+    <div class="faq">
+      <details><summary>Which brand should my app use?</summary><p>One, never both. An app renders MyBKY or Sampark, chosen with a root class and the brand inputs. The switch at the top of this page shows either.</p></details>
+      <details><summary>Angular or React?</summary><p>Angular apps use @org/ui-kit, standalone components over PrimeNG 21. React and Next.js apps use @org/ui-kit-react, which has no Angular or PrimeNG at runtime. Both read the same tokens and the same CSS.</p></details>
+      <details><summary>Can I use it without a framework?</summary><p>Yes, for styling. Plain HTML loads @org/tokens/css, @org/ui-kit/styles and the icon set, and writes the documented markup. Behaviour such as overlays and keyboard handling comes from a framework package.</p></details>
+      <details><summary>Is dark mode supported?</summary><p>Yes, in both brands. Every surface, text and border colour has a measured dark value, switched by the .baps-dark class.</p></details>
+      <details><summary>Where do colours, spacing and type come from?</summary><p>Design tokens, built by Style Dictionary into CSS custom properties, SCSS and TypeScript. Components never hard-code a value a token carries.</p></details>
+      <details><summary>Something is missing. What now?</summary><p>Check Known gaps and Component status first. If it is not listed, raise it with the design system team rather than patching CSS in your app.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="closeTitle" style="padding-top:0">
+  <div class="wrap">
+    <div class="close">
+      <h2 id="closeTitle">Start building</h2>
+      <p class="lead">Install the package, register the preset and drop in your first component.</p>
+      <div class="actions">
+        <a class="btn" data-sb="/docs/guidelines-known-gaps--docs">Known gaps</a>
+        <a class="btn btn-primary" data-sb="/docs/getting-started-installation--docs">Installation guide</a>
+      </div>
     </div>
   </div>
 </section>
@@ -688,7 +657,7 @@ footer a:hover { color: var(--l-accent); }
 
 <footer>
   <div class="wrap">
-    <span class="mono">BAPS Design System · Angular 21 · PrimeNG 21 · Storybook 8.6</span>
+    <span>BAPS Design System · Angular 21 · React 19 · PrimeNG 21</span>
     <nav aria-label="Footer">
       <a data-sb="/docs/getting-started-installation--docs">Installation</a>
       <a data-sb="/docs/components-overview--docs">Components</a>
@@ -705,88 +674,31 @@ footer a:hover { color: var(--l-accent); }
   const $$ = (s) => [...document.querySelectorAll(s)];
   const root = document.documentElement;
   const SB = window.SB;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
   };
-  const here = (p) => new URL(p, location.href).href;
   $('#logoImg').src = `${SB}favicon.svg`;
 
   let brand = store.get('baps-landing-brand') === 'sampark' ? 'sampark' : 'mybky';
-  let mode = store.get('baps-landing-mode') ?? 'light';
-  const other = () => (brand === 'mybky' ? 'sampark' : 'mybky');
-  const linkAll = () => $$('[data-sb]').forEach((a) => { a.href = `${SB}?path=${a.dataset.sb}&globals=designSystem:${brand}`; });
+  let mode = store.get('baps-landing-mode') === 'dark' ? 'dark' : 'light';
+  const NAMES = { dashboard: 'Dashboard', table: 'Data table listing', colour: 'Colour foundation', form: 'Form', login: 'Sign in', theme: 'Theme preview', type: 'Type scale', icons: 'Icons' };
+  const BRAND = { mybky: 'MyBKY', sampark: 'Sampark' };
+  const shotUrl = (name, b = brand) => `${SB}card-stills/screen-${name}--${b}${mode === 'dark' ? '-dark' : ''}.jpg`;
 
-  /* ── Live frames ──
-     Each is a whole Storybook preview; on the dev server each also holds a
-     live-reload connection, and a browser allows six per host. So only the
-     frame on the canvas is loaded; the rest are emptied. */
-  const frames = [];
-  const frameBrand = (f) => (f.dataset.frameBrand === 'other' ? other() : brand);
-  const frameSrc = (f) => `${SB}iframe.html?id=${f.dataset.id}&viewMode=story&globals=designSystem:${frameBrand(f)}${f.dataset.accent && f.dataset.accent !== 'brand' ? `;accent:${f.dataset.accent}` : ''}`;
-  const paint = (f) => {
-    try {
-      const d = f.contentDocument;
-      if (!d?.body) return;
-      // The dark-mode stage is always dark; the rest follow the page.
-      const dark = f.dataset.dark === '1' || mode === 'dark';
-      [d.documentElement, d.body].forEach((el) => { el.classList.toggle('baps-dark', dark); el.classList.toggle('baps-light', !dark); });
-      // A small preview box shows the whole screen scaled down rather than cut off.
-      if (f.dataset.zoom && !d.getElementById('landing-zoom')) d.head.insertAdjacentHTML('beforeend', `<style id="landing-zoom">html{zoom:${f.dataset.zoom}}</style>`);
-    } catch { /* another origin */ }
-  };
-  // Captured for these stories only (tools/capture-landing-stills.mjs).
-  const STILLS = ['foundations-theme-preview--components', 'patterns-crud-form--default', 'patterns-login--default', 'components-table--full-listing-page', 'components-table--grouped-projects'];
-  const setStill = (f) => {
-    const layer = f.parentElement;
-    // Canvas stages only: the stills are photographed at the canvas's size and zoom.
-    const ok = !!layer.closest('#cBody') && STILLS.includes(f.dataset.id) && (!f.dataset.accent || f.dataset.accent === 'brand');
-    layer.classList.toggle('has-still', ok);
-    if (ok) layer.style.setProperty('--still', `image-set(url("${here(`shots/live/${f.dataset.id}--${frameBrand(f)}-${f.dataset.dark === '1' || mode === 'dark' ? 'dark' : 'light'}.jpg`)}") 2x)`);
-  };
-  const want = (f, on) => {
-    setStill(f);
-    if (!on) { if (f.dataset.src) { delete f.dataset.src; f.classList.remove('ready'); f.src = 'about:blank'; } return; }
-    const src = frameSrc(f);
-    if (f.dataset.src === src) { paint(f); return; }
-    // Already booted: switch story, brand and accent inside the running
-    // preview, as the Storybook toolbar does. A reload boots Angular again,
-    // which took seconds per accent or case click on a slow machine.
-    try {
-      const pv = f.dataset.src && f.classList.contains('ready') && f.contentWindow.__STORYBOOK_PREVIEW__;
-      if (pv?.onSetCurrentStory && pv.onUpdateGlobals) {
-        const [was, now] = [f.dataset.src, src].map((s) => new URL(s, location.href).searchParams);
-        f.dataset.src = src;
-        // Only what changed: a globals re-render racing a story switch drew
-        // the new component with the old story's args.
-        if (was.get('globals') !== now.get('globals')) pv.onUpdateGlobals({ globals: { designSystem: frameBrand(f), accent: f.dataset.accent || 'brand' } });
-        if (was.get('id') !== now.get('id')) pv.onSetCurrentStory({ storyId: f.dataset.id, viewMode: 'story' });
-        [0, 300].forEach((t) => setTimeout(() => paint(f), t));
-        return;
-      }
-    } catch { /* not booted or another origin: reload below */ }
-    f.classList.remove('ready');
-    f.dataset.src = src;
-    f.src = src;
-  };
-  $$('[data-frame]').forEach((layer) => {
-    const f = document.createElement('iframe');
-    f.dataset.id = layer.dataset.frame;
-    if (layer.dataset.frameBrand) f.dataset.frameBrand = layer.dataset.frameBrand;
-    if (layer.dataset.frameDark) f.dataset.dark = '1';
-    if (layer.dataset.frameZoom) f.dataset.zoom = layer.dataset.frameZoom;
-    f.title = 'Live screen from the kit';
-    f.addEventListener('load', () => {
-      paint(f);
-      if (f.dataset.src) setTimeout(() => f.classList.add('ready'), 900); // let the story draw first
-    });
-    layer.append(f);
-    layer.frame = f;
-    frames.push(f);
+  /* Hero wall: rich screens on the diagonal the eye lands on first. */
+  const WALL = ['theme', 'table', 'icons', 'dashboard', 'type', 'colour', 'dashboard', 'theme', 'login', 'table', 'icons', 'type', 'table', 'dashboard', 'theme', 'dashboard', 'form', 'colour', 'icons', 'table'];
+  $('#wall').innerHTML = WALL.map((n) => `<span class="tile"><img class="shot" data-shot="${n}" alt="" loading="lazy"></span>`).join('');
+
+  /* Browser frames: three dots, an address pill, a screen. */
+  $$('[data-browser]').forEach((el) => {
+    const n = el.dataset.browser;
+    const box = document.createElement('div');
+    box.className = 'browser';
+    box.innerHTML = `<div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>${el.dataset.label ?? NAMES[n]}</span></div><img class="shot" data-shot="${n}"${el.dataset.for ? ` data-for="${el.dataset.for}"` : ''} loading="lazy">`;
+    el.append(box);
   });
 
-  /* ── Brand / mode ── */
   const apply = () => {
     root.dataset.brand = brand;
     root.dataset.theme = mode;
@@ -794,13 +706,16 @@ footer a:hover { color: var(--l-accent); }
     $$('button[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     store.set('baps-landing-brand', brand);
     store.set('baps-landing-mode', mode);
-    linkAll();
-    frames.forEach(setStill);
+    $$('[data-sb]').forEach((a) => { a.href = `${SB}?path=${a.dataset.sb}&globals=designSystem:${brand}`; });
+    $$('img[data-shot]').forEach((img) => {
+      const b = img.dataset.for ?? brand;
+      img.src = shotUrl(img.dataset.shot, b);
+      // The wall is decoration (aria-hidden); every other screen is content.
+      if (!img.closest('[aria-hidden="true"]')) img.alt = `${NAMES[img.dataset.shot]} screen, ${BRAND[b]}, ${mode} mode`;
+    });
     frames.forEach((f) => f.dataset.src && want(f, true));
-    ramp();
-    stepCopy();
-    if (typeof setAccent === 'function') setAccent(accent);
-    document.dispatchEvent(new Event('landing:brand'));
+    setAccent(accent);
+    gRender();
   };
   document.addEventListener('click', (e) => {
     const t = e.target.closest('button');
@@ -809,160 +724,77 @@ footer a:hover { color: var(--l-accent); }
     if (t.dataset.mode) { mode = t.dataset.mode; apply(); }
   });
 
-  /* ── Story ── */
-  const STEPS = [
-    ['Tokens', 'It starts as <em class="s">tokens</em>.', 'Colour, spacing, radius, type and motion, generated by Style Dictionary into CSS variables and TypeScript. One source for every app.', ['color.primary', 'space.4', 'radius.md']],
-    ['Components', 'Then <em class="s">parts</em>, not pages.', 'Each baps-* component wraps PrimeNG and reads only tokens. Built once, documented once, reused everywhere.', ['54 components', 'Standalone', 'Typed']],
-    ['Patterns', 'Parts become <em class="s">patterns</em>.', 'Login, CRUD form, data listing, date filter, delete confirmation: the seams between components, documented end to end.', ['Spacing 16', 'Validation', 'Keyboard']],
-    ['Screens', 'Patterns become <em class="s">screens</em>.', 'This is the real sign-in screen, running live from the kit. Type into it.', ['Live', 'Interactive', 'Accessible']],
-    ['Your brand', 'One markup, <em class="s">your</em> brand.', 'Set once at the app root.', ['MyBKY', 'Sampark', 'Same API']],
-    ['Dark mode', 'And it works in the <em class="s">dark</em>.', 'Every component ships a dark mode whose contrast is measured, not eyeballed.', ['WCAG AA', 'Light', 'Dark']],
-    ['Shipped', 'Then it <em class="s">ships</em>.', 'Sampark Portal moved onto the kit. Left is the app before, right is the app on the kit. Drag to compare.', ['spm-ui', 'Kit pack 3ead9fe', 'Parity']],
-  ];
-  const stepsEl = $('#steps');
-  const pad = (n) => String(n).padStart(2, '0');
-  const stepCopy = () => {
-    const name = brand === 'mybky' ? 'Sampark' : 'MyBKY';
-    const me = brand === 'mybky' ? 'MyBKY' : 'Sampark';
-    stepsEl.querySelector('[data-step="4"] p').textContent = `This listing is drawn in ${me}, set once at the app root. Switch to ${name} at the top and the same markup redraws.`;
-    $('#insBrand').textContent = me;
-    const sp = brand === 'sampark';
-    $('#insFill').textContent = sp ? 'button.sampark.primary' : 'button.mybky.primary';
-    $('#insRadius').textContent = sp ? 'default · 4px' : 'pill · 99px';
-    $('#insHeight').textContent = sp ? 'default · 32px' : 'm · 36px';
-    $('#insType').textContent = sp ? '14 · 500' : '14 · 600';
-    $('#radiusLabel').textContent = brand === 'mybky' ? 'radius · sm · md · pill · full' : 'radius · sm · default · md · full';
+  /* ── Live frames (from the earlier home page) ──
+     Each is a whole Storybook preview with its own live-reload connection,
+     and a browser allows six per host, so a frame loads only near the
+     viewport and is emptied when it leaves. */
+  const frames = [];
+  const frameSrc = (f) => `${SB}iframe.html?id=${f.dataset.id}&viewMode=story&globals=designSystem:${brand}${f.dataset.accent && f.dataset.accent !== 'brand' ? `;accent:${f.dataset.accent}` : ''}`;
+  const paint = (f) => {
+    try {
+      const d = f.contentDocument;
+      if (!d?.body) return;
+      [d.documentElement, d.body].forEach((el) => { el.classList.toggle('baps-dark', mode === 'dark'); el.classList.toggle('baps-light', mode !== 'dark'); });
+      if (f.dataset.zoom && !d.getElementById('landing-zoom')) d.head.insertAdjacentHTML('beforeend', `<style id="landing-zoom">html{zoom:${f.dataset.zoom}}</style>`);
+    } catch { /* another origin */ }
   };
-  stepsEl.innerHTML = STEPS.map(([name, h, p, chips], i) => `
-    <li class="step${name === 'Dark mode' ? ' scene-dark' : ''}" data-step="${i}">
+  function want(f, on) {
+    if (!on) { if (f.dataset.src) { delete f.dataset.src; f.classList.remove('ready'); f.src = 'about:blank'; } return; }
+    if (!f.dataset.id) return;
+    const src = frameSrc(f);
+    if (f.dataset.src === src) { paint(f); return; }
+    // Already booted: switch story and globals inside the running preview, as
+    // the Storybook toolbar does; a reload boots Angular again, seconds a click.
+    try {
+      const pv = f.dataset.src && f.classList.contains('ready') && f.contentWindow.__STORYBOOK_PREVIEW__;
+      if (pv?.onSetCurrentStory && pv.onUpdateGlobals) {
+        const [was, now] = [f.dataset.src, src].map((s) => new URL(s, location.href).searchParams);
+        f.dataset.src = src;
+        if (was.get('globals') !== now.get('globals')) pv.onUpdateGlobals({ globals: { designSystem: brand, accent: f.dataset.accent || 'brand' } });
+        if (was.get('id') !== now.get('id')) pv.onSetCurrentStory({ storyId: f.dataset.id, viewMode: 'story' });
+        [0, 300].forEach((t) => setTimeout(() => paint(f), t));
+        return;
+      }
+    } catch { /* not booted or another origin: reload below */ }
+    f.classList.remove('ready');
+    f.dataset.src = src;
+    f.src = src;
+  }
+  $$('[data-frame]').forEach((box) => {
+    const f = document.createElement('iframe');
+    f.dataset.id = box.dataset.frame;
+    if (box.dataset.zoom) f.dataset.zoom = box.dataset.zoom;
+    f.title = 'Live screen from the kit';
+    f.addEventListener('load', () => { paint(f); if (f.dataset.src) setTimeout(() => f.classList.add('ready'), 900); });
+    box.append(f);
+    box.frame = f;
+    frames.push(f);
+    new IntersectionObserver(([e]) => { box.near = e.isIntersecting; want(f, e.isIntersecting); }, { rootMargin: '100% 0px' }).observe(box);
+  });
+
+  /* ── Story ── */
+  const pad = (n) => String(n).padStart(2, '0');
+  const STEPS = [
+    ['Tokens', 'It starts as tokens', 'Colour, spacing, radius, type and motion, generated by Style Dictionary into CSS variables and TypeScript. One source for every app.', ['color.primary', 'space.4', 'radius.md']],
+    ['Components', 'Then parts, not pages', 'Each baps-* component wraps PrimeNG and reads only tokens. Built once, documented once, reused everywhere.', ['Standalone', 'Typed', 'Tested']],
+    ['Patterns', 'Parts become patterns', 'Sign in, CRUD form, data listing, date filter, delete confirmation: the seams between components, documented end to end.', ['Spacing 16', 'Validation', 'Keyboard']],
+    ['Screens', 'Patterns become screens', 'Dashboards and listings made only of kit components, so a new screen starts from one that already passes review.', ['Live', 'Interactive', 'Accessible']],
+    ['Your brand', 'One markup, your brand', 'Set the brand once at the app root. Switch it at the top of this page and every screen here redraws.', ['MyBKY', 'Sampark', 'Same API']],
+    ['Dark mode', 'And it works in the dark', 'Every component ships a dark mode whose contrast is measured, not eyeballed.', ['WCAG AA', 'Light', 'Dark']],
+    ['Shipped', 'Then it ships', 'Sampark Portal moved onto the kit. Left of the line is the app before, right is the app on the kit. Drag to compare.', ['spm-ui', 'Parity']],
+  ];
+  $('#steps').innerHTML = STEPS.map(([name, h, p, chips], i) => `
+    <li class="reveal">
       <span class="mono"><b>${pad(i + 1)}</b> / ${pad(STEPS.length)} · ${name}</span>
       <h3>${h}</h3>
       <p>${p}</p>
-      <ul>${chips.map((c) => `<li>${c}</li>`).join('')}</ul>
+      <ul class="chips">${chips.map((c) => `<li>${c}</li>`).join('')}</ul>
+      ${i === STEPS.length - 1 ? `<div class="wipe" id="wipe"><img src="shots/after-sampark-dashboard.png" alt="Sampark dashboard on the BAPS kit" loading="lazy"><div class="over"><img src="shots/before-sampark-dashboard.png" alt="Sampark dashboard before the BAPS kit" loading="lazy"></div><span class="line" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>` : ''}
     </li>`).join('');
-  const layers = $$('#cBody .layer');
-  let cur = -1;
-  const show = (i) => {
-    if (i === cur) return;
-    cur = i;
-    $$('.step').forEach((s, n) => s.classList.toggle('on', n === i));
-    if (STEPS[i][0] === 'Dark mode') root.dataset.scene = 'dark';
-    else delete root.dataset.scene;
-    layers.forEach((l, n) => {
-      l.classList.toggle('on', n === i);
-      if (!l.frame) return;
-      // Each live screen is a whole Storybook preview; booting three at once
-      // made the one on screen wait for the other two. The current stage
-      // loads now, the next two follow 1.5s apart, if still ahead.
-      clearTimeout(l.frame.wait);
-      const on = n >= i && n <= i + 2;
-      if (!on || n === i) want(l.frame, on);
-      else l.frame.wait = setTimeout(() => want(l.frame, n >= cur && n <= cur + 2), (n - i) * 1500);
-    });
-    $('#cStage').textContent = `Stage ${pad(i + 1)} / ${pad(STEPS.length)}`;
-    $('#cName').textContent = STEPS[i][0];
-    $('#cZoom').textContent = i >= 3 && i <= 5 ? 'Live' : '100%';
-    $('#cProg').style.width = `${((i + 1) / STEPS.length) * 100}%`;
-    if (i === STEPS.length - 1) sweep();
-    if (i === 2) typeForm();
-  };
-  // The step crossing the middle of the screen owns the canvas.
-  const stepIo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show(+e.target.dataset.step); }), { rootMargin: '-45% 0px -45% 0px' });
-  $$('.step').forEach((s) => stepIo.observe(s));
+  const wipe = $('#wipe');
+  wipe.querySelector('input').addEventListener('input', (e) => wipe.style.setProperty('--p', `${e.target.value}%`));
 
-  // Token ramp follows the brand.
-  const ramp = () => {
-    const steps = brand === 'sampark' ? ['0', '10', '20', '40', '60', '80', '100', 'alpha20'] : ['50', '100', '200', '400', '600', '700', '800', '900'];
-    const base = brand === 'sampark' ? '--color-sampark-primary-' : '--color-mybky-blue-';
-    $('#ramp').innerHTML = steps.map((s, i) => `<i style="--d:${i};background:var(${base}${s}, var(--l-accent));color:${i < 4 ? 'var(--l-ink)' : 'var(--l-on-accent)'}">${s}</i>`).join('');
-    $('#rampName').textContent = brand === 'sampark' ? 'sampark · primary' : 'mybky · blue';
-  };
-
-  // The pattern stage types into the live form's own inputs, so Angular
-  // validation and the kit's focus styles react exactly as for a user.
-  let typing = 0;
-  function typeForm() {
-    const run = ++typing;
-    const f = layers[2].frame;
-    const VALUES = [['Full name', 'Aarav Patel'], ['you@baps.dev', 'aarav.patel@baps.dev']];
-    let tries = 0;
-    const start = () => {
-      if (run !== typing) return;
-      let d = null;
-      try { d = f.contentDocument; } catch { return; }
-      const inputs = VALUES.map(([ph]) => d?.querySelector(`input[placeholder="${ph}"]`));
-      if (inputs.some((el) => !el)) { if (++tries < 40) setTimeout(start, 250); return; }
-      const w = f.contentWindow;
-      const set = Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set;
-      const put = (el, v) => { set.call(el, v); el.dispatchEvent(new w.Event('input', { bubbles: true })); };
-      inputs.forEach((el) => put(el, ''));
-      let delay = reduced ? 0 : 700;
-      inputs.forEach((el, k) => {
-        const text = VALUES[k][1];
-        setTimeout(() => {
-          if (run !== typing) return;
-          if (reduced) { put(el, text); return; }
-          let n = 0;
-          const step = () => { if (run !== typing) return; put(el, text.slice(0, ++n)); if (n < text.length) setTimeout(step, 55); };
-          step();
-        }, delay);
-        delay += text.length * 55 + 350;
-      });
-    };
-    start();
-  }
-
-  /* ── Custom themes ── */
-  const ACCENTS = [
-    ['brand', 'Brand', 'var(--l-accent)'],
-    ['slate', 'Slate teal', 'var(--color-accent-slate-600)'],
-    ['clay', 'Clay', 'var(--color-accent-clay-600)'],
-    ['indigo', 'Indigo', 'var(--color-accent-indigo-600)'],
-    ['sage', 'Sage', 'var(--color-accent-sage-600)'],
-  ];
-  const themeFrame = $('#themeLive').frame;
-  themeFrame.dataset.zoom = '0.7';
-  let accent = 'brand';
-  const setAccent = (key) => {
-    accent = key;
-    $$('#swatches button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.accent === key)));
-    const preset = brand === 'sampark' ? 'Sampark' : 'MyBky';
-    $('#themeCode').innerHTML = key === 'brand'
-      ? `<span class="k">providePrimeNG</span>({\n  theme: { preset: ${preset} },\n});`
-      : `<span class="k">import</span> { ${preset}, withAccent } <span class="k">from</span> '@org/ui-kit';\n\n<span class="k">providePrimeNG</span>({\n  theme: { preset: withAccent(${preset}, '${key}') },\n});`;
-    themeFrame.dataset.accent = key;
-    if (themeFrame.dataset.src) want(themeFrame, true);
-  };
-  $('#swatches').innerHTML = ACCENTS.map(([k, label, c]) => `<button type="button" role="radio" aria-checked="false" data-accent="${k}"><i style="background:${c}"></i>${label}</button>`).join('');
-  $('#swatches').addEventListener('click', (e) => { const b = e.target.closest('[data-accent]'); if (b) setAccent(b.dataset.accent); });
-  new IntersectionObserver(([e]) => want(themeFrame, e.isIntersecting), { rootMargin: '100% 0px' }).observe($('#themeLive'));
-  new IntersectionObserver(([e]) => want($('#heroLive').frame, e.isIntersecting), { rootMargin: '50% 0px' }).observe($('#heroLive'));
-  setAccent('brand');
-
-  /* ── Before / after on the last stage ── */
-  const wipe = $('#wipe'), range = $('#baRange');
-  $('#baBefore').src = here('shots/before-sampark-dashboard.png');
-  $('#baAfter').src = here('shots/after-sampark-dashboard.png');
-  const setP = (v) => { wipe.style.setProperty('--p', `${v}%`); range.value = v; };
-  range.addEventListener('input', () => setP(range.value));
-  let swept = false;
-  function sweep() {
-    if (swept || reduced) return;
-    swept = true;
-    const start = performance.now(), keys = [50, 90, 10, 50], dur = 3600;
-    const tick = (t) => {
-      const k = Math.min(1, (t - start) / dur) * (keys.length - 1), i = Math.min(keys.length - 2, Math.floor(k));
-      setP(keys[i] + (keys[i + 1] - keys[i]) * (0.5 - Math.cos((k - i) * Math.PI) / 2));
-      if (k < keys.length - 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  /* ── Apps marquee ── */
-  const APPS = [['Sampark Portal', 'Live · Sampark'], ['MyBKY', 'Angular · MyBKY'], ['BAPS App Shell', 'Angular · Sampark'], ['React App Shell', 'React · Sampark'], ['Next.js App Shell', 'Next.js · MyBKY'], ['Events', 'Next up']];
-  $('#marquee').innerHTML = [...APPS, ...APPS].map(([n, k]) => `<span><small class="mono">${k}</small><b>${n}</b></span>`).join('');
-
-  /* ── Projects + milestones ── */
+  /* ── Apps and milestones ── */
   const PROJECTS = [
     ['Sampark Portal', 'spm-ui · Angular 21 · PrimeNG 21', 'Main consumer. Template, dashboard and project screens moved onto kit components.', 'Live'],
     ['MyBKY', 'baps-app-mybky · Angular 21', 'The MyBKY app on the same Angular and PrimeNG versions as the kit.', 'MyBKY'],
@@ -972,7 +804,7 @@ footer a:hover { color: var(--l-accent); }
     ['Events', 'events-ui · Angular 21', 'Table and panel style guide written for it; kit adoption is next.', 'Next'],
   ];
   $('#projects').innerHTML = PROJECTS.map(([n, st, note, tag], i) => `
-    <li data-reveal style="--i:${i % 3}"><span class="mono">${pad(i + 1)}</span><div><h3>${n}</h3><span class="mono">${st}</span></div><p>${note}</p><span class="pill">${tag}</span></li>`).join('');
+    <li class="reveal"><span class="mono">${pad(i + 1)}</span><div><h3>${n}</h3><span class="mono">${st}</span></div><p>${note}</p><span class="pill">${tag}</span></li>`).join('');
   const MILESTONES = [
     ['1 Jul', 'Tokens, first components, Storybook.'],
     ['15 Sep', 'Workspace, docs and tooling; Storybook per brand.'],
@@ -982,11 +814,10 @@ footer a:hover { color: var(--l-accent); }
     ['19 Nov', 'SPM parity pass; provideBapsBrand.'],
     ['25 Nov', 'Editor, bottom sheet, OTP, priority.'],
   ];
-  $('#tl').insertAdjacentHTML('beforeend', MILESTONES.map(([d, t]) => `<div><b>${d}</b><p>${t}</p></div>`).join(''));
+  $('#tl').innerHTML = MILESTONES.map(([d, t]) => `<div><b>${d}</b><p>${t}</p></div>`).join('');
 
-  /* ── Quick start ── */
+  /* ── Any stack ── */
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const PKG = 'pnpm add @org/tokens @org/ui-kit';
   const CODE = [
     "// pnpm add @org/tokens @org/ui-kit primeng @primeuix/themes primeicons\n\n// app.config.ts\nimport { providePrimeNG } from 'primeng/config';\nimport { MyBky } from '@org/ui-kit';\n\nprovidePrimeNG({\n  theme: { preset: MyBky, options: { darkModeSelector: '.baps-dark' } },\n});\n\n// app.component.ts\nimport { BapsButton } from '@org/ui-kit';\n\n@Component({\n  imports: [BapsButton],\n  template: `<baps-button label=\"Register\" />`,\n})",
     "// pnpm add @org/tokens @org/ui-kit-react\n\nimport { BapsButton } from '@org/ui-kit-react';\nimport '@org/tokens/css';\nimport '@org/ui-kit-react/styles';\nimport 'primeicons/primeicons.css';\n\nexport function Example() {\n  return <BapsButton label=\"Register\" />;\n}",
@@ -994,21 +825,17 @@ footer a:hover { color: var(--l-accent); }
     "<!-- CSS only: tokens, then the kit stylesheet -->\n<link rel=\"stylesheet\" href=\"@org/tokens/css\">\n<link rel=\"stylesheet\" href=\"@org/ui-kit/styles\">\n\n<button type=\"button\" class=\"baps-button baps-button--primary\">\n  <span class=\"baps-button__label\">Register</span>\n</button>",
   ];
   const FACTS = [
-    [['Package', '@org/ui-kit'], ['Runtime', 'Angular 21, standalone'], ['Built on', 'PrimeNG 21 + the MyBky preset'], ['Components', '54, all documented']],
-    [['Package', '@org/ui-kit-react'], ['Runtime', 'React 19'], ['Status', '58 of 59 components done'], ['CSS', 'the same generated stylesheet']],
-    [['Package', '@org/ui-kit-react'], ['Router', 'App Router; CSS in the root layout'], ['State', "'use client' where a component holds state"], ['Version', 'type-checked, no Next release pinned yet']],
-    [['Needs', '@org/tokens/css + @org/ui-kit/styles'], ['Runtime', 'none: classes only'], ['Use for', 'static pages, emails, prototypes'], ['Markup', 'the Custom tab of each docs page']],
+    [['Package', '@org/ui-kit'], ['Runtime', 'Angular 21, standalone'], ['Built on', 'PrimeNG 21 + the MyBky preset']],
+    [['Package', '@org/ui-kit-react'], ['Runtime', 'React 19'], ['CSS', 'the same generated stylesheet']],
+    [['Package', '@org/ui-kit-react'], ['Router', 'App Router; CSS in the root layout'], ['State', "'use client' where a component holds state"]],
+    [['Needs', '@org/tokens/css + @org/ui-kit/styles'], ['Runtime', 'none: classes only'], ['Use for', 'static pages, emails, prototypes']],
   ];
-  void PKG;
-  // One pass over the raw source, so a keyword is never matched inside markup
-  // an earlier rule added (the old chain turned `class` in <span class> blue).
-  const TOKENS = /(\/\/[^\n]*|<!--[\s\S]*?-->)|('[^'\n]*'|`[^`]*`|"[^"\n]*")|\b(import|from|export|function|return|const|class|pnpm|add)\b/g;
+  // One pass over the raw source, so a keyword is never matched inside markup an earlier rule added.
+  const TOKENS = /(\/\/[^\n]*|<!--[\s\S]*?-->)|('[^'\n]*'|`[^`]*`|"[^"\n]*")|\b(import|from|export|function|return|const|class)\b/g;
   const hl = (src) => {
     let out = '', last = 0;
     for (const m of src.matchAll(TOKENS)) {
-      out += esc(src.slice(last, m.index));
-      const cls = m[1] ? 'c' : m[2] ? 's' : 'k';
-      out += `<span class="${cls}">${esc(m[0])}</span>`;
+      out += esc(src.slice(last, m.index)) + `<span class="${m[1] ? 'c' : m[2] ? 's' : 'k'}">${esc(m[0])}</span>`;
       last = m.index + m[0].length;
     }
     return out + esc(src.slice(last));
@@ -1024,48 +851,73 @@ footer a:hover { color: var(--l-accent); }
   $('#copyCode').addEventListener('click', (e) => navigator.clipboard?.writeText(CODE[codeStep]).then(() => { e.target.textContent = 'Copied'; setTimeout(() => (e.target.textContent = 'Copy'), 1500); }));
   showCode(0);
 
+  /* ── Make it yours ── */
+  const ACCENTS = [
+    ['brand', 'Brand', 'var(--l-accent)'],
+    ['slate', 'Slate teal', 'var(--color-accent-slate-600)'],
+    ['clay', 'Clay', 'var(--color-accent-clay-600)'],
+    ['indigo', 'Indigo', 'var(--color-accent-indigo-600)'],
+    ['sage', 'Sage', 'var(--color-accent-sage-600)'],
+  ];
+  const themeBox = $('#themeLive');
+  let accent = 'brand';
+  function setAccent(key) {
+    accent = key;
+    $$('#swatches button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.accent === key)));
+    const preset = brand === 'sampark' ? 'Sampark' : 'MyBky';
+    $('#themeCode').innerHTML = key === 'brand'
+      ? `<span class="k">providePrimeNG</span>({\n  theme: { preset: ${preset} },\n});`
+      : `<span class="k">import</span> { ${preset}, withAccent } <span class="k">from</span> '@org/ui-kit';\n\n<span class="k">providePrimeNG</span>({\n  theme: { preset: withAccent(${preset}, '${key}') },\n});`;
+    themeBox.frame.dataset.accent = key;
+    if (themeBox.near) want(themeBox.frame, true);
+  }
+  $('#swatches').innerHTML = ACCENTS.map(([k, label, c]) => `<button type="button" role="radio" aria-checked="false" data-accent="${k}"><i style="background:${c}"></i>${label}</button>`).join('');
+  $('#swatches').addEventListener('click', (e) => { const b = e.target.closest('[data-accent]'); if (b) setAccent(b.dataset.accent); });
+
   /* ── Component gallery ──
-     Every Components/* story except the -interaction tests, filtered to the
-     chosen brand: MyBKY hides the sampark-* cases, Sampark hides my-bky-*. */
-  const gFrame = $('#gLive').frame;
+     Every Components/* story except interaction tests, filtered to the
+     brand: MyBKY hides the sampark-* cases, Sampark hides my-bky-*. */
+  const gBox = $('#gLive');
   const gByTitle = new Map();
   let gTitle = 'Components/Atoms/Button';
   let gId = null;
-  let gVisible = false;
   const gCases = () => {
     const all = gByTitle.get(gTitle) ?? [];
     const isSp = (st) => /sampark/i.test(st.id.split('--')[1] + st.name);
     const isMy = (st) => /my-?bky/i.test(st.id.split('--')[1] + st.name);
     if (brand !== 'sampark') return all.filter((st) => !isSp(st)).map((st) => ({ ...st, label: st.name }));
-    // Sampark: its own cases first, labelled without the prefix; a generic
-    // case is dropped when a Sampark one of the same name exists.
     const own = all.filter(isSp).map((st) => ({ ...st, label: st.name.replace(/^Sampark\s+/i, '') }));
     const names = new Set(own.map((st) => st.label.toLowerCase()));
     return [...own, ...all.filter((st) => !isSp(st) && !isMy(st) && !names.has(st.name.toLowerCase())).map((st) => ({ ...st, label: st.name }))];
   };
   const gShow = () => {
-    gFrame.dataset.id = gId;
+    gBox.frame.dataset.id = gId;
     $('#gOpen').href = `${SB}?path=/story/${gId}&globals=designSystem:${brand}`;
     $$('#gCases button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.id === gId)));
-    want(gFrame, gVisible);
+    want(gBox.frame, !!gBox.near);
   };
-  const gRender = () => {
+  function gRender() {
     if (!gByTitle.size) return;
     $$('#gList button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.title === gTitle)));
     const cases = gCases();
     if (!cases.some((st) => st.id === gId)) gId = cases[0]?.id ?? null;
     $('#gCases').innerHTML = cases.map((st) => `<button type="button" role="tab" data-id="${st.id}">${st.label}</button>`).join('');
     if (gId) gShow();
-  };
+  }
   $('#gList').addEventListener('click', (e) => { const b = e.target.closest('[data-title]'); if (!b) return; gTitle = b.dataset.title; gId = null; gRender(); });
   $('#gCases').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; gId = b.dataset.id; gShow(); });
-  document.addEventListener('landing:brand', gRender);
-  new IntersectionObserver(([e]) => { gVisible = e.isIntersecting; if (gId) want(gFrame, gVisible); }, { rootMargin: '100% 0px' }).observe($('#gLive'));
 
-  /* ── Live numbers ── */
+  apply();
+
+  /* Live counts, read off Storybook's own index and the token stylesheet. */
+  const put = (k, v) => $$(`[data-n="${k}"]`).forEach((el) => { el.textContent = v.toLocaleString(); });
   fetch(`${SB}index.json`).then((r) => r.json()).then((j) => {
-    const stories = Object.values(j.entries).filter((e) => e.type === 'story');
-    stories.filter((st) => st.title.startsWith('Components/') && !st.id.endsWith('-interaction') && !st.id.endsWith('--docs-anchor')).forEach((st) => {
+    const all = Object.values(j.entries);
+    const inComps = all.filter((e) => e.title.startsWith('Components/') && e.title !== 'Components/Overview');
+    put('comps', new Set(inComps.filter((e) => e.type === 'docs').map((e) => e.title)).size);
+    put('stories', inComps.filter((e) => e.type === 'story').length);
+    put('patterns', new Set(all.filter((e) => e.title.startsWith('Patterns/')).map((e) => e.title)).size);
+    inComps.filter((st) => st.type === 'story' && !st.id.endsWith('-interaction')).forEach((st) => {
       if (!gByTitle.has(st.title)) gByTitle.set(st.title, []);
       gByTitle.get(st.title).push(st);
     });
@@ -1073,76 +925,15 @@ footer a:hover { color: var(--l-accent); }
     [...gByTitle.keys()].forEach((t) => { const tier = t.split('/')[1]; if (!tiers.has(tier)) tiers.set(tier, []); tiers.get(tier).push(t); });
     $('#gList').innerHTML = [...tiers].map(([tier, titles]) => `<p class="mono">${tier} · ${titles.length}</p>` + titles.map((t) => `<button type="button" data-title="${t}">${t.split('/').pop()}<span>${gByTitle.get(t).length}</span></button>`).join('')).join('');
     gRender();
-    const comps = new Set(stories.filter((s) => s.id.startsWith('components-')).map((s) => s.id.split('--')[0])).size;
-    ['#mStories', '#nStories'].forEach((s) => ($(s).textContent = stories.length));
-    ['#mComp', '#nComp'].forEach((s) => ($(s).textContent = comps));
-    $('#selTag').textContent = `baps-* · ${comps} components`;
   }).catch(() => { $('#gList').innerHTML = '<p class="g-empty">Start Storybook to load the live gallery.</p>'; });
+  fetch(`${SB}tokens/tokens.css`).then((r) => r.text()).then((css) => {
+    put('tokens', new Set(css.match(/--[a-z0-9-]+(?=\s*:)/g) ?? []).size);
+  }).catch(() => {});
 
-  /* ── Scroll: top bar, timeline fill ── */
-  const bar = $('#topbar'), tl = $('#tl');
-  let ticking = false;
-  const onScroll = () => {
-    ticking = false;
-    bar.classList.toggle('solid', scrollY > 20);
-    bar.style.setProperty('--read', (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
-    const r = tl.getBoundingClientRect();
-    const f = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (innerHeight * 0.5)));
-    tl.style.setProperty('--f', f.toFixed(3));
-    $$('#tl > div').forEach((d, i) => d.classList.toggle('lit', i / (MILESTONES.length - 1) <= f + 0.001));
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-
-  /* ── Reveal, count-up ── */
-  const count = (el) => {
-    const end = +el.textContent;
-    if (reduced || !end) return;
-    const start = performance.now();
-    const tick = (t) => { const k = Math.min(1, (t - start) / 1400); el.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  };
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    e.target.querySelectorAll('[data-count]').forEach(count);
-    io.unobserve(e.target);
-  }), { threshold: 0.2 });
-  $$('[data-reveal]').forEach((el) => io.observe(el));
-  // Split the heading's plain words into spans; the selection box stays whole.
-  let wi = 0;
-  [...$('#heroTitle').childNodes].forEach((n) => {
-    if (n.nodeType === 3) {
-      const frag = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.append(part); return; }
-        const w = document.createElement('span');
-        w.className = 'w';
-        w.style.setProperty('--wi', wi++);
-        w.textContent = part;
-        frag.append(w);
-      });
-      n.replaceWith(frag);
-    } else if (n.classList?.contains('sel')) {
-      n.classList.add('w');
-      n.style.setProperty('--wi', wi++);
-    }
-  });
-  setTimeout(() => $('#hero').classList.add('in'), 200);
-
-  // Spotlight follows the pointer on cards.
-  const spots = () => $$('.metric, .bcard, .plist li, .themer, .term');
-  spots().forEach((el) => el.classList.add('spot'));
-  document.addEventListener('pointermove', (e) => {
-    const el = e.target.closest?.('.spot');
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    el.style.setProperty('--my', `${e.clientY - r.top}px`);
-  }, { passive: true });
-
-  apply();
-  show(0);
+  /* Top bar border once the page scrolls. */
+  const bar = $('#topbar');
+  const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 })();
 </script>
