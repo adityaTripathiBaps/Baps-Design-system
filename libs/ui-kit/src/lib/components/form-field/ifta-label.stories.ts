@@ -82,8 +82,8 @@ export const WithSelect: Story = {
     props: { value: null, cities: ['Robbinsville', 'Edison', 'Atlanta'] },
     template: `
       <baps-iftalabel style="display:block;max-width:18rem">
-        <baps-select inputId="ifta-city" [options]="cities" [(ngModel)]="value" />
-        <label for="ifta-city">City</label>
+        <baps-select inputId="ifta-city" ariaLabelledBy="ifta-city-label" [options]="cities" [(ngModel)]="value" />
+        <label id="ifta-city-label" for="ifta-city">City</label>
       </baps-iftalabel>`,
   }),
 };
