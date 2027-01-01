@@ -169,12 +169,15 @@
    same/nearer element) the light values in both layouts:
      .baps-dark :is(.baps-ds-sampark, .baps-sampark)   → sampark scope nested under the dark body
      .baps-dark:is(.baps-ds-sampark, .baps-sampark)    → both classes on the same element (body)
+     :is(.baps-ds-sampark, .baps-sampark) .baps-dark   → dark wrapper inside a sampark scope; outranks
+                                                          _input.scss's bare `.baps-dark` on the same element
    Values mirror _input.scss's dark block (mybky mono scale) so Sampark fields
    read identically to MyBKY in dark mode — Sampark has no dark palette of its
    own yet. Drop in sampark.* darks here when that set lands.
    ══════════════════════════════════════════════════════════════════════ */
 .baps-dark :is(.baps-ds-sampark, .baps-sampark),
-.baps-dark:is(.baps-ds-sampark, .baps-sampark) {
+.baps-dark:is(.baps-ds-sampark, .baps-sampark),
+:is(.baps-ds-sampark, .baps-sampark) .baps-dark {
   --input-border-default: var(--color-mybky-mono-700, #3d4144);
   --input-border-hover: var(--color-mybky-mono-500, #6f777d);
 
