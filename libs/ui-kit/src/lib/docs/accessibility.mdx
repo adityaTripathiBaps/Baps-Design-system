@@ -158,11 +158,10 @@ replayed in the **Interactions** tab and verified by
 
 Two things worth knowing before writing one:
 
-- **`baps-dialog` does not close on Escape**, even with `closeOnEscape` (its
-  default). Measured in a real browser; the same test on `baps-drawer` closes
-  correctly. A keyboard user has no way out except finding the close button.
-  `Dialog / Interaction — Escape does not close (known gap)` pins the current
-  behaviour, so it will start failing the day it is fixed.
+- **`baps-dialog` closes on Escape** (`closeOnEscape`, default true) and
+  gives focus back to the opener. Until 2027-01-01 it did not; the kit now
+  handles Escape itself because PrimeNG's listener never fired.
+  `Dialog / Interaction — Escape closes` covers it.
 - **`baps-drawer`'s panel is `role="complementary"` with no `aria-modal`.** It
   traps focus and dims the page, but reads to assistive tech as a sidebar
   rather than a modal. That is PrimeNG's markup, not the wrapper's.

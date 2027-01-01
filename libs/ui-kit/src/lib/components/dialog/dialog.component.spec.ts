@@ -174,6 +174,24 @@ describe('BapsDialog', () => {
       expect(document.activeElement).toBe(trigger);
     });
 
+    it('closes on Escape pressed inside the panel, with no close button', async () => {
+      const fixture = await setup();
+      const inside = panel()!.querySelector('.baps-dialog__title') as HTMLElement;
+      inside.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      await fixture.whenStable();
+      expect(fixture.componentInstance.visible()).toBe(false);
+    });
+
+    it('leaves Escape alone when an inner control already handled it', async () => {
+      const fixture = await setup();
+      const inside = panel()!.querySelector('.baps-dialog__title') as HTMLElement;
+      const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+      event.preventDefault();
+      inside.dispatchEvent(event);
+      await fixture.whenStable();
+      expect(fixture.componentInstance.visible()).toBe(true);
+    });
+
     it('does not render a close button by default', async () => {
       // None of the five Figma shells has one; the footer Cancel is the
       // dismiss affordance, and it is a 150px target rather than 32px.

@@ -407,21 +407,9 @@ const dialogHarness = (args: Record<string, unknown>) => ({
  * Open, then close with the close button.
  *
  * The harness passes `[closable]="true"` on purpose: measured without it, the
- * panel renders no buttons whatsoever, so combined with the Escape gap below it
- * would be a dialog a user cannot leave.
+ * panel renders no buttons whatsoever.
  *
- * KNOWN GAP, measured rather than assumed: **Escape does not close this
- * dialog**, even though `closeOnEscape` defaults to true and the story passes
- * it explicitly. Driven in a real browser — open the panel, press Escape — the
- * panel count stays at 1. The same test against `baps-drawer` goes 1 -> 0, so
- * this is specific to the dialog rather than something about the harness.
- *
- * That leaves a keyboard user with no way out except finding the close button,
- * which is a real accessibility problem. It is recorded here instead of being
- * patched: fixing it changes component behaviour, which is out of scope for a
- * Storybook pass. This story therefore asserts the path that DOES work, and
- * EscapeGapInteraction below pins the current behaviour so the day it is fixed,
- * that story fails and tells someone to update this note.
+ * Escape closes it too: see EscapeClosesInteraction below.
  */
 export const OpenCloseInteraction: Story = {
   name: 'Interaction — open and close',
@@ -439,22 +427,25 @@ export const OpenCloseInteraction: Story = {
 };
 
 /**
- * Pins the Escape gap described above. This story PASSING means Escape is
- * still broken; when someone fixes `closeOnEscape`, this story starts failing
- * — which is the point. Delete it and the note above at that time.
+ * Escape closes the dialog and hands focus back to the button that opened
+ * it. Before 2027-01-01 it did nothing: PrimeNG binds Escape only for a
+ * closable dialog, and its z-index check failed even then. The kit now
+ * handles Escape itself.
  */
-export const EscapeGapInteraction: Story = {
-  name: 'Interaction — Escape does not close (known gap)',
+export const EscapeClosesInteraction: Story = {
+  name: 'Interaction — Escape closes',
   render: dialogHarness,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
+    const opener = canvas.getByRole('button', { name: /Cancel upload/ });
 
-    await userEvent.click(canvas.getByRole('button', { name: /Cancel upload/ }));
+    await userEvent.click(opener);
     await waitFor(() => expect(page.getByRole('dialog')).toBeVisible());
 
     await userEvent.keyboard('{Escape}');
-    await expect(page.getByRole('dialog')).toBeVisible();
+    await waitFor(() => expect(page.queryByRole('dialog')).not.toBeInTheDocument());
+    await expect(opener).toHaveFocus();
   },
 };
 

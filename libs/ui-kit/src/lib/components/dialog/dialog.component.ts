@@ -4,6 +4,7 @@ import {
   EventEmitter,
   Input,
   Output,
+  ViewChild,
   ViewEncapsulation,
   inject,
 } from '@angular/core';
@@ -150,7 +151,8 @@ const MYBKY_DIALOG_TOKENS = {
  *   150px target rather than the drawer's 32px one that `drawer.mdx` flags.
  * - `dismissableMask = false`. A modal exists because the decision must be
  *   resolved; a stray mask click under a mouse that just travelled to a
- *   destructive button must not resolve it. Escape still works.
+ *   destructive button must not resolve it. Escape still closes it (the
+ *   kit handles Escape itself, see `onEscape`).
  * - `blockScroll = true`. The page behind a blocking decision should not
  *   scroll away from it.
  * - `appendTo = 'body'`. A dialog is usually opened from a table cell, and
@@ -173,7 +175,7 @@ const MYBKY_DIALOG_TOKENS = {
       [role]="role"
       [closable]="closable"
       [showHeader]="showHeader"
-      [closeOnEscape]="closeOnEscape"
+      [closeOnEscape]="false"
       [dismissableMask]="dismissableMask"
       [blockScroll]="blockScroll"
       [appendTo]="appendTo ?? 'body'"
@@ -248,6 +250,7 @@ const MYBKY_DIALOG_TOKENS = {
   encapsulation: ViewEncapsulation.None,
   host: {
     '[class.baps-sampark]': "brand === 'sampark'",
+    '(document:keydown.escape)': 'onEscape($event)',
   },
   // CSS lives in ../../styles/components/dialog/_dialog.scss so the same
   // rules ship to non-Angular consumers through @org/ui-kit/styles.
@@ -255,6 +258,7 @@ const MYBKY_DIALOG_TOKENS = {
 })
 export class BapsDialog {
   private readonly document = inject(DOCUMENT);
+  @ViewChild(Dialog) private readonly pDialog?: Dialog;
 
   /**
    * The element that had focus when the dialog opened, so it can be handed
@@ -443,6 +447,27 @@ export class BapsDialog {
    * `baps-drawer` gives: that form puts two listeners on one element and is
    * easy to break by editing only one half.
    */
+  /**
+   * Escape closes the dialog. PrimeNG's own listener is switched off
+   * (`[closeOnEscape]="false"` on p-dialog) because it binds only when
+   * `closable` is true, which is off by default here, and even with it on
+   * its z-index check never matched, so Escape closed nothing (measured
+   * 2026-12-28, fixed 2027-01-01). The kit owns it instead: the dialog that
+   * holds focus closes, or, with focus on the page body, the topmost one.
+   * So in nested dialogs only the inner one closes.
+   */
+  protected onEscape(event: Event): void {
+    if (!this.visible || !this.closeOnEscape || event.defaultPrevented) return;
+    const panel = this.pDialog?.container();
+    const target = event.target;
+    if (!panel || !(target instanceof Node)) return;
+    const panels = this.document.querySelectorAll('.baps-dialog-panel');
+    const topmost = panels[panels.length - 1] === panel;
+    if (!panel.contains(target) && !(target === this.document.body && topmost)) return;
+    event.preventDefault();
+    this.onVisibleChange(false);
+  }
+
   protected onVisibleChange(next: boolean): void {
     this.visible = next;
     this.visibleChange.emit(next);
