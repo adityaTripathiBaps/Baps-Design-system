@@ -219,7 +219,7 @@ export const Overlay: StoryObj<BapsDatepicker> = {
   render: () => ({
     props: { single: null, range: null },
     template: `
-      <div style="display:flex; gap:1rem; align-items:flex-start; min-height:22rem">
+      <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-start; min-height:22rem">
         <baps-datepicker
           showIcon="true"
           placeholder="Select a date"
@@ -247,7 +247,7 @@ export const Constrained: StoryObj<BapsDatepicker> = {
       max: new Date(2025, 0, 24),
     },
     template: `
-      <div style="display:flex; gap:1rem; align-items:flex-start">
+      <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-start">
         <baps-datepicker disabled="true" showIcon="true" ariaLabel="Start date" [(ngModel)]="off"></baps-datepicker>
         <baps-datepicker
           inline="true"

@@ -61,7 +61,7 @@ export const Example: Story = {
 const face = (type: BapsCreditCardType, backdrop = false): Story => ({
   render: () => ({
     template: backdrop
-      ? `<div style="display:inline-flex; padding:var(--space-6); background:linear-gradient(135deg, var(--color-accent-slate-700), var(--color-accent-indigo-500))">
+      ? `<div style="display:inline-flex; padding:var(--space-3); background:linear-gradient(135deg, var(--color-accent-slate-700), var(--color-accent-indigo-500))">
   <baps-credit-card type="${type}" company="BAPS Charities" cardNumber="•••• •••• •••• 2100" cardHolder="Nilesh Patel" cardExpiration="08/29" />
 </div>`
       : `<baps-credit-card type="${type}" company="BAPS Charities" cardNumber="•••• •••• •••• 2100" cardHolder="Nilesh Patel" cardExpiration="08/29" />`,

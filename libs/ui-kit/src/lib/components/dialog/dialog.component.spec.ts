@@ -182,6 +182,17 @@ describe('BapsDialog', () => {
       expect(fixture.componentInstance.visible()).toBe(false);
     });
 
+    it('closes on Escape while focus is still on the opener outside the panel', async () => {
+      // Focus moves into the panel only after the open animation ends.
+      const fixture = await setup();
+      const outside = document.createElement('button');
+      document.body.appendChild(outside);
+      outside.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      await fixture.whenStable();
+      outside.remove();
+      expect(fixture.componentInstance.visible()).toBe(false);
+    });
+
     it('leaves Escape alone when an inner control already handled it', async () => {
       const fixture = await setup();
       const inside = panel()!.querySelector('.baps-dialog__title') as HTMLElement;

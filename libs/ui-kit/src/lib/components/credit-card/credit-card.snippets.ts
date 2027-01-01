@@ -35,7 +35,7 @@ ${jsx}
 });
 
 const TEXT = `company="BAPS Charities" cardNumber="•••• •••• •••• 2100" cardHolder="Nilesh Patel" cardExpiration="08/29"`;
-const BACKDROP_OPEN = `<div style="display:inline-flex; padding:var(--space-6); background:linear-gradient(135deg, var(--color-accent-slate-700), var(--color-accent-indigo-500))">`;
+const BACKDROP_OPEN = `<div style="display:inline-flex; padding:var(--space-3); background:linear-gradient(135deg, var(--color-accent-slate-700), var(--color-accent-indigo-500))">`;
 const BACKDROP_OPEN_JSX = `<div style={{ display: 'inline-flex', padding: 'var(--space-6)', background: 'linear-gradient(135deg, var(--color-accent-slate-700), var(--color-accent-indigo-500))' }}>`;
 
 const pascal = (type: string) =>

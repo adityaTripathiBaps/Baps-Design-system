@@ -225,6 +225,17 @@ const DATEPICKER_TOKENS = {
     baps-datepicker .p-motion:has(> .p-datepicker-panel-inline) {
       display: contents !important;
     }
+
+    /* Two or more months side by side ran off a phone: the range panel was
+       591px wide at 375px (measured 2027-01-01). Below the kit breakpoint
+       they stack. PrimeNG's responsiveOptions cannot do this in v21: its
+       generated rule still targets the old .p-datepicker-group markup. React
+       carries the same rule in _datepicker-structure.scss. */
+    @media (max-width: 767px) {
+      .baps-datepicker-panel .p-datepicker-calendar-container {
+        flex-direction: column;
+      }
+    }
   `,
   providers: [
     {
@@ -354,9 +365,11 @@ export class BapsDatepicker implements ControlValueAccessor {
    * panel resolves `--select-overlay-border` to `#bcb9b9` and a 4px radius.
    */
   get resolvedPanelStyleClass(): string {
-    const consumer = this.panelStyleClass ?? '';
+    // baps-datepicker-panel scopes the kit's panel rules (the mobile stack
+    // below) to kit panels, leaving a consumer's raw p-datepicker alone.
+    const consumer = `${this.panelStyleClass ?? ''} baps-datepicker-panel`.trim();
     if (this.brand !== 'sampark' || consumer.includes('baps-ds-sampark')) return consumer;
-    return `${consumer} baps-ds-sampark`.trim();
+    return `${consumer} baps-ds-sampark`;
   }
 
   get dt(): object {

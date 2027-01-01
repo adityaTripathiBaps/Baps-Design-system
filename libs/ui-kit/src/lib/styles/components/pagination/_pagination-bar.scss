@@ -422,4 +422,30 @@ baps-pagination-bar.baps-pagination-bar--card-advanced.baps-pagination-bar--alig
   baps-pagination-bar.baps-pagination-bar--card-advanced .baps-pagination-bar__nav {
     flex-wrap: wrap;
   }
+
+  /* Centred card-advanced is a three-column grid on desktop, which flex-wrap
+     cannot reach: it ran to 532px on a 375px phone (measured 2027-01-01).
+     On mobile it is a wrapping row, and the controls wrap too. */
+  baps-pagination-bar.baps-pagination-bar--card-advanced.baps-pagination-bar--align-center
+    .baps-pagination-bar__nav {
+    display: flex;
+    justify-content: center;
+  }
+
+  baps-pagination-bar.baps-pagination-bar--card-advanced.baps-pagination-bar--align-center
+    .baps-pagination-bar__controls {
+    justify-content: center;
+  }
+
+  baps-pagination-bar .baps-pagination-bar__controls {
+    flex-wrap: wrap;
+  }
+
+  /* Button group: Previous, the current page and Next. Every page segment
+     reached 401px with Sampark's 40px segments. */
+  baps-pagination-bar
+    .baps-pagination-bar__group
+    :is(.baps-pagination-bar__page:not(.baps-pagination-bar__page--current), .baps-pagination-bar__gap) {
+    display: none;
+  }
 }

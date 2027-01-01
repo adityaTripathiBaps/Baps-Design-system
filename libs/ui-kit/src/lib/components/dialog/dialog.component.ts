@@ -453,8 +453,10 @@ export class BapsDialog {
    * `closable` is true, which is off by default here, and even with it on
    * its z-index check never matched, so Escape closed nothing (measured
    * 2026-12-28, fixed 2027-01-01). The kit owns it instead: the dialog that
-   * holds focus closes, or, with focus on the page body, the topmost one.
-   * So in nested dialogs only the inner one closes.
+   * holds focus closes, or, with focus outside every dialog, the topmost
+   * one. Focus stays on the opener until the open animation ends, and
+   * Escape in that window must still close. In nested dialogs only the
+   * inner one closes.
    */
   protected onEscape(event: Event): void {
     if (!this.visible || !this.closeOnEscape || event.defaultPrevented) return;
@@ -463,7 +465,8 @@ export class BapsDialog {
     if (!panel || !(target instanceof Node)) return;
     const panels = this.document.querySelectorAll('.baps-dialog-panel');
     const topmost = panels[panels.length - 1] === panel;
-    if (!panel.contains(target) && !(target === this.document.body && topmost)) return;
+    const outsideAll = ![...panels].some((p) => p.contains(target));
+    if (!panel.contains(target) && !(topmost && outsideAll)) return;
     event.preventDefault();
     this.onVisibleChange(false);
   }

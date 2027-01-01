@@ -30,6 +30,10 @@ baps-pick-list {
 
 .p-picklist-list-container {
   flex: 1 1 50%;
+  /* A flex item's min-width defaults to its content, so the target list
+     would not shrink and ran 17px past a 375px phone (measured 2027-01-01).
+     For a stacked layout, use responsive + breakpoint. */
+  min-width: 0;
 }
 
 .p-picklist .p-listbox {

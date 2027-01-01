@@ -96,22 +96,22 @@ describe('BapsDatepicker brand scoping', () => {
 describe('BapsDatepicker portaled panel scope', () => {
   it('adds baps-ds-sampark to the panel for brand="sampark"', async () => {
     expect(instanceOf(await render({ brand: 'sampark' })).resolvedPanelStyleClass).toBe(
-      'baps-ds-sampark',
+      'baps-datepicker-panel baps-ds-sampark',
     );
   });
 
-  it('adds nothing for the mybky brand', async () => {
-    expect(instanceOf(await render()).resolvedPanelStyleClass).toBe('');
+  it('adds only the kit panel class for the mybky brand', async () => {
+    expect(instanceOf(await render()).resolvedPanelStyleClass).toBe('baps-datepicker-panel');
   });
 
   it('preserves a consumer panelStyleClass alongside the scope class', async () => {
     const fixture = await render({ brand: 'sampark', panelStyleClass: 'my-panel' });
-    expect(instanceOf(fixture).resolvedPanelStyleClass).toBe('my-panel baps-ds-sampark');
+    expect(instanceOf(fixture).resolvedPanelStyleClass).toBe('my-panel baps-datepicker-panel baps-ds-sampark');
   });
 
   it('does not double-append when the consumer already set the scope class', async () => {
     const fixture = await render({ brand: 'sampark', panelStyleClass: 'baps-ds-sampark' });
-    expect(instanceOf(fixture).resolvedPanelStyleClass).toBe('baps-ds-sampark');
+    expect(instanceOf(fixture).resolvedPanelStyleClass).toBe('baps-ds-sampark baps-datepicker-panel');
   });
 });
 

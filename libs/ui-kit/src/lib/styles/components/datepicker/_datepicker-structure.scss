@@ -70,6 +70,16 @@ baps-datepicker {
   gap: var(--datepicker-group-gap, var(--space-3));
 }
 
+/* Two or more months side by side run off a phone: the range panel was
+   591px wide at 375px (measured 2027-01-01). Below the kit breakpoint they
+   stack. PrimeNG's responsiveOptions cannot do this in v21: its generated
+   rule still targets the old .p-datepicker-group markup. */
+@media (max-width: 767px) {
+  .p-datepicker-calendar-container {
+    flex-direction: column;
+  }
+}
+
 .p-datepicker-group {
   flex: none;
 }
