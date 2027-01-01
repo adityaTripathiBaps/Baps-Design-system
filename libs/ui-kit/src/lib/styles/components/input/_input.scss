@@ -208,8 +208,13 @@ $input-invalid-variants: (
    mono tokens (tokens.css), not hardcoded darks. The `body.baps-dark`
    selector outranks both `:root` and the `.baps-ds-sampark` skin, so dark
    wins even under Sampark (acceptable until Sampark gets its own dark set).
+   The bare `.baps-dark` covers a dark wrapper inside a light page (dark docs
+   stories): a custom property set on the nearer element wins by inheritance,
+   so no extra specificity is needed. Before 2027-01-01 a MyBKY field in such
+   a wrapper stayed white.
    ══════════════════════════════════════════════════════════════════════ */
-body.baps-dark {
+body.baps-dark,
+.baps-dark {
   /* Border — subtle light hairline on dark */
   --input-border-default: var(--color-mybky-mono-700, #3d4144);
 

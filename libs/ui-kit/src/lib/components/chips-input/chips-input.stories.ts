@@ -142,7 +142,7 @@ export const Dark: Story = {
           class="baps-dark"
           style="padding:var(--space-4);background:var(--color-mybky-dark-surface-ground)"
         >
-          <span id="chips-input-mybky-dark-label">MyBKY skills</span>
+          <span id="chips-input-mybky-dark-label" style="color:var(--color-mybky-dark-text-primary)">MyBKY skills</span>
           <baps-chips-input
             aria-labelledby="chips-input-mybky-dark-label"
             [(ngModel)]="mybky"
@@ -153,7 +153,7 @@ export const Dark: Story = {
           class="baps-dark baps-ds-sampark"
           style="padding:var(--space-4);background:var(--color-sampark-dark-surface-ground)"
         >
-          <span id="chips-input-sampark-dark-label">Sampark skills</span>
+          <span id="chips-input-sampark-dark-label" style="color:var(--color-sampark-dark-text-primary)">Sampark skills</span>
           <baps-chips-input
             aria-labelledby="chips-input-sampark-dark-label"
             brand="sampark"
