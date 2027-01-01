@@ -22,9 +22,9 @@ Legend:
 
 | | OK | GAP | P0 | DEP | RULING | NEW |
 | --- | --- | --- | --- | --- | --- | --- |
-| Base (30) | 23 | 2 | 4 | 0 | 1 | 0 |
+| Base (30) | 25 | 0 | 4 | 0 | 1 | 0 |
 | Application UI (37) | 32 | 2 | 2 | 1 | 0 | 0 |
-| **All 67** | **55** | **4** | **6** | **1** | **1** | **0** |
+| **All 67** | **57** | **2** | **6** | **1** | **1** | **0** |
 
 On 2026-12-26 the counts were OK 9, P0 2, GAP 34 and NEW 25. No page lacks a
 component any more.
@@ -40,9 +40,8 @@ What is left:
    - Tabs (button styles, vertical, full width)
 
    This is a user decision.
-2. **GAP (4 pages):**
-   - Tags: stories only. The code exists.
-   - Context menus: destructive item.
+2. **GAP (2 pages):** Tags and Context menus were closed later on
+   2027-01-01 (879e072).
    - Gradient pickers: radial / angular / diamond.
    - Image pickers: adjustments, fill modes, rotate, crop.
 3. **DEP (1 page):** Code snippets: syntax highlighting needs `shiki`, which is
@@ -59,7 +58,7 @@ What is left:
 | Button groups | button-group | OK | — | Dots, Disabled (group + item), SingleSelection, MultipleSelection |
 | Buttons | button | RULING | — (sizes follow BAPS heights) | severity covers secondary/tertiary destructive |
 | Checkboxes | checkbox | OK | — | — |
-| Context menus | context-menu | GAP | destructive (danger) item | Advanced (section header, icon, shortcut, separator, checkbox, radio submenu); Shift+F10 documented |
+| Context menus | context-menu | OK | — | destructive item via `baps-menu-item--danger` (879e072); Advanced (section header, icon, shortcut, separator, checkbox, radio submenu); Shift+F10 documented |
 | Credit cards | credit-card | OK | — | `type`/`width`; all 13 types, Sizes |
 | Dropdowns | menu | OK | — | Search, SearchAdvanced, Integrations, AccountButton, AccountCard, AccountBreadcrumb, ButtonLink |
 | Featured icons | featured-icon | OK | — | gradient + modern-neue themes, xl; Themes, ThemeMatrix, Sizes |
@@ -76,7 +75,7 @@ What is left:
 | Multi-select | multi-select | OK | — | IconLeading, CustomFooter |
 | Sliders | slider | OK | — | — |
 | Social buttons | social-button | OK | — (brand fills: open user decision) | `size`/`href`; Gray, Sizes, Link, group layouts |
-| Tags | tag | GAP | stories: count, selectable single/multiple, selectable + close, selectable + count | `count` input and baps-tag-group selection exist; no story in tag.stories.ts |
+| Tags | tag | OK | — | Count, SelectableSingle, SelectableMultiple, SelectableRemovable (879e072) |
 | Textareas | form-field textarea | OK | — | TextareaSizes, TextareaInvalid, TextareaDisabled, TextareaResizable |
 | Toggles | toggle-switch | P0 | slim | States, Sizes |
 | Tooltips | tooltip | OK | — | — |
