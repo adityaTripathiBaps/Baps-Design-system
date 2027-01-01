@@ -23,8 +23,8 @@ Legend:
 | | OK | GAP | P0 | DEP | RULING | NEW |
 | --- | --- | --- | --- | --- | --- | --- |
 | Base (30) | 25 | 0 | 4 | 0 | 1 | 0 |
-| Application UI (37) | 32 | 2 | 2 | 1 | 0 | 0 |
-| **All 67** | **57** | **2** | **6** | **1** | **1** | **0** |
+| Application UI (37) | 33 | 1 | 2 | 1 | 0 | 0 |
+| **All 67** | **58** | **1** | **6** | **1** | **1** | **0** |
 
 On 2026-12-26 the counts were OK 9, P0 2, GAP 34 and NEW 25. No page lacks a
 component any more.
@@ -40,9 +40,8 @@ What is left:
    - Tabs (button styles, vertical, full width)
 
    This is a user decision.
-2. **GAP (2 pages):** Tags and Context menus were closed later on
-   2027-01-01 (879e072).
-   - Gradient pickers: radial / angular / diamond.
+2. **GAP (1 page):** Tags, Context menus and Gradient pickers were closed
+   later on 2027-01-01.
    - Image pickers: adjustments, fill modes, rotate, crop.
 3. **DEP (1 page):** Code snippets: syntax highlighting needs `shiki`, which is
    a user decision. Plain code is done.
@@ -102,7 +101,7 @@ What is left:
 | Empty states | empty-state | OK | — | FeaturedIcon, Illustration, FileIcon, AvatarRing/Row/Grid, patterns, Sizes |
 | File uploaders | file-upload | OK | — | ListItemProgressBar/Fill, AcceptImagesOnly, MaxSizeLimit, States (failed + retry) |
 | Filter bars | filter-bar | OK | — | Simple, TabsSearch, TabsDatePicker, DateFilters, DropdownFilters, AdvancedRows |
-| Gradient pickers | gradient-picker | GAP | radial, angular, diamond types | TwoStop, MultiStop, FreeColour (linear + angle only) |
+| Gradient pickers | gradient-picker | OK | — | `type` + `showType`: linear, radial, angular, diamond; Types story |
 | Header navigations | navbar | OK | — | DualTierHeader, HeaderLinks, HeaderMobileMenu |
 | Image pickers | image-picker | GAP | adjustment sliders, fill modes, rotate, crop surface | AvatarDropzone, LogoDropzone, Buttons, Large, Validation |
 | Inline CTAs | inline-cta | OK | — | WithImage, WithActions, EmailCapture, ChangePlan, Upgrade, PaymentMethod, Receipt |

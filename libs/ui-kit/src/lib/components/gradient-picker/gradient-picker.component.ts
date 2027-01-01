@@ -31,20 +31,49 @@ export function bapsGradientDefaultStops(brand: BapsBrand): BapsGradientStop[] {
       ];
 }
 
-/** The CSS for a set of stops: `linear-gradient(90deg, a 0%, b 100%)`, stops sorted by position. */
-export function bapsGradientCss(stops: readonly BapsGradientStop[], angle = 90): string {
+/** Untitled's four gradient types. `angle` applies to linear and angular only. */
+export type BapsGradientType = 'linear' | 'radial' | 'angular' | 'diamond';
+
+export const BAPS_GRADIENT_TYPES: readonly BapsGradientType[] = ['linear', 'radial', 'angular', 'diamond'];
+
+const DIAMOND_CORNERS = ['top left', 'top right', 'bottom left', 'bottom right'] as const;
+
+/**
+ * The CSS for a set of stops, sorted by position. The result is a value for
+ * the `background` property: linear, radial and angular are one gradient
+ * image; diamond is four "to corner" linear gradients, one per quadrant,
+ * each starting at the centre, because CSS has no diamond gradient.
+ */
+export function bapsGradientCss(
+  stops: readonly BapsGradientStop[],
+  angle = 90,
+  type: BapsGradientType = 'linear',
+): string {
   const list = [...stops]
     .sort((a, b) => a.position - b.position)
     .map((s) => `${s.color} ${Math.round(s.position)}%`)
     .join(', ');
+  if (type === 'radial') return `radial-gradient(circle, ${list})`;
+  if (type === 'angular') return `conic-gradient(from ${Math.round(angle)}deg, ${list})`;
+  if (type === 'diamond') {
+    return DIAMOND_CORNERS.map((c) => `linear-gradient(to ${c}, ${list}) ${c} / 50% 50% no-repeat`).join(', ');
+  }
   return `linear-gradient(${Math.round(angle)}deg, ${list})`;
 }
+
+const TYPE_LABELS: Record<BapsGradientType, string> = {
+  linear: 'Linear',
+  radial: 'Radial',
+  angular: 'Angular',
+  diamond: 'Diamond',
+};
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
 /**
- * baps-gradient-picker — a linear gradient editor: preview bar, a stop track
- * with draggable stops, an angle field, the selected stop's colour through
+ * baps-gradient-picker — a gradient editor: preview bar, a stop track
+ * with draggable stops, the type (linear, radial, angular, diamond) when
+ * `showType` is set, an angle field for linear and angular, the selected stop's colour through
  * baps-color-picker-panel, and the CSS string it produces.
  *
  * Two stops by default; `multiStop` adds "Add stop" and "Remove stop" and a
@@ -59,7 +88,7 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
   imports: [BapsColorPickerPanel],
   template: `
     <div class="baps-gradient-picker__card" role="group" [attr.aria-label]="ariaLabel">
-      <div class="baps-gradient-picker__preview" [style.background-image]="css" aria-hidden="true"></div>
+      <div class="baps-gradient-picker__preview" [style.background]="css" aria-hidden="true"></div>
 
       <div class="baps-gradient-picker__track-row">
         <div
@@ -94,6 +123,23 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
         </div>
       </div>
 
+      @if (showType) {
+        <div class="baps-gradient-picker__row" role="group" aria-label="Gradient type">
+          @for (t of types; track t) {
+            <button
+              type="button"
+              class="baps-gradient-picker__action"
+              [attr.aria-pressed]="t === type"
+              [disabled]="disabled"
+              (click)="setType(t)"
+            >
+              {{ typeLabels[t] }}
+            </button>
+          }
+        </div>
+      }
+
+      @if (type === 'linear' || type === 'angular') {
       <div class="baps-gradient-picker__row">
         <label class="baps-gradient-picker__label" [attr.for]="angleId">Angle</label>
         <input
@@ -121,6 +167,7 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
           <span aria-hidden="true">°</span>
         </span>
       </div>
+      }
 
       @if (multiStop) {
         <div class="baps-gradient-picker__row">
@@ -167,8 +214,11 @@ export class BapsGradientPicker {
 
   /** The stops. Empty: the brand accent fading to its palest step. */
   @Input() stops: BapsGradientStop[] = [];
-  /** Degrees, 0-360. */
+  /** Degrees, 0-360. Linear and angular only. */
   @Input() angle = 90;
+  @Input() type: BapsGradientType = 'linear';
+  /** Show the Linear / Radial / Angular / Diamond buttons. */
+  @Input() showType = false;
   /** Colours offered for the selected stop. Empty: the minimal picker (hue, opacity, hex). */
   @Input() swatches: string[] = [];
   /** Adds Add / Remove stop and click-to-add on the track. */
@@ -181,10 +231,13 @@ export class BapsGradientPicker {
 
   @Output() readonly stopsChange = new EventEmitter<BapsGradientStop[]>();
   @Output() readonly angleChange = new EventEmitter<number>();
+  @Output() readonly typeChange = new EventEmitter<BapsGradientType>();
   /** The CSS string, after every change. */
   @Output() readonly cssChange = new EventEmitter<string>();
 
   readonly angleId = `baps-gradient-angle-${BapsGradientPicker.nextId++}`;
+  readonly types = BAPS_GRADIENT_TYPES;
+  readonly typeLabels = TYPE_LABELS;
   selected = 0;
   dragging = false;
   copied = false;
@@ -194,7 +247,7 @@ export class BapsGradientPicker {
   }
 
   get css(): string {
-    return bapsGradientCss(this.current, this.angle);
+    return bapsGradientCss(this.current, this.angle, this.type);
   }
 
   /** The track always reads left to right. */
@@ -213,6 +266,13 @@ export class BapsGradientPicker {
   setPosition(i: number, position: number): void {
     const p = clamp(Math.round(position), 0, 100);
     this.update(this.current.map((s, j) => (j === i ? { ...s, position: p } : s)));
+  }
+
+  setType(type: BapsGradientType): void {
+    this.type = type;
+    this.copied = false;
+    this.typeChange.emit(type);
+    this.cssChange.emit(this.css);
   }
 
   setAngle(angle: number): void {

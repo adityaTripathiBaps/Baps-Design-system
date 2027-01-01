@@ -80,6 +80,11 @@ export const gradientPickerSnippets: Record<string, SnippetSet> = {
     primeng: `${SWATCH_NOTE}
 <baps-gradient-picker [multiStop]="true" [swatches]="swatches" [angle]="45" (cssChange)="css = $event" />`,
   },
+  Types: {
+    ...react('GradientTypes', `    <BapsGradientPicker showType defaultType="radial" multiStop swatches={swatches} onCssChange={setCss} />`),
+    primeng: `${SWATCH_NOTE}
+<baps-gradient-picker [showType]="true" [(type)]="type" [multiStop]="true" [swatches]="swatches" (cssChange)="css = $event" />`,
+  },
   FreeColour: {
     ...react('FreeColourGradient', `    <BapsGradientPicker multiStop onCssChange={setCss} />`),
     primeng: `<baps-gradient-picker [multiStop]="true" (cssChange)="css = $event" />`,

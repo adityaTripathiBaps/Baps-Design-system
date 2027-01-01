@@ -9,7 +9,7 @@ export const gradientPickerCustomSnippets: Record<string, string> = {
     <div
       class="baps-gradient-picker__preview"
       style="
-        background-image: linear-gradient(
+        background: linear-gradient(
           90deg,
           var(--color-mybky-blue-700) 0%,
           var(--color-mybky-blue-100) 100%
@@ -169,7 +169,7 @@ export const gradientPickerCustomSnippets: Record<string, string> = {
     <div
       class="baps-gradient-picker__preview"
       style="
-        background-image: linear-gradient(
+        background: linear-gradient(
           135deg,
           var(--color-mybky-blue-700) 0%,
           var(--color-mybky-blue-100) 100%
@@ -333,7 +333,7 @@ export const gradientPickerCustomSnippets: Record<string, string> = {
     <div
       class="baps-gradient-picker__preview"
       style="
-        background-image: linear-gradient(
+        background: linear-gradient(
           90deg,
           var(--color-mybky-blue-700) 0%,
           var(--color-mybky-blue-100) 100%
@@ -493,7 +493,7 @@ export const gradientPickerCustomSnippets: Record<string, string> = {
     <div
       class="baps-gradient-picker__preview"
       style="
-        background-image: linear-gradient(
+        background: linear-gradient(
           45deg,
           var(--color-mybky-blue-700) 0%,
           var(--color-mybky-blue-100) 100%
@@ -651,13 +651,174 @@ export const gradientPickerCustomSnippets: Record<string, string> = {
     </div>
   </div>
 </baps-gradient-picker>`,
+  Types: `<!-- Markup and styles only: opening, keyboard and focus need your own script. -->
+<baps-gradient-picker>
+  <div class="baps-gradient-picker__card" role="group" aria-label="Gradient">
+    <div
+      class="baps-gradient-picker__preview"
+      style="
+        background: radial-gradient(
+          circle,
+          var(--color-mybky-blue-700) 0%,
+          var(--color-mybky-blue-100) 100%
+        );
+      "
+      aria-hidden="true"
+    ></div>
+    <div class="baps-gradient-picker__track-row">
+      <div
+        class="baps-gradient-picker__track"
+        style="
+          background-image: linear-gradient(
+            90deg,
+            var(--color-mybky-blue-700) 0%,
+            var(--color-mybky-blue-100) 100%
+          );
+        "
+      >
+        <button
+          type="button"
+          role="slider"
+          class="baps-gradient-picker__stop baps-gradient-picker__stop--selected"
+          aria-label="Stop 1 position"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="0%"
+        >
+          <span style="background: var(--color-mybky-blue-700)"></span>
+        </button>
+        <button
+          type="button"
+          role="slider"
+          class="baps-gradient-picker__stop"
+          aria-label="Stop 2 position"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="100"
+          aria-valuetext="100%"
+        >
+          <span style="background: var(--color-mybky-blue-100)"></span>
+        </button>
+      </div>
+    </div>
+    <div class="baps-gradient-picker__row" role="group" aria-label="Gradient type">
+      <button type="button" class="baps-gradient-picker__action" aria-pressed="false">
+        Linear
+      </button>
+      <button type="button" class="baps-gradient-picker__action" aria-pressed="true">Radial</button>
+      <button type="button" class="baps-gradient-picker__action" aria-pressed="false">
+        Angular
+      </button>
+      <button type="button" class="baps-gradient-picker__action" aria-pressed="false">
+        Diamond
+      </button>
+    </div>
+    <div class="baps-gradient-picker__row">
+      <button type="button" class="baps-gradient-picker__action">Add stop</button>
+      <button type="button" class="baps-gradient-picker__action" disabled="">Remove stop</button>
+    </div>
+    <baps-color-picker-panel class="baps-color-picker-panel--swatch">
+      <div class="baps-color-picker-panel__card" role="group" aria-label="Stop 1 colour">
+        <baps-color-swatches class="baps-color-swatches--sm">
+          <div class="baps-color-swatches__list" role="radiogroup" aria-label="Swatches">
+            <button
+              type="button"
+              role="radio"
+              class="baps-color-swatches__swatch"
+              style="background-color: var(--color-mybky-blue-100)"
+              aria-checked="false"
+              aria-label="mybky blue 100"
+              tabindex="-1"
+            ></button>
+            <button
+              type="button"
+              role="radio"
+              class="baps-color-swatches__swatch"
+              style="background-color: var(--color-mybky-blue-300)"
+              aria-checked="false"
+              aria-label="mybky blue 300"
+              tabindex="-1"
+            ></button>
+            <button
+              type="button"
+              role="radio"
+              class="baps-color-swatches__swatch"
+              style="background-color: var(--color-mybky-blue-500)"
+              aria-checked="false"
+              aria-label="mybky blue 500"
+              tabindex="-1"
+            ></button>
+            <button
+              type="button"
+              role="radio"
+              class="baps-color-swatches__swatch baps-color-swatches__swatch--selected"
+              style="background-color: var(--color-mybky-blue-700)"
+              aria-checked="true"
+              aria-label="mybky blue 700"
+              tabindex="0"
+            ></button>
+            <button
+              type="button"
+              role="radio"
+              class="baps-color-swatches__swatch"
+              style="background-color: var(--color-mybky-blue-900)"
+              aria-checked="false"
+              aria-label="mybky blue 900"
+              tabindex="-1"
+            ></button>
+            <button
+              type="button"
+              role="radio"
+              class="baps-color-swatches__swatch"
+              style="background-color: var(--color-mybky-mono-0)"
+              aria-checked="false"
+              aria-label="mybky mono 0"
+              tabindex="-1"
+            ></button>
+            <button
+              type="button"
+              role="radio"
+              class="baps-color-swatches__swatch"
+              style="background-color: var(--color-mybky-mono-900)"
+              aria-checked="false"
+              aria-label="mybky mono 900"
+              tabindex="-1"
+            ></button>
+          </div>
+        </baps-color-swatches>
+        <div class="baps-color-picker-panel__row baps-color-picker-panel__fields">
+          <span class="baps-color-picker-panel__preview" aria-hidden="true">
+            <span style="background-color: var(--color-mybky-blue-700)"></span>
+          </span>
+          <label class="baps-color-picker-panel__field baps-color-picker-panel__text">
+            <span class="baps-color-picker-panel__prefix" aria-hidden="true">#</span>
+            <input
+              spellcheck="false"
+              autocomplete="off"
+              aria-label="Hex colour"
+              type="text"
+              value="000000"
+            />
+          </label>
+        </div>
+      </div>
+    </baps-color-picker-panel>
+    <div class="baps-gradient-picker__output">
+      <output class="baps-gradient-picker__css" aria-label="Gradient CSS">
+        radial-gradient(circle, var(--color-mybky-blue-700) 0%, var(--color-mybky-blue-100) 100%)
+      </output>
+      <button type="button" class="baps-gradient-picker__action">Copy CSS</button>
+    </div>
+  </div>
+</baps-gradient-picker>`,
   FreeColour: `<!-- Markup and styles only: opening, keyboard and focus need your own script. -->
 <baps-gradient-picker>
   <div class="baps-gradient-picker__card" role="group" aria-label="Gradient">
     <div
       class="baps-gradient-picker__preview"
       style="
-        background-image: linear-gradient(
+        background: linear-gradient(
           90deg,
           var(--color-mybky-blue-700) 0%,
           var(--color-mybky-blue-100) 100%
@@ -796,7 +957,7 @@ export const gradientPickerCustomSnippets: Record<string, string> = {
     <div
       class="baps-gradient-picker__preview"
       style="
-        background-image: linear-gradient(
+        background: linear-gradient(
           90deg,
           var(--color-mybky-blue-700) 0%,
           var(--color-mybky-blue-100) 100%

@@ -196,6 +196,14 @@ baps-gradient-picker .baps-gradient-picker__action:focus-visible {
   outline-offset: var(--space-0-5);
 }
 
+/* The chosen gradient type: a 2px accent edge and the hover fill; the text
+   keeps the primary ink so it reads the same as its neighbours. */
+baps-gradient-picker .baps-gradient-picker__action[aria-pressed='true'] {
+  border-color: var(--gradpk-ring);
+  box-shadow: inset 0 0 0 1px var(--gradpk-ring);
+  background: var(--gradpk-hover);
+}
+
 baps-gradient-picker .baps-gradient-picker__action:disabled {
   opacity: 0.5;
   cursor: not-allowed;

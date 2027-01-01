@@ -5,7 +5,7 @@ import { signal } from '@angular/core';
 import { BapsGradientPicker, bapsGradientCss, bapsGradientDefaultStops } from './gradient-picker.component';
 
 /**
- * Gradient picker — a linear gradient editor on the colour picker pieces.
+ * Gradient picker — a gradient editor (linear, radial, angular, diamond) on the colour picker pieces.
  * Swatches are BAPS token references picked for the toolbar brand; no
  * story pins a brand.
  */
@@ -17,11 +17,13 @@ const meta: Meta<BapsGradientPicker> = {
   decorators: [moduleMetadata({ imports: [BapsGradientPicker] })],
   argTypes: {
     multiStop: { control: 'boolean' },
+    showType: { control: 'boolean' },
+    type: { control: 'select', options: ['linear', 'radial', 'angular', 'diamond'] },
     showCss: { control: 'boolean' },
     disabled: { control: 'boolean' },
     angle: { control: { type: 'range', min: 0, max: 360, step: 1 } },
   },
-  args: { multiStop: false, showCss: true, disabled: false, angle: 90 },
+  args: { multiStop: false, showType: false, type: 'linear', showCss: true, disabled: false, angle: 90 },
 };
 
 export default meta;
@@ -81,6 +83,14 @@ export const MultiStop: Story = {
   render: (_args, { globals }) => ({
     props: { swatches: SWATCHES[dsBrand(globals)] },
     template: `<baps-gradient-picker [multiStop]="true" [swatches]="swatches" [angle]="45" />`,
+  }),
+};
+
+/** showType: Linear, Radial, Angular and Diamond. The angle applies to linear and angular only. */
+export const Types: Story = {
+  render: (_args, { globals }) => ({
+    props: { swatches: SWATCHES[dsBrand(globals)] },
+    template: `<baps-gradient-picker [showType]="true" type="radial" [multiStop]="true" [swatches]="swatches" />`,
   }),
 };
 

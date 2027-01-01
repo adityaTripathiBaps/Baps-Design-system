@@ -32,12 +32,39 @@ export function bapsGradientDefaultStops(brand: BapsGradientPickerBrand): BapsGr
       ];
 }
 
-/** The CSS for a set of stops, sorted by position: `linear-gradient(90deg, a 0%, b 100%)`. */
-export function bapsGradientCss(stops: readonly BapsGradientStop[], angle = 90): string {
+/** Untitled's four gradient types. `angle` applies to linear and angular only. */
+export type BapsGradientType = 'linear' | 'radial' | 'angular' | 'diamond';
+
+export const BAPS_GRADIENT_TYPES: readonly BapsGradientType[] = ['linear', 'radial', 'angular', 'diamond'];
+
+const DIAMOND_CORNERS = ['top left', 'top right', 'bottom left', 'bottom right'] as const;
+
+const TYPE_LABELS: Record<BapsGradientType, string> = {
+  linear: 'Linear',
+  radial: 'Radial',
+  angular: 'Angular',
+  diamond: 'Diamond',
+};
+
+/**
+ * The CSS for a set of stops, sorted by position: a value for the
+ * `background` property. Diamond is four "to corner" linear gradients, one
+ * per quadrant, because CSS has no diamond gradient. Same as Angular's.
+ */
+export function bapsGradientCss(
+  stops: readonly BapsGradientStop[],
+  angle = 90,
+  type: BapsGradientType = 'linear',
+): string {
   const list = [...stops]
     .sort((a, b) => a.position - b.position)
     .map((s) => `${s.color} ${Math.round(s.position)}%`)
     .join(', ');
+  if (type === 'radial') return `radial-gradient(circle, ${list})`;
+  if (type === 'angular') return `conic-gradient(from ${Math.round(angle)}deg, ${list})`;
+  if (type === 'diamond') {
+    return DIAMOND_CORNERS.map((c) => `linear-gradient(to ${c}, ${list}) ${c} / 50% 50% no-repeat`).join(', ');
+  }
   return `linear-gradient(${Math.round(angle)}deg, ${list})`;
 }
 
@@ -51,6 +78,11 @@ export interface BapsGradientPickerProps {
   angle?: number;
   defaultAngle?: number;
   onAngleChange?: (angle: number) => void;
+  type?: BapsGradientType;
+  defaultType?: BapsGradientType;
+  onTypeChange?: (type: BapsGradientType) => void;
+  /** Show the Linear / Radial / Angular / Diamond buttons. */
+  showType?: boolean;
   /** The CSS string after every change. */
   onCssChange?: (css: string) => void;
   /** Colours offered for the selected stop. Empty: the minimal picker. */
@@ -65,7 +97,7 @@ export interface BapsGradientPickerProps {
   ref?: Ref<HTMLElement>;
 }
 
-/** Linear gradient editor; same markup and CSS as Angular's baps-gradient-picker. */
+/** Gradient editor (linear, radial, angular, diamond); same markup and CSS as Angular's baps-gradient-picker. */
 export function BapsGradientPicker({
   stops,
   defaultStops,
@@ -73,6 +105,10 @@ export function BapsGradientPicker({
   angle,
   defaultAngle = 90,
   onAngleChange,
+  type,
+  defaultType = 'linear',
+  onTypeChange,
+  showType = false,
   onCssChange,
   swatches = [],
   multiStop = false,
@@ -85,6 +121,7 @@ export function BapsGradientPicker({
 }: BapsGradientPickerProps): ReactElement {
   const [ownStops, setOwnStops] = useState<BapsGradientStop[]>(defaultStops ?? []);
   const [ownAngle, setOwnAngle] = useState(defaultAngle);
+  const [ownType, setOwnType] = useState<BapsGradientType>(defaultType);
   const [selected, setSelected] = useState(0);
   const [copied, setCopied] = useState(false);
   const dragging = useRef(false);
@@ -93,13 +130,20 @@ export function BapsGradientPicker({
   const given = stops ?? ownStops;
   const current = given.length ? given : bapsGradientDefaultStops(brand);
   const deg = angle ?? ownAngle;
-  const css = bapsGradientCss(current, deg);
+  const kind = type ?? ownType;
+  const css = bapsGradientCss(current, deg, kind);
 
   const update = (next: BapsGradientStop[]) => {
     setOwnStops(next);
     setCopied(false);
     onStopsChange?.(next);
-    onCssChange?.(bapsGradientCss(next, deg));
+    onCssChange?.(bapsGradientCss(next, deg, kind));
+  };
+  const setType = (next: BapsGradientType) => {
+    setOwnType(next);
+    setCopied(false);
+    onTypeChange?.(next);
+    onCssChange?.(bapsGradientCss(current, deg, next));
   };
   const setPosition = (i: number, position: number) => {
     const p = clamp(Math.round(position), 0, 100);
@@ -110,7 +154,7 @@ export function BapsGradientPicker({
     const next = clamp(Math.round(value), 0, 360);
     setOwnAngle(next);
     onAngleChange?.(next);
-    onCssChange?.(bapsGradientCss(current, next));
+    onCssChange?.(bapsGradientCss(current, next, kind));
   };
   const addStop = (position?: number) => {
     const from = current[selected] ?? current[0];
@@ -168,7 +212,7 @@ export function BapsGradientPicker({
     'baps-gradient-picker',
     { ref, className: [brand === 'sampark' && 'baps-sampark', className].filter(Boolean).join(' ') || undefined },
     <div className="baps-gradient-picker__card" role="group" aria-label={ariaLabel}>
-      <div className="baps-gradient-picker__preview" style={{ backgroundImage: css }} aria-hidden="true" />
+      <div className="baps-gradient-picker__preview" style={{ background: css }} aria-hidden="true" />
       <div className="baps-gradient-picker__track-row">
         <div
           className="baps-gradient-picker__track"
@@ -216,6 +260,23 @@ export function BapsGradientPicker({
           ))}
         </div>
       </div>
+      {showType && (
+        <div className="baps-gradient-picker__row" role="group" aria-label="Gradient type">
+          {BAPS_GRADIENT_TYPES.map((t) => (
+            <button
+              key={t}
+              type="button"
+              className="baps-gradient-picker__action"
+              aria-pressed={t === kind}
+              disabled={disabled}
+              onClick={() => setType(t)}
+            >
+              {TYPE_LABELS[t]}
+            </button>
+          ))}
+        </div>
+      )}
+      {(kind === 'linear' || kind === 'angular') && (
       <div className="baps-gradient-picker__row">
         <label className="baps-gradient-picker__label" htmlFor={angleId}>
           Angle
@@ -243,6 +304,7 @@ export function BapsGradientPicker({
           <span aria-hidden="true">°</span>
         </span>
       </div>
+      )}
       {multiStop && (
         <div className="baps-gradient-picker__row">
           <button type="button" className="baps-gradient-picker__action" disabled={disabled} onClick={() => addStop()}>

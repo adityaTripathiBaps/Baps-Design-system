@@ -39,6 +39,12 @@ The default. Drag a stop along the track, or focus it and use the arrow keys. Pi
 
 </DemoCard>
 
+<DemoCard title="Types" of={GradientPickerStories.Types} snippets={gradientPickerSnippets.Types} hideCustom>
+
+`showType` adds **Linear**, **Radial**, **Angular** and **Diamond**; `[(type)]` holds the choice. The angle field shows only for linear and angular, where it sets the direction and the start of the sweep. CSS has no diamond gradient, so a diamond is four linear gradients, one per quarter. Its CSS is a `background` value rather than a `background-image` one, so apply the copied CSS to `background`.
+
+</DemoCard>
+
 <DemoCard title="Free colour" of={GradientPickerStories.FreeColour} snippets={gradientPickerSnippets.FreeColour} hideCustom>
 
 With no `swatches`, the selected stop takes the minimal picker: hue, opacity and a hex field.

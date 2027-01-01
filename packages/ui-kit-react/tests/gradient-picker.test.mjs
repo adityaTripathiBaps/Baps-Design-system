@@ -31,3 +31,19 @@ test('BapsGradientPicker multi-stop shows add/remove; remove disabled at two sto
   assert.match(html, /linear-gradient\(45deg, /);
   assert.match(html, /baps-color-picker-panel--swatch/);
 });
+
+test('bapsGradientCss draws radial, angular and diamond as Angular does', () => {
+  const stops = [{ color: 'red', position: 0 }, { color: 'blue', position: 100 }];
+  assert.equal(bapsGradientCss(stops, 30, 'radial'), 'radial-gradient(circle, red 0%, blue 100%)');
+  assert.equal(bapsGradientCss(stops, 30, 'angular'), 'conic-gradient(from 30deg, red 0%, blue 100%)');
+  assert.equal(bapsGradientCss(stops, 30, 'diamond').split('linear-gradient').length - 1, 4);
+});
+
+test('BapsGradientPicker showType: four pressed-state buttons; radial hides the angle', () => {
+  const html = renderToStaticMarkup(h(BapsGradientPicker, { showType: true, defaultType: 'radial' }));
+  assert.match(html, /role="group" aria-label="Gradient type"/);
+  assert.equal(html.match(/aria-pressed="/g).length, 4);
+  assert.match(html, /aria-pressed="true"[^>]*>Radial</);
+  assert.doesNotMatch(html, /baps-gradient-picker__angle/);
+  assert.match(html, /radial-gradient\(circle, /);
+});

@@ -51,6 +51,29 @@ describe('BapsGradientPicker', () => {
     ).toBe('linear-gradient(45deg, blue 12%, red 100%)');
   });
 
+  it('bapsGradientCss draws radial, angular and diamond', () => {
+    const stops = [
+      { color: 'red', position: 0 },
+      { color: 'blue', position: 100 },
+    ];
+    expect(bapsGradientCss(stops, 30, 'radial')).toBe('radial-gradient(circle, red 0%, blue 100%)');
+    expect(bapsGradientCss(stops, 30, 'angular')).toBe('conic-gradient(from 30deg, red 0%, blue 100%)');
+    const diamond = bapsGradientCss(stops, 30, 'diamond');
+    expect(diamond.split('linear-gradient').length - 1).toBe(4);
+    expect(diamond).toContain('linear-gradient(to top left, red 0%, blue 100%) top left / 50% 50% no-repeat');
+  });
+
+  it('setType emits the new CSS and hides the angle for radial and diamond', () => {
+    picker().setType('radial');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.css).toBe('radial-gradient(circle, #ffffff 0%, #000000 100%)');
+    expect(q('#m .baps-gradient-picker__angle')).toBeNull();
+    picker().setType('angular');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.css).toBe('conic-gradient(from 45deg, #ffffff 0%, #000000 100%)');
+    expect(q('#m .baps-gradient-picker__angle')).not.toBeNull();
+  });
+
   it('defaults to two brand token stops at 90deg, no add/remove, minimal colour panel', () => {
     expect(q('#d .baps-gradient-picker__css').textContent).toBe(
       'linear-gradient(90deg, var(--color-mybky-blue-700) 0%, var(--color-mybky-blue-100) 100%)',
