@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
+import { action } from '@storybook/addon-actions';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import type { MenuItem } from 'primeng/api';
@@ -158,7 +159,16 @@ export const Advanced: Story = {
           },
         })),
       },
+      { separator: true },
+      {
+        label: 'Delete task',
+        icon: 'pi pi-trash',
+        shortcut: '⌫',
+        styleClass: 'baps-menu-item--danger',
+        command: () => deleted('Book the shibir hall'),
+      },
     ];
+    const deleted = action('deleteTask');
     const toggle = (key: 'pinned' | 'compact') => {
       state[key] = !state[key];
       props.taskMenu.set(build());

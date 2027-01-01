@@ -100,6 +100,36 @@ own flag images; the kit ships none.
 
 </DemoCard>
 
+<DemoCard title="Count" of={TagStories.Count} snippets={tagSnippets.Count}>
+
+`count` draws a number after the label, such as how many volunteers are in
+each seva. In a selectable group the count is part of the tag's accessible
+name ("Kitchen, 12").
+
+</DemoCard>
+
+<DemoCard title="Selectable, single" of={TagStories.SelectableSingle} snippets={tagSnippets.SelectableSingle}>
+
+Wrap tags in `baps-tag-group` with `selectionMode="single"`. Each tag holds a
+real radio, so arrow keys move the choice and the row is a radiogroup named by
+`label`. Give each tag a `tagKey`; `[(selectedKeys)]` holds the chosen key.
+
+</DemoCard>
+
+<DemoCard title="Selectable, multiple" of={TagStories.SelectableMultiple} snippets={tagSnippets.SelectableMultiple}>
+
+`selectionMode="multiple"` gives each tag a real checkbox; Space toggles it.
+
+</DemoCard>
+
+<DemoCard title="Selectable, close and count" of={TagStories.SelectableRemovable} snippets={tagSnippets.SelectableRemovable}>
+
+`[removable]="true"` puts an X on every tag. The group emits `tagRemove` with
+the tag's key and removes nothing itself: drop the tag from your list, and
+from the selected keys, in the handler.
+
+</DemoCard>
+
 <DemoCard title="Icon Only" of={TagStories.IconOnlyAxis} snippets={tagSnippets.IconOnlyAxis}>
 
 Figma's `Text=False` column: a square icon box (20 / 22 / 28), not a chip

@@ -218,3 +218,55 @@
   .p-contextmenu-submenu-icon {
   transform: rotate(-90deg);
 }
+
+/* ── Destructive entry (Untitled dropdown "destructive" item) ──
+   Opt in per item with `styleClass: 'baps-menu-item--danger'`; both
+   frameworks put it on the <li>. The label and icon rest in the brand's
+   error text so the row reads as dangerous before it is hovered. The hover
+   and keyboard-focus fill come from overlay-list; Sampark re-points that fill
+   to its own error ramp here. */
+.p-contextmenu-item.baps-menu-item--danger > .p-contextmenu-item-content {
+  --p-contextmenu-item-color: var(--color-mybky-error-text);
+  --p-contextmenu-item-icon-color: var(--color-mybky-error-text);
+}
+
+.baps-dark .p-contextmenu-item.baps-menu-item--danger > .p-contextmenu-item-content {
+  --p-contextmenu-item-color: var(--color-mybky-error-tint);
+  --p-contextmenu-item-icon-color: var(--color-mybky-error-tint);
+}
+
+:is(.baps-ds-sampark, .baps-sampark) .p-contextmenu-item.baps-menu-item--danger > .p-contextmenu-item-content,
+.p-contextmenu:is(.baps-ds-sampark, .baps-sampark) .p-contextmenu-item.baps-menu-item--danger > .p-contextmenu-item-content {
+  --p-contextmenu-item-color: var(--color-sampark-error-text);
+  --p-contextmenu-item-icon-color: var(--color-sampark-error-text);
+}
+
+:is(.baps-ds-sampark, .baps-sampark)
+  .p-contextmenu-item.baps-menu-item--danger:is(:hover, .p-focus)
+  > .p-contextmenu-item-content,
+.p-contextmenu:is(.baps-ds-sampark, .baps-sampark)
+  .p-contextmenu-item.baps-menu-item--danger:is(:hover, .p-focus)
+  > .p-contextmenu-item-content {
+  /* !important: overlay-list's unscoped MyBKY danger fill is !important. */
+  background: var(--color-sampark-error-10) !important;
+  color: var(--color-sampark-error-100) !important;
+}
+
+/* Sampark in dark: the tint step on a 16% error fill, as MyBKY dark does. */
+.baps-dark :is(.baps-ds-sampark, .baps-sampark) .p-contextmenu-item.baps-menu-item--danger > .p-contextmenu-item-content,
+.baps-dark .p-contextmenu:is(.baps-ds-sampark, .baps-sampark) .p-contextmenu-item.baps-menu-item--danger > .p-contextmenu-item-content {
+  --p-contextmenu-item-color: var(--color-sampark-error-40);
+  --p-contextmenu-item-icon-color: var(--color-sampark-error-40);
+}
+
+.baps-dark
+  :is(.baps-ds-sampark, .baps-sampark)
+  .p-contextmenu-item.baps-menu-item--danger:is(:hover, .p-focus)
+  > .p-contextmenu-item-content,
+.baps-dark
+  .p-contextmenu:is(.baps-ds-sampark, .baps-sampark)
+  .p-contextmenu-item.baps-menu-item--danger:is(:hover, .p-focus)
+  > .p-contextmenu-item-content {
+  background: var(--color-sampark-error-alpha20) !important; /* beats the light Sampark fill above */
+  color: var(--color-sampark-error-40) !important;
+}

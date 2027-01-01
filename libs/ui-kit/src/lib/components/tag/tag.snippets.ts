@@ -6,6 +6,25 @@ const SETUP = `${setupFor('tag', false, '@org/ui-kit-react/styles')}
 
 import { BapsTag } from '@org/ui-kit-react';`;
 
+const GROUP_SETUP = `${setupFor('tag', false, '@org/ui-kit-react/styles')}
+
+import { useState } from 'react';
+import { BapsTag, BapsTagGroup } from '@org/ui-kit-react';`;
+
+/** A stateful tag-group example; always a client component. */
+const groupExamples = (name: string, body: string): Pick<SnippetSet, 'react' | 'next'> => ({
+  react: `'use client';\n\n${GROUP_SETUP}
+
+export function ${name}() {
+${body}
+}`,
+  next: `'use client';\n\n${GROUP_SETUP}
+
+export default function ${name}() {
+${body}
+}`,
+});
+
 const layout = (
   content: string,
   wrap = true,
@@ -278,5 +297,77 @@ export default function TrailingActionAxis({ onAction }) {
 <baps-tag value="India" flag="/assets/flags/in.svg" />`,
     custom: `<span class="baps-tag baps-tag--grey"><img class="baps-tag-flag" src="/assets/flags/in.svg" alt="" /><span class="baps-tag__label">India</span></span>`,
     ...frameworkExamples('CountryTag', `<BapsTag value="India" flag="/assets/flags/in.svg" />`),
+  },
+  Count: {
+    primeng: `<baps-tag value="Kitchen" [count]="12" />
+<baps-tag value="Parking" severity="info" [count]="8" />`,
+    ...frameworkExamples(
+      'CountTags',
+      layout(`  <BapsTag value="Kitchen" count={12} />
+  <BapsTag value="Parking" severity="info" count={8} />`),
+    ),
+  },
+  SelectableSingle: {
+    primeng: `<baps-tag-group label="Sabha frequency" selectionMode="single" [(selectedKeys)]="frequency">
+  <baps-tag tagKey="weekly" value="Weekly" />
+  <baps-tag tagKey="fortnightly" value="Fortnightly" />
+  <baps-tag tagKey="monthly" value="Monthly" />
+</baps-tag-group>`,
+    ...groupExamples(
+      'SabhaFrequency',
+      `  const [frequency, setFrequency] = useState<string[]>(['weekly']);
+  return (
+    <BapsTagGroup label="Sabha frequency" selectionMode="single" selectedKeys={frequency} onSelectionChange={setFrequency}>
+      <BapsTag key="weekly" value="Weekly" />
+      <BapsTag key="fortnightly" value="Fortnightly" />
+      <BapsTag key="monthly" value="Monthly" />
+    </BapsTagGroup>
+  );`,
+    ),
+  },
+  SelectableMultiple: {
+    primeng: `<baps-tag-group label="Seva areas" selectionMode="multiple" [(selectedKeys)]="areas">
+  <baps-tag tagKey="kitchen" value="Kitchen" />
+  <baps-tag tagKey="parking" value="Parking" />
+  <baps-tag tagKey="security" value="Security" />
+</baps-tag-group>`,
+    ...groupExamples(
+      'SevaAreas',
+      `  const [areas, setAreas] = useState<string[]>(['kitchen', 'parking']);
+  return (
+    <BapsTagGroup label="Seva areas" selectionMode="multiple" selectedKeys={areas} onSelectionChange={setAreas}>
+      <BapsTag key="kitchen" value="Kitchen" />
+      <BapsTag key="parking" value="Parking" />
+      <BapsTag key="security" value="Security" />
+    </BapsTagGroup>
+  );`,
+    ),
+  },
+  SelectableRemovable: {
+    primeng: `<!-- The group removes nothing: drop the tag from your list in (tagRemove). -->
+<baps-tag-group label="Seva areas" selectionMode="multiple" [removable]="true" [(selectedKeys)]="selected" (tagRemove)="removeArea($event)">
+  @for (area of areas; track area.key) {
+    <baps-tag [tagKey]="area.key" [value]="area.label" [count]="area.count" />
+  }
+</baps-tag-group>`,
+    ...groupExamples(
+      'RemovableSevaAreas',
+      `  const [areas, setAreas] = useState([
+    { key: 'kitchen', label: 'Kitchen', count: 12 },
+    { key: 'parking', label: 'Parking', count: 8 },
+  ]);
+  const [selected, setSelected] = useState<string[]>(['kitchen']);
+  const remove = (key: string) => {
+    setAreas((list) => list.filter((area) => area.key !== key));
+    setSelected((keys) => keys.filter((k) => k !== key));
+  };
+  return (
+    <BapsTagGroup label="Seva areas" selectionMode="multiple" selectedKeys={selected} onSelectionChange={setSelected} onRemove={remove}>
+      {areas.map((area) => (
+        <BapsTag key={area.key} value={area.label} count={area.count} />
+      ))}
+    </BapsTagGroup>
+  );`,
+    ),
   },
 };

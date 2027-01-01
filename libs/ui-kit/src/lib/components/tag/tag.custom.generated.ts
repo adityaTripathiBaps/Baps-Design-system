@@ -842,4 +842,257 @@ export const tagCustomSnippets: Record<string, string> = {
     </span>
   </div>
 </div>`,
+  Count: `<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+  <span class="baps-tag baps-tag--grey">
+    <span class="baps-tag__label">Kitchen</span>
+    <span class="baps-tag-count">12</span>
+  </span>
+  <span class="baps-tag baps-tag--info">
+    <span class="baps-tag__label">Parking</span>
+    <span class="baps-tag-count">8</span>
+  </span>
+</div>`,
+  SelectableSingle: `<div class="baps-tag-group">
+  <span class="baps-tag-group__label" id="baps-id-1-label">Sabha frequency</span>
+  <div class="baps-tag-group__list" role="radiogroup" aria-labelledby="baps-id-1-label">
+    <span class="baps-tag baps-tag--grey">
+      <input
+        class="baps-tag-check__input"
+        aria-label="Weekly"
+        type="radio"
+        checked=""
+        name="baps-id-1-option"
+      />
+      <span class="baps-tag-check" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="baps-tag__label">Weekly</span>
+    </span>
+    <span class="baps-tag baps-tag--grey">
+      <input
+        class="baps-tag-check__input"
+        aria-label="Fortnightly"
+        type="radio"
+        name="baps-id-1-option"
+      />
+      <span class="baps-tag-check" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="baps-tag__label">Fortnightly</span>
+    </span>
+    <span class="baps-tag baps-tag--grey">
+      <input
+        class="baps-tag-check__input"
+        aria-label="Monthly"
+        type="radio"
+        name="baps-id-1-option"
+      />
+      <span class="baps-tag-check" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="baps-tag__label">Monthly</span>
+    </span>
+  </div>
+</div>`,
+  SelectableMultiple: `<div class="baps-tag-group">
+  <span class="baps-tag-group__label" id="baps-id-1-label">Seva areas</span>
+  <div class="baps-tag-group__list" role="group" aria-labelledby="baps-id-1-label">
+    <span class="baps-tag baps-tag--grey">
+      <input
+        class="baps-tag-check__input"
+        aria-label="Kitchen"
+        type="checkbox"
+        checked=""
+        name="baps-id-1-option"
+      />
+      <span class="baps-tag-check" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="baps-tag__label">Kitchen</span>
+    </span>
+    <span class="baps-tag baps-tag--grey">
+      <input
+        class="baps-tag-check__input"
+        aria-label="Parking"
+        type="checkbox"
+        checked=""
+        name="baps-id-1-option"
+      />
+      <span class="baps-tag-check" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="baps-tag__label">Parking</span>
+    </span>
+    <span class="baps-tag baps-tag--grey">
+      <input
+        class="baps-tag-check__input"
+        aria-label="Security"
+        type="checkbox"
+        name="baps-id-1-option"
+      />
+      <span class="baps-tag-check" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="baps-tag__label">Security</span>
+    </span>
+  </div>
+</div>`,
+  SelectableRemovable: `<div class="baps-tag-group">
+  <span class="baps-tag-group__label" id="baps-id-1-label">Seva areas</span>
+  <div class="baps-tag-group__list" role="group" aria-labelledby="baps-id-1-label">
+    <span class="baps-tag baps-tag--grey">
+      <input
+        class="baps-tag-check__input"
+        aria-label="Kitchen, 12"
+        type="checkbox"
+        checked=""
+        name="baps-id-1-option"
+      />
+      <span class="baps-tag-check" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="baps-tag__label">Kitchen</span>
+      <span class="baps-tag-count">12</span>
+      <button type="button" class="baps-tag-action" aria-label="Remove Kitchen">
+        <span class="baps-tag-action__icon" aria-hidden="true">
+          <baps-icon style="--baps-icon-size: 24px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-563.000 -7137.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+        </span>
+      </button>
+    </span>
+    <span class="baps-tag baps-tag--grey">
+      <input
+        class="baps-tag-check__input"
+        aria-label="Parking, 8"
+        type="checkbox"
+        name="baps-id-1-option"
+      />
+      <span class="baps-tag-check" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span>
+      <span class="baps-tag__label">Parking</span>
+      <span class="baps-tag-count">8</span>
+      <button type="button" class="baps-tag-action" aria-label="Remove Parking">
+        <span class="baps-tag-action__icon" aria-hidden="true">
+          <baps-icon style="--baps-icon-size: 24px">
+            <span class="baps-icon__glyph" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <g
+                  transform="translate(-563.000 -7137.000) scale(3.427979)"
+                  stroke-width="0.291717"
+                >
+                  <path
+                    d="M169.488 2083.74L167.737 2085.49M167.737 2085.49L165.987 2087.24M167.737 2085.49L165.987 2083.74M167.737 2085.49L169.488 2087.24"
+                    stroke="currentColor"
+                    stroke-width="0.291717"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+          </baps-icon>
+        </span>
+      </button>
+    </span>
+  </div>
+</div>`,
 };

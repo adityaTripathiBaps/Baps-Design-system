@@ -1,7 +1,9 @@
+import { signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { action } from '@storybook/addon-actions';
 import { moduleMetadata } from '@storybook/angular';
 import { BapsTag } from './tag.component';
+import { BapsTagGroup } from './tag-group.component';
 
 /**
  * Tag — a labelled status/category chip. Tag uses the `BapsTag` wrapper component.
@@ -24,7 +26,7 @@ const meta: Meta<Args> = {
   // 4px radius, 20/22/28px boxes, m = s (spm-ui md is the same 22px box).
   tags: ['ds:mybky', 'ds:sampark'],
   component: BapsTag,
-  decorators: [moduleMetadata({ imports: [BapsTag] })],
+  decorators: [moduleMetadata({ imports: [BapsTag, BapsTagGroup] })],
   argTypes: {
     actionClick: { control: false },
     value: { control: 'text' },
@@ -440,4 +442,91 @@ export const FullMatrix: Story = {
       </div>
     `,
   }),
+};
+
+/** Untitled "Count": a number after the label, such as how many people are in each seva. */
+export const Count: Story = {
+  render: () => ({
+    template: `
+      <div style="display:flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <baps-tag value="Kitchen" [count]="12" />
+        <baps-tag value="Parking" severity="info" [count]="8" />
+        <baps-tag value="Security" size="l" [count]="4" />
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Untitled selectable tags, single: each tag holds a real radio, so the row
+ * is a radiogroup and only one tag stays chosen.
+ */
+export const SelectableSingle: Story = {
+  name: 'Selectable, single',
+  render: () => ({
+    props: { frequency: ['weekly'] },
+    template: `
+      <baps-tag-group label="Sabha frequency" selectionMode="single" [(selectedKeys)]="frequency">
+        <baps-tag tagKey="weekly" value="Weekly" />
+        <baps-tag tagKey="fortnightly" value="Fortnightly" />
+        <baps-tag tagKey="monthly" value="Monthly" />
+      </baps-tag-group>
+    `,
+  }),
+};
+
+/** Untitled selectable tags, multiple: each tag holds a real checkbox. */
+export const SelectableMultiple: Story = {
+  name: 'Selectable, multiple',
+  render: () => ({
+    props: { areas: ['kitchen', 'parking'] },
+    template: `
+      <baps-tag-group label="Seva areas" selectionMode="multiple" [(selectedKeys)]="areas">
+        <baps-tag tagKey="kitchen" value="Kitchen" />
+        <baps-tag tagKey="parking" value="Parking" />
+        <baps-tag tagKey="security" value="Security" />
+        <baps-tag tagKey="decoration" value="Decoration" />
+      </baps-tag-group>
+    `,
+  }),
+};
+
+/**
+ * Untitled selectable tags with close and count: `removable` puts an X on
+ * every tag and emits `tagRemove` with its key; the group removes nothing,
+ * so the handler drops the tag from your own list.
+ */
+export const SelectableRemovable: Story = {
+  name: 'Selectable, close and count',
+  render: () => {
+    const log = action('tagRemove');
+    const areas = signal([
+      { key: 'kitchen', label: 'Kitchen', count: 12 },
+      { key: 'parking', label: 'Parking', count: 8 },
+      { key: 'security', label: 'Security', count: 4 },
+    ]);
+    const picked = signal<string[]>(['kitchen']);
+    const remove = (key: string): void => {
+      areas.update((list) => list.filter((area) => area.key !== key));
+      picked.update((keys) => keys.filter((k) => k !== key));
+      log(key);
+    };
+    return {
+      props: { areas, picked, remove },
+      template: `
+        <baps-tag-group
+          label="Seva areas"
+          selectionMode="multiple"
+          [removable]="true"
+          [selectedKeys]="picked()"
+          (selectedKeysChange)="picked.set($event)"
+          (tagRemove)="remove($event)"
+        >
+          @for (area of areas(); track area.key) {
+            <baps-tag [tagKey]="area.key" [value]="area.label" [count]="area.count" />
+          }
+        </baps-tag-group>
+      `,
+    };
+  },
 };

@@ -267,11 +267,15 @@
 /* ── Destructive menu entry ──
    The one row that does NOT take the shared idiom: a delete action reads as
    dangerous only if hovering it says so, and the primary tint says the
-   opposite. Opt in with `.baps-menu-item--danger` on the item. */
+   opposite. Opt in with `.baps-menu-item--danger` on the item. Keyboard focus
+   (.p-focus) gets the same fill as hover in every menu (context and tiered
+   menus had hover only before 2027-01-01). */
 .p-menu-item.baps-menu-item--danger:hover > .p-menu-item-content,
 .p-menu-item.baps-menu-item--danger.p-focus > .p-menu-item-content,
 .p-tieredmenu-item.baps-menu-item--danger:hover > .p-tieredmenu-item-content,
-.p-contextmenu-item.baps-menu-item--danger:hover > .p-contextmenu-item-content {
+.p-contextmenu-item.baps-menu-item--danger:hover > .p-contextmenu-item-content,
+.p-tieredmenu-item.baps-menu-item--danger.p-focus > .p-tieredmenu-item-content,
+.p-contextmenu-item.baps-menu-item--danger.p-focus > .p-contextmenu-item-content {
   background: var(--color-mybky-error-surface, #ffebeb) !important;
   color: var(--color-mybky-error-100, #c32226) !important;
 }
@@ -279,7 +283,9 @@
 .p-menu-item.baps-menu-item--danger:hover::before,
 .p-menu-item.baps-menu-item--danger.p-focus::before,
 .p-tieredmenu-item.baps-menu-item--danger:hover::before,
-.p-contextmenu-item.baps-menu-item--danger:hover::before {
+.p-contextmenu-item.baps-menu-item--danger:hover::before,
+.p-tieredmenu-item.baps-menu-item--danger.p-focus::before,
+.p-contextmenu-item.baps-menu-item--danger.p-focus::before {
   background: var(--color-mybky-error-100, #c32226);
 }
 
@@ -294,6 +300,12 @@
   > .p-tieredmenu-item-content,
 .baps-dark
   .p-contextmenu-item.baps-menu-item--danger:hover
+  > .p-contextmenu-item-content,
+.baps-dark
+  .p-tieredmenu-item.baps-menu-item--danger.p-focus
+  > .p-tieredmenu-item-content,
+.baps-dark
+  .p-contextmenu-item.baps-menu-item--danger.p-focus
   > .p-contextmenu-item-content {
   background: color-mix(
     in srgb,
@@ -306,7 +318,9 @@
 .baps-dark .p-menu-item.baps-menu-item--danger:hover::before,
 .baps-dark .p-menu-item.baps-menu-item--danger.p-focus::before,
 .baps-dark .p-tieredmenu-item.baps-menu-item--danger:hover::before,
-.baps-dark .p-contextmenu-item.baps-menu-item--danger:hover::before {
+.baps-dark .p-contextmenu-item.baps-menu-item--danger:hover::before,
+.baps-dark .p-tieredmenu-item.baps-menu-item--danger.p-focus::before,
+.baps-dark .p-contextmenu-item.baps-menu-item--danger.p-focus::before {
   background: var(--color-mybky-error-tint, #ec9394);
 }
 

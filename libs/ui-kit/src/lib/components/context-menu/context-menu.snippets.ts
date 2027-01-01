@@ -45,6 +45,8 @@ export function Example() {
   const [pinned, setPinned] = useState(true);
   const [compact, setCompact] = useState(false);
   const [sort, setSort] = useState<'date' | 'name'>('date');
+  // Ask for confirmation first; deleting cannot be undone.
+  const deleteTask = () => window.confirm('Delete "Book the shibir hall"?');
   const items: BapsContextMenuItem[] = [
     { label: 'Share', sectionHeader: true },
     { label: 'Copy link', icon: 'pi pi-link', shortcut: '⌘C' },
@@ -59,6 +61,8 @@ export function Example() {
         { label: 'Name', checked: sort === 'name', selectionIndicator: 'radio', command: () => setSort('name') },
       ],
     },
+    { separator: true },
+    { label: 'Delete task', icon: 'pi pi-trash', shortcut: '⌫', styleClass: 'baps-menu-item--danger', command: () => deleteTask() },
   ];
   return (
     <>
@@ -209,6 +213,8 @@ export const contextMenuSnippets: Record<string, SnippetSet> = {
 //     { label: 'Due date', checked: this.sort === 'date', selectionIndicator: 'radio', command: () => this.sortBy('date') },
 //     { label: 'Name', checked: this.sort === 'name', selectionIndicator: 'radio', command: () => this.sortBy('name') },
 //   ] },
+//   { separator: true },
+//   { label: 'Delete task', icon: 'pi pi-trash', shortcut: '⌫', styleClass: 'baps-menu-item--danger', command: () => this.deleteTask() },
 // ];
 // Rebuild items after each command so the new checked values show.`,
   },

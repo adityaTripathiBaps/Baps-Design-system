@@ -52,6 +52,8 @@ The panel is placed on `<body>`, so a parent with `overflow: hidden` cannot cut 
 
 Items can take `sectionHeader` for a group heading, `shortcut` for the key at the end of the row, and `checked` to make the row selectable. `selectionIndicator` picks how a selected row looks: `checkmark` (the default), `checkbox`, `radio`, `toggle` or `none`. Flip `checked` in the item's `command`. Shortcuts only show the key, your app handles the key press. In React, keep `checked` in state and build the items from it.
 
+For a destructive action such as "Delete task", add `styleClass: 'baps-menu-item--danger'`. The label and icon then show in the brand's error colour, and hover or keyboard focus gives the row an error fill. Put it last, after a separator, and ask for confirmation before deleting anything that cannot be undone.
+
 </DemoCard>
 
 ## Inputs and outputs
